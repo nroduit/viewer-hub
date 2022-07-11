@@ -1,0 +1,32 @@
+package org.weasis.manager.back.repository;
+
+import java.util.List;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+import org.weasis.manager.back.entity.GroupEntity;
+import org.weasis.manager.back.entity.GroupEntityPK;
+
+/**
+ * Repository for the entity Group.
+ */
+@Repository
+public interface GroupRepository extends JpaRepository<GroupEntity, GroupEntityPK> {
+
+
+    /**
+     * Retrieve the groups  whose the target member belongs to
+     *
+     * @param memberId Id of the member target
+     * @return List of GroupEntity whose the target member belongs to
+     */
+    List<GroupEntity> findByGroupEntityPKMemberId(Long memberId);
+
+    /**
+     * Retrieve the groups association with the group id in parameter
+     *
+     * @param groupId Id of the group target
+     * @return List of GroupEntity with the group id in parameter
+     */
+    List<GroupEntity> findByGroupEntityPKGroupId(Long groupId);
+
+}

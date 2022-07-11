@@ -1,0 +1,45 @@
+# - Info
+info:
+  component: Weasis Manager
+  app:
+    name: Weasis Manager
+    description: Weasis Manager
+  environment: ${ENVIRONMENT}
+
+# - Spring
+spring:
+  application:
+    name: Weasis Manager
+  profiles:
+#    TODO: to remove
+    active: without_bus
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: WeasisConfigPool
+#      TODO: configure hikari: set other values than default ?
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+  cloud:
+    config:
+      discovery:
+        enabled: true
+        service-id: config-server
+      fail-fast: true
+      name: ${spring.application.name}
+      label: ${ENVIRONMENT}
+  config:
+    import: 'configserver:'
+  main:
+#    web-application-type: reactive
+    allow-bean-definition-overriding: true
+
+
+# - Eureka
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}

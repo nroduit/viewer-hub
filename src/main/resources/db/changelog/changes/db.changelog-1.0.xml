@@ -1,0 +1,293 @@
+<?xml version="1.1" encoding="UTF-8" standalone="no"?>
+<databaseChangeLog xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.0.xsd">
+
+  <changeSet author="weasis-manager" id="1.0-1">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="target"/>
+      </not>
+    </preConditions>
+    <createTable tableName="target">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="target_pk"/>
+      </column>
+      <column name="name" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="type" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-2">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="target" indexName="target_name_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="target_name_index" tableName="target">
+      <column name="name"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-3">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="groups"/>
+      </not>
+    </preConditions>
+    <createTable tableName="groups">
+      <column name="group_id" type="BIGINT">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="groups_pk"></constraints>
+      </column>
+      <column name="member_id" type="BIGINT">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="groups_pk"></constraints>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-4">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyGroupsGroupId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="group_id" baseTableName="groups"
+      constraintName="constraintForeignKeyGroupsGroupId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="target" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-5">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyGroupsMemberId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="member_id" baseTableName="groups"
+      constraintName="constraintForeignKeyGroupsMemberId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="target" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-6">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="launch_config"/>
+      </not>
+    </preConditions>
+    <createTable tableName="launch_config">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="launch_config_pk"/>
+      </column>
+      <column name="name" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-7">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="launch_config" indexName="launch_config_name_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="launch_config_name_index" tableName="launch_config">
+      <column name="name"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-8">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="launch_preferred"/>
+      </not>
+    </preConditions>
+    <createTable tableName="launch_preferred">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="launch_preferred_pk"/>
+      </column>
+      <column name="name" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="type" type="VARCHAR(100)" defaultValue="-">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-9">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="launch_preferred" indexName="launch_preferred_name_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="launch_preferred_name_index" tableName="launch_preferred">
+      <column name="name"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-10">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="launch"/>
+      </not>
+    </preConditions>
+    <createTable tableName="launch">
+      <column name="target_id" type="BIGINT">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="launch_pk"></constraints>
+      </column>
+      <column name="launch_config_id" type="BIGINT">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="launch_pk"></constraints>
+      </column>
+      <column name="launch_preferred_id" type="BIGINT">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="launch_pk"></constraints>
+      </column>
+      <column name="selection" type="VARCHAR(600)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-11">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyLaunchTargetId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="target_id" baseTableName="launch"
+      constraintName="constraintForeignKeyLaunchTargetId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="target" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-12">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyLaunchLaunchConfigId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="launch_config_id" baseTableName="launch"
+      constraintName="constraintForeignKeyLaunchLaunchConfigId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="launch_config" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-13">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyLaunchLaunchPreferredId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="launch_preferred_id" baseTableName="launch"
+      constraintName="constraintForeignKeyLaunchLaunchPreferredId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="launch_preferred" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-14">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="module"/>
+      </not>
+    </preConditions>
+    <createTable tableName="module">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="module_pk"/>
+      </column>
+      <column name="name" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-15">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="profile"/>
+      </not>
+    </preConditions>
+    <createTable tableName="profile">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="profile_pk"/>
+      </column>
+      <column name="name" type="VARCHAR(100)">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-16">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <tableExists tableName="preference"/>
+      </not>
+    </preConditions>
+    <createTable tableName="preference">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints nullable="false" primaryKey="true" primaryKeyName="preference_pk"/>
+      </column>
+      <column name="target_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="module_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="content" type="VARCHAR"/>
+      <column name="profile_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="creation_date" type="TIMESTAMP"/>
+      <column name="update_date" type="TIMESTAMP"/>
+    </createTable>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-17">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyPreferenceModuleId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="module_id" baseTableName="preference"
+      constraintName="constraintForeignKeyPreferenceModuleId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="module" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-18">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyPreferenceProfileId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="profile_id" baseTableName="preference"
+      constraintName="constraintForeignKeyPreferenceProfileId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="profile" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-19">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <foreignKeyConstraintExists foreignKeyName="constraintForeignKeyPreferenceTargetId"/>
+      </not>
+    </preConditions>
+    <addForeignKeyConstraint baseColumnNames="target_id" baseTableName="preference"
+      constraintName="constraintForeignKeyPreferenceTargetId" deferrable="false"
+      initiallyDeferred="false" onDelete="NO ACTION" onUpdate="NO ACTION" referencedColumnNames="id"
+      referencedTableName="target" validate="true"/>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-20">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <sequenceExists sequenceName="hibernate_sequence" />
+      </not>
+    </preConditions>
+    <createSequence cacheSize="1" cycle="false" incrementBy="1" maxValue="9223372036854775807" minValue="1" sequenceName="hibernate_sequence" startValue="100000"/>
+  </changeSet>
+
+</databaseChangeLog>
