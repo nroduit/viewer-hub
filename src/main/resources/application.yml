@@ -35,7 +35,6 @@ spring:
 #    web-application-type: reactive
     allow-bean-definition-overriding: true
 
-
 # - Eureka
 eureka:
   client:

@@ -19,61 +19,66 @@ import javax.persistence.Table;
 @Entity
 @Table(name = "launch_preferred")
 public class LaunchPreferredEntity implements Serializable {
-    @Serial
-    private static final long serialVersionUID = -7558561962605601785L;
-    private Long id;
-    private String name;
-    private String type;
 
-    @Id
-    @Column(name = "id", nullable = false, precision = 0)
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @JacksonXmlProperty(localName = "Id")
-    @Schema(description = "Launch Preferred Id")
-    public Long getId() {
-        return id;
-    }
+	@Serial
+	private static final long serialVersionUID = -7558561962605601785L;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	private Long id;
 
-    @Basic
-    @Column(name = "name", nullable = false, length = 100)
-    @JacksonXmlProperty(localName = "Name")
-    @Schema(description = "Launch Preferred Name")
-    public String getName() {
-        return name;
-    }
+	private String name;
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	private String type;
 
-    @Basic
-    @Column(name = "type", nullable = false, length = 100)
-    @JacksonXmlProperty(localName = "Type")
-    @Schema(description = "Launch Preferred Type")
-    public String getType() {
-        return type;
-    }
+	@Id
+	@Column(name = "id", nullable = false, precision = 0)
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	@JacksonXmlProperty(localName = "Id")
+	@Schema(description = "Launch Preferred Id")
+	public Long getId() {
+		return id;
+	}
 
-    public void setType(String category) {
-        this.type = category;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        LaunchPreferredEntity that = (LaunchPreferredEntity) o;
-        return Objects.equals(id, that.id) &&
-                Objects.equals(type, that.type) &&
-                Objects.equals(name, that.name);
-    }
+	@Basic
+	@Column(name = "name", nullable = false, length = 100)
+	@JacksonXmlProperty(localName = "Name")
+	@Schema(description = "Launch Preferred Name")
+	public String getName() {
+		return name;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name, type);
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	@Basic
+	@Column(name = "type", nullable = false, length = 100)
+	@JacksonXmlProperty(localName = "Type")
+	@Schema(description = "Launch Preferred Type")
+	public String getType() {
+		return type;
+	}
+
+	public void setType(String category) {
+		this.type = category;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		LaunchPreferredEntity that = (LaunchPreferredEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(type, that.type) && Objects.equals(name, that.name);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, name, type);
+	}
+
 }

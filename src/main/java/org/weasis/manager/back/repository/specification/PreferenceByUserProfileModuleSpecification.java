@@ -16,51 +16,53 @@ import org.weasis.manager.back.entity.PreferenceEntity;
  */
 public class PreferenceByUserProfileModuleSpecification implements Specification<PreferenceEntity> {
 
-    @Serial
-    private static final long serialVersionUID = -4108425249170166771L;
+	@Serial
+	private static final long serialVersionUID = -4108425249170166771L;
 
-    private final Long targetId;
-    private final Long profileId;
-    private final List<Long> moduleIds;
+	private final Long targetId;
 
-    /**
-     * Constructor with parameters
-     *
-     * @param targetId  Target id
-     * @param profileId Profile Id
-     * @param moduleIds Module Ids
-     */
-    public PreferenceByUserProfileModuleSpecification(Long targetId, Long profileId, List<Long> moduleIds) {
-        this.targetId = targetId;
-        this.profileId = profileId;
-        this.moduleIds = moduleIds;
-    }
+	private final Long profileId;
 
-    @Override
-    public Predicate toPredicate(Root<PreferenceEntity> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        // Predicates to fill
-        List<Predicate> predicates = new ArrayList<>();
+	private final List<Long> moduleIds;
 
-        // Paths
-        Path<Long> pProfileId = root.get("profile").get("id");
-        Path<Long> pModuleId = root.get("module").get("id");
-        Path<Long> pTargetId = root.get("target").get("id");
+	/**
+	 * Constructor with parameters
+	 * @param targetId Target id
+	 * @param profileId Profile Id
+	 * @param moduleIds Module Ids
+	 */
+	public PreferenceByUserProfileModuleSpecification(Long targetId, Long profileId, List<Long> moduleIds) {
+		this.targetId = targetId;
+		this.profileId = profileId;
+		this.moduleIds = moduleIds;
+	}
 
-        // Target id
-        if (targetId != null) {
-            predicates.add(cb.equal(pTargetId, targetId));
-        }
+	@Override
+	public Predicate toPredicate(Root<PreferenceEntity> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+		// Predicates to fill
+		List<Predicate> predicates = new ArrayList<>();
 
-        // Profile Id
-        if (profileId != null) {
-            predicates.add(cb.equal(pProfileId, profileId));
-        }
+		// Paths
+		Path<Long> pProfileId = root.get("profile").get("id");
+		Path<Long> pModuleId = root.get("module").get("id");
+		Path<Long> pTargetId = root.get("target").get("id");
 
-        // Module ids
-        if (moduleIds != null && !moduleIds.isEmpty()) {
-            predicates.add(pModuleId.in(moduleIds));
-        }
+		// Target id
+		if (targetId != null) {
+			predicates.add(cb.equal(pTargetId, targetId));
+		}
 
-        return cb.and(predicates.toArray(new Predicate[]{}));
-    }
+		// Profile Id
+		if (profileId != null) {
+			predicates.add(cb.equal(pProfileId, profileId));
+		}
+
+		// Module ids
+		if (moduleIds != null && !moduleIds.isEmpty()) {
+			predicates.add(pModuleId.in(moduleIds));
+		}
+
+		return cb.and(predicates.toArray(new Predicate[] {}));
+	}
+
 }

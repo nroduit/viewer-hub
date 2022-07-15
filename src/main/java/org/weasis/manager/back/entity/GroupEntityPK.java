@@ -11,42 +11,45 @@ import javax.persistence.Embeddable;
  */
 @Embeddable
 public class GroupEntityPK implements Serializable {
-    @Serial
-    private static final long serialVersionUID = 5375828745972704512L;
 
-    @Schema(description = "Id of the group target")
-    private Long groupId;
+	@Serial
+	private static final long serialVersionUID = 5375828745972704512L;
 
-    @Schema(description = "Id of the member target")
-    private Long memberId;
+	@Schema(description = "Id of the group target")
+	private Long groupId;
 
-    public Long getGroupId() {
-        return groupId;
-    }
+	@Schema(description = "Id of the member target")
+	private Long memberId;
 
-    public void setGroupId(Long groupId) {
-        this.groupId = groupId;
-    }
+	public Long getGroupId() {
+		return groupId;
+	}
 
-    public Long getMemberId() {
-        return memberId;
-    }
+	public void setGroupId(Long groupId) {
+		this.groupId = groupId;
+	}
 
-    public void setMemberId(Long memberId) {
-        this.memberId = memberId;
-    }
+	public Long getMemberId() {
+		return memberId;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        GroupEntityPK that = (GroupEntityPK) o;
-        return Objects.equals(groupId, that.groupId) &&
-                Objects.equals(memberId, that.memberId);
-    }
+	public void setMemberId(Long memberId) {
+		this.memberId = memberId;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(groupId, memberId);
-    }
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		GroupEntityPK that = (GroupEntityPK) o;
+		return Objects.equals(groupId, that.groupId) && Objects.equals(memberId, that.memberId);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(groupId, memberId);
+	}
+
 }

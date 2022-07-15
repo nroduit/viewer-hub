@@ -7,53 +7,57 @@ import org.weasis.manager.back.enums.TargetType;
  */
 public class AssociationModelFilter {
 
-    private String targetName = "";
-    private TargetType targetType;
-    private String belongToMemberOf = "";
+	private String targetName = "";
 
-    public String getTargetName() {
-        return targetName;
-    }
+	private TargetType targetType;
 
-    public void setTargetName(String targetName) {
-        this.targetName = targetName;
-    }
+	private String belongToMemberOf = "";
 
-    public TargetType getTargetType() {
-        return targetType;
-    }
+	public String getTargetName() {
+		return targetName;
+	}
 
-    public void setTargetType(TargetType targetType) {
-        this.targetType = targetType;
-    }
+	public void setTargetName(String targetName) {
+		this.targetName = targetName;
+	}
 
-    public String getBelongToMemberOf() {
-        return belongToMemberOf;
-    }
+	public TargetType getTargetType() {
+		return targetType;
+	}
 
-    public void setBelongToMemberOf(String belongToMemberOf) {
-        this.belongToMemberOf = belongToMemberOf;
-    }
+	public void setTargetType(TargetType targetType) {
+		this.targetType = targetType;
+	}
 
-    /**
-     * Check if the row should be filtered
-     *
-     * @param associationModel Row to check
-     * @return true if the row should be kept, false otherwise
-     */
-//    public boolean checkRow(AssociationModel associationModel) {
-//        if (targetName.length() > 0
-//                && !StringUtils.containsIgnoreCase(associationModel.getTarget().getName(),targetName)) {
-//            return false;
-//        }
-//
-//        if (targetType != null && !Objects.equals(associationModel.getTarget().getType(), targetType)) {
-//            return false;
-//        }
-//
-//        return belongToMemberOf.length() <= 0 ||
-//                associationModel.getBelongToMemberOf().stream().anyMatch(t -> StringUtils
-//                        .containsIgnoreCase(t.getName(), belongToMemberOf));
-//    }
+	public String getBelongToMemberOf() {
+		return belongToMemberOf;
+	}
+
+	public void setBelongToMemberOf(String belongToMemberOf) {
+		this.belongToMemberOf = belongToMemberOf;
+	}
+
+	/**
+	 * Check if the row should be filtered
+	 * @param associationModel Row to check
+	 * @return true if the row should be kept, false otherwise
+	 */
+	// public boolean checkRow(AssociationModel associationModel) {
+	// if (targetName.length() > 0
+	// &&
+	// !StringUtils.containsIgnoreCase(associationModel.getTarget().getName(),targetName))
+	// {
+	// return false;
+	// }
+	//
+	// if (targetType != null && !Objects.equals(associationModel.getTarget().getType(),
+	// targetType)) {
+	// return false;
+	// }
+	//
+	// return belongToMemberOf.length() <= 0 ||
+	// associationModel.getBelongToMemberOf().stream().anyMatch(t -> StringUtils
+	// .containsIgnoreCase(t.getName(), belongToMemberOf));
+	// }
 
 }

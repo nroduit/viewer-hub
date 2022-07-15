@@ -20,47 +20,51 @@ import javax.persistence.Table;
 @Table(name = "launch_config")
 public class LaunchConfigEntity implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = 3525251625814998860L;
-    private Long id;
-    private String name;
+	@Serial
+	private static final long serialVersionUID = 3525251625814998860L;
 
-    @Id
-    @Column(name = "id", nullable = false)
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @JacksonXmlProperty(localName = "Id")
-    @Schema(description = "Launch Config Id")
-    public Long getId() {
-        return id;
-    }
+	private Long id;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	private String name;
 
-    @Basic
-    @Column(name = "name", nullable = false, length = 100)
-    @JacksonXmlProperty(localName = "Name")
-    @Schema(description = "Launch Config Name")
-    public String getName() {
-        return name;
-    }
+	@Id
+	@Column(name = "id", nullable = false)
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	@JacksonXmlProperty(localName = "Id")
+	@Schema(description = "Launch Config Id")
+	public Long getId() {
+		return id;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        LaunchConfigEntity that = (LaunchConfigEntity) o;
-        return Objects.equals(id, that.id) &&
-                Objects.equals(name, that.name);
-    }
+	@Basic
+	@Column(name = "name", nullable = false, length = 100)
+	@JacksonXmlProperty(localName = "Name")
+	@Schema(description = "Launch Config Name")
+	public String getName() {
+		return name;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name);
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		LaunchConfigEntity that = (LaunchConfigEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(name, that.name);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, name);
+	}
+
 }

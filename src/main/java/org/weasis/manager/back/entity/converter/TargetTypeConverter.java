@@ -10,14 +10,14 @@ import org.weasis.manager.back.enums.TargetType;
 @Converter(autoApply = true)
 public class TargetTypeConverter implements AttributeConverter<TargetType, String> {
 
-    @Override
-    public String convertToDatabaseColumn(TargetType targetType) {
-        return targetType.getCode();
-    }
+	@Override
+	public String convertToDatabaseColumn(TargetType targetType) {
+		return targetType.getCode();
+	}
 
-    @Override
-    public TargetType convertToEntityAttribute(String code) {
-        return TargetType.fromCode(code);
-    }
+	@Override
+	public TargetType convertToEntityAttribute(String code) {
+		return TargetType.fromCode(code);
+	}
 
 }

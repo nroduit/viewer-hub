@@ -12,21 +12,18 @@ import org.weasis.manager.back.entity.GroupEntityPK;
 @Repository
 public interface GroupRepository extends JpaRepository<GroupEntity, GroupEntityPK> {
 
+	/**
+	 * Retrieve the groups whose the target member belongs to
+	 * @param memberId Id of the member target
+	 * @return List of GroupEntity whose the target member belongs to
+	 */
+	List<GroupEntity> findByGroupEntityPKMemberId(Long memberId);
 
-    /**
-     * Retrieve the groups  whose the target member belongs to
-     *
-     * @param memberId Id of the member target
-     * @return List of GroupEntity whose the target member belongs to
-     */
-    List<GroupEntity> findByGroupEntityPKMemberId(Long memberId);
-
-    /**
-     * Retrieve the groups association with the group id in parameter
-     *
-     * @param groupId Id of the group target
-     * @return List of GroupEntity with the group id in parameter
-     */
-    List<GroupEntity> findByGroupEntityPKGroupId(Long groupId);
+	/**
+	 * Retrieve the groups association with the group id in parameter
+	 * @param groupId Id of the group target
+	 * @return List of GroupEntity with the group id in parameter
+	 */
+	List<GroupEntity> findByGroupEntityPKGroupId(Long groupId);
 
 }

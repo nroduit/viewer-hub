@@ -9,46 +9,47 @@ import org.weasis.manager.back.entity.TargetEntity;
  */
 public class AssociationModel {
 
-    // Target: User/Host/UserGroup/HostGroup
-    private TargetEntity target;
+	// Target: User/Host/UserGroup/HostGroup
+	private TargetEntity target;
 
-    // Users/Hosts if target is a group or UserGroups/HostGroups if target is a user
-    private List<TargetEntity> belongToMemberOf;
+	// Users/Hosts if target is a group or UserGroups/HostGroups if target is a user
+	private List<TargetEntity> belongToMemberOf;
 
-    /**
-     * Constructor
-     */
-    public AssociationModel() {
-    }
+	/**
+	 * Constructor
+	 */
+	public AssociationModel() {
+	}
 
-    public TargetEntity getTarget() {
-        return target;
-    }
+	public TargetEntity getTarget() {
+		return target;
+	}
 
-    public void setTarget(TargetEntity target) {
-        this.target = target;
-    }
+	public void setTarget(TargetEntity target) {
+		this.target = target;
+	}
 
-    public List<TargetEntity> getBelongToMemberOf() {
-        return belongToMemberOf;
-    }
+	public List<TargetEntity> getBelongToMemberOf() {
+		return belongToMemberOf;
+	}
 
-    public void setBelongToMemberOf(
-            List<TargetEntity> belongToMemberOf) {
-        this.belongToMemberOf = belongToMemberOf;
-    }
+	public void setBelongToMemberOf(List<TargetEntity> belongToMemberOf) {
+		this.belongToMemberOf = belongToMemberOf;
+	}
 
-    @Override public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        AssociationModel that = (AssociationModel) o;
-        return Objects.equals(target, that.target) &&
-                Objects.equals(belongToMemberOf, that.belongToMemberOf);
-    }
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		AssociationModel that = (AssociationModel) o;
+		return Objects.equals(target, that.target) && Objects.equals(belongToMemberOf, that.belongToMemberOf);
+	}
 
-    @Override public int hashCode() {
-        return Objects.hash(target, belongToMemberOf);
-    }
-
+	@Override
+	public int hashCode() {
+		return Objects.hash(target, belongToMemberOf);
+	}
 
 }

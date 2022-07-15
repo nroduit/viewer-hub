@@ -21,56 +21,57 @@ import org.weasis.manager.back.entity.TargetEntity;
  */
 public class LaunchByTargetConfigPreferredSpecification implements Specification<LaunchEntity> {
 
-    @Serial
-    private static final long serialVersionUID = -4108425249170166771L;
+	@Serial
+	private static final long serialVersionUID = -4108425249170166771L;
 
-    private final List<TargetEntity> targets;
-    private final List<LaunchConfigEntity> configs;
-    private final List<LaunchPreferredEntity> preferred;
+	private final List<TargetEntity> targets;
 
-    /**
-     * Constructor with parameters
-     *
-     * @param targets
-     *            Target Entities
-     * @param configs
-     *            Config Entities
-     * @param preferred
-     *            Preferred Entities
-     */
-    public LaunchByTargetConfigPreferredSpecification(List<TargetEntity> targets, List<LaunchConfigEntity> configs,
-            List<LaunchPreferredEntity> preferred) {
-        this.targets = targets;
-        this.configs = configs;
-        this.preferred = preferred;
-    }
+	private final List<LaunchConfigEntity> configs;
 
-    @Override
-    public Predicate toPredicate(Root<LaunchEntity> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
-        // Predicates to fill
-        List<Predicate> predicates = new ArrayList<>();
+	private final List<LaunchPreferredEntity> preferred;
 
-        // Paths
-        Path<Long> pTargetId = root.get("launchEntityPK").get("targetId");
-        Path<Long> pConfigId = root.get("launchEntityPK").get("launchConfigId");
-        Path<Long> pPreferredId = root.get("launchEntityPK").get("launchPreferredId");
+	/**
+	 * Constructor with parameters
+	 * @param targets Target Entities
+	 * @param configs Config Entities
+	 * @param preferred Preferred Entities
+	 */
+	public LaunchByTargetConfigPreferredSpecification(List<TargetEntity> targets, List<LaunchConfigEntity> configs,
+			List<LaunchPreferredEntity> preferred) {
+		this.targets = targets;
+		this.configs = configs;
+		this.preferred = preferred;
+	}
 
-        // Target
-        if (targets != null && !targets.isEmpty()) {
-            predicates.add(pTargetId.in(targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
-        }
+	@Override
+	public Predicate toPredicate(Root<LaunchEntity> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+		// Predicates to fill
+		List<Predicate> predicates = new ArrayList<>();
 
-        // Config
-        if (configs != null && !configs.isEmpty()) {
-            predicates.add(pConfigId.in(configs.stream().filter(Objects::nonNull).map(LaunchConfigEntity::getId).collect(Collectors.toList())));
-        }
+		// Paths
+		Path<Long> pTargetId = root.get("launchEntityPK").get("targetId");
+		Path<Long> pConfigId = root.get("launchEntityPK").get("launchConfigId");
+		Path<Long> pPreferredId = root.get("launchEntityPK").get("launchPreferredId");
 
-        // Preferred
-        if (preferred != null && !preferred.isEmpty()) {
-            predicates.add(pPreferredId
-                    .in(preferred.stream().filter(Objects::nonNull).map(LaunchPreferredEntity::getId).collect(Collectors.toList())));
-        }
+		// Target
+		if (targets != null && !targets.isEmpty()) {
+			predicates.add(pTargetId.in(
+					targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
+		}
 
-        return cb.and(predicates.toArray(new Predicate[] {}));
-    }
+		// Config
+		if (configs != null && !configs.isEmpty()) {
+			predicates.add(pConfigId.in(configs.stream().filter(Objects::nonNull).map(LaunchConfigEntity::getId)
+					.collect(Collectors.toList())));
+		}
+
+		// Preferred
+		if (preferred != null && !preferred.isEmpty()) {
+			predicates.add(pPreferredId.in(preferred.stream().filter(Objects::nonNull).map(LaunchPreferredEntity::getId)
+					.collect(Collectors.toList())));
+		}
+
+		return cb.and(predicates.toArray(new Predicate[] {}));
+	}
+
 }

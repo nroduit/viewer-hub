@@ -22,69 +22,72 @@ import org.weasis.manager.back.enums.TargetType;
 @Entity
 @Table(name = "target")
 public class TargetEntity implements Serializable {
-    @Serial
-    private static final long serialVersionUID = -1699303279218857036L;
-    private Long id;
-    private String name;
-    private TargetType type;
 
-    @Id
-    @Column(name = "id", nullable = false)
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    @JacksonXmlProperty(localName = "Id")
-    @Schema(description = "Id of the target")
-    public Long getId() {
-        return id;
-    }
+	@Serial
+	private static final long serialVersionUID = -1699303279218857036L;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	private Long id;
 
-    @Basic
-    @Column(name = "name", nullable = false,length = 100)
-    @JacksonXmlProperty(localName = "Name")
-    @Schema(description = "Name of the target")
-    public String getName() {
-        return name != null ? name.trim().toUpperCase() : null;
-    }
+	private String name;
 
-    public void setName(String name) {
-        this.name = name != null ? name.trim().toUpperCase() : null;
-    }
+	private TargetType type;
 
-    @Basic
-    @Column(name = "type", nullable = false, length = 100)
-    @Convert(converter = TargetTypeConverter.class)
-    @JacksonXmlProperty(localName = "Type")
-    @Schema(description = "Type of the target")
-    public TargetType getType() {
-        return type;
-    }
+	@Id
+	@Column(name = "id", nullable = false)
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	@JacksonXmlProperty(localName = "Id")
+	@Schema(description = "Id of the target")
+	public Long getId() {
+		return id;
+	}
 
-    public void setType(TargetType type) {
-        this.type = type;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        TargetEntity that = (TargetEntity) o;
-        return Objects.equals(id, that.id) &&
-                Objects.equals(name, that.name) &&
-                Objects.equals(type, that.type);
-    }
+	@Basic
+	@Column(name = "name", nullable = false, length = 100)
+	@JacksonXmlProperty(localName = "Name")
+	@Schema(description = "Name of the target")
+	public String getName() {
+		return name != null ? name.trim().toUpperCase() : null;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name, type);
-    }
+	public void setName(String name) {
+		this.name = name != null ? name.trim().toUpperCase() : null;
+	}
 
-    @Override public String toString() {
-        return "Target {" +
-                "name='" + name + '\'' +
-                ", type=" + type +
-                '}';
-    }
+	@Basic
+	@Column(name = "type", nullable = false, length = 100)
+	@Convert(converter = TargetTypeConverter.class)
+	@JacksonXmlProperty(localName = "Type")
+	@Schema(description = "Type of the target")
+	public TargetType getType() {
+		return type;
+	}
+
+	public void setType(TargetType type) {
+		this.type = type;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		TargetEntity that = (TargetEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(name, that.name) && Objects.equals(type, that.type);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, name, type);
+	}
+
+	@Override
+	public String toString() {
+		return "Target {" + "name='" + name + '\'' + ", type=" + type + '}';
+	}
+
 }

@@ -18,44 +18,47 @@ import javax.persistence.Table;
 @Table(name = "module")
 public class ModuleEntity implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -5417303434896973990L;
+	@Serial
+	private static final long serialVersionUID = -5417303434896973990L;
 
-    private Long id;
-    private String name;
+	private Long id;
 
-    @Id
-    @Column(name = "id", nullable = false, precision = 0)
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    public Long getId() {
-        return id;
-    }
+	private String name;
 
-    public void setId(Long id) {
-        this.id = id;
-    }
+	@Id
+	@Column(name = "id", nullable = false, precision = 0)
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	public Long getId() {
+		return id;
+	}
 
-    @Basic
-    @Column(name = "name", nullable = false, length = 100)
-    public String getName() {
-        return name;
-    }
+	public void setId(Long id) {
+		this.id = id;
+	}
 
-    public void setName(String name) {
-        this.name = name;
-    }
+	@Basic
+	@Column(name = "name", nullable = false, length = 100)
+	public String getName() {
+		return name;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        ModuleEntity that = (ModuleEntity) o;
-        return Objects.equals(id, that.id) &&
-                Objects.equals(name, that.name);
-    }
+	public void setName(String name) {
+		this.name = name;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, name);
-    }
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		ModuleEntity that = (ModuleEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(name, that.name);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, name);
+	}
+
 }

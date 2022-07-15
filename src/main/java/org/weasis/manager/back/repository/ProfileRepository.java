@@ -10,19 +10,18 @@ import org.weasis.manager.back.entity.ProfileEntity;
 @Repository
 public interface ProfileRepository extends JpaRepository<ProfileEntity, Long> {
 
-    /**
-     * Retrieve the profile corresponding to the name in parameter
-     *
-     * @param profileName Profile name
-     * @return the profile found
-     */
-    ProfileEntity findByName(String profileName);
+	/**
+	 * Retrieve the profile corresponding to the name in parameter
+	 * @param profileName Profile name
+	 * @return the profile found
+	 */
+	ProfileEntity findByName(String profileName);
 
-    /**
-     * Check if the profile corresponding to the name in parameter exists
-     *
-     * @param profileName Profile name to look for
-     * @return true if the profile with the given name exists
-     */
-    boolean existsByName(String profileName);
+	/**
+	 * Check if the profile corresponding to the name in parameter exists
+	 * @param profileName Profile name to look for
+	 * @return true if the profile with the given name exists
+	 */
+	boolean existsByName(String profileName);
+
 }

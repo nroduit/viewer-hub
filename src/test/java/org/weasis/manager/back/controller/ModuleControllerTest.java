@@ -1,0 +1,111 @@
+package org.weasis.manager.back.controller;
+
+import static org.hamcrest.Matchers.containsString;
+
+import java.util.Collections;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import org.mockito.Mockito;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.junit.jupiter.SpringExtension;
+import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
+import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.web.context.WebApplicationContext;
+import org.weasis.manager.back.model.WeasisModule;
+import org.weasis.manager.back.service.ModuleService;
+
+/**
+ * Tests for ModuleController
+ */
+@WithMockUser
+@ExtendWith(SpringExtension.class)
+// @WebFluxTest(controllers = ModuleController.class)
+@WebMvcTest(controllers = ModuleController.class)
+class ModuleControllerTest {
+
+	private MockMvc mockMvc;
+
+	// @Autowired
+	// private WebTestClient webTestClient;
+
+	@MockBean
+	private ModuleService moduleService;
+
+	@BeforeEach
+	public void setUp(WebApplicationContext wac) {
+		this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
+	}
+
+	/**
+	 * Test getWeasisModules
+	 * <p>
+	 * Expected: - mocked WeasisModule has been found for the user/profile in parameter
+	 * and has been set in the body - status is OK
+	 * @throws Exception thrown
+	 */
+	@Test
+	void shouldGetWeasisModule() throws Exception {
+		// Init data
+		WeasisModule weasisModule = new WeasisModule();
+		weasisModule.setId(1L);
+		weasisModule.setName("nameModule");
+
+		// Mock service to return launch value
+		Mockito.when(moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
+				.thenReturn(Collections.singletonList(weasisModule));
+
+		// Call service and test results
+		// webTestClient.mutateWith(csrf()).get()
+		// .uri(uriBuilder -> uriBuilder.path("/ws/weasismodules")
+		// .queryParam("user", "jdcs")
+		// .queryParam("profile", "default")
+		// .build())
+		// .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML_VALUE)
+		// .exchange()
+		// .expectStatus().isOk()
+		// .expectBody(String.class)
+		// .value(Matchers.containsString("<weasisModules><weasisModule><id>1</id><name>nameModule</name></weasisModule></weasisModules>"));
+
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.get("/ws/weasismodules").param("user", "jdcs").param("profile",
+						"default"))
+				.andExpect(MockMvcResultMatchers.status().isOk())
+				.andExpect(MockMvcResultMatchers.content().string(containsString(
+						"<?xml version='1.0' encoding='UTF-8'?><weasisModules><weasisModule><id>1</id><name>nameModule</name></weasisModule></weasisModules>")));
+	}
+
+	/**
+	 * Test getWeasisModules
+	 * <p>
+	 * Expected: - status is BadRequest
+	 * @throws Exception thrown
+	 */
+	@Test
+	void shouldNotGetWeasisModuleBecauseNoUserNorProfile() throws Exception {
+		// Init data
+		WeasisModule weasisModule = new WeasisModule();
+		weasisModule.setId(1L);
+		weasisModule.setName("nameModule");
+
+		// Mock service to return launch value
+		Mockito.when(moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
+				.thenReturn(Collections.singletonList(weasisModule));
+
+		// Call service and test results
+		// webTestClient.mutateWith(csrf()).get()
+		// .uri(uriBuilder -> uriBuilder.path("/ws/weasismodules")
+		// .queryParam("user", "")
+		// .queryParam("profile", "")
+		// .build())
+		// .exchange()
+		// .expectStatus().isBadRequest();
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/weasismodules").param("user", "").param("profile", ""))
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+	}
+
+}

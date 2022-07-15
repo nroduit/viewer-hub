@@ -21,104 +21,110 @@ import javax.persistence.Table;
 @Table(name = "preference")
 public class PreferenceEntity implements Serializable {
 
-    @Serial
-    private static final long serialVersionUID = -451138141524988372L;
+	@Serial
+	private static final long serialVersionUID = -451138141524988372L;
 
-    private Long id;
-    private TargetEntity target;
-    private String content;
-    private LocalDateTime creationDate;
-    private LocalDateTime updateDate;
-    private ModuleEntity module;
-    private ProfileEntity profile;
+	private Long id;
 
-    @Id
-    @Column(name = "id", nullable = false)
-    @GeneratedValue(strategy = GenerationType.AUTO)
-    public Long getId() {
-        return id;
-    }
+	private TargetEntity target;
 
-    public void setId(Long weaPrefNId) {
-        this.id = weaPrefNId;
-    }
+	private String content;
 
-    @ManyToOne
-    @JoinColumn(name = "target_id")
-    public TargetEntity getTarget() {
-        return target;
-    }
+	private LocalDateTime creationDate;
 
-    public void setTarget(TargetEntity target) {
-        this.target = target;
-    }
+	private LocalDateTime updateDate;
 
-    @Basic
-    @Column(name = "content")
-    public String getContent() {
-        return content;
-    }
+	private ModuleEntity module;
 
-    public void setContent(String content) {
-        this.content = content;
-    }
+	private ProfileEntity profile;
 
-    @Basic
-    @Column(name = "creation_date")
-    public LocalDateTime getCreationDate() {
-        return creationDate;
-    }
+	@Id
+	@Column(name = "id", nullable = false)
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	public Long getId() {
+		return id;
+	}
 
-    public void setCreationDate(LocalDateTime creationDate) {
-        this.creationDate = creationDate;
-    }
+	public void setId(Long weaPrefNId) {
+		this.id = weaPrefNId;
+	}
 
-    @Basic
-    @Column(name = "update_date")
-    public LocalDateTime getUpdateDate() {
-        return updateDate;
-    }
+	@ManyToOne
+	@JoinColumn(name = "target_id")
+	public TargetEntity getTarget() {
+		return target;
+	}
 
-    public void setUpdateDate(LocalDateTime updateDate) {
-        this.updateDate = updateDate;
-    }
+	public void setTarget(TargetEntity target) {
+		this.target = target;
+	}
 
-    @ManyToOne
-    @JoinColumn(name = "module_id")
-    public ModuleEntity getModule() {
-        return module;
-    }
+	@Basic
+	@Column(name = "content")
+	public String getContent() {
+		return content;
+	}
 
-    public void setModule(ModuleEntity module) {
-        this.module = module;
-    }
+	public void setContent(String content) {
+		this.content = content;
+	}
 
-    @ManyToOne
-    @JoinColumn(name = "profile_id")
-    public ProfileEntity getProfile() {
-        return profile;
-    }
+	@Basic
+	@Column(name = "creation_date")
+	public LocalDateTime getCreationDate() {
+		return creationDate;
+	}
 
-    public void setProfile(ProfileEntity profile) {
-        this.profile = profile;
-    }
+	public void setCreationDate(LocalDateTime creationDate) {
+		this.creationDate = creationDate;
+	}
 
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        PreferenceEntity that = (PreferenceEntity) o;
-        return Objects.equals(id, that.id) &&
-                Objects.equals(module, that.module) &&
-                Objects.equals(profile, that.profile) &&
-                Objects.equals(target, that.target) &&
-                Objects.equals(content, that.content) &&
-                Objects.equals(creationDate, that.creationDate) &&
-                Objects.equals(updateDate, that.updateDate);
-    }
+	@Basic
+	@Column(name = "update_date")
+	public LocalDateTime getUpdateDate() {
+		return updateDate;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(id, target, module, content, profile, creationDate, updateDate);
-    }
+	public void setUpdateDate(LocalDateTime updateDate) {
+		this.updateDate = updateDate;
+	}
+
+	@ManyToOne
+	@JoinColumn(name = "module_id")
+	public ModuleEntity getModule() {
+		return module;
+	}
+
+	public void setModule(ModuleEntity module) {
+		this.module = module;
+	}
+
+	@ManyToOne
+	@JoinColumn(name = "profile_id")
+	public ProfileEntity getProfile() {
+		return profile;
+	}
+
+	public void setProfile(ProfileEntity profile) {
+		this.profile = profile;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		PreferenceEntity that = (PreferenceEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(module, that.module)
+				&& Objects.equals(profile, that.profile) && Objects.equals(target, that.target)
+				&& Objects.equals(content, that.content) && Objects.equals(creationDate, that.creationDate)
+				&& Objects.equals(updateDate, that.updateDate);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, target, module, content, profile, creationDate, updateDate);
+	}
+
 }

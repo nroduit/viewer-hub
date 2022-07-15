@@ -28,90 +28,87 @@ import org.weasis.manager.back.repository.TargetRepository;
 @DataJpaTest
 class LaunchByTargetConfigPreferredSpecificationTest {
 
-    private static final Logger LOGGER = LoggerFactory.getLogger(LaunchByTargetConfigPreferredSpecificationTest.class);
+	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchByTargetConfigPreferredSpecificationTest.class);
 
-    @Autowired
-    private LaunchRepository launchRepository;
+	@Autowired
+	private LaunchRepository launchRepository;
 
-    @Autowired
-    private LaunchConfigRepository launchConfigRepository;
+	@Autowired
+	private LaunchConfigRepository launchConfigRepository;
 
-    @Autowired
-    private LaunchPreferredRepository launchPreferredRepository;
+	@Autowired
+	private LaunchPreferredRepository launchPreferredRepository;
 
-    @Autowired
-    private TargetRepository targetRepository;
+	@Autowired
+	private TargetRepository targetRepository;
 
-    @BeforeEach
-    public void init() {
-        // Saving entities config / preferred / target
-        // Config
-        LOGGER.info("Saving entity config with name [{}]", "Config");
-        LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
-        launchConfigEntity.setName("Config");
-        launchConfigRepository.saveAndFlush(launchConfigEntity);
-        // Preferred
-        LOGGER.info("Saving entity preferred with name [{}]", "Preferred");
-        LaunchPreferredEntity launchPreferredEntity = new LaunchPreferredEntity();
-        launchPreferredEntity.setName("Preferred");
-        launchPreferredEntity.setType(PreferredType.PROPERTY.getCode());
-        launchPreferredRepository.saveAndFlush(launchPreferredEntity);
-        // Target
-        LOGGER.info("Saving entity target with name [{}]", "Target");
-        TargetEntity targetEntity = new TargetEntity();
-        targetEntity.setName("Target");
-        targetEntity.setType(TargetType.USER);
-        targetRepository.saveAndFlush(targetEntity);
-    }
+	@BeforeEach
+	public void init() {
+		// Saving entities config / preferred / target
+		// Config
+		LOGGER.info("Saving entity config with name [{}]", "Config");
+		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
+		launchConfigEntity.setName("Config");
+		launchConfigRepository.saveAndFlush(launchConfigEntity);
+		// Preferred
+		LOGGER.info("Saving entity preferred with name [{}]", "Preferred");
+		LaunchPreferredEntity launchPreferredEntity = new LaunchPreferredEntity();
+		launchPreferredEntity.setName("Preferred");
+		launchPreferredEntity.setType(PreferredType.PROPERTY.getCode());
+		launchPreferredRepository.saveAndFlush(launchPreferredEntity);
+		// Target
+		LOGGER.info("Saving entity target with name [{}]", "Target");
+		TargetEntity targetEntity = new TargetEntity();
+		targetEntity.setName("Target");
+		targetEntity.setType(TargetType.USER);
+		targetRepository.saveAndFlush(targetEntity);
+	}
 
-    /**
-     * Create a new launch entity
-     *
-     * @param selection Launch selection to set
-     * @return the built launch entity
-     */
-    private LaunchEntity buildLaunch(String selection) {
-        LaunchEntity entity = new LaunchEntity();
-        entity.setSelection(selection);
-        LaunchEntityPK launchEntityPK = new LaunchEntityPK();
-        launchEntityPK.setTargetId(targetRepository.findByNameIgnoreCase("TARGET").getId());
-        launchEntityPK.setLaunchConfigId(launchConfigRepository.findByName("Config").getId());
-        launchEntityPK.setLaunchPreferredId(launchPreferredRepository.findByName("Preferred").getId());
-        entity.setLaunchEntityPK(launchEntityPK);
-        return entity;
-    }
+	/**
+	 * Create a new launch entity
+	 * @param selection Launch selection to set
+	 * @return the built launch entity
+	 */
+	private LaunchEntity buildLaunch(String selection) {
+		LaunchEntity entity = new LaunchEntity();
+		entity.setSelection(selection);
+		LaunchEntityPK launchEntityPK = new LaunchEntityPK();
+		launchEntityPK.setTargetId(targetRepository.findByNameIgnoreCase("TARGET").getId());
+		launchEntityPK.setLaunchConfigId(launchConfigRepository.findByName("Config").getId());
+		launchEntityPK.setLaunchPreferredId(launchPreferredRepository.findByName("Preferred").getId());
+		entity.setLaunchEntityPK(launchEntityPK);
+		return entity;
+	}
 
-    /**
-     * Test save and find by id.
-     */
-    @Test
-    void shouldFindEntityWithSpecification() {
-        // Create an entity to save
-        LaunchEntity entity = buildLaunch("Launch");
+	/**
+	 * Test save and find by id.
+	 */
+	@Test
+	void shouldFindEntityWithSpecification() {
+		// Create an entity to save
+		LaunchEntity entity = buildLaunch("Launch");
 
-        // Save the entity
-        LOGGER.info("Saving entity Launch with selection [{}]", entity.getSelection());
-        entity = launchRepository.saveAndFlush(entity);
+		// Save the entity
+		LOGGER.info("Saving entity Launch with selection [{}]", entity.getSelection());
+		entity = launchRepository.saveAndFlush(entity);
 
-        // Create the specification to query the launch table
-        Specification<LaunchEntity> launchSpecification
-                = new LaunchByTargetConfigPreferredSpecification(
-                Collections.singletonList(targetRepository.findByNameIgnoreCase("TARGET")),
-                Collections.singletonList(launchConfigRepository.findByName("Config")),
-                Collections.singletonList(launchPreferredRepository.findByName("Preferred")));
+		// Create the specification to query the launch table
+		Specification<LaunchEntity> launchSpecification = new LaunchByTargetConfigPreferredSpecification(
+				Collections.singletonList(targetRepository.findByNameIgnoreCase("TARGET")),
+				Collections.singletonList(launchConfigRepository.findByName("Config")),
+				Collections.singletonList(launchPreferredRepository.findByName("Preferred")));
 
-        // Try to retrieve the preference with the specification
-        LOGGER.info("Retrieving entities thanks to the specification built");
-        List<LaunchEntity> entitiesFound = launchRepository.findAll(where(launchSpecification));
+		// Try to retrieve the preference with the specification
+		LOGGER.info("Retrieving entities thanks to the specification built");
+		List<LaunchEntity> entitiesFound = launchRepository.findAll(where(launchSpecification));
 
-        // Test results
-        assertNotNull(entitiesFound);
-        assertEquals(1, entitiesFound.size());
-        LaunchEntity entityFound = entitiesFound.get(0);
-        assertNotNull(entityFound.getLaunchEntityPK());
-        assertNotNull(entityFound.getSelection());
-        assertEquals("Launch", entityFound.getSelection());
-    }
-
+		// Test results
+		assertNotNull(entitiesFound);
+		assertEquals(1, entitiesFound.size());
+		LaunchEntity entityFound = entitiesFound.get(0);
+		assertNotNull(entityFound.getLaunchEntityPK());
+		assertNotNull(entityFound.getSelection());
+		assertEquals("Launch", entityFound.getSelection());
+	}
 
 }
