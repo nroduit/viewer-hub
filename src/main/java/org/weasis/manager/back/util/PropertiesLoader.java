@@ -35,10 +35,10 @@ public class PropertiesLoader {
 			// {
 			// globalProperties.load(is);
 			// }
-			try (InputStream is = PropertiesLoader.class.getClassLoader()
-					.getResourceAsStream(APP_PROPERTIES_FILENAME)) {
-				globalProperties.load(is);
-			}
+			// try (InputStream is = PropertiesLoader.class.getClassLoader()
+			// .getResourceAsStream(APP_PROPERTIES_FILENAME)) {
+			// globalProperties.load(is);
+			// }
 			try (InputStream is = PropertiesLoader.class.getClassLoader()
 					.getResourceAsStream(LAUNCH_PROPERTIES_FILENAME)) {
 				launchProperties.load(is);
@@ -64,9 +64,9 @@ public class PropertiesLoader {
 		return true;
 	}
 
-	public static Properties getGlobalProperties() {
-		return globalProperties;
-	}
+	// public static Properties getGlobalProperties() {
+	// return globalProperties;
+	// }
 
 	public static Properties getLaunchProperties() {
 		return launchProperties;

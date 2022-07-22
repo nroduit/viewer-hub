@@ -3,7 +3,6 @@ version: '3.7'
 services:
 
   weasis-manager-db:
-#    TODO: image hug de postgres 14?
     image: repo-docker.hcuge.ch:9082/postgres:14.4-alpine
     environment:
       POSTGRES_DB: weasis-manager
@@ -11,3 +10,12 @@ services:
       POSTGRES_PASSWORD: weasis-manager
     ports:
       - "45101:5432"
+
+  weasis-manager-db-to-delete:
+    image: repo-docker.hcuge.ch:9082/postgres:13.4-alpine
+    environment:
+      POSTGRES_DB: weasis
+      POSTGRES_USER: weasis
+      POSTGRES_PASSWORD: weasis
+    ports:
+      - "45102:5432"

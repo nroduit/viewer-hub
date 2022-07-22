@@ -112,7 +112,6 @@ class LaunchPreferenceControllerTest {
 				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any())).thenReturn(launches);
 
 		// Call service and test results
-		// TODO to test before contains string
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").queryParam("host",
 		// "pc-13850").build())

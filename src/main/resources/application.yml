@@ -1,22 +1,26 @@
 # - Info
 info:
-  component: Weasis Manager
+  component: weasis-manager
   app:
-    name: Weasis Manager
+    name: weasis-manager
     description: Weasis Manager
   environment: ${ENVIRONMENT}
 
 # - Spring
 spring:
   application:
-    name: Weasis Manager
+    name: weasis-manager
   profiles:
 #    TODO: to remove
     active: without_bus
   datasource:
+    url: 'jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:45101}/${DB_NAME:weasis-manager}'
+    username: ${DB_USER:weasis-manager}
+    password: ${DB_PASSWORD:weasis-manager}
     driver-class-name: org.postgresql.Driver
     hikari:
-      pool-name: WeasisConfigPool
+      pool-name: WeasisManagerPool
+      idle-timeout: 300000
 #      TODO: configure hikari: set other values than default ?
   liquibase:
     enabled: true
@@ -42,3 +46,13 @@ eureka:
     register-with-eureka: true
     service-url:
       defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}
+
+# - Server Url
+weasis-manager:
+  server:
+    url: ${BACKEND_URI:http://localhost:8081}
+
+# - Context
+server:
+  servlet:
+    contextPath: /weasisconfig

@@ -39,8 +39,8 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.formLogin().disable().csrf().ignoringAntMatchers("/", LOGIN_URL).and().authorizeRequests().anyRequest()
-				.permitAll().and().formLogin().disable().httpBasic().disable();
+		http.csrf().ignoringAntMatchers("/", LOGIN_URL).and().authorizeRequests().anyRequest()
+				.permitAll()/* .and().formLogin().disable() *//* .httpBasic().disable() */;
 	}
 
 	@Override
@@ -52,9 +52,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 				// web application manifest
 				"/manifest.webmanifest", "/sw.js", "/offline.html", "/sw-runtime-resources-precache.js",
 				// icons and images
-				"/icons/logo**",
-				// TODO: mettre image / logo
-				"/img/karnak.png");
+				"/icons/logo**", "/logo/weasis.svg");
 	}
 
 	// @Bean

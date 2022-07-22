@@ -32,6 +32,9 @@ public class EndPoint {
 	// Target
 	public static final String TARGET_PATH = PREFIX_PATH + "/target";
 
+	// Statistics
+	public static final String STATISTIC_PATH = PREFIX_PATH + "/statistic";
+
 	// Spring doc
 	public static final String SPRING_DOC_PATH = "/swagger-ui/index.html?url=/weasisconfig/v3/api-docs";
 
