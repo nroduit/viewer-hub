@@ -56,7 +56,7 @@ spring:
   application:
     name: weasis-manager
     version: '@project.version@'
-  profiles:
+#  profiles:
 #    TODO: to remove
 #    active: without_bus
   datasource:
