@@ -101,5 +101,6 @@ weasis-manager:
 
 # - Context
 server:
+  port: 8081
   servlet:
     contextPath: /weasisconfig
