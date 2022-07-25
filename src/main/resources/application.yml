@@ -10,6 +10,7 @@ info:
 spring:
   application:
     name: weasis-manager
+    version: '@project.version@'
   profiles:
 #    TODO: to remove
 #    active: without_bus
