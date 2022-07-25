@@ -1,0 +1,42 @@
+package org.weasis.manager.back.util;
+
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.StringWriter;
+import java.io.Writer;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.OutputKeys;
+import javax.xml.transform.Transformer;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.TransformerFactory;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
+import org.w3c.dom.Document;
+import org.xml.sax.SAXException;
+
+public class XmlUtil {
+
+	public static String prettyPrint(String xmlText) {
+		try {
+			DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+			factory.setValidating(false);
+			DocumentBuilder builder = factory.newDocumentBuilder();
+
+			Document document = builder.parse(new ByteArrayInputStream(xmlText.getBytes()));
+
+			Transformer transformer = TransformerFactory.newInstance().newTransformer();
+			transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+			transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "4");
+			Writer out = new StringWriter();
+			transformer.transform(new DOMSource(document), new StreamResult(out));
+
+			return out.toString();
+		}
+		catch (ParserConfigurationException | IOException | SAXException | TransformerException e) {
+			return xmlText;
+		}
+	}
+
+}

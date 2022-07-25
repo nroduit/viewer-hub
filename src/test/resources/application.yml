@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: weasis-manager
+  cloud:
+    config:
+      enabled: false
+  profiles:
+    active: without_bus
+  liquibase:
+    enabled: false
