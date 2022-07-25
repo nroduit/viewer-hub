@@ -4,7 +4,7 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <!--  TODO: remove pom parent and  declare explicit dependencies/repositories -->
+  <!--  TODO: for open source version: remove pom parent and  declare explicit dependencies/repositories -->
   <!-- + jacoco like karnak for open source version -->
   <!-- Pom Parent -->
   <parent>
@@ -241,29 +241,29 @@
   <build>
     <defaultGoal>spring-boot:run</defaultGoal>
     <plugins>
-<!--      <plugin>-->
-<!--        <groupId>org.apache.maven.plugins</groupId>-->
-<!--        <artifactId>maven-enforcer-plugin</artifactId>-->
-<!--        <version>3.0.0-M3</version>-->
-<!--        <executions>-->
-<!--          <execution>-->
-<!--            <id>min-requirement</id>-->
-<!--            <goals>-->
-<!--              <goal>enforce</goal>-->
-<!--            </goals>-->
-<!--            <configuration>-->
-<!--              <rules>-->
-<!--                <requireMavenVersion>-->
-<!--                  <version>${enforcer.maven-version}</version>-->
-<!--                </requireMavenVersion>-->
-<!--                <requireJavaVersion>-->
-<!--                  <version>${enforcer.jdk-version}</version>-->
-<!--                </requireJavaVersion>-->
-<!--              </rules>-->
-<!--            </configuration>-->
-<!--          </execution>-->
-<!--        </executions>-->
-<!--      </plugin>-->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-enforcer-plugin</artifactId>
+        <version>3.0.0-M3</version>
+        <executions>
+          <execution>
+            <id>min-requirement</id>
+            <goals>
+              <goal>enforce</goal>
+            </goals>
+            <configuration>
+              <rules>
+                <requireMavenVersion>
+                  <version>${enforcer.maven-version}</version>
+                </requireMavenVersion>
+                <requireJavaVersion>
+                  <version>${enforcer.jdk-version}</version>
+                </requireJavaVersion>
+              </rules>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
       <plugin>
         <artifactId>vaadin-maven-plugin</artifactId>
         <executions>
