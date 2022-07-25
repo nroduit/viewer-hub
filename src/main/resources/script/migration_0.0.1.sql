@@ -50,8 +50,8 @@ ALTER TABLE preference RENAME COLUMN wea_pref_d_creation_date TO creation_date;
 ALTER TABLE preference RENAME COLUMN wea_pref_d_update_date TO update_date;
 ALTER INDEX hug_weasis_pref_pkey RENAME TO preference_pkey;
 DROP INDEX pref_users;
-INSERT INTO target (name, id, type) SELECT DISTINCT(UPPER(wea_pref_c_user)), NEXTVAL('hibernate_sequence') , 'USER'  FROM preference WHERE target_id IS NULL AND length(wea_pref_c_user) <= 4 ON CONFLICT DO NOTHING
-INSERT INTO target (name, id, type) SELECT DISTINCT(UPPER(wea_pref_c_user)), NEXTVAL('hibernate_sequence') , 'HOST'  FROM preference WHERE target_id IS NULL AND length(wea_pref_c_user) > 4 ON CONFLICT DO NOTHING
+INSERT INTO target (name, id, type) SELECT DISTINCT(UPPER(wea_pref_c_user)), NEXTVAL('hibernate_sequence') , 'USER'  FROM preference WHERE target_id IS NULL AND length(wea_pref_c_user) <= 4 ON CONFLICT DO NOTHING;
+INSERT INTO target (name, id, type) SELECT DISTINCT(UPPER(wea_pref_c_user)), NEXTVAL('hibernate_sequence') , 'HOST'  FROM preference WHERE target_id IS NULL AND length(wea_pref_c_user) > 4 ON CONFLICT DO NOTHING;
 UPDATE preference pref SET target_id=(SELECT tar.id FROM target tar where tar.name=UPPER(pref.wea_pref_c_user)) where 1=1;
 ALTER TABLE preference DROP COLUMN wea_pref_c_user;
 CREATE INDEX preference_target_id_index on preference(target_id);
