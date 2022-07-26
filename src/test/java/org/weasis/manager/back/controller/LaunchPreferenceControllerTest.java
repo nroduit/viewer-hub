@@ -717,8 +717,7 @@ class LaunchPreferenceControllerTest {
 								+ "       \"prefered\": {\n" + "           \"name\":\"name prefered 2\"\n"
 								+ "       },\n" + "       \"target\": {\n" + "           \"name\":\"name target 2\"\n"
 								+ "       }\n" + "   }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string("deleted"));
+				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
