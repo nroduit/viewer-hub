@@ -1,6 +1,8 @@
 package org.weasis.manager.back.controller;
 
 import static org.hamcrest.Matchers.containsString;
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
 
 import java.util.Arrays;
 import java.util.Collections;
@@ -22,6 +24,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.LaunchPreferredEntity;
@@ -512,9 +515,7 @@ class LaunchPreferenceControllerTest {
 				"LaunchValueSecond");
 
 		// Mock service
-		Mockito.when(
-				launchPreferenceService.checkParametersLaunches(Mockito.anyList(), Mockito.any(), Mockito.anyString()))
-				.thenReturn(null);
+		doNothing().when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(), Mockito.anyString());
 		Mockito.when(launchPreferenceService.createLaunches(Mockito.anyList()))
 				.thenReturn(Arrays.asList(launchEntityFirst, launchEntitySecond));
 
@@ -581,11 +582,8 @@ class LaunchPreferenceControllerTest {
 	void shouldCreateLaunchPreferenceCaseError() throws Exception {
 
 		// Mock service
-		Mockito.when(
-				launchPreferenceService.checkParametersLaunches(Mockito.anyList(), Mockito.any(), Mockito.anyString()))
-				.thenReturn(
-						ResponseEntity.badRequest().body(new ErrorMessage("Launches not created: wrong parameters")));
-
+		doThrow(ParameterException.class)
+				.when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(),Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").build())
@@ -631,8 +629,7 @@ class LaunchPreferenceControllerTest {
 						+ "        },\n" + "        \"prefered\": {\n" + "            \"name\":\"PreferedNameSecond\"\n"
 						+ "        },\n" + "        \"target\": {\n" + "            \"name\":\"TargetNameSecond\"\n"
 						+ "        },\n" + "        \"value\":\"LaunchValueSecond\" \n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Launches not created: wrong parameters\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -644,8 +641,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteLaunchCaseWrongInput() throws Exception {
 		// Mock service
-		Mockito.when(launchPreferenceService.checkParametersDeleteLaunches(Mockito.any(), Mockito.any())).thenReturn(
-				ResponseEntity.badRequest().body(new ErrorMessage("Launches not deleted: wrong parameters")));
+		doThrow(ParameterException.class)
+				.when(launchPreferenceService).checkParametersDeleteLaunches(Mockito.anyList());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -662,8 +659,7 @@ class LaunchPreferenceControllerTest {
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch")
 						.contentType(MediaType.APPLICATION_JSON_VALUE).content("[\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Launches not deleted: wrong parameters\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -675,8 +671,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteLaunchCaseNoError() throws Exception {
 		// Mock service
-		Mockito.when(launchPreferenceService.checkParametersDeleteLaunches(Mockito.any(), Mockito.any()))
-				.thenReturn(null);
+		doNothing().when(launchPreferenceService).checkParametersDeleteLaunches(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())

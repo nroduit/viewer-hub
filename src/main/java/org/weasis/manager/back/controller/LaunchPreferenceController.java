@@ -473,27 +473,26 @@ public class LaunchPreferenceController {
 	 */
 	@PostMapping(value = "/launch", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> createLaunchPreference(@RequestBody List<LaunchEntity> launches) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> createLaunchPreference", null, null, launches.toString());
+	public ResponseEntity<List<LaunchEntity>> createLaunchPreference(@RequestBody List<LaunchEntity> launches) {
+		LOGGER.debug("LaunchPreferenceController -> createLaunchPreference");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = launchPreferenceService.checkParametersLaunches(launches, tStart, "created");
+		launchPreferenceService.checkParametersLaunches(launches, "created");
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// save in database
-				response = ResponseEntity.ok().body(launchPreferenceService.createLaunches(launches));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-						new ErrorMessage("Creation of launches not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		return ResponseEntity.ok().body(launchPreferenceService.createLaunches(launches));
+//			try {
+//				// save in database
+//				ResponseEntity response =
+//
+//			}
+//			catch (Exception e) {
+//				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+//						new ErrorMessage("Creation of launches not done: Internal server error => " + e.getMessage()));
+//
+//			}
+//
+//		return response;
 	}
 
 	@Operation(summary = "Create launch configs", description = SpringDocUtil.descriptionCreateLaunchConfig,
@@ -650,28 +649,14 @@ public class LaunchPreferenceController {
 	 */
 	@DeleteMapping(value = "/launch", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteLaunches(@RequestBody List<LaunchEntity> launches) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> deleteLaunches", null, null, launches.toString());
+	public ResponseEntity<String> deleteLaunches(@RequestBody List<LaunchEntity> launches) {
+		LOGGER.debug("LaunchPreferenceController -> deleteLaunches");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = launchPreferenceService.checkParametersDeleteLaunches(launches, tStart);
+		launchPreferenceService.checkParametersDeleteLaunches(launches);
 
-		// If no error in the inputs
-		if (response == null) {
-			try {
-				// delete launches in database
-				launchPreferenceService.deleteLaunches(launches);
-				response = ResponseEntity.ok().body(RESULT_DELETED);
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Delete launches not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		// If no error in the inputs:  delete launches in database
+		return ResponseEntity.ok().body(launchPreferenceService.deleteLaunches(launches));
 	}
 
 	@Operation(summary = "Delete a launch config", description = SpringDocUtil.descriptionDeleteLaunchConfig,

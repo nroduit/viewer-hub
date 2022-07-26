@@ -1,0 +1,57 @@
+/*
+ * Copyright 2014-2021 the original author or authors.
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *     http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package org.weasis.manager.back.controller.exception;
+
+import java.sql.SQLException;
+import javax.validation.ConstraintViolationException;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.http.server.reactive.ServerHttpRequest;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.ResponseStatus;
+
+/**
+ * Handle exception behaviours
+ */
+@ControllerAdvice
+@Slf4j
+public class ExceptionControllerAdvice {
+
+	@ExceptionHandler({ NotFoundException.class })
+	@ResponseStatus(HttpStatus.NOT_FOUND)
+	public ResponseEntity<String> notFound(Throwable ex) {
+		log.error("Not found:{}", ex.getMessage());
+		return ResponseEntity.notFound().build();
+	}
+
+	@ExceptionHandler({ ConstraintViolationException.class, ParameterException.class })
+	@ResponseStatus(HttpStatus.BAD_REQUEST)
+	public ResponseEntity<String> badRequest(Throwable ex) {
+		log.error("Bad request:{}", ex.getMessage());
+		return ResponseEntity.badRequest().build();
+	}
+
+	@ExceptionHandler({ TechnicalException.class, SQLException.class })
+	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+	public ResponseEntity<String> technicalIssue(ServerHttpRequest request, Throwable ex) {
+		log.error("Technical issue:{}", ex.getMessage());
+		return ResponseEntity.internalServerError().build();
+	}
+
+}
