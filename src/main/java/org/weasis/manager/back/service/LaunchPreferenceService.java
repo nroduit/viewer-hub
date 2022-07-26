@@ -155,10 +155,9 @@ public interface LaunchPreferenceService {
 	 * deserialization - Check all names filled - Check config exists - Check prefered
 	 * exists - Check target exists
 	 * @param launches Launches to check
-	 * @param tStart Logger time
 	 * @return if errors return response error message, null otherwise
 	 */
-	ResponseEntity<Object> checkParametersLaunches(List<LaunchEntity> launches, Instant tStart, String message);
+	void checkParametersLaunches(List<LaunchEntity> launches, String message);
 
 	/**
 	 * Create launches in database from Jackson deserialization inputs
@@ -170,10 +169,9 @@ public interface LaunchPreferenceService {
 	/**
 	 * Check potential errors in the input of the request for delete launches
 	 * @param launches Launches to check
-	 * @param tStart Logger time
 	 * @return if errors return response error message, null otherwise
 	 */
-	ResponseEntity<Object> checkParametersDeleteLaunches(List<LaunchEntity> launches, Instant tStart);
+	void checkParametersDeleteLaunches(List<LaunchEntity> launches);
 
 	/**
 	 * Delete launches

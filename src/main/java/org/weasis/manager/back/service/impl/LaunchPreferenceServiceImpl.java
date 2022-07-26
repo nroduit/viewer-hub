@@ -22,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
@@ -515,46 +516,37 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParametersLaunches(List<LaunchEntity> launches, Instant tStart, String message) {
-		ResponseEntity<Object> response = null;
-
+	public void checkParametersLaunches(List<LaunchEntity> launches, String message) {
 		if (launches.isEmpty() || launches.stream()
 				.anyMatch(l -> l.getAssociatedConfig() == null || l.getAssociatedConfig().getName() == null
 						|| l.getAssociatedPreferred() == null || l.getAssociatedPreferred().getName() == null
 						|| l.getAssociatedTarget() == null || l.getAssociatedTarget().getName() == null)) {
 			// case there is an error in the request body or empty lists
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage(String.format("Launches not %s: wrong parameters", message)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Launches not %s: wrong parameters".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !launchConfigRepository.existsByName(l.getAssociatedConfig().getName()))) {
 			// case config name does not exist in database
-			response = ResponseEntity.badRequest().body(
-					new ErrorMessage(String.format("Launches not %s: one of the config does not exist", message)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException(
+					"Launches not %s: one of the config does not exist".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !launchPreferredRepository.existsByName(l.getAssociatedPreferred().getName()))) {
 			// case prefered name does not exist in database
-			response = ResponseEntity.badRequest().body(
-					new ErrorMessage(String.format("Launches not %s: one of the prefered does not exist", message)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException(
+					"Launches not %s: one of the prefered does not exist".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !targetRepository.existsByNameIgnoreCase(l.getAssociatedTarget().getName()))) {
 			// case target name does not exist in database
-			response = ResponseEntity.badRequest().body(
-					new ErrorMessage(String.format("Launches not %s: one of the target does not exist", message)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException(
+					"Launches not %s: one of the target does not exist".formatted(message));
 		}
-		return response;
 	}
 
 	@Override
 	public List<LaunchEntity> createLaunches(List<LaunchEntity> launches) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> createLaunches");
+		LOGGER.debug("LaunchPreferenceService -> createLaunches");
 
 		// Retrieve the entities config/prefered/target
 		List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository.findByNameIn(
@@ -574,38 +566,28 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		fillAssociatedEntitiesLaunches(targetEntities, launchPreferedEntities, launchConfigEntities,
 				launchEntitiesCreated);
 
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-
 		return launchEntitiesCreated;
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParametersDeleteLaunches(List<LaunchEntity> launches, Instant tStart) {
+	public void checkParametersDeleteLaunches(List<LaunchEntity> launches) {
 		// Check no issues in inputs
-		ResponseEntity<Object> response = checkParametersLaunches(launches, tStart, "deleted");
+		checkParametersLaunches(launches, "deleted");
 
-		if (response == null) {
-			// Retrieve the entities config/prefered/target
-			List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository.findByNameIn(
-					launches.stream().map(l -> l.getAssociatedConfig().getName()).collect(Collectors.toList()));
-			List<LaunchPreferredEntity> launchPreferedEntities = launchPreferredRepository.findByNameIn(
-					launches.stream().map(l -> l.getAssociatedPreferred().getName()).collect(Collectors.toList()));
-			List<TargetEntity> targetEntities = targetRepository.findByNameIn(
-					launches.stream().map(l -> l.getAssociatedTarget().getName()).collect(Collectors.toList()));
-
-			// Fill the primary key ids
-			fillLaunchIdsFromAssociatedNames(targetEntities, launchPreferedEntities, launchConfigEntities, launches);
-
-			// Check that all launches exist
-			if (!launches.stream().allMatch(l -> launchRepository.existsById(l.getLaunchEntityPK()))) {
-				// Case one of the launch does not exist
-				response = ResponseEntity.badRequest()
-						.body(new ErrorMessage("Launches not deleted: one of the launch does not exist"));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-			}
+		// Retrieve the entities config/prefered/target
+		List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository.findByNameIn(
+				launches.stream().map(l -> l.getAssociatedConfig().getName()).collect(Collectors.toList()));
+		List<LaunchPreferredEntity> launchPreferedEntities = launchPreferredRepository.findByNameIn(
+				launches.stream().map(l -> l.getAssociatedPreferred().getName()).collect(Collectors.toList()));
+		List<TargetEntity> targetEntities = targetRepository.findByNameIn(
+				launches.stream().map(l -> l.getAssociatedTarget().getName()).collect(Collectors.toList()));
+		// Fill the primary key ids
+		fillLaunchIdsFromAssociatedNames(targetEntities, launchPreferedEntities, launchConfigEntities, launches);
+		// Check that all launches exist
+		if (!launches.stream().allMatch(l -> launchRepository.existsById(l.getLaunchEntityPK()))) {
+			// Case one of the launch does not exist
+			throw new ParameterException("Launches not deleted: one of the launch does not exist");
 		}
-
-		return response;
 	}
 
 	@Override
