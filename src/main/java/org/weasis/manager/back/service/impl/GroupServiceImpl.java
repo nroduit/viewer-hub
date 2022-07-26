@@ -33,11 +33,6 @@ public class GroupServiceImpl implements GroupService {
 		this.groupRepository = groupRepository;
 	}
 
-	/**
-	 * Returns the list of group entities for a member in parameter
-	 * @param member Target member
-	 * @return the list of group entities for a group in parameter
-	 */
 	@Override
 	public List<GroupEntity> retrieveGroupsByMember(TargetEntity member) {
 		Instant tStart = Instant.now();
@@ -51,11 +46,6 @@ public class GroupServiceImpl implements GroupService {
 		return results;
 	}
 
-	/**
-	 * Returns the list of group entities for a group in parameter
-	 * @param group Group to look for
-	 * @return the list of group entities for a group in parameter
-	 */
 	@Override
 	public List<GroupEntity> retrieveGroupsByGroup(TargetEntity group) {
 		Instant tStart = Instant.now();
@@ -69,12 +59,6 @@ public class GroupServiceImpl implements GroupService {
 		return results;
 	}
 
-	/**
-	 * Associate a list of targets to a group
-	 * @param groupEntity Group entity
-	 * @param targetEntities Targets entities
-	 * @return List of groups created
-	 */
 	@Override
 	public List<GroupEntity> createGroupAssociation(TargetEntity groupEntity, List<TargetEntity> targetEntities) {
 		Instant tStart = Instant.now();
@@ -91,12 +75,6 @@ public class GroupServiceImpl implements GroupService {
 		return groupsSaved;
 	}
 
-	/**
-	 * Create a group entity
-	 * @param group Target group
-	 * @param target Target member
-	 * @return Group created
-	 */
 	@Override
 	public GroupEntity createGroup(TargetEntity group, TargetEntity target) {
 		GroupEntity groupEntity = new GroupEntity();
@@ -107,11 +85,6 @@ public class GroupServiceImpl implements GroupService {
 		return groupEntity;
 	}
 
-	/**
-	 * Delete all the group association where the target group in parameter is the group
-	 * of the association
-	 * @param group Group to look for
-	 */
 	@Override
 	public void deleteGroupAssociation(TargetEntity group) {
 		Instant tStart = Instant.now();
@@ -126,11 +99,6 @@ public class GroupServiceImpl implements GroupService {
 		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
-	/**
-	 * Delete all the group association where the target member in parameter is the member
-	 * of the association
-	 * @param member Member to look for
-	 */
 	@Override
 	public void deleteMemberAssociation(TargetEntity member) {
 		Instant tStart = Instant.now();
@@ -146,11 +114,6 @@ public class GroupServiceImpl implements GroupService {
 
 	}
 
-	/**
-	 * Delete members of the group in parameters
-	 * @param group Group
-	 * @param members Members to delete
-	 */
 	@Override
 	public void deleteMembers(TargetEntity group, List<TargetEntity> members) {
 		Instant tStart = Instant.now();
@@ -165,11 +128,6 @@ public class GroupServiceImpl implements GroupService {
 		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
-	/**
-	 * Delete groups where the member in parameter belongs to
-	 * @param member Member
-	 * @param groups Groups to delete
-	 */
 	@Override
 	public void deleteGroups(TargetEntity member, List<TargetEntity> groups) {
 		Instant tStart = Instant.now();
