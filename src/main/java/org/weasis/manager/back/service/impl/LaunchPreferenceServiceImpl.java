@@ -527,20 +527,17 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		else if (launches.stream()
 				.anyMatch(l -> !launchConfigRepository.existsByName(l.getAssociatedConfig().getName()))) {
 			// case config name does not exist in database
-			throw new ParameterException(
-					"Launches not %s: one of the config does not exist".formatted(message));
+			throw new ParameterException("Launches not %s: one of the config does not exist".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !launchPreferredRepository.existsByName(l.getAssociatedPreferred().getName()))) {
 			// case prefered name does not exist in database
-			throw new ParameterException(
-					"Launches not %s: one of the prefered does not exist".formatted(message));
+			throw new ParameterException("Launches not %s: one of the prefered does not exist".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !targetRepository.existsByNameIgnoreCase(l.getAssociatedTarget().getName()))) {
 			// case target name does not exist in database
-			throw new ParameterException(
-					"Launches not %s: one of the target does not exist".formatted(message));
+			throw new ParameterException("Launches not %s: one of the target does not exist".formatted(message));
 		}
 	}
 

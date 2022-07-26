@@ -582,8 +582,8 @@ class LaunchPreferenceControllerTest {
 	void shouldCreateLaunchPreferenceCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class)
-				.when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(),Mockito.anyString());
+		doThrow(ParameterException.class).when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(),
+				Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").build())
@@ -641,8 +641,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteLaunchCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class)
-				.when(launchPreferenceService).checkParametersDeleteLaunches(Mockito.anyList());
+		doThrow(ParameterException.class).when(launchPreferenceService)
+				.checkParametersDeleteLaunches(Mockito.anyList());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())

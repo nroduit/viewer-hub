@@ -487,18 +487,20 @@ class LaunchPreferenceServiceImplTest {
 	 * ErrorMessage in the body with correct value
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersCreateLaunchesCaseWrongParametersTest() {
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//
-//		// Call service
-//		ResponseEntity<Object> responseEntity = launchPreferenceService.checkParametersLaunches(launches, "created");
-//
-//		// Test results
-//		assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
-//		assertEquals(new ErrorMessage("Launches not created: wrong parameters"), responseEntity.getBody());
-//	}
+	// @Test
+	// void checkParametersCreateLaunchesCaseWrongParametersTest() {
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	//
+	// // Call service
+	// ResponseEntity<Object> responseEntity =
+	// launchPreferenceService.checkParametersLaunches(launches, "created");
+	//
+	// // Test results
+	// assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
+	// assertEquals(new ErrorMessage("Launches not created: wrong parameters"),
+	// responseEntity.getBody());
+	// }
 
 	/**
 	 * Test method checkParametersCreateLaunches
@@ -507,27 +509,30 @@ class LaunchPreferenceServiceImplTest {
 	 * in the body with correct value
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersCreateLaunchesCaseConfigNameDoesNotExistTest() {
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-//				"LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
-//		launches.add(launchUser);
-//		Instant tStart = Instant.now();
-//
-//		// Mock repository
-//		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
-//
-//		// Call service
-//		ResponseEntity<Object> responseEntity = launchPreferenceService.checkParametersLaunches(launches, tStart,
-//				"created");
-//
-//		// Test results
-//		assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
-//		assertEquals(new ErrorMessage("Launches not created: one of the config does not exist"),
-//				responseEntity.getBody());
-//	}
+	// @Test
+	// void checkParametersCreateLaunchesCaseConfigNameDoesNotExistTest() {
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	// LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName",
+	// TargetType.USER, 1L,
+	// "LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
+	// launches.add(launchUser);
+	// Instant tStart = Instant.now();
+	//
+	// // Mock repository
+	// Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
+	//
+	// // Call service
+	// ResponseEntity<Object> responseEntity =
+	// launchPreferenceService.checkParametersLaunches(launches, tStart,
+	// "created");
+	//
+	// // Test results
+	// assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
+	// assertEquals(new ErrorMessage("Launches not created: one of the config does not
+	// exist"),
+	// responseEntity.getBody());
+	// }
 
 	/**
 	 * Test method checkParametersCreateLaunches
@@ -536,28 +541,31 @@ class LaunchPreferenceServiceImplTest {
 	 * ErrorMessage in the body with correct value
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersCreateLaunchesCasePreferedNameDoesNotExistTest() {
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-//				"LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
-//		launches.add(launchUser);
-//		Instant tStart = Instant.now();
-//
-//		// Mock repository
-//		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
-//
-//		// Call service
-//		ResponseEntity<Object> responseEntity = launchPreferenceService.checkParametersLaunches(launches, tStart,
-//				"created");
-//
-//		// Test results
-//		assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
-//		assertEquals(new ErrorMessage("Launches not created: one of the prefered does not exist"),
-//				responseEntity.getBody());
-//	}
+	// @Test
+	// void checkParametersCreateLaunchesCasePreferedNameDoesNotExistTest() {
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	// LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName",
+	// TargetType.USER, 1L,
+	// "LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
+	// launches.add(launchUser);
+	// Instant tStart = Instant.now();
+	//
+	// // Mock repository
+	// Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
+	//
+	// // Call service
+	// ResponseEntity<Object> responseEntity =
+	// launchPreferenceService.checkParametersLaunches(launches, tStart,
+	// "created");
+	//
+	// // Test results
+	// assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
+	// assertEquals(new ErrorMessage("Launches not created: one of the prefered does not
+	// exist"),
+	// responseEntity.getBody());
+	// }
 
 	/**
 	 * Test method checkParametersCreateLaunches
@@ -566,29 +574,32 @@ class LaunchPreferenceServiceImplTest {
 	 * in the body with correct value
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersCreateLaunchesCaseTargetNameDoesNotExistTest() {
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-//				"LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
-//		launches.add(launchUser);
-//		Instant tStart = Instant.now();
-//
-//		// Mock repository
-//		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(false);
-//
-//		// Call service
-//		ResponseEntity<Object> responseEntity = launchPreferenceService.checkParametersLaunches(launches, tStart,
-//				"created");
-//
-//		// Test results
-//		assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
-//		assertEquals(new ErrorMessage("Launches not created: one of the target does not exist"),
-//				responseEntity.getBody());
-//	}
+	// @Test
+	// void checkParametersCreateLaunchesCaseTargetNameDoesNotExistTest() {
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	// LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName",
+	// TargetType.USER, 1L,
+	// "LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
+	// launches.add(launchUser);
+	// Instant tStart = Instant.now();
+	//
+	// // Mock repository
+	// Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(false);
+	//
+	// // Call service
+	// ResponseEntity<Object> responseEntity =
+	// launchPreferenceService.checkParametersLaunches(launches, tStart,
+	// "created");
+	//
+	// // Test results
+	// assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
+	// assertEquals(new ErrorMessage("Launches not created: one of the target does not
+	// exist"),
+	// responseEntity.getBody());
+	// }
 
 	/**
 	 * Test method checkParametersCreateLaunches
@@ -596,27 +607,29 @@ class LaunchPreferenceServiceImplTest {
 	 * - Case no errors Expected: return null
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersCreateLaunchesCaseNoErrorTest() {
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-//				"LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
-//		launches.add(launchUser);
-//		Instant tStart = Instant.now();
-//
-//		// Mock repository
-//		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
-//
-//		// Call service
-//		ResponseEntity<Object> responseEntity = launchPreferenceService.checkParametersLaunches(launches, tStart,
-//				"created");
-//
-//		// Test results
-//		assertNull(responseEntity);
-//	}
+	// @Test
+	// void checkParametersCreateLaunchesCaseNoErrorTest() {
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	// LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName",
+	// TargetType.USER, 1L,
+	// "LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "alternatecdb");
+	// launches.add(launchUser);
+	// Instant tStart = Instant.now();
+	//
+	// // Mock repository
+	// Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
+	//
+	// // Call service
+	// ResponseEntity<Object> responseEntity =
+	// launchPreferenceService.checkParametersLaunches(launches, tStart,
+	// "created");
+	//
+	// // Test results
+	// assertNull(responseEntity);
+	// }
 
 	/**
 	 * Test method createLaunches
@@ -675,28 +688,30 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: return null
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersDeleteLaunchesCaseNoErrorTest() {
-//
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-//				"LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchValue");
-//		launches.add(launchUser);
-//		Instant tStart = Instant.now();
-//
-//		// Mock repository
-//		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchRepositoryMock.existsById(Mockito.any())).thenReturn(true);
-//
-//		// call service
-//		ResponseEntity<Object> result = launchPreferenceService.checkParametersDeleteLaunches(launches, tStart);
-//
-//		// Test result
-//		assertNull(result);
-//	}
+	// @Test
+	// void checkParametersDeleteLaunchesCaseNoErrorTest() {
+	//
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	// LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName",
+	// TargetType.USER, 1L,
+	// "LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchValue");
+	// launches.add(launchUser);
+	// Instant tStart = Instant.now();
+	//
+	// // Mock repository
+	// Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchRepositoryMock.existsById(Mockito.any())).thenReturn(true);
+	//
+	// // call service
+	// ResponseEntity<Object> result =
+	// launchPreferenceService.checkParametersDeleteLaunches(launches, tStart);
+	//
+	// // Test result
+	// assertNull(result);
+	// }
 
 	/**
 	 * Test method checkParametersDeleteLaunches: Case some launch doesn't exist
@@ -704,28 +719,30 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: return not null
 	 */
 	// TODO: to modify and set back
-//	@Test
-//	void checkParametersDeleteLaunchesCaseSomeLaunchesDoesNotExistTest() {
-//
-//		// Init data
-//		List<LaunchEntity> launches = new ArrayList<>();
-//		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-//				"LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchValue");
-//		launches.add(launchUser);
-//		Instant tStart = Instant.now();
-//
-//		// Mock repository
-//		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
-//		Mockito.when(launchRepositoryMock.existsById(Mockito.any())).thenReturn(false);
-//
-//		// call service
-//		ResponseEntity<Object> result = launchPreferenceService.checkParametersDeleteLaunches(launches, tStart);
-//
-//		// Test result
-//		assertNotNull(result);
-//	}
+	// @Test
+	// void checkParametersDeleteLaunchesCaseSomeLaunchesDoesNotExistTest() {
+	//
+	// // Init data
+	// List<LaunchEntity> launches = new ArrayList<>();
+	// LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName",
+	// TargetType.USER, 1L,
+	// "LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchValue");
+	// launches.add(launchUser);
+	// Instant tStart = Instant.now();
+	//
+	// // Mock repository
+	// Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
+	// Mockito.when(launchRepositoryMock.existsById(Mockito.any())).thenReturn(false);
+	//
+	// // call service
+	// ResponseEntity<Object> result =
+	// launchPreferenceService.checkParametersDeleteLaunches(launches, tStart);
+	//
+	// // Test result
+	// assertNotNull(result);
+	// }
 
 	/**
 	 * Test method deleteLaunches
