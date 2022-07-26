@@ -5,51 +5,6 @@ info:
     name: weasis-manager
     description: Weasis Manager
   environment: ${ENVIRONMENT}
-  tags:
-    eureka.datacenter: ${eureka.datacenter}
-    eureka.instance-id: ${eureka.instance.instance-id}
-management:
-  endpoint:
-    health:
-      show-details: always
-    # https://github.com/spring-projects/spring-boot/issues/20509
-    env:
-      post.enabled: true
-    #issue with spring cloud Hoxton.SR10 and sup
-    restart:
-      enabled: false
-    pause:
-      enabled: false
-    shutdown:
-      enabled: false
-  endpoints:
-    web:
-      exposure:
-        include: "*"
-    enabled-by-default: true
-  health:
-    config:
-      enabled: false
-  server:
-    port: ${SERVER_MANAGEMENT_PORT:18089}
-  info:
-    env:
-      enabled: true #disabled by default in springboot 2.6
-  metrics:
-    export:
-      prometheus:
-        enabled: true
-    distribution:
-      percentiles-histogram:
-        '[http.server.requests]': true
-      percentiles:
-        '[http.server.requests]': 0.5, 0.9, 0.95, 0.99, 0.999
-      slo:
-        '[http.server.requests]': 50ms, 150ms, 250ms, 400ms
-    tags:
-      application: ${spring.application.name}
-      instance: ${eureka.instance.instance-id}
-      team: ${application.team}
 
 # - Spring
 spring:
@@ -59,18 +14,6 @@ spring:
 #  profiles:
 #    TODO: to remove
 #    active: without_bus
-  datasource:
-    url: 'jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:45101}/${DB_NAME:weasis-manager}'
-    username: ${DB_USER:weasis-manager}
-    password: ${DB_PASSWORD:weasis-manager}
-    driver-class-name: org.postgresql.Driver
-    hikari:
-      pool-name: WeasisManagerPool
-      idle-timeout: 300000
-#      TODO: configure hikari: set other values than default ?
-  liquibase:
-    enabled: true
-    change-log: classpath:db/changelog/db.changelog-master.yaml
   cloud:
     config:
       discovery:
@@ -84,6 +27,26 @@ spring:
   main:
 #    web-application-type: reactive
     allow-bean-definition-overriding: true
+  datasource:
+    url: 'jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:45101}/${DB_NAME:weasis-manager}'
+    username: ${DB_USER:weasis-manager}
+    password: ${DB_PASSWORD:weasis-manager}
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: WeasisManagerPool
+      idle-timeout: 300000
+#      TODO: configure hikari: set other values than default ?
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+# - Eureka
+eureka:
+  client:
+    fetch-registry: true
+    register-with-eureka: true
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}
 
 # - Server Url
 weasis-manager:
@@ -92,6 +55,5 @@ weasis-manager:
 
 # - Context
 server:
-  port: 8081
   servlet:
     contextPath: /weasisconfig
