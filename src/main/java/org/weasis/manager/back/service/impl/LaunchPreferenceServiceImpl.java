@@ -120,7 +120,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		return launchPreferredEntity.getId();
 	}
 
-
 	@Override
 	public LaunchPreferencesData getLaunchPreferences(TargetEntity target, WeasisConfig selectedWeasisConfig)
 			throws SQLException {
@@ -292,7 +291,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 			// Targets
 			Optional<TargetEntity> target = targets.stream().filter(
-							targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
+					targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
 					.findAny();
 			if (!target.isPresent())
 				return true;
