@@ -34,16 +34,6 @@ public class ApplicationPreferenceUserServiceImpl implements ApplicationPreferen
 		this.preferenceRepository = preferenceRepository;
 	}
 
-	public void createUser() {
-		// TODO
-	}
-
-	// READ
-
-	/**
-	 * Returns the list of all Weasis Users
-	 * @return the list of all Weasis Users
-	 */
 	@Override
 	public List<TargetEntity> readAllUsers() throws SQLException {
 		Instant tStart = Instant.now();
@@ -56,14 +46,6 @@ public class ApplicationPreferenceUserServiceImpl implements ApplicationPreferen
 
 		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 		return distinctTargets;
-	}
-
-	public void updateUser() {
-		// TODO
-	}
-
-	public void deleteUser() {
-		// TODO
 	}
 
 }

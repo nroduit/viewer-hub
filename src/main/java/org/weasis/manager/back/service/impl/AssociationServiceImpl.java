@@ -49,12 +49,6 @@ public class AssociationServiceImpl implements AssociationService {
 		this.launchService = launchService;
 	}
 
-	/**
-	 * Retrieve the association models depending on the filters
-	 * @param associationModelFilter Filter
-	 * @param pageable Pageable
-	 * @return association models found
-	 */
 	@Override
 	public Page<AssociationModel> retrieveAssociationModels(AssociationModelFilter associationModelFilter,
 			Pageable pageable) {
@@ -68,6 +62,92 @@ public class AssociationServiceImpl implements AssociationService {
 					associationModel.setBelongToMemberOf(retrieveBelongToMemberOf(targetEntity));
 					return associationModel;
 				});
+	}
+
+	@Override
+	public boolean hasFilterInputBelongToMemberOf(AssociationModelFilter associationModelFilter) {
+		return associationModelFilter.getBelongToMemberOf() != null
+				&& !associationModelFilter.getBelongToMemberOf().trim().isEmpty()
+				&& associationModelFilter.getBelongToMemberOf().trim().length() > 2;
+	}
+
+	@Override
+	public int countAssociationModels(AssociationModelFilter associationModelFilter) {
+		return targetService.countTargetEntities(hasFilterInputBelongToMemberOf(associationModelFilter),
+				retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
+				associationModelFilter.getTargetType());
+	}
+
+	@Override
+	public List<TargetEntity> retrieveGroupsBelongsTo(TargetEntity targetEntity) {
+		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByMember(targetEntity).stream()
+				.map(g -> g.getGroupEntityPK().getGroupId()).collect(Collectors.toList()));
+	}
+
+	@Override
+	public void updateBelongToMemberOf(TargetEntity target, List<TargetEntity> modifiedBelongToMemberOf) {
+		List<TargetEntity> originalBelongToMemberOf = retrieveBelongToMemberOf(target);
+
+		if (originalBelongToMemberOf.size() > modifiedBelongToMemberOf.size()) {
+			// case remove target: find the target to delete
+			TargetEntity targetToRemoveAssociation = originalBelongToMemberOf.stream()
+					.filter(t -> !modifiedBelongToMemberOf.contains(t)).findFirst().orElse(null);
+			if (targetToRemoveAssociation != null) {
+				if (Objects.equals(targetToRemoveAssociation.getType(), TargetType.HOST)
+						|| Objects.equals(targetToRemoveAssociation.getType(), TargetType.USER)) {
+					groupService.deleteMembers(target, Collections.singletonList(targetToRemoveAssociation));
+				}
+				else {
+					groupService.deleteGroups(target, Collections.singletonList(targetToRemoveAssociation));
+				}
+			}
+		}
+		else {
+			// case add target: find the target to add
+			TargetEntity targetToAddAssociation = modifiedBelongToMemberOf.stream()
+					.filter(t -> !originalBelongToMemberOf.contains(t)).findFirst().orElse(null);
+			if (targetToAddAssociation != null) {
+				if (Objects.equals(targetToAddAssociation.getType(), TargetType.HOST)
+						|| Objects.equals(targetToAddAssociation.getType(), TargetType.USER)) {
+					groupService.createGroupAssociation(target, Collections.singletonList(targetToAddAssociation));
+				}
+				else {
+					groupService.createGroupAssociation(targetToAddAssociation, Collections.singletonList(target));
+				}
+			}
+		}
+	}
+
+	@Override
+	public List<TargetEntity> retrieveTargets() {
+		return targetService.retrieveTargets();
+	}
+
+	@Override
+	public boolean hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(String name) {
+		return targetService.countTargetsContainingName(name) < 100;
+	}
+
+	@Override
+	public boolean createTarget(TargetEntity targetToCreate) {
+		return !targetService.targetExistsByName(targetToCreate.getName())
+				&& !targetService.createTargets(Collections.singletonList(targetToCreate)).isEmpty();
+	}
+
+	@Override
+	public List<LaunchEntity> retrieveLaunches(TargetEntity targetEntity) {
+		// Retrieve launches/launch config/launch prefered corresponding to the target
+		List<LaunchEntity> launches = launchService.retrieveLaunchesById(targetEntity);
+		List<LaunchConfigEntity> launchConfigEntities = launchService.retrieveLaunchConfigsById(
+				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchConfigId()).collect(Collectors.toList()));
+		List<LaunchPreferredEntity> launchPreferedEntities = launchService.retrieveLaunchPreferedById(
+				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchPreferredId()).collect(Collectors.toList()));
+
+		// Fill the associated entities
+		launchService.fillAssociatedEntitiesLaunches(Collections.singletonList(targetEntity), launchPreferedEntities,
+				launchConfigEntities, launches);
+
+		return launches;
 	}
 
 	/**
@@ -105,31 +185,6 @@ public class AssociationServiceImpl implements AssociationService {
 	}
 
 	/**
-	 * Input in the filter of the column BelongToMember has been set. Start the search
-	 * filter on this column only if input has more than 2 characters
-	 * @param associationModelFilter Filter
-	 * @return true if the search filter should be activated
-	 */
-	@Override
-	public boolean hasFilterInputBelongToMemberOf(AssociationModelFilter associationModelFilter) {
-		return associationModelFilter.getBelongToMemberOf() != null
-				&& !associationModelFilter.getBelongToMemberOf().trim().isEmpty()
-				&& associationModelFilter.getBelongToMemberOf().trim().length() > 2;
-	}
-
-	/**
-	 * Count the number of association models corresponding to the filters
-	 * @param associationModelFilter Filter
-	 * @return count number
-	 */
-	@Override
-	public int countAssociationModels(AssociationModelFilter associationModelFilter) {
-		return targetService.countTargetEntities(hasFilterInputBelongToMemberOf(associationModelFilter),
-				retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
-				associationModelFilter.getTargetType());
-	}
-
-	/**
 	 * Case user or host: retrieve groups for which the target belongs to Case group
 	 * (usergroup or hostgroup): retrieve members of the target group
 	 * @param targetEntity Target to evaluate
@@ -149,108 +204,6 @@ public class AssociationServiceImpl implements AssociationService {
 	private List<TargetEntity> retrieveTargetsMemberOf(TargetEntity targetEntity) {
 		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(targetEntity).stream()
 				.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList()));
-	}
-
-	/**
-	 * Retrieve groups for which the target in parameter belongs to
-	 * @param targetEntity Target to evaluate
-	 * @return List of groups for which the target belong to
-	 */
-	@Override
-	public List<TargetEntity> retrieveGroupsBelongsTo(TargetEntity targetEntity) {
-		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByMember(targetEntity).stream()
-				.map(g -> g.getGroupEntityPK().getGroupId()).collect(Collectors.toList()));
-	}
-
-	/**
-	 * Update values in backend for BelongToMemberOf column
-	 * @param target Target of the row selected
-	 * @param modifiedBelongToMemberOf Modified list of BelongToMemberOf in UI before call
-	 * of backend
-	 */
-	@Override
-	public void updateBelongToMemberOf(TargetEntity target, List<TargetEntity> modifiedBelongToMemberOf) {
-		List<TargetEntity> originalBelongToMemberOf = retrieveBelongToMemberOf(target);
-
-		if (originalBelongToMemberOf.size() > modifiedBelongToMemberOf.size()) {
-			// case remove target: find the target to delete
-			TargetEntity targetToRemoveAssociation = originalBelongToMemberOf.stream()
-					.filter(t -> !modifiedBelongToMemberOf.contains(t)).findFirst().orElse(null);
-			if (targetToRemoveAssociation != null) {
-				if (Objects.equals(targetToRemoveAssociation.getType(), TargetType.HOST)
-						|| Objects.equals(targetToRemoveAssociation.getType(), TargetType.USER)) {
-					groupService.deleteMembers(target, Collections.singletonList(targetToRemoveAssociation));
-				}
-				else {
-					groupService.deleteGroups(target, Collections.singletonList(targetToRemoveAssociation));
-				}
-			}
-		}
-		else {
-			// case add target: find the target to add
-			TargetEntity targetToAddAssociation = modifiedBelongToMemberOf.stream()
-					.filter(t -> !originalBelongToMemberOf.contains(t)).findFirst().orElse(null);
-			if (targetToAddAssociation != null) {
-				if (Objects.equals(targetToAddAssociation.getType(), TargetType.HOST)
-						|| Objects.equals(targetToAddAssociation.getType(), TargetType.USER)) {
-					groupService.createGroupAssociation(target, Collections.singletonList(targetToAddAssociation));
-				}
-				else {
-					groupService.createGroupAssociation(targetToAddAssociation, Collections.singletonList(target));
-				}
-			}
-		}
-	}
-
-	/**
-	 * Retrieve all targets
-	 * @return all targets
-	 */
-	@Override
-	public List<TargetEntity> retrieveTargets() {
-		return targetService.retrieveTargets();
-	}
-
-	/**
-	 * Limit to 100 matches in order to not slow down the application
-	 * @param name Name to evaluate
-	 * @return true if not too much
-	 */
-	@Override
-	public boolean hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(String name) {
-		return targetService.countTargetsContainingName(name) < 100;
-	}
-
-	/**
-	 * Create a target entity if name not already existing
-	 * @param targetToCreate Target to create
-	 * @return true if it has been created
-	 */
-	@Override
-	public boolean createTarget(TargetEntity targetToCreate) {
-		return !targetService.targetExistsByName(targetToCreate.getName())
-				&& !targetService.createTargets(Collections.singletonList(targetToCreate)).isEmpty();
-	}
-
-	/**
-	 * Retrieve the launch models corresponding to the target id in parameter
-	 * @param targetEntity Target
-	 * @return launch models found
-	 */
-	@Override
-	public List<LaunchEntity> retrieveLaunches(TargetEntity targetEntity) {
-		// Retrieve launches/launch config/launch prefered corresponding to the target
-		List<LaunchEntity> launches = launchService.retrieveLaunchesById(targetEntity);
-		List<LaunchConfigEntity> launchConfigEntities = launchService.retrieveLaunchConfigsById(
-				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchConfigId()).collect(Collectors.toList()));
-		List<LaunchPreferredEntity> launchPreferedEntities = launchService.retrieveLaunchPreferedById(
-				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchPreferredId()).collect(Collectors.toList()));
-
-		// Fill the associated entities
-		launchService.fillAssociatedEntitiesLaunches(Collections.singletonList(targetEntity), launchPreferedEntities,
-				launchConfigEntities, launches);
-
-		return launches;
 	}
 
 }

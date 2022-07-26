@@ -59,17 +59,6 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		this.targetRepository = targetRepository;
 	}
 
-	public void createWeasisModule() {
-		// TODO
-	}
-
-	/**
-	 * Returns the list of all Weasis Modules found for a User and a Weasis Profile (name)
-	 * @param user User
-	 * @param profileName Profile Name
-	 * @return the list of all Weasis Modules found for a User and a Weasis Profile
-	 * @throws SQLException
-	 */
 	@Override
 	public List<WeasisModule> readWeasisModules(String user, String profileName) throws SQLException {
 		Instant tStart = Instant.now();
@@ -101,14 +90,6 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 
 		return weasisModules;
-	}
-
-	public void updateWeasisModule() {
-		// TODO
-	}
-
-	public void deleteWeasisModule() {
-		// TODO
 	}
 
 }

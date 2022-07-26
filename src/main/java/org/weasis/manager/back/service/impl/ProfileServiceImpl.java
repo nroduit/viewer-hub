@@ -39,18 +39,6 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 		this.preferenceRepository = preferenceRepository;
 	}
 
-	public void createProfile() {
-		// TODO
-	}
-
-	// READ
-
-	/**
-	 * Returns the list of all Weasis Profiles for a User
-	 * @param user User
-	 * @return the list of all Weasis Profiles for a User
-	 * @throws SQLException
-	 */
 	@Override
 	public List<WeasisProfile> readProfiles(String user) throws SQLException {
 		Instant tStart = Instant.now();
@@ -69,11 +57,6 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 		return profiles;
 	}
 
-	/**
-	 * Get all profiles from DB and convert them into WeasisProfile object
-	 * @return a List of WeasisProfile
-	 * @throws SQLException
-	 */
 	@Override
 	public List<WeasisProfile> getAllProfiles() throws SQLException {
 		Instant tStart = Instant.now();
@@ -82,14 +65,6 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 				.map(p -> new WeasisProfile(p.getId(), p.getName())).collect(Collectors.toList());
 		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 		return allProfiles;
-	}
-
-	public void updateProfile() {
-		// TODO
-	}
-
-	public void deleteProfile() {
-		// TODO
 	}
 
 }

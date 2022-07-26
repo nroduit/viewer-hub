@@ -36,20 +36,11 @@ public class TargetServiceImpl implements TargetService {
 		this.targetRepository = targetRepository;
 	}
 
-	/**
-	 * Retrieve all the targets
-	 * @return all targets
-	 */
 	@Override
 	public List<TargetEntity> retrieveTargets() {
 		return targetRepository.findAll();
 	}
 
-	/**
-	 * Returns the list of targets by the type in parameter
-	 * @param targetType TargetType
-	 * @return the list of targets by the type in parameter
-	 */
 	@Override
 	public List<TargetEntity> retrieveTargetsByType(TargetType targetType) {
 		Instant tStart = Instant.now();
@@ -62,12 +53,6 @@ public class TargetServiceImpl implements TargetService {
 		return results;
 	}
 
-	/**
-	 * Returns the targets by the name and type in parameter
-	 * @param targetName Target Name
-	 * @param targetType TargetType
-	 * @return target by the name and type in parameter
-	 */
 	@Override
 	public TargetEntity retrieveTargetByNameAndType(String targetName, TargetType targetType) {
 		Instant tStart = Instant.now();
@@ -80,11 +65,6 @@ public class TargetServiceImpl implements TargetService {
 		return target;
 	}
 
-	/**
-	 * Returns the targets by the name in parameter
-	 * @param targetName Target Name
-	 * @return target by the name in parameter
-	 */
 	@Override
 	public TargetEntity retrieveTargetByName(String targetName) {
 		Instant tStart = Instant.now();
@@ -97,11 +77,6 @@ public class TargetServiceImpl implements TargetService {
 		return target;
 	}
 
-	/**
-	 * Retrieve targets by their ids
-	 * @param targetIds Target ids
-	 * @return Targets found
-	 */
 	@Override
 	public List<TargetEntity> retrieveTargetsByIds(List<Long> targetIds) {
 		Instant tStart = Instant.now();
@@ -114,11 +89,6 @@ public class TargetServiceImpl implements TargetService {
 		return targets;
 	}
 
-	/**
-	 * Save the targets provided and return the created targets
-	 * @param targets Targets to create
-	 * @return Created targets
-	 */
 	@Override
 	public List<TargetEntity> createTargets(List<TargetEntity> targets) {
 		Instant tStart = Instant.now();
@@ -131,32 +101,16 @@ public class TargetServiceImpl implements TargetService {
 		return targetEntities;
 	}
 
-	/**
-	 * Check if the target exist by the name and type provided in parameter
-	 * @param targetName Name of the target
-	 * @param targetType Target type
-	 * @return true if the target with the name and type in parameter exists
-	 */
 	@Override
 	public boolean targetExistsByNameAndType(String targetName, TargetType targetType) {
 		return targetRepository.existsByNameIgnoreCaseAndType(targetName, targetType);
 	}
 
-	/**
-	 * Check if the target exist by the name provided in parameter
-	 * @param targetName Name of the target
-	 * @return true if the target with the name in parameter exists
-	 */
 	@Override
 	public boolean targetExistsByName(String targetName) {
 		return targetRepository.existsByNameIgnoreCase(targetName);
 	}
 
-	/**
-	 * Check if the list of target names in parameter contains a group
-	 * @param targets List of target names
-	 * @return true if there is at least one group in the list of target names
-	 */
 	@Override
 	public boolean containsAGroup(List<TargetEntity> targets) {
 		return targets.stream().anyMatch(t -> Objects.equals(TargetType.HOST_GROUP,
@@ -164,14 +118,6 @@ public class TargetServiceImpl implements TargetService {
 				|| Objects.equals(TargetType.USER_GROUP, targetRepository.findByNameIgnoreCase(t.getName()).getType()));
 	}
 
-	/**
-	 * Check potential errors in the input of the request
-	 * @param groupName Group name
-	 * @param targets Targets to associate
-	 * @param targetType Target type
-	 * @param tStart Logger time
-	 * @return if errors return response error message, null otherwise
-	 */
 	@Override
 	public ResponseEntity<Object> checkParametersAssociation(String groupName, List<TargetEntity> targets,
 			TargetType targetType, Instant tStart, String messageType) {
@@ -211,11 +157,6 @@ public class TargetServiceImpl implements TargetService {
 		return response;
 	}
 
-	/**
-	 * Check inputs for delete target
-	 * @param targetName Name of the target
-	 * @return if errors return response error message, null otherwise
-	 */
 	@Override
 	public ResponseEntity<Object> checkParametersDeleteTarget(String targetName, Instant tStart) {
 
@@ -234,28 +175,12 @@ public class TargetServiceImpl implements TargetService {
 		return response;
 	}
 
-	/**
-	 * Delete target
-	 * @param target Target to delete
-	 */
 	@Override
 	public void deleteTarget(TargetEntity target) {
 		// Delete target
 		targetRepository.delete(target);
 	}
 
-	/**
-	 * Retrieve page target entities depending on the filters
-	 * @param hasFilterInputBelongToMemberOf Input in the filter of the column
-	 * BelongToMember has been set. Start the search filter on this column only if input
-	 * has more than 2 characters
-	 * @param idsFilterBelongToMemberOf Ids of the targets to look for if the filter
-	 * BelongToMemberOf has an input
-	 * @param targetName target name
-	 * @param targetType target type
-	 * @param pageable Pageable
-	 * @return Page target entities found
-	 */
 	@Override
 	public Page<TargetEntity> retrieveTargets(boolean hasFilterInputBelongToMemberOf,
 			Set<Long> idsFilterBelongToMemberOf, String targetName, TargetType targetType, Pageable pageable) {
@@ -297,17 +222,6 @@ public class TargetServiceImpl implements TargetService {
 		return targetsFound;
 	}
 
-	/**
-	 * Count number target entities matching depending on the filters
-	 * @param hasFilterInputBelongToMemberOf Input in the filter of the column
-	 * BelongToMember has been set. Start the search filter on this column only if input
-	 * has more than 2 characters
-	 * @param idsFilterBelongToMemberOf Ids of the targets to look for if the filter
-	 * BelongToMemberOf has an input
-	 * @param targetName target name
-	 * @param targetType target type
-	 * @return number target entities matching depending on the filters
-	 */
 	@Override
 	public int countTargetEntities(boolean hasFilterInputBelongToMemberOf, Set<Long> idsFilterBelongToMemberOf,
 			String targetName, TargetType targetType) {
@@ -347,21 +261,11 @@ public class TargetServiceImpl implements TargetService {
 		return count;
 	}
 
-	/**
-	 * Retrieve targets by name in parameter
-	 * @param name Name to look for
-	 * @return Targets found
-	 */
 	@Override
 	public List<TargetEntity> retrieveTargetsContainingName(String name) {
 		return targetRepository.findByNameContainingIgnoreCase(name);
 	}
 
-	/**
-	 * Count targets by name in parameter
-	 * @param name Name to look for
-	 * @return number targets found
-	 */
 	@Override
 	public int countTargetsContainingName(String name) {
 		return targetRepository.countByNameContainingIgnoreCase(name);
