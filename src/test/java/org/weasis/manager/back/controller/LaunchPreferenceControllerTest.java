@@ -706,17 +706,15 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "   {\n" + "       \"config\": {\n" + "           \"name\":\"name config 1\"\n"
-								+ "       },\n" + "       \"prefered\": {\n"
-								+ "           \"name\":\"name prefered 1\"\n" + "       },\n" + "       \"target\": {\n"
-								+ "           \"name\":\"name target 1\"\n" + "       }\n" + "   },\n" + "   {\n"
-								+ "       \"config\": {\n" + "           \"name\":\"name config 2\"\n" + "       },\n"
-								+ "       \"prefered\": {\n" + "           \"name\":\"name prefered 2\"\n"
-								+ "       },\n" + "       \"target\": {\n" + "           \"name\":\"name target 2\"\n"
-								+ "       }\n" + "   }\n" + "]"))
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "   {\n" + "       \"config\": {\n" + "           \"name\":\"name config 1\"\n"
+						+ "       },\n" + "       \"prefered\": {\n" + "           \"name\":\"name prefered 1\"\n"
+						+ "       },\n" + "       \"target\": {\n" + "           \"name\":\"name target 1\"\n"
+						+ "       }\n" + "   },\n" + "   {\n" + "       \"config\": {\n"
+						+ "           \"name\":\"name config 2\"\n" + "       },\n" + "       \"prefered\": {\n"
+						+ "           \"name\":\"name prefered 2\"\n" + "       },\n" + "       \"target\": {\n"
+						+ "           \"name\":\"name target 2\"\n" + "       }\n" + "   }\n" + "]"))
 				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
