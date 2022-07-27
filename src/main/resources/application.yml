@@ -23,7 +23,7 @@ spring:
       label: ${ENVIRONMENT}
       uri: ${CONFIGSERVER_URI}
   config:
-    import: 'optional:configserver:
+    import: 'optional:configserver:'
   main:
 #    web-application-type: reactive
     allow-bean-definition-overriding: true
