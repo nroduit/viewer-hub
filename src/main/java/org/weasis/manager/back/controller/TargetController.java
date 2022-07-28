@@ -49,6 +49,8 @@ public class TargetController {
 
 	// Result
 	private static final String RESULT_GROUP_ASSOCIATION_TARGET_DELETED = "Group associations and target deleted";
+	private static final String RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED = "Delete not done: a launch is associated to the target. Please remove launch before deleting target.";
+
 
 	// Services
 	private final TargetService targetService;
@@ -153,50 +155,37 @@ public class TargetController {
 	 * @return RESULT_GROUP_ASSOCIATION_TARGET_DELETED if ok or error message otherwise
 	 */
 	@DeleteMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("TargetController -> deleteTarget", null, null, targetName);
+	public ResponseEntity<String> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
+		LOGGER.debug("TargetController -> deleteTarget");
+		ResponseEntity<String> response;
 
 		// Check target name: exists and not associated to a launch entity
-		ResponseEntity<Object> response = targetService.checkParametersDeleteTarget(targetName, tStart);
+		targetService.checkParametersDeleteTarget(targetName);
 
-		if (response == null) {
-			// Check target not associated to a launch entity
-			if (launchPreferenceService.hasLaunchWithTargetName(targetName)) {
-				// case there is a launch associated to the target:
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Delete not done: a launch is associated to the target. Please remove launch before deleting target."));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+		// Check target not associated to a launch entity
+		if (launchPreferenceService.hasLaunchWithTargetName(targetName)) {
+			// case there is a launch associated to the target:
+			response = ResponseEntity.badRequest().body(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
+			LOGGER.info(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
+		}
+		else {
+			// If no error in the input
+
+			// Retrieve the target to delete
+			TargetEntity target = targetService.retrieveTargetByName(targetName);
+			// Delete group associations
+			if (Objects.equals(TargetType.USER_GROUP, target.getType())
+					|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
+				groupService.deleteGroupAssociation(target);
 			}
 			else {
-				// If no error in the input
-				try {
-					// Retrieve the target to delete
-					TargetEntity target = targetService.retrieveTargetByName(targetName);
-
-					// Delete group associations
-					if (Objects.equals(TargetType.USER_GROUP, target.getType())
-							|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
-						groupService.deleteGroupAssociation(target);
-					}
-					else {
-						groupService.deleteMemberAssociation(target);
-					}
-
-					// Delete target
-					targetService.deleteTarget(target);
-
-					// Ok response
-					response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
-
-					MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-				}
-				catch (Exception e) {
-					response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-							new ErrorMessage("Delete target not done: Internal server error => " + e.getMessage()));
-					MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-				}
+				groupService.deleteMemberAssociation(target);
 			}
+			// Delete target
+			targetService.deleteTarget(target);
+			// Ok response
+			response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
+			LOGGER.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
 		}
 
 		return response;

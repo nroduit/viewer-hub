@@ -1,8 +1,9 @@
 package org.weasis.manager.back.service.impl;
 
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Instant;
@@ -18,11 +19,9 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.repository.GroupRepositoryTest;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.service.TargetService;
@@ -208,7 +207,7 @@ class TargetServiceImplTest {
 	 * target list / wrong parameter in the targets Initial: Name of the target found by
 	 * deserialization jackson is null
 	 * <p>
-	 * Expected: Error message: Association not done: wrong parameters
+	 * Expected: Parameter exception
 	 */
 	@Test
 	void checkParametersCreateAssociationCaseWrongParameters() {
@@ -220,19 +219,15 @@ class TargetServiceImplTest {
 		targetHost.setType(TargetType.HOST);
 		targets.add(targetHost);
 
-		// Call service
-		ResponseEntity<Object> toTest = targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, Instant.now(), "created");
-
-		// Test results
-		assertEquals(HttpStatus.BAD_REQUEST, toTest.getStatusCode());
-		assertEquals(new ErrorMessage("Associations not created: wrong parameters"), toTest.getBody());
+		// Call service and Test results
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
+				TargetType.HOST, "created"));
 	}
 
 	/**
 	 * Case group name does not exist in database Name of the group does not exist in DB
 	 * <p>
-	 * Expected: Error message: Association not done: group does not exist
+	 * Expected: ParameterException
 	 */
 	@Test
 	void checkParametersCreateAssociationCaseGroupNameDoesNotExistInDb() {
@@ -249,19 +244,15 @@ class TargetServiceImplTest {
 		targetHost.setType(TargetType.HOST);
 		targets.add(targetHost);
 
-		// Call service
-		ResponseEntity<Object> toTest = targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, Instant.now(), "created");
-
-		// Test results
-		assertEquals(HttpStatus.BAD_REQUEST, toTest.getStatusCode());
-		assertEquals(new ErrorMessage("Associations not created: group does not exist"), toTest.getBody());
+		// Call service and test results
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
+				TargetType.HOST, "created"));
 	}
 
 	/**
 	 * Case there is one of the target which is a group
 	 * <p>
-	 * Expected: Error message: Association not done: one of the member is a group
+	 * Expected: Parameter exception
 	 */
 	@Test
 	void checkParametersCreateAssociationCaseTargetsContainGroup() {
@@ -278,19 +269,15 @@ class TargetServiceImplTest {
 		targetHost.setType(TargetType.HOST);
 		targets.add(targetHost);
 
-		// Call service
-		ResponseEntity<Object> toTest = targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, Instant.now(), "created");
-
-		// Test results
-		assertEquals(HttpStatus.BAD_REQUEST, toTest.getStatusCode());
-		assertEquals(new ErrorMessage("Associations not created: one of the member is a group"), toTest.getBody());
+		// Call service and test results
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
+				TargetType.HOST, "created"));
 	}
 
 	/**
 	 * Case there is one of the target which does not exist
 	 * <p>
-	 * Expected: Error message: Association not done: one of the member does not exist
+	 * Expected: Parameter exception
 	 */
 	@Test
 	void checkParametersCreateAssociationCaseMemberDoesNotExist() {
@@ -311,21 +298,15 @@ class TargetServiceImplTest {
 				targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 				.thenReturn(false);
 
-		// Call service
-		ResponseEntity<Object> toTest = targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, Instant.now(), "created");
-
-		// Test results
-		assertEquals(HttpStatus.BAD_REQUEST, toTest.getStatusCode());
-		assertEquals(new ErrorMessage(
-				"Associations not created: one of the member does not exist or does not have the correct target type:HOST"),
-				toTest.getBody());
+		// Call service and test results
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
+				TargetType.HOST, "created"));
 	}
 
 	/**
 	 * Case no error
 	 * <p>
-	 * Expected: should return null
+	 * Expected: should not throw exception
 	 */
 	@Test
 	void checkParametersCreateAssociationCaseNoError() {
@@ -346,36 +327,26 @@ class TargetServiceImplTest {
 				targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 				.thenReturn(true);
 
-		// Call service
-		ResponseEntity<Object> toTest = targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, Instant.now(), "created");
-
-		// Test results
-		assertNull(toTest);
+		// Call service and test results
+		assertDoesNotThrow(() -> targetService.checkParametersAssociation("createAssociation", targets,
+				TargetType.HOST,"created"));
 	}
 
 	/**
 	 * Test method checkParametersDeleteTarget: case wrong parameters
 	 * <p>
-	 * Expected: - Bad request - Error message
+	 * Expected: Parameter exception
 	 */
 	@Test
 	void checkParametersDeleteTargetCaseWrongParametersTest() {
-		// Init data
-		Instant tStart = Instant.now();
-
 		// Call service
-		ResponseEntity<Object> responseEntity = targetService.checkParametersDeleteTarget("", tStart);
-
-		// Test results
-		assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
-		assertEquals(new ErrorMessage("Delete not done: wrong parameters"), responseEntity.getBody());
+		assertThrows(ParameterException.class, () -> targetService.checkParametersDeleteTarget(""));
 	}
 
 	/**
 	 * Test method checkParametersDeleteTarget: case target not existing
 	 * <p>
-	 * Expected: - Bad request - Error message
+	 * Expected: - Parameter exception
 	 */
 	@Test
 	void checkParametersDeleteTargetCaseTargetNotExistingTest() {
@@ -385,32 +356,23 @@ class TargetServiceImplTest {
 		// Mock data
 		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(false);
 
-		// Call service
-		ResponseEntity<Object> responseEntity = targetService.checkParametersDeleteTarget("launchPrefered", tStart);
-
-		// Test results
-		assertEquals(HttpStatus.BAD_REQUEST, responseEntity.getStatusCode());
-		assertEquals(new ErrorMessage("Delete not done: target not existing"), responseEntity.getBody());
+		// Call service and test results
+		assertThrows(ParameterException.class, () -> targetService.checkParametersDeleteTarget("launchPrefered"));
 	}
 
 	/**
 	 * Test method checkParametersDeleteTarget: case no error
 	 * <p>
-	 * Expected: - return null
+	 * Expected: - exception not thrown
 	 */
 	@Test
-	void checkParameterDeleteLaunchPreferedCaseNoErrorTest() {
-		// Init data
-		Instant tStart = Instant.now();
+	void checkParameterDeleteTargetCaseNoErrorTest() {
 
 		// Mock data
 		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
 
-		// Call service
-		ResponseEntity<Object> responseEntity = targetService.checkParametersDeleteTarget("launchPreferedName", tStart);
-
-		// Test results
-		assertNull(responseEntity);
+		// Call service and test results
+		assertDoesNotThrow(() -> targetService.checkParametersDeleteTarget("launchPreferedName"));
 	}
 
 	/**

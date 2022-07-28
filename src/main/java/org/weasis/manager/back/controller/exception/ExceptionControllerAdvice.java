@@ -40,7 +40,7 @@ public class ExceptionControllerAdvice {
 		return ResponseEntity.notFound().build();
 	}
 
-	@ExceptionHandler({ ConstraintViolationException.class, ParameterException.class })
+	@ExceptionHandler({ ConstraintViolationException.class, ParameterException.class, ConstraintException.class })
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ResponseEntity<String> badRequest(Throwable ex) {
 		log.error("Bad request:{}", ex.getMessage());

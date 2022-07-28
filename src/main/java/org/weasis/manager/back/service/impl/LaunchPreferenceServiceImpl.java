@@ -17,11 +17,11 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
+import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -32,7 +32,6 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.model.LaunchPreference;
 import org.weasis.manager.back.model.LaunchPreferencesData;
 import org.weasis.manager.back.model.PreferenceLaunch;
@@ -120,7 +119,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 		return launchPreferredEntity.getId();
 	}
-
 
 	@Override
 	public LaunchPreferencesData getLaunchPreferences(TargetEntity target, WeasisConfig selectedWeasisConfig)
@@ -293,7 +291,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 			// Targets
 			Optional<TargetEntity> target = targets.stream().filter(
-							targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
+					targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
 					.findAny();
 			if (!target.isPresent())
 				return true;
@@ -528,20 +526,17 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		else if (launches.stream()
 				.anyMatch(l -> !launchConfigRepository.existsByName(l.getAssociatedConfig().getName()))) {
 			// case config name does not exist in database
-			throw new ParameterException(
-					"Launches not %s: one of the config does not exist".formatted(message));
+			throw new ParameterException("Launches not %s: one of the config does not exist".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !launchPreferredRepository.existsByName(l.getAssociatedPreferred().getName()))) {
 			// case prefered name does not exist in database
-			throw new ParameterException(
-					"Launches not %s: one of the prefered does not exist".formatted(message));
+			throw new ParameterException("Launches not %s: one of the prefered does not exist".formatted(message));
 		}
 		else if (launches.stream()
 				.anyMatch(l -> !targetRepository.existsByNameIgnoreCase(l.getAssociatedTarget().getName()))) {
 			// case target name does not exist in database
-			throw new ParameterException(
-					"Launches not %s: one of the target does not exist".formatted(message));
+			throw new ParameterException("Launches not %s: one of the target does not exist".formatted(message));
 		}
 	}
 
@@ -620,19 +615,15 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParameterDeleteLaunchConfig(String launchConfigName, Instant tStart) {
-		ResponseEntity<Object> response = null;
+	public void checkParameterDeleteLaunchConfig(String launchConfigName) {
 		if (launchConfigName == null || launchConfigName.trim().isEmpty()) {
 			// case there is an error in the name of the launch config: empty or not
 			// filled
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Delete not done: wrong parameters"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: wrong parameters");
 		}
 		else if (!launchConfigRepository.existsByName(launchConfigName)) {
 			// case launch config not existing
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage("Delete not done: launch config not existing"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: launch config not existing");
 		}
 		// Check launch config not associated to a launch entity
 		else {
@@ -642,13 +633,10 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			// Check if launch config is associated to a launch
 			if (launchRepository.existsByLaunchEntityPKLaunchConfigId(launchConfigFound.getId())) {
 				// case there is a launch associated to the launch config:
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Delete not done: a launch is associated to the launch config. Please remove launch before deleting launch config."));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+				throw new ConstraintException(
+						"Delete not done: a launch is associated to the launch config. Please remove launch before deleting launch config.");
 			}
 		}
-
-		return response;
 	}
 
 	@Override
@@ -666,19 +654,15 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParameterDeleteLaunchPrefered(String launchPreferedName, Instant tStart) {
-		ResponseEntity<Object> response = null;
+	public void checkParameterDeleteLaunchPrefered(String launchPreferedName) {
 		if (launchPreferedName == null || launchPreferedName.trim().isEmpty()) {
 			// case there is an error in the name of the launch prefered: empty or not
 			// filled
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Delete not done: wrong parameters"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: wrong parameters");
 		}
 		else if (!launchPreferredRepository.existsByName(launchPreferedName)) {
 			// case launch prefered not existing
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage("Delete not done: launch prefered not existing"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: launch prefered not existing");
 		}
 		// Check launch prefered not associated to a launch entity
 		else {
@@ -688,12 +672,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			// Check if launch prefered is associated to a launch
 			if (launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId()))
 				// case there is a launch associated to the launch prefered:
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Delete not done: a launch is associated to the launch prefered. Please remove launch before deleting launch prefered."));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+				throw new ConstraintException(
+						"Delete not done: a launch is associated to the launch prefered. Please remove launch before deleting launch prefered.");
 		}
-
-		return response;
 	}
 
 	@Override

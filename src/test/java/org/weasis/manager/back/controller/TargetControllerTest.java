@@ -1,5 +1,7 @@
 package org.weasis.manager.back.controller;
 
+import static org.mockito.Mockito.doNothing;
+
 import java.util.ArrayList;
 import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
@@ -244,12 +246,12 @@ class TargetControllerTest {
 				TargetType.HOST_GROUP);
 
 		// Mock service to return targets
-		Mockito.when(targetService.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.any(), Mockito.anyString())).thenReturn(null);
+		doNothing().when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
+				Mockito.anyString());
 		Mockito.when(launchPreferenceService.hasLaunchWithTargetName(Mockito.anyString())).thenReturn(false);
 		Mockito.when(targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(targetHostGroup);
-		Mockito.doNothing().when(groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
-		Mockito.doNothing().when(targetService).deleteTarget(Mockito.any(TargetEntity.class));
+		doNothing().when(groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
+		doNothing().when(targetService).deleteTarget(Mockito.any(TargetEntity.class));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -274,7 +276,7 @@ class TargetControllerTest {
 	@Test
 	void shouldDeleteTargetsCaseEmptyName() throws Exception {
 		// Mock service
-		Mockito.doCallRealMethod().when(targetService).checkParametersDeleteTarget(Mockito.any(), Mockito.any());
+		Mockito.doCallRealMethod().when(targetService).checkParametersDeleteTarget(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -286,8 +288,7 @@ class TargetControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/target").param("targetName", " "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(
-						MockMvcResultMatchers.content().string("{\"message\":\"Delete not done: wrong parameters\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -303,12 +304,12 @@ class TargetControllerTest {
 		TargetEntity targetUser = GroupRepositoryTest.buildTarget(true, 2L, "Target User", TargetType.USER);
 
 		// Mock service to return targets
-		Mockito.when(targetService.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.any(), Mockito.anyString())).thenReturn(null);
+		doNothing().when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
+				Mockito.anyString());
 		Mockito.when(launchPreferenceService.hasLaunchWithTargetName(Mockito.anyString())).thenReturn(true);
 		Mockito.when(targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(targetUser);
-		Mockito.doNothing().when(groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
-		Mockito.doNothing().when(targetService).deleteTarget(Mockito.any(TargetEntity.class));
+		doNothing().when(groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
+		doNothing().when(targetService).deleteTarget(Mockito.any(TargetEntity.class));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -321,9 +322,7 @@ class TargetControllerTest {
 		// .isEqualTo("{\"message\":\"Delete not done: a launch is associated to the
 		// target. Please remove launch before deleting target.\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/target").param("targetName", "nameTarget"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest())
-				.andExpect(MockMvcResultMatchers.content().string(
-						"{\"message\":\"Delete not done: a launch is associated to the target. Please remove launch before deleting target.\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
 

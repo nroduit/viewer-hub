@@ -676,30 +676,18 @@ public class LaunchPreferenceController {
 	 * @return RESULT_DELETED if no error, error message otherwise
 	 */
 	@DeleteMapping(value = "/launch_config", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteLaunchConfig(
+	public ResponseEntity<String> deleteLaunchConfig(
 			@RequestParam(value = PARAM_LAUNCH_CONFIG_NAME) String launchConfigName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> deleteLaunchConfig", null, null, launchConfigName);
+		LOGGER.debug("LaunchPreferenceController -> deleteLaunchConfig");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = launchPreferenceService.checkParameterDeleteLaunchConfig(launchConfigName,
-				tStart);
+		launchPreferenceService.checkParameterDeleteLaunchConfig(launchConfigName);
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// delete launch config in database
-				launchPreferenceService.deleteLaunchConfig(launchConfigName);
-				response = ResponseEntity.ok().body(RESULT_DELETED);
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-						new ErrorMessage("Delete launch config not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		// delete launch config in database
+		launchPreferenceService.deleteLaunchConfig(launchConfigName);
+		LOGGER.info(RESULT_DELETED);
+		return ResponseEntity.ok().body(RESULT_DELETED);
 	}
 
 	@Operation(summary = "Delete a launch prefered", description = SpringDocUtil.descriptionDeleteLaunchPrefered,
@@ -719,30 +707,18 @@ public class LaunchPreferenceController {
 	 * @return RESULT_DELETED if no error, error message otherwise
 	 */
 	@DeleteMapping(value = "/launch_prefered", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteLaunchPrefered(
+	public ResponseEntity<String> deleteLaunchPrefered(
 			@RequestParam(value = PARAM_LAUNCH_PREFERED_NAME) String launchPreferedName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> deleteLaunchPrefered", null, null, launchPreferedName);
+		LOGGER.debug("LaunchPreferenceController -> deleteLaunchPrefered");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = launchPreferenceService.checkParameterDeleteLaunchPrefered(launchPreferedName,
-				tStart);
+		launchPreferenceService.checkParameterDeleteLaunchPrefered(launchPreferedName);
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// delete launch prefered in database
-				launchPreferenceService.deleteLaunchPrefered(launchPreferedName);
-				response = ResponseEntity.ok().body(RESULT_DELETED);
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorMessage(
-						"Delete launch prefered not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		// delete launch prefered in database
+		launchPreferenceService.deleteLaunchPrefered(launchPreferedName);
+		LOGGER.info(RESULT_DELETED);
+		return ResponseEntity.ok().body(RESULT_DELETED);
 	}
 
 }
