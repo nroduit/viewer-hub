@@ -55,5 +55,6 @@ weasis-manager:
 
 # - Context
 server:
+  port: ${SERVER_PORT}
   servlet:
     contextPath: /weasisconfig
