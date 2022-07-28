@@ -14,7 +14,16 @@ spring:
 #  profiles:
 #    TODO: to remove
 #    active: without_bus
+  autoconfigure:
+    exclude:
+    - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
   cloud:
+    bus:
+      enabled: false
+      ack:
+        enabled: false
+      trace:
+        enabled: false
     config:
       discovery:
         enabled: false
