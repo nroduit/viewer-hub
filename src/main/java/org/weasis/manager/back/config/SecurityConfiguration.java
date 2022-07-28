@@ -40,7 +40,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.csrf().disable()/*.ignoringAntMatchers("/", LOGIN_URL).and()*/.authorizeRequests().anyRequest()
+		http.csrf().ignoringAntMatchers("/", LOGIN_URL).and().authorizeRequests().anyRequest()
 				.permitAll()/* .and().formLogin().disable() *//* .httpBasic().disable() */;
 	}
 
