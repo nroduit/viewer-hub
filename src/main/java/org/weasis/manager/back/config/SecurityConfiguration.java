@@ -24,8 +24,9 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 
 //@EnableWebFluxSecurity
 //@EnableReactiveMethodSecurity
-@EnableWebSecurity
+
 @Configuration
+@EnableWebSecurity
 public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	// @Bean
@@ -39,7 +40,7 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
-		http.csrf().ignoringAntMatchers("/", LOGIN_URL).and().authorizeRequests().anyRequest()
+		http.csrf().disable()/*.ignoringAntMatchers("/", LOGIN_URL).and()*/.authorizeRequests().anyRequest()
 				.permitAll()/* .and().formLogin().disable() *//* .httpBasic().disable() */;
 	}
 
