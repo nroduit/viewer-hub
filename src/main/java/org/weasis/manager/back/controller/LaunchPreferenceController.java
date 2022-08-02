@@ -423,18 +423,19 @@ public class LaunchPreferenceController {
 
 		// If no error in the inputs
 		return ResponseEntity.ok().body(launchPreferenceService.createLaunches(launches));
-//			try {
-//				// save in database
-//				ResponseEntity response =
-//
-//			}
-//			catch (Exception e) {
-//				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-//						new ErrorMessage("Creation of launches not done: Internal server error => " + e.getMessage()));
-//
-//			}
-//
-//		return response;
+		// try {
+		// // save in database
+		// ResponseEntity response =
+		//
+		// }
+		// catch (Exception e) {
+		// response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
+		// new ErrorMessage("Creation of launches not done: Internal server error => " +
+		// e.getMessage()));
+		//
+		// }
+		//
+		// return response;
 	}
 
 	@Operation(summary = "Create launch configs", description = SpringDocUtil.descriptionCreateLaunchConfig,
@@ -574,7 +575,7 @@ public class LaunchPreferenceController {
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParametersDeleteLaunches(launches);
 
-		// If no error in the inputs:  delete launches in database
+		// If no error in the inputs: delete launches in database
 		return ResponseEntity.ok().body(launchPreferenceService.deleteLaunches(launches));
 	}
 

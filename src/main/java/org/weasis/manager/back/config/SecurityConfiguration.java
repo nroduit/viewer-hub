@@ -24,8 +24,9 @@ import org.springframework.security.config.annotation.web.configuration.WebSecur
 
 //@EnableWebFluxSecurity
 //@EnableReactiveMethodSecurity
-@EnableWebSecurity
+
 @Configuration
+@EnableWebSecurity
 public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	// @Bean

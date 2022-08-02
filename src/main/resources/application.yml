@@ -14,16 +14,25 @@ spring:
 #  profiles:
 #    TODO: to remove
 #    active: without_bus
+  autoconfigure:
+    exclude:
+    - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
   cloud:
+    bus:
+      enabled: false
+      ack:
+        enabled: false
+      trace:
+        enabled: false
     config:
       discovery:
-        enabled: true
-        service-id: config-server
+        enabled: false
       fail-fast: true
       name: ${spring.application.name}
       label: ${ENVIRONMENT}
+      uri: ${CONFIGSERVER_URI}
   config:
-    import: 'configserver:'
+    import: 'optional:configserver:'
   main:
 #    web-application-type: reactive
     allow-bean-definition-overriding: true

@@ -573,8 +573,8 @@ class LaunchPreferenceControllerTest {
 	void shouldCreateLaunchPreferenceCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class)
-				.when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(),Mockito.anyString());
+		doThrow(ParameterException.class).when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(),
+				Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").build())
@@ -632,8 +632,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteLaunchCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class)
-				.when(launchPreferenceService).checkParametersDeleteLaunches(Mockito.anyList());
+		doThrow(ParameterException.class).when(launchPreferenceService)
+				.checkParametersDeleteLaunches(Mockito.anyList());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -697,17 +697,15 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "   {\n" + "       \"config\": {\n" + "           \"name\":\"name config 1\"\n"
-								+ "       },\n" + "       \"prefered\": {\n"
-								+ "           \"name\":\"name prefered 1\"\n" + "       },\n" + "       \"target\": {\n"
-								+ "           \"name\":\"name target 1\"\n" + "       }\n" + "   },\n" + "   {\n"
-								+ "       \"config\": {\n" + "           \"name\":\"name config 2\"\n" + "       },\n"
-								+ "       \"prefered\": {\n" + "           \"name\":\"name prefered 2\"\n"
-								+ "       },\n" + "       \"target\": {\n" + "           \"name\":\"name target 2\"\n"
-								+ "       }\n" + "   }\n" + "]"))
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "   {\n" + "       \"config\": {\n" + "           \"name\":\"name config 1\"\n"
+						+ "       },\n" + "       \"prefered\": {\n" + "           \"name\":\"name prefered 1\"\n"
+						+ "       },\n" + "       \"target\": {\n" + "           \"name\":\"name target 1\"\n"
+						+ "       }\n" + "   },\n" + "   {\n" + "       \"config\": {\n"
+						+ "           \"name\":\"name config 2\"\n" + "       },\n" + "       \"prefered\": {\n"
+						+ "           \"name\":\"name prefered 2\"\n" + "       },\n" + "       \"target\": {\n"
+						+ "           \"name\":\"name target 2\"\n" + "       }\n" + "   }\n" + "]"))
 				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
