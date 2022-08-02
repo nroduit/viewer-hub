@@ -8,16 +8,15 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,13 +24,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.TargetService;
-import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.SpringDocUtil;
 
 /**
@@ -40,6 +39,7 @@ import org.weasis.manager.back.util.SpringDocUtil;
 @RestController
 @RequestMapping(EndPoint.TARGET_PATH)
 @Tag(name = "Target", description = "API Endpoints for Target")
+@Validated
 public class TargetController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(TargetController.class);
@@ -105,33 +105,23 @@ public class TargetController {
 	 * @return Created targets with theirs created ids
 	 */
 	@PostMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> createTarget(@RequestBody List<TargetEntity> targets) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("TargetController -> createTarget", null, null, targets.toString());
+	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<TargetEntity> targets) {
+		LOGGER.debug("TargetController -> createTarget");
 
-		ResponseEntity<Object> response;
+		ResponseEntity<List<TargetEntity>> response;
 		if (targets.isEmpty() || targets.stream().anyMatch(t -> t.getName() == null || t.getType() == null)) {
 			// case there is an error in the request body or empty list
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Targets not created: wrong parameters"));
+			throw new ParameterException("Targets not created: wrong parameters");
 		}
 		else {
 			try {
 				// save in database
 				response = ResponseEntity.ok().body(targetService.createTargets(targets));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
 			}
 			catch (DataIntegrityViolationException e) {
 				// case one of the target is already saved in database
-				response = ResponseEntity.badRequest()
-						.body(new ErrorMessage(
-								"Targets not created: name of the target is empty or is already saved in database => "
-										+ e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Targets not created: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+				throw new ParameterException("Targets not created: name of the target is empty or is already saved in database => "
+						+ e.getMessage());
 			}
 		}
 		return response;

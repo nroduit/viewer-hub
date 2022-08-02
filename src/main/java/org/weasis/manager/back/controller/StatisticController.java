@@ -7,6 +7,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.http.MediaType;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,6 +21,7 @@ import org.weasis.manager.back.util.MDCUtil;
 @RestController
 @RequestMapping(EndPoint.STATISTIC_PATH)
 @Tag(name = "Statistics", description = "API Endpoints for statistics")
+@Validated
 public class StatisticController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(StatisticController.class);

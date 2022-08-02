@@ -10,6 +10,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -25,6 +26,7 @@ import org.weasis.manager.back.util.MDCUtil;
 @RestController
 @RequestMapping(EndPoint.MODULES_PATH)
 @Tag(name = "Weasis Module", description = "API Endpoints for Weasis Module")
+@Validated
 public class ModuleController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(ModuleController.class);

@@ -292,9 +292,7 @@ class LaunchPreferenceControllerTest {
 						.contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    {\n" + "        \"name\":\"LaunchConfigName First\"\n" + "    },\n"
 								+ "    {\n" + "        \"name\":\"LaunchConfigName Second\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest())
-				.andExpect(MockMvcResultMatchers.content().string(
-						"{\"message\":\"Configs not created: name of the config is empty or is already saved in database => Unique\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
 
@@ -336,10 +334,8 @@ class LaunchPreferenceControllerTest {
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.post("/ws/preferences/launch_config")
 						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"nam\":\"LaunchConfigName First\"\n" + "    },\n"
-								+ "    {\n" + "        \"name\":\"LaunchConfigName Second\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Configs not created: wrong parameters\"}"));
+				.content("[{" + "\"name\":\"\"}"))
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -437,9 +433,7 @@ class LaunchPreferenceControllerTest {
 								+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
 								+ "        \"name\":\"LaunchPreferedName Second\", \n"
 								+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest())
-				.andExpect(MockMvcResultMatchers.content().string(
-						"{\"message\":\"Prefered not created: name of the prefered is empty or is already saved in database => Unique\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
 
@@ -485,12 +479,11 @@ class LaunchPreferenceControllerTest {
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.post("/ws/preferences/launch_prefered")
 						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"nam\":\"LaunchPreferedName First\", \n"
+						.content("[\n" + "    {\n" + "        \"name\":\"\", \n"
 								+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
 								+ "        \"name\":\"LaunchPreferedName Second\", \n"
 								+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Prefered not created: wrong parameters\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -841,8 +834,7 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("{\"message\":\"Group is not existing or group name is not a
 		// group\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/preferences/launch/group/ "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Group is not existing or group name is not a group\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -928,8 +920,7 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Prefered type not filled or not existing\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/preferences/launch_prefered/ "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Prefered type not filled or not existing\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**

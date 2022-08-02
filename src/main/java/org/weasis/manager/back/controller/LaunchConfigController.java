@@ -18,6 +18,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -39,6 +40,7 @@ import org.weasis.manager.back.util.PropertiesLoader;
 @Controller
 @RequestMapping(EndPoint.LAUNCH_CONFIG_PATH)
 @Tag(name = "Weasis Config Preference", description = "API Endpoints for Weasis Config Preference")
+@Validated
 public class LaunchConfigController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchConfigController.class);

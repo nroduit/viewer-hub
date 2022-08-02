@@ -11,6 +11,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -28,6 +29,7 @@ import org.weasis.manager.back.util.MDCUtil;
 @RestController
 @RequestMapping(EndPoint.PREFERENCES_PATH)
 @Tag(name = "Weasis Preference", description = "API Endpoints for Weasis Preference")
+@Validated
 public class PreferenceController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PreferenceController.class);
@@ -226,7 +228,7 @@ public class PreferenceController {
 			@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
 			@RequestParam(value = PARAM_MODULE, required = false) String module,
-			@RequestBody @NotBlank String preferences) {
+			@RequestBody String preferences) {
 		Instant tStart = Instant.now();
 		MDCUtil.startWSLogging("updateWeasisPreferences", null, null, user, profile, module); // TODO
 																								// read

@@ -172,8 +172,7 @@ class TargetControllerTest {
 				.perform(MockMvcRequestBuilders.post("/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n"
 								+ "        \"type\":\"XXX\" \n" + "    } \n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest()).andExpect(MockMvcResultMatchers.content()
-						.string("{\"message\":\"Targets not created: wrong parameters\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -226,9 +225,7 @@ class TargetControllerTest {
 						+ "        \"name\":\"Target UserGroup\", \n" + "        \"type\":\"USERGROUP\" \n" + "    },\n"
 						+ "    { \n" + "        \"name\":\"Target HostGroup\", \n" + "        \"type\":\"HOSTGROUP\" \n"
 						+ "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest())
-				.andExpect(MockMvcResultMatchers.content().string(
-						"{\"message\":\"Targets not created: name of the target is empty or is already saved in database => Unique\"}"));
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
 

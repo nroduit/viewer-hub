@@ -21,7 +21,6 @@ import javax.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.http.server.reactive.ServerHttpRequest;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -40,16 +39,23 @@ public class ExceptionControllerAdvice {
 		return ResponseEntity.notFound().build();
 	}
 
-	@ExceptionHandler({ ConstraintViolationException.class, ParameterException.class, ConstraintException.class })
+	@ExceptionHandler({ ConstraintViolationException.class, ParameterException.class, ConstraintException.class})
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ResponseEntity<String> badRequest(Throwable ex) {
 		log.error("Bad request:{}", ex.getMessage());
 		return ResponseEntity.badRequest().build();
 	}
 
+	@ExceptionHandler({ NoContentException.class })
+	@ResponseStatus(HttpStatus.NO_CONTENT)
+	public ResponseEntity<String> noContent(Throwable ex) {
+		log.error("No content:{}", ex.getMessage());
+		return ResponseEntity.noContent().build();
+	}
+
 	@ExceptionHandler({ TechnicalException.class, SQLException.class })
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-	public ResponseEntity<String> technicalIssue(ServerHttpRequest request, Throwable ex) {
+	public ResponseEntity<String> technicalIssue(Throwable ex) {
 		log.error("Technical issue:{}", ex.getMessage());
 		return ResponseEntity.internalServerError().build();
 	}

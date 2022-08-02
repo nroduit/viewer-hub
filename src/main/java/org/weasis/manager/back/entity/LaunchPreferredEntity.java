@@ -12,6 +12,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
 
 /**
  * Entity for the table Launch_Preferred.
@@ -24,9 +25,10 @@ public class LaunchPreferredEntity implements Serializable {
 	private static final long serialVersionUID = -7558561962605601785L;
 
 	private Long id;
-
+	@NotBlank
 	private String name;
 
+	@NotBlank
 	private String type;
 
 	@Id
