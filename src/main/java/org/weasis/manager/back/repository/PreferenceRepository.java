@@ -47,4 +47,6 @@ public interface PreferenceRepository extends JpaRepository<PreferenceEntity, Lo
 	// TODO to test
 	boolean existsByTargetName(String targetName);
 
+
+
 }

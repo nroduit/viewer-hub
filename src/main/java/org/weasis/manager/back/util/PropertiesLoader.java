@@ -1,7 +1,6 @@
 package org.weasis.manager.back.util;
 
 import java.io.InputStream;
-import java.time.Instant;
 import java.util.Properties;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,64 +11,32 @@ public class PropertiesLoader {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(PropertiesLoader.class);
 
-	private static final String APP_PROPERTIES_FILENAME = "weasisconfig.properties";
-
 	private static final String LAUNCH_PROPERTIES_FILENAME = "launchConfig.properties";
-
-	private static final Properties globalProperties = new Properties();
 
 	private static final Properties launchProperties = new Properties();
 
 	private static LinkedMultiValueMap<String, String> launchPropertyMap = null;
 
-	public static boolean loadProperties() {
-		Instant tStart = Instant.now();
+	public static void loadProperties() {
+		LOGGER.debug("Load properties");
 
-		MDCUtil.startPropertiesLoadingLogging();
+		try (InputStream is = PropertiesLoader.class.getClassLoader().getResourceAsStream(LAUNCH_PROPERTIES_FILENAME)) {
+			launchProperties.load(is);
 
-		try {
-			// for (String resourceName : new String[] { APP_PROPERTIES_FILENAME,
-			// LAUNCH_PROPERTIES_FILENAME })
-			// try (InputStream is =
-			// PropertiesLoader.class.getClassLoader().getResourceAsStream(resourceName))
-			// {
-			// globalProperties.load(is);
-			// }
-			// try (InputStream is = PropertiesLoader.class.getClassLoader()
-			// .getResourceAsStream(APP_PROPERTIES_FILENAME)) {
-			// globalProperties.load(is);
-			// }
-			try (InputStream is = PropertiesLoader.class.getClassLoader()
-					.getResourceAsStream(LAUNCH_PROPERTIES_FILENAME)) {
-				launchProperties.load(is);
+			launchPropertyMap = new LinkedMultiValueMap<>();
 
-				launchPropertyMap = new LinkedMultiValueMap<>();
-
-				launchProperties.forEach((key, value) -> {
-					String[] splitProp = ((String) key).split("^property_");
-					if (splitProp.length == 2) {
-						key = "pro";
-						value = String.format("%s %s", splitProp[1], value);
-					}
-					launchPropertyMap.add((String) key, (String) value);
-				});
-			}
+			launchProperties.forEach((key, value) -> {
+				String[] splitProp = ((String) key).split("^property_");
+				if (splitProp.length == 2) {
+					key = "pro";
+					value = String.format("%s %s", splitProp[1], value);
+				}
+				launchPropertyMap.add((String) key, (String) value);
+			});
 		}
-		catch (Exception e) {
-			MDCUtil.endPropertiesLoadingLogging(tStart, false, LOGGER, e);
-			return false;
+		catch (Exception e){
+			LOGGER.error("Error when loading properties");
 		}
-
-		MDCUtil.endPropertiesLoadingLogging(tStart, true, LOGGER, null);
-		return true;
-	}
-
-	// public static Properties getGlobalProperties() {
-	// return globalProperties;
-	// }
-
-	public static Properties getLaunchProperties() {
-		return launchProperties;
 	}
 
 	public static MultiValueMap<String, String> getNewLaunchPropertyMap() {

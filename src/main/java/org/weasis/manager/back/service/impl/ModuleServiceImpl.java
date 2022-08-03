@@ -2,11 +2,9 @@ package org.weasis.manager.back.service.impl;
 
 import java.io.Serializable;
 import java.sql.SQLException;
-import java.time.Instant;
 import java.util.List;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -22,18 +20,16 @@ import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.PreferenceByUserProfileModuleSpecification;
 import org.weasis.manager.back.service.ModuleService;
-import org.weasis.manager.back.util.MDCUtil;
 
 /**
  * CRUD (Create, Read, Update and Delete) methods for Weasis Modules
  */
 @Service
 @Transactional
+@Slf4j
 public class ModuleServiceImpl implements ModuleService, Serializable {
 
 	private static final long serialVersionUID = -2271967328590714083L;
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(ModuleServiceImpl.class);
 
 	// Repositories
 	private final PreferenceRepository preferenceRepository;
@@ -61,9 +57,7 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 
 	@Override
 	public List<WeasisModule> readWeasisModules(String user, String profileName) throws SQLException {
-		Instant tStart = Instant.now();
-
-		MDCUtil.startDBOperationLogging("readWeasisModules", user, profileName);
+		log.debug("readWeasisModules");
 
 		// Get all the module ids
 		List<Long> modulesIds = moduleRepository.findAll().stream().map(ModuleEntity::getId)
@@ -83,13 +77,9 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		List<PreferenceEntity> preferences = preferenceRepository.findAll(Specification.where(preferenceSpecification));
 
 		// Transform preference entities into WeasisModule
-		List<WeasisModule> weasisModules = preferences.stream()
+		return preferences.stream()
 				.map(p -> new WeasisModule(p.getModule().getId(), p.getModule().getName()))
 				.collect(Collectors.toList());
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-
-		return weasisModules;
 	}
 
 }

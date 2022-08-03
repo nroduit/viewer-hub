@@ -1,11 +1,9 @@
 package org.weasis.manager.back.service.impl;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,16 +14,14 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.service.TargetService;
-import org.weasis.manager.back.util.MDCUtil;
 
 /**
  * Service managing the targets
  */
 @Service
 @Transactional
+@Slf4j
 public class TargetServiceImpl implements TargetService {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(TargetServiceImpl.class);
 
 	// Repositories
 	private final TargetRepository targetRepository;
@@ -42,62 +38,37 @@ public class TargetServiceImpl implements TargetService {
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByType(TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetsByType");
-
+		log.debug("retrieveTargetsByType");
 		// Retrieve the different targets from DB
-		List<TargetEntity> results = targetRepository.findByType(targetType);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return results;
+		return targetRepository.findByType(targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByNameAndType(String targetName, TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetByNameAndType");
-
+		log.debug("retrieveTargetByNameAndType");
 		// Retrieve the DB
-		TargetEntity target = targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return target;
+		return targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByName(String targetName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetByName");
-
+		log.debug("retrieveTargetByName");
 		// Retrieve the target
-		TargetEntity target = targetRepository.findByNameIgnoreCase(targetName);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return target;
+		return targetRepository.findByNameIgnoreCase(targetName);
 	}
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByIds(List<Long> targetIds) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetsByIds");
-
+		log.debug("retrieveTargetsByIds");
 		// Retrieve the target
-		List<TargetEntity> targets = targetRepository.findAllById(targetIds);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return targets;
+		return targetRepository.findAllById(targetIds);
 	}
 
 	@Override
 	public List<TargetEntity> createTargets(List<TargetEntity> targets) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> createTargets");
-
+		log.debug("createTargets");
 		// Save the targets provided
-		List<TargetEntity> targetEntities = targetRepository.saveAll(targets);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return targetEntities;
+		return targetRepository.saveAll(targets);
 	}
 
 	@Override
@@ -118,8 +89,8 @@ public class TargetServiceImpl implements TargetService {
 	}
 
 	@Override
-	public void checkParametersAssociation(String groupName, List<TargetEntity> targets,
-			TargetType targetType, String messageType) {
+	public void checkParametersAssociation(String groupName, List<TargetEntity> targets, TargetType targetType,
+			String messageType) {
 
 		// Determine the target type of the group
 		TargetType groupType = Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP
@@ -133,19 +104,17 @@ public class TargetServiceImpl implements TargetService {
 		}
 		else if (!targetExistsByNameAndType(groupName, groupType)) {
 			// case group name does not exist in database
-			throw new ParameterException(
-					"Associations not %s: group does not exist".formatted(messageType));
+			throw new ParameterException("Associations not %s: group does not exist".formatted(messageType));
 		}
 		else if (targets.stream().anyMatch(t -> !targetExistsByNameAndType(t.getName(), targetType))) {
 			// case there is one of the target which does not exist
 			throw new ParameterException(
-					"Associations not %s: one of the member does not exist or does not have the correct target type:%s".formatted(
-							messageType, targetType.getCode()));
+					"Associations not %s: one of the member does not exist or does not have the correct target type:%s"
+							.formatted(messageType, targetType.getCode()));
 		}
 		else if (containsAGroup(targets)) {
 			// case there is one of the target which is a group
-			throw new ParameterException(
-					"Associations not %s: one of the member is a group".formatted(messageType));
+			throw new ParameterException("Associations not %s: one of the member is a group".formatted(messageType));
 		}
 	}
 

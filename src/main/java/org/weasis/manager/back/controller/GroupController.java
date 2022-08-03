@@ -14,8 +14,6 @@ import java.util.stream.Collectors;
 import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -47,8 +45,6 @@ import org.weasis.manager.back.util.SpringDocUtil;
 @Slf4j
 @Validated
 public class GroupController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(GroupController.class);
 
 	// Request params
 	private static final String PARAM_GROUP_NAME = "groupName";
@@ -131,7 +127,7 @@ public class GroupController {
 	 */
 	private ResponseEntity<List<GroupEntity>> associateTargetsToTargetGroup(String groupName, List<TargetEntity> targets,
 			TargetType targetType) {
-		LOGGER.debug("GroupController -> associateTargetsToTargetGroup");
+		log.debug("GroupController -> associateTargetsToTargetGroup");
 
 		// Check if there are errors in the inputs
 		targetService.checkParametersAssociation(groupName, targets, targetType,"created");
@@ -148,7 +144,7 @@ public class GroupController {
 		List<GroupEntity> groupAssociations = groupService.createGroupAssociation(groupEntity,
 				targetEntities);
 
-		LOGGER.info("Associations for group %s have been created".formatted(groupName));
+		log.info("Associations for group %s have been created".formatted(groupName));
 		return ResponseEntity.ok().body(groupAssociations);
 	}
 
@@ -207,7 +203,7 @@ public class GroupController {
 	 */
 	private ResponseEntity<String> deleteMembersFromGroup(String groupName, List<TargetEntity> members,
 			TargetType targetType) {
-		LOGGER.debug("GroupController -> deleteMembersFromGroup");
+		log.debug("GroupController -> deleteMembersFromGroup");
 
 		// Check if there are errors in the inputs
 		targetService.checkParametersAssociation(groupName, members, targetType,"deleted");
@@ -222,7 +218,7 @@ public class GroupController {
 				.collect(Collectors.toList());
 		// delete in database
 		groupService.deleteMembers(groupEntity, targetEntities);
-		LOGGER.info(RESULT_MEMBERS_DELETED);
+		log.info(RESULT_MEMBERS_DELETED);
 		return ResponseEntity.ok().body(RESULT_MEMBERS_DELETED);
 	}
 
@@ -262,9 +258,9 @@ public class GroupController {
 	 * @return the groups found
 	 */
 	private ResponseEntity<List<TargetEntity>> retrieveGroups(TargetType targetType) {
-		LOGGER.debug("GroupController -> retrieveGroups");
+		log.debug("GroupController -> retrieveGroups");
 		List<TargetEntity> targetEntities = targetService.retrieveTargetsByType(targetType);
-		LOGGER.info("Retrieved %s targets".formatted(targetType.getDescription()));
+		log.info("Retrieved %s targets".formatted(targetType.getDescription()));
 		return ResponseEntity.ok().body(targetService.retrieveTargetsByType(targetType));
 	}
 
@@ -317,7 +313,7 @@ public class GroupController {
 	 * @return the targets found for a group
 	 */
 	private ResponseEntity<List<TargetEntity>> retrieveTargetsFromGroups(String groupName, TargetType targetType) {
-		LOGGER.debug("GroupController -> retrieveTargetsFromGroups");
+		log.debug("GroupController -> retrieveTargetsFromGroups");
 		ResponseEntity<List<TargetEntity>> response;
 
 		// retrieve the group
@@ -332,7 +328,7 @@ public class GroupController {
 			List<TargetEntity> targetEntities = targetService.retrieveTargetsByIds(
 					groupService.retrieveGroupsByGroup(group).stream()
 							.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList()));
-			LOGGER.info("Retrieved targets from group %s".formatted(groupName));
+			log.info("Retrieved targets from group %s".formatted(groupName));
 			response = ResponseEntity.ok().body(targetEntities);
 		}
 

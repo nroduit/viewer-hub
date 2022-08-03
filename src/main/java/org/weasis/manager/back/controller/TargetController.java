@@ -10,8 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Objects;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
@@ -40,9 +39,8 @@ import org.weasis.manager.back.util.SpringDocUtil;
 @RequestMapping(EndPoint.TARGET_PATH)
 @Tag(name = "Target", description = "API Endpoints for Target")
 @Validated
+@Slf4j
 public class TargetController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(TargetController.class);
 
 	// Params
 	private final String PARAM_TARGET_NAME = "targetName";
@@ -50,7 +48,6 @@ public class TargetController {
 	// Result
 	private static final String RESULT_GROUP_ASSOCIATION_TARGET_DELETED = "Group associations and target deleted";
 	private static final String RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED = "Delete not done: a launch is associated to the target. Please remove launch before deleting target.";
-
 
 	// Services
 	private final TargetService targetService;
@@ -106,7 +103,7 @@ public class TargetController {
 	 */
 	@PostMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<TargetEntity> targets) {
-		LOGGER.debug("TargetController -> createTarget");
+		log.debug("TargetController -> createTarget");
 
 		ResponseEntity<List<TargetEntity>> response;
 		if (targets.isEmpty() || targets.stream().anyMatch(t -> t.getName() == null || t.getType() == null)) {
@@ -120,8 +117,9 @@ public class TargetController {
 			}
 			catch (DataIntegrityViolationException e) {
 				// case one of the target is already saved in database
-				throw new ParameterException("Targets not created: name of the target is empty or is already saved in database => "
-						+ e.getMessage());
+				throw new ParameterException(
+						"Targets not created: name of the target is empty or is already saved in database => %s".formatted(
+								e.getMessage()));
 			}
 		}
 		return response;
@@ -146,37 +144,32 @@ public class TargetController {
 	 */
 	@DeleteMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<String> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
-		LOGGER.debug("TargetController -> deleteTarget");
-		ResponseEntity<String> response;
+		log.debug("TargetController -> deleteTarget");
 
 		// Check target name: exists and not associated to a launch entity
 		targetService.checkParametersDeleteTarget(targetName);
 
 		// Check target not associated to a launch entity
 		if (launchPreferenceService.hasLaunchWithTargetName(targetName)) {
-			// case there is a launch associated to the target:
-			response = ResponseEntity.badRequest().body(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
-			LOGGER.info(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
+			throw new ParameterException(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
+		}
+
+		// If no error in the input
+		// Retrieve the target to delete
+		TargetEntity target = targetService.retrieveTargetByName(targetName);
+		// Delete group associations
+		if (Objects.equals(TargetType.USER_GROUP, target.getType())
+				|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
+			groupService.deleteGroupAssociation(target);
 		}
 		else {
-			// If no error in the input
-
-			// Retrieve the target to delete
-			TargetEntity target = targetService.retrieveTargetByName(targetName);
-			// Delete group associations
-			if (Objects.equals(TargetType.USER_GROUP, target.getType())
-					|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
-				groupService.deleteGroupAssociation(target);
-			}
-			else {
-				groupService.deleteMemberAssociation(target);
-			}
-			// Delete target
-			targetService.deleteTarget(target);
-			// Ok response
-			response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
-			LOGGER.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
+			groupService.deleteMemberAssociation(target);
 		}
+		// Delete target
+		targetService.deleteTarget(target);
+		// Ok response
+		ResponseEntity<String> response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
+		log.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
 
 		return response;
 	}

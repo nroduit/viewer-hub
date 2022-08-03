@@ -3,6 +3,7 @@ package org.weasis.manager.back.controller;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.Instant;
 import javax.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
@@ -22,6 +23,7 @@ import org.weasis.manager.back.util.MDCUtil;
 @RequestMapping(EndPoint.STATISTIC_PATH)
 @Tag(name = "Statistics", description = "API Endpoints for statistics")
 @Validated
+@Slf4j
 public class StatisticController {
 
 	private static final Logger LOGGER = LoggerFactory.getLogger(StatisticController.class);
