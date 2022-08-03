@@ -22,26 +22,16 @@ import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
 
-//@EnableWebFluxSecurity
-//@EnableReactiveMethodSecurity
-
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
-
-	// @Bean
-	// ReactiveKeycloakConverter
-	// reactiveKeycloakConverter(@Value("${spring.application.name}") String
-	// applicationName) {
-	// return new ReactiveKeycloakConverter(applicationName);
-	// }
 
 	private static final String LOGIN_URL = "/login";
 
 	@Override
 	protected void configure(HttpSecurity http) throws Exception {
 		http.csrf().ignoringAntMatchers("/", LOGIN_URL).and().authorizeRequests().anyRequest()
-				.permitAll()/* .and().formLogin().disable() *//* .httpBasic().disable() */;
+				.permitAll();
 	}
 
 	@Override
@@ -55,25 +45,5 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 				// icons and images
 				"/icons/logo**", "/logo/weasis.svg");
 	}
-
-	// @Bean
-	// SecurityWebFilterChain springWebFilterChain(ServerHttpSecurity http) {
-//		// @formatter:off
-////			http
-////				.csrf().disable()
-////				.authorizeExchange()
-////				.matchers(EndpointRequest.to(ShutdownEndpoint.class)).denyAll()
-////				.matchers(EndpointRequest.to(HealthEndpoint.class, InfoEndpoint.class)).permitAll()
-////				.pathMatchers("/actuator/**").permitAll()
-////				.pathMatchers(ReactiveOpenapiSecurityConfiguration.OPENAPI_REACTIVE_PATH_PATTERN).permitAll()
-////				.anyExchange().authenticated()
-////				.and().oauth2Client()
-////				.and().oauth2ResourceServer(oauth2 -> oauth2.jwt()
-////							.jwtAuthenticationConverter(reactiveKeycloakConverter.grantedAuthoritiesExtractor()));
-//		http.formLogin().disable()
-//				.csrf().disable().authorizeExchange().anyExchange().permitAll().and().formLogin().disable().httpBasic().disable();
-//		// @formatter:on
-	// return http.build();
-	// }
 
 }
