@@ -10,8 +10,6 @@ import java.util.function.UnaryOperator;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -44,8 +42,6 @@ import org.weasis.manager.back.util.PropertiesLoader;
 @Validated
 @Slf4j
 public class LaunchConfigController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchConfigController.class);
 
 	public static final String PARAM_USER = "user";
 
@@ -191,7 +187,7 @@ public class LaunchConfigController {
 			MDC.put(MDC_WEASIS_ERRORS, Integer.toString(performanceModel.getErrors()));
 		}
 		finally {
-			MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
+			MDCUtil.endWSLogging(tStart, true, null, null);
 		}
 	}
 

@@ -2,14 +2,12 @@ package org.weasis.manager.back.util;
 
 import java.io.InputStream;
 import java.util.Properties;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
+@Slf4j
 public class PropertiesLoader {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(PropertiesLoader.class);
 
 	private static final String LAUNCH_PROPERTIES_FILENAME = "launchConfig.properties";
 
@@ -18,7 +16,7 @@ public class PropertiesLoader {
 	private static LinkedMultiValueMap<String, String> launchPropertyMap = null;
 
 	public static void loadProperties() {
-		LOGGER.debug("Load properties");
+		log.debug("Load properties");
 
 		try (InputStream is = PropertiesLoader.class.getClassLoader().getResourceAsStream(LAUNCH_PROPERTIES_FILENAME)) {
 			launchProperties.load(is);
@@ -35,7 +33,7 @@ public class PropertiesLoader {
 			});
 		}
 		catch (Exception e){
-			LOGGER.error("Error when loading properties");
+			log.error("Error when loading properties");
 		}
 	}
 

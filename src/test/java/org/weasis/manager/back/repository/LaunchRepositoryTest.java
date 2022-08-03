@@ -7,9 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -21,9 +20,8 @@ import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
 
 @DataJpaTest
+@Slf4j
 public class LaunchRepositoryTest {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchRepositoryTest.class);
 
 	@Autowired
 	private LaunchRepository launchRepository;
@@ -52,7 +50,7 @@ public class LaunchRepositoryTest {
 		assertNotNull(entity.getLaunchEntityPK().getTargetId());
 		assertNotNull(entity.getLaunchEntityPK().getLaunchConfigId());
 		assertNotNull(entity.getLaunchEntityPK().getLaunchPreferredId());
-		LOGGER.info("Entity with ids target/launchConfig/launchPrefered [{}] [{}] [{}] saved",
+		log.info("Entity with ids target/launchConfig/launchPrefered [{}] [{}] [{}] saved",
 				entity.getLaunchEntityPK().getTargetId(), entity.getLaunchEntityPK().getLaunchConfigId(),
 				entity.getLaunchEntityPK().getLaunchPreferredId());
 
@@ -65,7 +63,7 @@ public class LaunchRepositoryTest {
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		LOGGER.info("Entity found with with ids target/launchConfig/launchPrefered [{}] [{}] [{}]",
+		log.info("Entity found with with ids target/launchConfig/launchPrefered [{}] [{}] [{}]",
 				foundByIdOpt.get().getLaunchEntityPK().getTargetId(),
 				foundByIdOpt.get().getLaunchEntityPK().getLaunchConfigId(),
 				foundByIdOpt.get().getLaunchEntityPK().getLaunchPreferredId());
@@ -91,7 +89,7 @@ public class LaunchRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		LOGGER.info("Number of entities found [{}]", all.size());
+		log.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -111,7 +109,7 @@ public class LaunchRepositoryTest {
 
 		// Modify the record
 		entity.setSelection("ModifiedText");
-		LOGGER.info("Modify entity value to ModifiedText");
+		log.info("Modify entity value to ModifiedText");
 		LaunchEntity entityModified = launchRepository.saveAndFlush(entity);
 
 		// Test Modify
@@ -122,7 +120,7 @@ public class LaunchRepositoryTest {
 		assertEquals(entity.getLaunchEntityPK().getLaunchPreferredId(),
 				entityModified.getLaunchEntityPK().getLaunchPreferredId());
 		assertEquals("ModifiedText", entityModified.getSelection());
-		LOGGER.info("Name of the entity with id [{}]: [{}]", launchEntityPK, entityModified.getSelection());
+		log.info("Name of the entity with id [{}]: [{}]", launchEntityPK, entityModified.getSelection());
 	}
 
 	/**
@@ -146,12 +144,12 @@ public class LaunchRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		// Long id = entity.getId();
-		LOGGER.info("Deleting entity with id [{}]", launchEntityPK);
+		log.info("Deleting entity with id [{}]", launchEntityPK);
 		launchRepository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = launchRepository.findById(launchEntityPK);
-		LOGGER.info("Is deleted entity with id [{}] present: [{}]", launchEntityPK, foundByIdOpt.isPresent());
+		log.info("Is deleted entity with id [{}] present: [{}]", launchEntityPK, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
