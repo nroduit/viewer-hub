@@ -78,7 +78,7 @@ class LaunchConfigControllerTest {
 		// .isEqualTo( "<property name=\"felix.extended.config.properties\"
 		// value=\"http://weasis-dev.hcuge.ch/weasis-ext/conf/ext-config-alternatecdb.properties\"
 		// />");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/launchConfig").param("host", "pc-13850"))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/launchConfig").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
 						"<property name=\"felix.extended.config.properties\" value=\"http://weasis-dev.hcuge.ch/weasis-ext/conf/ext-config-alternatecdb.properties\" />")));
