@@ -121,7 +121,8 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .value(Matchers.containsString("<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>1</Id><Name>ext-config</Name><Type>ext-cfg</Type></Prefered><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>3</Id><Name>Argument</Name><Type>arg</Type></Prefered><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>"));
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/").param("host", "pc-13850"))
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
 						"<?xml version='1.0' encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>1</Id><Name>ext-config</Name><Type>ext-cfg</Type></Preferred><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>2</Id><Name>Property</Name><Type>pro</Type></Preferred><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>3</Id><Name>Argument</Name><Type>arg</Type></Preferred><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>")));
@@ -160,7 +161,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class).isEqualTo(
 		// "<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch></Launches>");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+		this.mockMvc
+				.perform(
+						MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
 						"<?xml version='1.0' encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>2</Id><Name>Property</Name><Type>pro</Type></Preferred><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch></Launches>")));
@@ -183,7 +186,8 @@ class LaunchPreferenceControllerTest {
 		// "jdcs").build())
 		// .exchange()
 		// .expectStatus().isNoContent();
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("user", "jdcs"))
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("user", "jdcs"))
 				.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
@@ -203,7 +207,9 @@ class LaunchPreferenceControllerTest {
 		// "pc-13850").build())
 		// .exchange()
 		// .expectStatus().isNoContent();
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+		this.mockMvc
+				.perform(
+						MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
@@ -726,8 +732,10 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config").param("launchConfigName",
-				"launchConfigName")).andExpect(MockMvcResultMatchers.status().isBadRequest());
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config")
+						.param("launchConfigName", "launchConfigName"))
+				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -750,8 +758,10 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config").param("launchConfigName",
-				"launchConfigName")).andExpect(MockMvcResultMatchers.status().isOk());
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config")
+						.param("launchConfigName", "launchConfigName"))
+				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
@@ -775,8 +785,9 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
-				.param("launchPreferedName", "launchPreferedName"))
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
+						.param("launchPreferedName", "launchPreferedName"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -800,8 +811,10 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
-				.param("launchPreferedName", "launchPreferedName")).andExpect(MockMvcResultMatchers.status().isOk());
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
+						.param("launchPreferedName", "launchPreferedName"))
+				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**

@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.preferences;
+package org.weasis.manager.front.views.weasisconfig.preferences.launch;
 
 import static java.text.MessageFormat.format;
 
@@ -41,13 +41,17 @@ import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.back.model.PreferenceLaunch;
 import org.weasis.manager.back.model.WeasisConfig;
-import org.weasis.manager.front.layouts.WeasisConfigLayout;
+import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 
-@Route(value = "launchPreferences", layout = WeasisConfigLayout.class)
+@Route(value = LaunchPreferencesView.ROUTE, layout = MainLayout.class)
 public class LaunchPreferencesView extends AbstractView implements AfterNavigationObserver {
 
 	private static final long serialVersionUID = 1L;
+
+	public static final String ROUTE = "launchpref";
+
+	public static final String VIEW_NAME = "Launch preferences";
 
 	// CONTROLLER
 	private final LaunchPreferencesLogic logic;

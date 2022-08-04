@@ -20,7 +20,7 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-  <version>0.0.20</version>
+  <version>0.0.21</version>
   <description>Weasis Manager</description>
 
   <!-- Properties -->
@@ -189,6 +189,12 @@
       <groupId>org.vaadin.artur</groupId>
       <artifactId>spring-data-provider</artifactId>
       <version>2.1.0</version>
+    </dependency>
+
+    <dependency>
+      <artifactId>togglebutton</artifactId>
+      <groupId>com.vaadin.componentfactory</groupId>
+      <version>1.0.1</version>
     </dependency>
 
     <!-- ================== -->

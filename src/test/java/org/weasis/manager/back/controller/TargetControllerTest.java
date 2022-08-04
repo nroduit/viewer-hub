@@ -115,7 +115,8 @@ class TargetControllerTest {
 		// HOSTGROUP\",\"type\":\"HOSTGROUP\"},{\"id\":3,\"name\":\"TARGET
 		// USERGROUP\",\"type\":\"USERGROUP\"},{\"id\":4,\"name\":\"TARGET
 		// USER\",\"type\":\"USER\"}]");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
+		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n" + "        \"type\":\"HOST\" \n"
 						+ "    }, \n" + "    { \n" + "        \"name\":\"Target User\", \n"
 						+ "        \"type\":\"USER\" \n" + "    },\n" + "    { \n"
@@ -169,7 +170,8 @@ class TargetControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Targets not created: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target")
+						.contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n"
 								+ "        \"type\":\"XXX\" \n" + "    } \n" + "]"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -218,7 +220,8 @@ class TargetControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Targets not created: name of the target is empty or
 		// is already saved in database => Unique\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
+		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n" + "        \"type\":\"HOST\" \n"
 						+ "    }, \n" + "    { \n" + "        \"name\":\"Target User\", \n"
 						+ "        \"type\":\"USER\" \n" + "    },\n" + "    { \n"

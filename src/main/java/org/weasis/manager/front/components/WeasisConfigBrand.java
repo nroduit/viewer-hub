@@ -22,6 +22,7 @@ public class WeasisConfigBrand extends Composite<Div> {
 		logo = new Image("logo/weasis.svg", "logo");
 		text = new Span("WeasisConfig");
 		div.add(logo, text);
+		div.setMaxHeight("5%");
 	}
 
 }
