@@ -145,8 +145,9 @@ class StatisticControllerTest {
 		// .bodyValue(perfModelString).header(HttpHeaders.CONTENT_TYPE,
 		// MediaType.APPLICATION_JSON_VALUE)
 		// .exchange().expectStatus().isBadRequest();
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/statistic/perf")
-				.contentType(MediaType.APPLICATION_JSON_VALUE).content(perfModelString))
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/statistic/perf")
+						.contentType(MediaType.APPLICATION_JSON_VALUE).content(perfModelString))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -165,8 +166,9 @@ class StatisticControllerTest {
 		// .bodyValue(perfModelString).header(HttpHeaders.CONTENT_TYPE,
 		// MediaType.APPLICATION_JSON_VALUE)
 		// .exchange().expectStatus().isOk();
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/statistic/perf")
-				.contentType(MediaType.APPLICATION_JSON_VALUE).content(perfModelString))
+		this.mockMvc
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/statistic/perf")
+						.contentType(MediaType.APPLICATION_JSON_VALUE).content(perfModelString))
 				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
