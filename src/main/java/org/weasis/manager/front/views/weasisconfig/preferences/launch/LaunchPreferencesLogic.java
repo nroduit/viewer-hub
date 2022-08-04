@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.preferences;
+package org.weasis.manager.front.views.weasisconfig.preferences.launch;
 
 import java.io.Serializable;
 import java.sql.SQLException;

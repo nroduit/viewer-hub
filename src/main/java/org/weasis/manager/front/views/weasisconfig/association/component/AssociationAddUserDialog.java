@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.association.component;
+package org.weasis.manager.front.views.weasisconfig.association.component;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.Shortcuts;

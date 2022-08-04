@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.association.component;
+package org.weasis.manager.front.views.weasisconfig.association.component;
 
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
@@ -12,7 +12,7 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.AssociationModel;
 import org.weasis.manager.back.model.AssociationModelFilter;
-import org.weasis.manager.front.views.association.AssociationDataProvider;
+import org.weasis.manager.front.views.weasisconfig.association.AssociationDataProvider;
 
 /**
  * Grid for the association view
@@ -84,7 +84,7 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel> {
 	 */
 	private Column<AssociationModel> addColumnBelongToMemberOf() {
 		return addComponentColumn(multiSelectComboBoxBelongToMemberOfValueProvider).setHeader("Belongs to / Member of")
-				.setWidth("70%").setSortable(true).setKey("belongToMemberOfColumn");
+				.setWidth("60%").setSortable(true).setKey("belongToMemberOfColumn");
 	}
 
 	/**

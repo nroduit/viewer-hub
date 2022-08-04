@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.association;
+package org.weasis.manager.front.views.weasisconfig.association;
 
 import com.vaadin.flow.component.AbstractField;
 import com.vaadin.flow.component.accordion.Accordion;
@@ -30,19 +30,23 @@ import org.weasis.manager.back.model.Message;
 import org.weasis.manager.back.model.MessageFormat;
 import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
-import org.weasis.manager.front.layouts.WeasisConfigLayout;
+import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
-import org.weasis.manager.front.views.association.component.AssociationAddUserDialog;
-import org.weasis.manager.front.views.association.component.AssociationGrid;
-import org.weasis.manager.front.views.association.component.LaunchGrid;
+import org.weasis.manager.front.views.weasisconfig.association.component.AssociationAddUserDialog;
+import org.weasis.manager.front.views.weasisconfig.association.component.AssociationGrid;
+import org.weasis.manager.front.views.weasisconfig.association.component.LaunchGrid;
 
 /**
  * View managing associations
  */
-@Route(value = "association", layout = WeasisConfigLayout.class)
+@Route(value = AssociationView.ROUTE, layout = MainLayout.class)
 public class AssociationView extends AbstractView {
 
 	private static final long serialVersionUID = 5648280472926050104L;
+
+	public static final String ROUTE = "association";
+
+	public static final String VIEW_NAME = "Association";
 
 	// Logic
 	private final transient AssociationLogic associationLogic;
@@ -105,8 +109,9 @@ public class AssociationView extends AbstractView {
 		VerticalLayout gridLayout = new VerticalLayout();
 		Button buttonAddTarget = new Button("Add Target", new Icon(VaadinIcon.PLUS));
 		buttonAddTarget.addClickListener(event -> addTargetButtonListener());
+		buttonAddTarget.setWidthFull();
 		associationGrid.asSingleSelect().addValueChangeListener(this::selectedRowAssociationGridListener);
-		gridLayout.add(associationGrid, buttonAddTarget);
+		gridLayout.add(buttonAddTarget, associationGrid);
 		gridLayout.setSizeFull();
 
 		// Launch Layout
@@ -126,6 +131,7 @@ public class AssociationView extends AbstractView {
 		layout.setPrimaryStyle("min-height", "750px");
 		layout.addToSecondary(launchLayout);
 		layout.setSecondaryStyle("min-height", "350px");
+		setWidth("100%");
 		add(layout);
 	}
 

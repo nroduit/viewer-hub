@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.preferences;
+package org.weasis.manager.front.views.weasisconfig.preferences.application;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasValue.ValueChangeEvent;
@@ -14,17 +14,23 @@ import com.vaadin.flow.data.provider.SortDirection;
 import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.router.RouteAlias;
 import java.util.ArrayList;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.model.WeasisModule;
 import org.weasis.manager.back.model.WeasisProfile;
-import org.weasis.manager.front.layouts.WeasisConfigLayout;
+import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 
-@Route(value = "weasisconfig", layout = WeasisConfigLayout.class)
+@Route(value = ApplicationPreferencesView.ROUTE, layout = MainLayout.class)
+@RouteAlias(value = "", layout = MainLayout.class)
 public class ApplicationPreferencesView extends AbstractView implements AfterNavigationObserver {
+
+	public static final String ROUTE = "apppref";
+
+	public static final String VIEW_NAME = "Application preferences";
 
 	private static final long serialVersionUID = 1L;
 

@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.association;
+package org.weasis.manager.front.views.weasisconfig.association;
 
 import java.util.List;
 import java.util.Objects;
