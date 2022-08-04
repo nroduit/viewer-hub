@@ -32,6 +32,7 @@ public class Menu extends FlexLayout {
 	private Tabs tabs;
 
 	private Icon swaggerIcon;
+
 	public Menu() {
 		setClassName("menu-bar");
 

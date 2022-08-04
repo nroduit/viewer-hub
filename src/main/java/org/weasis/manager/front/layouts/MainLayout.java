@@ -37,12 +37,10 @@ public class MainLayout extends FlexLayout implements RouterLayout {
 
 		// Add secured Menu
 		addSecuredMenu(ApplicationPreferencesView.class, ApplicationPreferencesView.VIEW_NAME,
-				 new Icon(VaadinIcon.CHART_GRID) );
+				new Icon(VaadinIcon.CHART_GRID));
 		addSecuredMenu(LaunchPreferencesView.class, LaunchPreferencesView.VIEW_NAME, new Icon(VaadinIcon.ROCKET));
 		addSecuredMenu(AssociationView.class, AssociationView.VIEW_NAME, new Icon(VaadinIcon.LINK));
 		addSecuredMenu(HelpView.class, HelpView.VIEW_NAME, new Icon(VaadinIcon.INFO_CIRCLE));
-
-
 
 		// Add menu to the layout
 		add(menu);
