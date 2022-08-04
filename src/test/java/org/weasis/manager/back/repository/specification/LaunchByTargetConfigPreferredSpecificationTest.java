@@ -6,10 +6,9 @@ import static org.springframework.data.jpa.domain.Specification.where;
 
 import java.util.Collections;
 import java.util.List;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
@@ -26,9 +25,8 @@ import org.weasis.manager.back.repository.LaunchRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 
 @DataJpaTest
+@Slf4j
 class LaunchByTargetConfigPreferredSpecificationTest {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchByTargetConfigPreferredSpecificationTest.class);
 
 	@Autowired
 	private LaunchRepository launchRepository;
@@ -46,18 +44,18 @@ class LaunchByTargetConfigPreferredSpecificationTest {
 	public void init() {
 		// Saving entities config / preferred / target
 		// Config
-		LOGGER.info("Saving entity config with name [{}]", "Config");
+		log.info("Saving entity config with name [{}]", "Config");
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
 		launchConfigEntity.setName("Config");
 		launchConfigRepository.saveAndFlush(launchConfigEntity);
 		// Preferred
-		LOGGER.info("Saving entity preferred with name [{}]", "Preferred");
+		log.info("Saving entity preferred with name [{}]", "Preferred");
 		LaunchPreferredEntity launchPreferredEntity = new LaunchPreferredEntity();
 		launchPreferredEntity.setName("Preferred");
 		launchPreferredEntity.setType(PreferredType.PROPERTY.getCode());
 		launchPreferredRepository.saveAndFlush(launchPreferredEntity);
 		// Target
-		LOGGER.info("Saving entity target with name [{}]", "Target");
+		log.info("Saving entity target with name [{}]", "Target");
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("Target");
 		targetEntity.setType(TargetType.USER);
@@ -89,7 +87,7 @@ class LaunchByTargetConfigPreferredSpecificationTest {
 		LaunchEntity entity = buildLaunch("Launch");
 
 		// Save the entity
-		LOGGER.info("Saving entity Launch with selection [{}]", entity.getSelection());
+		log.info("Saving entity Launch with selection [{}]", entity.getSelection());
 		entity = launchRepository.saveAndFlush(entity);
 
 		// Create the specification to query the launch table
@@ -99,7 +97,7 @@ class LaunchByTargetConfigPreferredSpecificationTest {
 				Collections.singletonList(launchPreferredRepository.findByName("Preferred")));
 
 		// Try to retrieve the preference with the specification
-		LOGGER.info("Retrieving entities thanks to the specification built");
+		log.info("Retrieving entities thanks to the specification built");
 		List<LaunchEntity> entitiesFound = launchRepository.findAll(where(launchSpecification));
 
 		// Test results

@@ -1,11 +1,9 @@
 package org.weasis.manager.back.service.impl;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -14,16 +12,14 @@ import org.weasis.manager.back.entity.GroupEntityPK;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.repository.GroupRepository;
 import org.weasis.manager.back.service.GroupService;
-import org.weasis.manager.back.util.MDCUtil;
 
 /**
  * Service managing the groups
  */
 @Service
 @Transactional
+@Slf4j
 public class GroupServiceImpl implements GroupService {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(GroupServiceImpl.class);
 
 	// Repositories
 	private final GroupRepository groupRepository;
@@ -35,44 +31,28 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public List<GroupEntity> retrieveGroupsByMember(TargetEntity member) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("retrieveGroupsByMember");
-
+		log.debug("retrieveGroupsByMember");
 		// Retrieve the different groups from DB
-		List<GroupEntity> results = groupRepository
-				.findByGroupEntityPKMemberId(Objects.nonNull(member) ? member.getId() : null);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return results;
+		return groupRepository.findByGroupEntityPKMemberId(Objects.nonNull(member) ? member.getId() : null);
 	}
 
 	@Override
 	public List<GroupEntity> retrieveGroupsByGroup(TargetEntity group) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("retrieveGroupsByGroup");
-
+		log.debug("retrieveGroupsByGroup");
 		// Retrieve the different groups from DB
-		List<GroupEntity> results = groupRepository
-				.findByGroupEntityPKGroupId(Objects.nonNull(group) ? group.getId() : null);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return results;
+		return groupRepository.findByGroupEntityPKGroupId(Objects.nonNull(group) ? group.getId() : null);
 	}
 
 	@Override
 	public List<GroupEntity> createGroupAssociation(TargetEntity groupEntity, List<TargetEntity> targetEntities) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("createGroupAssociation");
+		log.debug("createGroupAssociation");
 
 		// Create the group association
 		List<GroupEntity> groups = targetEntities.stream().map(t -> createGroup(groupEntity, t))
 				.collect(Collectors.toList());
 
 		// Save in database
-		List<GroupEntity> groupsSaved = groupRepository.saveAll(groups);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return groupsSaved;
+		return groupRepository.saveAll(groups);
 	}
 
 	@Override
@@ -87,59 +67,46 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public void deleteGroupAssociation(TargetEntity group) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("deleteGroupAssociation");
+		log.debug("deleteGroupAssociation");
 
 		// Find associations to delete
 		List<GroupEntity> groupAssociationsToDelete = groupRepository.findByGroupEntityPKGroupId(group.getId());
 
 		// Delete associations
 		groupRepository.deleteAll(groupAssociationsToDelete);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
 	public void deleteMemberAssociation(TargetEntity member) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("deleteMemberAssociation");
+		log.debug("deleteMemberAssociation");
 
 		// Find associations to delete
 		List<GroupEntity> groupAssociationsToDelete = groupRepository.findByGroupEntityPKMemberId(member.getId());
 
 		// Delete associations
 		groupRepository.deleteAll(groupAssociationsToDelete);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-
 	}
 
 	@Override
 	public void deleteMembers(TargetEntity group, List<TargetEntity> members) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("deleteMembers");
+		log.debug("deleteMembers");
 
 		// Create the group association
 		List<GroupEntity> groupEntities = members.stream().map(t -> createGroup(group, t)).collect(Collectors.toList());
 
 		// Delete in database
 		groupRepository.deleteAll(groupEntities);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
 	public void deleteGroups(TargetEntity member, List<TargetEntity> groups) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("deleteGroups");
+		log.debug("deleteGroups");
 
 		// Create the group association
 		List<GroupEntity> groupEntities = groups.stream().map(g -> createGroup(g, member)).collect(Collectors.toList());
 
 		// Delete in database
 		groupRepository.deleteAll(groupEntities);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 }

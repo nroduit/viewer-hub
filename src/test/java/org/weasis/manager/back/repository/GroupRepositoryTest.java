@@ -7,9 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
 import java.util.Optional;
+import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.GroupEntity;
@@ -18,9 +17,8 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 
 @DataJpaTest
+@Slf4j
 public class GroupRepositoryTest {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(GroupRepositoryTest.class);
 
 	@Autowired
 	private GroupRepository groupRepository;
@@ -73,7 +71,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		LOGGER.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 
@@ -82,7 +80,7 @@ public class GroupRepositoryTest {
 		assertEquals("MEMBER", targetRepository.findById(entity.getGroupEntityPK().getMemberId()).get().getName());
 		assertEquals(targetGroup.getId(), entity.getGroupEntityPK().getGroupId());
 		assertEquals(targetMember.getId(), entity.getGroupEntityPK().getMemberId());
-		LOGGER.info("Entity Target with  with Group ID [{}] and Member ID [{}] saved",
+		log.info("Entity Target with  with Group ID [{}] and Member ID [{}] saved",
 				entity.getGroupEntityPK().getGroupId(), entity.getGroupEntityPK().getMemberId());
 
 		// Find By Id
@@ -93,8 +91,7 @@ public class GroupRepositoryTest {
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		LOGGER.info("Entity Target found with name [{}] and id [{}]",
-				foundByIdOpt.get().getGroupEntityPK().getGroupId(),
+		log.info("Entity Target found with name [{}] and id [{}]", foundByIdOpt.get().getGroupEntityPK().getGroupId(),
 				foundByIdOpt.get().getGroupEntityPK().getMemberId());
 		assertEquals(entity.getGroupEntityPK().getGroupId(), foundByIdOpt.get().getGroupEntityPK().getGroupId());
 		assertEquals(entity.getGroupEntityPK().getMemberId(), foundByIdOpt.get().getGroupEntityPK().getMemberId());
@@ -114,7 +111,7 @@ public class GroupRepositoryTest {
 
 		// Save the entity
 		entity = groupRepository.saveAndFlush(entity);
-		LOGGER.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 
 		// Find all
@@ -124,7 +121,7 @@ public class GroupRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		LOGGER.info("Number of entities found [{}]", all.size());
+		log.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -140,7 +137,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		LOGGER.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 
@@ -156,12 +153,12 @@ public class GroupRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		GroupEntityPK id = entity.getGroupEntityPK();
-		LOGGER.info("Deleting entity with id [{}]", id);
+		log.info("Deleting entity with id [{}]", id);
 		groupRepository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = groupRepository.findById(id);
-		LOGGER.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
+		log.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
@@ -179,7 +176,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		LOGGER.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 
@@ -205,7 +202,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		LOGGER.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 

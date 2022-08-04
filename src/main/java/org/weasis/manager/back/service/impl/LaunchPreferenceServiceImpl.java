@@ -2,7 +2,6 @@ package org.weasis.manager.back.service.impl;
 
 import java.io.Serializable;
 import java.sql.SQLException;
-import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -13,15 +12,14 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
+import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -32,7 +30,6 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.model.LaunchPreference;
 import org.weasis.manager.back.model.LaunchPreferencesData;
 import org.weasis.manager.back.model.PreferenceLaunch;
@@ -44,7 +41,6 @@ import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.LaunchByTargetConfigPreferredSpecification;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
-import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
 import org.weasis.manager.back.util.XmlUtil;
 
@@ -53,11 +49,10 @@ import org.weasis.manager.back.util.XmlUtil;
  */
 @Service
 @Transactional
+@Slf4j
 public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Serializable {
 
 	private static final long serialVersionUID = 6169958674513752164L;
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchPreferenceServiceImpl.class);
 
 	// Repositories
 	private final LaunchRepository launchRepository;
@@ -92,9 +87,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	@Override
 	public void createLaunchPreference(TargetEntity targetEntity, WeasisConfig weasisConfig,
 			LaunchPreference launchPreference) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("createLaunchPreference", targetEntity.getName(), weasisConfig.getName(),
-				launchPreference.getName(), launchPreference.getValue());
+		log.debug("createLaunchPreference");
 
 		// Check if the target already exists
 		if (!targetRepository.existsByNameIgnoreCase(targetEntity.getName())) {
@@ -105,28 +98,21 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		// Save a new launch in DB
 		launchRepository.save(buildNewLaunch(targetEntity.getId(), weasisConfig.getId(), launchPreference.getId(),
 				launchPreference.getValue()));
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
 	public Long getLaunchPreferedId(String launchPreferedName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("getLaunchPreferedId", launchPreferedName);
+		log.debug("getLaunchPreferedId");
 
 		// Retrieve launch prefered by name
 		LaunchPreferredEntity launchPreferredEntity = launchPreferredRepository.findByName(launchPreferedName);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 		return launchPreferredEntity.getId();
 	}
 
 	@Override
 	public LaunchPreferencesData getLaunchPreferences(TargetEntity target, WeasisConfig selectedWeasisConfig)
 			throws SQLException {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("getLaunchPreferences", target.getName(),
-				selectedWeasisConfig.getId().toString());
+		log.debug("getLaunchPreferences");
 
 		// Get the target corresponding to the name requested
 		TargetEntity targetEntity = targetRepository.findByNameIgnoreCase(target.getName());
@@ -156,7 +142,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 						p.getSelection());
 			}).collect(Collectors.toList());
 
-			MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 			return transform(target, selectedWeasisConfig, launchPreferences);
 		}
 		return new LaunchPreferencesData(target, selectedWeasisConfig);
@@ -165,9 +150,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	@Override
 	public void updateLaunchPreference(TargetEntity target, WeasisConfig weasisConfig,
 			LaunchPreference launchPreference) throws SQLException {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("updateLaunchPreference", target.getName(), weasisConfig.getName(),
-				launchPreference.getName(), launchPreference.getValue());
+		log.debug("updateLaunchPreference");
 
 		// Apply the specification to retrieve results
 		List<LaunchEntity> launchEntities = retrieveLaunchesByTargetNameConfigPreferedIds(target.getName(),
@@ -178,16 +161,12 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 		// Save the entities
 		launchEntities.forEach(launchRepository::save);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
 	public void deleteLaunchPreference(TargetEntity target, WeasisConfig weasisConfig, Long launchPreferenceId)
 			throws SQLException {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("deleteLaunchPreference", target.getName(), weasisConfig.getName(),
-				launchPreferenceId.toString());
+		log.debug("deleteLaunchPreference");
 
 		// Apply the specification to retrieve results
 		List<LaunchEntity> launchEntities = retrieveLaunchesByTargetNameConfigPreferedIds(target.getName(),
@@ -195,23 +174,17 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 		// Delete the entities
 		launchEntities.forEach(launchRepository::delete);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
 	public String retrieveLaunchValue(String targetName, String configName, String preferedName, boolean prettyPrint) {
-		Instant tStart = Instant.now();
-
-		MDCUtil.startDBOperationLogging("retrieveLaunchValue", targetName, configName, preferedName);
+		log.debug("retrieveLaunchValue");
 
 		// Retrieve Launch Entity By Target/Config/Prefered names
 		LaunchEntity launch = retrieveLaunchByTargetConfigPreferedNames(targetName, configName, preferedName);
 
 		// Get the launch value
 		String launchValue = launch != null ? launch.getSelection() : null;
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 
 		if (launchValue != null && prettyPrint) {
 			launchValue = XmlUtil.prettyPrint(launchValue);
@@ -458,12 +431,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	@Override
 	public List<WeasisConfig> getAllWeasisConfig() {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("getAllWeasisConfig");
-		List<WeasisConfig> weasisConfigs = launchConfigRepository.findAll().stream()
-				.map(p -> new WeasisConfig(p.getId(), p.getName())).collect(Collectors.toList());
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return weasisConfigs;
+		log.debug("getAllWeasisConfig");
+		return launchConfigRepository.findAll().stream().map(p -> new WeasisConfig(p.getId(), p.getName()))
+				.collect(Collectors.toList());
 	}
 
 	@Override
@@ -493,26 +463,17 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	@Override
 	public List<LaunchConfigEntity> createLaunchConfigs(List<LaunchConfigEntity> configs) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> createLaunchConfigs");
+		log.debug("createLaunchConfigs");
 
 		// Save the launch config provided
-		List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository.saveAll(configs);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return launchConfigEntities;
+		return launchConfigRepository.saveAll(configs);
 	}
 
 	@Override
 	public List<LaunchPreferredEntity> createLaunchPrefered(List<LaunchPreferredEntity> launchPrefered) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> createLaunchPrefered");
-
+		log.debug("createLaunchPrefered");
 		// Save the launch prefered provided
-		List<LaunchPreferredEntity> launchPreferedEntities = launchPreferredRepository.saveAll(launchPrefered);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return launchPreferedEntities;
+		return launchPreferredRepository.saveAll(launchPrefered);
 	}
 
 	@Override
@@ -543,7 +504,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	@Override
 	public List<LaunchEntity> createLaunches(List<LaunchEntity> launches) {
-		LOGGER.debug("LaunchPreferenceService -> createLaunches");
+		log.debug("LaunchPreferenceService -> createLaunches");
 
 		// Retrieve the entities config/prefered/target
 		List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository.findByNameIn(
@@ -589,13 +550,10 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	@Override
 	public String deleteLaunches(List<LaunchEntity> launches) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> deleteLaunches");
+		log.debug("deleteLaunches");
 
 		// Delete entities in database
 		launchRepository.deleteAll(launches);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 
 		return "deleted";
 	}
@@ -616,19 +574,15 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParameterDeleteLaunchConfig(String launchConfigName, Instant tStart) {
-		ResponseEntity<Object> response = null;
+	public void checkParameterDeleteLaunchConfig(String launchConfigName) {
 		if (launchConfigName == null || launchConfigName.trim().isEmpty()) {
 			// case there is an error in the name of the launch config: empty or not
 			// filled
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Delete not done: wrong parameters"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: wrong parameters");
 		}
 		else if (!launchConfigRepository.existsByName(launchConfigName)) {
 			// case launch config not existing
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage("Delete not done: launch config not existing"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: launch config not existing");
 		}
 		// Check launch config not associated to a launch entity
 		else {
@@ -638,43 +592,33 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			// Check if launch config is associated to a launch
 			if (launchRepository.existsByLaunchEntityPKLaunchConfigId(launchConfigFound.getId())) {
 				// case there is a launch associated to the launch config:
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Delete not done: a launch is associated to the launch config. Please remove launch before deleting launch config."));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+				throw new ConstraintException(
+						"Delete not done: a launch is associated to the launch config. Please remove launch before deleting launch config.");
 			}
 		}
-
-		return response;
 	}
 
 	@Override
 	public void deleteLaunchConfig(String launchConfigName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> deleteLaunchConfig");
+		log.debug("deleteLaunchConfig");
 
 		// Retrieve the launch config
 		LaunchConfigEntity launchConfig = launchConfigRepository.findByName(launchConfigName);
 
 		// Delete launch config
 		launchConfigRepository.delete(launchConfig);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParameterDeleteLaunchPrefered(String launchPreferedName, Instant tStart) {
-		ResponseEntity<Object> response = null;
+	public void checkParameterDeleteLaunchPrefered(String launchPreferedName) {
 		if (launchPreferedName == null || launchPreferedName.trim().isEmpty()) {
 			// case there is an error in the name of the launch prefered: empty or not
 			// filled
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Delete not done: wrong parameters"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: wrong parameters");
 		}
 		else if (!launchPreferredRepository.existsByName(launchPreferedName)) {
 			// case launch prefered not existing
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage("Delete not done: launch prefered not existing"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: launch prefered not existing");
 		}
 		// Check launch prefered not associated to a launch entity
 		else {
@@ -684,26 +628,20 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			// Check if launch prefered is associated to a launch
 			if (launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId()))
 				// case there is a launch associated to the launch prefered:
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Delete not done: a launch is associated to the launch prefered. Please remove launch before deleting launch prefered."));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+				throw new ConstraintException(
+						"Delete not done: a launch is associated to the launch prefered. Please remove launch before deleting launch prefered.");
 		}
-
-		return response;
 	}
 
 	@Override
 	public void deleteLaunchPrefered(String launchPreferedName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> deleteLaunchPrefered");
+		log.debug("deleteLaunchPrefered");
 
 		// Retrieve the launch prefered
 		LaunchPreferredEntity launchPrefered = launchPreferredRepository.findByName(launchPreferedName);
 
 		// Delete launch Prefered
 		launchPreferredRepository.delete(launchPrefered);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 	}
 
 	@Override
@@ -737,38 +675,23 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	@Override
 	public List<LaunchPreferredEntity> retrieveLaunchPrefered(String preferedType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> retrieveLaunchPrefered");
-
+		log.debug("retrieveLaunchPrefered");
 		// Retrieve all the launch prefered
-		List<LaunchPreferredEntity> launchPreferedEntities = preferedType == null ? launchPreferredRepository.findAll()
+		return preferedType == null ? launchPreferredRepository.findAll()
 				: launchPreferredRepository.findByType(preferedType);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-
-		return launchPreferedEntities;
 	}
 
 	@Override
 	public boolean existLaunchPreferedPreferedType(String preferedType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> existLaunchPreferedPreferedType");
-		boolean exist = launchPreferredRepository.existsByType(preferedType);
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return exist;
+		log.debug("existLaunchPreferedPreferedType");
+		return launchPreferredRepository.existsByType(preferedType);
 	}
 
 	@Override
 	public List<LaunchConfigEntity> retrieveLaunchConfig() {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("LaunchPreferenceService -> retrieveLaunchConfig");
-
+		log.debug("retrieveLaunchConfig");
 		// Retrieve all the launch config
-		List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository.findAll();
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-
-		return launchConfigEntities;
+		return launchConfigRepository.findAll();
 	}
 
 	@Override

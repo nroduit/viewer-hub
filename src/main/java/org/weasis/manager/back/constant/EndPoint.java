@@ -15,7 +15,7 @@ package org.weasis.manager.back.constant;
 public class EndPoint {
 
 	// Paths
-	private static final String PREFIX_PATH = "/ws";
+	private static final String PREFIX_PATH = "/weasisconfig/ws";
 
 	// Group
 	public static final String GROUP_PATH = PREFIX_PATH + "/group";

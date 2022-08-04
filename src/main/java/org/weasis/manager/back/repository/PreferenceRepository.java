@@ -13,25 +13,6 @@ import org.weasis.manager.back.entity.PreferenceEntity;
 public interface PreferenceRepository extends JpaRepository<PreferenceEntity, Long>, JpaSpecificationExecutor {
 
 	/**
-	 * Retrieve the list of distinct host names
-	 * @return List of distinct host names
-	 */
-	// TODO: replace by call of repo target with filter on type host and stream.distinct()
-	// on list
-	// @Query("SELECT DISTINCT target FROM PreferenceEntity WHERE target LIKE 'host_%'")
-	// List<String> findDistinctHostNames();
-
-	/**
-	 * Retrieve the list of distinct user names
-	 * @return List of distinct user names
-	 */
-	// TODO: replace by call of repo target with filter on type user and stream.distinct()
-	// on list
-	// @Query("SELECT DISTINCT target FROM PreferenceEntity WHERE target NOT LIKE
-	// 'host_%'")
-	// List<String> findDistinctUserNames();
-
-	/**
 	 * Get all the PreferenceEntity with target name in parameter
 	 * @param targetName Target name to look for
 	 * @return List of preference entities matching the target name in parameter

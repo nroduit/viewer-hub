@@ -12,6 +12,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
 
 /**
  * Entity for the table Launch_Config.
@@ -25,6 +26,7 @@ public class LaunchConfigEntity implements Serializable {
 
 	private Long id;
 
+	@NotBlank
 	private String name;
 
 	@Id
@@ -44,6 +46,7 @@ public class LaunchConfigEntity implements Serializable {
 	@Column(name = "name", nullable = false, length = 100)
 	@JacksonXmlProperty(localName = "Name")
 	@Schema(description = "Launch Config Name")
+
 	public String getName() {
 		return name;
 	}

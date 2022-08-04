@@ -13,6 +13,8 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Table;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
 import org.weasis.manager.back.entity.converter.TargetTypeConverter;
 import org.weasis.manager.back.enums.TargetType;
 
@@ -49,6 +51,7 @@ public class TargetEntity implements Serializable {
 	@Column(name = "name", nullable = false, length = 100)
 	@JacksonXmlProperty(localName = "Name")
 	@Schema(description = "Name of the target")
+	@NotBlank
 	public String getName() {
 		return name != null ? name.trim().toUpperCase() : null;
 	}
@@ -62,6 +65,7 @@ public class TargetEntity implements Serializable {
 	@Convert(converter = TargetTypeConverter.class)
 	@JacksonXmlProperty(localName = "Type")
 	@Schema(description = "Type of the target")
+	@NotNull
 	public TargetType getType() {
 		return type;
 	}

@@ -9,8 +9,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -18,6 +17,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -39,9 +39,9 @@ import org.weasis.manager.back.util.PropertiesLoader;
 @Controller
 @RequestMapping(EndPoint.LAUNCH_CONFIG_PATH)
 @Tag(name = "Weasis Config Preference", description = "API Endpoints for Weasis Config Preference")
+@Validated
+@Slf4j
 public class LaunchConfigController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchConfigController.class);
 
 	public static final String PARAM_USER = "user";
 
@@ -112,7 +112,7 @@ public class LaunchConfigController {
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
 			// ServerHttpRequest request, Model model) {
 			HttpServletRequest request, Model model) {
-		Instant tStart = Instant.now();
+		log.debug("retrieveLaunchConfigPreferences");
 
 		// HANDLE launchConfig.properties PARAMETERS
 		MultiValueMap<String, String> launchPropertiesMap = PropertiesLoader.getNewLaunchPropertyMap();
@@ -137,8 +137,6 @@ public class LaunchConfigController {
 		// final String versionParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_VERSION);
 		// TODO version overload not handled yet
 
-		MDCUtil.startWSLogging("getLaunchConfig", null, null, userParam, hostParam, extendedConfigParam);
-
 		// GET_USER from parameters
 		String user = optionalValidParam.apply(userParam).orElse(null);
 
@@ -150,19 +148,16 @@ public class LaunchConfigController {
 		String extendedConfig = optionalValidParam.apply(extendedConfigParam).orElse(DEFAULT_PROFILE);
 
 		MultiValueMap<String, String> launchPropertiesFilledWithDBValues = new LinkedMultiValueMap<>();
-		try {
-			// Build Launch Configuration
-			launchPropertiesFilledWithDBValues = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-					user, host, extendedConfig);
-		}
-		catch (Exception e) {
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-		}
+
+		// Build Launch Configuration
+		launchPropertiesFilledWithDBValues = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, user,
+				host, extendedConfig);
 
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesFilledWithDBValues);
 
-		MDCUtil.endWSLogging(tStart, true, LOGGER, "", null);
+		log.info("Launch config preferences have been retrieved");
+
 		return "launchConfigTemplate";
 	}
 
@@ -192,7 +187,7 @@ public class LaunchConfigController {
 			MDC.put(MDC_WEASIS_ERRORS, Integer.toString(performanceModel.getErrors()));
 		}
 		finally {
-			MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
+			MDCUtil.endWSLogging(tStart, true, null, null);
 		}
 	}
 

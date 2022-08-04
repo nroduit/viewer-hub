@@ -2,12 +2,10 @@ package org.weasis.manager.back.service.impl;
 
 import java.io.Serializable;
 import java.sql.SQLException;
-import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.Collections;
 import java.util.Optional;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -23,7 +21,6 @@ import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.PreferenceByUserProfileModuleSpecification;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
-import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.XmlUtil;
 
 /**
@@ -31,11 +28,10 @@ import org.weasis.manager.back.util.XmlUtil;
  */
 @Service
 @Transactional
+@Slf4j
 public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceService, Serializable {
 
 	private static final long serialVersionUID = -4268671207559252688L;
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(ApplicationPreferenceServiceImpl.class);
 
 	private static final String WEASIS_MODULE_FOR_WEASIS_APPLICATION = "weasis";
 
@@ -66,39 +62,30 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	@Override
 	public void createWeasisPreferences(String user, String profileName, String moduleName, String preferences)
 			throws SQLException {
-		Instant tStart = Instant.now();
+		log.debug("createWeasisPreferences");
 
 		// Check if we have a profile and module entities
 		if (moduleRepository.existsByName(moduleName) && profileRepository.existsByName(profileName)) {
 			Long profileId = profileRepository.findByName(profileName).getId();
 			Long moduleId = moduleRepository.findByName(moduleName).getId();
 
-			MDCUtil.startDBOperationLogging("createWeasisPreferences", user, profileId.toString(), moduleId.toString(),
-					preferences);
-
 			// Save a new preference in DB
 			preferenceRepository.save(buildNewApplicationPreference(user, profileId, moduleId, preferences));
-
-			MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 		}
 	}
 
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName, boolean prettyPrint)
 			throws SQLException {
-		Instant tStart = Instant.now();
+		log.debug("readWeasisPreferences");
 
 		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
-
-		MDCUtil.startDBOperationLogging("readWeasisPreferences", user, profileName, moduleName);
 
 		// Retrieve Preference By User/Module/Profile names
 		PreferenceEntity preference = retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
 
 		// Get the preference content
 		String preferenceContent = preference != null ? preference.getContent() : null;
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 
 		if (preferenceContent != null && prettyPrint) {
 			preferenceContent = XmlUtil.prettyPrint(preferenceContent);
@@ -109,17 +96,16 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName) throws SQLException {
+		log.debug("readWeasisPreferences");
 		return readWeasisPreferences(user, profileName, moduleName, false);
 	}
 
 	@Override
 	public OperationType updateWeasisPreferences(String user, String profileName, String moduleName, String preferences)
 			throws SQLException {
+		log.debug("updateWeasisPreferences");
 		OperationType operationType;
 		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
-
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("updateWeasisPreferences", user, profileName, moduleName);
 
 		if (!moduleRepository.existsByName(moduleName)) {
 			ModuleEntity entity = new ModuleEntity();
@@ -138,7 +124,6 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 			operationType = OperationType.CREATION;
 		}
 		else {
-
 			// Retrieve Preference By User/Module/Profile names
 			PreferenceEntity preference = retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
 			Long preferencesId = preference != null ? preference.getId() : null;
@@ -154,8 +139,6 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 				operationType = OperationType.UPDATE;
 			}
 		}
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
 
 		return operationType;
 	}

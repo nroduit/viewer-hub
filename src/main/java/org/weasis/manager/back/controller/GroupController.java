@@ -8,16 +8,16 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,13 +27,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.controller.exception.NotFoundException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.TargetService;
-import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.SpringDocUtil;
 
 /**
@@ -42,9 +42,9 @@ import org.weasis.manager.back.util.SpringDocUtil;
 @RestController
 @RequestMapping(EndPoint.GROUP_PATH)
 @Tag(name = "Group", description = "API Endpoints for Group")
+@Slf4j
+@Validated
 public class GroupController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(GroupController.class);
 
 	// Request params
 	private static final String PARAM_GROUP_NAME = "groupName";
@@ -88,8 +88,9 @@ public class GroupController {
 	 */
 	@PostMapping(value = "/users", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> associateUsersToUserGroup(@RequestParam(PARAM_GROUP_NAME) String userGroupName,
-			@RequestBody List<TargetEntity> userTargets) {
+	public ResponseEntity<List<GroupEntity>> associateUsersToUserGroup(
+			@RequestParam(PARAM_GROUP_NAME) @NotBlank String userGroupName,
+			@RequestBody @Valid List<TargetEntity> userTargets) {
 		return associateTargetsToTargetGroup(userGroupName, userTargets, TargetType.USER);
 	}
 
@@ -113,8 +114,9 @@ public class GroupController {
 	 */
 	@PostMapping(value = "/hosts", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> associateHostsToHostGroup(@RequestParam(PARAM_GROUP_NAME) String hostGroupName,
-			@RequestBody List<TargetEntity> hostTargets) {
+	public ResponseEntity<List<GroupEntity>> associateHostsToHostGroup(
+			@RequestParam(PARAM_GROUP_NAME) @NotBlank String hostGroupName,
+			@RequestBody @Valid List<TargetEntity> hostTargets) {
 		return associateTargetsToTargetGroup(hostGroupName, hostTargets, TargetType.HOST);
 	}
 
@@ -125,37 +127,26 @@ public class GroupController {
 	 * @param targetType Target type
 	 * @return the response of the association
 	 */
-	private ResponseEntity<Object> associateTargetsToTargetGroup(String groupName, List<TargetEntity> targets,
-			TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("GroupController -> associateTargetsToTargetGroup", null, null, targets.toString());
+	private ResponseEntity<List<GroupEntity>> associateTargetsToTargetGroup(String groupName,
+			List<TargetEntity> targets, TargetType targetType) {
+		log.debug("GroupController -> associateTargetsToTargetGroup");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = targetService.checkParametersAssociation(groupName, targets, targetType,
-				tStart, "created");
+		targetService.checkParametersAssociation(groupName, targets, targetType, "created");
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// retrieve the group
-				TargetEntity groupEntity = targetService.retrieveTargetByNameAndType(groupName,
-						Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
-				// retrieve the targets
-				List<TargetEntity> targetEntities = targets.stream()
-						.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
-						.collect(Collectors.toList());
+		// retrieve the group
+		TargetEntity groupEntity = targetService.retrieveTargetByNameAndType(groupName,
+				Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
+		// retrieve the targets
+		List<TargetEntity> targetEntities = targets.stream()
+				.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
+				.collect(Collectors.toList());
+		// save in database
+		List<GroupEntity> groupAssociations = groupService.createGroupAssociation(groupEntity, targetEntities);
 
-				// save in database
-				response = ResponseEntity.ok().body(groupService.createGroupAssociation(groupEntity, targetEntities));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Association not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		log.info("Associations for group %s have been created".formatted(groupName));
+		return ResponseEntity.ok().body(groupAssociations);
 	}
 
 	@Operation(summary = "Delete members of a user group",
@@ -176,8 +167,9 @@ public class GroupController {
 	 * @return RESULT_MEMBERS_DELETED, otherwise error message
 	 */
 	@DeleteMapping(value = "/users", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteUsersFromUserGroup(@RequestParam(value = PARAM_GROUP_NAME) String groupName,
-			@RequestBody List<TargetEntity> members) {
+	public ResponseEntity<String> deleteUsersFromUserGroup(
+			@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
+			@RequestBody @Valid List<TargetEntity> members) {
 		return deleteMembersFromGroup(groupName, members, TargetType.USER);
 	}
 
@@ -199,8 +191,9 @@ public class GroupController {
 	 * @return RESULT_MEMBERS_DELETED, otherwise error message
 	 */
 	@DeleteMapping(value = "/hosts", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteHostsFromHostGroup(@RequestParam(value = PARAM_GROUP_NAME) String groupName,
-			@RequestBody List<TargetEntity> members) {
+	public ResponseEntity<String> deleteHostsFromHostGroup(
+			@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
+			@RequestBody @Valid List<TargetEntity> members) {
 		return deleteMembersFromGroup(groupName, members, TargetType.HOST);
 	}
 
@@ -211,39 +204,25 @@ public class GroupController {
 	 * @param targetType Target type
 	 * @return RESULT_MEMBERS_DELETED, otherwise error message
 	 */
-	private ResponseEntity<Object> deleteMembersFromGroup(String groupName, List<TargetEntity> members,
+	private ResponseEntity<String> deleteMembersFromGroup(String groupName, List<TargetEntity> members,
 			TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("GroupController -> deleteMembersFromGroup", null, null, members.toString());
+		log.debug("GroupController -> deleteMembersFromGroup");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = targetService.checkParametersAssociation(groupName, members, targetType,
-				tStart, "deleted");
+		targetService.checkParametersAssociation(groupName, members, targetType, "deleted");
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// retrieve the group
-				TargetEntity groupEntity = targetService.retrieveTargetByNameAndType(groupName,
-						Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
-				// retrieve the targets
-				List<TargetEntity> targetEntities = members.stream()
-						.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
-						.collect(Collectors.toList());
-
-				// delete in database
-				groupService.deleteMembers(groupEntity, targetEntities);
-
-				response = ResponseEntity.ok().body(RESULT_MEMBERS_DELETED);
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Delete not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		// retrieve the group
+		TargetEntity groupEntity = targetService.retrieveTargetByNameAndType(groupName,
+				Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
+		// retrieve the targets
+		List<TargetEntity> targetEntities = members.stream()
+				.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
+				.collect(Collectors.toList());
+		// delete in database
+		groupService.deleteMembers(groupEntity, targetEntities);
+		log.info(RESULT_MEMBERS_DELETED);
+		return ResponseEntity.ok().body(RESULT_MEMBERS_DELETED);
 	}
 
 	@Operation(summary = "Retrieve user groups", description = "Retrieve targets with TargetType = 'USERGROUP'",
@@ -257,7 +236,7 @@ public class GroupController {
 	 * @return all the user groups
 	 */
 	@GetMapping(value = "/users", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveUserGroups() {
+	public ResponseEntity<List<TargetEntity>> retrieveUserGroups() {
 		return retrieveGroups(TargetType.USER_GROUP);
 	}
 
@@ -272,7 +251,7 @@ public class GroupController {
 	 * @return all the host groups
 	 */
 	@GetMapping(value = "/hosts", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveHostGroups() {
+	public ResponseEntity<List<TargetEntity>> retrieveHostGroups() {
 		return retrieveGroups(TargetType.HOST_GROUP);
 	}
 
@@ -281,20 +260,11 @@ public class GroupController {
 	 * @param targetType Target type
 	 * @return the groups found
 	 */
-	private ResponseEntity<Object> retrieveGroups(TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("GroupController -> retrieveGroups", null, null, targetType.getCode());
-		ResponseEntity<Object> response;
-		try {
-			response = ResponseEntity.ok().body(targetService.retrieveTargetsByType(targetType));
-			MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-		}
-		catch (Exception e) {
-			response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-					.body(new ErrorMessage("Could not retrieve groups: Internal server error => " + e.getMessage()));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-		}
-		return response;
+	private ResponseEntity<List<TargetEntity>> retrieveGroups(TargetType targetType) {
+		log.debug("GroupController -> retrieveGroups");
+		List<TargetEntity> targetEntities = targetService.retrieveTargetsByType(targetType);
+		log.info("Retrieved %s targets".formatted(targetType.getDescription()));
+		return ResponseEntity.ok().body(targetService.retrieveTargetsByType(targetType));
 	}
 
 	@Operation(summary = "Retrieve members of the user group in parameter",
@@ -314,7 +284,8 @@ public class GroupController {
 	 * @return all the user groups
 	 */
 	@GetMapping(value = "/users/{groupName}", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveUsersFromUserGroup(@PathVariable(value = PARAM_GROUP_NAME) String groupName) {
+	public ResponseEntity<List<TargetEntity>> retrieveUsersFromUserGroup(
+			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
 		return retrieveTargetsFromGroups(groupName, TargetType.USER_GROUP);
 	}
 
@@ -335,7 +306,8 @@ public class GroupController {
 	 * @return all the host groups
 	 */
 	@GetMapping(value = "/hosts/{groupName}", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveHostsFromHostGroup(@PathVariable(value = PARAM_GROUP_NAME) String groupName) {
+	public ResponseEntity<List<TargetEntity>> retrieveHostsFromHostGroup(
+			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
 		return retrieveTargetsFromGroups(groupName, TargetType.HOST_GROUP);
 	}
 
@@ -345,41 +317,26 @@ public class GroupController {
 	 * @param targetType Target Type
 	 * @return the targets found for a group
 	 */
-	private ResponseEntity<Object> retrieveTargetsFromGroups(String groupName, TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("GroupController -> retrieveTargetsFromGroups", null, null, groupName,
-				targetType.getCode());
-		ResponseEntity<Object> response;
-		try {
-			if (groupName == null) {
-				// case group name empty
-				response = ResponseEntity.badRequest().body(new ErrorMessage("Group name empty"));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-			}
-			else {
-				// retrieve the group
-				TargetEntity group = targetService.retrieveTargetByNameAndType(groupName, targetType);
+	private ResponseEntity<List<TargetEntity>> retrieveTargetsFromGroups(String groupName, TargetType targetType) {
+		log.debug("GroupController -> retrieveTargetsFromGroups");
+		ResponseEntity<List<TargetEntity>> response;
 
-				if (group == null) {
-					// case group name not found
-					response = ResponseEntity.badRequest().body(new ErrorMessage(
-							String.format("Group name %s with type %s not found", groupName, targetType.getCode())));
-					MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-				}
-				else {
-					// retrieve targets from the group
-					response = ResponseEntity.ok()
-							.body(targetService.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(group).stream()
-									.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList())));
-					MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-				}
-			}
+		// retrieve the group
+		TargetEntity group = targetService.retrieveTargetByNameAndType(groupName, targetType);
+		if (group == null) {
+			// case group name not found
+			throw new NotFoundException(
+					String.format("Group name %s with type %s not found", groupName, targetType.getCode()));
 		}
-		catch (Exception e) {
-			response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorMessage(
-					"Could not retrieve targets from group: Internal server error => " + e.getMessage()));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+		else {
+			// retrieve targets from the group
+			List<TargetEntity> targetEntities = targetService
+					.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(group).stream()
+							.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList()));
+			log.info("Retrieved targets from group %s".formatted(groupName));
+			response = ResponseEntity.ok().body(targetEntities);
 		}
+
 		return response;
 	}
 

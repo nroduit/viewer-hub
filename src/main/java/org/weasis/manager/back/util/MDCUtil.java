@@ -2,63 +2,23 @@ package org.weasis.manager.back.util;
 
 import java.time.Duration;
 import java.time.Instant;
-import org.slf4j.Logger;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;
 import org.weasis.manager.back.constant.MDCConstants;
 import org.weasis.manager.back.constant.MDCMessages;
 
+@Slf4j
 public class MDCUtil {
 
 	private static final String MDC_LOGTYPE_APP = "APP"; // Log of type Application
-
-	private static final String MDC_LOGTYPE_WSCALL = "WS"; // Log of type Call External
-															// Web Service
-
-	private static final String MDC_LOGTYPE_DATABASE = "DB"; // Log of type Database
-																// Operation
-
-	private static final String MDC_LOGTYPE_FILESYSTEM = "FS"; // Log of type File System
-																// Operation
-
-	private static final String MDC_LOGTYPE_DICOM = "DICOM"; // Log of type Dicom Network
-																// Operation
 
 	private static final Marker FATAL = MarkerFactory.getMarker("FATAL");
 
 	private static final int MAX_PARAMETERS = 10;
 
 	private MDCUtil() {
-	}
-
-	// APPLICATION LEVEL
-	// --------------------------------------------------------------------------
-
-	// APPLICATION START LOGGING
-	public static void startApplicationInitLogging() {
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		putServiceInMDC("Application Start");
-	}
-
-	public static void endApplicationInitLogging(Instant tStart, boolean isSuccessful, Logger logger, Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_APPLICATION_START_SUCCEEDED, MDCMessages.MSG_APPLICATION_START_FAILED,
-				e, true);
-		MDC.clear();
-	}
-
-	// APPLICATION STOP LOGGING
-	public static void startApplicationStopLogging() {
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		putServiceInMDC("Application Stop");
-	}
-
-	public static void endApplicationStopLogging(Instant tStart, boolean isSuccessful, Logger logger, Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_APPLICATION_STOP_SUCCEEDED, MDCMessages.MSG_APPLICATION_STOP_FAILED,
-				e, false);
-		MDC.clear();
 	}
 
 	// APPLICATION WS LOGGING
@@ -70,110 +30,10 @@ public class MDCUtil {
 		putParametersInMDC(parameters);
 	}
 
-	public static void endWSLogging(Instant tStart, boolean isSuccessful, Logger logger, String errorMsg, Throwable e) {
+	public static void endWSLogging(Instant tStart, boolean isSuccessful, String errorMsg, Throwable e) {
 		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_WS_SUCCEEDED, MDCMessages.MSG_WS_FAILED + " (" + errorMsg + ")", e,
-				false);
+		log(isSuccessful, MDCMessages.MSG_WS_SUCCEEDED, MDCMessages.MSG_WS_FAILED + " (" + errorMsg + ")", e, false);
 		MDC.clear();
-	}
-
-	// OTHER LEVELS
-	// -------------------------------------------------------------------------------
-
-	// CALLS TO EXTERNAL WEB SERVICES
-	public static void startWSCallLogging(String service, String... parameters) {
-		putLogTypeInMDC(MDC_LOGTYPE_WSCALL);
-		putSubServiceInMDC(service);
-		putParametersInMDC(parameters);
-	}
-
-	public static void endWSCallLogging(Instant tStart, boolean isSuccessful, Logger logger, String errorMsg,
-			Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_WS_CALL_SUCCEEDED,
-				MDCMessages.MSG_WS_CALL_FAILED + " (" + errorMsg + ")", e, false);
-
-		removeSubServiceInMDC();
-		// parameters
-	}
-
-	// DATABASE OPERATIONS
-	public static void startDBOperationLogging(String service, String... parameters) {
-		putLogTypeInMDC(MDC_LOGTYPE_DATABASE);
-		putSubServiceInMDC(service);
-		putParametersInMDC(parameters);
-	}
-
-	public static void endDBOperationLogging(Instant tStart, boolean isSuccessful, Logger logger, Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_DB_OPERATION_SUCCEEDED, MDCMessages.MSG_DB_OPERATION_FAILED, e,
-				false);
-
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		removeSubServiceInMDC();
-		// parameters
-	}
-
-	// DATABASE POOL INIT
-	public static void startDBPoolInitLogging() {
-		putLogTypeInMDC(MDC_LOGTYPE_DATABASE);
-		putSubServiceInMDC("Database pool initialisation");
-	}
-
-	public static void endDBPoolInitLogging(Instant tStart, boolean isSuccessful, Logger logger, Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_DB_POOL_INITIALISATION_SUCCEEDED,
-				MDCMessages.MSG_DB_POOL_INITIALISATION_FAILED, e, true);
-
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		removeSubServiceInMDC();
-	}
-
-	// DATABASE POOL CLOSE
-	public static void startDbPoolCloseLogging() {
-		putLogTypeInMDC(MDC_LOGTYPE_DATABASE);
-		putSubServiceInMDC("Database pool close");
-	}
-
-	public static void endDBPoolCloseLogging(Instant tStart, boolean isSuccessful, Logger logger, Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_DB_POOL_CLOSED, MDCMessages.MSG_DB_FREEING_DB_POOL_ERROR, e, false);
-
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		removeSubServiceInMDC();
-	}
-
-	// PROPERTIES LOADING
-	public static void startPropertiesLoadingLogging() {
-		putLogTypeInMDC(MDC_LOGTYPE_FILESYSTEM);
-		putSubServiceInMDC("Properties loading");
-	}
-
-	public static void endPropertiesLoadingLogging(Instant tStart, boolean isSuccessful, Logger logger, Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_PROPERTIES_LOADING_SUCCEEDED,
-				MDCMessages.MSG_PROPERTIES_LOADING_FAILED, e, true);
-
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		removeSubServiceInMDC();
-	}
-
-	// DICOM NETWORK OPERATION LOGGING
-	public static void startDicomNetworkLogging(String service, String... parameters) {
-		putLogTypeInMDC(MDC_LOGTYPE_DICOM);
-		putSubServiceInMDC(service);
-		putParametersInMDC(parameters);
-	}
-
-	public static void endDicomNetworkLogging(Instant tStart, boolean isSuccessful, Logger logger, String errorMsg,
-			Throwable e) {
-		putDurationInMDC(tStart);
-		log(logger, isSuccessful, MDCMessages.MSG_DICOM_NETWORK_OP_SUCCEEDED,
-				MDCMessages.MSG_DICOM_NETWORK_OP_FAILED + " (" + errorMsg + ")", e, false);
-
-		putLogTypeInMDC(MDC_LOGTYPE_APP);
-		removeSubServiceInMDC();
-		// parameters
 	}
 
 	private static void putLogTypeInMDC(String logType) {
@@ -185,12 +45,6 @@ public class MDCUtil {
 	private static void putServiceInMDC(String service) {
 		if (service != null) {
 			MDC.put(MDCConstants.MDC_SERVICE, service);
-		}
-	}
-
-	private static void putSubServiceInMDC(String subService) {
-		if (subService != null) {
-			MDC.put(MDCConstants.MDC_SUBSERVICE, subService);
 		}
 	}
 
@@ -222,21 +76,17 @@ public class MDCUtil {
 		}
 	}
 
-	private static void removeSubServiceInMDC() {
-		MDC.remove(MDCConstants.MDC_SUBSERVICE);
-	}
-
-	private static void log(Logger logger, boolean isSuccessful, String successMessage, String errorMessage,
-			Throwable e, boolean isFatal) {
+	private static void log(boolean isSuccessful, String successMessage, String errorMessage, Throwable e,
+			boolean isFatal) {
 		if (isSuccessful) {
-			logger.info(successMessage);
+			log.info(successMessage);
 		}
 		else {
 			if (isFatal) {
-				logger.error(FATAL, errorMessage, e);
+				log.error(FATAL, errorMessage, e);
 			}
 			else {
-				logger.error(errorMessage, e);
+				log.error(errorMessage, e);
 			}
 		}
 	}

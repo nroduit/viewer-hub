@@ -1,11 +1,9 @@
 package org.weasis.manager.back.service;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 
@@ -80,18 +78,17 @@ public interface TargetService {
 	 * @param groupName Group name
 	 * @param targets Targets to associate
 	 * @param targetType Target type
-	 * @param tStart Logger time
-	 * @return if errors return response error message, null otherwise
+	 * @return if errors throw Parameter exception
 	 */
-	ResponseEntity<Object> checkParametersAssociation(String groupName, List<TargetEntity> targets,
-			TargetType targetType, Instant tStart, String messageType);
+	void checkParametersAssociation(String groupName, List<TargetEntity> targets, TargetType targetType,
+			String messageType);
 
 	/**
 	 * Check inputs for delete target
 	 * @param targetName Name of the target
-	 * @return if errors return response error message, null otherwise
+	 * @return if errors throw Parameter exception
 	 */
-	ResponseEntity<Object> checkParametersDeleteTarget(String targetName, Instant tStart);
+	void checkParametersDeleteTarget(String targetName);
 
 	/**
 	 * Delete target

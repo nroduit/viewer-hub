@@ -8,16 +8,14 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,13 +23,13 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.TargetService;
-import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.SpringDocUtil;
 
 /**
@@ -40,15 +38,17 @@ import org.weasis.manager.back.util.SpringDocUtil;
 @RestController
 @RequestMapping(EndPoint.TARGET_PATH)
 @Tag(name = "Target", description = "API Endpoints for Target")
+@Validated
+@Slf4j
 public class TargetController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(TargetController.class);
 
 	// Params
 	private final String PARAM_TARGET_NAME = "targetName";
 
 	// Result
 	private static final String RESULT_GROUP_ASSOCIATION_TARGET_DELETED = "Group associations and target deleted";
+
+	private static final String RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED = "Delete not done: a launch is associated to the target. Please remove launch before deleting target.";
 
 	// Services
 	private final TargetService targetService;
@@ -103,33 +103,24 @@ public class TargetController {
 	 * @return Created targets with theirs created ids
 	 */
 	@PostMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> createTarget(@RequestBody List<TargetEntity> targets) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("TargetController -> createTarget", null, null, targets.toString());
+	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<TargetEntity> targets) {
+		log.debug("TargetController -> createTarget");
 
-		ResponseEntity<Object> response;
+		ResponseEntity<List<TargetEntity>> response;
 		if (targets.isEmpty() || targets.stream().anyMatch(t -> t.getName() == null || t.getType() == null)) {
 			// case there is an error in the request body or empty list
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Targets not created: wrong parameters"));
+			throw new ParameterException("Targets not created: wrong parameters");
 		}
 		else {
 			try {
 				// save in database
 				response = ResponseEntity.ok().body(targetService.createTargets(targets));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
 			}
 			catch (DataIntegrityViolationException e) {
 				// case one of the target is already saved in database
-				response = ResponseEntity.badRequest()
-						.body(new ErrorMessage(
-								"Targets not created: name of the target is empty or is already saved in database => "
-										+ e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Targets not created: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+				throw new ParameterException(
+						"Targets not created: name of the target is empty or is already saved in database => %s"
+								.formatted(e.getMessage()));
 			}
 		}
 		return response;
@@ -153,51 +144,33 @@ public class TargetController {
 	 * @return RESULT_GROUP_ASSOCIATION_TARGET_DELETED if ok or error message otherwise
 	 */
 	@DeleteMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("TargetController -> deleteTarget", null, null, targetName);
+	public ResponseEntity<String> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
+		log.debug("TargetController -> deleteTarget");
 
 		// Check target name: exists and not associated to a launch entity
-		ResponseEntity<Object> response = targetService.checkParametersDeleteTarget(targetName, tStart);
+		targetService.checkParametersDeleteTarget(targetName);
 
-		if (response == null) {
-			// Check target not associated to a launch entity
-			if (launchPreferenceService.hasLaunchWithTargetName(targetName)) {
-				// case there is a launch associated to the target:
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Delete not done: a launch is associated to the target. Please remove launch before deleting target."));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-			}
-			else {
-				// If no error in the input
-				try {
-					// Retrieve the target to delete
-					TargetEntity target = targetService.retrieveTargetByName(targetName);
-
-					// Delete group associations
-					if (Objects.equals(TargetType.USER_GROUP, target.getType())
-							|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
-						groupService.deleteGroupAssociation(target);
-					}
-					else {
-						groupService.deleteMemberAssociation(target);
-					}
-
-					// Delete target
-					targetService.deleteTarget(target);
-
-					// Ok response
-					response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
-
-					MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-				}
-				catch (Exception e) {
-					response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-							new ErrorMessage("Delete target not done: Internal server error => " + e.getMessage()));
-					MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-				}
-			}
+		// Check target not associated to a launch entity
+		if (launchPreferenceService.hasLaunchWithTargetName(targetName)) {
+			throw new ParameterException(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
 		}
+
+		// If no error in the input
+		// Retrieve the target to delete
+		TargetEntity target = targetService.retrieveTargetByName(targetName);
+		// Delete group associations
+		if (Objects.equals(TargetType.USER_GROUP, target.getType())
+				|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
+			groupService.deleteGroupAssociation(target);
+		}
+		else {
+			groupService.deleteMemberAssociation(target);
+		}
+		// Delete target
+		targetService.deleteTarget(target);
+		// Ok response
+		ResponseEntity<String> response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
+		log.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
 
 		return response;
 	}

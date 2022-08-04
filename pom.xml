@@ -20,7 +20,7 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-  <version>0.0.19</version>
+  <version>0.0.20</version>
   <description>Weasis Manager</description>
 
   <!-- Properties -->

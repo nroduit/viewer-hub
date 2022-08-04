@@ -8,21 +8,22 @@ import io.swagger.v3.oas.annotations.media.Schema;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.time.Instant;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
 import javax.servlet.http.HttpServletRequest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import javax.validation.Valid;
+import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.NotNull;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -32,6 +33,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.controller.exception.NoContentException;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.LaunchPreferredEntity;
@@ -42,7 +45,6 @@ import org.weasis.manager.back.model.Launches;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.InetUtil;
-import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.SpringDocUtil;
 
 /**
@@ -51,19 +53,16 @@ import org.weasis.manager.back.util.SpringDocUtil;
 @RestController
 @RequestMapping(EndPoint.PREFERENCES_PATH)
 @Tag(name = "Launch Preference", description = "API Endpoints for Launch Preference")
+@Validated
+@Slf4j
 public class LaunchPreferenceController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(LaunchPreferenceController.class);
 
 	static final String VIEWER_LAUNCH = "viewer";
 	static final String JNLP_LAUNCH = "jnlp";
 	static final String WEASIS_LAUNCH = "weasis";
 
-	static final List<String> launchPrefList = Arrays.asList(VIEWER_LAUNCH, JNLP_LAUNCH, WEASIS_LAUNCH);
-
 	static final String PARAM_USER = "user";
 	static final String PARAM_HOST = "host";
-	static final String PARAM_EXT_CFG = "ext-cfg";
 
 	private static final String PARAM_CONFIG = "config";
 
@@ -75,32 +74,16 @@ public class LaunchPreferenceController {
 
 	static final String HOST_PARAM_BYPASS_VALUE = "unknown"; // when equals hostParam then
 																// host
-
-	static final String LAUNCH_HEADER = "launch";
-	static final String LAUNCH_FROM_HEADER = "from";
-
-	static final String IS_NATIVE_REQUEST_HEADER = "native";
-
-	static final String LAUNCH_PREFERED_NAME = "launch";
 	static final String DEFAULT_CONFIG = "default";
 
 	private final String PARAM_PREFERED_TYPE = "preferedType";
 
 	private final String REQUEST_ALL = "all";
 
-	//////////////////////////////////////////////////////////////////////////////
-
 	private static final UnaryOperator<String> hostWithoutPrefix = s -> s.replaceFirst("^(?i)host_", "");
-
-	private static final UnaryOperator<String> hostWithPrefix = s -> "host_" + hostWithoutPrefix.apply(s);
 
 	private static final Function<String, Optional<String>> optionalValidParam = str -> Optional.ofNullable(str)
 			.map(String::trim).filter(s -> !(s.isEmpty())).map(String::toLowerCase);
-
-	private static final UnaryOperator<String> validLaunchPref = str -> optionalValidParam.apply(str)
-			.filter(launchPrefList::contains).orElse(null);
-
-	//////////////////////////////////////////////////////////////////////////////
 
 	// Result
 	private static final String RESULT_DELETED = "deleted";
@@ -143,11 +126,10 @@ public class LaunchPreferenceController {
 	 * @return the launches found
 	 */
 	@GetMapping(value = { "/launch" }, produces = { MediaType.APPLICATION_XML_VALUE, MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveLaunches(@RequestParam(value = PARAM_USER, required = false) String userParam,
+	public ResponseEntity<Launches> retrieveLaunches(
+			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
-			@RequestParam(value = PARAM_CONFIG, required = false) String configParam,
-			// ServerHttpRequest request) {
-			HttpServletRequest request) {
+			@RequestParam(value = PARAM_CONFIG, required = false) String configParam, HttpServletRequest request) {
 		return retrieveLaunchesByUserHostConfigPreferedType(REQUEST_ALL, userParam, hostParam, configParam, request);
 	}
 
@@ -176,13 +158,11 @@ public class LaunchPreferenceController {
 	 */
 	@GetMapping(value = { "/launch/{preferedType}" },
 			produces = { MediaType.APPLICATION_XML_VALUE, MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveLaunchesByRequestedPrefered(
+	public ResponseEntity<Launches> retrieveLaunchesByRequestedPrefered(
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam,
 			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
-			@RequestParam(value = PARAM_CONFIG, required = false) String configParam,
-			// ServerHttpRequest request) {
-			HttpServletRequest request) {
+			@RequestParam(value = PARAM_CONFIG, required = false) String configParam, HttpServletRequest request) {
 		return retrieveLaunchesByUserHostConfigPreferedType(preferedTypeParam, userParam, hostParam, configParam,
 				request);
 	}
@@ -200,11 +180,10 @@ public class LaunchPreferenceController {
 	 * @param request HttpRequest
 	 * @return the launches found
 	 */
-	private ResponseEntity<Object> retrieveLaunchesByUserHostConfigPreferedType(String preferedTypeParam,
-			String userParam, String hostParam, String configParam,
-			// ServerHttpRequest request) {
-			HttpServletRequest request) {
-		Instant tStart = Instant.now();
+	private ResponseEntity<Launches> retrieveLaunchesByUserHostConfigPreferedType(String preferedTypeParam,
+			String userParam, String hostParam, String configParam, HttpServletRequest request) {
+		log.debug("retrieveLaunchesByUserHostConfigPreferedType");
+		ResponseEntity<Launches> responseEntity;
 
 		// Get params user / host / config (for config if not existing: we take default
 		// config)
@@ -217,35 +196,24 @@ public class LaunchPreferenceController {
 		// corresponding to the config requested
 		String preferedType = optionalValidParam.apply(preferedTypeParam).orElse(REQUEST_ALL);
 
-		MDCUtil.startWSLogging("retrieveLaunchesByUserHostConfigPreferedType", null, null, user, host, launchConfig,
-				preferedType);
-
-		ResponseEntity<Object> responseEntity;
-		try {
-			if (checkCaseUserHostNotPresentInDb(user, host)) {
-				// Case user or host not existing in database
-				responseEntity = ResponseEntity.noContent().build();
-			}
-			else if (host == null && user == null) {
-				// Case no user and host has not be resolved
-				responseEntity = ResponseEntity.status(HttpStatus.BAD_REQUEST)
-						.body(new ErrorMessage("User is null and host has not been resolved"));
-			}
-			else {
-				// retrieve the launches: case all => param null, param preferedType
-				// otherwise
-				List<LaunchEntity> launches = launchPreferenceService
-						.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user, launchConfig,
-								Objects.equals(REQUEST_ALL, preferedType) ? null : preferedType);
-				responseEntity = ResponseEntity.status(HttpStatus.OK).body(new Launches(launches));
-			}
+		if (checkCaseUserHostNotPresentInDb(user, host)) {
+			// Case user or host not existing in database
+			throw new NoContentException("User/Host not existing in db");
 		}
-		catch (Exception e) {
-			responseEntity = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+		else if (host == null && user == null) {
+			// Case no user and host has not be resolved
+			throw new ParameterException("User is null and host has not been resolved");
+		}
+		else {
+			// retrieve the launches: case all => param null, param preferedType
+			// otherwise
+			List<LaunchEntity> launches = launchPreferenceService
+					.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user, launchConfig,
+							Objects.equals(REQUEST_ALL, preferedType) ? null : preferedType);
+			log.info("LaunchesByUserHostConfigPreferedType: launches have been retrieved");
+			responseEntity = ResponseEntity.status(HttpStatus.OK).body(new Launches(launches));
 		}
 
-		MDCUtil.endWSLogging(tStart, true, LOGGER, "", null);
 		return responseEntity;
 	}
 
@@ -264,43 +232,28 @@ public class LaunchPreferenceController {
 	 * @return launches found for the group
 	 */
 	@GetMapping(value = { "/launch/group/{groupName}" }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveGroupLaunches(@PathVariable(value = PARAM_GROUP_NAME) String groupNameParam,
+	public ResponseEntity<List<LaunchEntity>> retrieveGroupLaunches(
+			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank(message = "Group name missing") String groupNameParam,
 			@RequestParam(value = PARAM_CONFIG, required = false) String configParam) {
-		Instant tStart = Instant.now();
+		log.debug("retrieveGroupLaunches");
+		ResponseEntity<List<LaunchEntity>> responseEntity;
+
 		// Get param config
 		String launchConfigName = optionalValidParam.apply(configParam).orElse(null);
-		MDCUtil.startWSLogging("retrieveGroupLaunches", null, null, groupNameParam, launchConfigName);
 
-		ResponseEntity<Object> responseEntity;
-		try {
-			if (groupNameParam == null) {
-				// Case group name is null
-				responseEntity = ResponseEntity.status(HttpStatus.BAD_REQUEST)
-						.body(new ErrorMessage("Group name missing"));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-			}
-			else {
-				// retrieve the group
-				TargetEntity group = targetService.retrieveTargetByName(groupNameParam);
-
-				if (group == null || (Objects.equals(group.getType(), TargetType.HOST)
-						|| (Objects.equals(group.getType(), TargetType.USER)))) {
-					// Group is not existing or group name is not a group
-					responseEntity = ResponseEntity.status(HttpStatus.BAD_REQUEST)
-							.body(new ErrorMessage("Group is not existing or group name is not a group"));
-					MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-				}
-				else {
-					// Retrieve the launches for the group
-					responseEntity = ResponseEntity.status(HttpStatus.OK)
-							.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
-					MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-				}
-			}
+		// retrieve the group
+		TargetEntity group = targetService.retrieveTargetByName(groupNameParam);
+		if (group == null || (Objects.equals(group.getType(), TargetType.HOST)
+				|| (Objects.equals(group.getType(), TargetType.USER)))) {
+			// Group is not existing or group name is not a group
+			throw new ParameterException("Group is not existing or group name is not a group");
 		}
-		catch (Exception e) {
-			responseEntity = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+		else {
+			// Retrieve the launches for the group
+			log.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
+					configParam));
+			responseEntity = ResponseEntity.status(HttpStatus.OK)
+					.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
 		}
 
 		return responseEntity;
@@ -316,21 +269,9 @@ public class LaunchPreferenceController {
 	 * @return launch prefered found
 	 */
 	@GetMapping(value = { "/launch_prefered" }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveLaunchPrefered() {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("retrieveLaunchPrefered", null, null);
-
-		ResponseEntity<Object> responseEntity;
-		try {
-			responseEntity = ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(null));
-			MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-		}
-		catch (Exception e) {
-			responseEntity = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-		}
-
-		return responseEntity;
+	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPrefered() {
+		log.debug("retrieveLaunchPrefered");
+		return ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(null));
 	}
 
 	@Operation(summary = "Retrieve launch prefered filtered by the prefered type in parameter",
@@ -350,30 +291,19 @@ public class LaunchPreferenceController {
 	 * @return launch prefered found
 	 */
 	@GetMapping(value = { "/launch_prefered/{preferedType}" }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveLaunchPreferedByPreferedType(
+	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPreferedByPreferedType(
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("retrieveLaunchPreferedByPreferedType", null, null);
-
-		ResponseEntity<Object> responseEntity;
-		try {
-			if (preferedTypeParam == null || Objects.equals(preferedTypeParam.trim(), "")
-					|| !launchPreferenceService.existLaunchPreferedPreferedType(preferedTypeParam)) {
-				// Case prefered type not filled or not existing
-				responseEntity = ResponseEntity.badRequest()
-						.body(new ErrorMessage("Prefered type not filled or not existing"));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
-			}
-			else {
-				responseEntity = ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(preferedTypeParam));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
+		log.debug("retrieveLaunchPreferedByPreferedType");
+		ResponseEntity<List<LaunchPreferredEntity>> responseEntity;
+		if (preferedTypeParam == null || Objects.equals(preferedTypeParam.trim(), "")
+				|| !launchPreferenceService.existLaunchPreferedPreferedType(preferedTypeParam)) {
+			// Case prefered type not filled or not existing
+			throw new ParameterException("Prefered type not filled or not existing");
 		}
-		catch (Exception e) {
-			responseEntity = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+		else {
+			log.info("Retrieved launch preferred with preferred type %s".formatted(preferedTypeParam));
+			responseEntity = ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(preferedTypeParam));
 		}
-
 		return responseEntity;
 	}
 
@@ -387,21 +317,11 @@ public class LaunchPreferenceController {
 	 * @return launch config found
 	 */
 	@GetMapping(value = { "/launch_config" }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> retrieveLaunchConfigs() {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("retrieveLaunchConfigs", null, null);
-
-		ResponseEntity<Object> responseEntity;
-		try {
-			responseEntity = ResponseEntity.ok(launchPreferenceService.retrieveLaunchConfig());
-			MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-		}
-		catch (Exception e) {
-			responseEntity = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).build();
-			MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-		}
-
-		return responseEntity;
+	public ResponseEntity<List<LaunchConfigEntity>> retrieveLaunchConfigs() {
+		log.debug("retrieveLaunchConfigs");
+		List<LaunchConfigEntity> launchConfigEntities = launchPreferenceService.retrieveLaunchConfig();
+		log.info("Launch configs have been retrieved");
+		return ResponseEntity.ok(launchConfigEntities);
 	}
 
 	/**
@@ -474,26 +394,14 @@ public class LaunchPreferenceController {
 	@PostMapping(value = "/launch", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchEntity>> createLaunchPreference(@RequestBody List<LaunchEntity> launches) {
-		LOGGER.debug("LaunchPreferenceController -> createLaunchPreference");
-
+		log.debug("LaunchPreferenceController -> createLaunchPreference");
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParametersLaunches(launches, "created");
 
 		// If no error in the inputs
-		return ResponseEntity.ok().body(launchPreferenceService.createLaunches(launches));
-		// try {
-		// // save in database
-		// ResponseEntity response =
-		//
-		// }
-		// catch (Exception e) {
-		// response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-		// new ErrorMessage("Creation of launches not done: Internal server error => " +
-		// e.getMessage()));
-		//
-		// }
-		//
-		// return response;
+		List<LaunchEntity> launchEntities = launchPreferenceService.createLaunches(launches);
+		log.info("Launch preference(s) have been created");
+		return ResponseEntity.ok().body(launchEntities);
 	}
 
 	@Operation(summary = "Create launch configs", description = SpringDocUtil.descriptionCreateLaunchConfig,
@@ -528,33 +436,25 @@ public class LaunchPreferenceController {
 	 */
 	@PostMapping(value = "/launch_config", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> createLaunchConfig(@RequestBody List<LaunchConfigEntity> configs) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> createLaunchConfig", null, null, configs.toString());
-
-		ResponseEntity<Object> response;
+	public ResponseEntity<List<LaunchConfigEntity>> createLaunchConfig(
+			@RequestBody @NotNull @Valid List<LaunchConfigEntity> configs) {
+		log.debug("LaunchPreferenceController -> createLaunchConfig");
+		ResponseEntity<List<LaunchConfigEntity>> response;
 		if (configs.isEmpty() || configs.stream().anyMatch(c -> c.getName() == null)) {
 			// case there is an error in the request body or empty list
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Configs not created: wrong parameters"));
+			throw new ParameterException("Configs not created: wrong parameters");
 		}
 		else {
 			try {
 				// save in database
 				response = ResponseEntity.ok().body(launchPreferenceService.createLaunchConfigs(configs));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
+				log.info("Launch config(s) have been created");
 			}
 			catch (DataIntegrityViolationException e) {
 				// case one of the config is already saved in database
-				response = ResponseEntity.badRequest()
-						.body(new ErrorMessage(
-								"Configs not created: name of the config is empty or is already saved in database => "
-										+ e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Configs not created: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
+				throw new ParameterException(
+						"Configs not created: name of the config is empty or is already saved in database => %s"
+								.formatted(e.getMessage()));
 			}
 		}
 		return response;
@@ -595,34 +495,23 @@ public class LaunchPreferenceController {
 	 */
 	@PostMapping(value = "/launch_prefered", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> createLaunchPrefered(@RequestBody List<LaunchPreferredEntity> prefered) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> createLaunchPrefered", null, null, prefered.toString());
+	public ResponseEntity<List<LaunchPreferredEntity>> createLaunchPrefered(
+			@RequestBody @Valid List<LaunchPreferredEntity> prefered) {
+		log.debug("LaunchPreferenceController -> createLaunchPrefered");
+		ResponseEntity<List<LaunchPreferredEntity>> response;
 
-		ResponseEntity<Object> response;
-		if (prefered.isEmpty() || prefered.stream().anyMatch(p -> p.getName() == null || p.getType() == null)) {
-			// case there is an error in the request body or empty list
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Prefered not created: wrong parameters"));
+		try {
+			// save in database
+			response = ResponseEntity.ok().body(launchPreferenceService.createLaunchPrefered(prefered));
+			log.info("Launch preferred have been created");
 		}
-		else {
-			try {
-				// save in database
-				response = ResponseEntity.ok().body(launchPreferenceService.createLaunchPrefered(prefered));
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (DataIntegrityViolationException e) {
-				// case one of the prefered is already saved in database
-				response = ResponseEntity.badRequest().body(new ErrorMessage(
-						"Prefered not created: name of the prefered is empty or is already saved in database => "
-								+ e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
-						.body(new ErrorMessage("Prefered not created: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
+		catch (DataIntegrityViolationException e) {
+			// case one of the prefered is already saved in database
+			throw new ParameterException(
+					"Prefered not created: name of the prefered is empty or is already saved in database => %s"
+							.formatted(e.getMessage()));
 		}
+
 		return response;
 	}
 
@@ -651,13 +540,16 @@ public class LaunchPreferenceController {
 	@DeleteMapping(value = "/launch", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<String> deleteLaunches(@RequestBody List<LaunchEntity> launches) {
-		LOGGER.debug("LaunchPreferenceController -> deleteLaunches");
+		log.debug("LaunchPreferenceController -> deleteLaunches");
 
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParametersDeleteLaunches(launches);
 
 		// If no error in the inputs: delete launches in database
-		return ResponseEntity.ok().body(launchPreferenceService.deleteLaunches(launches));
+		String body = launchPreferenceService.deleteLaunches(launches);
+
+		log.info("Launches have been deleted");
+		return ResponseEntity.ok().body(body);
 	}
 
 	@Operation(summary = "Delete a launch config", description = SpringDocUtil.descriptionDeleteLaunchConfig,
@@ -677,30 +569,18 @@ public class LaunchPreferenceController {
 	 * @return RESULT_DELETED if no error, error message otherwise
 	 */
 	@DeleteMapping(value = "/launch_config", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteLaunchConfig(
+	public ResponseEntity<String> deleteLaunchConfig(
 			@RequestParam(value = PARAM_LAUNCH_CONFIG_NAME) String launchConfigName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> deleteLaunchConfig", null, null, launchConfigName);
+		log.debug("LaunchPreferenceController -> deleteLaunchConfig");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = launchPreferenceService.checkParameterDeleteLaunchConfig(launchConfigName,
-				tStart);
+		launchPreferenceService.checkParameterDeleteLaunchConfig(launchConfigName);
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// delete launch config in database
-				launchPreferenceService.deleteLaunchConfig(launchConfigName);
-				response = ResponseEntity.ok().body(RESULT_DELETED);
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(
-						new ErrorMessage("Delete launch config not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		// delete launch config in database
+		launchPreferenceService.deleteLaunchConfig(launchConfigName);
+		log.info(RESULT_DELETED);
+		return ResponseEntity.ok().body(RESULT_DELETED);
 	}
 
 	@Operation(summary = "Delete a launch prefered", description = SpringDocUtil.descriptionDeleteLaunchPrefered,
@@ -720,30 +600,18 @@ public class LaunchPreferenceController {
 	 * @return RESULT_DELETED if no error, error message otherwise
 	 */
 	@DeleteMapping(value = "/launch_prefered", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Object> deleteLaunchPrefered(
+	public ResponseEntity<String> deleteLaunchPrefered(
 			@RequestParam(value = PARAM_LAUNCH_PREFERED_NAME) String launchPreferedName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startWSLogging("LaunchPreferenceController -> deleteLaunchPrefered", null, null, launchPreferedName);
+		log.debug("LaunchPreferenceController -> deleteLaunchPrefered");
 
 		// Check if there are errors in the inputs
-		ResponseEntity<Object> response = launchPreferenceService.checkParameterDeleteLaunchPrefered(launchPreferedName,
-				tStart);
+		launchPreferenceService.checkParameterDeleteLaunchPrefered(launchPreferedName);
 
 		// If no error in the inputs
-		if (response == null) {
-			try {
-				// delete launch prefered in database
-				launchPreferenceService.deleteLaunchPrefered(launchPreferedName);
-				response = ResponseEntity.ok().body(RESULT_DELETED);
-				MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
-			}
-			catch (Exception e) {
-				response = ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(new ErrorMessage(
-						"Delete launch prefered not done: Internal server error => " + e.getMessage()));
-				MDCUtil.endWSLogging(tStart, false, LOGGER, e.getMessage(), e);
-			}
-		}
-		return response;
+		// delete launch prefered in database
+		launchPreferenceService.deleteLaunchPrefered(launchPreferedName);
+		log.info(RESULT_DELETED);
+		return ResponseEntity.ok().body(RESULT_DELETED);
 	}
 
 }

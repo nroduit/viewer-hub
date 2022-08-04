@@ -1,32 +1,27 @@
 package org.weasis.manager.back.service.impl;
 
-import java.time.Instant;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.ErrorMessage;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.service.TargetService;
-import org.weasis.manager.back.util.MDCUtil;
 
 /**
  * Service managing the targets
  */
 @Service
 @Transactional
+@Slf4j
 public class TargetServiceImpl implements TargetService {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(TargetServiceImpl.class);
 
 	// Repositories
 	private final TargetRepository targetRepository;
@@ -43,62 +38,37 @@ public class TargetServiceImpl implements TargetService {
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByType(TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetsByType");
-
+		log.debug("retrieveTargetsByType");
 		// Retrieve the different targets from DB
-		List<TargetEntity> results = targetRepository.findByType(targetType);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return results;
+		return targetRepository.findByType(targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByNameAndType(String targetName, TargetType targetType) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetByNameAndType");
-
+		log.debug("retrieveTargetByNameAndType");
 		// Retrieve the DB
-		TargetEntity target = targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return target;
+		return targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByName(String targetName) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetByName");
-
+		log.debug("retrieveTargetByName");
 		// Retrieve the target
-		TargetEntity target = targetRepository.findByNameIgnoreCase(targetName);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return target;
+		return targetRepository.findByNameIgnoreCase(targetName);
 	}
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByIds(List<Long> targetIds) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> retrieveTargetsByIds");
-
+		log.debug("retrieveTargetsByIds");
 		// Retrieve the target
-		List<TargetEntity> targets = targetRepository.findAllById(targetIds);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return targets;
+		return targetRepository.findAllById(targetIds);
 	}
 
 	@Override
 	public List<TargetEntity> createTargets(List<TargetEntity> targets) {
-		Instant tStart = Instant.now();
-		MDCUtil.startDBOperationLogging("TargetService -> createTargets");
-
+		log.debug("createTargets");
 		// Save the targets provided
-		List<TargetEntity> targetEntities = targetRepository.saveAll(targets);
-
-		MDCUtil.endDBOperationLogging(tStart, true, LOGGER, null);
-		return targetEntities;
+		return targetRepository.saveAll(targets);
 	}
 
 	@Override
@@ -119,9 +89,9 @@ public class TargetServiceImpl implements TargetService {
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParametersAssociation(String groupName, List<TargetEntity> targets,
-			TargetType targetType, Instant tStart, String messageType) {
-		ResponseEntity<Object> response = null;
+	public void checkParametersAssociation(String groupName, List<TargetEntity> targets, TargetType targetType,
+			String messageType) {
+
 		// Determine the target type of the group
 		TargetType groupType = Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP
 				: TargetType.USER_GROUP;
@@ -130,49 +100,35 @@ public class TargetServiceImpl implements TargetService {
 				|| targets.stream().anyMatch(t -> t.getName() == null)) {
 			// case there is an error in the name of the group name / group name is empty
 			// / empty target list / wrong parameter in the targets
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage(String.format("Associations not %s: wrong parameters", messageType)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Associations not %s: wrong parameters".formatted(messageType));
 		}
 		else if (!targetExistsByNameAndType(groupName, groupType)) {
 			// case group name does not exist in database
-			response = ResponseEntity.badRequest()
-					.body(new ErrorMessage(String.format("Associations not %s: group does not exist", messageType)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Associations not %s: group does not exist".formatted(messageType));
 		}
 		else if (targets.stream().anyMatch(t -> !targetExistsByNameAndType(t.getName(), targetType))) {
 			// case there is one of the target which does not exist
-			response = ResponseEntity.badRequest().body(new ErrorMessage(String.format(
-					"Associations not %s: one of the member does not exist or does not have the correct target type:%s",
-					messageType, targetType.getCode())));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException(
+					"Associations not %s: one of the member does not exist or does not have the correct target type:%s"
+							.formatted(messageType, targetType.getCode()));
 		}
 		else if (containsAGroup(targets)) {
 			// case there is one of the target which is a group
-			response = ResponseEntity.badRequest().body(
-					new ErrorMessage(String.format("Associations not %s: one of the member is a group", messageType)));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Associations not %s: one of the member is a group".formatted(messageType));
 		}
-
-		return response;
 	}
 
 	@Override
-	public ResponseEntity<Object> checkParametersDeleteTarget(String targetName, Instant tStart) {
+	public void checkParametersDeleteTarget(String targetName) {
 
-		ResponseEntity<Object> response = null;
 		if (targetName == null || targetName.trim().isEmpty()) {
 			// case there is an error in the name of the target: empty or not filled
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Delete not done: wrong parameters"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: wrong parameters");
 		}
 		else if (!targetRepository.existsByNameIgnoreCase(targetName)) {
 			// case target not existing
-			response = ResponseEntity.badRequest().body(new ErrorMessage("Delete not done: target not existing"));
-			MDCUtil.endWSLogging(tStart, false, LOGGER, null, null);
+			throw new ParameterException("Delete not done: target not existing");
 		}
-
-		return response;
 	}
 
 	@Override

@@ -1,11 +1,9 @@
 package org.weasis.manager.back.service;
 
 import java.sql.SQLException;
-import java.time.Instant;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
-import org.springframework.http.ResponseEntity;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -155,7 +153,7 @@ public interface LaunchPreferenceService {
 	 * deserialization - Check all names filled - Check config exists - Check prefered
 	 * exists - Check target exists
 	 * @param launches Launches to check
-	 * @return if errors return response error message, null otherwise
+	 * @return if errors throw Parameter exception
 	 */
 	void checkParametersLaunches(List<LaunchEntity> launches, String message);
 
@@ -169,7 +167,7 @@ public interface LaunchPreferenceService {
 	/**
 	 * Check potential errors in the input of the request for delete launches
 	 * @param launches Launches to check
-	 * @return if errors return response error message, null otherwise
+	 * @return if errors throw Parameter exception
 	 */
 	void checkParametersDeleteLaunches(List<LaunchEntity> launches);
 
@@ -191,10 +189,9 @@ public interface LaunchPreferenceService {
 	 * Check parameter for delete launch config - check name not empty - check selected
 	 * launch config exist - check there is no launch associated to this launch config
 	 * @param launchConfigName Launch Config name to check
-	 * @param tStart Logger time
-	 * @return if ok null, error message otherwise
+	 * @return if error exception is thrown
 	 */
-	ResponseEntity<Object> checkParameterDeleteLaunchConfig(String launchConfigName, Instant tStart);
+	void checkParameterDeleteLaunchConfig(String launchConfigName);
 
 	/**
 	 * Delete launch config for the name in parameter
@@ -206,10 +203,9 @@ public interface LaunchPreferenceService {
 	 * Check parameter for delete launch prefered - check name not empty - check selected
 	 * launch prefered exist - check there is no launch associated to this launch prefered
 	 * @param launchPreferedName Launch Prefered name to check
-	 * @param tStart Logger time
-	 * @return if ok null, error message otherwise
+	 * @return if errors throw exception
 	 */
-	ResponseEntity<Object> checkParameterDeleteLaunchPrefered(String launchPreferedName, Instant tStart);
+	void checkParameterDeleteLaunchPrefered(String launchPreferedName);
 
 	/**
 	 * Delete launch prefered for the name in parameter

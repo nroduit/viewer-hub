@@ -10,13 +10,11 @@ import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import javax.servlet.http.HttpServletRequest;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 
 //TODO: to test or refactor
+@Slf4j
 public class InetUtil {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(InetUtil.class);
 
 	private InetUtil() {
 	}
@@ -126,7 +124,7 @@ public class InetUtil {
 	// // get the last element
 	// clientIP = remoteAddr.stream().reduce((f, s) -> s).orElse(null);
 	// if (!(isEmpty(clientIP))) {
-	// LOGGER.debug("Client IP is read from Request Header {} with [{}]", header,
+	// log.debug("Client IP is read from Request Header {} with [{}]", header,
 	// clientIP);
 	// break;
 	// }
@@ -136,7 +134,7 @@ public class InetUtil {
 	// if(request.getRemoteAddress() != null && request.getRemoteAddress().getAddress() !=
 	// null) {
 	// clientIP = request.getRemoteAddress().getAddress().getHostAddress();
-	// LOGGER.debug("Client IP is read from ServerHttpRequest Request [{}]", clientIP);
+	// log.debug("Client IP is read from ServerHttpRequest Request [{}]", clientIP);
 	// }
 	// }
 	// return clientIP;
@@ -154,14 +152,14 @@ public class InetUtil {
 					clientIP = remoteAddr.nextElement(); // get the last element
 				}
 				if (!(isEmpty(clientIP))) {
-					LOGGER.debug("Client IP is read from Request Header {} with [{}]", header, clientIP);
+					log.debug("Client IP is read from Request Header {} with [{}]", header, clientIP);
 					break;
 				}
 			}
 		}
 		if (isEmpty(clientIP)) {
 			clientIP = request.getRemoteAddr();
-			LOGGER.debug("Client IP is read from HttpServlet Request [{}]", clientIP);
+			log.debug("Client IP is read from HttpServlet Request [{}]", clientIP);
 		}
 		return clientIP;
 	}
@@ -211,13 +209,13 @@ public class InetUtil {
 
 		}
 		catch (Exception e) {
-			LOGGER.warn("Can't get CanonicalHostName from IP [{}] : {} ", addr, e.getLocalizedMessage());
+			log.warn("Can't get CanonicalHostName from IP [{}] : {} ", addr, e.getLocalizedMessage());
 		}
 
 		if (!(isEmpty(clientHost))) {
 			String clientHostFQDN = clientHost;
 			clientHost = removeFQDN(clientHost);
-			LOGGER.debug("Client HOST is [{}] with orginal FQDN form [{}]", clientHost, clientHostFQDN);
+			log.debug("Client HOST is [{}] with orginal FQDN form [{}]", clientHost, clientHostFQDN);
 		}
 
 		return clientHost;

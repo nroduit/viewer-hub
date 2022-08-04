@@ -3,10 +3,10 @@ package org.weasis.manager.back.controller;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.time.Instant;
 import javax.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.http.MediaType;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -20,9 +20,9 @@ import org.weasis.manager.back.util.MDCUtil;
 @RestController
 @RequestMapping(EndPoint.STATISTIC_PATH)
 @Tag(name = "Statistics", description = "API Endpoints for statistics")
+@Validated
+@Slf4j
 public class StatisticController {
-
-	private static final Logger LOGGER = LoggerFactory.getLogger(StatisticController.class);
 
 	// Mapping generic parameter
 	private static final String MDC_WEASIS_USER_ID = MDCConstants.MDC_PARAM1;
@@ -67,7 +67,7 @@ public class StatisticController {
 			MDC.put(MDC_WEASIS_ERRORS, Integer.toString(performanceModel.getErrors()));
 		}
 		finally {
-			MDCUtil.endWSLogging(tStart, true, LOGGER, null, null);
+			MDCUtil.endWSLogging(tStart, true, null, null);
 		}
 	}
 
