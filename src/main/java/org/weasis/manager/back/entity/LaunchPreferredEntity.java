@@ -25,6 +25,7 @@ public class LaunchPreferredEntity implements Serializable {
 	private static final long serialVersionUID = -7558561962605601785L;
 
 	private Long id;
+
 	@NotBlank
 	private String name;
 

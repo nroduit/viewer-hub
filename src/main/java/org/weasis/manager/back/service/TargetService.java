@@ -80,8 +80,8 @@ public interface TargetService {
 	 * @param targetType Target type
 	 * @return if errors throw Parameter exception
 	 */
-	void checkParametersAssociation(String groupName, List<TargetEntity> targets,
-			TargetType targetType, String messageType);
+	void checkParametersAssociation(String groupName, List<TargetEntity> targets, TargetType targetType,
+			String messageType);
 
 	/**
 	 * Check inputs for delete target

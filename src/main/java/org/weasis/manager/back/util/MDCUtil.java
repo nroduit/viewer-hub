@@ -32,8 +32,7 @@ public class MDCUtil {
 
 	public static void endWSLogging(Instant tStart, boolean isSuccessful, String errorMsg, Throwable e) {
 		putDurationInMDC(tStart);
-		log(isSuccessful, MDCMessages.MSG_WS_SUCCEEDED, MDCMessages.MSG_WS_FAILED + " (" + errorMsg + ")", e,
-				false);
+		log(isSuccessful, MDCMessages.MSG_WS_SUCCEEDED, MDCMessages.MSG_WS_FAILED + " (" + errorMsg + ")", e, false);
 		MDC.clear();
 	}
 
@@ -77,8 +76,8 @@ public class MDCUtil {
 		}
 	}
 
-	private static void log(boolean isSuccessful, String successMessage, String errorMessage,
-			Throwable e, boolean isFatal) {
+	private static void log(boolean isSuccessful, String successMessage, String errorMessage, Throwable e,
+			boolean isFatal) {
 		if (isSuccessful) {
 			log.info(successMessage);
 		}

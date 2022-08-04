@@ -64,8 +64,8 @@ public class ModuleController {
 		}
 
 		WeasisModules weasisModules = new WeasisModules(moduleService.readWeasisModules(user, profile));
-		ResponseEntity<WeasisModules> response = weasisModules.getWeasisModules().isEmpty() ? ResponseEntity.noContent().build()
-				: ResponseEntity.ok(weasisModules);
+		ResponseEntity<WeasisModules> response = weasisModules.getWeasisModules().isEmpty()
+				? ResponseEntity.noContent().build() : ResponseEntity.ok(weasisModules);
 
 		log.info("Modules have been retrieved");
 		return response;

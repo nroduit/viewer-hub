@@ -32,7 +32,7 @@ public class PropertiesLoader {
 				launchPropertyMap.add((String) key, (String) value);
 			});
 		}
-		catch (Exception e){
+		catch (Exception e) {
 			log.error("Error when loading properties");
 		}
 	}

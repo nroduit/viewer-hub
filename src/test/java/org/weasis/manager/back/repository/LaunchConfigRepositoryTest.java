@@ -44,8 +44,7 @@ public class LaunchConfigRepositoryTest {
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity found with name [{}] and id [{}]", foundByIdOpt.get().getName(),
-				foundByIdOpt.get().getId());
+		log.info("Entity found with name [{}] and id [{}]", foundByIdOpt.get().getName(), foundByIdOpt.get().getId());
 		assertEquals(entity.getId(), foundByIdOpt.get().getId());
 	}
 

@@ -47,6 +47,7 @@ public class TargetController {
 
 	// Result
 	private static final String RESULT_GROUP_ASSOCIATION_TARGET_DELETED = "Group associations and target deleted";
+
 	private static final String RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED = "Delete not done: a launch is associated to the target. Please remove launch before deleting target.";
 
 	// Services
@@ -118,8 +119,8 @@ public class TargetController {
 			catch (DataIntegrityViolationException e) {
 				// case one of the target is already saved in database
 				throw new ParameterException(
-						"Targets not created: name of the target is empty or is already saved in database => %s".formatted(
-								e.getMessage()));
+						"Targets not created: name of the target is empty or is already saved in database => %s"
+								.formatted(e.getMessage()));
 			}
 		}
 		return response;

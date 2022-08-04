@@ -88,7 +88,8 @@ public class GroupController {
 	 */
 	@PostMapping(value = "/users", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<GroupEntity>> associateUsersToUserGroup(@RequestParam(PARAM_GROUP_NAME) @NotBlank String userGroupName,
+	public ResponseEntity<List<GroupEntity>> associateUsersToUserGroup(
+			@RequestParam(PARAM_GROUP_NAME) @NotBlank String userGroupName,
 			@RequestBody @Valid List<TargetEntity> userTargets) {
 		return associateTargetsToTargetGroup(userGroupName, userTargets, TargetType.USER);
 	}
@@ -113,7 +114,8 @@ public class GroupController {
 	 */
 	@PostMapping(value = "/hosts", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<GroupEntity>> associateHostsToHostGroup(@RequestParam(PARAM_GROUP_NAME) @NotBlank String hostGroupName,
+	public ResponseEntity<List<GroupEntity>> associateHostsToHostGroup(
+			@RequestParam(PARAM_GROUP_NAME) @NotBlank String hostGroupName,
 			@RequestBody @Valid List<TargetEntity> hostTargets) {
 		return associateTargetsToTargetGroup(hostGroupName, hostTargets, TargetType.HOST);
 	}
@@ -125,12 +127,12 @@ public class GroupController {
 	 * @param targetType Target type
 	 * @return the response of the association
 	 */
-	private ResponseEntity<List<GroupEntity>> associateTargetsToTargetGroup(String groupName, List<TargetEntity> targets,
-			TargetType targetType) {
+	private ResponseEntity<List<GroupEntity>> associateTargetsToTargetGroup(String groupName,
+			List<TargetEntity> targets, TargetType targetType) {
 		log.debug("GroupController -> associateTargetsToTargetGroup");
 
 		// Check if there are errors in the inputs
-		targetService.checkParametersAssociation(groupName, targets, targetType,"created");
+		targetService.checkParametersAssociation(groupName, targets, targetType, "created");
 
 		// If no error in the inputs
 		// retrieve the group
@@ -141,8 +143,7 @@ public class GroupController {
 				.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
 				.collect(Collectors.toList());
 		// save in database
-		List<GroupEntity> groupAssociations = groupService.createGroupAssociation(groupEntity,
-				targetEntities);
+		List<GroupEntity> groupAssociations = groupService.createGroupAssociation(groupEntity, targetEntities);
 
 		log.info("Associations for group %s have been created".formatted(groupName));
 		return ResponseEntity.ok().body(groupAssociations);
@@ -166,7 +167,8 @@ public class GroupController {
 	 * @return RESULT_MEMBERS_DELETED, otherwise error message
 	 */
 	@DeleteMapping(value = "/users", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<String> deleteUsersFromUserGroup(@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
+	public ResponseEntity<String> deleteUsersFromUserGroup(
+			@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
 			@RequestBody @Valid List<TargetEntity> members) {
 		return deleteMembersFromGroup(groupName, members, TargetType.USER);
 	}
@@ -189,7 +191,8 @@ public class GroupController {
 	 * @return RESULT_MEMBERS_DELETED, otherwise error message
 	 */
 	@DeleteMapping(value = "/hosts", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<String> deleteHostsFromHostGroup(@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
+	public ResponseEntity<String> deleteHostsFromHostGroup(
+			@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
 			@RequestBody @Valid List<TargetEntity> members) {
 		return deleteMembersFromGroup(groupName, members, TargetType.HOST);
 	}
@@ -206,7 +209,7 @@ public class GroupController {
 		log.debug("GroupController -> deleteMembersFromGroup");
 
 		// Check if there are errors in the inputs
-		targetService.checkParametersAssociation(groupName, members, targetType,"deleted");
+		targetService.checkParametersAssociation(groupName, members, targetType, "deleted");
 
 		// If no error in the inputs
 		// retrieve the group
@@ -281,7 +284,8 @@ public class GroupController {
 	 * @return all the user groups
 	 */
 	@GetMapping(value = "/users/{groupName}", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<TargetEntity>> retrieveUsersFromUserGroup(@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
+	public ResponseEntity<List<TargetEntity>> retrieveUsersFromUserGroup(
+			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
 		return retrieveTargetsFromGroups(groupName, TargetType.USER_GROUP);
 	}
 
@@ -302,7 +306,8 @@ public class GroupController {
 	 * @return all the host groups
 	 */
 	@GetMapping(value = "/hosts/{groupName}", produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<TargetEntity>> retrieveHostsFromHostGroup(@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
+	public ResponseEntity<List<TargetEntity>> retrieveHostsFromHostGroup(
+			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
 		return retrieveTargetsFromGroups(groupName, TargetType.HOST_GROUP);
 	}
 
@@ -325,8 +330,8 @@ public class GroupController {
 		}
 		else {
 			// retrieve targets from the group
-			List<TargetEntity> targetEntities = targetService.retrieveTargetsByIds(
-					groupService.retrieveGroupsByGroup(group).stream()
+			List<TargetEntity> targetEntities = targetService
+					.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(group).stream()
 							.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList()));
 			log.info("Retrieved targets from group %s".formatted(groupName));
 			response = ResponseEntity.ok().body(targetEntities);

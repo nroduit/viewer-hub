@@ -150,8 +150,8 @@ public class LaunchConfigController {
 		MultiValueMap<String, String> launchPropertiesFilledWithDBValues = new LinkedMultiValueMap<>();
 
 		// Build Launch Configuration
-		launchPropertiesFilledWithDBValues = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-					user, host, extendedConfig);
+		launchPropertiesFilledWithDBValues = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, user,
+				host, extendedConfig);
 
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesFilledWithDBValues);

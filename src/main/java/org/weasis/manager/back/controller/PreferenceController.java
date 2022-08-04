@@ -106,7 +106,8 @@ public class PreferenceController {
 		}
 
 		String preferences = applicationPreferenceService.readWeasisPreferences(user, profile, module, true);
-		ResponseEntity<String> response = preferences == null || preferences.isEmpty() ? ResponseEntity.noContent().build()
+		ResponseEntity<String> response = preferences == null || preferences.isEmpty()
+				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
 
 		log.info("Preferences for user %s, profile %s, module %s have been retrieved".formatted(user, profile, module));
@@ -190,11 +191,13 @@ public class PreferenceController {
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
-			log.info("Preferences for user %s,profile %s and module %s have been created".formatted(user, profile, module));
+			log.info("Preferences for user %s,profile %s and module %s have been created".formatted(user, profile,
+					module));
 		}
 		else if (operationType == OperationType.UPDATE) {
 			response = ResponseEntity.noContent().build();
-			log.info("Preferences for user %s,profile %s and module %s have been updated".formatted(user, profile, module));
+			log.info("Preferences for user %s,profile %s and module %s have been updated".formatted(user, profile,
+					module));
 		}
 
 		return response;

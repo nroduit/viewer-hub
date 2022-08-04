@@ -33,16 +33,14 @@ public class GroupServiceImpl implements GroupService {
 	public List<GroupEntity> retrieveGroupsByMember(TargetEntity member) {
 		log.debug("retrieveGroupsByMember");
 		// Retrieve the different groups from DB
-		return groupRepository
-				.findByGroupEntityPKMemberId(Objects.nonNull(member) ? member.getId() : null);
+		return groupRepository.findByGroupEntityPKMemberId(Objects.nonNull(member) ? member.getId() : null);
 	}
 
 	@Override
 	public List<GroupEntity> retrieveGroupsByGroup(TargetEntity group) {
 		log.debug("retrieveGroupsByGroup");
 		// Retrieve the different groups from DB
-		return groupRepository
-				.findByGroupEntityPKGroupId(Objects.nonNull(group) ? group.getId() : null);
+		return groupRepository.findByGroupEntityPKGroupId(Objects.nonNull(group) ? group.getId() : null);
 	}
 
 	@Override

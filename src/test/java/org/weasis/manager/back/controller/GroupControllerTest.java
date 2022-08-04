@@ -98,8 +98,7 @@ class GroupControllerTest {
 		// .isEqualTo("[{\"association\":{\"groupId\":888,\"memberId\":333}}]");
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.post("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
-						.param("groupName", "groupName"))
+						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
 						.string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
 	}
@@ -150,8 +149,7 @@ class GroupControllerTest {
 		// .isEqualTo("[{\"association\":{\"groupId\":888,\"memberId\":333}}]");
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.post("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
-						.param("groupName", "groupName"))
+						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
 						.string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
 	}
@@ -168,8 +166,8 @@ class GroupControllerTest {
 	@Test
 	void shouldAssociateUsersToUserGroupCaseError() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
+				Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -205,8 +203,8 @@ class GroupControllerTest {
 	void shouldAssociateHostsToHostGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
+				Mockito.any(), Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/group/hosts")
@@ -271,8 +269,7 @@ class GroupControllerTest {
 		// .isEqualTo("members deleted");
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.delete("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
-						.param("groupName", "groupName"))
+						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
@@ -319,9 +316,9 @@ class GroupControllerTest {
 		// .isEqualTo("members deleted");
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.delete("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
-//						.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
-						.param("groupName", "groupName"))
+						// .content("[\n" + " { \n" + " \"name\":\"aaaa\" \n" + " } \n" +
+						// "]")
+						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string("members deleted"));
 	}
@@ -339,8 +336,8 @@ class GroupControllerTest {
 	void shouldDeleteUsersFromUserGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
+				Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -377,8 +374,8 @@ class GroupControllerTest {
 	void shouldDeleteHostsFromHostGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
+				Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())

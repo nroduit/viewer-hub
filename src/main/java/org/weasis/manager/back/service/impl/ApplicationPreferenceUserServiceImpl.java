@@ -36,8 +36,7 @@ public class ApplicationPreferenceUserServiceImpl implements ApplicationPreferen
 		log.debug("readAllUsers");
 		// Retrieve the different users from DB
 		return preferenceRepository.findAll().stream().map(PreferenceEntity::getTarget)
-				.filter(t -> Objects.equals(t.getType(), TargetType.USER))
-				.distinct().toList();
+				.filter(t -> Objects.equals(t.getType(), TargetType.USER)).distinct().toList();
 	}
 
 }

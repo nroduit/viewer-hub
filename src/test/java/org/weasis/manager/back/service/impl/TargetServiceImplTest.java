@@ -220,8 +220,8 @@ class TargetServiceImplTest {
 		targets.add(targetHost);
 
 		// Call service and Test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, "created"));
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+				targets, TargetType.HOST, "created"));
 	}
 
 	/**
@@ -245,8 +245,8 @@ class TargetServiceImplTest {
 		targets.add(targetHost);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, "created"));
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+				targets, TargetType.HOST, "created"));
 	}
 
 	/**
@@ -270,8 +270,8 @@ class TargetServiceImplTest {
 		targets.add(targetHost);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, "created"));
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+				targets, TargetType.HOST, "created"));
 	}
 
 	/**
@@ -299,8 +299,8 @@ class TargetServiceImplTest {
 				.thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST, "created"));
+		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+				targets, TargetType.HOST, "created"));
 	}
 
 	/**
@@ -328,8 +328,8 @@ class TargetServiceImplTest {
 				.thenReturn(true);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> targetService.checkParametersAssociation("createAssociation", targets,
-				TargetType.HOST,"created"));
+		assertDoesNotThrow(() -> targetService.checkParametersAssociation("createAssociation", targets, TargetType.HOST,
+				"created"));
 	}
 
 	/**

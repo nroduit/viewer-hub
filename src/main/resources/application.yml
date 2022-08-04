@@ -61,8 +61,3 @@ eureka:
 weasis-manager:
   server:
     url: ${BACKEND_URI}
-
-# - Context
-server:
-  servlet:
-    contextPath: /weasisconfig

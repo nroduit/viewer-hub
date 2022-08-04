@@ -491,7 +491,8 @@ class LaunchPreferenceServiceImplTest {
 		List<LaunchEntity> launches = new ArrayList<>();
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+		assertThrows(ParameterException.class,
+				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -512,14 +513,15 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+		assertThrows(ParameterException.class,
+				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
 	 * Test method checkParametersCreateLaunches
 	 * <p>
-	 * - Case prefered name does not exist in database
-	 * Expected: Parameter exception thrown
+	 * - Case prefered name does not exist in database Expected: Parameter exception
+	 * thrown
 	 */
 	@Test
 	void checkParametersCreateLaunchesCasePreferedNameDoesNotExistTest() {
@@ -534,7 +536,8 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+		assertThrows(ParameterException.class,
+				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -556,8 +559,8 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParametersLaunches(launches,
-				"created"));
+		assertThrows(ParameterException.class,
+				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -753,7 +756,8 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchConfigRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
+		assertThrows(ParameterException.class,
+				() -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
 	}
 
 	/**
@@ -769,7 +773,8 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchRepositoryMock.existsByLaunchEntityPKLaunchConfigId(Mockito.anyLong())).thenReturn(true);
 
 		// Call service and test results
-		assertThrows(ConstraintException.class, () -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
+		assertThrows(ConstraintException.class,
+				() -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
 	}
 
 	/**
@@ -825,7 +830,8 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchPreferedRepositoryMock.existsByName(Mockito.anyString())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPrefered"));
+		assertThrows(ParameterException.class,
+				() -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPrefered"));
 	}
 
 	/**
@@ -841,8 +847,8 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchRepositoryMock.existsByLaunchEntityPKLaunchPreferredId(Mockito.anyLong())).thenReturn(true);
 
 		// Call service and test results
-		assertThrows(ConstraintException.class, () -> launchPreferenceService
-				.checkParameterDeleteLaunchPrefered("launchPreferedName"));
+		assertThrows(ConstraintException.class,
+				() -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPreferedName"));
 	}
 
 	/**
@@ -857,8 +863,7 @@ class LaunchPreferenceServiceImplTest {
 		Mockito.when(launchRepositoryMock.existsByLaunchEntityPKLaunchPreferredId(Mockito.anyLong())).thenReturn(false);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> launchPreferenceService
-				.checkParameterDeleteLaunchPrefered("launchPreferedName"));
+		assertDoesNotThrow(() -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPreferedName"));
 	}
 
 	/**

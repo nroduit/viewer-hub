@@ -126,10 +126,10 @@ public class LaunchPreferenceController {
 	 * @return the launches found
 	 */
 	@GetMapping(value = { "/launch" }, produces = { MediaType.APPLICATION_XML_VALUE, MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<Launches> retrieveLaunches(@RequestParam(value = PARAM_USER, required = false) String userParam,
+	public ResponseEntity<Launches> retrieveLaunches(
+			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
-			@RequestParam(value = PARAM_CONFIG, required = false) String configParam,
-			HttpServletRequest request) {
+			@RequestParam(value = PARAM_CONFIG, required = false) String configParam, HttpServletRequest request) {
 		return retrieveLaunchesByUserHostConfigPreferedType(REQUEST_ALL, userParam, hostParam, configParam, request);
 	}
 
@@ -162,8 +162,7 @@ public class LaunchPreferenceController {
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam,
 			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
-			@RequestParam(value = PARAM_CONFIG, required = false) String configParam,
-			HttpServletRequest request) {
+			@RequestParam(value = PARAM_CONFIG, required = false) String configParam, HttpServletRequest request) {
 		return retrieveLaunchesByUserHostConfigPreferedType(preferedTypeParam, userParam, hostParam, configParam,
 				request);
 	}
@@ -182,8 +181,7 @@ public class LaunchPreferenceController {
 	 * @return the launches found
 	 */
 	private ResponseEntity<Launches> retrieveLaunchesByUserHostConfigPreferedType(String preferedTypeParam,
-			String userParam, String hostParam, String configParam,
-			HttpServletRequest request) {
+			String userParam, String hostParam, String configParam, HttpServletRequest request) {
 		log.debug("retrieveLaunchesByUserHostConfigPreferedType");
 		ResponseEntity<Launches> responseEntity;
 
@@ -252,9 +250,8 @@ public class LaunchPreferenceController {
 		}
 		else {
 			// Retrieve the launches for the group
-			log.info(
-					"Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
-							configParam));
+			log.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
+					configParam));
 			responseEntity = ResponseEntity.status(HttpStatus.OK)
 					.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
 		}
@@ -439,7 +436,8 @@ public class LaunchPreferenceController {
 	 */
 	@PostMapping(value = "/launch_config", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<LaunchConfigEntity>> createLaunchConfig(@RequestBody @NotNull @Valid List<LaunchConfigEntity> configs) {
+	public ResponseEntity<List<LaunchConfigEntity>> createLaunchConfig(
+			@RequestBody @NotNull @Valid List<LaunchConfigEntity> configs) {
 		log.debug("LaunchPreferenceController -> createLaunchConfig");
 		ResponseEntity<List<LaunchConfigEntity>> response;
 		if (configs.isEmpty() || configs.stream().anyMatch(c -> c.getName() == null)) {
@@ -455,8 +453,8 @@ public class LaunchPreferenceController {
 			catch (DataIntegrityViolationException e) {
 				// case one of the config is already saved in database
 				throw new ParameterException(
-						"Configs not created: name of the config is empty or is already saved in database => %s".formatted(
-								e.getMessage()));
+						"Configs not created: name of the config is empty or is already saved in database => %s"
+								.formatted(e.getMessage()));
 			}
 		}
 		return response;
@@ -497,7 +495,8 @@ public class LaunchPreferenceController {
 	 */
 	@PostMapping(value = "/launch_prefered", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<LaunchPreferredEntity>> createLaunchPrefered(@RequestBody @Valid List<LaunchPreferredEntity> prefered) {
+	public ResponseEntity<List<LaunchPreferredEntity>> createLaunchPrefered(
+			@RequestBody @Valid List<LaunchPreferredEntity> prefered) {
 		log.debug("LaunchPreferenceController -> createLaunchPrefered");
 		ResponseEntity<List<LaunchPreferredEntity>> response;
 
@@ -509,8 +508,8 @@ public class LaunchPreferenceController {
 		catch (DataIntegrityViolationException e) {
 			// case one of the prefered is already saved in database
 			throw new ParameterException(
-					"Prefered not created: name of the prefered is empty or is already saved in database => %s".formatted(
-							e.getMessage()));
+					"Prefered not created: name of the prefered is empty or is already saved in database => %s"
+							.formatted(e.getMessage()));
 		}
 
 		return response;

@@ -333,8 +333,7 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("{\"message\":\"Configs not created: wrong parameters\"}");
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.post("/ws/preferences/launch_config")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.content("[{" + "\"name\":\"\"}"))
+						.contentType(MediaType.APPLICATION_JSON_VALUE).content("[{" + "\"name\":\"\"}"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -476,13 +475,11 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Prefered not created: wrong parameters\"}");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/preferences/launch_prefered")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"name\":\"\", \n"
-								+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
-								+ "        \"name\":\"LaunchPreferedName Second\", \n"
-								+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
+		this.mockMvc.perform(MockMvcRequestBuilders.post("/ws/preferences/launch_prefered")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "    {\n" + "        \"name\":\"\", \n" + "        \"type\":\"LaunchPreferedType\"\n"
+						+ "    },\n" + "    {\n" + "        \"name\":\"LaunchPreferedName Second\", \n"
+						+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -718,8 +715,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteConfigCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class)
-				.when(launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
+		doThrow(ParameterException.class).when(launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -730,10 +726,8 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_config").param("launchConfigName",
-						"launchConfigName"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_config").param("launchConfigName",
+				"launchConfigName")).andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -756,10 +750,8 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_config").param("launchConfigName",
-						"launchConfigName"))
-				.andExpect(MockMvcResultMatchers.status().isOk());
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_config").param("launchConfigName",
+				"launchConfigName")).andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
@@ -771,8 +763,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeletePreferedCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class)
-				.when(launchPreferenceService).checkParameterDeleteLaunchPrefered(Mockito.any());
+		doThrow(ParameterException.class).when(launchPreferenceService)
+				.checkParameterDeleteLaunchPrefered(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -783,9 +775,8 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_prefered").param("launchPreferedName",
-						"launchPreferedName"))
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_prefered")
+				.param("launchPreferedName", "launchPreferedName"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -809,10 +800,8 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_prefered").param("launchPreferedName",
-						"launchPreferedName"))
-				.andExpect(MockMvcResultMatchers.status().isOk());
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/preferences/launch_prefered")
+				.param("launchPreferedName", "launchPreferedName")).andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**

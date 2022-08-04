@@ -77,8 +77,7 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		List<PreferenceEntity> preferences = preferenceRepository.findAll(Specification.where(preferenceSpecification));
 
 		// Transform preference entities into WeasisModule
-		return preferences.stream()
-				.map(p -> new WeasisModule(p.getModule().getId(), p.getModule().getName()))
+		return preferences.stream().map(p -> new WeasisModule(p.getModule().getId(), p.getModule().getName()))
 				.collect(Collectors.toList());
 	}
 

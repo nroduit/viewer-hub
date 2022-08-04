@@ -52,8 +52,8 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 	@Override
 	public List<WeasisProfile> getAllProfiles() throws SQLException {
 		log.debug("getAllProfiles");
-		return profileRepository.findAll().stream()
-				.map(p -> new WeasisProfile(p.getId(), p.getName())).collect(Collectors.toList());
+		return profileRepository.findAll().stream().map(p -> new WeasisProfile(p.getId(), p.getName()))
+				.collect(Collectors.toList());
 	}
 
 }

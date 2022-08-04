@@ -23,7 +23,7 @@ import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.front.layouts.WeasisConfigLayout;
 import org.weasis.manager.front.views.AbstractView;
 
-@Route(value = "", layout = WeasisConfigLayout.class)
+@Route(value = "weasisconfig", layout = WeasisConfigLayout.class)
 public class ApplicationPreferencesView extends AbstractView implements AfterNavigationObserver {
 
 	private static final long serialVersionUID = 1L;

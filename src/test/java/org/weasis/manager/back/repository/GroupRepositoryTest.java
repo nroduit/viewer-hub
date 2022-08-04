@@ -91,8 +91,7 @@ public class GroupRepositoryTest {
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity Target found with name [{}] and id [{}]",
-				foundByIdOpt.get().getGroupEntityPK().getGroupId(),
+		log.info("Entity Target found with name [{}] and id [{}]", foundByIdOpt.get().getGroupEntityPK().getGroupId(),
 				foundByIdOpt.get().getGroupEntityPK().getMemberId());
 		assertEquals(entity.getGroupEntityPK().getGroupId(), foundByIdOpt.get().getGroupEntityPK().getGroupId());
 		assertEquals(entity.getGroupEntityPK().getMemberId(), foundByIdOpt.get().getGroupEntityPK().getMemberId());

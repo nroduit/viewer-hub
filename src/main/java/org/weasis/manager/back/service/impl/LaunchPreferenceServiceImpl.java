@@ -432,8 +432,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	@Override
 	public List<WeasisConfig> getAllWeasisConfig() {
 		log.debug("getAllWeasisConfig");
-		return launchConfigRepository.findAll().stream()
-				.map(p -> new WeasisConfig(p.getId(), p.getName())).collect(Collectors.toList());
+		return launchConfigRepository.findAll().stream().map(p -> new WeasisConfig(p.getId(), p.getName()))
+				.collect(Collectors.toList());
 	}
 
 	@Override
