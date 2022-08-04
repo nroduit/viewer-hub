@@ -72,7 +72,7 @@ class ModuleControllerTest {
 		// .value(Matchers.containsString("<weasisModules><weasisModule><id>1</id><name>nameModule</name></weasisModule></weasisModules>"));
 
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/ws/weasismodules").param("user", "jdcs").param("profile",
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules").param("user", "jdcs").param("profile",
 						"default"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
@@ -104,7 +104,7 @@ class ModuleControllerTest {
 		// .build())
 		// .exchange()
 		// .expectStatus().isBadRequest();
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/weasismodules").param("user", "").param("profile", ""))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules").param("user", "").param("profile", ""))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 

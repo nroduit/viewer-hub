@@ -64,7 +64,7 @@ class PreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("weasis");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/ws/preferences").param("user", "jdcs").param("profile", "default")
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "jdcs").param("profile", "default")
 						.accept("text/x-java-properties"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string("weasis"));
@@ -91,7 +91,7 @@ class PreferenceControllerTest {
 		// .header("Accept", "text/x-java-properties")
 		// .exchange()
 		// .expectStatus().isBadRequest();
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/preferences").param("user", "").param("profile", "")
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "").param("profile", "")
 				.accept("text/x-java-properties")).andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -121,7 +121,7 @@ class PreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("weasis");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/ws/preferences").param("user", "jdcs").param("profile", "default")
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "jdcs").param("profile", "default")
 						.param("module", "weasis").accept(MediaType.APPLICATION_XML_VALUE))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string("weasis"));
@@ -150,7 +150,7 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/ws/preferences").param("user", "").param("profile", "")
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "").param("profile", "")
 						.param("module", "").accept(MediaType.APPLICATION_XML_VALUE))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
@@ -179,7 +179,7 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isCreated();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/preferences").param("user", "jdcs")
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "jdcs")
 						.param("profile", "default").contentType("text/x-java-properties").content("test"))
 				.andExpect(MockMvcResultMatchers.status().isCreated());
 	}
@@ -207,7 +207,7 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/preferences").param("user", "").param("profile", "")
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "").param("profile", "")
 						.contentType("text/x-java-properties"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
@@ -236,7 +236,7 @@ class PreferenceControllerTest {
 		// .bodyValue("test")
 		// .exchange()
 		// .expectStatus().isCreated();
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/ws/preferences").param("user", "jdcs")
+		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "jdcs")
 				.param("profile", "default").param("module", "weasis").contentType(MediaType.APPLICATION_XML_VALUE)
 				.content("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><preferences></preferences>"))
 				.andExpect(MockMvcResultMatchers.status().isCreated());
@@ -266,7 +266,7 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/preferences").param("user", "").param("profile", "")
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "").param("profile", "")
 						.param("module", "").contentType(MediaType.APPLICATION_XML_VALUE))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}

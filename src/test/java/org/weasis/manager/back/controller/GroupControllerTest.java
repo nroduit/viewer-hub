@@ -97,7 +97,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"association\":{\"groupId\":888,\"memberId\":333}}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
 						.string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
@@ -148,7 +148,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"association\":{\"groupId\":888,\"memberId\":333}}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
 						.string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
@@ -184,7 +184,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not created: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
 						.param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -220,7 +220,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not created: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
 						.param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -268,7 +268,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("members deleted");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk());
 	}
@@ -315,7 +315,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("members deleted");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
 						// .content("[\n" + " { \n" + " \"name\":\"aaaa\" \n" + " } \n" +
 						// "]")
 						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
@@ -355,7 +355,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not deleted: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
 						.param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -393,7 +393,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not deleted: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
 						.param("groupName", "groupName"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -423,7 +423,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"USERGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"USERGROUP\"}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE))
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users").contentType(MediaType.APPLICATION_JSON_VALUE))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
 						"[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"USERGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"USERGROUP\"}]"));
 	}
@@ -452,7 +452,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"HOSTGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"HOSTGROUP\"}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE))
+				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts").contentType(MediaType.APPLICATION_JSON_VALUE))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
 						"[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"HOSTGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"HOSTGROUP\"}]"));
 
@@ -473,7 +473,7 @@ class GroupControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Group name with type USERGROUP not found\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/group/users/ "))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users/ "))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -492,7 +492,7 @@ class GroupControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Group name with type HOSTGROUP not found\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/group/hosts/ "))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts/ "))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -524,7 +524,7 @@ class GroupControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"USERA\",\"type\":\"USER\"},{\"id\":999,\"name\":\"USERB\",\"type\":\"USER\"}]");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/group/users/groupName"))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users/groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
 						"[{\"id\":888,\"name\":\"USERA\",\"type\":\"USER\"},{\"id\":999,\"name\":\"USERB\",\"type\":\"USER\"}]"));
 
@@ -558,7 +558,7 @@ class GroupControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"HOSTA\",\"type\":\"HOST\"},{\"id\":999,\"name\":\"HOSTB\",\"type\":\"HOST\"}]");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/ws/group/hosts/groupName"))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts/groupName"))
 				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
 						"[{\"id\":888,\"name\":\"HOSTA\",\"type\":\"HOST\"},{\"id\":999,\"name\":\"HOSTB\",\"type\":\"HOST\"}]"));
 

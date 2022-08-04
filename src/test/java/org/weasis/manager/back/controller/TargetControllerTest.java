@@ -115,7 +115,7 @@ class TargetControllerTest {
 		// HOSTGROUP\",\"type\":\"HOSTGROUP\"},{\"id\":3,\"name\":\"TARGET
 		// USERGROUP\",\"type\":\"USERGROUP\"},{\"id\":4,\"name\":\"TARGET
 		// USER\",\"type\":\"USER\"}]");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
+		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n" + "        \"type\":\"HOST\" \n"
 						+ "    }, \n" + "    { \n" + "        \"name\":\"Target User\", \n"
 						+ "        \"type\":\"USER\" \n" + "    },\n" + "    { \n"
@@ -169,7 +169,7 @@ class TargetControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Targets not created: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
+				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
 						.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n"
 								+ "        \"type\":\"XXX\" \n" + "    } \n" + "]"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -218,7 +218,7 @@ class TargetControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Targets not created: name of the target is empty or
 		// is already saved in database => Unique\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
+		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/target").contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"Target Host\", \n" + "        \"type\":\"HOST\" \n"
 						+ "    }, \n" + "    { \n" + "        \"name\":\"Target User\", \n"
 						+ "        \"type\":\"USER\" \n" + "    },\n" + "    { \n"
@@ -259,7 +259,7 @@ class TargetControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("Group associations and target deleted");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/target").param("targetName", "nameTarget"))
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/target").param("targetName", "nameTarget"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string("Group associations and target deleted"));
 	}
@@ -284,7 +284,7 @@ class TargetControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/target").param("targetName", " "))
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/target").param("targetName", " "))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
@@ -318,7 +318,7 @@ class TargetControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: a launch is associated to the
 		// target. Please remove launch before deleting target.\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/ws/target").param("targetName", "nameTarget"))
+		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/target").param("targetName", "nameTarget"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
