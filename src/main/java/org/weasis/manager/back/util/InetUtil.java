@@ -7,81 +7,21 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
-import java.util.function.BiFunction;
-import java.util.function.Function;
 import javax.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
 
-//TODO: to test or refactor
 @Slf4j
 public class InetUtil {
+
+	private static final List<String> IP_HEADERS = Arrays.asList("X-Forwarded-For", "X_FORWARDED_FOR", "HTTP_CLIENT_IP",
+			"HTTP_X_FORWARDED_FOR", "Proxy-Client-IP", "WL-Proxy-Client-IP");
 
 	private InetUtil() {
 	}
 
-	private static Function<String, Optional<String>> optionalValidParam = str -> Optional.ofNullable(str)
-			.map(String::trim).filter(s -> !(s.isEmpty()));
-
-	// public static final BiFunction<ServerHttpRequest, String, Optional<String>>
-	// optionalRequestParam =
-	// (req, param) ->
-	// optionalValidParam.apply(req.getQueryParams().get(param).stream().findFirst().orElseThrow());
-
-	public static final BiFunction<HttpServletRequest, String, Optional<String>> optionalRequestParam = (req,
-			param) -> optionalValidParam.apply(req.getParameter(param));
-
-	// public static final BiFunction<HttpServletRequest, String, String> requestParam =
-	// (req, param) -> optionalRequestParam.apply(req, param).orElse(null);
-
-	//////////////////////////////////////////////////////////////////////////////
-
 	/**
-	 * Returns HostName resolved from request parameter value if present or from request
-	 * caller ipAddress
-	 *
-	 * @see {@link #getClientIpAddr(HttpServletRequest)} <br>
-	 * {@link #getClientHostFromAddr(String)}
-	 * @param requestHostParameterName
-	 * @param request
-	 * @return <b>hostName</b> or <b>null</b> if host cannot be resolved.
+	 * @see {@link #getClientHost(HttpServletRequest,Optional, String)} <br>
 	 */
-	// public static String getClientHost(ServerHttpRequest request, String
-	// requestHostParameterName) {
-	// return getClientHost(request, optionalRequestParam.apply(request,
-	// requestHostParameterName));
-	// }
-	public static String getClientHost(HttpServletRequest request, String requestHostParameterName) {
-		return getClientHost(request, optionalRequestParam.apply(request, requestHostParameterName));
-	}
-
-	/**
-	 * Returns HostName resolved from host parameter (can be literal IP address) or from
-	 * request caller ipAddress <br>
-	 *
-	 * @note when host parameter is not given, client is supposed to be the caller
-	 *
-	 * @see {@link #getClientIpAddr(HttpServletRequest)} <br>
-	 * {@link #getClientHostFromAddr(String)}
-	 * @param request
-	 * @param optHostAddr
-	 * @return <b>hostName</b> or <b>null</b> if host cannot be resolved.
-	 */
-	// public static String getClientHost(ServerHttpRequest request, Optional<String>
-	// optHostAddr) {
-	// return getClientHost(request, optHostAddr, null);
-	// }
-	public static String getClientHost(HttpServletRequest request, Optional<String> optHostAddr) {
-		return getClientHost(request, optHostAddr, null);
-	}
-
-	/**
-	 * @see {@link #getClientHost(HttpServletRequest,Optional)} <br>
-	 */
-	// public static String getClientHost(ServerHttpRequest request, Optional<String>
-	// optHostAddr, String bypass) {
-	// return optHostAddr.isPresent() ? getClientHostFromAddr(optHostAddr.get(), bypass)
-	// : getClientHostFromRequest(request);
-	// }
 	public static String getClientHost(HttpServletRequest request, Optional<String> optHostAddr, String bypass) {
 		return optHostAddr.isPresent() ? getClientHostFromAddr(optHostAddr.get(), bypass)
 				: getClientHostFromRequest(request);
@@ -95,9 +35,6 @@ public class InetUtil {
 	 * @param request
 	 * @return <b>hostName</b> or <b>null</b> if host cannot be resolved.
 	 */
-	// public static String getClientHostFromRequest(ServerHttpRequest request) {
-	// return getClientHostFromAddr(getClientIpAddr(request));
-	// }
 	public static String getClientHostFromRequest(HttpServletRequest request) {
 		return getClientHostFromAddr(getClientIpAddr(request));
 	}
@@ -111,34 +48,6 @@ public class InetUtil {
 	 * @param request
 	 * @return <b>non null</b> client IP address
 	 */
-	@SuppressWarnings("unchecked")
-	// public static String getClientIpAddr(ServerHttpRequest request) {
-	// // TODO to test and refactor
-	// Objects.requireNonNull(request, "ServerHttpRequest cannot be null");
-	////
-	// String clientIP = null;
-	// HttpHeaders headers = request.getHeaders();
-	// for (String header : IP_HEADERS) {
-	// List<String> remoteAddr = headers.get(header);
-	// if (remoteAddr != null) {
-	// // get the last element
-	// clientIP = remoteAddr.stream().reduce((f, s) -> s).orElse(null);
-	// if (!(isEmpty(clientIP))) {
-	// log.debug("Client IP is read from Request Header {} with [{}]", header,
-	// clientIP);
-	// break;
-	// }
-	// }
-	// }
-	// if (isEmpty(clientIP)) {
-	// if(request.getRemoteAddress() != null && request.getRemoteAddress().getAddress() !=
-	// null) {
-	// clientIP = request.getRemoteAddress().getAddress().getHostAddress();
-	// log.debug("Client IP is read from ServerHttpRequest Request [{}]", clientIP);
-	// }
-	// }
-	// return clientIP;
-	// }
 	public static String getClientIpAddr(HttpServletRequest request) {
 		Objects.requireNonNull(request, "HttpServletRequest cannot be null");
 
@@ -164,9 +73,6 @@ public class InetUtil {
 		return clientIP;
 	}
 
-	private static final List<String> IP_HEADERS = Arrays.asList("X-Forwarded-For", "X_FORWARDED_FOR", "HTTP_CLIENT_IP",
-			"HTTP_X_FORWARDED_FOR", "Proxy-Client-IP", "WL-Proxy-Client-IP");
-
 	/**
 	 * Returns HostName from DNS if correctly set on the OS by providing a remote lookup
 	 * on literal IP address, if not, the reverse lookup from "host" file will be used
@@ -182,7 +88,6 @@ public class InetUtil {
 	 * domain name form)
 	 * @return <b>hostName</b> or <b>null</b> if host cannot be resolved or bypassed.<br>
 	 */
-
 	public static String getClientHostFromAddr(String addr) {
 		return getClientHostFromAddr(addr, null);
 	}
@@ -255,8 +160,6 @@ public class InetUtil {
 
 		return host.substring(0, index); // get part before second occurrence of DASH
 	}
-
-	//////////////////////////////////////////////////////////////////////////////
 
 	private static boolean isEmpty(CharSequence cs) {
 		return cs == null || cs.length() == 0;

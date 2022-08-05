@@ -17,7 +17,6 @@ public interface PreferenceRepository extends JpaRepository<PreferenceEntity, Lo
 	 * @param targetName Target name to look for
 	 * @return List of preference entities matching the target name in parameter
 	 */
-	// TODO to test TargetEntity -> Name
 	List<PreferenceEntity> findByTargetName(String targetName);
 
 	/**
@@ -25,7 +24,6 @@ public interface PreferenceRepository extends JpaRepository<PreferenceEntity, Lo
 	 * @param targetName Preference name to look for
 	 * @return true if the preference with the given username exists
 	 */
-	// TODO to test
 	boolean existsByTargetName(String targetName);
 
 }
