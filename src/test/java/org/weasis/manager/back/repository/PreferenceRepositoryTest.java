@@ -179,78 +179,6 @@ class PreferenceRepositoryTest {
 	}
 
 	/**
-	 * Test the findDistinctHostNames method
-	 */
-	// TODO differently because use of targetentity
-	// @Test
-	// void shouldFindDistinctHostNames() {
-	// // Save 2 entities with same host names
-
-	// // Create an entity to save
-	// PreferenceEntity entityOne = buildPreference("host_test");
-	// PreferenceEntity entityTwo = buildPreference("host_test");
-
-	// // Save the entity
-	// log.info("Saving entity Preference with user [{}]", entityOne.getTarget());
-	// log.info("Saving entity Preference with user [{}]", entityTwo.getTarget());
-	// preferenceRepository.saveAndFlush(entityOne);
-	// preferenceRepository.saveAndFlush(entityTwo);
-
-	// // Get all host names
-	// List<String> distinctHostNames = preferenceRepository.findDistinctHostNames();
-
-	// // Check we have some values in DB
-	// assertTrue(distinctHostNames.size() > 0);
-
-	// // Count the number of occurence
-	// Map<String, Long> counts =
-	// distinctHostNames.stream().collect(Collectors.groupingBy(e -> e,
-	// Collectors.counting()));
-
-	// // Check no duplicates
-	// assertTrue(counts.values().stream().allMatch(nbOccurence -> nbOccurence == 1));
-
-	// // Check starting by host_
-	// assertTrue(distinctHostNames.stream().allMatch(h -> h.startsWith("host_")));
-	// }
-
-	/**
-	 * Test the findDistinctHostNames method
-	 */
-	// TODO differently because use of targetentity
-	// @Test
-	// void shouldFindDistinctUserNames() {
-	// // Save 2 entities with same user names
-	//
-	// // Create an entity to save
-	// PreferenceEntity entityOne = buildPreference("user_test");
-	// PreferenceEntity entityTwo = buildPreference("user_test");
-	//
-	// // Save the entity
-	// log.info("Saving entity Preference with user [{}]", entityOne.getTarget());
-	// log.info("Saving entity Preference with user [{}]", entityTwo.getTarget());
-	// preferenceRepository.saveAndFlush(entityOne);
-	// preferenceRepository.saveAndFlush(entityTwo);
-	//
-	// // Get all host names
-	// List<String> distinctUserNames = preferenceRepository.findDistinctUserNames();
-	//
-	// // Check we have some values in DB
-	// assertTrue(distinctUserNames.size() > 0);
-	//
-	// // Count the number of occurence
-	// Map<String, Long> counts =
-	// distinctUserNames.stream().collect(Collectors.groupingBy(e -> e,
-	// Collectors.counting()));
-	//
-	// // Check no duplicates
-	// assertTrue(counts.values().stream().allMatch(nbOccurence -> nbOccurence == 1));
-	//
-	// // Check not starting by host_
-	// assertTrue(distinctUserNames.stream().noneMatch(u -> u.startsWith("host_")));
-	// }
-
-	/**
 	 * Test the existsByWeaPrefCUser method
 	 */
 	@Test
@@ -272,6 +200,19 @@ class PreferenceRepositoryTest {
 
 		// Check if user exists
 		assertFalse(preferenceRepository.existsByTargetName("TARGET"));
+	}
+
+	@Test
+	void shouldFindPreferenceByTargetName(){
+		// Create an entity to save
+		PreferenceEntity entity = buildPreference();
+
+		// Save the entity
+		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		entity = preferenceRepository.saveAndFlush(entity);
+
+		// Check if user exists
+		assertEquals(entity.getTarget().getName(), preferenceRepository.findByTargetName("TARGET").get(0).getTarget().getName());
 	}
 
 }

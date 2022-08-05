@@ -5,7 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <!--  TODO: for open source version: remove pom parent and  declare explicit dependencies/repositories -->
-  <!-- + jacoco like karnak for open source version -->
+  <!-- + jacoco like karnak for open source version + docker-compose -->
   <!-- Pom Parent -->
   <parent>
     <groupId>ch.hcuge.springcloud</groupId>
@@ -20,7 +20,7 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-  <version>0.0.21</version>
+  <version>0.0.22</version>
   <description>Weasis Manager</description>
 
   <!-- Properties -->
@@ -32,11 +32,7 @@
     <jackson.version>2.13.3</jackson.version>
     <h2.version>2.1.214</h2.version>
     <vaadin.version>23.1.0</vaadin.version>
-<!--    <freemarker.version>2.7.1</freemarker.version>-->
-<!--    <freemarker.version>2.3.31</freemarker.version>-->
   </properties>
-
-
 
   <dependencyManagement>
     <dependencies>
@@ -57,15 +53,6 @@
 
   <!-- Dependencies -->
   <dependencies>
-    <!-- ====== -->
-    <!-- Spring -->
-    <!-- ====== -->
-
-    <!-- WebFlux -->
-<!--    <dependency>-->
-<!--      <groupId>org.springframework.boot</groupId>-->
-<!--      <artifactId>spring-boot-starter-webflux</artifactId>-->
-<!--    </dependency>-->
 
     <!-- ========= -->
     <!-- Liquibase -->
@@ -203,14 +190,7 @@
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-freemarker</artifactId>
-<!--      <version>${freemarker.version}</version>-->
     </dependency>
-
-<!--    <dependency>-->
-<!--      <groupId>org.freemarker</groupId>-->
-<!--      <artifactId>freemarker</artifactId>-->
-<!--      <version>${freemarker.version}</version>-->
-<!--    </dependency>-->
 
     <!-- ================== -->
     <!--  DB H2 for tests -->
@@ -224,10 +204,6 @@
     <!-- ================== -->
     <!-- Spring Doc Openapi -->
     <!-- ================== -->
-<!--    <dependency>-->
-<!--      <groupId>org.springdoc</groupId>-->
-<!--      <artifactId>springdoc-openapi-webflux-ui</artifactId>-->
-<!--    </dependency>-->
     <dependency>
       <groupId>org.springdoc</groupId>
       <artifactId>springdoc-openapi-ui</artifactId>
