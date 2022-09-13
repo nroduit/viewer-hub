@@ -11,6 +11,12 @@ services:
     ports:
       - "45101:5432"
 
+  weasis-manager-cache:
+    image: redis:latest
+    ports:
+      - "6379"
+
+
 #  weasis-manager-db-to-delete:
 #    image: repo-docker.hcuge.ch:9082/postgres:13.4-alpine
 #    environment:

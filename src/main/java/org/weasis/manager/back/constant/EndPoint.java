@@ -29,4 +29,10 @@ public class EndPoint {
 	// Spring doc
 	public static final String SPRING_DOC_PATH = "/swagger-ui/index.html?url=/weasisconfig/v3/api-docs";
 
+	// Manifest
+	public static final String MANIFEST_PATH = "/manifest";
+
+	// Display
+	public static final String DISPLAY_PATH = "/display";
+
 }

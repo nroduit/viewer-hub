@@ -203,7 +203,7 @@ class PreferenceRepositoryTest {
 	}
 
 	@Test
-	void shouldFindPreferenceByTargetName(){
+	void shouldFindPreferenceByTargetName() {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();
 
@@ -212,7 +212,8 @@ class PreferenceRepositoryTest {
 		entity = preferenceRepository.saveAndFlush(entity);
 
 		// Check if user exists
-		assertEquals(entity.getTarget().getName(), preferenceRepository.findByTargetName("TARGET").get(0).getTarget().getName());
+		assertEquals(entity.getTarget().getName(),
+				preferenceRepository.findByTargetName("TARGET").get(0).getTarget().getName());
 	}
 
 }

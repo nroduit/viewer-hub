@@ -61,3 +61,7 @@ eureka:
 weasis-manager:
   server:
     url: ${BACKEND_URI}
+
+server:
+  use-forward-headers: true
+  use-relative-redirects: true
