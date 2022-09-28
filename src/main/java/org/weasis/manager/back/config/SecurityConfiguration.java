@@ -28,12 +28,12 @@ public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
 
 	private static final String LOGIN_URL = "/login";
 
-	@Override
+	 @Override
 	protected void configure(HttpSecurity http) throws Exception {
 		http.csrf().ignoringAntMatchers("/", LOGIN_URL).and().authorizeRequests().anyRequest().permitAll();
 	}
 
-	@Override
+	 @Override
 	public void configure(WebSecurity web) {
 		// Access to static resources, bypassing Spring security.
 		web.ignoring().antMatchers("/VAADIN/**",

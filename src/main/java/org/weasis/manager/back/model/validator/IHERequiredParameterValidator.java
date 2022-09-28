@@ -40,12 +40,11 @@ public class IHERequiredParameterValidator
 		}
 		// case request Study
 		else {
-			return Objects.equals(IHERequestParameter.REQUEST_TYPE_STUDY,
-					weasisIHESearchCriteria.getRequestType())
+			return Objects.equals(IHERequestParameter.REQUEST_TYPE_STUDY, weasisIHESearchCriteria.getRequestType())
 					&& (weasisIHESearchCriteria.getStudyUID().size() > 0
-					&& weasisIHESearchCriteria.getAccessionNumber().size() == 0
-					|| weasisIHESearchCriteria.getStudyUID().size() == 0
-					&& weasisIHESearchCriteria.getAccessionNumber().size() > 0);
+							&& weasisIHESearchCriteria.getAccessionNumber().size() == 0
+							|| weasisIHESearchCriteria.getStudyUID().size() == 0
+									&& weasisIHESearchCriteria.getAccessionNumber().size() > 0);
 		}
 	}
 

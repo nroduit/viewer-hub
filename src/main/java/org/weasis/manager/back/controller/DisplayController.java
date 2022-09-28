@@ -21,38 +21,36 @@ import org.weasis.manager.back.service.DisplayService;
 @Validated
 public class DisplayController {
 
-  // Services
-  private final DisplayService displayService;
+	// Services
+	private final DisplayService displayService;
 
-  @Autowired
-  public DisplayController(DisplayService displayService) {
-    this.displayService = displayService;
-  }
+	@Autowired
+	public DisplayController(DisplayService displayService) {
+		this.displayService = displayService;
+	}
 
-  @GetMapping(value = "/IHEInvokeImageDisplay")
-  public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
+	@GetMapping(value = "/IHEInvokeImageDisplay")
+	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
 
-    // Return url par redirectview (si ca fonctionne???? pas sur.. sinon utilisation de sendRedirect..)
+		// Return url par redirectview (si ca fonctionne???? pas sur.. sinon utilisation
+		// de sendRedirect..)
 
-//    String launcherUrlStr = "weasis://$dicom:get -r";
+		// String launcherUrlStr = "weasis://$dicom:get -r";
 
+		// weasisIHESearchCriteria.setIHERequest(true);
 
-//    weasisIHESearchCriteria.setIHERequest(true);
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
+	}
 
-    return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
-  }
+	@GetMapping(value = "/weasis")
+	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria) {
 
-  @GetMapping(value = "/weasis")
-  public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria) {
+		// String launcherUrlStr = "weasis://$dicom:get -r";
+		// return new RedirectView(launcherUrlStr);
 
-//    String launcherUrlStr = "weasis://$dicom:get -r";
-//    return new RedirectView(launcherUrlStr);
+		// weasisSearchCriteria.setIHERequest(false);
 
-
-   //  weasisSearchCriteria.setIHERequest(false);
-
-    return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
-  }
-
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
+	}
 
 }

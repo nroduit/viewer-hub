@@ -8,3 +8,15 @@ spring:
     active: without_bus
   liquibase:
     enabled: false
+  data:
+    redis:
+      repositories:
+        enabled: false
+
+# TODO to remove?
+weasis-manager:
+  server:
+    url: ${BACKEND_URI}
+weasis:
+  server:
+    url: ${BACKEND_URI}

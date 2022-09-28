@@ -10,37 +10,32 @@ import org.weasis.manager.back.service.ManifestService;
 @Service
 public class DisplayServiceImpl implements DisplayService {
 
+	// Services
+	private final CacheService cacheService;
 
-  // Services
-  private final CacheService cacheService;
+	private final ManifestService manifestService;
 
-  private final ManifestService manifestService;
+	@Autowired
+	public DisplayServiceImpl(final CacheService cacheService, final ManifestService manifestService) {
+		this.cacheService = cacheService;
+		this.manifestService = manifestService;
+	}
 
-  @Autowired
-  public DisplayServiceImpl(final CacheService cacheService, final ManifestService manifestService) {
-    this.cacheService = cacheService;
-    this.manifestService = manifestService;
-  }
+	@Override
+	public String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria) {
 
-  @Override
-  public String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria) {
+		// Hash parameters to build the key
+		String key = cacheService.constructKeyDependingOnSearchParameters(searchCriteria);
 
+		// Check if key exists in the redis cache
+		if (cacheService.get(key) == null) {
+			// If not existing build the manifest asynchronously
+			manifestService.buildManifest(key, searchCriteria);
+		}
 
-    // Hash parameters to build the key
-    String key = cacheService.constructKeyDependingOnSearchParameters(searchCriteria);
-
-    // Check if key exists in the redis cache
-    if(cacheService.get(key) == null){
-
-      // If not existing build the manifest asynchronously
-      manifestService.buildManifest(key, searchCriteria);
-    }
-
-    // Construction de l url genre  "weasis://$dicom:get -r";
-    // TODO
-
-    return searchCriteria.toString();
-  }
-
+		// Construction de l url genre "weasis://$dicom:get -r";
+		// TODO
+		return null;
+	}
 
 }

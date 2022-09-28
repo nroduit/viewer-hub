@@ -9,21 +9,21 @@ import org.weasis.manager.back.model.manifest.Manifest;
  */
 public interface CacheService {
 
-  /**
-   * Determine the key depending on the search criteria in parameters
-   * @param searchCriteria Search criteria
-   * @return key
-   */
-  String constructKeyDependingOnSearchParameters(SearchCriteria searchCriteria);
+	/**
+	 * Determine the key depending on the search criteria in parameters
+	 * @param searchCriteria Search criteria
+	 * @return key
+	 */
+	String constructKeyDependingOnSearchParameters(SearchCriteria searchCriteria);
 
+	Manifest put(String key, Manifest manifest);
 
-  Manifest put(String key, Manifest manifest);
+	Manifest get(String key);
 
-  Manifest get(String key);
+	void remove(String key);
 
-  void remove(String key);
+	Collection<Manifest> getAll();
 
-  Collection<Manifest> getAll();
+	void removeAll();
 
-  void removeAll();
 }

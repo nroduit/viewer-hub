@@ -14,6 +14,4 @@ import org.weasis.manager.back.constant.EndPoint;
 @Validated
 public class ManifestController {
 
-
-
 }

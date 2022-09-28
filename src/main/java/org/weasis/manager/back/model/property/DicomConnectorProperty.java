@@ -1,0 +1,124 @@
+package org.weasis.manager.back.model.property;
+
+import java.util.Objects;
+import org.weasis.core.util.StringUtil;
+import org.weasis.dicom.param.AdvancedParams;
+import org.weasis.dicom.param.DicomNode;
+import org.weasis.dicom.param.TlsOptions;
+
+public class DicomConnectorProperty {
+
+	private String aet;
+
+	private String host;
+
+	private int port;
+
+	private DicomConnectorWadoProperty wado;
+
+	private DicomConnectorTlsProperty tls;
+
+	private DicomConnectorKeyStoreProperty keyStore;
+
+	private DicomConnectorTrustStoreProperty truststore;
+
+	public String getAet() {
+		return aet;
+	}
+
+	public void setAet(String aet) {
+		this.aet = aet;
+	}
+
+	public String getHost() {
+		return host;
+	}
+
+	public void setHost(String host) {
+		this.host = host;
+	}
+
+	public int getPort() {
+		return port;
+	}
+
+	public void setPort(int port) {
+		this.port = port;
+	}
+
+	public DicomConnectorWadoProperty getWado() {
+		return wado;
+	}
+
+	public void setWado(DicomConnectorWadoProperty wado) {
+		this.wado = wado;
+	}
+
+	public DicomConnectorTlsProperty getTls() {
+		return tls;
+	}
+
+	public void setTls(DicomConnectorTlsProperty tls) {
+		this.tls = tls;
+	}
+
+	public DicomConnectorKeyStoreProperty getKeyStore() {
+		return keyStore;
+	}
+
+	public void setKeyStore(DicomConnectorKeyStoreProperty keyStore) {
+		this.keyStore = keyStore;
+	}
+
+	public DicomConnectorTrustStoreProperty getTruststore() {
+		return truststore;
+	}
+
+	public void setTruststore(
+			DicomConnectorTrustStoreProperty truststore) {
+		this.truststore = truststore;
+	}
+
+	public DicomNode retrieveDicomNodeFromProperties() {
+		return  new DicomNode(aet, host, port);
+
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		DicomConnectorProperty that = (DicomConnectorProperty) o;
+		return port == that.port && Objects.equals(aet, that.aet) && Objects.equals(
+				host, that.host) && Objects.equals(wado, that.wado) && Objects.equals(tls,
+				that.tls) && Objects.equals(keyStore, that.keyStore) && Objects.equals(
+				truststore, that.truststore);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(aet, host, port, wado, tls, keyStore, truststore);
+	}
+
+	public AdvancedParams retrieveAdvancedParamsFromProperties() {
+		AdvancedParams params = null;
+		if (tls != null && tls.getMode()) {
+			TlsOptions tlsOptions =
+					new TlsOptions( tls.isNeedClientAuthentication(),
+							keyStore != null ? keyStore.getUrl() : StringUtil.EMPTY_STRING,
+							keyStore != null ? keyStore.getType() : StringUtil.EMPTY_STRING,
+							keyStore != null ? keyStore.getPassword() : StringUtil.EMPTY_STRING,
+							keyStore != null ? keyStore.getKeyStorePassword() : StringUtil.EMPTY_STRING,
+							truststore != null ? truststore.getUrl(): StringUtil.EMPTY_STRING,
+							truststore != null ? truststore.getType(): StringUtil.EMPTY_STRING,
+							truststore != null ? truststore.getPassword(): StringUtil.EMPTY_STRING);
+			params = new AdvancedParams();
+			params.setTlsOptions(tlsOptions);
+		}
+		return params;
+	}
+}

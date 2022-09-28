@@ -26,30 +26,27 @@ import org.weasis.manager.back.model.manifest.Manifest;
 @Configuration
 public class RedisConfiguration {
 
-  @Bean(name = "redisTemplate")
-  public RedisTemplate<String, Manifest> redisTemplate(RedisConnectionFactory connectionFactory) {
+	@Bean(name = "redisTemplate")
+	public RedisTemplate<String, Manifest> redisTemplate(RedisConnectionFactory connectionFactory) {
 
-    ObjectMapper objectMapper =
-        new ObjectMapper().registerModule(new Jdk8Module()).registerModule(new JavaTimeModule());
+		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
+				.registerModule(new JavaTimeModule());
 
-    Jackson2JsonRedisSerializer<Manifest> serializer =
-        new Jackson2JsonRedisSerializer<>(Manifest.class);
-    serializer.setObjectMapper(objectMapper);
+		Jackson2JsonRedisSerializer<Manifest> serializer = new Jackson2JsonRedisSerializer<>(Manifest.class);
+		serializer.setObjectMapper(objectMapper);
 
-    RedisTemplate<String, Manifest> template = new RedisTemplate<>();
-    template.setConnectionFactory(connectionFactory);
-    template.setKeySerializer(new StringRedisSerializer());
-    template.setValueSerializer(serializer);
+		RedisTemplate<String, Manifest> template = new RedisTemplate<>();
+		template.setConnectionFactory(connectionFactory);
+		template.setKeySerializer(new StringRedisSerializer());
+		template.setValueSerializer(serializer);
 
-    return template;
-  }
+		return template;
+	}
 
-  @Bean
-  public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
-    return (builder) ->
-        builder
-            .withCacheConfiguration(
-                "weasis.manifest",
-                RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(5)));
-  }
+	@Bean
+	public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
+		return (builder) -> builder.withCacheConfiguration("weasis.manifest",
+				RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(5)));
+	}
+
 }

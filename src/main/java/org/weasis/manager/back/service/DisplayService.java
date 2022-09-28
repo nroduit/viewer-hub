@@ -7,12 +7,11 @@ import org.weasis.manager.back.model.SearchCriteria;
  */
 public interface DisplayService {
 
-  /**
-   * Retrieve url which will launch Weasis with the key of the manifest in the cache
-   * @param searchCriteria search criteria
-   * @return url which will launch Weasis
-   */
-  String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria);
-
+	/**
+	 * Retrieve url which will launch Weasis with the key of the manifest in the cache
+	 * @param searchCriteria search criteria
+	 * @return url which will launch Weasis
+	 */
+	String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria);
 
 }
