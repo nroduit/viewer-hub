@@ -43,14 +43,11 @@ public class DisplayController {
 	}
 
 	@GetMapping(value = "/weasis")
-	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria) {
+	public /*RedirectView*/ String launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria) {
 
-		// String launcherUrlStr = "weasis://$dicom:get -r";
-		// return new RedirectView(launcherUrlStr);
-
-		// weasisSearchCriteria.setIHERequest(false);
-
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
+		// TODO: to set back and test with Weasis because postman request web and not weasis protocol
+//		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
+		return displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
 	}
 
 }

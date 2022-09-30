@@ -1,5 +1,12 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
@@ -8,20 +15,33 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class Patient {
+@JsonPropertyOrder({"patientID", "issuerOfPatientID", "patientName", "patientBirthDate", "patientBirthTime", "patientSex", "studies"})
+public class Patient implements Serializable {
 
+	@Serial
+	private static final long serialVersionUID = 7845868523287527235L;
+
+	@JacksonXmlElementWrapper(useWrapping = false)
+	@JsonProperty("Study")
 	private Set<Study> studies = new HashSet<>();
 
+	@JacksonXmlProperty(isAttribute = true, localName = "PatientID")
 	private String patientID;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "PatientName")
 	private String patientName;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "IssuerOfPatientID")
 	private String issuerOfPatientID;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "PatientBirthDate")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyyMMdd")
 	private LocalDate patientBirthDate;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "PatientBirthTime")
 	private LocalTime patientBirthTime;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "PatientSex")
 	private DicomPatientSex patientSex;
 
 	public Patient() {

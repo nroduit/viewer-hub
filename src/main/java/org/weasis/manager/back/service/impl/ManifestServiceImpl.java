@@ -29,7 +29,6 @@ public class ManifestServiceImpl implements ManifestService {
 	@Override
 	@Async
 	public void buildManifest(String key, SearchCriteria searchCriteria) {
-
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
 				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria)
@@ -37,8 +36,21 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Set the manifest in the cache
 		cacheService.put(key, manifest);
-
 	}
+
+	@Override
+	public Manifest retrieveManifest(String key) {
+		return cacheService.get(key);
+	}
+
+//	@Override
+//	public String transformManifestToXml(Manifest manifest) {
+//		try {
+//			return manifest != null ? new XmlMapper().writeValueAsString(manifest) : null;
+//		} catch (JsonProcessingException e) {
+//			throw new TechnicalException("Error when writing manifest in xml");
+//		}
+//	}
 
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria) {
 		log.debug("Building manifest without IHE search criteria");

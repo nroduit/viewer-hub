@@ -1,6 +1,7 @@
 package org.weasis.manager.back.service;
 
 import org.weasis.manager.back.model.SearchCriteria;
+import org.weasis.manager.back.model.manifest.Manifest;
 
 public interface ManifestService {
 
@@ -11,4 +12,12 @@ public interface ManifestService {
 	 */
 	void buildManifest(String key, SearchCriteria searchCriteria);
 
+	/**
+	 * Retrieve manifest from the cache
+	 * @param key Cache key
+	 */
+	Manifest retrieveManifest(String key);
+
+
+//	String transformManifestToXml(Manifest manifest);
 }

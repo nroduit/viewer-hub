@@ -1,26 +1,43 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class Serie {
+public class Serie implements Serializable {
 
+	@Serial
+	private static final long serialVersionUID = -3455369892278940902L;
+
+	@JacksonXmlElementWrapper(useWrapping = false)
+	@JsonProperty("Instance")
 	private Set<Instance> instances = new HashSet<>();
 
+	@JacksonXmlProperty(isAttribute = true, localName = "SeriesInstanceUID")
 	private String seriesInstanceUID;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "SeriesDescription")
 	private String seriesDescription;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "SeriesNumber")
 	private int seriesNumber;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "Modality")
 	private String modality;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "WadoTransferSyntaxUID")
 	private String wadoTransferSyntaxUID;
 
-	private int wadoCompressionRate;
+	@JacksonXmlProperty(isAttribute = true, localName = "WadoCompressionRate")
+	private Integer wadoCompressionRate;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "DirectDownloadThumbnail")
 	private String directDownloadThumbnail;
 
 	public Serie() {
@@ -28,7 +45,7 @@ public class Serie {
 
 	public Serie(String seriesInstanceUID, String seriesDescription, int seriesNumber,
 			String modality,
-			String wadoTransferSyntaxUID, int wadoCompressionRate) {
+			String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
 		this.seriesInstanceUID = seriesInstanceUID;
 		this.seriesDescription = seriesDescription;
 		this.seriesNumber = seriesNumber;
@@ -93,11 +110,11 @@ public class Serie {
 		this.wadoTransferSyntaxUID = wadoTransferSyntaxUID;
 	}
 
-	public int getWadoCompressionRate() {
+	public Integer getWadoCompressionRate() {
 		return wadoCompressionRate;
 	}
 
-	public void setWadoCompressionRate(int wadoCompressionRate) {
+	public void setWadoCompressionRate(Integer wadoCompressionRate) {
 		this.wadoCompressionRate = wadoCompressionRate;
 	}
 

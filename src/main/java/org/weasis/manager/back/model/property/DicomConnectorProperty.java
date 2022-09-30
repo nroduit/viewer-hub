@@ -8,11 +8,13 @@ import org.weasis.dicom.param.TlsOptions;
 
 public class DicomConnectorProperty {
 
+	private String callingAet;
+
 	private String aet;
 
 	private String host;
 
-	private int port;
+	private Integer port;
 
 	private DicomConnectorWadoProperty wado;
 
@@ -38,11 +40,11 @@ public class DicomConnectorProperty {
 		this.host = host;
 	}
 
-	public int getPort() {
+	public Integer getPort() {
 		return port;
 	}
 
-	public void setPort(int port) {
+	public void setPort(Integer port) {
 		this.port = port;
 	}
 
@@ -79,6 +81,14 @@ public class DicomConnectorProperty {
 		this.truststore = truststore;
 	}
 
+	public String getCallingAet() {
+		return callingAet;
+	}
+
+	public void setCallingAet(String callingAet) {
+		this.callingAet = callingAet;
+	}
+
 	public DicomNode retrieveDicomNodeFromProperties() {
 		return  new DicomNode(aet, host, port);
 
@@ -93,15 +103,16 @@ public class DicomConnectorProperty {
 			return false;
 		}
 		DicomConnectorProperty that = (DicomConnectorProperty) o;
-		return port == that.port && Objects.equals(aet, that.aet) && Objects.equals(
-				host, that.host) && Objects.equals(wado, that.wado) && Objects.equals(tls,
+		return Objects.equals(callingAet, that.callingAet) && Objects.equals(aet,
+				that.aet) && Objects.equals(host, that.host) && Objects.equals(port,
+				that.port) && Objects.equals(wado, that.wado) && Objects.equals(tls,
 				that.tls) && Objects.equals(keyStore, that.keyStore) && Objects.equals(
 				truststore, that.truststore);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(aet, host, port, wado, tls, keyStore, truststore);
+		return Objects.hash(callingAet, aet, host, port, wado, tls, keyStore, truststore);
 	}
 
 	public AdvancedParams retrieveAdvancedParamsFromProperties() {

@@ -1,7 +1,9 @@
 package org.weasis.manager.back.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.DisplayService;
@@ -15,6 +17,9 @@ public class DisplayServiceImpl implements DisplayService {
 
 	private final ManifestService manifestService;
 
+	@Value("${weasis-manager.server.url}")
+	private String weasisManagerServerUrl;
+
 	@Autowired
 	public DisplayServiceImpl(final CacheService cacheService, final ManifestService manifestService) {
 		this.cacheService = cacheService;
@@ -23,7 +28,6 @@ public class DisplayServiceImpl implements DisplayService {
 
 	@Override
 	public String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria) {
-
 		// Hash parameters to build the key
 		String key = cacheService.constructKeyDependingOnSearchParameters(searchCriteria);
 
@@ -33,9 +37,13 @@ public class DisplayServiceImpl implements DisplayService {
 			manifestService.buildManifest(key, searchCriteria);
 		}
 
-		// Construction de l url genre "weasis://$dicom:get -r";
-		// TODO
-		return null;
+		return buildWeasisLaunchUrl(key);
+	}
+
+	private String buildWeasisLaunchUrl(String id) {
+		// TODO: mettre les autres parametres ?..cf pacs connector invokeWeasis
+		return "weasis://$dicom:get -w \"%s%s?id=%s\"".formatted(weasisManagerServerUrl,
+				EndPoint.MANIFEST_PATH, id);
 	}
 
 }

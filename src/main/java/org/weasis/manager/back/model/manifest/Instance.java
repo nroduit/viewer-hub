@@ -1,17 +1,26 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.Objects;
 
-public class Instance {
+public class Instance implements Serializable {
 
+	@Serial
+	private static final long serialVersionUID = 7225568734948080876L;
+
+	@JacksonXmlProperty(isAttribute = true, localName = "SopInstanceUID")
 	private String sopInstanceUID;
 
-	private int instanceNumber;
+	@JacksonXmlProperty(isAttribute = true, localName = "InstanceNumber")
+	private Integer instanceNumber;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "DirectDownloadFile")
 	private String directDownloadFile;
 
 
-	public Instance(String sopInstanceUID, int instanceNumber) {
+	public Instance(String sopInstanceUID, Integer instanceNumber) {
 		this.sopInstanceUID = sopInstanceUID;
 		this.instanceNumber = instanceNumber;
 	}
@@ -24,11 +33,11 @@ public class Instance {
 		this.sopInstanceUID = sopInstanceUID;
 	}
 
-	public int getInstanceNumber() {
+	public Integer getInstanceNumber() {
 		return instanceNumber;
 	}
 
-	public void setInstanceNumber(int instanceNumber) {
+	public void setInstanceNumber(Integer instanceNumber) {
 		this.instanceNumber = instanceNumber;
 	}
 

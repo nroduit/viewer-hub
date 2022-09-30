@@ -16,6 +16,7 @@
 
 package org.weasis.manager.back.controller.exception;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import java.sql.SQLException;
 import javax.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
@@ -55,11 +56,12 @@ public class ExceptionControllerAdvice {
 		return ResponseEntity.noContent().build();
 	}
 
-	@ExceptionHandler({ TechnicalException.class, SQLException.class })
+	@ExceptionHandler({ TechnicalException.class, SQLException.class, JsonProcessingException.class })
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public ResponseEntity<String> technicalIssue(Throwable ex) {
 		log.error("Technical issue:{}", ex.getMessage());
 		return ResponseEntity.internalServerError().build();
 	}
+
 
 }

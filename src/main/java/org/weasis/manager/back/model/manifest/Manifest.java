@@ -1,5 +1,10 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -11,8 +16,19 @@ import org.weasis.manager.back.model.property.ConnectorProperty;
  * retrieve Corresponds to this validation file:
  * https://github.com/nroduit/Weasis/blob/master/weasis-dicom/weasis-dicom-explorer/src/main/resources/config/manifest.xsd
  */
-public class Manifest {
+@JacksonXmlRootElement(localName = "manifest")
+public class Manifest implements Serializable {
 
+	@Serial
+	private static final long serialVersionUID = 5188895105209680366L;
+
+	@JacksonXmlProperty(isAttribute = true)
+	private final String xmlns = "http://www.weasis.org/xsd/2.5";
+
+	@JacksonXmlProperty(isAttribute = true, localName = "xmlns:xsi")
+	private final String xmlnsXsi = "http://www.w3.org/2001/XMLSchema-instance";
+
+	@JacksonXmlElementWrapper(useWrapping = false)
 	private List<ArcQueryConfig> arcQueries;
 
 	private String uid;
@@ -35,6 +51,24 @@ public class Manifest {
 
 	public void setUid(String uid) {
 		this.uid = uid;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		Manifest manifest = (Manifest) o;
+		return Objects.equals(arcQueries, manifest.arcQueries) && Objects.equals(uid,
+				manifest.uid);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(arcQueries, uid);
 	}
 
 	public boolean containsPatient(String patientId, String archiveId) {

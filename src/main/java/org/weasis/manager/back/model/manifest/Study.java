@@ -1,5 +1,11 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.HashSet;
@@ -8,22 +14,36 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-public class Study {
+public class Study implements Serializable {
 
+	@Serial
+	private static final long serialVersionUID = 6556153607975946470L;
+
+	@JacksonXmlElementWrapper(useWrapping = false)
+	@JsonProperty("Serie")
 	private Set<Serie> series = new HashSet<>();
 
+	@JacksonXmlProperty(isAttribute = true, localName = "StudyInstanceUID")
 	private String studyInstanceUID;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "StudyDescription")
 	private String studyDescription;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "StudyDate")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "yyyyMMdd")
 	private LocalDate studyDate;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "StudyTime")
+	@JsonFormat(shape = JsonFormat.Shape.STRING, pattern = "HHmmss")
 	private LocalTime studyTime;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "AccessionNumber")
 	private String accessionNumber;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "StudyID")
 	private String studyID;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "ReferringPhysicianName")
 	private String referringPhysicianName;
 
 	public Study() {

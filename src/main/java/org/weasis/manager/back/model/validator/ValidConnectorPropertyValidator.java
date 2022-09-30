@@ -59,7 +59,9 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 					&& !connector.getDicomConnector().getAet().isBlank()
 					&& connector.getDicomConnector().getHost() != null
 					&& !connector.getDicomConnector().getHost().isBlank()
-					&& connector.getDicomConnector().getPort() != 0;
+					&& connector.getDicomConnector().getPort() != 0
+					&& connector.getDicomConnector().getCallingAet() != null
+					&& !connector.getDicomConnector().getCallingAet().isBlank();
 		}
 	}
 

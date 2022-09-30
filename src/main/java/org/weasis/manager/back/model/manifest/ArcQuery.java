@@ -1,23 +1,37 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-public class ArcQuery {
+public class ArcQuery implements Serializable {
 
+	@Serial
+	private static final long serialVersionUID = -5561644584316122648L;
+
+	@JacksonXmlElementWrapper(useWrapping = false)
 	private Set<ArcQueryAdditionalParam> arcQueryAdditionalParams;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "arcId")
 	private String arcId;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "baseUrl")
 	private String baseUrl;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "webLogin")
 	private String webLogin;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "requireOnlySOPInstanceUID")
 	private boolean requireOnlySOPInstanceUID;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "additionnalParameters")
 	private String additionnalParameters;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "overrideDicomTagsList")
 	private String overrideDicomTagsList;
 
 	public ArcQuery() {

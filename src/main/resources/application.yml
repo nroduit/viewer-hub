@@ -49,59 +49,10 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
-#  ------------------------------------------------------------
-# TO SET IN THE CONFIG SERVER
-# List of connectors ordered by priority
-# Example
-#connector:
-# config:
-#   yyy:
-#     id: yyy
-#     active: xxx # false, true
-#     type: xxx # DB,DICOM,DICOM WEB
-##  --------   For database --------
-#     db-connector:
-#       user: xxx
-#       password: xxx # For HUG: to encode
-#       uri: xxx
-#       driver: xxx
-#       query:
-#         select: xxx
-#         accession-number-column: xxx
-#         patient-id-column: xxx
-#         study-instance-uid-column: xxx
-#         serie-instance-uid-column: xxx
-#         sop-instance-uid-column: xxx
-##  --------   For dicom ----------
-#     dicom-connector:
-#       aet: xxx
-#       host: xxx
-#       port: xxx
-#       wado:
-##      WADO server base URL
-#         url:
-##      If WADO server requires http authentication
-#         login: xxx
-#         pwd: xxx # For HUG: to encode
-#         transfer-syntax-uid: xxx
-#       tls:
-#         mode: xxx # true/false
-#         need-client-authentication: xxx # true/false
-#       keystore:
-#         url: xxx
-#         type: xxx
-#         password: xxx
-#       truststore:
-#         url: xxx
-#         type: xxx
-#         password: xxx
-#         keystore-password: xxx
-#
-##  -------   For dicom web --------
-##   TODO in a future version
 
-connector:
-  config:
+
+#connector:
+#  config:
 #    local:
 #      id: local
 #      active: true # false, true
@@ -115,6 +66,7 @@ connector:
 #        query: xxx
 #      # --------   For dicom ----------
 #      dicom-connector:
+#        calling-aet: xxx
 #        aet: xxx
 #        host: xxx
 #        port: 0
@@ -145,65 +97,66 @@ connector:
 #        wado-login: xxx
 #        wado-pwd: xxx # For HUG: to encode
 
-    vna:
-      id: vna
-      active: true # false, true
-      type: DB # DB,DICOM,DICOM WEB
-      # --------   For database --------
-      db-connector:
-        user: prismone
-        password: ldw7h9nzkd # For HUG: to encode
-        uri: jdbc:oracle:thin:@//oracfinfn:1553/cfinfn
-        driver: oracle.jdbc.driver.OracleDriver
-        query:
-          select: "SELECT pa.PAT_NM AS patientName, 
-                pa.PAT_ID AS patientId,
-                pa.PAT_DOB AS patientBirthDate,
-                pa.PAT_SEX AS patientSex,
-                st.STUDYUID AS studyInstanceUid,
-                st.STDY_DT AS studyDate,
-                st.ACCS_NO AS accessionNumber,
-                st.STDY_ID AS studyId,
-                st.REFR_PYSCN_USR AS referringPhysicianName,
-                st.STDY_DESC AS studyDescription,
-                se.SERIESUID AS seriesInstanceUid,
-                se.MD_CD AS modality,
-                se.SE_DESC AS seriesDescription,
-                se.SE_NO AS seriesNumber,
-                so.DCM_SOPUID AS sopInstanceUid,
-                so.SOP_NO AS instanceNumber
-                from SOP so, SERIES se, STUDY st, (SELECT pat.PAT_KEY AS PAT_KEY, prs.RPS_FUL_NM AS PAT_NM, pat.PAT_ID AS PAT_ID, prs.PRSN_DOB AS PAT_DOB, (SELECT PRSN_CD FROM PERSONCODEMST WHERE PRSN_CATG = 'SEX' AND PRSN_CD_MST_KEY = SEX_KEY) AS PAT_SEX FROM PATIENT pat, PERSON prs WHERE pat.PRSN_KEY = prs.PRSN_KEY) pa
-                where st.PAT_KEY = pa.PAT_KEY AND st.STDY_KEY = se.STDY_KEY AND st.STDY_KEY = so.STDY_KEY AND st.SVC_CD = 1 AND se.SE_KEY = so.SE_KEY AND so.ACV_YN='Y' AND so.DEL_YN='N' AND se.DEL_YN='N' AND st.DEL_YN='N'"
-          accession-number-column: st.ACCS_NO
-          patient-id-column: pa.PAT_ID
-          study-instance-uid-column: st.STUDYUID
-          serie-instance-uid-column: se.SERIESUID
-          sop-instance-uid-column: so.DCM_SOPUID
-      # --------   For dicom ----------
-      dicom-connector:
-        aet: xxx
-        host: xxx
-        port: 1
-        wado:
-        #   WADO server base URL
-          url: xxx
-        #   If WADO server requires http authentication
-          login: xxx
-          password: xxx # For HUG: to encode
-          transfer-syntax-uid: xxx
-          compression-rate: xxx
-        tls:
-          mode: xxx # true/false
-          need-client-authentication: xxx # true/false
-        keystore:
-          url: xxx
-          type: xxx
-          password: xxx
-          keystore-password: xxx
-        truststore:
-          url: xxx
-          type: xxx
-          password: xxx
+#    vna:
+#      id: vna
+#      active: true # false, true
+#      type: DB # DB,DICOM,DICOM WEB
+#      # --------   For database --------
+#      db-connector:
+#        user: prismone
+#        password: ldw7h9nzkd # For HUG: to encode
+#        uri: jdbc:oracle:thin:@//oracfinfn:1553/cfinfn
+#        driver: oracle.jdbc.driver.OracleDriver
+#        query:
+#          select: "SELECT pa.PAT_NM AS patientName,
+#                pa.PAT_ID AS patientId,
+#                pa.PAT_DOB AS patientBirthDate,
+#                pa.PAT_SEX AS patientSex,
+#                st.STUDYUID AS studyInstanceUid,
+#                st.STDY_DT AS studyDate,
+#                st.ACCS_NO AS accessionNumber,
+#                st.STDY_ID AS studyId,
+#                st.REFR_PYSCN_USR AS referringPhysicianName,
+#                st.STDY_DESC AS studyDescription,
+#                se.SERIESUID AS seriesInstanceUid,
+#                se.MD_CD AS modality,
+#                se.SE_DESC AS seriesDescription,
+#                se.SE_NO AS seriesNumber,
+#                so.DCM_SOPUID AS sopInstanceUid,
+#                so.SOP_NO AS instanceNumber
+#                from SOP so, SERIES se, STUDY st, (SELECT pat.PAT_KEY AS PAT_KEY, prs.RPS_FUL_NM AS PAT_NM, pat.PAT_ID AS PAT_ID, prs.PRSN_DOB AS PAT_DOB, (SELECT PRSN_CD FROM PERSONCODEMST WHERE PRSN_CATG = 'SEX' AND PRSN_CD_MST_KEY = SEX_KEY) AS PAT_SEX FROM PATIENT pat, PERSON prs WHERE pat.PRSN_KEY = prs.PRSN_KEY) pa
+#                where st.PAT_KEY = pa.PAT_KEY AND st.STDY_KEY = se.STDY_KEY AND st.STDY_KEY = so.STDY_KEY AND st.SVC_CD = 1 AND se.SE_KEY = so.SE_KEY AND so.ACV_YN='Y' AND so.DEL_YN='N' AND se.DEL_YN='N' AND st.DEL_YN='N'"
+#          accession-number-column: st.ACCS_NO
+#          patient-id-column: pa.PAT_ID
+#          study-instance-uid-column: st.STUDYUID
+#          serie-instance-uid-column: se.SERIESUID
+#          sop-instance-uid-column: so.DCM_SOPUID
+#      # --------   For dicom ----------
+#      dicom-connector:
+#        calling-aet: PACS-CONNECTOR
+#        aet: IHP-DEV-QRSCP
+#        host: vna-dicom-dev.hcuge.ch
+#        port: 11112
+#        wado:
+#        #   WADO server base URL
+#          url: https://vna-wado-dev.hcuge.ch:8443/wado/pushwado
+#        #   If WADO server requires http authentication
+#          login: S_wadowin_cert
+#          password: 84Jlfh3H9MGknHp6 # For HUG: to encode
+#          transfer-syntax-uid: xxx
+#          compression-rate: xxx
+#        tls:
+#          mode: false # true/false
+#          need-client-authentication: false # true/false
+#        keystore:
+#          url:
+#          type: JKS
+#          password:
+#          keystore-password:
+#        truststore:
+#          url:
+#          type: JKS
+#          password: xxx
 
 #  ------------------------------------------------------------
 

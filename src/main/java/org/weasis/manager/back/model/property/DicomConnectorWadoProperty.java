@@ -11,7 +11,7 @@ public class DicomConnectorWadoProperty {
 
   private String transferSyntaxUid;
 
-  private int compressionRate;
+  private Integer compressionRate;
 
   public String getUrl() {
     return url;
@@ -45,11 +45,11 @@ public class DicomConnectorWadoProperty {
     this.transferSyntaxUid = transferSyntaxUid;
   }
 
-  public int getCompressionRate() {
+  public Integer getCompressionRate() {
     return compressionRate;
   }
 
-  public void setCompressionRate(int compressionRate) {
+  public void setCompressionRate(Integer compressionRate) {
     this.compressionRate = compressionRate;
   }
 }
