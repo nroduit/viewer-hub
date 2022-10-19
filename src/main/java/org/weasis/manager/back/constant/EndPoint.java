@@ -32,6 +32,9 @@ public class EndPoint {
 	// Manifest
 	public static final String MANIFEST_PATH = "/manifest";
 
+	// TODO: to set path in RequestManifest when deploy
+	// public static final String MANIFEST_PATH = "/RequestManifest";
+
 	// Display
 	public static final String DISPLAY_PATH = "/display";
 

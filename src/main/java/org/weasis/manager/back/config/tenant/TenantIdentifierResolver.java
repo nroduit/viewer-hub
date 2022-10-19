@@ -4,8 +4,7 @@ import org.hibernate.context.spi.CurrentTenantIdentifierResolver;
 import org.springframework.stereotype.Component;
 
 @Component
-public class TenantIdentifierResolver
-		implements CurrentTenantIdentifierResolver {
+public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver {
 
 	private ThreadLocal<String> currentTenant = new ThreadLocal<>();
 
@@ -18,7 +17,7 @@ public class TenantIdentifierResolver
 		return currentTenant.get();
 	}
 
-	public void clear(){
+	public void clear() {
 		currentTenant.remove();
 	}
 

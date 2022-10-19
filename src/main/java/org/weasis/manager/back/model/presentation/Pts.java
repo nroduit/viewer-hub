@@ -7,7 +7,6 @@ import java.util.Objects;
 
 public class Pts implements Serializable {
 
-
 	@Serial
 	private static final long serialVersionUID = -4803495697453126335L;
 
@@ -37,4 +36,5 @@ public class Pts implements Serializable {
 	public int hashCode() {
 		return Objects.hash(pts);
 	}
+
 }

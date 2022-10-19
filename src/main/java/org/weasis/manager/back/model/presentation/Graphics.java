@@ -16,8 +16,7 @@ public class Graphics implements Serializable {
 		return anyOfGraphicTypes;
 	}
 
-	public void setAnyOfGraphicTypes(
-			List<Graphic> anyOfGraphicTypes) {
+	public void setAnyOfGraphicTypes(List<Graphic> anyOfGraphicTypes) {
 		this.anyOfGraphicTypes = anyOfGraphicTypes;
 	}
 
@@ -37,4 +36,5 @@ public class Graphics implements Serializable {
 	public int hashCode() {
 		return Objects.hash(anyOfGraphicTypes);
 	}
+
 }

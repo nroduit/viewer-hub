@@ -4,84 +4,86 @@ import java.util.Objects;
 
 public class DbConnectorQueryProperty {
 
-  private String select;
-  private String accessionNumberColumn;
-  private String patientIdColumn;
+	private String select;
 
-  private String studyInstanceUidColumn;
+	private String accessionNumberColumn;
 
-  private String serieInstanceUidColumn;
+	private String patientIdColumn;
 
-  private String sopInstanceUidColumn;
+	private String studyInstanceUidColumn;
 
-  public String getSelect() {
-    return select;
-  }
+	private String serieInstanceUidColumn;
 
-  public void setSelect(String select) {
-    this.select = select;
-  }
+	private String sopInstanceUidColumn;
 
-  public String getAccessionNumberColumn() {
-    return accessionNumberColumn;
-  }
+	public String getSelect() {
+		return select;
+	}
 
-  public void setAccessionNumberColumn(String accessionNumberColumn) {
-    this.accessionNumberColumn = accessionNumberColumn;
-  }
+	public void setSelect(String select) {
+		this.select = select;
+	}
 
-  public String getPatientIdColumn() {
-    return patientIdColumn;
-  }
+	public String getAccessionNumberColumn() {
+		return accessionNumberColumn;
+	}
 
-  public void setPatientIdColumn(String patientIdColumn) {
-    this.patientIdColumn = patientIdColumn;
-  }
+	public void setAccessionNumberColumn(String accessionNumberColumn) {
+		this.accessionNumberColumn = accessionNumberColumn;
+	}
 
-  public String getStudyInstanceUidColumn() {
-    return studyInstanceUidColumn;
-  }
+	public String getPatientIdColumn() {
+		return patientIdColumn;
+	}
 
-  public void setStudyInstanceUidColumn(String studyInstanceUidColumn) {
-    this.studyInstanceUidColumn = studyInstanceUidColumn;
-  }
+	public void setPatientIdColumn(String patientIdColumn) {
+		this.patientIdColumn = patientIdColumn;
+	}
 
-  public String getSerieInstanceUidColumn() {
-    return serieInstanceUidColumn;
-  }
+	public String getStudyInstanceUidColumn() {
+		return studyInstanceUidColumn;
+	}
 
-  public void setSerieInstanceUidColumn(String serieInstanceUidColumn) {
-    this.serieInstanceUidColumn = serieInstanceUidColumn;
-  }
+	public void setStudyInstanceUidColumn(String studyInstanceUidColumn) {
+		this.studyInstanceUidColumn = studyInstanceUidColumn;
+	}
 
-  public String getSopInstanceUidColumn() {
-    return sopInstanceUidColumn;
-  }
+	public String getSerieInstanceUidColumn() {
+		return serieInstanceUidColumn;
+	}
 
-  public void setSopInstanceUidColumn(String sopInstanceUidColumn) {
-    this.sopInstanceUidColumn = sopInstanceUidColumn;
-  }
+	public void setSerieInstanceUidColumn(String serieInstanceUidColumn) {
+		this.serieInstanceUidColumn = serieInstanceUidColumn;
+	}
 
-  @Override
-  public boolean equals(Object o) {
-    if (this == o) {
-      return true;
-    }
-    if (o == null || getClass() != o.getClass()) {
-      return false;
-    }
-    DbConnectorQueryProperty that = (DbConnectorQueryProperty) o;
-    return Objects.equals(select, that.select) && Objects.equals(
-        accessionNumberColumn, that.accessionNumberColumn) && Objects.equals(
-        patientIdColumn, that.patientIdColumn) && Objects.equals(studyInstanceUidColumn,
-        that.studyInstanceUidColumn) && Objects.equals(serieInstanceUidColumn,
-        that.serieInstanceUidColumn) && Objects.equals(sopInstanceUidColumn,
-        that.sopInstanceUidColumn);
-  }
+	public String getSopInstanceUidColumn() {
+		return sopInstanceUidColumn;
+	}
 
-  @Override
-  public int hashCode() {
-    return Objects.hash(select, accessionNumberColumn, patientIdColumn, studyInstanceUidColumn,
-        serieInstanceUidColumn, sopInstanceUidColumn);
-  }
+	public void setSopInstanceUidColumn(String sopInstanceUidColumn) {
+		this.sopInstanceUidColumn = sopInstanceUidColumn;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		DbConnectorQueryProperty that = (DbConnectorQueryProperty) o;
+		return Objects.equals(select, that.select) && Objects.equals(accessionNumberColumn, that.accessionNumberColumn)
+				&& Objects.equals(patientIdColumn, that.patientIdColumn)
+				&& Objects.equals(studyInstanceUidColumn, that.studyInstanceUidColumn)
+				&& Objects.equals(serieInstanceUidColumn, that.serieInstanceUidColumn)
+				&& Objects.equals(sopInstanceUidColumn, that.sopInstanceUidColumn);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(select, accessionNumberColumn, patientIdColumn, studyInstanceUidColumn,
+				serieInstanceUidColumn, sopInstanceUidColumn);
+	}
+
 }

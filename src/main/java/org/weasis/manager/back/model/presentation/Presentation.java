@@ -18,8 +18,7 @@ public class Presentation implements Serializable {
 		return presentationParams;
 	}
 
-	public void setPresentationParams(
-			List<PresentationParam> presentationParams) {
+	public void setPresentationParams(List<PresentationParam> presentationParams) {
 		this.presentationParams = presentationParams;
 	}
 
@@ -40,12 +39,12 @@ public class Presentation implements Serializable {
 			return false;
 		}
 		Presentation that = (Presentation) o;
-		return Objects.equals(presentationParams, that.presentationParams)
-				&& Objects.equals(uuid, that.uuid);
+		return Objects.equals(presentationParams, that.presentationParams) && Objects.equals(uuid, that.uuid);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(presentationParams, uuid);
 	}
+
 }

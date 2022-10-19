@@ -36,4 +36,5 @@ public class References implements Serializable {
 	public int hashCode() {
 		return Objects.hash(series);
 	}
+
 }

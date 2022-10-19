@@ -39,12 +39,12 @@ public class Selection implements Serializable {
 			return false;
 		}
 		Selection selection = (Selection) o;
-		return Objects.equals(series, selection.series) && Objects.equals(uuid,
-				selection.uuid);
+		return Objects.equals(series, selection.series) && Objects.equals(uuid, selection.uuid);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(series, uuid);
 	}
+
 }

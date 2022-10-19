@@ -1,0 +1,29 @@
+package org.weasis.manager.back.util;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
+import java.util.stream.Stream;
+
+public class StringUtil {
+
+	public static final String COMMA = ",";
+
+	private StringUtil() {
+	}
+
+	public static Set<String> splitCommaSeparatedValuesToList(Set<String> listToEvaluate) {
+		Set<String> listToReturn = new LinkedHashSet<>();
+		listToEvaluate.stream().filter(valueToFilter -> valueToFilter != null && !valueToFilter.isBlank())
+				.forEach(valueToEvaluate -> {
+					if (valueToEvaluate.contains(COMMA)) {
+						listToReturn.addAll(
+								Stream.of(valueToEvaluate.split(COMMA)).map(String::trim).toList());
+					}
+					else {
+						listToReturn.add(valueToEvaluate.trim());
+					}
+				});
+		return listToReturn;
+	}
+
+}

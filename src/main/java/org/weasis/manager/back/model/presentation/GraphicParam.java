@@ -58,13 +58,13 @@ public class GraphicParam implements Serializable {
 			return false;
 		}
 		GraphicParam that = (GraphicParam) o;
-		return Objects.equals(paint, that.paint) && Objects.equals(graphicLabel,
-				that.graphicLabel) && Objects.equals(layer, that.layer) && Objects.equals(
-				pts, that.pts);
+		return Objects.equals(paint, that.paint) && Objects.equals(graphicLabel, that.graphicLabel)
+				&& Objects.equals(layer, that.layer) && Objects.equals(pts, that.pts);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(paint, graphicLabel, layer, pts);
 	}
+
 }

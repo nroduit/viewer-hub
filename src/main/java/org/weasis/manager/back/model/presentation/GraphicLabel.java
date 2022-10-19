@@ -36,4 +36,5 @@ public class GraphicLabel implements Serializable {
 	public int hashCode() {
 		return Objects.hash(labels);
 	}
+
 }

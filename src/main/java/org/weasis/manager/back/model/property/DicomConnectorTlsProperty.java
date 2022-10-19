@@ -2,22 +2,24 @@ package org.weasis.manager.back.model.property;
 
 public class DicomConnectorTlsProperty {
 
-  private boolean mode;
-  private boolean needClientAuthentication;
+	private boolean mode;
 
-  public boolean getMode() {
-    return mode;
-  }
+	private boolean needClientAuthentication;
 
-  public void setMode(boolean mode) {
-    this.mode = mode;
-  }
+	public boolean getMode() {
+		return mode;
+	}
 
-  public boolean isNeedClientAuthentication() {
-    return needClientAuthentication;
-  }
+	public void setMode(boolean mode) {
+		this.mode = mode;
+	}
 
-  public void setNeedClientAuthentication(boolean needClientAuthentication) {
-    this.needClientAuthentication = needClientAuthentication;
-  }
+	public boolean isNeedClientAuthentication() {
+		return needClientAuthentication;
+	}
+
+	public void setNeedClientAuthentication(boolean needClientAuthentication) {
+		this.needClientAuthentication = needClientAuthentication;
+	}
+
 }

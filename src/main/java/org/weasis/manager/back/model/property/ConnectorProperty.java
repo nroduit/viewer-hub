@@ -1,7 +1,6 @@
 package org.weasis.manager.back.model.property;
 
 import java.util.Objects;
-import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.NotNull;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.validator.ValidConnectorProperty;
@@ -10,13 +9,14 @@ import org.weasis.manager.back.model.validator.ValidConnectorProperty;
 @ValidConnectorProperty
 public class ConnectorProperty {
 
-	@NotBlank
 	private String id;
-
-	private boolean active;
 
 	@NotNull
 	private ConnectorType type;
+
+	// -------- Wado --------
+	@NotNull
+	private WadoConnectorProperty wado;
 
 	// -------- For database --------
 
@@ -26,11 +26,11 @@ public class ConnectorProperty {
 
 	private DicomConnectorProperty dicomConnector;
 
-	public ConnectorProperty(String id, boolean active, ConnectorType type, DbConnectorProperty dbConnector,
-			DicomConnectorProperty dicomConnector) {
+	public ConnectorProperty(String id, ConnectorType type, WadoConnectorProperty wado,
+			DbConnectorProperty dbConnector, DicomConnectorProperty dicomConnector) {
 		this.id = id;
-		this.active = active;
 		this.type = type;
+		this.wado = wado;
 		this.dbConnector = dbConnector;
 		this.dicomConnector = dicomConnector;
 	}
@@ -41,14 +41,6 @@ public class ConnectorProperty {
 
 	public void setId(String id) {
 		this.id = id;
-	}
-
-	public boolean isActive() {
-		return active;
-	}
-
-	public void setActive(boolean active) {
-		this.active = active;
 	}
 
 	public ConnectorType getType() {
@@ -75,6 +67,14 @@ public class ConnectorProperty {
 		this.dicomConnector = dicomConnector;
 	}
 
+	public WadoConnectorProperty getWado() {
+		return wado;
+	}
+
+	public void setWado(WadoConnectorProperty wado) {
+		this.wado = wado;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -83,15 +83,15 @@ public class ConnectorProperty {
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
-		ConnectorProperty connector = (ConnectorProperty) o;
-		return active == connector.active && Objects.equals(id, connector.id) && type == connector.type
-				&& Objects.equals(dbConnector, connector.dbConnector)
-				&& Objects.equals(dicomConnector, connector.dicomConnector);
+		ConnectorProperty that = (ConnectorProperty) o;
+		return Objects.equals(id, that.id) && type == that.type
+				&& Objects.equals(wado, that.wado) && Objects.equals(dbConnector, that.dbConnector)
+				&& Objects.equals(dicomConnector, that.dicomConnector);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, active, type, dbConnector, dicomConnector);
+		return Objects.hash(id, type, wado, dbConnector, dicomConnector);
 	}
 
 }

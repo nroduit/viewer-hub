@@ -1,9 +1,10 @@
 package org.weasis.manager.back.model;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
 import javax.validation.constraints.NotNull;
+import org.weasis.manager.back.util.StringUtil;
 
 /**
  * Model which represents the search criteria when launching Weasis
@@ -12,65 +13,65 @@ import javax.validation.constraints.NotNull;
 @NotNull
 public class WeasisSearchCriteria extends SearchCriteria {
 
-	private List<String> patientID;
+	private Set<String> patientID;
 
-	private List<String> studyUID;
+	private Set<String> studyUID;
 
-	private List<String> accessionNumber;
+	private Set<String> accessionNumber;
 
-	private List<String> seriesUID;
+	private Set<String> seriesUID;
 
-	private List<String> objectUID;
+	private Set<String> objectUID;
 
 	/**
 	 * Constructor
 	 */
 	public WeasisSearchCriteria() {
-		this.patientID = new ArrayList<>();
-		this.studyUID = new ArrayList<>();
-		this.accessionNumber = new ArrayList<>();
-		this.seriesUID = new ArrayList<>();
-		this.objectUID = new ArrayList<>();
+		this.patientID = new HashSet<>();
+		this.studyUID = new HashSet<>();
+		this.accessionNumber = new HashSet<>();
+		this.seriesUID = new HashSet<>();
+		this.objectUID = new HashSet<>();
 	}
 
-	public List<String> getPatientID() {
+	public Set<String> getPatientID() {
 		return patientID;
 	}
 
-	public void setPatientID(List<String> patientID) {
-		this.patientID = patientID;
+	public void setPatientID(Set<String> patientID) {
+		this.patientID = StringUtil.splitCommaSeparatedValuesToList(patientID);
 	}
 
-	public List<String> getStudyUID() {
+	public Set<String> getStudyUID() {
 		return studyUID;
 	}
 
-	public void setStudyUID(List<String> studyUID) {
-		this.studyUID = studyUID;
+	public void setStudyUID(Set<String> studyUID) {
+		this.studyUID = StringUtil.splitCommaSeparatedValuesToList(studyUID);
 	}
 
-	public List<String> getAccessionNumber() {
+	public Set<String> getAccessionNumber() {
 		return accessionNumber;
 	}
 
-	public void setAccessionNumber(List<String> accessionNumber) {
-		this.accessionNumber = accessionNumber;
+	public void setAccessionNumber(Set<String> accessionNumber) {
+		this.accessionNumber = StringUtil.splitCommaSeparatedValuesToList(accessionNumber);
 	}
 
-	public List<String> getSeriesUID() {
+	public Set<String> getSeriesUID() {
 		return seriesUID;
 	}
 
-	public void setSeriesUID(List<String> seriesUID) {
-		this.seriesUID = seriesUID;
+	public void setSeriesUID(Set<String> seriesUID) {
+		this.seriesUID = StringUtil.splitCommaSeparatedValuesToList(seriesUID);
 	}
 
-	public List<String> getObjectUID() {
+	public Set<String> getObjectUID() {
 		return objectUID;
 	}
 
-	public void setObjectUID(List<String> objectUID) {
-		this.objectUID = objectUID;
+	public void setObjectUID(Set<String> objectUID) {
+		this.objectUID = StringUtil.splitCommaSeparatedValuesToList(objectUID);
 	}
 
 	@Override

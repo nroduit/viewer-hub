@@ -16,8 +16,7 @@ public class Presentations implements Serializable {
 		return presentations;
 	}
 
-	public void setPresentations(
-			List<Presentation> presentations) {
+	public void setPresentations(List<Presentation> presentations) {
 		this.presentations = presentations;
 	}
 
@@ -37,4 +36,5 @@ public class Presentations implements Serializable {
 	public int hashCode() {
 		return Objects.hash(presentations);
 	}
+
 }

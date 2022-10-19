@@ -10,7 +10,7 @@ public class Instance implements Serializable {
 	@Serial
 	private static final long serialVersionUID = 7225568734948080876L;
 
-	@JacksonXmlProperty(isAttribute = true, localName = "SopInstanceUID")
+	@JacksonXmlProperty(isAttribute = true, localName = "SOPInstanceUID")
 	private String sopInstanceUID;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "InstanceNumber")
@@ -18,7 +18,6 @@ public class Instance implements Serializable {
 
 	@JacksonXmlProperty(isAttribute = true, localName = "DirectDownloadFile")
 	private String directDownloadFile;
-
 
 	public Instance(String sopInstanceUID, Integer instanceNumber) {
 		this.sopInstanceUID = sopInstanceUID;
@@ -58,13 +57,13 @@ public class Instance implements Serializable {
 			return false;
 		}
 		Instance instance = (Instance) o;
-		return instanceNumber == instance.instanceNumber && Objects.equals(sopInstanceUID,
-				instance.sopInstanceUID) && Objects.equals(directDownloadFile,
-				instance.directDownloadFile);
+		return instanceNumber == instance.instanceNumber && Objects.equals(sopInstanceUID, instance.sopInstanceUID)
+				&& Objects.equals(directDownloadFile, instance.directDownloadFile);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(sopInstanceUID, instanceNumber, directDownloadFile);
 	}
+
 }

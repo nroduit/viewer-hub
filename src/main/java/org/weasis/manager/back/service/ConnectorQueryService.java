@@ -1,6 +1,6 @@
 package org.weasis.manager.back.service;
 
-import java.util.List;
+import java.util.Set;
 import org.weasis.manager.back.model.manifest.Manifest;
 
 /**
@@ -8,14 +8,17 @@ import org.weasis.manager.back.model.manifest.Manifest;
  */
 public interface ConnectorQueryService {
 
-	void buildFromPatientIds(Manifest manifest,List<String> patientIds);
+	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, Set<String> archives);
 
-	void buildFromStudyInstanceUids(Manifest manifest,List<String> studyInstanceUids);
+	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids,
+			Set<String> archives);
 
-	void buildFromStudyAccessionNumbers(Manifest manifest,List<String> studyAccessionNumbers);
+	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers, Set<String> archives);
 
-	void buildFromSeriesInstanceUids(Manifest manifest,List<String> seriesInstanceUids);
+	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids,
+			Set<String> archives);
 
-	void buildFromSopInstanceUids(Manifest manifest,List<String> sopInstanceUids);
+	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids,
+			Set<String> archives);
 
 }

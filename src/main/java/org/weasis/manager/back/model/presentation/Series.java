@@ -39,12 +39,12 @@ public class Series implements Serializable {
 			return false;
 		}
 		Series series = (Series) o;
-		return Objects.equals(images, series.images) && Objects.equals(uuid,
-				series.uuid);
+		return Objects.equals(images, series.images) && Objects.equals(uuid, series.uuid);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(images, uuid);
 	}
+
 }

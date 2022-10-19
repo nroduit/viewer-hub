@@ -16,6 +16,7 @@ import org.weasis.dicom.op.CFind;
 import org.weasis.dicom.param.DicomNode;
 import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
+import org.weasis.manager.back.constant.SearchCriteriaConstant;
 import org.weasis.manager.back.enums.SearchCriteriaType;
 import org.weasis.manager.back.model.manifest.DicomPatientSex;
 import org.weasis.manager.back.model.manifest.Instance;
@@ -35,7 +36,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	@Override
-	public void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, List<String> studyAccessionNumbers,
+	public void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, Set<String> studyAccessionNumbers,
 			ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, studyAccessionNumbers,
 				SearchCriteriaType.ACCESSION_NUMBER);
@@ -45,7 +46,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	@Override
-	public void buildFromPatientIdsDicomConnector(Manifest manifest, List<String> patientIds,
+	public void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds,
 			ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, patientIds,
 				SearchCriteriaType.PATIENT_ID);
@@ -55,7 +56,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	@Override
-	public void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, List<String> studyInstanceUids,
+	public void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, Set<String> studyInstanceUids,
 			ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, studyInstanceUids,
 				SearchCriteriaType.STUDY_INSTANCE_UID);
@@ -65,7 +66,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	@Override
-	public void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, List<String> seriesInstanceUids,
+	public void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, Set<String> seriesInstanceUids,
 			ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, seriesInstanceUids,
 				SearchCriteriaType.SERIE_INSTANCE_UID);
@@ -75,7 +76,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	@Override
-	public void buildFromSopInstanceUidsDicomConnector(Manifest manifest, List<String> sopInstanceUids,
+	public void buildFromSopInstanceUidsDicomConnector(Manifest manifest, Set<String> sopInstanceUids,
 			ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, sopInstanceUids,
 				SearchCriteriaType.SOP_INSTANCE_UID);
@@ -84,7 +85,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		manifest.update(patientsFound, connector);
 	}
 
-	private Set<Patient> retrieveDicomConnectorResults(ConnectorProperty connector, List<String> searchValues,
+	private Set<Patient> retrieveDicomConnectorResults(ConnectorProperty connector, Set<String> searchValues,
 			SearchCriteriaType searchCriteriaType) {
 		Set<Patient> patientsFound = new HashSet<>();
 		if (Objects.equals(SearchCriteriaType.ACCESSION_NUMBER, searchCriteriaType)) {
@@ -106,7 +107,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private Set<Patient> retrieveDicomConnectorResultsFromAccessionNumbers(ConnectorProperty connector,
-			List<String> accessionNumbers) {
+			Set<String> accessionNumbers) {
 		Set<Patient> patients = new HashSet<>();
 		accessionNumbers.stream()
 				// Retrieve studies and patient
@@ -118,7 +119,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private Set<Patient> retrieveDicomConnectorResultsFromPatientIds(ConnectorProperty connector,
-			List<String> patientIds) {
+			Set<String> patientIds) {
 		Set<Patient> patients = new HashSet<>();
 		patientIds.stream()
 				// Retrieve studies and patient
@@ -130,7 +131,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private Set<Patient> retrieveDicomConnectorResultsFromStudyInstanceUids(ConnectorProperty connector,
-			List<String> studyInstanceUids) {
+			Set<String> studyInstanceUids) {
 		Set<Patient> patients = new HashSet<>();
 		studyInstanceUids.stream()
 				// Retrieve studies and patient
@@ -142,7 +143,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private Set<Patient> retrieveDicomConnectorResultsFromSerieInstanceUids(ConnectorProperty connector,
-			List<String> serieInstanceUids) {
+			Set<String> serieInstanceUids) {
 		Set<Patient> patients = new HashSet<>();
 		serieInstanceUids.stream()
 				// Retrieve serie, study and patient
@@ -155,7 +156,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private Set<Patient> retrieveDicomConnectorResultsFromSopInstanceUids(ConnectorProperty connector,
-			List<String> sopInstanceUids) {
+			Set<String> sopInstanceUids) {
 		Set<Patient> patients = new HashSet<>();
 		sopInstanceUids.stream()
 				// Retrieve serie, study and patient
@@ -202,14 +203,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	private Patient retrieveDicomPatientStudySerieFromSerieInstanceUid(String serieInstanceUid,
 			ConnectorProperty connector) {
-		// TODO: ask in pacs connector buildFromSeriesInstanceUID: QueryOption.RELATIONAL
-		// ?
 		// Define query to retrieve patient,studies, serie from serie instance uid and
 		// process dicom query
 		List<Attributes> patientStudySerieAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.SERIES,
-				definePatientStudySerieDicomParamsFromSerieInstanceUid(serieInstanceUid));
-
-		// TODO: pas d'info sur le patient!! refaire un appel dicom??
+				definePatientStudySerieDicomParamsFromSerieInstanceUid(serieInstanceUid), true);
 
 		return createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
 	}
@@ -219,19 +216,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		// Define query to retrieve patient,studies from accession number and process
 		// dicom query
 		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-				definePatientStudiesDicomParamsFromAccessionNumber(accessionNumber));
+				definePatientStudiesDicomParamsFromAccessionNumber(accessionNumber), false);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
 	private Patient retrieveDicomPatientStudiesFromPatientId(String patientId, ConnectorProperty connector) {
-		// TODO: demander Nicolas, dans pacs-connector gestion des ^^^ buildFromPatientID:
-		// à reprendre?
-		// Define query to retrieve patient, studies from patient id and process dicom
-		// query
-		// TODO: pour l instant dicom par patient id ne fonctionne pas...
 		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-				definePatientStudiesDicomParamsFromPatientId(patientId));
+				definePatientStudiesDicomParamsFromPatientId(patientId), false);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
@@ -241,20 +233,18 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		// Define query to retrieve patient,studies from study instance uid and process
 		// dicom query
 		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-				definePatientStudiesDicomParamsFromStudyInstanceUid(studyInstanceUid));
+				definePatientStudiesDicomParamsFromStudyInstanceUid(studyInstanceUid), false);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
 	private Patient retrieveDicomPatientStudySerieSopInstanceUidFromSopInstanceUid(String sopInstanceUid,
 			ConnectorProperty connector) {
-		// TODO: ask in pacs connector buildFromSopInstanceUID: QueryOption.RELATIONAL ?
 		// Define query to retrieve patient,studies, serie, instance from sop instance uid
-		// and
-		// process dicom query
+		// and process dicom query
 		List<Attributes> patientStudySerieSopInstanceAttributes = retrieveDicomQueryResults(connector,
 				QueryRetrieveLevel.IMAGE,
-				definePatientStudySerieSopInstanceDicomParamsFromSopInstanceUid(sopInstanceUid));
+				definePatientStudySerieSopInstanceDicomParamsFromSopInstanceUid(sopInstanceUid), true);
 
 		return createPatientFromPatientStudySerieSopInstanceAttributes(patientStudySerieSopInstanceAttributes,
 				connector);
@@ -333,8 +323,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private List<Attributes> retrieveDicomQueryResults(ConnectorProperty connector,
-			QueryRetrieveLevel queryRetrieveLevel, List<DicomParam> dicomParams) {
-		DicomState state = CFind.process(connector.getDicomConnector().retrieveAdvancedParamsFromProperties(),
+			QueryRetrieveLevel queryRetrieveLevel, List<DicomParam> dicomParams, boolean useQueryRelational) {
+		DicomState state = CFind.process(
+				connector.getDicomConnector().retrieveAdvancedParamsFromProperties(useQueryRelational),
 				new DicomNode(connector.getDicomConnector().getCallingAet()),
 				connector.getDicomConnector().retrieveDicomNodeFromProperties(), 0, queryRetrieveLevel,
 				dicomParams.toArray(new DicomParam[] {}));
@@ -360,9 +351,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return new Serie(patientStudySerieAttribute.getString(Tag.SeriesInstanceUID),
 				patientStudySerieAttribute.getString(Tag.SeriesDescription),
 				Integer.parseInt(patientStudySerieAttribute.getString(Tag.SeriesNumber)),
-				patientStudySerieAttribute.getString(Tag.Modality),
-				connector.getDicomConnector().getWado().getTransferSyntaxUid(),
-				connector.getDicomConnector().getWado().getCompressionRate());
+				patientStudySerieAttribute.getString(Tag.Modality), connector.getWado().getTransferSyntaxUid(),
+				connector.getWado().getCompressionRate());
 	}
 
 	private static Study buildStudyFromAttribute(Attributes patientStudySerieAttribute) {
@@ -379,13 +369,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		patient.getStudies().forEach(study -> {
 			// Define and process dicom query to retrieve series from study instance uid
 			List<Attributes> seriesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.SERIES,
-					defineSeriesDicomParamsFromStudyInstanceUid(study.getStudyInstanceUID()));
+					defineSeriesDicomParamsFromStudyInstanceUid(study.getStudyInstanceUID()), false);
 			// Retrieve series from attributes and update study
 			study.setSeries(seriesAttributes.stream()
 					.map(s -> new Serie(s.getString(Tag.SeriesInstanceUID), s.getString(Tag.SeriesDescription),
-							Integer.parseInt(s.getString(Tag.SeriesNumber)), s.getString(Tag.Modality),
-							connector.getDicomConnector().getWado().getTransferSyntaxUid(),
-							connector.getDicomConnector().getWado().getCompressionRate()))
+							s.getString(Tag.SeriesNumber) == null ? null
+									: Integer.parseInt(s.getString(Tag.SeriesNumber)),
+							s.getString(Tag.Modality), connector.getWado().getTransferSyntaxUid(),
+							connector.getWado().getCompressionRate()))
 					.collect(Collectors.toSet()));
 		});
 	}
@@ -396,16 +387,15 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			// instance uid and study instance uid
 			List<Attributes> sopInstancesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.IMAGE,
 					defineSopInstanceDicomParamsFromStudySerieInstanceUids(study.getStudyInstanceUID(),
-							serie.getSeriesInstanceUID()));
+							serie.getSeriesInstanceUID()),
+					false);
 
 			// Retrieve instances from attributes and update serie
 			serie.setInstances(sopInstancesAttributes
 					.stream().map(
-							s -> {
-							return	new Instance(s.getString(Tag.SOPInstanceUID),
-										s.getString(Tag.InstanceNumber) == null ? null
-												: Integer.parseInt(s.getString(Tag.InstanceNumber)));
-							})
+							s -> new Instance(s.getString(Tag.SOPInstanceUID),
+									s.getString(Tag.InstanceNumber) == null ? null
+											: Integer.parseInt(s.getString(Tag.InstanceNumber))))
 					.collect(Collectors.toSet()));
 		}));
 	}
@@ -439,13 +429,52 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	private List<DicomParam> definePatientStudiesDicomParamsFromPatientId(String patientId) {
+		// Determine dicom params patient id / issuer of patient id depending on the HL7
+		// syntax
+		DicomParam dicomParamPatientID = determineDicomParamPatientIdDependingHl7Syntax(patientId);
+		DicomParam dicomParamIssuerOfPatientID = determineDicomParamIssuerPatientIdDependingHl7Syntax(patientId);
+
 		return Arrays.asList(
 				// Matching Keys
-				new DicomParam(Tag.PatientID, patientId),
+				dicomParamPatientID, dicomParamIssuerOfPatientID,
 				// Return Keys
-				CFind.PatientID, CFind.IssuerOfPatientID, CFind.PatientName, CFind.PatientBirthDate, CFind.PatientSex,
-				CFind.ReferringPhysicianName, CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime,
-				CFind.StudyInstanceUID, CFind.StudyID);
+				CFind.PatientName, CFind.PatientBirthDate, CFind.PatientSex, CFind.ReferringPhysicianName,
+				CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime, CFind.StudyInstanceUID, CFind.StudyID);
+	}
+
+	private DicomParam determineDicomParamIssuerPatientIdDependingHl7Syntax(String patientId) {
+		DicomParam dicomParamIssuerOfPatientID = null;
+		if (!patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)
+				&& !patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
+			dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID, null);
+		}
+		else if (patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)) {
+			dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID, patientId.substring(
+					patientId.indexOf(SearchCriteriaConstant.CIRCUMFLEX) + SearchCriteriaConstant.CIRCUMFLEX.length()));
+		}
+		else if (patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
+			dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID,
+					patientId.substring(patientId.indexOf(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)
+							+ SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX.length()));
+		}
+		return dicomParamIssuerOfPatientID;
+	}
+
+	private DicomParam determineDicomParamPatientIdDependingHl7Syntax(String patientId) {
+		DicomParam dicomParamPatientID = null;
+		if (!patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)
+				&& !patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
+			dicomParamPatientID = new DicomParam(Tag.PatientID, patientId);
+		}
+		else if (patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)) {
+			dicomParamPatientID = new DicomParam(Tag.PatientID,
+					patientId.substring(0, patientId.indexOf(SearchCriteriaConstant.CIRCUMFLEX)));
+		}
+		else if (patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
+			dicomParamPatientID = new DicomParam(Tag.PatientID,
+					patientId.substring(0, patientId.indexOf(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)));
+		}
+		return dicomParamPatientID;
 	}
 
 	private List<DicomParam> definePatientStudiesDicomParamsFromStudyInstanceUid(String studyInstanceUid) {
@@ -454,8 +483,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				new DicomParam(Tag.StudyInstanceUID, studyInstanceUid),
 				// Return Keys
 				CFind.PatientID, CFind.IssuerOfPatientID, CFind.PatientName, CFind.PatientBirthDate, CFind.PatientSex,
-				CFind.ReferringPhysicianName, CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime,
-				CFind.StudyInstanceUID, CFind.StudyID);
+				CFind.ReferringPhysicianName, CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime, CFind.StudyID);
 	}
 
 	private List<DicomParam> definePatientStudySerieDicomParamsFromSerieInstanceUid(String serieInstanceUid) {

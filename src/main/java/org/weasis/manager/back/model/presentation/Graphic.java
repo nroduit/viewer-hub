@@ -26,8 +26,7 @@ public class Graphic implements Serializable {
 		return graphicParams;
 	}
 
-	public void setGraphicParams(
-			List<GraphicParam> graphicParams) {
+	public void setGraphicParams(List<GraphicParam> graphicParams) {
 		this.graphicParams = graphicParams;
 	}
 
@@ -81,12 +80,13 @@ public class Graphic implements Serializable {
 		}
 		Graphic graphic = (Graphic) o;
 		return classId == graphic.classId && fill == graphic.fill && showLabel == graphic.showLabel
-				&& Float.compare(graphic.thickness, thickness) == 0 && Objects.equals(
-				graphicParams, graphic.graphicParams) && Objects.equals(uuid, graphic.uuid);
+				&& Float.compare(graphic.thickness, thickness) == 0
+				&& Objects.equals(graphicParams, graphic.graphicParams) && Objects.equals(uuid, graphic.uuid);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(graphicParams, uuid, classId, fill, showLabel, thickness);
 	}
+
 }

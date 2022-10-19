@@ -48,12 +48,13 @@ public class Message implements Serializable {
 			return false;
 		}
 		Message message = (Message) o;
-		return Objects.equals(title, message.title) && Objects.equals(description,
-				message.description) && errorSeverity == message.errorSeverity;
+		return Objects.equals(title, message.title) && Objects.equals(description, message.description)
+				&& errorSeverity == message.errorSeverity;
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(title, description, errorSeverity);
 	}
+
 }

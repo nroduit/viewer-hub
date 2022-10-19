@@ -21,17 +21,17 @@ import org.weasis.manager.back.service.ManifestService;
 @Validated
 public class ManifestController {
 
-  private final ManifestService manifestService;
+	private final ManifestService manifestService;
 
-  @Autowired
-  public ManifestController(final ManifestService manifestService) {
-    this.manifestService = manifestService;
-  }
+	@Autowired
+	public ManifestController(final ManifestService manifestService) {
+		this.manifestService = manifestService;
+	}
 
-  @GetMapping(produces = MediaType.APPLICATION_XML_VALUE)
-  public /*String*/ Manifest retrieveXmlManifest(@Valid @NotBlank String id)  {
-    return /*manifestService.transformManifestToXml(*/manifestService.retrieveManifest(id)/*)*/;
-  }
-
+	@GetMapping(produces = MediaType.APPLICATION_XML_VALUE)
+	public /* String */ Manifest retrieveXmlManifest(@Valid @NotBlank String id) {
+		return /* manifestService.transformManifestToXml( */manifestService
+				.retrieveManifest(id)/* ) */;
+	}
 
 }

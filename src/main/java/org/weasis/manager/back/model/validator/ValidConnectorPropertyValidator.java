@@ -29,26 +29,25 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 
 	@Override
 	public boolean isValid(ConnectorProperty connector, ConstraintValidatorContext constraintValidatorContext) {
+
 		// Case database configuration
 		if (Objects.equals(connector.getType(), ConnectorType.DB) && connector.getDbConnector() != null
-				&& connector.getDbConnector().getDriver() != null
-				&& !connector.getDbConnector().getDriver().isBlank() && connector.getDbConnector().getUri() != null
-				&& !connector.getDbConnector().getUri().isBlank() && connector.getDbConnector().getUser() != null
-				&& !connector.getDbConnector().getUser().isBlank()
+				&& connector.getDbConnector().getDriver() != null && !connector.getDbConnector().getDriver().isBlank()
+				&& connector.getDbConnector().getUri() != null && !connector.getDbConnector().getUri().isBlank()
+				&& connector.getDbConnector().getUser() != null && !connector.getDbConnector().getUser().isBlank()
 				&& connector.getDbConnector().getPassword() != null
-				&& !connector.getDbConnector().getPassword().isBlank()
-				&&  connector.getDbConnector().getQuery() != null
-				&&  connector.getDbConnector().getQuery().getSelect() != null
+				&& !connector.getDbConnector().getPassword().isBlank() && connector.getDbConnector().getQuery() != null
+				&& connector.getDbConnector().getQuery().getSelect() != null
 				&& !connector.getDbConnector().getQuery().getSelect().isBlank()
-				&&  connector.getDbConnector().getQuery().getAccessionNumberColumn() != null
+				&& connector.getDbConnector().getQuery().getAccessionNumberColumn() != null
 				&& !connector.getDbConnector().getQuery().getAccessionNumberColumn().isBlank()
-				&&  connector.getDbConnector().getQuery().getPatientIdColumn() != null
+				&& connector.getDbConnector().getQuery().getPatientIdColumn() != null
 				&& !connector.getDbConnector().getQuery().getPatientIdColumn().isBlank()
-				&&  connector.getDbConnector().getQuery().getStudyInstanceUidColumn() != null
+				&& connector.getDbConnector().getQuery().getStudyInstanceUidColumn() != null
 				&& !connector.getDbConnector().getQuery().getStudyInstanceUidColumn().isBlank()
-				&&  connector.getDbConnector().getQuery().getSerieInstanceUidColumn() != null
+				&& connector.getDbConnector().getQuery().getSerieInstanceUidColumn() != null
 				&& !connector.getDbConnector().getQuery().getSerieInstanceUidColumn().isBlank()
-				&&  connector.getDbConnector().getQuery().getSopInstanceUidColumn() != null
+				&& connector.getDbConnector().getQuery().getSopInstanceUidColumn() != null
 				&& !connector.getDbConnector().getQuery().getSopInstanceUidColumn().isBlank()) {
 			return true;
 		}

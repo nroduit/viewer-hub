@@ -15,7 +15,8 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-@JsonPropertyOrder({"patientID", "issuerOfPatientID", "patientName", "patientBirthDate", "patientBirthTime", "patientSex", "studies"})
+@JsonPropertyOrder({ "patientID", "issuerOfPatientID", "patientName", "patientBirthDate", "patientBirthTime",
+		"patientSex", "studies" })
 public class Patient implements Serializable {
 
 	@Serial
@@ -48,16 +49,15 @@ public class Patient implements Serializable {
 		this.studies = new HashSet<>();
 	}
 
-	public Patient(String patientID, String patientName, LocalDate patientBirthDate,
-			DicomPatientSex patientSex) {
+	public Patient(String patientID, String patientName, LocalDate patientBirthDate, DicomPatientSex patientSex) {
 		this.patientID = patientID;
 		this.patientName = patientName;
 		this.patientBirthDate = patientBirthDate;
 		this.patientSex = patientSex;
 	}
 
-	public Patient(String patientID, String patientName, String issuerOfPatientID,
-			LocalDate patientBirthDate, LocalTime patientBirthTime, DicomPatientSex patientSex) {
+	public Patient(String patientID, String patientName, String issuerOfPatientID, LocalDate patientBirthDate,
+			LocalTime patientBirthTime, DicomPatientSex patientSex) {
 		this.patientID = patientID;
 		this.patientName = patientName;
 		this.issuerOfPatientID = issuerOfPatientID;
@@ -131,30 +131,27 @@ public class Patient implements Serializable {
 			return false;
 		}
 		Patient patient = (Patient) o;
-		return Objects.equals(studies, patient.studies) && Objects.equals(patientID,
-				patient.patientID) && Objects.equals(patientName, patient.patientName)
+		return Objects.equals(studies, patient.studies) && Objects.equals(patientID, patient.patientID)
+				&& Objects.equals(patientName, patient.patientName)
 				&& Objects.equals(issuerOfPatientID, patient.issuerOfPatientID)
 				&& Objects.equals(patientBirthDate, patient.patientBirthDate)
-				&& Objects.equals(patientBirthTime, patient.patientBirthTime)
-				&& patientSex == patient.patientSex;
+				&& Objects.equals(patientBirthTime, patient.patientBirthTime) && patientSex == patient.patientSex;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(studies, patientID, patientName, issuerOfPatientID, patientBirthDate,
-				patientBirthTime, patientSex);
+		return Objects.hash(studies, patientID, patientName, issuerOfPatientID, patientBirthDate, patientBirthTime,
+				patientSex);
 	}
 
 	public void merge(Patient patientToMerge) {
 		// Retrieve studies to merge that are already in the current patient
-		Set<Study> studiesAlreadyInPatient = patientToMerge.getStudies()
-				.stream()
+		Set<Study> studiesAlreadyInPatient = patientToMerge.getStudies().stream()
 				.filter(s -> studies.stream()
 						.anyMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
 				.collect(Collectors.toSet());
 		// Retrieve studies to merge that are not already in the current patient
-		Set<Study> studiesNotAlreadyInPatient =  patientToMerge.getStudies()
-				.stream()
+		Set<Study> studiesNotAlreadyInPatient = patientToMerge.getStudies().stream()
 				.filter(s -> studies.stream()
 						.noneMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
 				.collect(Collectors.toSet());
@@ -165,8 +162,8 @@ public class Patient implements Serializable {
 		// Studies in current patient: retrieve the studies of the current patient
 		// and merge them with the studies to merge
 		studiesAlreadyInPatient.forEach(studyAlreadyInPatient -> {
-			Optional<Study> optionalStudy = studies.stream().filter(
-							s -> Objects.equals(s.getStudyInstanceUID(), studyAlreadyInPatient.getStudyInstanceUID()))
+			Optional<Study> optionalStudy = studies.stream()
+					.filter(s -> Objects.equals(s.getStudyInstanceUID(), studyAlreadyInPatient.getStudyInstanceUID()))
 					.findFirst();
 			if (optionalStudy.isPresent()) {
 				Study study = optionalStudy.get();
@@ -174,6 +171,5 @@ public class Patient implements Serializable {
 			}
 		});
 	}
-
 
 }

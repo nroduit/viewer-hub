@@ -2,49 +2,52 @@ package org.weasis.manager.back.model.property;
 
 public class DicomConnectorKeyStoreProperty {
 
-  private String url;
-  private String type;
-  private String password;
+	private String url;
 
-  private String keyStorePassword;
+	private String type;
 
-  public String getUrl() {
-    return url;
-  }
+	private String password;
 
-  public void setUrl(String url) {
-    this.url = url;
-  }
+	private String keyStorePassword;
 
-  public String getType() {
-    if(type == null){
-      // Default value
-      type = "JKS";
-    }
-    return type;
-  }
+	public String getUrl() {
+		return url;
+	}
 
-  public void setType(String type) {
-    this.type = type;
-  }
+	public void setUrl(String url) {
+		this.url = url;
+	}
 
-  public String getPassword() {
-    return password;
-  }
+	public String getType() {
+		if (type == null) {
+			// Default value
+			type = "JKS";
+		}
+		return type;
+	}
 
-  public void setPassword(String password) {
-    this.password = password;
-  }
+	public void setType(String type) {
+		this.type = type;
+	}
 
-  public String getKeyStorePassword() {
-    if(keyStorePassword == null){
-      // Default value
-      keyStorePassword = password;
-    }
-    return keyStorePassword;
-  }
+	public String getPassword() {
+		return password;
+	}
 
-  public void setKeyStorePassword(String keyStorePassword) {
-    this.keyStorePassword = keyStorePassword;
-  }
+	public void setPassword(String password) {
+		this.password = password;
+	}
+
+	public String getKeyStorePassword() {
+		if (keyStorePassword == null) {
+			// Default value
+			keyStorePassword = password;
+		}
+		return keyStorePassword;
+	}
+
+	public void setKeyStorePassword(String keyStorePassword) {
+		this.keyStorePassword = keyStorePassword;
+	}
+
 }

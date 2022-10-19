@@ -20,7 +20,7 @@ public class Study implements Serializable {
 	private static final long serialVersionUID = 6556153607975946470L;
 
 	@JacksonXmlElementWrapper(useWrapping = false)
-	@JsonProperty("Serie")
+	@JsonProperty("Series")
 	private Set<Serie> series = new HashSet<>();
 
 	@JacksonXmlProperty(isAttribute = true, localName = "StudyInstanceUID")
@@ -49,8 +49,8 @@ public class Study implements Serializable {
 	public Study() {
 	}
 
-	public Study(String studyInstanceUID, String studyDescription, LocalDate studyDate,
-			LocalTime studyTime, String accessionNumber, String studyID, String referringPhysicianName) {
+	public Study(String studyInstanceUID, String studyDescription, LocalDate studyDate, LocalTime studyTime,
+			String accessionNumber, String studyID, String referringPhysicianName) {
 		this.studyInstanceUID = studyInstanceUID;
 		this.studyDescription = studyDescription;
 		this.studyDate = studyDate;
@@ -60,8 +60,8 @@ public class Study implements Serializable {
 		this.referringPhysicianName = referringPhysicianName;
 	}
 
-	public Study(String studyInstanceUID, String studyDescription, LocalDate studyDate,
-			String accessionNumber, String studyID, String referringPhysicianName) {
+	public Study(String studyInstanceUID, String studyDescription, LocalDate studyDate, String accessionNumber,
+			String studyID, String referringPhysicianName) {
 		this.studyInstanceUID = studyInstanceUID;
 		this.studyDescription = studyDescription;
 		this.studyDate = studyDate;
@@ -143,30 +143,27 @@ public class Study implements Serializable {
 			return false;
 		}
 		Study study = (Study) o;
-		return Objects.equals(series, study.series) && Objects.equals(
-				studyInstanceUID, study.studyInstanceUID) && Objects.equals(studyDescription,
-				study.studyDescription) && Objects.equals(studyDate, study.studyDate)
-				&& Objects.equals(studyTime, study.studyTime) && Objects.equals(
-				accessionNumber, study.accessionNumber) && Objects.equals(studyID, study.studyID)
+		return Objects.equals(series, study.series) && Objects.equals(studyInstanceUID, study.studyInstanceUID)
+				&& Objects.equals(studyDescription, study.studyDescription)
+				&& Objects.equals(studyDate, study.studyDate) && Objects.equals(studyTime, study.studyTime)
+				&& Objects.equals(accessionNumber, study.accessionNumber) && Objects.equals(studyID, study.studyID)
 				&& Objects.equals(referringPhysicianName, study.referringPhysicianName);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(series, studyInstanceUID, studyDescription, studyDate, studyTime,
-				accessionNumber, studyID, referringPhysicianName);
+		return Objects.hash(series, studyInstanceUID, studyDescription, studyDate, studyTime, accessionNumber, studyID,
+				referringPhysicianName);
 	}
 
 	public void merge(Study studyToMerge) {
 		// Retrieve series to merge that are already in the current study
-		Set<Serie> seriesAlreadyInStudy = studyToMerge.getSeries()
-				.stream()
+		Set<Serie> seriesAlreadyInStudy = studyToMerge.getSeries().stream()
 				.filter(s -> series.stream()
 						.anyMatch(serie -> Objects.equals(s.getSeriesInstanceUID(), serie.getSeriesInstanceUID())))
 				.collect(Collectors.toSet());
 		// Retrieve series to merge that are not already in the current study
-		Set<Serie> seriesNotAlreadyInStudy =  studyToMerge.getSeries()
-				.stream()
+		Set<Serie> seriesNotAlreadyInStudy = studyToMerge.getSeries().stream()
 				.filter(s -> series.stream()
 						.noneMatch(serie -> Objects.equals(s.getSeriesInstanceUID(), serie.getSeriesInstanceUID())))
 				.collect(Collectors.toSet());
@@ -177,8 +174,8 @@ public class Study implements Serializable {
 		// Series in current study: retrieve the series of the current study
 		// and merge them with the series to merge
 		seriesAlreadyInStudy.forEach(serieToMerge -> {
-			Optional<Serie> optionalSerie = series.stream().filter(
-							s -> Objects.equals(s.getSeriesInstanceUID(), serieToMerge.getSeriesInstanceUID()))
+			Optional<Serie> optionalSerie = series.stream()
+					.filter(s -> Objects.equals(s.getSeriesInstanceUID(), serieToMerge.getSeriesInstanceUID()))
 					.findFirst();
 			if (optionalSerie.isPresent()) {
 				Serie serie = optionalSerie.get();
@@ -186,4 +183,5 @@ public class Study implements Serializable {
 			}
 		});
 	}
+
 }

@@ -19,7 +19,7 @@ package org.weasis.manager.back.model.validator;
 import java.util.Objects;
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
-import org.weasis.manager.back.constant.IHERequestParameter;
+import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 
 /**
@@ -33,18 +33,18 @@ public class IHERequiredParameterValidator
 	public boolean isValid(WeasisIHESearchCriteria weasisIHESearchCriteria,
 			ConstraintValidatorContext constraintValidatorContext) {
 		// case request Patient
-		if (Objects.equals(IHERequestParameter.REQUEST_TYPE_PATIENT, weasisIHESearchCriteria.getRequestType())
+		if (Objects.equals(IHERequestType.PATIENT, weasisIHESearchCriteria.getRequestType())
 				&& weasisIHESearchCriteria.getPatientID() != null
 				&& !weasisIHESearchCriteria.getPatientID().isBlank()) {
 			return true;
 		}
 		// case request Study
 		else {
-			return Objects.equals(IHERequestParameter.REQUEST_TYPE_STUDY, weasisIHESearchCriteria.getRequestType())
-					&& (weasisIHESearchCriteria.getStudyUID().size() > 0
-							&& weasisIHESearchCriteria.getAccessionNumber().size() == 0
-							|| weasisIHESearchCriteria.getStudyUID().size() == 0
-									&& weasisIHESearchCriteria.getAccessionNumber().size() > 0);
+			return Objects.equals(IHERequestType.STUDY, weasisIHESearchCriteria.getRequestType())
+					&& (!weasisIHESearchCriteria.getStudyUID().isEmpty()
+							&& weasisIHESearchCriteria.getAccessionNumber().isEmpty()
+							|| weasisIHESearchCriteria.getStudyUID().isEmpty()
+									&& !weasisIHESearchCriteria.getAccessionNumber().isEmpty());
 		}
 	}
 

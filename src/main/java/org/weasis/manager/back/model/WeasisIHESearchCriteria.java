@@ -1,11 +1,12 @@
 package org.weasis.manager.back.model;
 
 import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
 import java.util.Objects;
-import javax.validation.constraints.NotBlank;
+import java.util.Set;
+import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.validator.IHERequiredParameter;
+import org.weasis.manager.back.util.StringUtil;
 
 /**
  * Model which represents the search criteria when launching Weasis with a IHE query
@@ -13,8 +14,7 @@ import org.weasis.manager.back.model.validator.IHERequiredParameter;
 @IHERequiredParameter
 public class WeasisIHESearchCriteria extends SearchCriteria {
 
-	@NotBlank
-	private String requestType;
+	private IHERequestType requestType;
 
 	private String patientID;
 
@@ -28,7 +28,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	private Integer mostRecentResults;
 
-	private List<String> modalitiesInStudy;
+	private Set<String> modalitiesInStudy;
 
 	private String viewerType;
 
@@ -36,24 +36,24 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	private Boolean keyImagesOnly;
 
-	private List<String> studyUID;
+	private Set<String> studyUID;
 
-	private List<String> accessionNumber;
+	private Set<String> accessionNumber;
 
 	/**
 	 * Constructor
 	 */
 	public WeasisIHESearchCriteria() {
-		this.modalitiesInStudy = new ArrayList<>();
-		this.studyUID = new ArrayList<>();
-		this.accessionNumber = new ArrayList<>();
+		this.modalitiesInStudy = new HashSet<>();
+		this.studyUID = new HashSet<>();
+		this.accessionNumber = new HashSet<>();
 	}
 
-	public String getRequestType() {
+	public IHERequestType getRequestType() {
 		return requestType;
 	}
 
-	public void setRequestType(String requestType) {
+	public void setRequestType(IHERequestType requestType) {
 		this.requestType = requestType;
 	}
 
@@ -105,12 +105,12 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		this.mostRecentResults = mostRecentResults;
 	}
 
-	public List<String> getModalitiesInStudy() {
+	public Set<String> getModalitiesInStudy() {
 		return modalitiesInStudy;
 	}
 
-	public void setModalitiesInStudy(List<String> modalitiesInStudy) {
-		this.modalitiesInStudy = modalitiesInStudy;
+	public void setModalitiesInStudy(Set<String> modalitiesInStudy) {
+		this.modalitiesInStudy = StringUtil.splitCommaSeparatedValuesToList(modalitiesInStudy);
 	}
 
 	public String getViewerType() {
@@ -137,20 +137,20 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		this.keyImagesOnly = keyImagesOnly;
 	}
 
-	public List<String> getStudyUID() {
+	public Set<String> getStudyUID() {
 		return studyUID;
 	}
 
-	public void setStudyUID(List<String> studyUID) {
-		this.studyUID = studyUID;
+	public void setStudyUID(Set<String> studyUID) {
+		this.studyUID = StringUtil.splitCommaSeparatedValuesToList(studyUID);
 	}
 
-	public List<String> getAccessionNumber() {
+	public Set<String> getAccessionNumber() {
 		return accessionNumber;
 	}
 
-	public void setAccessionNumber(List<String> accessionNumber) {
-		this.accessionNumber = accessionNumber;
+	public void setAccessionNumber(Set<String> accessionNumber) {
+		this.accessionNumber = StringUtil.splitCommaSeparatedValuesToList(accessionNumber);
 	}
 
 	@Override

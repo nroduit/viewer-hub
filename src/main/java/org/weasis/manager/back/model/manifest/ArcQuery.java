@@ -1,5 +1,6 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import java.io.Serial;
@@ -14,13 +15,20 @@ public class ArcQuery implements Serializable {
 	private static final long serialVersionUID = -5561644584316122648L;
 
 	@JacksonXmlElementWrapper(useWrapping = false)
-	private Set<ArcQueryAdditionalParam> arcQueryAdditionalParams;
+	@JsonProperty("Patient")
+	private Set<Patient> patients;
+
+	@JacksonXmlElementWrapper(useWrapping = false)
+	private Set<HttpTag> httpTags;
+
+	@JacksonXmlElementWrapper(useWrapping = false)
+	private Set<Message> messages;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "arcId")
 	private String arcId;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "baseUrl")
-	private String baseUrl;
+	private String baseUrl = "";
 
 	@JacksonXmlProperty(isAttribute = true, localName = "webLogin")
 	private String webLogin;
@@ -35,15 +43,9 @@ public class ArcQuery implements Serializable {
 	private String overrideDicomTagsList;
 
 	public ArcQuery() {
-		this.arcQueryAdditionalParams = new HashSet<>();
-	}
-
-	public Set<ArcQueryAdditionalParam> getArcQueryAdditionalParams() {
-		return arcQueryAdditionalParams;
-	}
-
-	public void setArcQueryAdditionalParams(Set<ArcQueryAdditionalParam> arcQueryAdditionalParams) {
-		this.arcQueryAdditionalParams = arcQueryAdditionalParams;
+		this.patients = new HashSet<>();
+		this.httpTags = new HashSet<>();
+		this.messages = new HashSet<>();
 	}
 
 	public String getArcId() {
@@ -94,6 +96,30 @@ public class ArcQuery implements Serializable {
 		this.overrideDicomTagsList = overrideDicomTagsList;
 	}
 
+	public Set<Patient> getPatients() {
+		return patients;
+	}
+
+	public void setPatients(Set<Patient> patients) {
+		this.patients = patients;
+	}
+
+	public Set<HttpTag> getHttpTags() {
+		return httpTags;
+	}
+
+	public void setHttpTags(Set<HttpTag> httpTags) {
+		this.httpTags = httpTags;
+	}
+
+	public Set<Message> getMessages() {
+		return messages;
+	}
+
+	public void setMessages(Set<Message> messages) {
+		this.messages = messages;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -104,30 +130,27 @@ public class ArcQuery implements Serializable {
 		}
 		ArcQuery arcQuery = (ArcQuery) o;
 		return requireOnlySOPInstanceUID == arcQuery.requireOnlySOPInstanceUID
-				&& Objects.equals(arcQueryAdditionalParams, arcQuery.arcQueryAdditionalParams)
-				&& Objects.equals(arcId, arcQuery.arcId) && Objects.equals(baseUrl,
-				arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
+				&& Objects.equals(patients, arcQuery.patients) && Objects.equals(httpTags, arcQuery.httpTags)
+				&& Objects.equals(messages, arcQuery.messages) && Objects.equals(arcId, arcQuery.arcId)
+				&& Objects.equals(baseUrl, arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
 				&& Objects.equals(additionnalParameters, arcQuery.additionnalParameters)
 				&& Objects.equals(overrideDicomTagsList, arcQuery.overrideDicomTagsList);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(arcQueryAdditionalParams, arcId, baseUrl, webLogin,
-				requireOnlySOPInstanceUID,
+		return Objects.hash(patients, httpTags, messages, arcId, baseUrl, webLogin, requireOnlySOPInstanceUID,
 				additionnalParameters, overrideDicomTagsList);
 	}
 
 	public boolean containsPatient(String patientId) {
-		return this.arcQueryAdditionalParams.stream().anyMatch(
-				aqap -> aqap.getPatient() != null && Objects.equals(aqap.getPatient().getPatientID(), patientId));
+		return patients.stream()
+				.anyMatch(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId));
 	}
 
 	public Patient retrievePatientFromPatientId(String patientId) {
-		return this.arcQueryAdditionalParams.stream()
-				.filter(aqap -> aqap.getPatient() != null
-						&& Objects.equals(aqap.getPatient().getPatientID(), patientId))
-				.findFirst().map(ArcQueryAdditionalParam::getPatient).orElse(null);
+		return patients.stream().filter(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId))
+				.findFirst().orElse(null);
 	}
 
 }

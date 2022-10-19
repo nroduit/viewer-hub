@@ -14,7 +14,8 @@ public class DbConnectorProperty {
 
 	private DbConnectorQueryProperty query;
 
-	public DbConnectorProperty(String user, String password, String uri, String driver, DbConnectorQueryProperty query) {
+	public DbConnectorProperty(String user, String password, String uri, String driver,
+			DbConnectorQueryProperty query) {
 		this.user = user;
 		this.password = password;
 		this.uri = uri;
@@ -71,13 +72,14 @@ public class DbConnectorProperty {
 			return false;
 		}
 		DbConnectorProperty that = (DbConnectorProperty) o;
-		return Objects.equals(user, that.user) && Objects.equals(password,
-				that.password) && Objects.equals(uri, that.uri) && Objects.equals(driver,
-				that.driver) && Objects.equals(query, that.query);
+		return Objects.equals(user, that.user) && Objects.equals(password, that.password)
+				&& Objects.equals(uri, that.uri) && Objects.equals(driver, that.driver)
+				&& Objects.equals(query, that.query);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(user, password, uri, driver, query);
 	}
+
 }

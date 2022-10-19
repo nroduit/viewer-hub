@@ -12,7 +12,7 @@ import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.tenant.TenantIdentifierResolver;
-import org.weasis.manager.back.constant.QueryConstant;
+import org.weasis.manager.back.constant.DbQueryConstant;
 import org.weasis.manager.back.model.connector.DbConnectorResult;
 import org.weasis.manager.back.model.manifest.DicomPatientSex;
 import org.weasis.manager.back.model.manifest.Instance;
@@ -26,124 +26,124 @@ import org.weasis.manager.back.service.DbConnectorQueryService;
 @Service
 public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
-  private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
+	private final NamedParameterJdbcTemplate namedParameterJdbcTemplate;
 
-  private final TenantIdentifierResolver currentTenant;
+	private final TenantIdentifierResolver currentTenant;
 
-  @Autowired
-  public DbConnectorQueryServiceImpl(final TenantIdentifierResolver currentTenant, final NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
-    this.currentTenant = currentTenant;
-    this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
-  }
+	@Autowired
+	public DbConnectorQueryServiceImpl(final TenantIdentifierResolver currentTenant,
+			final NamedParameterJdbcTemplate namedParameterJdbcTemplate) {
+		this.currentTenant = currentTenant;
+		this.namedParameterJdbcTemplate = namedParameterJdbcTemplate;
+	}
 
-  @Override
-  public void buildFromStudyAccessionNumbersDbConnector(
-      Manifest manifest, List<String> studyAccessionNumbers,
-      ConnectorProperty connector) {
-    Set<Patient> patientsFound = retrieveDbConnectorResults(connector, QueryConstant.PARAM_ACCESSION_NUMBERS,
-        studyAccessionNumbers, connector.getDbConnector().getQuery().getAccessionNumberColumn(),
-        QueryConstant.IN_ACCESSION_NUMBER);
+	@Override
+	public void buildFromStudyAccessionNumbersDbConnector(Manifest manifest, Set<String> studyAccessionNumbers,
+			ConnectorProperty connector) {
+		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_ACCESSION_NUMBERS,
+				studyAccessionNumbers, connector.getDbConnector().getQuery().getAccessionNumberColumn(),
+				DbQueryConstant.IN_ACCESSION_NUMBER);
 
-    // Update manifest with patients found
-    manifest.update(patientsFound, connector);
-  }
+		// Update manifest with patients found
+		manifest.update(patientsFound, connector);
+	}
 
-  @Override
-  public void buildFromPatientIdsDbConnector(Manifest manifest, List<String> patientIds,
-      ConnectorProperty connector) {
-    Set<Patient> patientsFound = retrieveDbConnectorResults(connector, QueryConstant.PARAM_PATIENT_IDS, patientIds,
-        connector.getDbConnector().getQuery().getPatientIdColumn(), QueryConstant.IN_PATIENT_ID);
+	@Override
+	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds,
+			ConnectorProperty connector) {
+		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
+				patientIds, connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
 
-    // Update manifest with patients found
-    manifest.update(patientsFound, connector);
-  }
+		// Update manifest with patients found
+		manifest.update(patientsFound, connector);
+	}
 
-  @Override
-  public void buildFromStudyInstanceUidsDbConnector(Manifest manifest, List<String> studyInstanceUids,
-      ConnectorProperty connector) {
-    Set<Patient> patientsFound = retrieveDbConnectorResults(connector, QueryConstant.PARAM_STUDY_INSTANCE_UIDS,
-        studyInstanceUids, connector.getDbConnector().getQuery().getStudyInstanceUidColumn(),
-        QueryConstant.IN_STUDY_INSTANCE_UID);
+	@Override
+	public void buildFromStudyInstanceUidsDbConnector(Manifest manifest, Set<String> studyInstanceUids,
+			ConnectorProperty connector) {
+		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_STUDY_INSTANCE_UIDS,
+				studyInstanceUids, connector.getDbConnector().getQuery().getStudyInstanceUidColumn(),
+				DbQueryConstant.IN_STUDY_INSTANCE_UID);
 
-    // Update manifest with patients found
-    manifest.update(patientsFound, connector);
-  }
+		// Update manifest with patients found
+		manifest.update(patientsFound, connector);
+	}
 
-  @Override
-  public void buildFromSeriesInstanceUidsDbConnector(Manifest manifest, List<String> seriesInstanceUids,
-      ConnectorProperty connector) {
-    Set<Patient> patientsFound = retrieveDbConnectorResults(connector, QueryConstant.PARAM_SERIE_INSTANCE_UIDS,
-        seriesInstanceUids, connector.getDbConnector().getQuery().getSerieInstanceUidColumn(),
-        QueryConstant.IN_SERIE_INSTANCE_UID);
+	@Override
+	public void buildFromSeriesInstanceUidsDbConnector(Manifest manifest, Set<String> seriesInstanceUids,
+			ConnectorProperty connector) {
+		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SERIE_INSTANCE_UIDS,
+				seriesInstanceUids, connector.getDbConnector().getQuery().getSerieInstanceUidColumn(),
+				DbQueryConstant.IN_SERIE_INSTANCE_UID);
 
-    // Update manifest with patients found
-    manifest.update(patientsFound, connector);
-  }
+		// Update manifest with patients found
+		manifest.update(patientsFound, connector);
+	}
 
-  @Override
-  public void buildFromSopInstanceUidsDbConnector(Manifest manifest, List<String> sopInstanceUids,
-      ConnectorProperty connector) {
-    Set<Patient> patientsFound = retrieveDbConnectorResults(connector, QueryConstant.PARAM_SOP_INSTANCE_UIDS,
-        sopInstanceUids, connector.getDbConnector().getQuery().getSopInstanceUidColumn(),
-        QueryConstant.IN_SOP_INSTANCE_UID);
+	@Override
+	public void buildFromSopInstanceUidsDbConnector(Manifest manifest, Set<String> sopInstanceUids,
+			ConnectorProperty connector) {
+		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SOP_INSTANCE_UIDS,
+				sopInstanceUids, connector.getDbConnector().getQuery().getSopInstanceUidColumn(),
+				DbQueryConstant.IN_SOP_INSTANCE_UID);
 
-    // Update manifest with patients found
-    manifest.update(patientsFound, connector);
-  }
+		// Update manifest with patients found
+		manifest.update(patientsFound, connector);
+	}
 
-  private Set<Patient> retrieveDbConnectorResults(ConnectorProperty connector, String paramName,
-      List<String> searchValues, String searchColumnName, String inParamName) {
-    // Route to the connector db
-    currentTenant.setCurrentTenant(connector.getId());
+	private Set<Patient> retrieveDbConnectorResults(ConnectorProperty connector, String paramName,
+			Set<String> searchValues, String searchColumnName, String inParamName) {
+		// Route to the connector db
+		currentTenant.setCurrentTenant(connector.getId());
 
-    // Request connector db with requested parameters
-    SqlParameterSource parameters = new MapSqlParameterSource(paramName, searchValues);
+		// Request connector db with requested parameters
+		SqlParameterSource parameters = new MapSqlParameterSource(paramName, searchValues);
 
-    List<DbConnectorResult> dbConnectorResults = namedParameterJdbcTemplate.query(
-        new StringBuilder().append(connector.getDbConnector().getQuery().getSelect()).append(QueryConstant.AND)
-            .append(searchColumnName).append(inParamName).toString(),
-        parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
+		List<DbConnectorResult> dbConnectorResults = namedParameterJdbcTemplate.query(
+				new StringBuilder().append(connector.getDbConnector().getQuery().getSelect())
+						.append(DbQueryConstant.AND).append(searchColumnName).append(inParamName).toString(),
+				parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
 
-    // Route to weasis-manager default db
-    currentTenant.clear();
+		// Route to weasis-manager default db
+		currentTenant.clear();
 
-    return transformDBConnectorResultsToPatients(dbConnectorResults);
-  }
+		return transformDBConnectorResultsToPatients(dbConnectorResults);
+	}
 
-  private Set<Patient> transformDBConnectorResultsToPatients(List<DbConnectorResult> dbConnectorResults) {
-    // TODO: mapstruct? possible?
+	private Set<Patient> transformDBConnectorResultsToPatients(List<DbConnectorResult> dbConnectorResults) {
+		// TODO: mapstruct? possible?
 
-    Set<Patient> patients = new HashSet<>();
+		Set<Patient> patients = new HashSet<>();
 
-    if (dbConnectorResults != null) {
-      // Patients
-      patients = dbConnectorResults.stream().map(rs -> new Patient(rs.getPatientId(), rs.getPatientName(),
-          rs.getPatientBirthDate(), DicomPatientSex.valueOf(rs.getPatientSex()))).collect(
-          Collectors.toSet());
+		if (dbConnectorResults != null) {
+			// Patients
+			patients = dbConnectorResults.stream().map(rs -> new Patient(rs.getPatientId(), rs.getPatientName(),
+					rs.getPatientBirthDate(), DicomPatientSex.valueOf(rs.getPatientSex()))).collect(Collectors.toSet());
 
-      // Studies
-      patients.forEach(patient -> patient.setStudies(dbConnectorResults.stream()
-          .filter(rs -> Objects.equals(rs.getPatientId(), patient.getPatientID()))
-          .map(rsp -> new Study(rsp.getStudyInstanceUid(), rsp.getStudyDescription(), rsp.getStudyDate(),
-              rsp.getAccessionNumber(), rsp.getStudyId(), rsp.getReferringPhysicianName()))
-          .collect(Collectors.toSet())));
+			// Studies
+			patients.forEach(patient -> patient.setStudies(dbConnectorResults.stream()
+					.filter(rs -> Objects.equals(rs.getPatientId(), patient.getPatientID()))
+					.map(rsp -> new Study(rsp.getStudyInstanceUid(), rsp.getStudyDescription(), rsp.getStudyDate(),
+							rsp.getAccessionNumber(), rsp.getStudyId(), rsp.getReferringPhysicianName()))
+					.collect(Collectors.toSet())));
 
-      // Series
-      patients.forEach(patient -> patient.getStudies()
-          .forEach(study -> study.setSeries(dbConnectorResults.stream()
-              .filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
-              .map(rss -> new Serie(rss.getSeriesInstanceUid(), rss.getSeriesDescription(),
-                  rss.getSeriesNumber(), rss.getModality()))
-              .collect(Collectors.toSet()))));
+			// Series
+			patients.forEach(patient -> patient.getStudies()
+					.forEach(study -> study.setSeries(dbConnectorResults.stream()
+							.filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
+							.map(rss -> new Serie(rss.getSeriesInstanceUid(), rss.getSeriesDescription(),
+									rss.getSeriesNumber(), rss.getModality()))
+							.collect(Collectors.toSet()))));
 
-      // Instance
-      patients.forEach(patient -> patient.getStudies()
-          .forEach(study -> study.getSeries().forEach(serie -> serie.setInstances(dbConnectorResults.stream()
-              .filter(rs -> Objects.equals(rs.getSeriesInstanceUid(), serie.getSeriesInstanceUID()))
-              .map(rss -> new Instance(rss.getSopInstanceUid(), rss.getInstanceNumber()))
-              .collect(Collectors.toSet())))));
-    }
+			// Instance
+			patients.forEach(patient -> patient.getStudies()
+					.forEach(study -> study.getSeries().forEach(serie -> serie.setInstances(dbConnectorResults.stream()
+							.filter(rs -> Objects.equals(rs.getSeriesInstanceUid(), serie.getSeriesInstanceUID()))
+							.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getInstanceNumber()))
+							.collect(Collectors.toSet())))));
+		}
 
-    return patients;
-  }
+		return patients;
+	}
+
 }

@@ -1,5 +1,7 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
@@ -26,12 +28,13 @@ public class Serie implements Serializable {
 	private String seriesDescription;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "SeriesNumber")
-	private int seriesNumber;
+	private Integer seriesNumber;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "Modality")
 	private String modality;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "WadoTransferSyntaxUID")
+	@JsonInclude(Include.NON_EMPTY)
 	private String wadoTransferSyntaxUID;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "WadoCompressionRate")
@@ -43,8 +46,7 @@ public class Serie implements Serializable {
 	public Serie() {
 	}
 
-	public Serie(String seriesInstanceUID, String seriesDescription, int seriesNumber,
-			String modality,
+	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality,
 			String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
 		this.seriesInstanceUID = seriesInstanceUID;
 		this.seriesDescription = seriesDescription;
@@ -54,8 +56,7 @@ public class Serie implements Serializable {
 		this.wadoCompressionRate = wadoCompressionRate;
 	}
 
-	public Serie(String seriesInstanceUID, String seriesDescription, int seriesNumber,
-			String modality) {
+	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality) {
 		this.seriesInstanceUID = seriesInstanceUID;
 		this.seriesDescription = seriesDescription;
 		this.seriesNumber = seriesNumber;
@@ -86,11 +87,11 @@ public class Serie implements Serializable {
 		this.seriesDescription = seriesDescription;
 	}
 
-	public int getSeriesNumber() {
+	public Integer getSeriesNumber() {
 		return seriesNumber;
 	}
 
-	public void setSeriesNumber(int seriesNumber) {
+	public void setSeriesNumber(Integer seriesNumber) {
 		this.seriesNumber = seriesNumber;
 	}
 
@@ -135,11 +136,11 @@ public class Serie implements Serializable {
 			return false;
 		}
 		Serie serie = (Serie) o;
-		return seriesNumber == serie.seriesNumber && wadoCompressionRate == serie.wadoCompressionRate
-				&& Objects.equals(instances, serie.instances) && Objects.equals(
-				seriesInstanceUID, serie.seriesInstanceUID) && Objects.equals(seriesDescription,
-				serie.seriesDescription) && Objects.equals(modality, serie.modality)
+		return Objects.equals(instances, serie.instances) && Objects.equals(seriesInstanceUID, serie.seriesInstanceUID)
+				&& Objects.equals(seriesDescription, serie.seriesDescription)
+				&& Objects.equals(seriesNumber, serie.seriesNumber) && Objects.equals(modality, serie.modality)
 				&& Objects.equals(wadoTransferSyntaxUID, serie.wadoTransferSyntaxUID)
+				&& Objects.equals(wadoCompressionRate, serie.wadoCompressionRate)
 				&& Objects.equals(directDownloadThumbnail, serie.directDownloadThumbnail);
 	}
 
@@ -151,8 +152,7 @@ public class Serie implements Serializable {
 
 	public void merge(Serie serieToMerge) {
 		// Retrieve instances to merge that are not already in the current serie
-		Set<Instance> instancesNotAlreadyInSerie =  serieToMerge.getInstances()
-				.stream()
+		Set<Instance> instancesNotAlreadyInSerie = serieToMerge.getInstances().stream()
 				.filter(i -> instances.stream()
 						.noneMatch(instance -> Objects.equals(i.getSopInstanceUID(), instance.getSopInstanceUID())))
 				.collect(Collectors.toSet());
@@ -160,4 +160,5 @@ public class Serie implements Serializable {
 		// Instances not in current serie: add directly
 		instances.addAll(instancesNotAlreadyInSerie);
 	}
+
 }

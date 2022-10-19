@@ -38,12 +38,12 @@ public class Image implements Serializable {
 			return false;
 		}
 		Image image = (Image) o;
-		return Objects.equals(uuid, image.uuid) && Objects.equals(frames,
-				image.frames);
+		return Objects.equals(uuid, image.uuid) && Objects.equals(frames, image.frames);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(uuid, frames);
 	}
+
 }

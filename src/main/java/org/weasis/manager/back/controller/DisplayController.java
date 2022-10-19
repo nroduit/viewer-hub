@@ -7,8 +7,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-import org.springframework.web.servlet.view.RedirectView;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -30,23 +30,34 @@ public class DisplayController {
 	}
 
 	@GetMapping(value = "/IHEInvokeImageDisplay")
-	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-
+	public /* RedirectView */ String launchWeasisWithIHEParameters(
+			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
+			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
 		// Return url par redirectview (si ca fonctionne???? pas sur.. sinon utilisation
 		// de sendRedirect..)
 
-		// String launcherUrlStr = "weasis://$dicom:get -r";
+		// TODO: workaround=> currently not working if in the search criteria model : due
+		// to hyphen
+		weasisIHESearchCriteria.setExtCfg(extCfg);
 
-		// weasisIHESearchCriteria.setIHERequest(true);
-
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
+		// TODO: to set back and test with Weasis because postman request web and not
+		// weasis protocol
+		// return new
+		// RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
+		return displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria);
 	}
 
 	@GetMapping(value = "/weasis")
-	public /*RedirectView*/ String launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria) {
+	public /* RedirectView */ String launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
+			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
+		// TODO: workaround=> currently not working if in the search criteria model : due
+		// to hyphen
+		weasisSearchCriteria.setExtCfg(extCfg);
 
-		// TODO: to set back and test with Weasis because postman request web and not weasis protocol
-//		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
+		// TODO: to set back and test with Weasis because postman request web and not
+		// weasis protocol
+		// return new
+		// RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
 		return displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
 	}
 

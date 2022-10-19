@@ -3,6 +3,7 @@ package org.weasis.manager.back.constant;
 /**
  * IHE request parameters
  */
+// TODO to delete
 public class IHERequestParameter {
 
 	// Request type STUDY

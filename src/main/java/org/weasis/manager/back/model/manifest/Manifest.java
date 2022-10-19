@@ -1,15 +1,21 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
+import org.weasis.manager.back.model.selection.Selections;
 
 /**
  * Manifest: used by Weasis to determine which studies, series or sop instances uids to
@@ -29,19 +35,27 @@ public class Manifest implements Serializable {
 	private final String xmlnsXsi = "http://www.w3.org/2001/XMLSchema-instance";
 
 	@JacksonXmlElementWrapper(useWrapping = false)
-	private List<ArcQueryConfig> arcQueries;
+	@JsonProperty("arcQuery")
+	private List<ArcQuery> arcQueries;
 
+	// TODO later: to validate with xml
+	private List<Presentation> presentations;
+
+	// TODO later: to validate with xml
+	private List<Selections> selections;
+
+	@JsonInclude(Include.NON_EMPTY)
 	private String uid;
 
 	public Manifest() {
 		this.arcQueries = new ArrayList<>();
 	}
 
-	public List<ArcQueryConfig> getArcQueries() {
+	public List<ArcQuery> getArcQueries() {
 		return arcQueries;
 	}
 
-	public void setArcQueries(List<ArcQueryConfig> arcQueries) {
+	public void setArcQueries(List<ArcQuery> arcQueries) {
 		this.arcQueries = arcQueries;
 	}
 
@@ -53,6 +67,22 @@ public class Manifest implements Serializable {
 		this.uid = uid;
 	}
 
+	public List<Presentation> getPresentations() {
+		return presentations;
+	}
+
+	public void setPresentations(List<Presentation> presentations) {
+		this.presentations = presentations;
+	}
+
+	public List<Selections> getSelections() {
+		return selections;
+	}
+
+	public void setSelections(List<Selections> selections) {
+		this.selections = selections;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -62,53 +92,66 @@ public class Manifest implements Serializable {
 			return false;
 		}
 		Manifest manifest = (Manifest) o;
-		return Objects.equals(arcQueries, manifest.arcQueries) && Objects.equals(uid,
-				manifest.uid);
+		return Objects.equals(xmlns, manifest.xmlns) && Objects.equals(xmlnsXsi, manifest.xmlnsXsi)
+				&& Objects.equals(arcQueries, manifest.arcQueries)
+				&& Objects.equals(presentations, manifest.presentations)
+				&& Objects.equals(selections, manifest.selections) && Objects.equals(uid, manifest.uid);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(arcQueries, uid);
+		return Objects.hash(xmlns, xmlnsXsi, arcQueries, presentations, selections, uid);
 	}
 
 	public boolean containsPatient(String patientId, String archiveId) {
-		return this.arcQueries.stream().anyMatch(aq -> aq.getArcQuery() != null
-				&& Objects.equals(aq.getArcQuery().getArcId(), archiveId) && aq.containsPatient(patientId));
+		return this.arcQueries.stream()
+				.anyMatch(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId));
 	}
 
 	public Patient retrievePatient(String patientId, String archiveId) {
 		return this.arcQueries.stream()
-				.filter(aq -> aq.getArcQuery() != null && Objects.equals(aq.getArcQuery().getArcId(), archiveId)
-						&& aq.containsPatient(patientId))
-				.findFirst().map(aqc -> aqc.getArcQuery().retrievePatientFromPatientId(patientId)).orElse(null);
+				.filter(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId)).findFirst()
+				.map(aqc -> aqc.retrievePatientFromPatientId(patientId)).orElse(null);
 	}
 
 	public void update(Set<Patient> patients, ConnectorProperty connector) {
 		if (!patients.isEmpty()) {
-			if (getArcQueries().isEmpty() || getArcQueries().stream()
-					.noneMatch(aq -> Objects.equals(aq.getArcQuery().getArcId(), connector.getId()))) {
-				ArcQueryConfig arcQueryConfig = new ArcQueryConfig();
-				arcQueryConfig.getArcQuery().setArcId(connector.getId());
-				getArcQueries().add(arcQueryConfig);
+			if (getArcQueries().isEmpty()
+					|| getArcQueries().stream().noneMatch(aq -> Objects.equals(aq.getArcId(), connector.getId()))) {
+				createAndAddNewArcQuery(connector);
 			}
 
-			getArcQueries().stream().filter(aq -> Objects.equals(aq.getArcQuery().getArcId(), connector.getId()))
-					.findFirst().ifPresent(arcQueryConfig -> patients.forEach(patient -> {
+			getArcQueries().stream().filter(aq -> Objects.equals(aq.getArcId(), connector.getId())).findFirst()
+					.ifPresent(arcQuery -> patients.forEach(patient -> {
 						// Merge existing patient
-						if (arcQueryConfig.getArcQuery().containsPatient(patient.getPatientID())) {
-							arcQueryConfig.getArcQuery().getArcQueryAdditionalParams().stream().filter(
-									aqap -> Objects.equals(aqap.getPatient().getPatientID(), patient.getPatientID()))
-									.findFirst().ifPresent(arcQueryAdditionalParam -> arcQueryAdditionalParam
-											.getPatient().merge(patient));
+						if (arcQuery.containsPatient(patient.getPatientID())) {
+							arcQuery.getPatients().stream()
+									.filter(p -> Objects.equals(p.getPatientID(), patient.getPatientID())).findFirst()
+									.ifPresent(p -> p.merge(patient));
 						}
 						// Create new one
 						else {
-							ArcQueryAdditionalParam arcQueryAdditionalParam = new ArcQueryAdditionalParam();
-							arcQueryAdditionalParam.setPatient(patient);
-							arcQueryConfig.getArcQuery().getArcQueryAdditionalParams().add(arcQueryAdditionalParam);
+							arcQuery.getPatients().add(patient);
 						}
 					}));
 		}
+	}
+
+	private void createAndAddNewArcQuery(ConnectorProperty connector) {
+		ArcQuery arcQuery = new ArcQuery();
+		// Arc id
+		arcQuery.setArcId(connector.getId());
+		// Base url
+		arcQuery.setBaseUrl(connector.getWado().getUrl());
+		// Web login
+		String wadoLogin = connector.getWado().getLogin();
+		String wadoPassword = connector.getWado().getPassword();
+		if (wadoLogin != null && wadoPassword != null && !wadoLogin.isBlank() && !wadoPassword.isBlank()) {
+			arcQuery.setWebLogin(Base64.getEncoder()
+					.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
+		}
+
+		getArcQueries().add(arcQuery);
 	}
 
 }

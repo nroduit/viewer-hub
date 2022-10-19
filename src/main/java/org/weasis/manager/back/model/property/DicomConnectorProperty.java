@@ -1,6 +1,7 @@
 package org.weasis.manager.back.model.property;
 
 import java.util.Objects;
+import org.dcm4che3.net.QueryOption;
 import org.weasis.core.util.StringUtil;
 import org.weasis.dicom.param.AdvancedParams;
 import org.weasis.dicom.param.DicomNode;
@@ -15,8 +16,6 @@ public class DicomConnectorProperty {
 	private String host;
 
 	private Integer port;
-
-	private DicomConnectorWadoProperty wado;
 
 	private DicomConnectorTlsProperty tls;
 
@@ -48,14 +47,6 @@ public class DicomConnectorProperty {
 		this.port = port;
 	}
 
-	public DicomConnectorWadoProperty getWado() {
-		return wado;
-	}
-
-	public void setWado(DicomConnectorWadoProperty wado) {
-		this.wado = wado;
-	}
-
 	public DicomConnectorTlsProperty getTls() {
 		return tls;
 	}
@@ -76,8 +67,7 @@ public class DicomConnectorProperty {
 		return truststore;
 	}
 
-	public void setTruststore(
-			DicomConnectorTrustStoreProperty truststore) {
+	public void setTruststore(DicomConnectorTrustStoreProperty truststore) {
 		this.truststore = truststore;
 	}
 
@@ -90,7 +80,7 @@ public class DicomConnectorProperty {
 	}
 
 	public DicomNode retrieveDicomNodeFromProperties() {
-		return  new DicomNode(aet, host, port);
+		return new DicomNode(aet, host, port);
 
 	}
 
@@ -103,33 +93,36 @@ public class DicomConnectorProperty {
 			return false;
 		}
 		DicomConnectorProperty that = (DicomConnectorProperty) o;
-		return Objects.equals(callingAet, that.callingAet) && Objects.equals(aet,
-				that.aet) && Objects.equals(host, that.host) && Objects.equals(port,
-				that.port) && Objects.equals(wado, that.wado) && Objects.equals(tls,
-				that.tls) && Objects.equals(keyStore, that.keyStore) && Objects.equals(
-				truststore, that.truststore);
+		return Objects.equals(callingAet, that.callingAet) && Objects.equals(aet, that.aet)
+				&& Objects.equals(host, that.host) && Objects.equals(port, that.port) && Objects.equals(tls, that.tls)
+				&& Objects.equals(keyStore, that.keyStore) && Objects.equals(truststore, that.truststore);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(callingAet, aet, host, port, wado, tls, keyStore, truststore);
+		return Objects.hash(callingAet, aet, host, port, tls, keyStore, truststore);
 	}
 
-	public AdvancedParams retrieveAdvancedParamsFromProperties() {
-		AdvancedParams params = null;
+	public AdvancedParams retrieveAdvancedParamsFromProperties(boolean useQueryRelational) {
+		AdvancedParams params = new AdvancedParams();
 		if (tls != null && tls.getMode()) {
-			TlsOptions tlsOptions =
-					new TlsOptions( tls.isNeedClientAuthentication(),
-							keyStore != null ? keyStore.getUrl() : StringUtil.EMPTY_STRING,
-							keyStore != null ? keyStore.getType() : StringUtil.EMPTY_STRING,
-							keyStore != null ? keyStore.getPassword() : StringUtil.EMPTY_STRING,
-							keyStore != null ? keyStore.getKeyStorePassword() : StringUtil.EMPTY_STRING,
-							truststore != null ? truststore.getUrl(): StringUtil.EMPTY_STRING,
-							truststore != null ? truststore.getType(): StringUtil.EMPTY_STRING,
-							truststore != null ? truststore.getPassword(): StringUtil.EMPTY_STRING);
-			params = new AdvancedParams();
+			TlsOptions tlsOptions = new TlsOptions(tls.isNeedClientAuthentication(),
+					keyStore != null ? keyStore.getUrl() : StringUtil.EMPTY_STRING,
+					keyStore != null ? keyStore.getType() : StringUtil.EMPTY_STRING,
+					keyStore != null ? keyStore.getPassword() : StringUtil.EMPTY_STRING,
+					keyStore != null ? keyStore.getKeyStorePassword() : StringUtil.EMPTY_STRING,
+					truststore != null ? truststore.getUrl() : StringUtil.EMPTY_STRING,
+					truststore != null ? truststore.getType() : StringUtil.EMPTY_STRING,
+					truststore != null ? truststore.getPassword() : StringUtil.EMPTY_STRING);
+			// params = new AdvancedParams();
 			params.setTlsOptions(tlsOptions);
 		}
+
+		if (useQueryRelational) {
+			params.getQueryOptions().add(QueryOption.RELATIONAL);
+		}
+
 		return params;
 	}
+
 }

@@ -38,12 +38,12 @@ public class HttpTag implements Serializable {
 			return false;
 		}
 		HttpTag httpTag = (HttpTag) o;
-		return Objects.equals(key, httpTag.key) && Objects.equals(value,
-				httpTag.value);
+		return Objects.equals(key, httpTag.key) && Objects.equals(value, httpTag.value);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(key, value);
 	}
+
 }

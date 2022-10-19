@@ -89,13 +89,14 @@ public class Layer implements Serializable {
 		}
 		Layer layer = (Layer) o;
 		return Objects.equals(uuid, layer.uuid) && Objects.equals(type, layer.type)
-				&& Objects.equals(locked, layer.locked) && Objects.equals(visible,
-				layer.visible) && Objects.equals(level, layer.level) && Objects.equals(
-				name, layer.name) && Objects.equals(selectable, layer.selectable);
+				&& Objects.equals(locked, layer.locked) && Objects.equals(visible, layer.visible)
+				&& Objects.equals(level, layer.level) && Objects.equals(name, layer.name)
+				&& Objects.equals(selectable, layer.selectable);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(uuid, type, locked, visible, level, name, selectable);
 	}
+
 }

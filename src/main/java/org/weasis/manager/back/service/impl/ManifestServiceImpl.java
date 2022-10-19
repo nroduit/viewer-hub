@@ -1,9 +1,11 @@
 package org.weasis.manager.back.service.impl;
 
+import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -43,15 +45,6 @@ public class ManifestServiceImpl implements ManifestService {
 		return cacheService.get(key);
 	}
 
-//	@Override
-//	public String transformManifestToXml(Manifest manifest) {
-//		try {
-//			return manifest != null ? new XmlMapper().writeValueAsString(manifest) : null;
-//		} catch (JsonProcessingException e) {
-//			throw new TechnicalException("Error when writing manifest in xml");
-//		}
-//	}
-
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria) {
 		log.debug("Building manifest without IHE search criteria");
 
@@ -64,23 +57,23 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Sop Instance Uid
 		if (!searchCriteria.getObjectUID().isEmpty()) {
-			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID());
+			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(), searchCriteria.getArchive());
 		}
 		// Series Instance Uid
 		if (!searchCriteria.getSeriesUID().isEmpty()) {
-			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID());
+			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(), searchCriteria.getArchive());
 		}
 		// Accession Number
 		if (!searchCriteria.getAccessionNumber().isEmpty()) {
-			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber());
+			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(), searchCriteria.getArchive());
 		}
 		// Study Uid
 		if (!searchCriteria.getStudyUID().isEmpty()) {
-			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID());
+			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(), searchCriteria.getArchive());
 		}
 		// Patient Id
 		if (!searchCriteria.getPatientID().isEmpty()) {
-			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID());
+			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria.getArchive());
 		}
 
 		// TODO: populate other values in manifest...
@@ -90,13 +83,31 @@ public class ManifestServiceImpl implements ManifestService {
 
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria) {
 		log.debug("Building manifest with IHE search criteria");
-		// TODO
 
 		// TODO: isRequestIDAllowed...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 		// TODO: addGeneralViewerMessage...
-		return null;
+
+		Manifest manifest = new Manifest();
+
+		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
+			if (!searchCriteria.getAccessionNumber().isEmpty()) {
+				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(), searchCriteria.getArchive());
+			}
+			else if (!searchCriteria.getStudyUID().isEmpty()) {
+				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
+						searchCriteria.getArchive());
+			}
+		}
+		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
+			connectorQueryService.buildFromPatientIds(manifest,
+					Set.of(searchCriteria.getPatientID()), searchCriteria.getArchive());
+		}
+
+		// TODO: populate other values in manifest...
+
+		return manifest;
 	}
 
 }

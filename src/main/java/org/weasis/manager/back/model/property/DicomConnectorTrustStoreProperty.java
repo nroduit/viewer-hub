@@ -17,7 +17,7 @@ public class DicomConnectorTrustStoreProperty {
 	}
 
 	public String getType() {
-		if(type == null){
+		if (type == null) {
 			// Default value
 			type = "JKS";
 		}

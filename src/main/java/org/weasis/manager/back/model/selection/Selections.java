@@ -36,4 +36,5 @@ public class Selections implements Serializable {
 	public int hashCode() {
 		return Objects.hash(selections);
 	}
+
 }

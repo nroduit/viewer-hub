@@ -48,12 +48,13 @@ public class PresentationParam implements Serializable {
 			return false;
 		}
 		PresentationParam that = (PresentationParam) o;
-		return Objects.equals(references, that.references) && Objects.equals(layers,
-				that.layers) && Objects.equals(graphics, that.graphics);
+		return Objects.equals(references, that.references) && Objects.equals(layers, that.layers)
+				&& Objects.equals(graphics, that.graphics);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(references, layers, graphics);
 	}
+
 }

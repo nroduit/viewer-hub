@@ -1,13 +1,17 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.List;
+import java.util.HashSet;
 import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.tenant.ConnectorConfigurationProperties;
+import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.manifest.Manifest;
+import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.ConnectorQueryService;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
@@ -24,15 +28,17 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 
 	@Autowired
 	public ConnectorQueryServiceImpl(final ConnectorConfigurationProperties connectorConfigurationProperties,
-	final DbConnectorQueryService dbConnectorQueryService, final DicomConnectorQueryService dicomConnectorQueryService) {
+			final DbConnectorQueryService dbConnectorQueryService,
+			final DicomConnectorQueryService dicomConnectorQueryService) {
 		this.connectorConfigurationProperties = connectorConfigurationProperties;
 		this.dbConnectorQueryService = dbConnectorQueryService;
 		this.dicomConnectorQueryService = dicomConnectorQueryService;
 	}
 
 	@Override
-	public void buildFromPatientIds(Manifest manifest, List<String> patientIds) {
-		connectorConfigurationProperties.getConnectors().values().forEach(connector -> {
+	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, Set<String> archives) {
+		// Retrieve default or specific connectors
+		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
 				dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector);
 			}
@@ -43,44 +49,54 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromStudyInstanceUids(Manifest manifest, List<String> studyInstanceUids) {
-		connectorConfigurationProperties.getConnectors().values().forEach(connector -> {
+	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids,
+			Set<String> archives) {
+		// Retrieve default or specific connectors
+		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
 				dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids, connector);
 			}
 			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids, connector);
+				dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
+						connector);
 			}
 		});
 	}
 
 	@Override
-	public void buildFromStudyAccessionNumbers(Manifest manifest, List<String> studyAccessionNumbers) {
-		connectorConfigurationProperties.getConnectors().values().forEach(connector -> {
+	public void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers, Set<String> archives) {
+		// Retrieve default or specific connectors
+		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers, connector);
+				dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
+						connector);
 			}
 			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers, connector);
+				dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
+						connector);
 			}
 		});
 	}
 
 	@Override
-	public void buildFromSeriesInstanceUids(Manifest manifest, List<String> seriesInstanceUids) {
-		connectorConfigurationProperties.getConnectors().values().forEach(connector -> {
+	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids,
+			Set<String> archives) {
+		// Retrieve default or specific connectors
+		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
 				dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids, connector);
 			}
 			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids, connector);
+				dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
+						connector);
 			}
 		});
 	}
 
 	@Override
-	public void buildFromSopInstanceUids(Manifest manifest, List<String> sopInstanceUids) {
-		connectorConfigurationProperties.getConnectors().values().forEach(connector -> {
+	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, Set<String> archives) {
+		// Retrieve default or specific connectors
+		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
 				dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connector);
 			}
@@ -90,5 +106,16 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		});
 	}
 
+	private Set<ConnectorProperty> retrieveConnectors(Set<String> archives) {
+		// If archive list empty: parse defined default ordered connectors config
+		// otherwise parse requested archives
+		return archives.isEmpty()
+				? new HashSet<>(connectorConfigurationProperties.getConnectors().values())
+				: archives.stream()
+						.map(archive -> connectorConfigurationProperties.getConnectors().values().stream()
+								.filter(c -> Objects.equals(c.getId(), archive) ).findFirst()
+								.orElseThrow(() -> new TechnicalException("Connector id not existing")))
+						.collect(Collectors.toSet());
+	}
 
 }
