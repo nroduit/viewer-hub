@@ -18,33 +18,30 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	private String patientID;
 
-	private String patientName;
-
-	private LocalDateTime patientBirthDate;
-
-	private LocalDateTime lowerDateTime;
-
-	private LocalDateTime upperDateTime;
-
-	private Integer mostRecentResults;
-
-	private Set<String> modalitiesInStudy;
-
-	private String viewerType;
-
-	private Boolean diagnosticQuality;
-
-	private Boolean keyImagesOnly;
-
 	private Set<String> studyUID;
 
 	private Set<String> accessionNumber;
+
+	// Not handle yet
+	private String patientName;
+
+	// Not handle yet
+	private LocalDateTime patientBirthDate;
+
+	// Not handle yet
+	private String viewerType;
+
+	// Not handle yet
+	private Boolean diagnosticQuality;
+
+	// Not handle yet
+	private Boolean keyImagesOnly;
 
 	/**
 	 * Constructor
 	 */
 	public WeasisIHESearchCriteria() {
-		this.modalitiesInStudy = new HashSet<>();
+
 		this.studyUID = new HashSet<>();
 		this.accessionNumber = new HashSet<>();
 	}
@@ -79,38 +76,6 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	public void setPatientBirthDate(LocalDateTime patientBirthDate) {
 		this.patientBirthDate = patientBirthDate;
-	}
-
-	public LocalDateTime getLowerDateTime() {
-		return lowerDateTime;
-	}
-
-	public void setLowerDateTime(LocalDateTime lowerDateTime) {
-		this.lowerDateTime = lowerDateTime;
-	}
-
-	public LocalDateTime getUpperDateTime() {
-		return upperDateTime;
-	}
-
-	public void setUpperDateTime(LocalDateTime upperDateTime) {
-		this.upperDateTime = upperDateTime;
-	}
-
-	public Integer getMostRecentResults() {
-		return mostRecentResults;
-	}
-
-	public void setMostRecentResults(Integer mostRecentResults) {
-		this.mostRecentResults = mostRecentResults;
-	}
-
-	public Set<String> getModalitiesInStudy() {
-		return modalitiesInStudy;
-	}
-
-	public void setModalitiesInStudy(Set<String> modalitiesInStudy) {
-		this.modalitiesInStudy = StringUtil.splitCommaSeparatedValuesToList(modalitiesInStudy);
 	}
 
 	public String getViewerType() {
@@ -165,10 +130,6 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		return Objects.equals(requestType, that.requestType) && Objects.equals(patientID, that.patientID)
 				&& Objects.equals(patientName, that.patientName)
 				&& Objects.equals(patientBirthDate, that.patientBirthDate)
-				&& Objects.equals(lowerDateTime, that.lowerDateTime)
-				&& Objects.equals(upperDateTime, that.upperDateTime)
-				&& Objects.equals(mostRecentResults, that.mostRecentResults)
-				&& Objects.equals(modalitiesInStudy, that.modalitiesInStudy)
 				&& Objects.equals(viewerType, that.viewerType)
 				&& Objects.equals(diagnosticQuality, that.diagnosticQuality)
 				&& Objects.equals(keyImagesOnly, that.keyImagesOnly) && Objects.equals(studyUID, that.studyUID)
@@ -177,9 +138,8 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(requestType, patientID, patientName, patientBirthDate, lowerDateTime, upperDateTime,
-				mostRecentResults, modalitiesInStudy, viewerType, diagnosticQuality, keyImagesOnly, studyUID,
-				accessionNumber);
+		return Objects.hash(requestType, patientID, patientName, patientBirthDate, viewerType, diagnosticQuality,
+				keyImagesOnly, studyUID, accessionNumber);
 	}
 
 	@Override

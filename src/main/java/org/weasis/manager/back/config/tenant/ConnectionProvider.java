@@ -9,9 +9,7 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class ConnectionProvider
-		implements MultiTenantConnectionProvider/*
-												 * , HibernatePropertiesCustomizer
-												 */ {
+		implements MultiTenantConnectionProvider {
 
 	DataSource dataSource;
 
@@ -39,11 +37,6 @@ public class ConnectionProvider
 	public void releaseConnection(String s, Connection connection) throws SQLException {
 		connection.close();
 	}
-
-	// @Override
-	// public void customize(Map<String, Object> hibernateProperties) {
-	// hibernateProperties.put(AvailableSettings.MULTI_TENANT_CONNECTION_PROVIDER, this);
-	// }
 
 	@Override
 	public boolean supportsAggressiveRelease() {

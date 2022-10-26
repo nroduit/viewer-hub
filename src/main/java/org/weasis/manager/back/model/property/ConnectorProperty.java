@@ -26,8 +26,8 @@ public class ConnectorProperty {
 
 	private DicomConnectorProperty dicomConnector;
 
-	public ConnectorProperty(String id, ConnectorType type, WadoConnectorProperty wado,
-			DbConnectorProperty dbConnector, DicomConnectorProperty dicomConnector) {
+	public ConnectorProperty(String id, ConnectorType type, WadoConnectorProperty wado, DbConnectorProperty dbConnector,
+			DicomConnectorProperty dicomConnector) {
 		this.id = id;
 		this.type = type;
 		this.wado = wado;
@@ -84,9 +84,8 @@ public class ConnectorProperty {
 			return false;
 		}
 		ConnectorProperty that = (ConnectorProperty) o;
-		return Objects.equals(id, that.id) && type == that.type
-				&& Objects.equals(wado, that.wado) && Objects.equals(dbConnector, that.dbConnector)
-				&& Objects.equals(dicomConnector, that.dicomConnector);
+		return Objects.equals(id, that.id) && type == that.type && Objects.equals(wado, that.wado)
+				&& Objects.equals(dbConnector, that.dbConnector) && Objects.equals(dicomConnector, that.dicomConnector);
 	}
 
 	@Override

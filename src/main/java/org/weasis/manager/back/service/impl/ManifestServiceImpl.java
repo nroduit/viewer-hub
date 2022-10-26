@@ -14,14 +14,22 @@ import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
 import org.weasis.manager.back.service.ManifestService;
 
+/**
+ * Service managing manifest
+ */
 @Service
 @Slf4j
 public class ManifestServiceImpl implements ManifestService {
 
+	// Services
 	private final CacheService cacheService;
-
 	private final ConnectorQueryService connectorQueryService;
 
+	/**
+	 * Autowired constructor
+	 * @param cacheService Cache service
+	 * @param connectorQueryService Connector query service
+	 */
 	@Autowired
 	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService) {
 		this.cacheService = cacheService;
@@ -45,9 +53,13 @@ public class ManifestServiceImpl implements ManifestService {
 		return cacheService.get(key);
 	}
 
+	/**
+	 * Build manifest with weasis search criteria
+	 * @param searchCriteria Search criteria
+	 * @return Manifest built
+	 */
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria) {
 		log.debug("Building manifest without IHE search criteria");
-
 		Manifest manifest = new Manifest();
 
 		// TODO: isRequestIDAllowed...
@@ -57,30 +69,40 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Sop Instance Uid
 		if (!searchCriteria.getObjectUID().isEmpty()) {
-			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(), searchCriteria.getArchive());
+			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
+					searchCriteria.getArchive());
 		}
 		// Series Instance Uid
 		if (!searchCriteria.getSeriesUID().isEmpty()) {
-			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(), searchCriteria.getArchive());
+			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
+					searchCriteria.getArchive());
 		}
 		// Accession Number
 		if (!searchCriteria.getAccessionNumber().isEmpty()) {
-			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(), searchCriteria.getArchive());
+			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
+					searchCriteria.getArchive());
 		}
 		// Study Uid
 		if (!searchCriteria.getStudyUID().isEmpty()) {
-			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(), searchCriteria.getArchive());
+			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
+					searchCriteria.getArchive());
 		}
 		// Patient Id
 		if (!searchCriteria.getPatientID().isEmpty()) {
-			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria.getArchive());
+			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
 		}
 
 		// TODO: populate other values in manifest...
 
+		// manifest built
 		return manifest;
 	}
 
+	/**
+	 * Build manifest with IHE search criteria
+	 * @param searchCriteria Search criteria
+	 * @return Manifest built
+	 */
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria) {
 		log.debug("Building manifest with IHE search criteria");
 
@@ -91,22 +113,25 @@ public class ManifestServiceImpl implements ManifestService {
 
 		Manifest manifest = new Manifest();
 
+		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
 			if (!searchCriteria.getAccessionNumber().isEmpty()) {
-				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(), searchCriteria.getArchive());
+				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
+						searchCriteria.getArchive());
 			}
 			else if (!searchCriteria.getStudyUID().isEmpty()) {
 				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 						searchCriteria.getArchive());
 			}
 		}
+		// Patient level
 		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
-			connectorQueryService.buildFromPatientIds(manifest,
-					Set.of(searchCriteria.getPatientID()), searchCriteria.getArchive());
+			connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
 		}
 
 		// TODO: populate other values in manifest...
 
+		// Manifest built
 		return manifest;
 	}
 

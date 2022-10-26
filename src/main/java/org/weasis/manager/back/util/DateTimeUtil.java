@@ -21,4 +21,9 @@ public class DateTimeUtil {
 				? LocalDateTime.ofInstant(dateToTransform.toInstant(), ZoneId.systemDefault()).toLocalTime() : null;
 	}
 
+	public static LocalDateTime toLocalDateTime(LocalDate localDate, LocalTime localTime) {
+		return localDate != null && localTime != null ? localTime.atDate(localDate)
+				: localDate != null ? localDate.atStartOfDay() : null;
+	}
+
 }

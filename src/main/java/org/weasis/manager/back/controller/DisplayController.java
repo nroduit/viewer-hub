@@ -9,11 +9,15 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.view.RedirectView;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.service.DisplayService;
 
+/**
+ * Controller managing the display of weasis
+ */
 @RestController
 @RequestMapping(EndPoint.DISPLAY_PATH)
 @Tag(name = "Display", description = "API Endpoints for managing display")
@@ -24,41 +28,44 @@ public class DisplayController {
 	// Services
 	private final DisplayService displayService;
 
+	/**
+	 * Autowired constructor
+	 * @param displayService Display service
+	 */
 	@Autowired
 	public DisplayController(DisplayService displayService) {
 		this.displayService = displayService;
 	}
 
+	/**
+	 * Launch Weasis depending on IHE search criteria
+	 * @param weasisIHESearchCriteria Weasis IHE Search Criteria
+	 * @param extCfg Ext config
+	 * @return Launch weasis with the weasis command thanks to the weasis launch url. Build also the
+	 * manifest corresponding to the search criteria if not present in the cache.
+	 */
 	@GetMapping(value = "/IHEInvokeImageDisplay")
-	public /* RedirectView */ String launchWeasisWithIHEParameters(
+	public RedirectView launchWeasisWithIHEParameters(
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
-		// Return url par redirectview (si ca fonctionne???? pas sur.. sinon utilisation
-		// de sendRedirect..)
-
-		// TODO: workaround=> currently not working if in the search criteria model : due
-		// to hyphen
+		// TODO: workaround=> currently not working if in the search criteria model : due to hyphen
 		weasisIHESearchCriteria.setExtCfg(extCfg);
-
-		// TODO: to set back and test with Weasis because postman request web and not
-		// weasis protocol
-		// return new
-		// RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
-		return displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria);
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
 	}
 
+	/**
+	 * Launch Weasis depending on search criteria
+	 * @param weasisSearchCriteria Weasis Search Criteria
+	 * @param extCfg Ext config
+	 * @return Launch weasis with the weasis command thanks to the weasis launch url. Build also the
+	 * manifest corresponding to the search criteria if not present in the cache.
+	 */
 	@GetMapping(value = "/weasis")
-	public /* RedirectView */ String launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
+	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
-		// TODO: workaround=> currently not working if in the search criteria model : due
-		// to hyphen
+		// TODO: workaround=> currently not working if in the search criteria model : due to hyphen
 		weasisSearchCriteria.setExtCfg(extCfg);
-
-		// TODO: to set back and test with Weasis because postman request web and not
-		// weasis protocol
-		// return new
-		// RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
-		return displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
 	}
 
 }

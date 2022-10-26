@@ -48,6 +48,8 @@ public class WebConfiguration implements WebMvcConfigurer {
 		// resource handler for images and icons
 		registry.addResourceHandler("/img/**").addResourceLocations("classpath:META-INF/resources/img/");
 		registry.addResourceHandler("/icons/**").addResourceLocations("classpath:META-INF/resources/icons/");
+		registry.addResourceHandler("/logo/**").addResourceLocations("classpath:META-INF/resources/logo/");
+		registry.addResourceHandler("/weasis-package/**").addResourceLocations("classpath:weasis-package/");
 	}
 
 }

@@ -14,6 +14,9 @@ import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
 
+/**
+ * Controller managing the manifest
+ */
 @RestController
 @RequestMapping(EndPoint.MANIFEST_PATH)
 @Tag(name = "Manifest", description = "API Endpoints for Manifest")
@@ -21,17 +24,26 @@ import org.weasis.manager.back.service.ManifestService;
 @Validated
 public class ManifestController {
 
+	// Services
 	private final ManifestService manifestService;
 
+	/**
+	 * Autowired constructor
+	 * @param manifestService Manifest service
+	 */
 	@Autowired
 	public ManifestController(final ManifestService manifestService) {
 		this.manifestService = manifestService;
 	}
 
+	/**
+	 * Retrieve manifest corresponding to the key and produce it as xml format
+	 * @param key Key of the manifest to retrieve
+	 * @return Xml manifest found
+	 */
 	@GetMapping(produces = MediaType.APPLICATION_XML_VALUE)
-	public /* String */ Manifest retrieveXmlManifest(@Valid @NotBlank String id) {
-		return /* manifestService.transformManifestToXml( */manifestService
-				.retrieveManifest(id)/* ) */;
+	public Manifest retrieveXmlManifest(@Valid @NotBlank String key) {
+		return manifestService.retrieveManifest(key);
 	}
 
 }

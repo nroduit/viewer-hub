@@ -13,6 +13,7 @@ import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.tenant.TenantIdentifierResolver;
 import org.weasis.manager.back.constant.DbQueryConstant;
+import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.connector.DbConnectorResult;
 import org.weasis.manager.back.model.manifest.DicomPatientSex;
 import org.weasis.manager.back.model.manifest.Instance;
@@ -49,10 +50,13 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds,
-			ConnectorProperty connector) {
+	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds, ConnectorProperty connector,
+			SearchCriteria searchCriteria) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
 				patientIds, connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
+
+		// Apply patient request filters
+		patientsFound = searchCriteria.applyPatientRequestSearchCriteriaFilters(patientsFound);
 
 		// Update manifest with patients found
 		manifest.update(patientsFound, connector);

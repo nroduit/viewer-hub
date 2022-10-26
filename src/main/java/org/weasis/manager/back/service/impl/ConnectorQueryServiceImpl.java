@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.tenant.ConnectorConfigurationProperties;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.enums.ConnectorType;
+import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.ConnectorQueryService;
@@ -36,21 +37,21 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, Set<String> archives) {
+	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria) {
 		// Retrieve default or specific connectors
-		retrieveConnectors(archives).forEach(connector -> {
+		retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector);
+				dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector, searchCriteria);
 			}
 			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector);
+				dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
+						searchCriteria);
 			}
 		});
 	}
 
 	@Override
-	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids,
-			Set<String> archives) {
+	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, Set<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -64,7 +65,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers, Set<String> archives) {
+	public void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
+			Set<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -79,8 +81,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids,
-			Set<String> archives) {
+	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, Set<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -109,11 +110,10 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	private Set<ConnectorProperty> retrieveConnectors(Set<String> archives) {
 		// If archive list empty: parse defined default ordered connectors config
 		// otherwise parse requested archives
-		return archives.isEmpty()
-				? new HashSet<>(connectorConfigurationProperties.getConnectors().values())
+		return archives.isEmpty() ? new HashSet<>(connectorConfigurationProperties.getConnectors().values())
 				: archives.stream()
 						.map(archive -> connectorConfigurationProperties.getConnectors().values().stream()
-								.filter(c -> Objects.equals(c.getId(), archive) ).findFirst()
+								.filter(c -> Objects.equals(c.getId(), archive)).findFirst()
 								.orElseThrow(() -> new TechnicalException("Connector id not existing")))
 						.collect(Collectors.toSet());
 	}

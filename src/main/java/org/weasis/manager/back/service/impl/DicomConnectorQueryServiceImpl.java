@@ -18,6 +18,7 @@ import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
 import org.weasis.manager.back.constant.SearchCriteriaConstant;
 import org.weasis.manager.back.enums.SearchCriteriaType;
+import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.DicomPatientSex;
 import org.weasis.manager.back.model.manifest.Instance;
 import org.weasis.manager.back.model.manifest.Manifest;
@@ -47,9 +48,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	@Override
 	public void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds,
-			ConnectorProperty connector) {
+			ConnectorProperty connector, SearchCriteria searchCriteria) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, patientIds,
 				SearchCriteriaType.PATIENT_ID);
+
+		// Apply patient request filters
+		patientsFound = searchCriteria.applyPatientRequestSearchCriteriaFilters(patientsFound);
 
 		// Update manifest with patients found
 		manifest.update(patientsFound, connector);

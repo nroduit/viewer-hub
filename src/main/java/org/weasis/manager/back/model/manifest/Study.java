@@ -7,12 +7,14 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import org.weasis.manager.back.util.DateTimeUtil;
 
 public class Study implements Serializable {
 
@@ -96,6 +98,10 @@ public class Study implements Serializable {
 
 	public LocalDate getStudyDate() {
 		return studyDate;
+	}
+
+	public LocalDateTime getStudyDateTime() {
+		return DateTimeUtil.toLocalDateTime(studyDate, studyTime);
 	}
 
 	public void setStudyDate(LocalDate studyDate) {

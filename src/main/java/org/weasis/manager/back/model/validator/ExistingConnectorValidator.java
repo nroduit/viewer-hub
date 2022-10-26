@@ -24,26 +24,23 @@ import org.weasis.manager.back.config.tenant.ConnectorConfigurationProperties;
 import org.weasis.manager.back.model.SearchCriteria;
 
 /**
- * ExistingConnectorValidator: used to check that archives correspond to existing connector ids
+ * ExistingConnectorValidator: used to check that archives correspond to existing
+ * connector ids
  */
 @Component
-public class ExistingConnectorValidator
-		implements ConstraintValidator<ExistingConnector, SearchCriteria> {
+public class ExistingConnectorValidator implements ConstraintValidator<ExistingConnector, SearchCriteria> {
 
 	private final ConnectorConfigurationProperties connectorConfigurationProperties;
 
 	@Autowired
-	public ExistingConnectorValidator(
-			ConnectorConfigurationProperties connectorConfigurationProperties) {
+	public ExistingConnectorValidator(ConnectorConfigurationProperties connectorConfigurationProperties) {
 		this.connectorConfigurationProperties = connectorConfigurationProperties;
 	}
 
 	@Override
-	public boolean isValid(SearchCriteria searchCriteria,
-			ConstraintValidatorContext constraintValidatorContext) {
+	public boolean isValid(SearchCriteria searchCriteria, ConstraintValidatorContext constraintValidatorContext) {
 		return searchCriteria.getArchive() == null || searchCriteria.getArchive().isEmpty()
-				|| searchCriteria.getArchive().stream()
-				.allMatch(connectorConfigurationProperties::containsConnectorId);
+				|| searchCriteria.getArchive().stream().allMatch(connectorConfigurationProperties::containsConnectorId);
 	}
 
 }

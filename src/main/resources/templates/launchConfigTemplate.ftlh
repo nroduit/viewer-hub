@@ -33,7 +33,8 @@
 		<#if !(cdbExt?has_content) || assignFromTemplate??  >
 <#--			<#assign cdbExt = r'${svr}/weasis-ext${ver!}'>-->
 <#--			TODO: to set back when weasis version will be implemented  -->
-			<#assign cdbExt = r'http://weasis-dev.hcuge.ch/weasis-ext${ver!}'>
+<#--			<#assign cdbExt = r'http://weasis-dev.hcuge.ch/weasis-ext${ver!}'>-->
+					<#assign cdbExt = r'${svr}/weasis-package/4.0.2-HUG'>
 		</#if>
 
 		<#if !(cfgExt?has_content) || assignFromTemplate??  >

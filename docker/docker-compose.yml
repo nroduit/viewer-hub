@@ -14,14 +14,15 @@ services:
   weasis-manager-cache:
     image: redis:latest
     ports:
-      - "6379"
+      - "6379:6379"
 
 
-  weasis-manager-db-to-delete-2:
-    image: repo-docker.hcuge.ch:9082/postgres:13.4-alpine
-    environment:
-      POSTGRES_DB: weasis
-      POSTGRES_USER: weasis
-      POSTGRES_PASSWORD: weasis
-    ports:
-      - "45103:5432"
+#  weasis-manager-db-to-delete-2:
+#    image: repo-docker.hcuge.ch:9082/postgres:13.4-alpine
+#    environment:
+#      POSTGRES_DB: weasis
+#      POSTGRES_USER: weasis
+#      POSTGRES_PASSWORD: weasis
+#    ports:
+#      - "45103:5432"
+
