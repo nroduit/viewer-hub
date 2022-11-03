@@ -63,4 +63,12 @@ public class ExceptionControllerAdvice {
 		return ResponseEntity.internalServerError().build();
 	}
 
+	@ExceptionHandler({ WeasisException.class })
+	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
+	public ResponseEntity<String> weasisIssue(Throwable ex) {
+		String message = ex.getMessage();
+		log.error("Weasis issue:{}", message);
+		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(message);
+	}
+
 }

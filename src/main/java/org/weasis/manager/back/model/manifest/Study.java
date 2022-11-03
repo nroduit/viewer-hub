@@ -1,6 +1,7 @@
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
@@ -100,10 +101,6 @@ public class Study implements Serializable {
 		return studyDate;
 	}
 
-	public LocalDateTime getStudyDateTime() {
-		return DateTimeUtil.toLocalDateTime(studyDate, studyTime);
-	}
-
 	public void setStudyDate(LocalDate studyDate) {
 		this.studyDate = studyDate;
 	}
@@ -114,6 +111,11 @@ public class Study implements Serializable {
 
 	public void setStudyTime(LocalTime studyTime) {
 		this.studyTime = studyTime;
+	}
+
+	@JsonIgnore
+	public LocalDateTime getStudyDateTime() {
+		return DateTimeUtil.toLocalDateTime(studyDate, studyTime);
 	}
 
 	public String getAccessionNumber() {

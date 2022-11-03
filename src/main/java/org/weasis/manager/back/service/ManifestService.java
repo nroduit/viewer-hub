@@ -18,5 +18,4 @@ public interface ManifestService {
 	 */
 	Manifest retrieveManifest(String key);
 
-
 }

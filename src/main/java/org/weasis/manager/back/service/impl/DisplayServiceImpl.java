@@ -10,6 +10,7 @@ import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.DisplayService;
 import org.weasis.manager.back.service.ManifestService;
+import org.weasis.manager.back.util.StringUtil;
 
 @Service
 @Slf4j
@@ -20,6 +21,7 @@ public class DisplayServiceImpl implements DisplayService {
 
 	// Services
 	private final CacheService cacheService;
+
 	private final ManifestService manifestService;
 
 	@Value("${weasis-manager.server.url}")
@@ -34,10 +36,10 @@ public class DisplayServiceImpl implements DisplayService {
 	@Override
 	public String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria) {
 		// Hash parameters to build the key
-		String key = cacheService.constructKeyDependingOnSearchParameters(searchCriteria);
+		String key = cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
 
 		// Check if key exists in the redis cache
-		if (cacheService.get(key) == null) {
+		if (cacheService.getManifest(key) == null) {
 			// If not existing build the manifest asynchronously
 			manifestService.buildManifest(key, searchCriteria);
 		}
@@ -55,38 +57,39 @@ public class DisplayServiceImpl implements DisplayService {
 	private String buildWeasisLaunchUrl(String key, SearchCriteria searchCriteria) {
 
 		// TODO: mettre les autres parametres ?..cf pacs connector invokeWeasis
-		// TODO: version
 		// TODO: gzip
-		// TODO: cdb et cdb-ext ? encore utile ? => géré par la futur implementation de la version à faire ?
+		// TODO: cdb et cdb-ext ? encore utile ? => géré par la futur implementation de la
+		// version à faire ?
 		// TODO: authorization ?
 
 		// Retrieve weasis dicom get command: $dicom:get
 		String dicomGetManifestCommand = retrieveDicomGetManifestCommand(key);
 
-		// Retrieve weasis argument commands if existing: {{argumentCommand}} {{argumentCommand}}..
+		// Retrieve weasis argument commands if existing: {{argumentCommand}}
+		// {{argumentCommand}}..
 		String argumentCommands = retrieveArgumentCommands(searchCriteria);
 
 		// Retrieve weasis config command: $weasis:config
 		String weasisConfigCommand = retrieveWeasisConfigCommand(searchCriteria);
 
 		// Build launch url which will depend on argument command existence
-		String launchUrl = argumentCommands == null ?
-				LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(dicomGetManifestCommand, weasisConfigCommand)
+		String launchUrl = argumentCommands == null
+				? LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(dicomGetManifestCommand, weasisConfigCommand)
 				: LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(argumentCommands, weasisConfigCommand);
 
-		log.info("Launch Url:" +launchUrl);
+		log.info("Launch Url:" + launchUrl);
 		return launchUrl;
 	}
 
 	/**
-	 * Retrieve arguments commands if existing: {{arg}} {{arg}}...
-	 * Used for example for launching dicomizer: weasis://$acquire:patient + ext-cfg=dicomizer
+	 * Retrieve arguments commands if existing: {{arg}} {{arg}}... Used for example for
+	 * launching dicomizer: weasis://$acquire:patient + ext-cfg=dicomizer
 	 * @param searchCriteria Search criteria
 	 * @return weasis argument commands
 	 */
 	private String retrieveArgumentCommands(SearchCriteria searchCriteria) {
 		return searchCriteria.getArg() != null && !searchCriteria.getArg().isEmpty()
-				? String.join(" ", searchCriteria.getArg()) : null;
+				? String.join(StringUtil.SPACE, searchCriteria.getArg()) : null;
 	}
 
 	/**
@@ -156,7 +159,9 @@ public class DisplayServiceImpl implements DisplayService {
 // dicom:get -w "http://localhost:8081/manifest?id=-425475461" $weasis:config
 // wcfg="http://localhost:8081/weasisconfig/ws/launchConfig?pro=weasis.pref.url+http://localhost:8081/weasisconfig/ws/preferences"
 
-// http://pacsconnector-dev.hcuge.ch/pacsconnector/weasis?user=jdcs&host=pc-13850.huge.ad.hcuge.ch&ext-cfg=dicomizer&arg=$acquire:patient -s H4sIAAAAAAAAAIWRb2vCMBCHv4r0vSatrqZwRhzdH8emg-pbIaY3G2gTl6TDffu1YisTxvLu7nn4JbmD-akqB19onTJ6FoQjGgxQS5MrfZgF283jkAVzDl4cHId34RVqv0x5MqX0bkIpkGuvwytRIU_ral9ibizuFuW-dr14pp16r6wvUuGRhwmLaUTHvXdFnZzhib_1vK1gfUQrvLHucqcs0GncvRgtfCE0kN8CLKRE1_501TwPLaftiSaMTeMQyC2FpXM12vXHDcjws25m1OS9GinKNtodhcQH7ZX_biYRx2wcxQmQPziQf5MzX-et-rx9GvZxXRPIeR8_br-Sm7wBAAA=
+// http://pacsconnector-dev.hcuge.ch/pacsconnector/weasis?user=jdcs&host=pc-13850.huge.ad.hcuge.ch&ext-cfg=dicomizer&arg=$acquire:patient
+// -s
+// H4sIAAAAAAAAAIWRb2vCMBCHv4r0vSatrqZwRhzdH8emg-pbIaY3G2gTl6TDffu1YisTxvLu7nn4JbmD-akqB19onTJ6FoQjGgxQS5MrfZgF283jkAVzDl4cHId34RVqv0x5MqX0bkIpkGuvwytRIU_ral9ibizuFuW-dr14pp16r6wvUuGRhwmLaUTHvXdFnZzhib_1vK1gfUQrvLHucqcs0GncvRgtfCE0kN8CLKRE1_501TwPLaftiSaMTeMQyC2FpXM12vXHDcjws25m1OS9GinKNtodhcQH7ZX_biYRx2wcxQmQPziQf5MzX-et-rx9GvZxXRPIeR8_br-Sm7wBAAA=
 
 // weasis://$acquire:patient -s
 // H4sIAAAAAAAAAIWRb2vCMBCHv4r0vSatrqZwRhzdH8emg-pbIaY3G2gTl6TDffu1YisTxvLu7nn4JbmD-akqB19onTJ6FoQjGgxQS5MrfZgF283jkAVzDl4cHId34RVqv0x5MqX0bkIpkGuvwytRIU_ral9ibizuFuW-dr14pp16r6wvUuGRhwmLaUTHvXdFnZzhib_1vK1gfUQrvLHucqcs0GncvRgtfCE0kN8CLKRE1_501TwPLaftiSaMTeMQyC2FpXM12vXHDcjws25m1OS9GinKNtodhcQH7ZX_biYRx2wcxQmQPziQf5MzX-et-rx9GvZxXRPIeR8_br-Sm7wBAAA=

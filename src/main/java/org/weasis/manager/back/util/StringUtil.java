@@ -8,6 +8,16 @@ public class StringUtil {
 
 	public static final String COMMA = ",";
 
+	public static final String SPACE = " ";
+
+	public static final String HYPHEN = "-";
+
+	public static final String DOT = ".";
+
+	public static final String SLASH = "/";
+
+	public static final String LEFT_PARENTHESIS = "(";
+
 	private StringUtil() {
 	}
 

@@ -41,14 +41,15 @@ public class DisplayController {
 	 * Launch Weasis depending on IHE search criteria
 	 * @param weasisIHESearchCriteria Weasis IHE Search Criteria
 	 * @param extCfg Ext config
-	 * @return Launch weasis with the weasis command thanks to the weasis launch url. Build also the
-	 * manifest corresponding to the search criteria if not present in the cache.
+	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * Build also the manifest corresponding to the search criteria if not present in the
+	 * cache.
 	 */
 	@GetMapping(value = "/IHEInvokeImageDisplay")
-	public RedirectView launchWeasisWithIHEParameters(
-			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
+	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
-		// TODO: workaround=> currently not working if in the search criteria model : due to hyphen
+		// TODO: workaround=> currently not working if in the search criteria model : due
+		// to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
 		weasisIHESearchCriteria.setExtCfg(extCfg);
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
 	}
@@ -57,13 +58,15 @@ public class DisplayController {
 	 * Launch Weasis depending on search criteria
 	 * @param weasisSearchCriteria Weasis Search Criteria
 	 * @param extCfg Ext config
-	 * @return Launch weasis with the weasis command thanks to the weasis launch url. Build also the
-	 * manifest corresponding to the search criteria if not present in the cache.
+	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * Build also the manifest corresponding to the search criteria if not present in the
+	 * cache.
 	 */
 	@GetMapping(value = "/weasis")
 	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
-		// TODO: workaround=> currently not working if in the search criteria model : due to hyphen
+		// TODO: workaround=> currently not working if in the search criteria model : due
+		// to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
 		weasisSearchCriteria.setExtCfg(extCfg);
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
 	}

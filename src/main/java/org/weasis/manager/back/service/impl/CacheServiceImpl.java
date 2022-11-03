@@ -9,6 +9,7 @@ import org.springframework.cache.Cache.ValueWrapper;
 import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.constant.CacheName;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
@@ -18,63 +19,109 @@ public class CacheServiceImpl implements CacheService {
 
 	private static final String KEY_SEPARATOR = "::";
 
-	private static final String CACHE_NAME = "weasis.manifest";
+	private final Cache manifestCache;
 
-	private final Cache cache;
+	private final Cache packageVersionCache;
 
-	private final RedisTemplate<String, Manifest> redisTemplate;
+	private final RedisTemplate<String, Manifest> manifestRedisTemplate;
+
+	private final RedisTemplate<String, String> packageVersionRedisTemplate;
 
 	private final RedisCacheManager redisCacheManager;
 
-	private final String prefixKeySearchCache;
+	private final String prefixKeySearchManifestCache;
 
-	private final String patternSearchAllKeysCache;
+	private final String prefixKeySearchPackageVersionCache;
+
+	private final String patternSearchAllKeysManifestCache;
+
+	private final String patternSearchAllKeysPackageVersionCache;
 
 	@Autowired
-	public CacheServiceImpl(RedisCacheManager redisCacheManager, RedisTemplate<String, Manifest> redisTemplate) {
+	public CacheServiceImpl(RedisCacheManager redisCacheManager, RedisTemplate<String, Manifest> manifestRedisTemplate,
+			RedisTemplate<String, String> packageVersionRedisTemplate) {
 		this.redisCacheManager = redisCacheManager;
-		this.cache = redisCacheManager.getCache("weasis.manifest");
-		this.redisTemplate = redisTemplate;
-		this.prefixKeySearchCache = "%s%s".formatted(CACHE_NAME, KEY_SEPARATOR);
-		this.patternSearchAllKeysCache = "%s*".formatted(prefixKeySearchCache);
+		this.manifestCache = redisCacheManager.getCache(CacheName.MANIFEST);
+		this.packageVersionCache = redisCacheManager.getCache(CacheName.PACKAGE_VERSION);
+		this.manifestRedisTemplate = manifestRedisTemplate;
+		this.packageVersionRedisTemplate = packageVersionRedisTemplate;
+		this.prefixKeySearchManifestCache = "%s%s".formatted(CacheName.MANIFEST, KEY_SEPARATOR);
+		this.prefixKeySearchPackageVersionCache = "%s%s".formatted(CacheName.PACKAGE_VERSION, KEY_SEPARATOR);
+		this.patternSearchAllKeysManifestCache = "%s*".formatted(prefixKeySearchManifestCache);
+		this.patternSearchAllKeysPackageVersionCache = "%s*".formatted(prefixKeySearchPackageVersionCache);
 	}
 
 	@Override
-	public String constructKeyDependingOnSearchParameters(SearchCriteria searchCriteria) {
+	public String constructManifestKeyDependingOnSearchParameters(SearchCriteria searchCriteria) {
 		return String.valueOf(searchCriteria.hashCode());
 	}
 
 	@Override
-	public Manifest put(String key, Manifest manifest) {
-		ValueWrapper valueFromCache = cache.putIfAbsent(key, manifest);
+	public Manifest putManifest(String key, Manifest manifest) {
+		ValueWrapper valueFromCache = manifestCache.putIfAbsent(key, manifest);
 		return valueFromCache != null ? (Manifest) valueFromCache.get() : null;
 	}
 
 	@Override
-	public Manifest get(String key) {
-		ValueWrapper valueFromCache = cache.get(key);
+	public Manifest getManifest(String key) {
+		ValueWrapper valueFromCache = manifestCache.get(key);
 		return valueFromCache != null ? (Manifest) valueFromCache.get() : null;
 	}
 
 	@Override
-	public void remove(String key) {
-		cache.evictIfPresent(key);
+	public void removeManifest(String key) {
+		manifestCache.evictIfPresent(key);
 	}
 
 	@Override
-	public Collection<Manifest> getAll() {
-		return Objects.requireNonNull(redisTemplate.keys(patternSearchAllKeysCache)).stream().filter(Objects::nonNull)
-				.filter(c -> c.length() > prefixKeySearchCache.length()).map(k -> {
-					ValueWrapper keyValue = cache.get(k.substring(prefixKeySearchCache.length()));
+	public Collection<Manifest> getAllManifest() {
+		return Objects.requireNonNull(manifestRedisTemplate.keys(patternSearchAllKeysManifestCache)).stream()
+				.filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchManifestCache.length()).map(k -> {
+					ValueWrapper keyValue = manifestCache.get(k.substring(prefixKeySearchManifestCache.length()));
 					return keyValue != null ? (Manifest) keyValue.get() : null;
 				}).collect(Collectors.toList());
 	}
 
 	@Override
-	public void removeAll() {
-		Objects.requireNonNull(redisTemplate.keys(patternSearchAllKeysCache)).stream().filter(Objects::nonNull)
-				.filter(c -> c.length() > prefixKeySearchCache.length())
-				.forEach(k -> remove(k.substring(prefixKeySearchCache.length())));
+	public void removeAllManifest() {
+		Objects.requireNonNull(manifestRedisTemplate.keys(patternSearchAllKeysManifestCache)).stream()
+				.filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchManifestCache.length())
+				.forEach(k -> removeManifest(k.substring(prefixKeySearchManifestCache.length())));
+	}
+
+	@Override
+	public String putPackageVersion(String versionRequested, String versionToUse) {
+		ValueWrapper valueFromCache = packageVersionCache.putIfAbsent(versionRequested, versionToUse);
+		return valueFromCache != null ? (String) valueFromCache.get() : null;
+	}
+
+	@Override
+	public String getPackageVersion(String versionRequested) {
+		ValueWrapper valueFromCache = packageVersionCache.get(versionRequested);
+		return valueFromCache != null ? (String) valueFromCache.get() : null;
+	}
+
+	@Override
+	public void removePackageVersion(String versionRequested) {
+		packageVersionCache.evictIfPresent(versionRequested);
+	}
+
+	@Override
+	public Collection<String> getAllPackageVersion() {
+		return Objects.requireNonNull(packageVersionRedisTemplate.keys(patternSearchAllKeysPackageVersionCache))
+				.stream().filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchPackageVersionCache.length())
+				.map(k -> {
+					ValueWrapper keyValue = packageVersionCache
+							.get(k.substring(prefixKeySearchPackageVersionCache.length()));
+					return keyValue != null ? (String) keyValue.get() : null;
+				}).collect(Collectors.toList());
+	}
+
+	@Override
+	public void removeAllPackageVersion() {
+		Objects.requireNonNull(packageVersionRedisTemplate.keys(patternSearchAllKeysPackageVersionCache)).stream()
+				.filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchPackageVersionCache.length())
+				.forEach(k -> removePackageVersion(k.substring(prefixKeySearchPackageVersionCache.length())));
 	}
 
 }

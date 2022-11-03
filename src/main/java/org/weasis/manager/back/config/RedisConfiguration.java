@@ -21,14 +21,14 @@ import org.springframework.data.redis.connection.RedisConnectionFactory;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.serializer.Jackson2JsonRedisSerializer;
 import org.springframework.data.redis.serializer.StringRedisSerializer;
+import org.weasis.manager.back.constant.CacheName;
 import org.weasis.manager.back.model.manifest.Manifest;
 
 @Configuration
 public class RedisConfiguration {
 
-	@Bean(name = "redisTemplate")
-	public RedisTemplate<String, Manifest> redisTemplate(RedisConnectionFactory connectionFactory) {
-
+	@Bean(name = "manifestRedisTemplate")
+	public RedisTemplate<String, Manifest> manifestRedisTemplate(RedisConnectionFactory connectionFactory) {
 		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
 				.registerModule(new JavaTimeModule());
 
@@ -43,10 +43,22 @@ public class RedisConfiguration {
 		return template;
 	}
 
+	@Bean(name = "packageVersionRedisTemplate")
+	public RedisTemplate<String, String> packageVersionRedisTemplate(RedisConnectionFactory connectionFactory) {
+		RedisTemplate<String, String> template = new RedisTemplate<>();
+		template.setConnectionFactory(connectionFactory);
+		template.setKeySerializer(new StringRedisSerializer());
+		template.setValueSerializer(new StringRedisSerializer());
+		return template;
+	}
+
 	@Bean
 	public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
-		return (builder) -> builder.withCacheConfiguration("weasis.manifest",
-				RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(5)));
+		return (builder) -> builder
+				.withCacheConfiguration(CacheName.MANIFEST,
+						RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(5)))
+				.withCacheConfiguration(CacheName.PACKAGE_VERSION,
+						RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ZERO));
 	}
 
 }

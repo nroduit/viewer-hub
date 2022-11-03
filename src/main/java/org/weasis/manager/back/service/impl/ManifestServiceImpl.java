@@ -23,6 +23,7 @@ public class ManifestServiceImpl implements ManifestService {
 
 	// Services
 	private final CacheService cacheService;
+
 	private final ConnectorQueryService connectorQueryService;
 
 	/**
@@ -45,12 +46,12 @@ public class ManifestServiceImpl implements ManifestService {
 				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria);
 
 		// Set the manifest in the cache
-		cacheService.put(key, manifest);
+		cacheService.putManifest(key, manifest);
 	}
 
 	@Override
 	public Manifest retrieveManifest(String key) {
-		return cacheService.get(key);
+		return cacheService.getManifest(key);
 	}
 
 	/**
