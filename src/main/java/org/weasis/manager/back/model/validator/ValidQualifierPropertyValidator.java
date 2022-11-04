@@ -19,17 +19,18 @@ package org.weasis.manager.back.model.validator;
 import java.util.Objects;
 import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
-import org.weasis.manager.back.config.property.WeasisPackageDefaultConfigurationProperty;
+import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurationProperties;
 import org.weasis.manager.back.util.StringUtil;
 
 /**
  * ValidQualifierPropertyValidator: used to check valid qualifier in properties
  */
 public class ValidQualifierPropertyValidator
-		implements ConstraintValidator<ValidQualifierProperty, WeasisPackageDefaultConfigurationProperty> {
+		implements ConstraintValidator<ValidQualifierProperty, WeasisPackageDefaultConfigurationProperties> {
 
 	@Override
-	public boolean isValid(WeasisPackageDefaultConfigurationProperty weasisPackageVersionDefaultConfigurationProperty,
+	public boolean isValid(
+			WeasisPackageDefaultConfigurationProperties weasisPackageVersionDefaultConfigurationProperty,
 			ConstraintValidatorContext constraintValidatorContext) {
 		String qualifier = weasisPackageVersionDefaultConfigurationProperty.getQualifier();
 		// If not null, check that qualifier contains "-" as first character and size > 2

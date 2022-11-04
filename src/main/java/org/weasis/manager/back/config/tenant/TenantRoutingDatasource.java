@@ -9,6 +9,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.datasource.lookup.AbstractRoutingDataSource;
 import org.springframework.stereotype.Component;
+import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 

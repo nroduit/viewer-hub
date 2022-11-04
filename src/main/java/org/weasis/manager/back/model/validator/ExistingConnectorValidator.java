@@ -20,7 +20,7 @@ import javax.validation.ConstraintValidator;
 import javax.validation.ConstraintValidatorContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
-import org.weasis.manager.back.config.tenant.ConnectorConfigurationProperties;
+import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.model.SearchCriteria;
 
 /**
@@ -33,7 +33,8 @@ public class ExistingConnectorValidator implements ConstraintValidator<ExistingC
 	private final ConnectorConfigurationProperties connectorConfigurationProperties;
 
 	@Autowired
-	public ExistingConnectorValidator(ConnectorConfigurationProperties connectorConfigurationProperties) {
+	public ExistingConnectorValidator(
+			ConnectorConfigurationProperties connectorConfigurationProperties) {
 		this.connectorConfigurationProperties = connectorConfigurationProperties;
 	}
 

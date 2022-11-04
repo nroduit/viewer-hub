@@ -34,6 +34,7 @@ import org.weasis.manager.back.model.weasis.WeasisMessage;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.InetUtil;
+import org.weasis.manager.back.util.JsonUtil;
 import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
 import org.weasis.manager.back.util.PackageUtil;
@@ -201,8 +202,8 @@ public class LaunchConfigController {
 			launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionToUse);
 		}
 		else {
-			throw new WeasisException(new WeasisMessage("Package version",
-					"Version not installed on server", WeasisLevelMessageType.WARN).serialize());
+			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
+					"Version not installed on server", WeasisLevelMessageType.WARN)));
 		}
 	}
 

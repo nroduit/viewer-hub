@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.weasis.manager.back.config.tenant.ConnectorConfigurationProperties;
+import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.SearchCriteria;

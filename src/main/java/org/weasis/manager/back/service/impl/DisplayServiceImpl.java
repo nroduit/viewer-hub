@@ -58,8 +58,7 @@ public class DisplayServiceImpl implements DisplayService {
 
 		// TODO: mettre les autres parametres ?..cf pacs connector invokeWeasis
 		// TODO: gzip
-		// TODO: cdb et cdb-ext ? encore utile ? => géré par la futur implementation de la
-		// version à faire ?
+		// TODO: cdb et cdb-ext ? encore utile ? => géré par la futur implementation de la version à faire ?
 		// TODO: authorization ?
 
 		// Retrieve weasis dicom get command: $dicom:get

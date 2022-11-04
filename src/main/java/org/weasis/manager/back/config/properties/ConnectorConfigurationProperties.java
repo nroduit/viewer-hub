@@ -1,4 +1,4 @@
-package org.weasis.manager.back.config.tenant;
+package org.weasis.manager.back.config.properties;
 
 import java.util.LinkedHashMap;
 import javax.validation.Valid;

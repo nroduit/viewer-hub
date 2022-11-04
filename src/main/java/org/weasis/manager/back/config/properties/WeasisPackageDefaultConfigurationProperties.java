@@ -1,4 +1,4 @@
-package org.weasis.manager.back.config.property;
+package org.weasis.manager.back.config.properties;
 
 import javax.validation.constraints.NotBlank;
 import javax.validation.constraints.Pattern;
@@ -9,7 +9,7 @@ import org.weasis.manager.back.model.validator.ValidQualifierProperty;
 @Validated
 @ConfigurationProperties(prefix = "weasis.package.version.default")
 @ValidQualifierProperty
-public class WeasisPackageDefaultConfigurationProperty {
+public class WeasisPackageDefaultConfigurationProperties {
 
 	@NotBlank
 	// example: xx.xx.xx

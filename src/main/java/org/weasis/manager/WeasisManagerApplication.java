@@ -7,14 +7,15 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.cache.annotation.EnableCaching;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
-import org.weasis.manager.back.config.property.WeasisPackageDefaultConfigurationProperty;
-import org.weasis.manager.back.config.tenant.ConnectorConfigurationProperties;
+import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
+import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
+import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurationProperties;
 
 @SpringBootApplication
 @EnableVaadin(value = "org.weasis.manager")
 @EnableAsync
 @EnableConfigurationProperties({ ConnectorConfigurationProperties.class,
-		WeasisPackageDefaultConfigurationProperty.class })
+		WeasisPackageDefaultConfigurationProperties.class, SearchCriteriaConfigurationProperties.class })
 @EnableCaching
 @EnableScheduling
 public class WeasisManagerApplication {

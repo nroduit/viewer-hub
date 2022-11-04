@@ -1,7 +1,5 @@
 package org.weasis.manager.back.model.weasis;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import lombok.extern.slf4j.Slf4j;
 import org.weasis.manager.back.enums.WeasisLevelMessageType;
 
@@ -42,13 +40,4 @@ public class WeasisMessage {
     this.level = level;
   }
 
-  public String serialize(){
-    String messageSerialized = null;
-    try {
-      messageSerialized = new ObjectMapper().writeValueAsString(this);
-    } catch (JsonProcessingException e) {
-      log.error("Issue when serializing WeasisMessage");
-    }
-    return messageSerialized;
-  }
 }

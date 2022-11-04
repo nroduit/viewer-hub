@@ -5,7 +5,9 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
 import org.weasis.manager.back.enums.IHERequestType;
+import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -21,6 +23,9 @@ import org.weasis.manager.back.service.ManifestService;
 @Slf4j
 public class ManifestServiceImpl implements ManifestService {
 
+	// Properties
+	final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties;
+
 	// Services
 	private final CacheService cacheService;
 
@@ -32,9 +37,11 @@ public class ManifestServiceImpl implements ManifestService {
 	 * @param connectorQueryService Connector query service
 	 */
 	@Autowired
-	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService) {
+	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService,
+			final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties) {
 		this.cacheService = cacheService;
 		this.connectorQueryService = connectorQueryService;
+		this.searchCriteriaConfigurationProperties = searchCriteriaConfigurationProperties;
 	}
 
 	@Override
@@ -63,33 +70,37 @@ public class ManifestServiceImpl implements ManifestService {
 		log.debug("Building manifest without IHE search criteria");
 		Manifest manifest = new Manifest();
 
-		// TODO: isRequestIDAllowed...
+		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
-		// TODO: addGeneralViewerMessage...
 
 		// Sop Instance Uid
-		if (!searchCriteria.getObjectUID().isEmpty()) {
+		if (!searchCriteria.getObjectUID().isEmpty()
+				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
 			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
 					searchCriteria.getArchive());
 		}
 		// Series Instance Uid
-		if (!searchCriteria.getSeriesUID().isEmpty()) {
+		if (!searchCriteria.getSeriesUID().isEmpty()
+				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.SERIE_INSTANCE_UID)) {
 			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
 					searchCriteria.getArchive());
 		}
 		// Accession Number
-		if (!searchCriteria.getAccessionNumber().isEmpty()) {
+		if (!searchCriteria.getAccessionNumber().isEmpty()
+				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
 			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 					searchCriteria.getArchive());
 		}
 		// Study Uid
-		if (!searchCriteria.getStudyUID().isEmpty()) {
+		if (!searchCriteria.getStudyUID().isEmpty()
+				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
 			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 					searchCriteria.getArchive());
 		}
 		// Patient Id
-		if (!searchCriteria.getPatientID().isEmpty()) {
+		if (!searchCriteria.getPatientID().isEmpty()
+				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
 			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
 		}
 
@@ -107,26 +118,28 @@ public class ManifestServiceImpl implements ManifestService {
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria) {
 		log.debug("Building manifest with IHE search criteria");
 
-		// TODO: isRequestIDAllowed...
+		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
-		// TODO: addGeneralViewerMessage...
 
 		Manifest manifest = new Manifest();
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
-			if (!searchCriteria.getAccessionNumber().isEmpty()) {
+			if (!searchCriteria.getAccessionNumber().isEmpty()
+					&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
 				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 						searchCriteria.getArchive());
 			}
-			else if (!searchCriteria.getStudyUID().isEmpty()) {
+			else if (!searchCriteria.getStudyUID().isEmpty()
+					&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
 				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 						searchCriteria.getArchive());
 			}
 		}
 		// Patient level
-		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
+		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT
+				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
 			connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
 		}
 
