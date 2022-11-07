@@ -4,13 +4,10 @@
   xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <!--  TODO: for open source version: remove pom parent and  declare explicit dependencies/repositories -->
-  <!-- + jacoco like karnak for open source version + docker-compose -->
   <!-- Pom Parent -->
   <parent>
     <groupId>ch.hcuge.springcloud</groupId>
     <artifactId>spring-cloud-ms-dependencies</artifactId>
-<!--    <version>2.6.6-2021.0.1-1.0</version>-->
     <version>2.6.8-2021.0.3-1.0-SNAPSHOT</version>
     <relativePath/> <!-- lookup parent from repository -->
   </parent>
@@ -19,7 +16,7 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-  <version>0.0.22</version>
+  <version>0.0.23-SNAPSHOT</version>
   <description>Weasis Manager</description>
 
   <!-- Properties -->
@@ -28,12 +25,16 @@
     <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
     <enforcer.maven-version>[3.3.0,)</enforcer.maven-version>
     <liquibase.version>4.12.0</liquibase.version>
-<!--    <jackson.version>2.13.3</jackson.version>-->
     <jackson.version>2.14.0-rc2</jackson.version>
     <h2.version>2.1.214</h2.version>
     <vaadin.version>23.1.0</vaadin.version>
     <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
     <maven.artifact.version>3.8.6</maven.artifact.version>
+    <!-- Needed for deployment HUG -->
+    <spring-boot.build-image.imageName></spring-boot.build-image.imageName>
+    <docker-registry-username></docker-registry-username>
+    <docker-registry-password></docker-registry-password>
+    <docker-registry></docker-registry>
   </properties>
 
   <dependencyManagement>
@@ -283,6 +284,22 @@
   <build>
     <defaultGoal>spring-boot:run</defaultGoal>
     <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <image>
+            <name>${spring-boot.build-image.imageName}</name>
+          </image>
+          <docker>
+            <publishRegistry>
+              <username>${docker-registry-username}</username>
+              <password>${docker-registry-password}</password>
+              <url>${docker-registry}</url>
+            </publishRegistry>
+          </docker>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
