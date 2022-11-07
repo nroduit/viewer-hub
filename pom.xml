@@ -31,6 +31,10 @@
     <jackson.version>2.13.3</jackson.version>
     <h2.version>2.1.214</h2.version>
     <vaadin.version>23.1.0</vaadin.version>
+    <spring-boot.build-image.imageName></spring-boot.build-image.imageName>
+    <docker-registry-username></docker-registry-username>
+    <docker-registry-password></docker-registry-password>
+    <docker-registry></docker-registry>
   </properties>
 
   <dependencyManagement>
@@ -223,6 +227,22 @@
   <build>
     <defaultGoal>spring-boot:run</defaultGoal>
     <plugins>
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <configuration>
+          <image>
+            <name>${spring-boot.build-image.imageName}</name>
+          </image>
+          <docker>
+            <publishRegistry>
+              <username>${docker-registry-username}</username>
+              <password>${docker-registry-password}</password>
+              <url>${docker-registry}</url>
+            </publishRegistry>
+          </docker>
+        </configuration>
+      </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-enforcer-plugin</artifactId>
