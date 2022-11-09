@@ -23,9 +23,6 @@ public class ConnectorConfigurationProperties {
 		// Populate id for Connector property
 		config.forEach((key, connectorProperty) -> connectorProperty.setId(key));
 		this.config = config;
-		// TODO to delete
-		// this.config.get("vna").getDicomConnector().setAet("DEV-ARC-DS3");
-		// this.config.get("vna").getDicomConnector().setHost("vmld-00047.hcuge.ch");
 	}
 
 	/**

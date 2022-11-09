@@ -122,7 +122,6 @@ public class PackageServiceImpl implements PackageService {
 	 * @return mapping between the different versions requested and the available package
 	 * installed in weasis-manager depending on minimal versions of releases
 	 */
-	// TODO to test !!!!
 	private Map<String, String> determineAvailablePackageVersionMapping(
 			Set<String> availableWeasisManagerPackageVersions, List<MinimalReleaseVersion> minimalReleaseVersions) {
 

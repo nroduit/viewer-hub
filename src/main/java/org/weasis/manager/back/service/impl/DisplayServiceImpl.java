@@ -58,7 +58,6 @@ public class DisplayServiceImpl implements DisplayService {
 
 		// TODO: mettre les autres parametres ?..cf pacs connector invokeWeasis
 		// TODO: gzip
-		// TODO: cdb et cdb-ext ? encore utile ? => géré par la futur implementation de la version à faire ?
 		// TODO: authorization ?
 
 		// Retrieve weasis dicom get command: $dicom:get
@@ -142,25 +141,4 @@ public class DisplayServiceImpl implements DisplayService {
 		return "$weasis:config wcfg=\"%s\"".formatted(uriBuilderLaunchConfig.toUriString());
 	}
 
-	// weasis://$dicom:get -r "http://localhost:8081/manifest?id=-425475461"
-	// $weasis:config
-	// wcfg="http://localhost:8081/weasisconfig/ws/launchConfig?pro=weasis.pref.url+http://localhost:8081/weasisconfig/ws/preferences"
-	// weasis://$dicom:get -w "http://localhost:8081/manifest?id=-425475461"
-	// $weasis:config wcfg=”http://localhost:8081/weasisconfig/ws/launchConfig?user=jdcs”
-	// weasis://$dicom:get -w "http://localhost:8081/manifest?id=-425475461"
-	// $weasis:config wcfg="http://localhost:8081/weasisconfig/ws/launchConfig"
-	// "weasis://$dicom:get -w \"%s%s?id=%s\"".formatted(weasisManagerServerUrl,
-	// EndPoint.MANIFEST_PATH, id)
-
 }
-// weasis://$dicom:get -w "http://localhost:8081/display/weasis?patientID=97005400"
-
-// dicom:get -w "http://localhost:8081/manifest?id=-425475461" $weasis:config
-// wcfg="http://localhost:8081/weasisconfig/ws/launchConfig?pro=weasis.pref.url+http://localhost:8081/weasisconfig/ws/preferences"
-
-// http://pacsconnector-dev.hcuge.ch/pacsconnector/weasis?user=jdcs&host=pc-13850.huge.ad.hcuge.ch&ext-cfg=dicomizer&arg=$acquire:patient
-// -s
-// H4sIAAAAAAAAAIWRb2vCMBCHv4r0vSatrqZwRhzdH8emg-pbIaY3G2gTl6TDffu1YisTxvLu7nn4JbmD-akqB19onTJ6FoQjGgxQS5MrfZgF283jkAVzDl4cHId34RVqv0x5MqX0bkIpkGuvwytRIU_ral9ibizuFuW-dr14pp16r6wvUuGRhwmLaUTHvXdFnZzhib_1vK1gfUQrvLHucqcs0GncvRgtfCE0kN8CLKRE1_501TwPLaftiSaMTeMQyC2FpXM12vXHDcjws25m1OS9GinKNtodhcQH7ZX_biYRx2wcxQmQPziQf5MzX-et-rx9GvZxXRPIeR8_br-Sm7wBAAA=
-
-// weasis://$acquire:patient -s
-// H4sIAAAAAAAAAIWRb2vCMBCHv4r0vSatrqZwRhzdH8emg-pbIaY3G2gTl6TDffu1YisTxvLu7nn4JbmD-akqB19onTJ6FoQjGgxQS5MrfZgF283jkAVzDl4cHId34RVqv0x5MqX0bkIpkGuvwytRIU_ral9ibizuFuW-dr14pp16r6wvUuGRhwmLaUTHvXdFnZzhib_1vK1gfUQrvLHucqcs0GncvRgtfCE0kN8CLKRE1_501TwPLaftiSaMTeMQyC2FpXM12vXHDcjws25m1OS9GinKNtodhcQH7ZX_biYRx2wcxQmQPziQf5MzX-et-rx9GvZxXRPIeR8_br-Sm7wBAAA=

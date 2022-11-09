@@ -115,7 +115,6 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	}
 
 	private Set<Patient> transformDBConnectorResultsToPatients(List<DbConnectorResult> dbConnectorResults) {
-		// TODO: mapstruct? possible?
 
 		Set<Patient> patients = new HashSet<>();
 
