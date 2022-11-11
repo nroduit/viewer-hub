@@ -1,9 +1,13 @@
 package org.weasis.manager.back.model.property;
 
-import javax.validation.Valid;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 import javax.validation.constraints.NotBlank;
+import javax.validation.constraints.Pattern;
+import org.springframework.validation.annotation.Validated;
 
-@Valid
+@Validated
 public class WadoConnectorProperty {
 
 	@NotBlank
@@ -18,6 +22,15 @@ public class WadoConnectorProperty {
 	private String transferSyntaxUid;
 
 	private Integer compressionRate;
+
+	private Boolean requireOnlySOPInstanceUID;
+
+	private String additionnalParameters;
+
+	// example: 0x11112222
+	private Set<@Pattern(regexp = "0x[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]") String> overrideDicomTags;
+
+	private Map<String, String> httpTags = new HashMap<>();
 
 	public String getUrl() {
 		return url;
@@ -59,4 +72,35 @@ public class WadoConnectorProperty {
 		this.compressionRate = compressionRate;
 	}
 
+	public Boolean getRequireOnlySOPInstanceUID() {
+		return requireOnlySOPInstanceUID;
+	}
+
+	public void setRequireOnlySOPInstanceUID(Boolean requireOnlySOPInstanceUID) {
+		this.requireOnlySOPInstanceUID = requireOnlySOPInstanceUID;
+	}
+
+	public String getAdditionnalParameters() {
+		return additionnalParameters;
+	}
+
+	public void setAdditionnalParameters(String additionnalParameters) {
+		this.additionnalParameters = additionnalParameters;
+	}
+
+	public Set<String> getOverrideDicomTags() {
+		return overrideDicomTags;
+	}
+
+	public void setOverrideDicomTags(Set<String> overrideDicomTags) {
+		this.overrideDicomTags = overrideDicomTags;
+	}
+
+	public Map<String, String> getHttpTags() {
+		return httpTags;
+	}
+
+	public void setHttpTags(Map<String, String> httpTags) {
+		this.httpTags = httpTags;
+	}
 }

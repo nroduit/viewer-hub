@@ -111,10 +111,11 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 		// Route to weasis-manager default db
 		currentTenant.clear();
 
-		return transformDBConnectorResultsToPatients(dbConnectorResults);
+		return transformDBConnectorResultsToPatients(dbConnectorResults, connector);
 	}
 
-	private Set<Patient> transformDBConnectorResultsToPatients(List<DbConnectorResult> dbConnectorResults) {
+	private Set<Patient> transformDBConnectorResultsToPatients(List<DbConnectorResult> dbConnectorResults,
+			ConnectorProperty connector) {
 
 		Set<Patient> patients = new HashSet<>();
 
@@ -135,7 +136,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 					.forEach(study -> study.setSeries(dbConnectorResults.stream()
 							.filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
 							.map(rss -> new Serie(rss.getSeriesInstanceUid(), rss.getSeriesDescription(),
-									rss.getSeriesNumber(), rss.getModality()))
+									rss.getSeriesNumber(), rss.getModality(), connector.getWado().getTransferSyntaxUid(),
+									connector.getWado().getCompressionRate()))
 							.collect(Collectors.toSet()))));
 
 			// Instance

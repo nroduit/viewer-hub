@@ -13,6 +13,7 @@ import java.util.Base64;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import java.util.stream.Collectors;
 import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.model.selection.Selections;
@@ -38,10 +39,10 @@ public class Manifest implements Serializable {
 	@JsonProperty("arcQuery")
 	private List<ArcQuery> arcQueries;
 
-	// TODO later: to validate with xml
+	// TODO later: to validate with xml and implement
 	private List<Presentation> presentations;
 
-	// TODO later: to validate with xml
+	// TODO later: to validate with xml and implement
 	private List<Selections> selections;
 
 	@JsonInclude(Include.NON_EMPTY)
@@ -150,6 +151,17 @@ public class Manifest implements Serializable {
 			arcQuery.setWebLogin(Base64.getEncoder()
 					.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
 		}
+		// Require Only SOP InstanceUID
+		arcQuery.setRequireOnlySOPInstanceUID(
+				connector.getWado().getRequireOnlySOPInstanceUID() != null && connector.getWado()
+						.getRequireOnlySOPInstanceUID());
+		// Additionnal Parameters
+		arcQuery.setAdditionnalParameters(connector.getWado().getAdditionnalParameters());
+		// Override Dicom Tags List
+		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
+		// Http Tags
+		arcQuery.setHttpTags(connector.getWado().getHttpTags().keySet().stream()
+				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k))).collect(Collectors.toSet()));
 
 		getArcQueries().add(arcQuery);
 	}

@@ -1,6 +1,8 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import java.io.Serial;
@@ -8,7 +10,11 @@ import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
+import org.springframework.validation.annotation.Validated;
+import org.weasis.manager.back.util.StringUtil;
 
+@Validated
+@JsonPropertyOrder({ "httpTags","patients" })
 public class ArcQuery implements Serializable {
 
 	@Serial
@@ -19,6 +25,7 @@ public class ArcQuery implements Serializable {
 	private Set<Patient> patients;
 
 	@JacksonXmlElementWrapper(useWrapping = false)
+	@JsonProperty("httpTag")
 	private Set<HttpTag> httpTags;
 
 	@JacksonXmlElementWrapper(useWrapping = false)
@@ -41,6 +48,10 @@ public class ArcQuery implements Serializable {
 
 	@JacksonXmlProperty(isAttribute = true, localName = "overrideDicomTagsList")
 	private String overrideDicomTagsList;
+
+	@JsonIgnore
+	private Set<String> overrideDicomTags;
+
 
 	public ArcQuery() {
 		this.patients = new HashSet<>();
@@ -88,13 +99,6 @@ public class ArcQuery implements Serializable {
 		this.additionnalParameters = additionnalParameters;
 	}
 
-	public String getOverrideDicomTagsList() {
-		return overrideDicomTagsList;
-	}
-
-	public void setOverrideDicomTagsList(String overrideDicomTagsList) {
-		this.overrideDicomTagsList = overrideDicomTagsList;
-	}
 
 	public Set<Patient> getPatients() {
 		return patients;
@@ -120,6 +124,23 @@ public class ArcQuery implements Serializable {
 		this.messages = messages;
 	}
 
+	public String getOverrideDicomTagsList() {
+		return overrideDicomTags != null && !overrideDicomTags.isEmpty() ? String.join(StringUtil.COMMA,
+				overrideDicomTags) : null;
+	}
+
+	public void setOverrideDicomTagsList(String overrideDicomTagsList) {
+		this.overrideDicomTagsList = overrideDicomTagsList;
+	}
+
+	public Set<String> getOverrideDicomTags() {
+		return overrideDicomTags;
+	}
+
+	public void setOverrideDicomTags(Set<String> overrideDicomTags) {
+		this.overrideDicomTags = overrideDicomTags;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -130,17 +151,18 @@ public class ArcQuery implements Serializable {
 		}
 		ArcQuery arcQuery = (ArcQuery) o;
 		return requireOnlySOPInstanceUID == arcQuery.requireOnlySOPInstanceUID
-				&& Objects.equals(patients, arcQuery.patients) && Objects.equals(httpTags, arcQuery.httpTags)
-				&& Objects.equals(messages, arcQuery.messages) && Objects.equals(arcId, arcQuery.arcId)
-				&& Objects.equals(baseUrl, arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
+				&& Objects.equals(patients, arcQuery.patients) && Objects.equals(httpTags,
+				arcQuery.httpTags) && Objects.equals(messages, arcQuery.messages)
+				&& Objects.equals(arcId, arcQuery.arcId) && Objects.equals(baseUrl,
+				arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
 				&& Objects.equals(additionnalParameters, arcQuery.additionnalParameters)
 				&& Objects.equals(overrideDicomTagsList, arcQuery.overrideDicomTagsList);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(patients, httpTags, messages, arcId, baseUrl, webLogin, requireOnlySOPInstanceUID,
-				additionnalParameters, overrideDicomTagsList);
+		return Objects.hash(patients, httpTags, messages, arcId, baseUrl, webLogin,
+				requireOnlySOPInstanceUID, additionnalParameters, overrideDicomTagsList);
 	}
 
 	public boolean containsPatient(String patientId) {

@@ -104,8 +104,6 @@ public class ManifestServiceImpl implements ManifestService {
 			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
 		}
 
-		// TODO: populate other values in manifest...
-
 		// manifest built
 		return manifest;
 	}
@@ -142,8 +140,6 @@ public class ManifestServiceImpl implements ManifestService {
 				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
 			connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
 		}
-
-		// TODO: populate other values in manifest...
 
 		// Manifest built
 		return manifest;

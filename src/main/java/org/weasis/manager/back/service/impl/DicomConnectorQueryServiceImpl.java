@@ -16,7 +16,6 @@ import org.weasis.dicom.op.CFind;
 import org.weasis.dicom.param.DicomNode;
 import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
-import org.weasis.manager.back.constant.SearchCriteriaConstant;
 import org.weasis.manager.back.enums.SearchCriteriaType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.DicomPatientSex;
@@ -27,6 +26,7 @@ import org.weasis.manager.back.model.manifest.Serie;
 import org.weasis.manager.back.model.manifest.Study;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
+import org.weasis.manager.back.util.ConnectorUtil;
 import org.weasis.manager.back.util.DateTimeUtil;
 
 @Service
@@ -435,8 +435,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private List<DicomParam> definePatientStudiesDicomParamsFromPatientId(String patientId) {
 		// Determine dicom params patient id / issuer of patient id depending on the HL7
 		// syntax
-		DicomParam dicomParamPatientID = determineDicomParamPatientIdDependingHl7Syntax(patientId);
-		DicomParam dicomParamIssuerOfPatientID = determineDicomParamIssuerPatientIdDependingHl7Syntax(patientId);
+		DicomParam dicomParamPatientID = new DicomParam(Tag.PatientID,
+				ConnectorUtil.determinePatientIdDependingHl7Syntax(patientId));
+		DicomParam dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID,
+				ConnectorUtil.determineIssuerPatientIdDependingHl7Syntax(patientId));
 
 		return Arrays.asList(
 				// Matching Keys
@@ -444,41 +446,6 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				// Return Keys
 				CFind.PatientName, CFind.PatientBirthDate, CFind.PatientSex, CFind.ReferringPhysicianName,
 				CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime, CFind.StudyInstanceUID, CFind.StudyID);
-	}
-
-	private DicomParam determineDicomParamIssuerPatientIdDependingHl7Syntax(String patientId) {
-		DicomParam dicomParamIssuerOfPatientID = null;
-		if (!patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)
-				&& !patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
-			dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID, null);
-		}
-		else if (patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)) {
-			dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID, patientId.substring(
-					patientId.indexOf(SearchCriteriaConstant.CIRCUMFLEX) + SearchCriteriaConstant.CIRCUMFLEX.length()));
-		}
-		else if (patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
-			dicomParamIssuerOfPatientID = new DicomParam(Tag.IssuerOfPatientID,
-					patientId.substring(patientId.indexOf(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)
-							+ SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX.length()));
-		}
-		return dicomParamIssuerOfPatientID;
-	}
-
-	private DicomParam determineDicomParamPatientIdDependingHl7Syntax(String patientId) {
-		DicomParam dicomParamPatientID = null;
-		if (!patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)
-				&& !patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
-			dicomParamPatientID = new DicomParam(Tag.PatientID, patientId);
-		}
-		else if (patientId.contains(SearchCriteriaConstant.CIRCUMFLEX)) {
-			dicomParamPatientID = new DicomParam(Tag.PatientID,
-					patientId.substring(0, patientId.indexOf(SearchCriteriaConstant.CIRCUMFLEX)));
-		}
-		else if (patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
-			dicomParamPatientID = new DicomParam(Tag.PatientID,
-					patientId.substring(0, patientId.indexOf(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)));
-		}
-		return dicomParamPatientID;
 	}
 
 	private List<DicomParam> definePatientStudiesDicomParamsFromStudyInstanceUid(String studyInstanceUid) {

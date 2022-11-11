@@ -41,6 +41,7 @@ public class Serie implements Serializable {
 	private Integer wadoCompressionRate;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "DirectDownloadThumbnail")
+	// TODO later: not implemented yet
 	private String directDownloadThumbnail;
 
 	public Serie() {
@@ -54,13 +55,6 @@ public class Serie implements Serializable {
 		this.modality = modality;
 		this.wadoTransferSyntaxUID = wadoTransferSyntaxUID;
 		this.wadoCompressionRate = wadoCompressionRate;
-	}
-
-	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality) {
-		this.seriesInstanceUID = seriesInstanceUID;
-		this.seriesDescription = seriesDescription;
-		this.seriesNumber = seriesNumber;
-		this.modality = modality;
 	}
 
 	public Set<Instance> getInstances() {

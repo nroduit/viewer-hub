@@ -17,6 +17,7 @@ public class Instance implements Serializable {
 	private Integer instanceNumber;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "DirectDownloadFile")
+	// TODO later: not implemented yet
 	private String directDownloadFile;
 
 	public Instance(String sopInstanceUID, Integer instanceNumber) {

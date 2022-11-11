@@ -19,6 +19,7 @@ public class StringUtil {
 	public static final String LEFT_PARENTHESIS = "(";
 
 	private StringUtil() {
+		// Private constructor to hide implicit one
 	}
 
 	public static Set<String> splitCommaSeparatedValuesToList(Set<String> listToEvaluate) {

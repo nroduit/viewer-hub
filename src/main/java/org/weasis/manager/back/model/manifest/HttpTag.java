@@ -1,5 +1,6 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
@@ -9,9 +10,16 @@ public class HttpTag implements Serializable {
 	@Serial
 	private static final long serialVersionUID = -183104978124255949L;
 
+	@JacksonXmlProperty(isAttribute = true)
 	private String key;
 
+	@JacksonXmlProperty(isAttribute = true)
 	private String value;
+
+	public HttpTag(String key, String value) {
+		this.key = key;
+		this.value = value;
+	}
 
 	public String getKey() {
 		return key;

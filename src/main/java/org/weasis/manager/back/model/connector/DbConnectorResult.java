@@ -3,6 +3,9 @@ package org.weasis.manager.back.model.connector;
 import java.time.LocalDate;
 import java.util.Objects;
 
+/**
+ * Model which will contains db results
+ */
 public class DbConnectorResult {
 
 	// Patient
