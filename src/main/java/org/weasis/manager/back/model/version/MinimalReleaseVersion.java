@@ -2,6 +2,9 @@ package org.weasis.manager.back.model.version;
 
 import java.util.Objects;
 
+/**
+ * Model which represents the different versions released with its minimal native version
+ */
 public class MinimalReleaseVersion {
 
 	private String releaseVersion;

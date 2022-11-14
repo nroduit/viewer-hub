@@ -144,6 +144,10 @@ public class Patient implements Serializable {
 				patientSex);
 	}
 
+	/**
+	 * Merge the current patient studies with the studies of the patient in parameter
+	 * @param patientToMerge Patient to merge
+	 */
 	public void merge(Patient patientToMerge) {
 		// Retrieve studies to merge that are already in the current patient
 		Set<Study> studiesAlreadyInPatient = patientToMerge.getStudies().stream()

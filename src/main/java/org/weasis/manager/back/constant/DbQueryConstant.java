@@ -1,5 +1,8 @@
 package org.weasis.manager.back.constant;
 
+/**
+ * Constants used by the connector db requests
+ */
 public class DbQueryConstant {
 
 	public static final String AND = " and ";

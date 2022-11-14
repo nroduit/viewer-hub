@@ -13,6 +13,9 @@ import org.weasis.manager.back.config.properties.ConnectorConfigurationPropertie
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 
+/**
+ * Configuration of the routing for tenants
+ */
 @Component
 public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 
@@ -32,6 +35,17 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 
 	private ConnectorConfigurationProperties connectorConfigurationProperties;
 
+	/**
+	 * Constructor.
+	 * @param tenantIdentifierResolver TenantIdentifierResolver
+	 * @param connectorConfigurationProperties Connector Configuration Properties
+	 * @param weasisManagerDataSourceUrl DataSource Url for weasis-manager
+	 * @param weasisManagerDataSourceUserName DataSourceUserName for weasis-manager
+	 * @param weasisManagerDataSourcePassword DataSourcePassword for weasis-manager
+	 * @param weasisManagerDataSourceDriverClassName DataSourceDriverClassName for weasis-manager
+	 * @param weasisManagerDataSourceHikariPoolName DataSourceHikariPoolName for weasis-manager
+	 * @param weasisManagerDataSourceHikariIdleTimeout DataSourceHikariIdleTimeout for weasis-manager
+	 */
 	@Autowired
 	TenantRoutingDatasource(TenantIdentifierResolver tenantIdentifierResolver,
 			ConnectorConfigurationProperties connectorConfigurationProperties,
@@ -59,7 +73,10 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 		fillTargetDataSourcesFromProperties(connectorConfigurationProperties);
 	}
 
-	// @PostConstruct
+	/**
+	 * Fill Targets DataSources From Properties
+	 * @param connectorConfigurationProperties Connector Configuration Properties
+	 */
 	private void fillTargetDataSourcesFromProperties(
 			ConnectorConfigurationProperties connectorConfigurationProperties) {
 		HashMap<Object, Object> targetDataSources = new HashMap<>();
@@ -81,6 +98,15 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 		return tenantIdentifierResolver.resolveCurrentTenantIdentifier();
 	}
 
+	/**
+	 * Create a datasource from parameters
+	 * @param driverClassName Driver ClassName
+	 * @param jdbcUrl JDBC url
+	 * @param userName User name
+	 * @param pwd Password
+	 * @param poolName Pool name
+	 * @return Datasource created
+	 */
 	private DataSource createDataSource(String driverClassName, String jdbcUrl, String userName, String pwd,
 			String poolName) {
 		HikariConfig hikariConfig = new HikariConfig();
@@ -92,6 +118,10 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 		return new HikariDataSource(hikariConfig);
 	}
 
+	/**
+	 * Create Hikari datasource for weasis-manager
+	 * @return Datasource created
+	 */
 	private DataSource createWeasisManagerDataSource() {
 		HikariDataSource dataSource = (HikariDataSource) createDataSource(weasisManagerDataSourceDriverClassName,
 				weasisManagerDataSourceUrl, weasisManagerDataSourceUserName, weasisManagerDataSourcePassword,

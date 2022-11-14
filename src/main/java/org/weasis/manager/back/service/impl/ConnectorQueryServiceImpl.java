@@ -107,6 +107,11 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		});
 	}
 
+	/**
+	 * Retrieve the connector properties from the list of archives id in parameter
+	 * @param archives Archive to evaluate
+	 * @return List of connector properties
+	 */
 	private Set<ConnectorProperty> retrieveConnectors(Set<String> archives) {
 		// If archive list empty: parse defined default ordered connectors config
 		// otherwise parse requested archives

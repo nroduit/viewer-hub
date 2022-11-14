@@ -89,6 +89,13 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		manifest.update(patientsFound, connector);
 	}
 
+	/**
+	 * Retrieve the list of patients found from dicom requests
+	 * @param connector Connector
+	 * @param searchValues Search criteria
+	 * @param searchCriteriaType Level of search
+	 * @return List of patients found
+	 */
 	private Set<Patient> retrieveDicomConnectorResults(ConnectorProperty connector, Set<String> searchValues,
 			SearchCriteriaType searchCriteriaType) {
 		Set<Patient> patientsFound = new HashSet<>();
@@ -110,6 +117,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patientsFound;
 	}
 
+	/**
+	 * Retrieve the list of patients found from dicom requests with accession number criteria
+	 * @param connector Connector
+	 * @param accessionNumbers Accession numbers to look for
+	 * @return  List of patients found
+	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromAccessionNumbers(ConnectorProperty connector,
 			Set<String> accessionNumbers) {
 		Set<Patient> patients = new HashSet<>();
@@ -122,6 +135,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patients;
 	}
 
+	/**
+	 * Retrieve the list of patients found from dicom requests with patient ids criteria
+	 * @param connector Connector
+	 * @param patientIds Patient ids to look for
+	 * @return  List of patients found
+	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromPatientIds(ConnectorProperty connector,
 			Set<String> patientIds) {
 		Set<Patient> patients = new HashSet<>();
@@ -134,6 +153,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patients;
 	}
 
+	/**
+	 * Retrieve the list of patients found from dicom requests with study instance uids criteria
+	 * @param connector Connector
+	 * @param studyInstanceUids Study instance uids to look for
+	 * @return  List of patients found
+	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromStudyInstanceUids(ConnectorProperty connector,
 			Set<String> studyInstanceUids) {
 		Set<Patient> patients = new HashSet<>();
@@ -146,6 +171,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patients;
 	}
 
+	/**
+	 * Retrieve the list of patients found from dicom requests with serie instance uids criteria
+	 * @param connector Connector
+	 * @param serieInstanceUids Serie instance uids to look for
+	 * @return List of patients found
+	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromSerieInstanceUids(ConnectorProperty connector,
 			Set<String> serieInstanceUids) {
 		Set<Patient> patients = new HashSet<>();
@@ -159,6 +190,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patients;
 	}
 
+	/**
+	 * Retrieve the list of patients found from dicom requests with sop instance uids criteria
+	 * @param connector Connector
+	 * @param sopInstanceUids Sop instance uids to look for
+	 * @return List of patients found
+	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromSopInstanceUids(ConnectorProperty connector,
 			Set<String> sopInstanceUids) {
 		Set<Patient> patients = new HashSet<>();
@@ -172,6 +209,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patients;
 	}
 
+	/**
+	 * Retrieve Sop Instances From Study/Serie Instance Uids and update patients
+	 * @param connector Connector
+	 * @param patients Patients to update
+	 * @param patient Patient result to add/merge
+	 */
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient) {
 		// Retrieve sop instances
@@ -181,6 +224,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		mergeOrAddInPatients(patients, patient);
 	}
 
+	/**
+	 * Retrieve Series and Sop Instances and update patients
+	 * @param connector Connector
+	 * @param patients Patients to update
+	 * @param patient Patient result to add/merge
+	 */
 	private void retrieveDicomSeriesSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient) {
 		// Retrieve series
@@ -191,18 +240,6 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 		// Merge in existing patient or add in list of patients
 		mergeOrAddInPatients(patients, patient);
-	}
-
-	private static void mergeOrAddInPatients(Set<Patient> patients, Patient patient) {
-		// Merge in existing patient or add in list of patients
-		Optional<Patient> optionalPatient = patients.stream()
-				.filter(p -> Objects.equals(p.getPatientID(), patient.getPatientID())).findFirst();
-		if (optionalPatient.isPresent()) {
-			optionalPatient.get().merge(patient);
-		}
-		else {
-			patients.add(patient);
-		}
 	}
 
 	private Patient retrieveDicomPatientStudySerieFromSerieInstanceUid(String serieInstanceUid,
@@ -252,6 +289,23 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 		return createPatientFromPatientStudySerieSopInstanceAttributes(patientStudySerieSopInstanceAttributes,
 				connector);
+	}
+
+	/**
+	 * Merge patient found in the list of existing patient list
+	 * @param patients Patients to update
+	 * @param patient Patient result to add/merge
+	 */
+	private static void mergeOrAddInPatients(Set<Patient> patients, Patient patient) {
+		// Merge in existing patient or add in list of patients
+		Optional<Patient> optionalPatient = patients.stream()
+				.filter(p -> Objects.equals(p.getPatientID(), patient.getPatientID())).findFirst();
+		if (optionalPatient.isPresent()) {
+			optionalPatient.get().merge(patient);
+		}
+		else {
+			patients.add(patient);
+		}
 	}
 
 	private static Patient createPatientFromPatientStudiesAttributes(List<Attributes> patientStudiesAttributes) {

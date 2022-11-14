@@ -24,9 +24,17 @@ import org.springframework.data.redis.serializer.StringRedisSerializer;
 import org.weasis.manager.back.constant.CacheName;
 import org.weasis.manager.back.model.manifest.Manifest;
 
+/**
+ * Configuration for the cache redis
+ */
 @Configuration
 public class RedisConfiguration {
 
+	/**
+	 * Serializer for the manifest
+	 * @param connectionFactory connection factory
+	 * @return RedisTemplate for the manifest
+	 */
 	@Bean(name = "manifestRedisTemplate")
 	public RedisTemplate<String, Manifest> manifestRedisTemplate(RedisConnectionFactory connectionFactory) {
 		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
@@ -34,7 +42,6 @@ public class RedisConfiguration {
 
 		Jackson2JsonRedisSerializer<Manifest> serializer = new Jackson2JsonRedisSerializer<>(Manifest.class);
 		serializer.setObjectMapper(objectMapper);
-
 		RedisTemplate<String, Manifest> template = new RedisTemplate<>();
 		template.setConnectionFactory(connectionFactory);
 		template.setKeySerializer(new StringRedisSerializer());
@@ -43,6 +50,11 @@ public class RedisConfiguration {
 		return template;
 	}
 
+	/**
+	 * Serializer for the package version
+	 * @param connectionFactory connection factory
+	 * @return RedisTemplate for the package version
+	 */
 	@Bean(name = "packageVersionRedisTemplate")
 	public RedisTemplate<String, String> packageVersionRedisTemplate(RedisConnectionFactory connectionFactory) {
 		RedisTemplate<String, String> template = new RedisTemplate<>();
@@ -52,6 +64,10 @@ public class RedisConfiguration {
 		return template;
 	}
 
+	/**
+	 * Configure cache names + ttl
+	 * @return RedisCacheManagerBuilderCustomizer
+	 */
 	@Bean
 	public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
 		return (builder) -> builder

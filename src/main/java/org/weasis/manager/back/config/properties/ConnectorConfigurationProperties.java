@@ -7,6 +7,9 @@ import org.springframework.boot.context.properties.ConstructorBinding;
 import org.springframework.validation.annotation.Validated;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 
+/**
+ * Used to retrieve the different connector configuration properties from config server (DB, DICOM, DICOM WEB)
+ */
 @ConfigurationProperties(prefix = "connector")
 @ConstructorBinding
 @Validated

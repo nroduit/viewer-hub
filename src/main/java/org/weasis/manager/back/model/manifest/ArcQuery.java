@@ -165,11 +165,21 @@ public class ArcQuery implements Serializable {
 				requireOnlySOPInstanceUID, additionnalParameters, overrideDicomTagsList);
 	}
 
+	/**
+	 * Check if the arc query contains patient id in parameter
+	 * @param patientId Patient Id to evaluate
+	 * @return true if the arc query contains the patient id
+	 */
 	public boolean containsPatient(String patientId) {
 		return patients.stream()
 				.anyMatch(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId));
 	}
 
+	/**
+	 * Retrieve in the  arc query the patient corresponding to the patient id in parameter
+	 * @param patientId Patient Id to evaluate
+	 * @return Patient found
+	 */
 	public Patient retrievePatientFromPatientId(String patientId) {
 		return patients.stream().filter(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId))
 				.findFirst().orElse(null);

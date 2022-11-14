@@ -104,17 +104,34 @@ public class Manifest implements Serializable {
 		return Objects.hash(xmlns, xmlnsXsi, arcQueries, presentations, selections, uid);
 	}
 
+	/**
+	 * Check if the manifest contains patient id in the archive id in parameter
+	 * @param patientId Patient Id to evaluate
+	 * @param archiveId Archive Id to evaluate
+	 * @return true if the manifest contains the patient id
+	 */
 	public boolean containsPatient(String patientId, String archiveId) {
 		return this.arcQueries.stream()
 				.anyMatch(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId));
 	}
 
+	/**
+	 * Retrieve in the manifest the patient corresponding to the patient id and the archive id in parameter
+	 * @param patientId Patient Id to evaluate
+	 * @param archiveId Archive Id to evaluate
+	 * @return Patient found
+	 */
 	public Patient retrievePatient(String patientId, String archiveId) {
 		return this.arcQueries.stream()
 				.filter(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId)).findFirst()
 				.map(aqc -> aqc.retrievePatientFromPatientId(patientId)).orElse(null);
 	}
 
+	/**
+	 * Update the manifest with the list of patients in parameter
+	 * @param patients patients to add
+	 * @param connector Connector property
+	 */
 	public void update(Set<Patient> patients, ConnectorProperty connector) {
 		if (!patients.isEmpty()) {
 			if (getArcQueries().isEmpty()
@@ -138,6 +155,10 @@ public class Manifest implements Serializable {
 		}
 	}
 
+	/**
+	 * Create and fill new arc query
+	 * @param connector Connector properties
+	 */
 	private void createAndAddNewArcQuery(ConnectorProperty connector) {
 		ArcQuery arcQuery = new ArcQuery();
 		// Arc id
@@ -155,7 +176,7 @@ public class Manifest implements Serializable {
 		arcQuery.setRequireOnlySOPInstanceUID(
 				connector.getWado().getRequireOnlySOPInstanceUID() != null && connector.getWado()
 						.getRequireOnlySOPInstanceUID());
-		// Additionnal Parameters
+		// Additional Parameters
 		arcQuery.setAdditionnalParameters(connector.getWado().getAdditionnalParameters());
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());

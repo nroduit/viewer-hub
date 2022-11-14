@@ -164,6 +164,10 @@ public class Study implements Serializable {
 				referringPhysicianName);
 	}
 
+	/**
+	 * Merge the current study with the study in parameter
+	 * @param studyToMerge Serie to merge
+	 */
 	public void merge(Study studyToMerge) {
 		// Retrieve series to merge that are already in the current study
 		Set<Serie> seriesAlreadyInStudy = studyToMerge.getSeries().stream()

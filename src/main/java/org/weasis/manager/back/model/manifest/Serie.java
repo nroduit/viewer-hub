@@ -144,6 +144,10 @@ public class Serie implements Serializable {
 				wadoTransferSyntaxUID, wadoCompressionRate, directDownloadThumbnail);
 	}
 
+	/**
+	 * Merge the current serie with the serie in parameter
+	 * @param serieToMerge Serie to merge
+	 */
 	public void merge(Serie serieToMerge) {
 		// Retrieve instances to merge that are not already in the current serie
 		Set<Instance> instancesNotAlreadyInSerie = serieToMerge.getInstances().stream()

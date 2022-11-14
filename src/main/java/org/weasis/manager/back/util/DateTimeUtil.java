@@ -6,21 +6,41 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.util.Date;
 
+/**
+ * Helper for date time formats
+ */
 public class DateTimeUtil {
 
 	private DateTimeUtil() {
+		// Private constructor to hide implicit one
 	}
 
+	/**
+	 * Date -> LocalDate
+	 * @param dateToTransform Date to transform
+	 * @return LocalDate
+	 */
 	public static LocalDate toLocalDate(Date dateToTransform) {
 		return dateToTransform != null ? dateToTransform.toInstant().atZone(ZoneId.systemDefault()).toLocalDate()
 				: null;
 	}
 
+	/**
+	 * Date -> LocalTime
+	 * @param dateToTransform Date to transform
+	 * @return LocalTime
+	 */
 	public static LocalTime toLocalTime(Date dateToTransform) {
 		return dateToTransform != null
 				? LocalDateTime.ofInstant(dateToTransform.toInstant(), ZoneId.systemDefault()).toLocalTime() : null;
 	}
 
+	/**
+	 * LocalDate + LocalTime -> LocalDateTime
+	 * @param localDate LocalDate to transform
+	 * @param localTime LocalTime to transform
+	 * @return LocalDateTime
+	 */
 	public static LocalDateTime toLocalDateTime(LocalDate localDate, LocalTime localTime) {
 		return localDate != null && localTime != null ? localTime.atDate(localDate)
 				: localDate != null ? localDate.atStartOfDay() : null;

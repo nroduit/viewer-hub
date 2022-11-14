@@ -3,6 +3,9 @@ package org.weasis.manager.back.service;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 
+/**
+ * Service managing manifest
+ */
 public interface ManifestService {
 
 	/**

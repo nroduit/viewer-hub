@@ -4,6 +4,9 @@ import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.stream.Stream;
 
+/**
+ * Helper for String
+ */
 public class StringUtil {
 
 	public static final String COMMA = ",";
@@ -22,6 +25,11 @@ public class StringUtil {
 		// Private constructor to hide implicit one
 	}
 
+	/**
+	 * Split comma separated values to Set
+	 * @param listToEvaluate List to evaluate
+	 * @return Set values
+	 */
 	public static Set<String> splitCommaSeparatedValuesToList(Set<String> listToEvaluate) {
 		Set<String> listToReturn = new LinkedHashSet<>();
 		listToEvaluate.stream().filter(valueToFilter -> valueToFilter != null && !valueToFilter.isBlank())

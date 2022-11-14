@@ -6,17 +6,22 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 import org.weasis.manager.back.model.validator.ValidQualifierProperty;
 
+/**
+ * Configuration properties model of default packaging version
+ */
 @Validated
 @ConfigurationProperties(prefix = "weasis.package.version.default")
 @ValidQualifierProperty
 public class WeasisPackageDefaultConfigurationProperties {
 
-	@NotBlank
+	// Number of the model
 	// example: xx.xx.xx
+	@NotBlank
 	@Pattern(regexp = "^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}")
 	private String number;
 
 	// If not null or blank, check that contains "-" as first character
+	// example: -TEST
 	private String qualifier;
 
 	public String getNumber() {

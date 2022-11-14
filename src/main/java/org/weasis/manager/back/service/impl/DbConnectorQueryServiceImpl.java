@@ -95,6 +95,15 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 		manifest.update(patientsFound, connector);
 	}
 
+	/**
+	 * Execute DB request depending on search criteria
+	 * @param connector Connector to use for the query
+	 * @param paramName param name : level of request to look for
+	 * @param searchValues Search criteria
+	 * @param searchColumnName search column name
+	 * @param inParamName param name for in clause
+	 * @return List of patients found from request
+	 */
 	private Set<Patient> retrieveDbConnectorResults(ConnectorProperty connector, String paramName,
 			Set<String> searchValues, String searchColumnName, String inParamName) {
 		// Route to the connector db
@@ -103,6 +112,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 		// Request connector db with requested parameters
 		SqlParameterSource parameters = new MapSqlParameterSource(paramName, searchValues);
 
+		// Execute query
 		List<DbConnectorResult> dbConnectorResults = namedParameterJdbcTemplate.query(
 				new StringBuilder().append(connector.getDbConnector().getQuery().getSelect())
 						.append(DbQueryConstant.AND).append(searchColumnName).append(inParamName).toString(),
@@ -111,12 +121,18 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 		// Route to weasis-manager default db
 		currentTenant.clear();
 
+		// Transform results found to patients
 		return transformDBConnectorResultsToPatients(dbConnectorResults, connector);
 	}
 
+	/**
+	 * Transform results found to patients
+	 * @param dbConnectorResults Results
+	 * @param connector Connector used to execute the query
+	 * @return List of patients found from request
+	 */
 	private Set<Patient> transformDBConnectorResultsToPatients(List<DbConnectorResult> dbConnectorResults,
 			ConnectorProperty connector) {
-
 		Set<Patient> patients = new HashSet<>();
 
 		if (dbConnectorResults != null) {
