@@ -242,6 +242,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		mergeOrAddInPatients(patients, patient);
 	}
 
+	/**
+	 * Retrieve Patient/Study/Serie From Serie Instance Uids and create patient
+	 * @param serieInstanceUid Serie instance uid
+	 * @param connector Connector
+	 */
 	private Patient retrieveDicomPatientStudySerieFromSerieInstanceUid(String serieInstanceUid,
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies, serie from serie instance uid and
@@ -252,6 +257,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
 	}
 
+	/**
+	 * Retrieve patient with studies from accession number and create patient
+	 * @param accessionNumber Accession number
+	 * @param connector Connector
+	 * @return Patient created
+	 */
 	private Patient retrieveDicomPatientWithStudiesFromAccessionNumber(String accessionNumber,
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies from accession number and process
@@ -262,6 +273,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
+	/**
+	 * Retrieve patient with studies from patient id and create patient
+	 * @param patientId Patient id
+	 * @param connector Connector
+	 * @return Patient created
+	 */
 	private Patient retrieveDicomPatientStudiesFromPatientId(String patientId, ConnectorProperty connector) {
 		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
 				definePatientStudiesDicomParamsFromPatientId(patientId), false);
@@ -269,6 +286,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
+	/**
+	 * Retrieve patient with studies from study instance uid and create patient
+	 * @param studyInstanceUid Study instance uid
+	 * @param connector Connector
+	 * @return Patient created
+	 */
 	private Patient retrieveDicomPatientStudiesFromStudyInstanceUid(String studyInstanceUid,
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies from study instance uid and process
@@ -279,6 +302,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
+	/**
+	 * Retrieve patient,studies, serie, instance from sop instance uid from ssop instance uid and create patient
+	 * @param sopInstanceUid Sop instance uid
+	 * @param connector Connector
+	 * @return Patient created
+	 */
 	private Patient retrieveDicomPatientStudySerieSopInstanceUidFromSopInstanceUid(String sopInstanceUid,
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies, serie, instance from sop instance uid
@@ -308,6 +337,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		}
 	}
 
+	/**
+	 * Create patient from Patient/Study Attributes
+	 * @param patientStudiesAttributes Attributes to use
+	 * @return Patient created
+	 */
 	private static Patient createPatientFromPatientStudiesAttributes(List<Attributes> patientStudiesAttributes) {
 		Patient patient = null;
 
@@ -332,6 +366,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patient;
 	}
 
+	/**
+	 * Create patient from Patient/Study/Serie/Sop instance Attributes
+	 * @param patientStudySerieSopInstanceAttributes Attributes to use
+	 * @param connector Connector
+	 * @return Patient created
+	 */
 	private Patient createPatientFromPatientStudySerieSopInstanceAttributes(
 			List<Attributes> patientStudySerieSopInstanceAttributes, ConnectorProperty connector) {
 		Patient patient = null;
@@ -358,6 +398,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patient;
 	}
 
+	/**
+	 * Create patient from Patient/Study/Serie Attributes
+	 * @param patientStudySerieAttributes Attributes to use
+	 * @param connector Connector
+	 * @return Patient created
+	 */
 	private Patient createPatientFromPatientStudySerieAttributes(List<Attributes> patientStudySerieAttributes,
 			ConnectorProperty connector) {
 		Patient patient = null;
@@ -380,6 +426,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return patient;
 	}
 
+	/**
+	 * Execute dicom requests depending on parameters Dicom Params
+	 * @param connector Connector
+	 * @param queryRetrieveLevel Query Level
+	 * @param dicomParams Dicom params
+	 * @param useQueryRelational Flag to know if relational queries should be used
+	 * @return List of attributes found
+	 */
 	private List<Attributes> retrieveDicomQueryResults(ConnectorProperty connector,
 			QueryRetrieveLevel queryRetrieveLevel, List<DicomParam> dicomParams, boolean useQueryRelational) {
 		DicomState state = CFind.process(
@@ -392,6 +446,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return state.getDicomRSP();
 	}
 
+	/**
+	 * Build new Patient from attributes in parameter
+	 * @param attributesPatient Attributes to use
+	 * @return Patient created
+	 */
 	private static Patient buildPatientFromAttributes(Attributes attributesPatient) {
 		return new Patient(attributesPatient.getString(Tag.PatientID), attributesPatient.getString(Tag.PatientName),
 				attributesPatient.getString(Tag.IssuerOfPatientID),
@@ -400,11 +459,22 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				DicomPatientSex.valueOf(attributesPatient.getString(Tag.PatientSex)));
 	}
 
+	/**
+	 * Build new Instance from attributes in parameter
+	 * @param patientStudySerieSopInstanceAttribute Attributes to use
+	 * @return Instance created
+	 */
 	private Instance buildSopInstanceFromAttribute(Attributes patientStudySerieSopInstanceAttribute) {
 		return new Instance(patientStudySerieSopInstanceAttribute.getString(Tag.SOPInstanceUID),
 				Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)));
 	}
 
+	/**
+	 * Build new Serie from attributes in parameter
+	 * @param connector Connector
+	 * @param patientStudySerieAttribute Attributes to use
+	 * @return Serie created
+	 */
 	private static Serie buildSerieFromAttribute(ConnectorProperty connector, Attributes patientStudySerieAttribute) {
 		return new Serie(patientStudySerieAttribute.getString(Tag.SeriesInstanceUID),
 				patientStudySerieAttribute.getString(Tag.SeriesDescription),
@@ -413,6 +483,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				connector.getWado().getCompressionRate());
 	}
 
+	/**
+	 * Build new Study from attributes in parameter
+	 * @param patientStudySerieAttribute Attributes to use
+	 * @return Study created
+	 */
 	private static Study buildStudyFromAttribute(Attributes patientStudySerieAttribute) {
 		return new Study(patientStudySerieAttribute.getString(Tag.StudyInstanceUID),
 				patientStudySerieAttribute.getString(Tag.StudyDescription),
@@ -423,6 +498,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				patientStudySerieAttribute.getString(Tag.ReferringPhysicianName));
 	}
 
+	/**
+	 * Retrieve series from study instance uids and fill patient in parameter
+	 * @param patient Patient to fill
+	 * @param connector Connector
+	 */
 	private void retrieveDicomSeriesFromStudyInstanceUid(Patient patient, ConnectorProperty connector) {
 		patient.getStudies().forEach(study -> {
 			// Define and process dicom query to retrieve series from study instance uid
@@ -439,6 +519,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		});
 	}
 
+	/**
+	 * Retrieve Sop instances from study/serie instance uids  and fill patient in parameter
+ 	 * @param patient Patient to fill
+	 * @param connector Connector
+	 */
 	private void retrieveDicomSopInstancesFromStudySerieInstanceUids(Patient patient, ConnectorProperty connector) {
 		patient.getStudies().forEach(study -> study.getSeries().forEach(serie -> {
 			// Define and process dicom query to retrieve sop instances from serie
@@ -458,6 +543,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		}));
 	}
 
+	/**
+	 * Define dicom params with StudyInstanceUID and SeriesInstanceUID as search criteria
+	 * @param studyInstanceUID search criteria
+	 * @param seriesInstanceUID search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> defineSopInstanceDicomParamsFromStudySerieInstanceUids(String studyInstanceUID,
 			String seriesInstanceUID) {
 		return Arrays.asList(
@@ -468,6 +559,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				CFind.SOPInstanceUID, CFind.InstanceNumber);
 	}
 
+	/**
+	 * Define dicom params with AccessionNumber as search criteria
+	 * @param accessionNumber search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> definePatientStudiesDicomParamsFromAccessionNumber(String accessionNumber) {
 		return Arrays.asList(
 				// Matching Keys
@@ -478,6 +574,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				CFind.StudyInstanceUID, CFind.StudyID);
 	}
 
+	/**
+	 * Define dicom params with StudyInstanceUID as search criteria
+	 * @param studyInstanceUid search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> defineSeriesDicomParamsFromStudyInstanceUid(String studyInstanceUid) {
 		return Arrays.asList(
 				// Matching Keys
@@ -486,6 +587,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				CFind.SeriesInstanceUID, CFind.Modality, CFind.SeriesNumber, CFind.SeriesDescription);
 	}
 
+	/**
+	 * Define dicom params with PatientID and IssuerOfPatientID as search criteria
+	 * @param patientId search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> definePatientStudiesDicomParamsFromPatientId(String patientId) {
 		// Determine dicom params patient id / issuer of patient id depending on the HL7
 		// syntax
@@ -502,6 +608,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime, CFind.StudyInstanceUID, CFind.StudyID);
 	}
 
+	/**
+	 * Define dicom params with StudyInstanceUID as search criteria
+	 * @param studyInstanceUid search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> definePatientStudiesDicomParamsFromStudyInstanceUid(String studyInstanceUid) {
 		return Arrays.asList(
 				// Matching Keys
@@ -511,6 +622,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				CFind.ReferringPhysicianName, CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime, CFind.StudyID);
 	}
 
+	/**
+	 * Define dicom params with SeriesInstanceUID as search criteria
+	 * @param serieInstanceUid search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> definePatientStudySerieDicomParamsFromSerieInstanceUid(String serieInstanceUid) {
 		return Arrays.asList(
 				// Matching Keys
@@ -522,6 +638,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				CFind.SeriesDescription);
 	}
 
+	/**
+	 * Define dicom params with SOPInstanceUID as search criteria
+	 * @param sopInstanceUid search criteria
+	 * @return List of DicomParam search criteria created
+	 */
 	private List<DicomParam> definePatientStudySerieSopInstanceDicomParamsFromSopInstanceUid(String sopInstanceUid) {
 		return Arrays.asList(
 				// Matching Keys
