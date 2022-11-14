@@ -12,8 +12,8 @@ public enum PreferredType {
 	ARGUMENT("arg"),
 	// User group
 	LAUNCH("launch"),
-	// Version
-	VERSION("ver");
+	// Qualifier
+	QUALIFIER("qualifier");
 
 	/**
 	 * Code of the enum

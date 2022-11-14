@@ -26,12 +26,20 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.MDCConstants;
+import org.weasis.manager.back.controller.exception.WeasisException;
+import org.weasis.manager.back.enums.PreferredType;
+import org.weasis.manager.back.enums.WeasisLevelMessageType;
 import org.weasis.manager.back.model.PerformanceModel;
+import org.weasis.manager.back.model.weasis.WeasisMessage;
 import org.weasis.manager.back.service.LaunchPreferenceService;
+import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.InetUtil;
+import org.weasis.manager.back.util.JsonUtil;
 import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
+import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.PropertiesLoader;
+import org.weasis.manager.back.util.StringUtil;
 
 /**
  * Resource class for Weasis Launch configuration manifest
@@ -88,13 +96,17 @@ public class LaunchConfigController {
 	// Services
 	private final LaunchPreferenceService launchPreferenceService;
 
+	private final PackageService packageService;
+
 	/**
 	 * Autowired constructor
 	 * @param launchPreferenceService Launch Preference Service
 	 */
 	@Autowired
-	public LaunchConfigController(LaunchPreferenceService launchPreferenceService) {
+	public LaunchConfigController(final LaunchPreferenceService launchPreferenceService,
+			final PackageService packageService) {
 		this.launchPreferenceService = launchPreferenceService;
+		this.packageService = packageService;
 	}
 
 	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
@@ -134,8 +146,6 @@ public class LaunchConfigController {
 		final String userParam = launchPropertiesMap.getFirst(PARAM_USER);
 		final String hostParam = launchPropertiesMap.getFirst(PARAM_HOST);
 		final String extendedConfigParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_EXT_CONFIG);
-		// final String versionParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_VERSION);
-		// TODO version overload not handled yet
 
 		// GET_USER from parameters
 		String user = optionalValidParam.apply(userParam).orElse(null);
@@ -153,12 +163,48 @@ public class LaunchConfigController {
 		launchPropertiesFilledWithDBValues = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, user,
 				host, extendedConfig);
 
+		// Determine weasis package version to use
+		determineWeasisPackageVersion(request.getHeader("User-Agent"), launchPropertiesFilledWithDBValues);
+
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesFilledWithDBValues);
 
 		log.info("Launch config preferences have been retrieved");
 
 		return "launchConfigTemplate";
+	}
+
+	/**
+	 * Determine version to use
+	 * @param userAgent User Agent
+	 * @param launchPropertiesMap Launch Properties associated to the user/host
+	 */
+	private void determineWeasisPackageVersion(String userAgent, MultiValueMap<String, String> launchPropertiesMap) {
+		String version = null;
+
+		// Retrieve version xx.xx.xx
+		if (userAgent != null && userAgent.contains(StringUtil.LEFT_PARENTHESIS)) {
+			String weasisVersion = userAgent.substring(0, userAgent.indexOf(StringUtil.LEFT_PARENTHESIS));
+			if (weasisVersion.contains(StringUtil.SLASH)) {
+				version = weasisVersion.substring(weasisVersion.indexOf(StringUtil.SLASH) + 1).trim();
+			}
+		}
+
+		// Retrieve qualifier if defined in launch configuration
+		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null ?
+		launchPropertiesMap.get(PreferredType.QUALIFIER.getCode())
+				.stream().findFirst().orElse(null) : null;
+
+		// Set packageVersion in freemarker model otherwise throw an exception
+		String packageVersionToUse = packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
+		if (packageVersionToUse != null) {
+			// Set in the variables of freemarker
+			launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionToUse);
+		}
+		else {
+			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
+					"Version not installed on server", WeasisLevelMessageType.WARN)));
+		}
 	}
 
 	private static String removeEnglobingQuotes(String value) {

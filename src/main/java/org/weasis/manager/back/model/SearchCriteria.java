@@ -1,0 +1,206 @@
+package org.weasis.manager.back.model;
+
+import static org.weasis.core.util.StringUtil.deAccent;
+
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
+import org.weasis.manager.back.model.manifest.Patient;
+import org.weasis.manager.back.model.validator.ExistingConnector;
+import org.weasis.manager.back.util.StringUtil;
+
+@ExistingConnector
+public abstract class SearchCriteria {
+
+	private List<String> pro = new ArrayList<>();
+
+	private String user;
+
+	private String host;
+
+	private String extCfg;
+
+	private List<String> arg = new ArrayList<>();
+
+	private Set<String> archive = new HashSet<>();
+
+	// Patient request filters
+	private LocalDateTime lowerDateTime;
+
+	private LocalDateTime upperDateTime;
+
+	private Integer mostRecentResults;
+
+	private Set<String> modalitiesInStudy = new HashSet<>();
+
+	private Set<String> containsInDescription = new HashSet<>();
+
+	public LocalDateTime getLowerDateTime() {
+		return lowerDateTime;
+	}
+
+	public void setLowerDateTime(LocalDateTime lowerDateTime) {
+		this.lowerDateTime = lowerDateTime;
+	}
+
+	public LocalDateTime getUpperDateTime() {
+		return upperDateTime;
+	}
+
+	public void setUpperDateTime(LocalDateTime upperDateTime) {
+		this.upperDateTime = upperDateTime;
+	}
+
+	public Integer getMostRecentResults() {
+		return mostRecentResults;
+	}
+
+	public void setMostRecentResults(Integer mostRecentResults) {
+		this.mostRecentResults = mostRecentResults;
+	}
+
+	public Set<String> getModalitiesInStudy() {
+		return modalitiesInStudy;
+	}
+
+	public void setModalitiesInStudy(Set<String> modalitiesInStudy) {
+		this.modalitiesInStudy = StringUtil.splitCommaSeparatedValuesToList(modalitiesInStudy);
+	}
+
+	public Set<String> getContainsInDescription() {
+		return containsInDescription;
+	}
+
+	public void setContainsInDescription(Set<String> containsInDescription) {
+		this.containsInDescription = StringUtil.splitCommaSeparatedValuesToList(containsInDescription).stream()
+				.map(d -> deAccent(d).toLowerCase()).collect(Collectors.toSet());
+	}
+
+	public Set<String> getArchive() {
+		return archive;
+	}
+
+	public void setArchive(Set<String> archive) {
+		this.archive = StringUtil.splitCommaSeparatedValuesToList(archive);
+	}
+
+	public List<String> getArg() {
+		return arg;
+	}
+
+	public void setArg(List<String> arg) {
+		this.arg = arg;
+	}
+
+	public String getExtCfg() {
+		return extCfg;
+	}
+
+	public void setExtCfg(String extCfg) {
+		this.extCfg = extCfg;
+	}
+
+	public String getHost() {
+		return host;
+	}
+
+	public void setHost(String host) {
+		this.host = host;
+	}
+
+	public String getUser() {
+		return user;
+	}
+
+	public void setUser(String user) {
+		this.user = user;
+	}
+
+	public List<String> getPro() {
+		return pro;
+	}
+
+	public void setPro(List<String> pro) {
+		this.pro = pro;
+	}
+
+	public Set<Patient> applyPatientRequestSearchCriteriaFilters(Set<Patient> patientsToFilter) {
+		// modalitiesInStudy
+		applyPatientRequestFilterModalitiesInStudy(patientsToFilter);
+
+		// containsInDescription
+		applyPatientRequestFilterContainsInDescription(patientsToFilter);
+
+		// lowerDateTime
+		applyPatientRequestFilterLowerDateTime(patientsToFilter);
+
+		// upperDateTime
+		applyPatientRequestFilterUpperDateTime(patientsToFilter);
+
+		// mostRecentResults
+		applyPatientRequestFilterMostRecentResults(patientsToFilter);
+
+		// clean patients without studies
+		return patientsToFilter.stream().filter(patient -> !patient.getStudies().isEmpty()).collect(Collectors.toSet());
+	}
+
+	private void applyPatientRequestFilterMostRecentResults(Set<Patient> patientsToFilter) {
+		if (mostRecentResults != null) {
+			patientsToFilter.stream().filter(patient -> patient.getStudies().size() > mostRecentResults)
+					.forEach(patient -> patient
+							.setStudies(patient.getStudies().stream().filter(study -> study.getStudyDateTime() != null)
+									.sorted((s1, s2) -> s2.getStudyDateTime().compareTo(s1.getStudyDateTime()))
+									.limit(mostRecentResults).collect(Collectors.toSet())));
+		}
+	}
+
+	private void applyPatientRequestFilterUpperDateTime(Set<Patient> patientsToFilter) {
+		if (upperDateTime != null) {
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream()
+					.filter(study -> study.getStudyDateTime() != null)
+					.filter(study -> study.getStudyDateTime().isBefore(upperDateTime)).collect(Collectors.toSet())));
+		}
+	}
+
+	private void applyPatientRequestFilterLowerDateTime(Set<Patient> patientsToFilter) {
+		if (lowerDateTime != null) {
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream()
+					.filter(study -> study.getStudyDateTime() != null)
+					.filter(study -> study.getStudyDateTime().isAfter(lowerDateTime)).collect(Collectors.toSet())));
+		}
+	}
+
+	private void applyPatientRequestFilterContainsInDescription(Set<Patient> patientsToFilter) {
+		if (!containsInDescription.isEmpty()) {
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream().filter(
+					study -> Objects.nonNull(study.getStudyDescription()) && !study.getStudyDescription().isBlank())
+					.filter(study -> containsInDescription.stream().anyMatch(
+							description -> deAccent(study.getStudyDescription()).toLowerCase().contains(description)))
+					.collect(Collectors.toSet())));
+		}
+	}
+
+	private void applyPatientRequestFilterModalitiesInStudy(Set<Patient> patientsToFilter) {
+		if (!modalitiesInStudy.isEmpty()) {
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream()
+					.filter(study -> study.getSeries().stream()
+							.anyMatch(serie -> modalitiesInStudy.contains(serie.getModality())))
+					.collect(Collectors.toSet())));
+		}
+	}
+
+	// private Optional<String> gzip;
+	//
+	// public Optional<String> getGzip() {
+	// return gzip;
+	// }
+	//
+	// public void setGzip(Optional<String> gzip) {
+	// this.gzip = gzip;
+	// }
+
+}

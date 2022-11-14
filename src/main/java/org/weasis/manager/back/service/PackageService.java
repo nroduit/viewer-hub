@@ -1,0 +1,27 @@
+package org.weasis.manager.back.service;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
+
+/**
+ * Service managing package versions
+ */
+public interface PackageService {
+
+	/**
+	 * Used to refresh in the cache the mapping between the installed Weasis package
+	 * versions in the weasis manager and the version to used when launching Weasis The
+	 * mapping will take the latest available version installed in the weasis-manager
+	 * according to the minimal release version
+	 */
+	void refreshAvailablePackageVersionMapping() throws IOException, URISyntaxException;
+
+	/**
+	 * Retrieve in the cache the package version to use for a Weasis version requested
+	 * @param weasisVersionRequested Weasis version requested
+	 * @param qualifier Qualifier depending on groups of the user/host
+	 * @return package version to use
+	 */
+	String retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier);
+
+}

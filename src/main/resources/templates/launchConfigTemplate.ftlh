@@ -31,7 +31,7 @@
 		</#if>
 
 		<#if !(cdbExt?has_content) || assignFromTemplate??  >
-			<#assign cdbExt = r'${svr}/weasis-ext${ver!}'>
+			<#assign cdbExt = r'${svr}/weasis-package/${packageVersion!}'>
 		</#if>
 
 		<#if !(cfgExt?has_content) || assignFromTemplate??  >

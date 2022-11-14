@@ -25,9 +25,12 @@
     <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
     <enforcer.maven-version>[3.3.0,)</enforcer.maven-version>
     <liquibase.version>4.12.0</liquibase.version>
-    <jackson.version>2.13.3</jackson.version>
+    <jackson.version>2.14.0-rc2</jackson.version>
     <h2.version>2.1.214</h2.version>
     <vaadin.version>23.1.0</vaadin.version>
+    <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
+    <maven.artifact.version>3.8.6</maven.artifact.version>
+    <!-- Needed for deployment HUG -->
     <spring-boot.build-image.imageName></spring-boot.build-image.imageName>
     <docker-registry-username></docker-registry-username>
     <docker-registry-password></docker-registry-password>
@@ -77,6 +80,14 @@
     <dependency>
       <groupId>org.postgresql</groupId>
       <artifactId>postgresql</artifactId>
+    </dependency>
+
+    <!-- =========== -->
+    <!--   Oracle    -->
+    <!-- =========== -->
+    <dependency>
+      <groupId>com.oracle.database.jdbc</groupId>
+      <artifactId>ojdbc11</artifactId>
     </dependency>
 
     <!-- === -->
@@ -184,12 +195,61 @@
       <version>1.0.1</version>
     </dependency>
 
-    <!-- ================== -->
-    <!--   Freemarker SpringBoot -->
-    <!-- ================== -->
+    <!-- ===================== -->
+    <!-- Freemarker SpringBoot -->
+    <!-- ===================== -->
     <dependency>
       <groupId>org.springframework.boot</groupId>
       <artifactId>spring-boot-starter-freemarker</artifactId>
+    </dependency>
+
+    <!-- =========== -->
+    <!-- Cache/Redis -->
+    <!-- =========== -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-cache</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-data-redis</artifactId>
+    </dependency>
+
+    <!-- ============================ -->
+    <!-- Needed for ComparableVersion -->
+    <!-- ============================ -->
+    <dependency>
+      <groupId>org.apache.maven</groupId>
+      <artifactId>maven-artifact</artifactId>
+      <version>${maven.artifact.version}</version>
+    </dependency>
+
+    <!-- ================== -->
+    <!-- Weasis Dicom Tools -->
+    <!-- ================== -->
+    <dependency>
+      <groupId>org.weasis</groupId>
+      <artifactId>weasis-dicom-tools</artifactId>
+      <version>${weasis-dicom-tools.version}</version>
+      <exclusions>
+        <exclusion>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-log4j12</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.slf4j</groupId>
+          <artifactId>slf4j-api</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.weasis.thirdparty.org.opencv</groupId>
+          <artifactId>libopencv_java</artifactId>
+        </exclusion>
+        <exclusion>
+          <groupId>org.weasis.thirdparty.org.opencv</groupId>
+          <artifactId>opencv_java</artifactId>
+        </exclusion>
+      </exclusions>
     </dependency>
 
     <!-- ================== -->

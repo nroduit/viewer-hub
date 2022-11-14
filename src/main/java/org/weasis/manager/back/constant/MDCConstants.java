@@ -4,8 +4,6 @@ public class MDCConstants {
 
 	public static final String MDC_SERVICE = "SERVICE";
 
-	public static final String MDC_SUBSERVICE = "SUBSERVICE";
-
 	public static final String MDC_COMPONENT = "COMPONENT";
 
 	public static final String MDC_PARAM1 = "PARAM1";
