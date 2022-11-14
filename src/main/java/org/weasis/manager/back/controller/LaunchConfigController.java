@@ -191,9 +191,8 @@ public class LaunchConfigController {
 		}
 
 		// Retrieve qualifier if defined in launch configuration
-		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null ?
-		launchPropertiesMap.get(PreferredType.QUALIFIER.getCode())
-				.stream().findFirst().orElse(null) : null;
+		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null
+				? launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()).stream().findFirst().orElse(null) : null;
 
 		// Set packageVersion in freemarker model otherwise throw an exception
 		String packageVersionToUse = packageService.retrieveAvailablePackageVersionToUse(version, qualifier);

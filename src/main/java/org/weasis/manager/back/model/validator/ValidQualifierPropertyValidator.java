@@ -29,8 +29,7 @@ public class ValidQualifierPropertyValidator
 		implements ConstraintValidator<ValidQualifierProperty, WeasisPackageDefaultConfigurationProperties> {
 
 	@Override
-	public boolean isValid(
-			WeasisPackageDefaultConfigurationProperties weasisPackageVersionDefaultConfigurationProperty,
+	public boolean isValid(WeasisPackageDefaultConfigurationProperties weasisPackageVersionDefaultConfigurationProperty,
 			ConstraintValidatorContext constraintValidatorContext) {
 		String qualifier = weasisPackageVersionDefaultConfigurationProperty.getQualifier();
 		// If not null, check that qualifier contains "-" as first character and size > 2

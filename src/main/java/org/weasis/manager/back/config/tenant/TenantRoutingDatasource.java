@@ -42,9 +42,12 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	 * @param weasisManagerDataSourceUrl DataSource Url for weasis-manager
 	 * @param weasisManagerDataSourceUserName DataSourceUserName for weasis-manager
 	 * @param weasisManagerDataSourcePassword DataSourcePassword for weasis-manager
-	 * @param weasisManagerDataSourceDriverClassName DataSourceDriverClassName for weasis-manager
-	 * @param weasisManagerDataSourceHikariPoolName DataSourceHikariPoolName for weasis-manager
-	 * @param weasisManagerDataSourceHikariIdleTimeout DataSourceHikariIdleTimeout for weasis-manager
+	 * @param weasisManagerDataSourceDriverClassName DataSourceDriverClassName for
+	 * weasis-manager
+	 * @param weasisManagerDataSourceHikariPoolName DataSourceHikariPoolName for
+	 * weasis-manager
+	 * @param weasisManagerDataSourceHikariIdleTimeout DataSourceHikariIdleTimeout for
+	 * weasis-manager
 	 */
 	@Autowired
 	TenantRoutingDatasource(TenantIdentifierResolver tenantIdentifierResolver,
