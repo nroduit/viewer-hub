@@ -16,7 +16,7 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-  <version>0.0.23-SNAPSHOT</version>
+  <version>0.0.24-SNAPSHOT</version>
   <description>Weasis Manager</description>
 
   <!-- Properties -->
