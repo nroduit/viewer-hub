@@ -20,6 +20,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.web.context.WebApplicationContext;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.service.impl.LaunchPreferenceServiceImpl;
+import org.weasis.manager.back.service.impl.PackageServiceImpl;
 
 /**
  * Tests for LaunchConfigController
@@ -38,6 +39,9 @@ class LaunchConfigControllerTest {
 	@MockBean
 	private LaunchPreferenceServiceImpl launchPreferenceService;
 
+	@MockBean
+	private PackageServiceImpl packageService;
+
 	@BeforeEach
 	public void setUp(WebApplicationContext wac) {
 		this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
@@ -55,12 +59,12 @@ class LaunchConfigControllerTest {
 		// Mocked data
 		MultiValueMap<String, String> propertiesMap = new LinkedMultiValueMap<>();
 		propertiesMap.add(PreferredType.EXT_CFG.getCode(), "alternatecdb");
-		propertiesMap.add("svr", "http://weasis-dev.hcuge.ch");
+		propertiesMap.add("svr", "http://weasis-manager-dev.hcuge.ch");
 		propertiesMap.add("pro", "weasis.i18n ${svr}/weasis-i18n\n");
 		propertiesMap.add("cfgExt", "${cdbExt}/conf/ext-config${extCfg!}.properties");
 		propertiesMap.add("cfg", "${cdb}/conf/config.properties");
 		propertiesMap.add("cdb", "${svr}/weasis${ver!}");
-		propertiesMap.add("cdbExt", "${svr}/weasis-ext${ver!}");
+		propertiesMap.add("cdbExt", "{svr}/weasis-package/${packageVersion!}");
 		propertiesMap.add("host", "pc-13850");
 
 		// Mock service to return launch value
@@ -68,6 +72,7 @@ class LaunchConfigControllerTest {
 				Mockito.anyString(), Mockito.anyString())).thenReturn(propertiesMap);
 		Mockito.doCallRealMethod().when(launchPreferenceService).freeMarkerModelMapping(Mockito.any(Model.class),
 				Mockito.any(MultiValueMap.class));
+		Mockito.when(packageService.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any())).thenReturn("1.0.0-TEST");
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -81,7 +86,7 @@ class LaunchConfigControllerTest {
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/launchConfig").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
-						"<property name=\"felix.extended.config.properties\" value=\"http://weasis-dev.hcuge.ch/weasis-ext/conf/ext-config-alternatecdb.properties\" />")));
+						"<property name=\"felix.extended.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/weasis-package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\" />")));
 	}
 
 }

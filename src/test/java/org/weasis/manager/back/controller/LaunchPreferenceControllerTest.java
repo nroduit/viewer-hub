@@ -339,7 +339,7 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("{\"message\":\"Configs not created: wrong parameters\"}");
 		this.mockMvc
 				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content("[{" + "\"name\":\"\"}"))
+						.contentType(MediaType.APPLICATION_JSON_VALUE).content("[{" + "\"name\":\"\"}]"))
 				.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
