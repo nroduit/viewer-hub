@@ -14,7 +14,7 @@ import org.springframework.validation.annotation.Validated;
 import org.weasis.manager.back.util.StringUtil;
 
 @Validated
-@JsonPropertyOrder({ "httpTags","patients" })
+@JsonPropertyOrder({ "httpTags", "patients" })
 public class ArcQuery implements Serializable {
 
 	@Serial
@@ -51,7 +51,6 @@ public class ArcQuery implements Serializable {
 
 	@JsonIgnore
 	private Set<String> overrideDicomTags;
-
 
 	public ArcQuery() {
 		this.patients = new HashSet<>();
@@ -99,7 +98,6 @@ public class ArcQuery implements Serializable {
 		this.additionnalParameters = additionnalParameters;
 	}
 
-
 	public Set<Patient> getPatients() {
 		return patients;
 	}
@@ -125,8 +123,8 @@ public class ArcQuery implements Serializable {
 	}
 
 	public String getOverrideDicomTagsList() {
-		return overrideDicomTags != null && !overrideDicomTags.isEmpty() ? String.join(StringUtil.COMMA,
-				overrideDicomTags) : null;
+		return overrideDicomTags != null && !overrideDicomTags.isEmpty()
+				? String.join(StringUtil.COMMA, overrideDicomTags) : null;
 	}
 
 	public void setOverrideDicomTagsList(String overrideDicomTagsList) {
@@ -151,18 +149,17 @@ public class ArcQuery implements Serializable {
 		}
 		ArcQuery arcQuery = (ArcQuery) o;
 		return requireOnlySOPInstanceUID == arcQuery.requireOnlySOPInstanceUID
-				&& Objects.equals(patients, arcQuery.patients) && Objects.equals(httpTags,
-				arcQuery.httpTags) && Objects.equals(messages, arcQuery.messages)
-				&& Objects.equals(arcId, arcQuery.arcId) && Objects.equals(baseUrl,
-				arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
+				&& Objects.equals(patients, arcQuery.patients) && Objects.equals(httpTags, arcQuery.httpTags)
+				&& Objects.equals(messages, arcQuery.messages) && Objects.equals(arcId, arcQuery.arcId)
+				&& Objects.equals(baseUrl, arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
 				&& Objects.equals(additionnalParameters, arcQuery.additionnalParameters)
 				&& Objects.equals(overrideDicomTagsList, arcQuery.overrideDicomTagsList);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(patients, httpTags, messages, arcId, baseUrl, webLogin,
-				requireOnlySOPInstanceUID, additionnalParameters, overrideDicomTagsList);
+		return Objects.hash(patients, httpTags, messages, arcId, baseUrl, webLogin, requireOnlySOPInstanceUID,
+				additionnalParameters, overrideDicomTagsList);
 	}
 
 	/**
@@ -176,7 +173,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	/**
-	 * Retrieve in the  arc query the patient corresponding to the patient id in parameter
+	 * Retrieve in the arc query the patient corresponding to the patient id in parameter
 	 * @param patientId Patient Id to evaluate
 	 * @return Patient found
 	 */

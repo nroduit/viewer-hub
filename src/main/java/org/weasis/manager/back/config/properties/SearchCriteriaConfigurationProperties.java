@@ -32,4 +32,5 @@ public class SearchCriteriaConfigurationProperties {
 	public void setDeactivated(Set<QueryLevelType> deactivated) {
 		this.deactivated = deactivated;
 	}
+
 }

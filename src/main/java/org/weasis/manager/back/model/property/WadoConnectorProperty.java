@@ -28,7 +28,8 @@ public class WadoConnectorProperty {
 	private String additionnalParameters;
 
 	// example: 0x11112222
-	private Set<@Pattern(regexp = "0x[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]") String> overrideDicomTags;
+	private Set<@Pattern(
+			regexp = "0x[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]") String> overrideDicomTags;
 
 	private Map<String, String> httpTags = new HashMap<>();
 
@@ -103,4 +104,5 @@ public class WadoConnectorProperty {
 	public void setHttpTags(Map<String, String> httpTags) {
 		this.httpTags = httpTags;
 	}
+
 }

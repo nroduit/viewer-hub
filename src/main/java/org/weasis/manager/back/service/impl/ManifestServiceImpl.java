@@ -81,20 +81,20 @@ public class ManifestServiceImpl implements ManifestService {
 					searchCriteria.getArchive());
 		}
 		// Series Instance Uid
-		if (!searchCriteria.getSeriesUID().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.SERIE_INSTANCE_UID)) {
+		if (!searchCriteria.getSeriesUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
+				.contains(QueryLevelType.SERIE_INSTANCE_UID)) {
 			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
 					searchCriteria.getArchive());
 		}
 		// Accession Number
-		if (!searchCriteria.getAccessionNumber().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+		if (!searchCriteria.getAccessionNumber().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
+				.contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
 			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 					searchCriteria.getArchive());
 		}
 		// Study Uid
-		if (!searchCriteria.getStudyUID().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+		if (!searchCriteria.getStudyUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
+				.contains(QueryLevelType.STUDY_INSTANCE_UID)) {
 			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 					searchCriteria.getArchive());
 		}
@@ -124,13 +124,13 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
-			if (!searchCriteria.getAccessionNumber().isEmpty()
-					&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+			if (!searchCriteria.getAccessionNumber().isEmpty() && !searchCriteriaConfigurationProperties
+					.getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
 				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 						searchCriteria.getArchive());
 			}
-			else if (!searchCriteria.getStudyUID().isEmpty()
-					&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+			else if (!searchCriteria.getStudyUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
+					.contains(QueryLevelType.STUDY_INSTANCE_UID)) {
 				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 						searchCriteria.getArchive());
 			}

@@ -33,8 +33,7 @@ public class ExistingConnectorValidator implements ConstraintValidator<ExistingC
 	private final ConnectorConfigurationProperties connectorConfigurationProperties;
 
 	@Autowired
-	public ExistingConnectorValidator(
-			ConnectorConfigurationProperties connectorConfigurationProperties) {
+	public ExistingConnectorValidator(ConnectorConfigurationProperties connectorConfigurationProperties) {
 		this.connectorConfigurationProperties = connectorConfigurationProperties;
 	}
 

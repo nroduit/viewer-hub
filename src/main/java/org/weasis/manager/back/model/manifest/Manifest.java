@@ -116,7 +116,8 @@ public class Manifest implements Serializable {
 	}
 
 	/**
-	 * Retrieve in the manifest the patient corresponding to the patient id and the archive id in parameter
+	 * Retrieve in the manifest the patient corresponding to the patient id and the
+	 * archive id in parameter
 	 * @param patientId Patient Id to evaluate
 	 * @param archiveId Archive Id to evaluate
 	 * @return Patient found
@@ -173,9 +174,8 @@ public class Manifest implements Serializable {
 					.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
 		}
 		// Require Only SOP InstanceUID
-		arcQuery.setRequireOnlySOPInstanceUID(
-				connector.getWado().getRequireOnlySOPInstanceUID() != null && connector.getWado()
-						.getRequireOnlySOPInstanceUID());
+		arcQuery.setRequireOnlySOPInstanceUID(connector.getWado().getRequireOnlySOPInstanceUID() != null
+				&& connector.getWado().getRequireOnlySOPInstanceUID());
 		// Additional Parameters
 		arcQuery.setAdditionnalParameters(connector.getWado().getAdditionnalParameters());
 		// Override Dicom Tags List
