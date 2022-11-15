@@ -374,7 +374,25 @@
               <pnpmEnable>true</pnpmEnable>
             </configuration>
           </plugin>
+          <plugin>
+            <groupId>org.jacoco</groupId>
+            <artifactId>jacoco-maven-plugin</artifactId>
+            <configuration>
+              <excludes>
+                <exclude>**/weasis-package/**</exclude>
+              </excludes>
+            </configuration>
+          </plugin>
         </plugins>
+        <resources>
+          <resource>
+            <directory>src/main/resources</directory>
+            <filtering>true</filtering>
+          </resource>
+          <resource>
+            <directory>${project.basedir}/packages</directory>
+          </resource>
+        </resources>
       </build>
     </profile>
   </profiles>
