@@ -20,3 +20,28 @@ weasis-manager:
 weasis:
   server:
     url: ${BACKEND_URI}
+  #  - Weasis package versions
+  package:
+    version:
+      default:
+        number: 1.0.0
+        qualifier: -TEST
+
+#  - Connectors
+connector:
+  config:
+    test:
+      type: DICOM
+      # ----------   Wado -------------
+      wado:
+        #   WADO server base URL
+        url: test
+        #   If WADO server requires http authentication
+        login: test
+        password: test
+      # --------   For dicom ----------
+      dicom-connector:
+        calling-aet: test
+        aet: test
+        host: test
+        port: 00001
