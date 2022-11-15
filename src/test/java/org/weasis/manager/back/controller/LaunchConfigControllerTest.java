@@ -72,7 +72,8 @@ class LaunchConfigControllerTest {
 				Mockito.anyString(), Mockito.anyString())).thenReturn(propertiesMap);
 		Mockito.doCallRealMethod().when(launchPreferenceService).freeMarkerModelMapping(Mockito.any(Model.class),
 				Mockito.any(MultiValueMap.class));
-		Mockito.when(packageService.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any())).thenReturn("1.0.0-TEST");
+		Mockito.when(packageService.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any()))
+				.thenReturn("1.0.0-TEST");
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
