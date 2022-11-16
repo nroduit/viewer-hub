@@ -14,16 +14,12 @@ public class FreemarkerConfiguration implements BeanPostProcessor {
 	@Value("${weasis-manager.server.url}")
 	private String weasisManagerServerUrl;
 
-	@Value("${weasis.server.url}")
-	private String weasisServerUrl;
-
 	@Override
 	public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
 		if (bean instanceof FreeMarkerConfigurer) {
 			FreeMarkerConfigurer configurer = (FreeMarkerConfigurer) bean;
 			Map<String, Object> sharedVariables = new HashMap<>();
 			sharedVariables.put("weasisManagerServerUrl", weasisManagerServerUrl);
-			sharedVariables.put("weasisServerUrl", weasisServerUrl);
 			configurer.setFreemarkerVariables(sharedVariables);
 		}
 		return bean;
