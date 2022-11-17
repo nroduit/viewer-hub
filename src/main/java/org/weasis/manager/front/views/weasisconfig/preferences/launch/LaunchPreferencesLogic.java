@@ -72,21 +72,21 @@ public class LaunchPreferencesLogic implements Serializable {
 		try {
 			List<TargetEntity> targets;
 			switch (targetTypeSelected) {
-			case USER:
-				targets = targetService.retrieveTargetsByType(TargetType.USER);
-				break;
-			case HOST:
-				targets = targetService.retrieveTargetsByType(TargetType.HOST);
-				break;
-			case USER_GROUP:
-				targets = targetService.retrieveTargetsByType(TargetType.USER_GROUP);
-				break;
-			case HOST_GROUP:
-				targets = targetService.retrieveTargetsByType(TargetType.HOST_GROUP);
-				break;
-			default:
-				targets = new ArrayList<>();
-				break;
+				case USER:
+					targets = targetService.retrieveTargetsByType(TargetType.USER);
+					break;
+				case HOST:
+					targets = targetService.retrieveTargetsByType(TargetType.HOST);
+					break;
+				case USER_GROUP:
+					targets = targetService.retrieveTargetsByType(TargetType.USER_GROUP);
+					break;
+				case HOST_GROUP:
+					targets = targetService.retrieveTargetsByType(TargetType.HOST_GROUP);
+					break;
+				default:
+					targets = new ArrayList<>();
+					break;
 			}
 			view.loadTargets(targets);
 		}

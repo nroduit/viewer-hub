@@ -147,15 +147,15 @@ public class MessageBox extends Composite<Div> {
 
 		if (message != null) {
 			switch (message.getFormat()) {
-			case TEXT:
-				contentDiv.setText(message.getText());
-				break;
-			case HTML:
-				contentDiv.removeAll();
-				contentDiv.add(new Html("<span>" + message.getText() + "</span>"));
-				break;
-			default:
-				break;
+				case TEXT:
+					contentDiv.setText(message.getText());
+					break;
+				case HTML:
+					contentDiv.removeAll();
+					contentDiv.add(new Html("<span>" + message.getText() + "</span>"));
+					break;
+				default:
+					break;
 			}
 		}
 	}
@@ -223,15 +223,15 @@ public class MessageBox extends Composite<Div> {
 	private void updateContentDiv() {
 		if (message != null) {
 			switch (message.getFormat()) {
-			case TEXT:
-				contentDiv.setText(message.getText());
-				break;
-			case HTML:
-				contentDiv.removeAll();
-				contentDiv.add(new Html("<span>" + message.getText() + "</span>"));
-				break;
-			default:
-				break;
+				case TEXT:
+					contentDiv.setText(message.getText());
+					break;
+				case HTML:
+					contentDiv.removeAll();
+					contentDiv.add(new Html("<span>" + message.getText() + "</span>"));
+					break;
+				default:
+					break;
 			}
 		}
 	}

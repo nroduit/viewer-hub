@@ -300,12 +300,12 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 					TargetEntity targetEntity = new TargetEntity();
 					targetEntity.setName(customValue);
 					switch (selectedTargetType) {
-					case HOST:
-						targetEntity.setType(TargetType.HOST);
-						break;
-					case USER:
-						targetEntity.setType(TargetType.USER);
-						break;
+						case HOST:
+							targetEntity.setType(TargetType.HOST);
+							break;
+						case USER:
+							targetEntity.setType(TargetType.USER);
+							break;
 					}
 					targets.add(targetEntity);
 					targetsDataProvider.refreshAll();

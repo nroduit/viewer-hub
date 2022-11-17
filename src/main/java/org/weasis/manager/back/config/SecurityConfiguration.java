@@ -16,33 +16,72 @@
 
 package org.weasis.manager.back.config;
 
-import org.springframework.context.annotation.Configuration;
+import ch.hcuge.springcloud.security.oauth2.resource.keycloak.web.KeycloakConverter;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
+import org.springframework.boot.actuate.context.ShutdownEndpoint;
+import org.springframework.context.annotation.Bean;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
-import org.springframework.security.config.annotation.web.builders.WebSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
-import org.springframework.security.config.annotation.web.configuration.WebSecurityConfigurerAdapter;
+import org.springframework.security.web.SecurityFilterChain;
 
-@Configuration
+//@Configuration
+//@EnableWebSecurity
+// public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
+//
+// private static final String LOGIN_URL = "/login";
+//
+// @Override
+// protected void configure(HttpSecurity http) throws Exception {
+// http.csrf().ignoringAntMatchers("/**",
+// LOGIN_URL).and().authorizeRequests().anyRequest().permitAll();
+// }
+//
+// @Override
+// public void configure(WebSecurity web) {
+// // Access to static resources, bypassing Spring security.
+// web.ignoring().antMatchers("/VAADIN/**",
+// // the standard favicon URI
+// "/favicon.ico",
+// // web application manifest
+// "/manifest.webmanifest", "/sw.js", "/offline.html",
+// "/sw-runtime-resources-precache.js",
+// // icons and images
+// "/icons/logo**", "/logo/weasis.svg");
+// }
+//
+// }
+
 @EnableWebSecurity
-public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
+public class SecurityConfiguration {
 
 	private static final String LOGIN_URL = "/login";
 
-	@Override
-	protected void configure(HttpSecurity http) throws Exception {
-		http.csrf().ignoringAntMatchers("/**", LOGIN_URL).and().authorizeRequests().anyRequest().permitAll();
+	@Bean
+	KeycloakConverter keycloakConverter(@Value("${spring.application.name}") String applicationName) {
+		return new KeycloakConverter(applicationName);
 	}
 
-	@Override
-	public void configure(WebSecurity web) {
-		// Access to static resources, bypassing Spring security.
-		web.ignoring().antMatchers("/VAADIN/**",
-				// the standard favicon URI
-				"/favicon.ico",
-				// web application manifest
-				"/manifest.webmanifest", "/sw.js", "/offline.html", "/sw-runtime-resources-precache.js",
-				// icons and images
-				"/icons/logo**", "/logo/weasis.svg");
+	@Bean
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, KeycloakConverter keycloakConverter)
+			throws Exception {
+		// @formatter:off
+		http.csrf().ignoringAntMatchers( "/**",LOGIN_URL).and()
+				.authorizeHttpRequests((authorize) -> authorize
+						.antMatchers("/actuator/**").permitAll()
+						.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class)).denyAll()
+						// TODO currently no security: find a way for Weasis (kiosque)
+//						.anyRequest().authenticated()
+								.anyRequest().permitAll())
+//				.oauth2ResourceServer(oauth2 ->
+//						oauth2
+//								.jwt()
+//								.jwtAuthenticationConverter(keycloakConverter.grantedAuthoritiesExtractor())
+//				)
+		;
+
+		// @formatter:on
+		return http.build();
 	}
 
 }
