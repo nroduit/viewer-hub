@@ -36,10 +36,13 @@
 <!--    <revision>0.0.0</revision>-->
     <revision>SNAPSHOT</revision>
     <!-- Needed for deployment HUG -->
-<!--    <spring-boot.build-image.imageName></spring-boot.build-image.imageName>-->
+    <spring-boot.build-image.imageName></spring-boot.build-image.imageName>
 <!--    <docker-registry-username></docker-registry-username>-->
+    <publish-docker-registry-username></publish-docker-registry-username>
 <!--    <docker-registry-password></docker-registry-password>-->
-<!--    <docker-registry></docker-registry>-->
+    <publish-docker-registry-password></publish-docker-registry-password>
+    <docker-registry></docker-registry>
+    <publish-docker-registry></publish-docker-registry>
   </properties>
 
   <dependencyManagement>
