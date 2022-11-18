@@ -16,7 +16,8 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-  <version>0.0.26-SNAPSHOT</version>
+<!--  <version>0.0.26-SNAPSHOT</version>-->
+  <version>${revision}</version>
   <description>Weasis Manager</description>
 
   <!-- Properties -->
@@ -32,11 +33,13 @@
     <vaadin.version>22.0.24</vaadin.version>
     <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
     <maven.artifact.version>3.8.6</maven.artifact.version>
+<!--    <revision>0.0.0</revision>-->
+    <revision>SNAPSHOT</revision>
     <!-- Needed for deployment HUG -->
-    <spring-boot.build-image.imageName></spring-boot.build-image.imageName>
-    <docker-registry-username></docker-registry-username>
-    <docker-registry-password></docker-registry-password>
-    <docker-registry></docker-registry>
+<!--    <spring-boot.build-image.imageName></spring-boot.build-image.imageName>-->
+<!--    <docker-registry-username></docker-registry-username>-->
+<!--    <docker-registry-password></docker-registry-password>-->
+<!--    <docker-registry></docker-registry>-->
   </properties>
 
   <dependencyManagement>
