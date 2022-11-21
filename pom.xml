@@ -16,7 +16,6 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-<!--  <version>0.0.26-SNAPSHOT</version>-->
   <version>${revision}</version>
   <description>Weasis Manager</description>
 
@@ -29,12 +28,10 @@
     <liquibase.version>4.12.0</liquibase.version>
     <jackson.version>2.14.0-rc2</jackson.version>
     <h2.version>2.1.214</h2.version>
-<!--    TODO currently pipeline jenkins only have node js 16.13 and vaadin 23 requires node js mini 16.14...-->
-<!--    <vaadin.version>23.2.8</vaadin.version>-->
-    <vaadin.version>22.0.24</vaadin.version>
+    <vaadin.version>23.2.8</vaadin.version>
     <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
     <maven.artifact.version>3.8.6</maven.artifact.version>
-
+    <node.version>v19.1.0</node.version>
   </properties>
 
   <dependencyManagement>
@@ -360,6 +357,7 @@
             </executions>
             <configuration>
               <pnpmEnable>true</pnpmEnable>
+              <nodeVersion>${node.version}</nodeVersion>
             </configuration>
           </plugin>
           <plugin>
