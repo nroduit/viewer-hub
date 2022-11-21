@@ -287,18 +287,6 @@
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
-        <configuration>
-          <image>
-            <name>${spring-boot.build-image.imageName}</name>
-          </image>
-          <docker>
-            <publishRegistry>
-              <username>${docker-registry-username}</username>
-              <password>${docker-registry-password}</password>
-              <url>${docker-registry}</url>
-            </publishRegistry>
-          </docker>
-        </configuration>
       </plugin>
       <plugin>
         <groupId>org.apache.maven.plugins</groupId>
