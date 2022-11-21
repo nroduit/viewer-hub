@@ -16,7 +16,6 @@
   <artifactId>weasis-manager</artifactId>
   <groupId>org.weasis.manager</groupId>
   <name>${project.artifactId}</name>
-<!--  <version>0.0.26-SNAPSHOT</version>-->
   <version>${revision}</version>
   <description>Weasis Manager</description>
 
@@ -32,7 +31,7 @@
     <vaadin.version>23.2.8</vaadin.version>
     <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
     <maven.artifact.version>3.8.6</maven.artifact.version>
-
+    <node.version>v19.1.0</node.version>
   </properties>
 
   <dependencyManagement>
@@ -358,7 +357,7 @@
             </executions>
             <configuration>
               <pnpmEnable>true</pnpmEnable>
-              <nodeVersion>v19.1.0</nodeVersion>
+              <nodeVersion>${node.version}</nodeVersion>
             </configuration>
           </plugin>
           <plugin>
