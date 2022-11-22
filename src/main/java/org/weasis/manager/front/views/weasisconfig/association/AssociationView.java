@@ -4,6 +4,8 @@ import com.vaadin.flow.component.AbstractField;
 import com.vaadin.flow.component.accordion.Accordion;
 import com.vaadin.flow.component.accordion.AccordionPanel;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.combobox.ComboBox.ItemFilter;
+import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.details.DetailsVariant;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Label;
@@ -21,7 +23,6 @@ import java.util.Objects;
 import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.vaadin.gatanaso.MultiselectComboBox;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
@@ -139,19 +140,19 @@ public class AssociationView extends AbstractView {
 	 * Create a value provider for column BelongToMemberOf
 	 * @return Value Provider created
 	 */
-	private ValueProvider<AssociationModel, MultiselectComboBox<TargetEntity>> createMultiSelectComboBoxBelongToMemberOfValueProvider() {
+	private ValueProvider<AssociationModel, MultiSelectComboBox<TargetEntity>> createMultiSelectComboBoxBelongToMemberOfValueProvider() {
 
 		// Retrieve all targets
 		List<TargetEntity> belongToMemberOfTargets = associationLogic.retrieveAllTargets();
 
 		return associationModel -> {
-			MultiselectComboBox<TargetEntity> multiselectComboBox = new MultiselectComboBox<>();
+			MultiSelectComboBox<TargetEntity> multiselectComboBox = new MultiSelectComboBox<>();
 			multiselectComboBox.setWidth("100%");
 			multiselectComboBox.setItemLabelGenerator(TargetEntity::getName);
 
 			// Set filter on each column in order to display the corresponding list of
 			// targets depending on the target type
-			MultiselectComboBox.ItemFilter<TargetEntity> itemFilter = belongToMemberOfItemFilter(associationModel);
+			ItemFilter<TargetEntity> itemFilter = belongToMemberOfItemFilter(associationModel);
 
 			// Set filter and values
 			multiselectComboBox.setItems(itemFilter, belongToMemberOfTargets);
@@ -174,7 +175,7 @@ public class AssociationView extends AbstractView {
 	 * @param associationModel Association Model
 	 * @return the item filter created
 	 */
-	private MultiselectComboBox.ItemFilter<TargetEntity> belongToMemberOfItemFilter(AssociationModel associationModel) {
+	private ItemFilter<TargetEntity> belongToMemberOfItemFilter(AssociationModel associationModel) {
 		return (item, filter) ->
 		// Autocomplete depending on the input of the user
 		(filter.length() <= 0 || StringUtils.containsIgnoreCase(item.getName(), filter.trim())) &&

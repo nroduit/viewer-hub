@@ -165,18 +165,11 @@
       <version>2.0.0</version>
     </dependency>
 
-    <!-- Vaadin - Multi select combobox -->
-    <dependency>
-      <artifactId>multiselect-combo-box-flow</artifactId>
-      <groupId>org.vaadin.gatanaso</groupId>
-      <version>4.0.0-rc2</version>
-    </dependency>
-
     <!-- Vaadin - Grid pagination -->
     <dependency>
       <groupId>org.vaadin.klaudeta</groupId>
       <artifactId>grid-pagination</artifactId>
-      <version>2.0.10</version>
+      <version>3.0.0</version>
     </dependency>
 
     <!-- Vaadin - Data provider Spring Data -->
