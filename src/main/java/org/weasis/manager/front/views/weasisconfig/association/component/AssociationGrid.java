@@ -1,12 +1,12 @@
 package org.weasis.manager.front.views.weasisconfig.association.component;
 
 import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.function.ValueProvider;
-import org.vaadin.gatanaso.MultiselectComboBox;
 import org.vaadin.klaudeta.PaginatedGrid;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
@@ -17,7 +17,7 @@ import org.weasis.manager.front.views.weasisconfig.association.AssociationDataPr
 /**
  * Grid for the association view
  */
-public class AssociationGrid extends PaginatedGrid<AssociationModel> {
+public class AssociationGrid extends PaginatedGrid<AssociationModel, AssociationModelFilter> {
 
 	private static final long serialVersionUID = 7487292527201937763L;
 
@@ -31,7 +31,7 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel> {
 	private AssociationDataProvider<AssociationModel> originalDataProvider;
 
 	// Value provider for column BelongToMemberOf
-	private final ValueProvider<AssociationModel, MultiselectComboBox<TargetEntity>> multiSelectComboBoxBelongToMemberOfValueProvider;
+	private final ValueProvider<AssociationModel, MultiSelectComboBox<TargetEntity>> multiSelectComboBoxBelongToMemberOfValueProvider;
 
 	/**
 	 * Constructor
@@ -41,7 +41,7 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel> {
 	 */
 	// public AssociationGrid(ListDataProvider<AssociationModel> originalDataProvider,
 	public AssociationGrid(AssociationDataProvider<AssociationModel> originalDataProvider,
-			ValueProvider<AssociationModel, MultiselectComboBox<TargetEntity>> multiSelectComboBoxBelongToMemberOfValueProvider) {
+			ValueProvider<AssociationModel, MultiSelectComboBox<TargetEntity>> multiSelectComboBoxBelongToMemberOfValueProvider) {
 
 		this.originalDataProvider = originalDataProvider;
 		this.multiSelectComboBoxBelongToMemberOfValueProvider = multiSelectComboBoxBelongToMemberOfValueProvider;
