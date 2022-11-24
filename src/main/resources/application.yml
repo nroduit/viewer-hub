@@ -23,7 +23,7 @@ spring:
         enabled: false
     config:
       discovery:
-        enabled: false
+        enabled: true
       fail-fast: true
       name: ${spring.application.name}
       label: ${ENVIRONMENT}
