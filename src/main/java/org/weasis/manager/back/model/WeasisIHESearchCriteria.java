@@ -131,18 +131,18 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		}
 		WeasisIHESearchCriteria that = (WeasisIHESearchCriteria) o;
 		return requestType == that.requestType && Objects.equals(patientID, that.patientID)
-				&& Objects.equals(studyUID, that.studyUID) && Objects.equals(
-				accessionNumber, that.accessionNumber) && Objects.equals(patientName,
-				that.patientName) && Objects.equals(patientBirthDate, that.patientBirthDate)
-				&& Objects.equals(viewerType, that.viewerType) && Objects.equals(
-				diagnosticQuality, that.diagnosticQuality) && Objects.equals(keyImagesOnly,
-				that.keyImagesOnly);
+				&& Objects.equals(studyUID, that.studyUID) && Objects.equals(accessionNumber, that.accessionNumber)
+				&& Objects.equals(patientName, that.patientName)
+				&& Objects.equals(patientBirthDate, that.patientBirthDate)
+				&& Objects.equals(viewerType, that.viewerType)
+				&& Objects.equals(diagnosticQuality, that.diagnosticQuality)
+				&& Objects.equals(keyImagesOnly, that.keyImagesOnly);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(super.hashCode(), requestType, patientID, studyUID, accessionNumber,
-				patientName, patientBirthDate, viewerType, diagnosticQuality, keyImagesOnly);
+		return Objects.hash(super.hashCode(), requestType, patientID, studyUID, accessionNumber, patientName,
+				patientBirthDate, viewerType, diagnosticQuality, keyImagesOnly);
 	}
 
 	@Override

@@ -86,16 +86,14 @@ public class WeasisSearchCriteria extends SearchCriteria {
 			return false;
 		}
 		WeasisSearchCriteria that = (WeasisSearchCriteria) o;
-		return Objects.equals(patientID, that.patientID) && Objects.equals(studyUID,
-				that.studyUID) && Objects.equals(accessionNumber, that.accessionNumber)
-				&& Objects.equals(seriesUID, that.seriesUID) && Objects.equals(objectUID,
-				that.objectUID);
+		return Objects.equals(patientID, that.patientID) && Objects.equals(studyUID, that.studyUID)
+				&& Objects.equals(accessionNumber, that.accessionNumber) && Objects.equals(seriesUID, that.seriesUID)
+				&& Objects.equals(objectUID, that.objectUID);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(super.hashCode(), patientID, studyUID, accessionNumber, seriesUID,
-				objectUID);
+		return Objects.hash(super.hashCode(), patientID, studyUID, accessionNumber, seriesUID, objectUID);
 	}
 
 	@Override

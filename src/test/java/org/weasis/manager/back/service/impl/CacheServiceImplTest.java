@@ -19,30 +19,33 @@ import org.weasis.manager.back.service.CacheService;
 @Slf4j
 class CacheServiceImplTest {
 
-  // Mocks
-  private final RedisCacheManager redisCacheManagerMock = Mockito.mock(RedisCacheManager.class);
-  private final RedisTemplate<String, Manifest>  manifestRedisTemplateMock = Mockito.mock(RedisTemplate.class);
-  private final RedisTemplate<String, String> packageVersionRedisTemplateMock = Mockito.mock(RedisTemplate.class);
+	// Mocks
+	private final RedisCacheManager redisCacheManagerMock = Mockito.mock(RedisCacheManager.class);
 
-  // Service
-  private CacheService cacheService;
+	private final RedisTemplate<String, Manifest> manifestRedisTemplateMock = Mockito.mock(RedisTemplate.class);
 
-  @BeforeEach
-  public void setUp() {
-    cacheService = new CacheServiceImpl(redisCacheManagerMock, manifestRedisTemplateMock, packageVersionRedisTemplateMock);
-  }
+	private final RedisTemplate<String, String> packageVersionRedisTemplateMock = Mockito.mock(RedisTemplate.class);
 
-  @Test
-  void when_searchParametersChange_then_keyBuiltShouldBeDifferent(){
-    // Build keys
-    WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
-    weasisSearchCriteria.setArchive(Set.of("A", "B"));
-    String key = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
-    weasisSearchCriteria.getArchive().add("C");
-    String keyToCompare = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
+	// Service
+	private CacheService cacheService;
 
-    // Test keys
-    assertNotEquals(key, keyToCompare);
-  }
+	@BeforeEach
+	public void setUp() {
+		cacheService = new CacheServiceImpl(redisCacheManagerMock, manifestRedisTemplateMock,
+				packageVersionRedisTemplateMock);
+	}
+
+	@Test
+	void when_searchParametersChange_then_keyBuiltShouldBeDifferent() {
+		// Build keys
+		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		weasisSearchCriteria.setArchive(Set.of("A", "B"));
+		String key = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
+		weasisSearchCriteria.getArchive().add("C");
+		String keyToCompare = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
+
+		// Test keys
+		assertNotEquals(key, keyToCompare);
+	}
 
 }

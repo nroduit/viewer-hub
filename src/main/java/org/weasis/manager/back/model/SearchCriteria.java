@@ -203,7 +203,6 @@ public abstract class SearchCriteria {
 	// this.gzip = gzip;
 	// }
 
-
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -213,18 +212,19 @@ public abstract class SearchCriteria {
 			return false;
 		}
 		SearchCriteria that = (SearchCriteria) o;
-		return Objects.equals(pro, that.pro) && Objects.equals(user, that.user)
-				&& Objects.equals(host, that.host) && Objects.equals(extCfg, that.extCfg)
-				&& Objects.equals(arg, that.arg) && Objects.equals(archive, that.archive)
-				&& Objects.equals(lowerDateTime, that.lowerDateTime) && Objects.equals(
-				upperDateTime, that.upperDateTime) && Objects.equals(mostRecentResults,
-				that.mostRecentResults) && Objects.equals(modalitiesInStudy, that.modalitiesInStudy)
+		return Objects.equals(pro, that.pro) && Objects.equals(user, that.user) && Objects.equals(host, that.host)
+				&& Objects.equals(extCfg, that.extCfg) && Objects.equals(arg, that.arg)
+				&& Objects.equals(archive, that.archive) && Objects.equals(lowerDateTime, that.lowerDateTime)
+				&& Objects.equals(upperDateTime, that.upperDateTime)
+				&& Objects.equals(mostRecentResults, that.mostRecentResults)
+				&& Objects.equals(modalitiesInStudy, that.modalitiesInStudy)
 				&& Objects.equals(containsInDescription, that.containsInDescription);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(pro, user, host, extCfg, arg, archive, lowerDateTime, upperDateTime,
-				mostRecentResults, modalitiesInStudy, containsInDescription);
+		return Objects.hash(pro, user, host, extCfg, arg, archive, lowerDateTime, upperDateTime, mostRecentResults,
+				modalitiesInStudy, containsInDescription);
 	}
+
 }
