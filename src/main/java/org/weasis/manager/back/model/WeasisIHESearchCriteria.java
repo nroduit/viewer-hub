@@ -126,20 +126,23 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		if (o == null || getClass() != o.getClass()) {
 			return false;
 		}
+		if (!super.equals(o)) {
+			return false;
+		}
 		WeasisIHESearchCriteria that = (WeasisIHESearchCriteria) o;
-		return Objects.equals(requestType, that.requestType) && Objects.equals(patientID, that.patientID)
-				&& Objects.equals(patientName, that.patientName)
-				&& Objects.equals(patientBirthDate, that.patientBirthDate)
-				&& Objects.equals(viewerType, that.viewerType)
-				&& Objects.equals(diagnosticQuality, that.diagnosticQuality)
-				&& Objects.equals(keyImagesOnly, that.keyImagesOnly) && Objects.equals(studyUID, that.studyUID)
-				&& Objects.equals(accessionNumber, that.accessionNumber);
+		return requestType == that.requestType && Objects.equals(patientID, that.patientID)
+				&& Objects.equals(studyUID, that.studyUID) && Objects.equals(
+				accessionNumber, that.accessionNumber) && Objects.equals(patientName,
+				that.patientName) && Objects.equals(patientBirthDate, that.patientBirthDate)
+				&& Objects.equals(viewerType, that.viewerType) && Objects.equals(
+				diagnosticQuality, that.diagnosticQuality) && Objects.equals(keyImagesOnly,
+				that.keyImagesOnly);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(requestType, patientID, patientName, patientBirthDate, viewerType, diagnosticQuality,
-				keyImagesOnly, studyUID, accessionNumber);
+		return Objects.hash(super.hashCode(), requestType, patientID, studyUID, accessionNumber,
+				patientName, patientBirthDate, viewerType, diagnosticQuality, keyImagesOnly);
 	}
 
 	@Override
