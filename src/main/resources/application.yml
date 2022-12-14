@@ -11,26 +11,16 @@ spring:
   application:
     name: weasis-manager
     version: '@project.version@'
-  autoconfigure:
-    exclude:
-    - org.springframework.boot.autoconfigure.amqp.RabbitAutoConfiguration
   cloud:
-    bus:
-      enabled: false
-      ack:
-        enabled: false
-      trace:
-        enabled: false
     config:
       discovery:
-        enabled: true
-        service-id: config-server
+        enabled: false
       fail-fast: true
       name: ${spring.application.name}
       label: ${ENVIRONMENT}
       uri: ${CONFIGSERVER_URI}
   config:
-    import: 'optional:configserver:'
+    import: 'configserver:'
   main:
     allow-bean-definition-overriding: true
   datasource:
@@ -50,7 +40,7 @@ spring:
 eureka:
   client:
     fetch-registry: true
-    register-with-eureka: true
+    register-with-eureka: false
     service-url:
       defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}
 
