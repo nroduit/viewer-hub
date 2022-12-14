@@ -9,7 +9,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver {
 
-	// Current tenant: ThreadLocal is used to prevent modifications of other requests' tenants
+	// Current tenant: ThreadLocal is used to prevent modifications of other requests'
+	// tenants
 	private final ThreadLocal<String> currentTenant; // = new ThreadLocal<>();
 
 	public TenantIdentifierResolver() {
