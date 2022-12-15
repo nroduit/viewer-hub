@@ -207,7 +207,7 @@ public class LaunchConfigController {
 	}
 
 	private static String removeEnglobingQuotes(String value) {
-		return value.replaceAll("^(?:\"|\")$", "");
+		return value.replaceAll("^\"|\"$", "");
 	}
 
 	/**

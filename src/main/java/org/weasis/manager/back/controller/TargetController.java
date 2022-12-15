@@ -10,6 +10,7 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import java.util.Objects;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataIntegrityViolationException;
@@ -103,7 +104,7 @@ public class TargetController {
 	 * @return Created targets with theirs created ids
 	 */
 	@PostMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<TargetEntity> targets) {
+	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<@Valid TargetEntity> targets) {
 		log.debug("TargetController -> createTarget");
 
 		ResponseEntity<List<TargetEntity>> response;

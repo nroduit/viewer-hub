@@ -39,10 +39,12 @@ public class GroupEntityPK implements Serializable {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		GroupEntityPK that = (GroupEntityPK) o;
 		return Objects.equals(groupId, that.groupId) && Objects.equals(memberId, that.memberId);
 	}

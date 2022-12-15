@@ -1,5 +1,6 @@
 package org.weasis.manager.back.config.tenant;
 
+import java.io.Serial;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.sql.DataSource;
@@ -10,7 +11,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class ConnectionProvider implements MultiTenantConnectionProvider {
 
-	DataSource dataSource;
+	@Serial
+	private static final long serialVersionUID = -8823226847957235585L;
+	private final DataSource dataSource;
 
 	@Autowired
 	public ConnectionProvider(DataSource dataSource) {
