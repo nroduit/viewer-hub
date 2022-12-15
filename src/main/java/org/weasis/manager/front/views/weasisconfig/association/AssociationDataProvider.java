@@ -25,14 +25,15 @@ public class AssociationDataProvider<T> extends FilterablePageableDataProvider<T
 	private final transient AssociationLogic associationLogic;
 
 	// Default sort order
-	private List<QuerySortOrder> defaultSortOrders;
+	private final List<QuerySortOrder> defaultSortOrders;
 
 	@Autowired
 	public AssociationDataProvider(AssociationLogic associationLogic) {
 		this.associationLogic = associationLogic;
-
 		// Default sort order
-		setSortOrders();
+		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
+		builder.thenAsc("name");
+		this.defaultSortOrders = builder.build();
 	}
 
 	@Override
@@ -50,15 +51,6 @@ public class AssociationDataProvider<T> extends FilterablePageableDataProvider<T
 	protected int sizeInBackEnd(Query<T, AssociationModelFilter> query) {
 		AssociationModelFilter filter = query.getFilter().orElse(new AssociationModelFilter());
 		return associationLogic.countAssociationModels(filter);
-	}
-
-	/**
-	 * Default sort order
-	 */
-	private void setSortOrders() {
-		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
-		builder.thenAsc("name");
-		defaultSortOrders = builder.build();
 	}
 
 }

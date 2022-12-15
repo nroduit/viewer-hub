@@ -11,7 +11,7 @@ public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver
 
 	// Current tenant: ThreadLocal is used to prevent modifications of other requests'
 	// tenants
-	private final ThreadLocal<String> currentTenant; // = new ThreadLocal<>();
+	private final ThreadLocal<String> currentTenant;
 
 	public TenantIdentifierResolver() {
 		this.currentTenant = new ThreadLocal<>();

@@ -32,6 +32,7 @@ public class AssociationLogic {
 	@Autowired
 	public AssociationLogic(final AssociationService associationService) {
 		this.associationService = associationService;
+		this.associationView = null;
 	}
 
 	/**
