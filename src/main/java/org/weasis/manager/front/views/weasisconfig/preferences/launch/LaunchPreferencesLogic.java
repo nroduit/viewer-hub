@@ -50,6 +50,7 @@ public class LaunchPreferencesLogic implements Serializable {
 	public LaunchPreferencesLogic(TargetService targetService, LaunchPreferenceService launchPreferenceService) {
 		this.targetService = targetService;
 		this.launchPreferenceService = launchPreferenceService;
+		this.view = null;
 	}
 
 	public void viewOpened() {

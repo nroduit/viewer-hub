@@ -58,6 +58,7 @@ public class ApplicationPreferencesLogic implements Serializable {
 		this.profileService = profileService;
 		this.moduleService = moduleService;
 		this.applicationPreferenceService = applicationPreferenceService;
+		this.view = null;
 	}
 
 	public void viewOpened() {
