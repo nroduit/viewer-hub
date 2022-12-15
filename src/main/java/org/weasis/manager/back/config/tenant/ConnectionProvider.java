@@ -13,6 +13,7 @@ public class ConnectionProvider implements MultiTenantConnectionProvider {
 
 	@Serial
 	private static final long serialVersionUID = -8823226847957235585L;
+
 	private final DataSource dataSource;
 
 	@Autowired
