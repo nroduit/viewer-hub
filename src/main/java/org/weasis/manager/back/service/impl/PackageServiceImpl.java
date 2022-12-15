@@ -53,8 +53,9 @@ public class PackageServiceImpl implements PackageService {
 	// Every 24h
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
 	public void refreshAvailablePackageVersionMapping() {
-		try (Stream<Path> streamPaths = Files.list(
-				Paths.get(Objects.requireNonNull(getClass().getClassLoader().getResource("weasis-package")).toURI()))) {
+		try (Stream<Path> streamPaths = Files.list(Paths.get(
+				Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+						.toURI()))) {
 
 			// Retrieve list of available weasis-manager package versions
 			Set<String> availableWeasisManagerPackageVersions = streamPaths.filter(Files::isDirectory)
@@ -107,9 +108,10 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private List<MinimalReleaseVersion> retrieveMinimalReleaseVersions() throws IOException, URISyntaxException {
 		ObjectMapper objectMapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
-		return objectMapper.readValue(Paths.get(Objects
-				.requireNonNull(getClass().getClassLoader().getResource("weasis-package/mapping-minimal-version.json"))
-				.toURI()).toFile(), new TypeReference<>() {
+		return objectMapper.readValue(
+				Paths.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
+						.getResource("weasis-package/mapping-minimal-version.json")).toURI()).toFile(),
+				new TypeReference<>() {
 				});
 	}
 
