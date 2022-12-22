@@ -144,6 +144,20 @@ public class Serie implements Serializable {
 				wadoTransferSyntaxUID, wadoCompressionRate, directDownloadThumbnail);
 	}
 
+	@Override
+	public String toString() {
+		return "Serie{" +
+				"instances=" + instances +
+				", seriesInstanceUID='" + seriesInstanceUID + '\'' +
+				", seriesDescription='" + seriesDescription + '\'' +
+				", seriesNumber=" + seriesNumber +
+				", modality='" + modality + '\'' +
+				", wadoTransferSyntaxUID='" + wadoTransferSyntaxUID + '\'' +
+				", wadoCompressionRate=" + wadoCompressionRate +
+				", directDownloadThumbnail='" + directDownloadThumbnail + '\'' +
+				'}';
+	}
+
 	/**
 	 * Merge the current serie with the serie in parameter
 	 * @param serieToMerge Serie to merge
@@ -158,5 +172,4 @@ public class Serie implements Serializable {
 		// Instances not in current serie: add directly
 		instances.addAll(instancesNotAlreadyInSerie);
 	}
-
 }

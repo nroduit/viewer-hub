@@ -54,4 +54,11 @@ public class HttpTag implements Serializable {
 		return Objects.hash(key, value);
 	}
 
+	@Override
+	public String toString() {
+		return "HttpTag{" +
+				"key='" + key + '\'' +
+				", value='" + value + '\'' +
+				'}';
+	}
 }

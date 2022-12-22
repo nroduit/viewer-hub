@@ -187,4 +187,15 @@ public class Manifest implements Serializable {
 		getArcQueries().add(arcQuery);
 	}
 
+	@Override
+	public String toString() {
+		return "Manifest{" +
+				"\nxmlns='" + xmlns + '\'' +
+				", \nxmlnsXsi='" + xmlnsXsi + '\'' +
+				", \narcQueries=" + arcQueries +
+				", \npresentations=" + presentations +
+				", \nselections=" + selections +
+				", \nuid='" + uid + '\'' +
+				'}';
+	}
 }

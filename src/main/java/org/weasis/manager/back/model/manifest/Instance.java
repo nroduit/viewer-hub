@@ -67,4 +67,12 @@ public class Instance implements Serializable {
 		return Objects.hash(sopInstanceUID, instanceNumber, directDownloadFile);
 	}
 
+	@Override
+	public String toString() {
+		return "Instance{" +
+				"sopInstanceUID='" + sopInstanceUID + '\'' +
+				", instanceNumber=" + instanceNumber +
+				", directDownloadFile='" + directDownloadFile + '\'' +
+				'}';
+	}
 }

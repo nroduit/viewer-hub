@@ -147,7 +147,17 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	@Override
 	public String toString() {
-		return "WeasisIHESearchCriteria{}";
+		return "\nWeasisIHESearchCriteria{\n" +
+				super.toString() + "\n" +
+				"requestType=" + requestType +
+				",\npatientID='" + patientID + '\'' +
+				",\nstudyUID=" + studyUID +
+				",\naccessionNumber=" + accessionNumber +
+				",\npatientName='" + patientName + '\'' +
+				",\npatientBirthDate=" + patientBirthDate +
+				",\nviewerType='" + viewerType + '\'' +
+				",\ndiagnosticQuality=" + diagnosticQuality +
+				",\nkeyImagesOnly=" + keyImagesOnly +
+				'}';
 	}
-
 }

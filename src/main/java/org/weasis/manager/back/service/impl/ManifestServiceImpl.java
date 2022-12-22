@@ -54,10 +54,12 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
+		log.info("\nManifest built for key:" + key + " and search criteria:"+searchCriteria);
 	}
 
 	@Override
 	public Manifest retrieveManifest(String key) {
+		log.info("\nManifest with key:" + key + "have been retrieved");
 		return cacheService.getManifest(key);
 	}
 

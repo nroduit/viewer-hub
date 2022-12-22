@@ -98,7 +98,13 @@ public class WeasisSearchCriteria extends SearchCriteria {
 
 	@Override
 	public String toString() {
-		return "WeasisSearchCriteria{}";
+		return "\nWeasisSearchCriteria{\n" +
+				super.toString() + "\n" +
+				"patientID=" + patientID +
+				",\nstudyUID=" + studyUID +
+				",\naccessionNumber=" + accessionNumber +
+				",\nseriesUID=" + seriesUID +
+				",\nobjectUID=" + objectUID +
+				'}';
 	}
-
 }

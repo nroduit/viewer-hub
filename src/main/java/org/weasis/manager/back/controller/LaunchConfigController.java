@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
+import java.util.stream.Collectors;
 import javax.servlet.http.HttpServletRequest;
 import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -169,7 +170,10 @@ public class LaunchConfigController {
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesFilledWithDBValues);
 
-		log.info("Launch config preferences have been retrieved");
+		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchPropertiesFilledWithDBValues;
+		log.info("\n[LAUNCH CONFIG PREFERENCES]\n"
+				+launchPropertiesFilledWithDBValues.keySet().stream()
+				.map(k -> k+"="+ finalLaunchPropertiesFilledWithDBValues.get(k)).collect(Collectors.joining(",\n")));
 
 		return "launchConfigTemplate";
 	}

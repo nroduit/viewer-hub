@@ -73,7 +73,7 @@ public class PreferenceController {
 		response = preferences == null || preferences.isEmpty() ? ResponseEntity.noContent().build()
 				: ResponseEntity.ok(preferences);
 
-		log.info("Preferences for user %s, profile %s have been retrieved".formatted(user, profile));
+		log.info("\nPreferences for user %s, profile %s have been retrieved:\n%s".formatted(user, profile, preferences));
 		return response;
 	}
 
@@ -110,7 +110,7 @@ public class PreferenceController {
 				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
 
-		log.info("Preferences for user %s, profile %s, module %s have been retrieved".formatted(user, profile, module));
+		log.info("\nPreferences for user %s, profile %s, module %s have been retrieved:\n%s".formatted(user, profile, module, preferences));
 		return response;
 	}
 

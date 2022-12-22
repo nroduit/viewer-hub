@@ -57,4 +57,12 @@ public class Message implements Serializable {
 		return Objects.hash(title, description, errorSeverity);
 	}
 
+	@Override
+	public String toString() {
+		return "Message{" +
+				"title='" + title + '\'' +
+				", description='" + description + '\'' +
+				", errorSeverity=" + errorSeverity +
+				'}';
+	}
 }

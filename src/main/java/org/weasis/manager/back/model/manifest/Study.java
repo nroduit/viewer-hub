@@ -164,6 +164,20 @@ public class Study implements Serializable {
 				referringPhysicianName);
 	}
 
+	@Override
+	public String toString() {
+		return "Study{" +
+				"series=" + series +
+				", studyInstanceUID='" + studyInstanceUID + '\'' +
+				", studyDescription='" + studyDescription + '\'' +
+				", studyDate=" + studyDate +
+				", studyTime=" + studyTime +
+				", accessionNumber='" + accessionNumber + '\'' +
+				", studyID='" + studyID + '\'' +
+				", referringPhysicianName='" + referringPhysicianName + '\'' +
+				'}';
+	}
+
 	/**
 	 * Merge the current study with the study in parameter
 	 * @param studyToMerge Serie to merge
@@ -195,5 +209,4 @@ public class Study implements Serializable {
 			}
 		});
 	}
-
 }
