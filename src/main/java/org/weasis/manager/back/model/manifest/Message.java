@@ -59,10 +59,8 @@ public class Message implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Message{" +
-				"title='" + title + '\'' +
-				", description='" + description + '\'' +
-				", errorSeverity=" + errorSeverity +
-				'}';
+		return "Message{" + "title='" + title + '\'' + ", description='" + description + '\'' + ", errorSeverity="
+				+ errorSeverity + '}';
 	}
+
 }

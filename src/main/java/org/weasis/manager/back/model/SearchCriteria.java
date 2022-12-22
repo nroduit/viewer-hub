@@ -229,16 +229,10 @@ public abstract class SearchCriteria {
 
 	@Override
 	public String toString() {
-		return "pro=" + pro +
-				",\nuser='" + user + '\'' +
-				",\nhost='" + host + '\'' +
-				",\nextCfg='" + extCfg + '\'' +
-				",\narg=" + arg +
-				",\narchive=" + archive +
-				",\nlowerDateTime=" + lowerDateTime +
-				",\nupperDateTime=" + upperDateTime +
-				",\nmostRecentResults=" + mostRecentResults +
-				",\nmodalitiesInStudy=" + modalitiesInStudy +
-				",\ncontainsInDescription=" + containsInDescription;
+		return "pro=" + pro + ",\nuser='" + user + '\'' + ",\nhost='" + host + '\'' + ",\nextCfg='" + extCfg + '\''
+				+ ",\narg=" + arg + ",\narchive=" + archive + ",\nlowerDateTime=" + lowerDateTime + ",\nupperDateTime="
+				+ upperDateTime + ",\nmostRecentResults=" + mostRecentResults + ",\nmodalitiesInStudy="
+				+ modalitiesInStudy + ",\ncontainsInDescription=" + containsInDescription;
 	}
+
 }

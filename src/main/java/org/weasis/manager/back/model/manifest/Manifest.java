@@ -189,13 +189,9 @@ public class Manifest implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Manifest{" +
-				"\nxmlns='" + xmlns + '\'' +
-				", \nxmlnsXsi='" + xmlnsXsi + '\'' +
-				", \narcQueries=" + arcQueries +
-				", \npresentations=" + presentations +
-				", \nselections=" + selections +
-				", \nuid='" + uid + '\'' +
-				'}';
+		return "Manifest{" + "\nxmlns='" + xmlns + '\'' + ", \nxmlnsXsi='" + xmlnsXsi + '\'' + ", \narcQueries="
+				+ arcQueries + ", \npresentations=" + presentations + ", \nselections=" + selections + ", \nuid='" + uid
+				+ '\'' + '}';
 	}
+
 }

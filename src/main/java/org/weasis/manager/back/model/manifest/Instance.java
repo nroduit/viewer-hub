@@ -69,10 +69,8 @@ public class Instance implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Instance{" +
-				"sopInstanceUID='" + sopInstanceUID + '\'' +
-				", instanceNumber=" + instanceNumber +
-				", directDownloadFile='" + directDownloadFile + '\'' +
-				'}';
+		return "Instance{" + "sopInstanceUID='" + sopInstanceUID + '\'' + ", instanceNumber=" + instanceNumber
+				+ ", directDownloadFile='" + directDownloadFile + '\'' + '}';
 	}
+
 }

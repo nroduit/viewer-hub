@@ -178,14 +178,9 @@ public class Patient implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Patient{" +
-				"studies=" + studies +
-				", patientID='" + patientID + '\'' +
-				", patientName='" + patientName + '\'' +
-				", issuerOfPatientID='" + issuerOfPatientID + '\'' +
-				", patientBirthDate=" + patientBirthDate +
-				", patientBirthTime=" + patientBirthTime +
-				", patientSex=" + patientSex +
-				'}';
+		return "Patient{" + "studies=" + studies + ", patientID='" + patientID + '\'' + ", patientName='" + patientName
+				+ '\'' + ", issuerOfPatientID='" + issuerOfPatientID + '\'' + ", patientBirthDate=" + patientBirthDate
+				+ ", patientBirthTime=" + patientBirthTime + ", patientSex=" + patientSex + '}';
 	}
+
 }

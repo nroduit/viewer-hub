@@ -166,16 +166,10 @@ public class Study implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Study{" +
-				"series=" + series +
-				", studyInstanceUID='" + studyInstanceUID + '\'' +
-				", studyDescription='" + studyDescription + '\'' +
-				", studyDate=" + studyDate +
-				", studyTime=" + studyTime +
-				", accessionNumber='" + accessionNumber + '\'' +
-				", studyID='" + studyID + '\'' +
-				", referringPhysicianName='" + referringPhysicianName + '\'' +
-				'}';
+		return "Study{" + "series=" + series + ", studyInstanceUID='" + studyInstanceUID + '\'' + ", studyDescription='"
+				+ studyDescription + '\'' + ", studyDate=" + studyDate + ", studyTime=" + studyTime
+				+ ", accessionNumber='" + accessionNumber + '\'' + ", studyID='" + studyID + '\''
+				+ ", referringPhysicianName='" + referringPhysicianName + '\'' + '}';
 	}
 
 	/**
@@ -209,4 +203,5 @@ public class Study implements Serializable {
 			}
 		});
 	}
+
 }

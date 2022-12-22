@@ -75,7 +75,7 @@ public class DisplayServiceImpl implements DisplayService {
 				? LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(dicomGetManifestCommand, weasisConfigCommand)
 				: LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(argumentCommands, weasisConfigCommand);
 
-		log.info("\n[LAUNCH URL]\n " + launchUrl + " \n[SEARCH CRITERIA] "+ searchCriteria);
+		log.info("\n[LAUNCH URL]\n " + launchUrl + " \n[SEARCH CRITERIA] " + searchCriteria);
 		return launchUrl;
 	}
 
