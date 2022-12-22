@@ -182,4 +182,19 @@ public class ArcQuery implements Serializable {
 				.findFirst().orElse(null);
 	}
 
+	@Override
+	public String toString() {
+		return "ArcQuery{" +
+				"patients=" + patients +
+				", httpTags=" + httpTags +
+				", messages=" + messages +
+				", arcId='" + arcId + '\'' +
+				", baseUrl='" + baseUrl + '\'' +
+				", webLogin='" + webLogin + '\'' +
+				", requireOnlySOPInstanceUID=" + requireOnlySOPInstanceUID +
+				", additionnalParameters='" + additionnalParameters + '\'' +
+				", overrideDicomTagsList='" + overrideDicomTagsList + '\'' +
+				", overrideDicomTags=" + overrideDicomTags +
+				'}';
+	}
 }
