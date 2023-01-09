@@ -119,7 +119,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 				: archives.stream()
 						.map(archive -> connectorConfigurationProperties.getConnectors().values().stream()
 								.filter(c -> Objects.equals(c.getId(), archive)).findFirst()
-								.orElseThrow(() -> new TechnicalException("Connector id not existing")))
+								.orElseThrow(() -> new TechnicalException("Connector id not existing:"+ archive)))
 						.collect(Collectors.toSet());
 	}
 

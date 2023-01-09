@@ -171,7 +171,7 @@ public class LaunchConfigController {
 		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesFilledWithDBValues);
 
 		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchPropertiesFilledWithDBValues;
-		log.info("\n[LAUNCH CONFIG PREFERENCES]\n"
+		log.info("[LAUNCH CONFIG PREFERENCES]\n"
 				+launchPropertiesFilledWithDBValues.keySet().stream()
 				.map(k -> k+"="+ finalLaunchPropertiesFilledWithDBValues.get(k)).collect(Collectors.joining(",\n")));
 
