@@ -54,7 +54,7 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
-		log.info("Manifest built for key:" + key + " and search criteria:"+searchCriteria);
+		log.info("Manifest built for key:" + key + " and search criteria:" + searchCriteria);
 	}
 
 	@Override

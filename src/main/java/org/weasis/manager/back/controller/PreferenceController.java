@@ -110,7 +110,8 @@ public class PreferenceController {
 				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
 
-		log.info("Preferences for user %s, profile %s, module %s have been retrieved:\n%s".formatted(user, profile, module, preferences));
+		log.info("Preferences for user %s, profile %s, module %s have been retrieved:\n%s".formatted(user, profile,
+				module, preferences));
 		return response;
 	}
 
