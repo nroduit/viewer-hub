@@ -146,16 +146,11 @@ public class Serie implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Serie{" +
-				"instances=" + instances +
-				", seriesInstanceUID='" + seriesInstanceUID + '\'' +
-				", seriesDescription='" + seriesDescription + '\'' +
-				", seriesNumber=" + seriesNumber +
-				", modality='" + modality + '\'' +
-				", wadoTransferSyntaxUID='" + wadoTransferSyntaxUID + '\'' +
-				", wadoCompressionRate=" + wadoCompressionRate +
-				", directDownloadThumbnail='" + directDownloadThumbnail + '\'' +
-				'}';
+		return "Serie{" + "instances=" + instances + ", seriesInstanceUID='" + seriesInstanceUID + '\''
+				+ ", seriesDescription='" + seriesDescription + '\'' + ", seriesNumber=" + seriesNumber + ", modality='"
+				+ modality + '\'' + ", wadoTransferSyntaxUID='" + wadoTransferSyntaxUID + '\''
+				+ ", wadoCompressionRate=" + wadoCompressionRate + ", directDownloadThumbnail='"
+				+ directDownloadThumbnail + '\'' + '}';
 	}
 
 	/**
@@ -172,4 +167,5 @@ public class Serie implements Serializable {
 		// Instances not in current serie: add directly
 		instances.addAll(instancesNotAlreadyInSerie);
 	}
+
 }
