@@ -3,6 +3,7 @@ package org.weasis.manager.back.service.impl;
 import java.io.Serializable;
 import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -36,7 +37,7 @@ public class ApplicationPreferenceUserServiceImpl implements ApplicationPreferen
 		log.debug("readAllUsers");
 		// Retrieve the different users from DB
 		return preferenceRepository.findAll().stream().map(PreferenceEntity::getTarget)
-				.filter(t -> Objects.equals(t.getType(), TargetType.USER)).distinct().toList();
+				.filter(t -> Objects.equals(t.getType(), TargetType.USER)).distinct().collect(Collectors.toList());
 	}
 
 }
