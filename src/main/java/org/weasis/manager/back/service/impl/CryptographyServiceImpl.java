@@ -1,6 +1,7 @@
 package org.weasis.manager.back.service.impl;
 
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Value;
@@ -53,7 +54,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 				decoded = encryptor.decrypt(toDecode);
 			}
 			catch (Exception e) {
-				log.info("Error when decrypting %s".formatted(toDecode));
+				log.info("Error when decrypting %s:%s".formatted(toDecode, e));
 			}
 
 		}
@@ -61,7 +62,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 	}
 
 	@Override
-	public void decode(WeasisSearchCriteria weasisSearchCriteria) {
+	public void decode(@Valid WeasisSearchCriteria weasisSearchCriteria) {
 		if (enabled) {
 			// Patient Ids
 			weasisSearchCriteria.setPatientID(weasisSearchCriteria.getPatientID().stream()
@@ -82,7 +83,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 	}
 
 	@Override
-	public void decode(WeasisIHESearchCriteria weasisIHESearchCriteria) {
+	public void decode(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
 		if (enabled) {
 			// Patient Id
 			if (StringUtils.isNotBlank(weasisIHESearchCriteria.getPatientID())) {

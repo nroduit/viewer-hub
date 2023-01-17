@@ -40,7 +40,7 @@ public class ManifestController {
 	 * @param key Key of the manifest to retrieve
 	 * @return Xml manifest found
 	 */
-	@GetMapping /* (produces = { ApiVersion.V1_APPLICATION_XML_VALUE }) */
+	@GetMapping
 	public Manifest retrieveXmlManifest(@Valid @NotBlank String key) {
 		return manifestService.retrieveManifest(key);
 	}
