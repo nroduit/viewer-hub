@@ -52,7 +52,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 				TextEncryptor encryptor = Encryptors.text(password, salt);
 				decoded = encryptor.decrypt(toDecode);
 			}
-			catch (Exception e){
+			catch (Exception e) {
 				log.info("Error when decrypting %s".formatted(toDecode));
 			}
 

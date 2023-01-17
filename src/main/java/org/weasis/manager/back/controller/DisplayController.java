@@ -39,8 +39,7 @@ public class DisplayController {
 	 * @param cryptographyService Cryptography service
 	 */
 	@Autowired
-	public DisplayController(final DisplayService displayService,
-			final CryptographyService cryptographyService) {
+	public DisplayController(final DisplayService displayService, final CryptographyService cryptographyService) {
 		this.displayService = displayService;
 		this.cryptographyService = cryptographyService;
 	}
@@ -53,11 +52,14 @@ public class DisplayController {
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
-	@GetMapping(value = "/IHEInvokeImageDisplay"/* , consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE } */)
+	@GetMapping(value = "/IHEInvokeImageDisplay"/*
+												 * , consumes = {
+												 * ApiVersion.V1_APPLICATION_JSON_VALUE }
+												 */)
 	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
 		// TODO: workaround=> currently not working if in the search criteria model : due
-		//  to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
+		// to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
 		weasisIHESearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisIHESearchCriteria);
@@ -72,9 +74,10 @@ public class DisplayController {
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
-	@GetMapping(value = "/weasis"/* , consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE } */)
+	@GetMapping(
+			value = "/weasis"/* , consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE } */)
 	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
-							@RequestParam(value = "ext-cfg", required = false) String extCfg) {
+			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
 		// TODO: workaround=> currently not working if in the search criteria model : due
 		// to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
 		weasisSearchCriteria.setExtCfg(extCfg);
@@ -83,16 +86,20 @@ public class DisplayController {
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
 	}
 
-	@PostMapping(value = "/IHEInvokeImageDisplay"/* , consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE } */)
+	@PostMapping(value = "/IHEInvokeImageDisplay"/*
+													 * , consumes = { ApiVersion.
+													 * V1_APPLICATION_JSON_VALUE }
+													 */)
 	public RedirectView launchWeasisWithIHEParameters(
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
 		return launchWeasisWithIHEParameters(weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
 	}
 
-	@PostMapping(value = "/weasis"/* , consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE } */ )
+	@PostMapping(
+			value = "/weasis"/* , consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE } */ )
 	public RedirectView launchWeasisWithoutIHEParameters(
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
-		return launchWeasisWithoutIHEParameters(weasisSearchCriteria , weasisSearchCriteria.getExtCfg());
+		return launchWeasisWithoutIHEParameters(weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
 	}
 
 }
