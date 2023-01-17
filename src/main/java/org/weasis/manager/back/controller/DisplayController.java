@@ -52,7 +52,7 @@ public class DisplayController {
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
-	@GetMapping( "/IHEInvokeImageDisplay")
+	@GetMapping("/IHEInvokeImageDisplay")
 	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
 		// TODO: workaround=> currently not working if in the search criteria model : due
@@ -82,13 +82,13 @@ public class DisplayController {
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
 	}
 
-	@PostMapping( "/IHEInvokeImageDisplay")
+	@PostMapping("/IHEInvokeImageDisplay")
 	public RedirectView launchWeasisWithIHEParameters(
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
 		return launchWeasisWithIHEParameters(weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
 	}
 
-	@PostMapping( "/weasis")
+	@PostMapping("/weasis")
 	public RedirectView launchWeasisWithoutIHEParameters(
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
 		return launchWeasisWithoutIHEParameters(weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
