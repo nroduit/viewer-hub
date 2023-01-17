@@ -1,6 +1,7 @@
 package org.weasis.manager.back.model.property;
 
 import java.util.Objects;
+import javax.validation.Valid;
 import javax.validation.constraints.NotNull;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.validator.ValidConnectorProperty;
@@ -15,6 +16,7 @@ public class ConnectorProperty {
 	private ConnectorType type;
 
 	// -------- Wado --------
+	@Valid
 	@NotNull
 	private WadoConnectorProperty wado;
 
@@ -71,7 +73,7 @@ public class ConnectorProperty {
 		return wado;
 	}
 
-	public void setWado(WadoConnectorProperty wado) {
+	public void setWado(@Valid WadoConnectorProperty wado) {
 		this.wado = wado;
 	}
 

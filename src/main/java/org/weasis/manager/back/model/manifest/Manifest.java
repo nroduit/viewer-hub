@@ -14,6 +14,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.model.selection.Selections;
@@ -133,7 +134,7 @@ public class Manifest implements Serializable {
 	 * @param patients patients to add
 	 * @param connector Connector property
 	 */
-	public void update(Set<Patient> patients, ConnectorProperty connector) {
+	public void update(Set<Patient> patients, @Valid ConnectorProperty connector) {
 		if (!patients.isEmpty()) {
 			if (getArcQueries().isEmpty()
 					|| getArcQueries().stream().noneMatch(aq -> Objects.equals(aq.getArcId(), connector.getId()))) {

@@ -5,7 +5,6 @@ import javax.validation.Valid;
 import javax.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -41,7 +40,7 @@ public class ManifestController {
 	 * @param key Key of the manifest to retrieve
 	 * @return Xml manifest found
 	 */
-	@GetMapping(produces = MediaType.APPLICATION_XML_VALUE)
+	@GetMapping /* (produces = { ApiVersion.V1_APPLICATION_XML_VALUE }) */
 	public Manifest retrieveXmlManifest(@Valid @NotBlank String key) {
 		return manifestService.retrieveManifest(key);
 	}

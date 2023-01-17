@@ -13,6 +13,7 @@ import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
+import javax.validation.Valid;
 
 /**
  * Entity for the table Preference.
@@ -26,6 +27,7 @@ public class PreferenceEntity implements Serializable {
 
 	private Long id;
 
+	@Valid
 	private TargetEntity target;
 
 	private String content;
@@ -55,7 +57,7 @@ public class PreferenceEntity implements Serializable {
 		return target;
 	}
 
-	public void setTarget(TargetEntity target) {
+	public void setTarget(@Valid TargetEntity target) {
 		this.target = target;
 	}
 
@@ -111,10 +113,12 @@ public class PreferenceEntity implements Serializable {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		PreferenceEntity that = (PreferenceEntity) o;
 		return Objects.equals(id, that.id) && Objects.equals(module, that.module)
 				&& Objects.equals(profile, that.profile) && Objects.equals(target, that.target)

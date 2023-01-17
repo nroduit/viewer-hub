@@ -50,10 +50,12 @@ public class LaunchEntityPK implements Serializable {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		LaunchEntityPK that = (LaunchEntityPK) o;
 		return Objects.equals(targetId, that.targetId) && Objects.equals(launchConfigId, that.launchConfigId)
 				&& Objects.equals(launchPreferredId, that.launchPreferredId);

@@ -1,12 +1,14 @@
 package org.weasis.manager.back.model;
 
 import java.io.Serializable;
+import javax.validation.Valid;
 import org.weasis.manager.back.entity.TargetEntity;
 
 public class LaunchPreferencesData implements Serializable {
 
 	private static final long serialVersionUID = -9013426396991181596L;
 
+	@Valid
 	private final TargetEntity target;
 
 	private final WeasisConfig weasisConfig;

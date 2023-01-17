@@ -155,10 +155,12 @@ public class PerformanceModel {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		PerformanceModel that = (PerformanceModel) o;
 		return Objects.equals(userId, that.userId) && Objects.equals(host, that.host) && Objects.equals(type, that.type)
 				&& Objects.equals(seriesUID, that.seriesUID) && Objects.equals(modality, that.modality)

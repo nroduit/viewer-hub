@@ -2,6 +2,7 @@ package org.weasis.manager.back.model;
 
 import java.util.List;
 import java.util.Objects;
+import javax.validation.Valid;
 import org.weasis.manager.back.entity.TargetEntity;
 
 /**
@@ -10,15 +11,18 @@ import org.weasis.manager.back.entity.TargetEntity;
 public class AssociationModel {
 
 	// Target: User/Host/UserGroup/HostGroup
+	@Valid
 	private TargetEntity target;
 
 	// Users/Hosts if target is a group or UserGroups/HostGroups if target is a user
+	@Valid
 	private List<TargetEntity> belongToMemberOf;
 
 	/**
 	 * Constructor
 	 */
 	public AssociationModel() {
+		// Constructor
 	}
 
 	public TargetEntity getTarget() {

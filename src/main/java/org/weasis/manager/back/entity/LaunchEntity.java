@@ -15,6 +15,7 @@ import javax.persistence.EmbeddedId;
 import javax.persistence.Entity;
 import javax.persistence.Table;
 import javax.persistence.Transient;
+import javax.validation.Valid;
 
 /**
  * Entity for the table Launch.
@@ -28,10 +29,13 @@ public class LaunchEntity implements Serializable {
 
 	private LaunchEntityPK launchEntityPK;
 
+	@Valid
 	private LaunchConfigEntity associatedConfig;
 
+	@Valid
 	private LaunchPreferredEntity associatedPreferred;
 
+	@Valid
 	private TargetEntity associatedTarget;
 
 	private String selection;
@@ -58,7 +62,7 @@ public class LaunchEntity implements Serializable {
 	}
 
 	@JsonSetter("config")
-	public void setAssociatedConfig(LaunchConfigEntity associatedConfig) {
+	public void setAssociatedConfig(@Valid LaunchConfigEntity associatedConfig) {
 		this.associatedConfig = associatedConfig;
 	}
 
@@ -70,7 +74,7 @@ public class LaunchEntity implements Serializable {
 	}
 
 	@JsonSetter("preferred")
-	public void setAssociatedPreferred(LaunchPreferredEntity associatedPreferred) {
+	public void setAssociatedPreferred(@Valid LaunchPreferredEntity associatedPreferred) {
 		this.associatedPreferred = associatedPreferred;
 	}
 
@@ -82,7 +86,7 @@ public class LaunchEntity implements Serializable {
 	}
 
 	@JsonSetter("target")
-	public void setAssociatedTarget(TargetEntity associatedTarget) {
+	public void setAssociatedTarget(@Valid TargetEntity associatedTarget) {
 		this.associatedTarget = associatedTarget;
 	}
 
@@ -101,10 +105,12 @@ public class LaunchEntity implements Serializable {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		LaunchEntity that = (LaunchEntity) o;
 		return Objects.equals(launchEntityPK, that.launchEntityPK) && Objects.equals(selection, that.selection);
 	}

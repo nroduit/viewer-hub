@@ -2,6 +2,8 @@ package org.weasis.manager.back.model;
 
 import static org.weasis.core.util.StringUtil.deAccent;
 
+import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonSetter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -96,10 +98,12 @@ public abstract class SearchCriteria {
 		this.arg = arg;
 	}
 
+	@JsonGetter("ext-cfg")
 	public String getExtCfg() {
 		return extCfg;
 	}
 
+	@JsonSetter("ext-cfg")
 	public void setExtCfg(String extCfg) {
 		this.extCfg = extCfg;
 	}

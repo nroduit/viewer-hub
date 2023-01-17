@@ -71,10 +71,12 @@ public class LaunchPreferredEntity implements Serializable {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		LaunchPreferredEntity that = (LaunchPreferredEntity) o;
 		return Objects.equals(id, that.id) && Objects.equals(type, that.type) && Objects.equals(name, that.name);
 	}
