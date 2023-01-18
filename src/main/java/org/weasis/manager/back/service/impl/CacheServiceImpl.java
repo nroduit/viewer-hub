@@ -3,6 +3,7 @@ package org.weasis.manager.back.service.impl;
 import java.util.Collection;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.Cache;
 import org.springframework.cache.Cache.ValueWrapper;
@@ -52,7 +53,7 @@ public class CacheServiceImpl implements CacheService {
 	}
 
 	@Override
-	public String constructManifestKeyDependingOnSearchParameters(SearchCriteria searchCriteria) {
+	public String constructManifestKeyDependingOnSearchParameters(@Valid SearchCriteria searchCriteria) {
 		return String.valueOf(searchCriteria.hashCode());
 	}
 

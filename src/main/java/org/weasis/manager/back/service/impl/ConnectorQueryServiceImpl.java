@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -37,7 +38,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria) {
+	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds,@Valid SearchCriteria searchCriteria) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {

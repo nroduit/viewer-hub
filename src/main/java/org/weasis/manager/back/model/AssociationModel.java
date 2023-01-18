@@ -29,7 +29,7 @@ public class AssociationModel {
 		return target;
 	}
 
-	public void setTarget(TargetEntity target) {
+	public void setTarget(@Valid TargetEntity target) {
 		this.target = target;
 	}
 
@@ -37,16 +37,18 @@ public class AssociationModel {
 		return belongToMemberOf;
 	}
 
-	public void setBelongToMemberOf(List<TargetEntity> belongToMemberOf) {
+	public void setBelongToMemberOf(@Valid List<TargetEntity> belongToMemberOf) {
 		this.belongToMemberOf = belongToMemberOf;
 	}
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o)
+		if (this == o) {
 			return true;
-		if (o == null || getClass() != o.getClass())
+		}
+		if (o == null || getClass() != o.getClass()) {
 			return false;
+		}
 		AssociationModel that = (AssociationModel) o;
 		return Objects.equals(target, that.target) && Objects.equals(belongToMemberOf, that.belongToMemberOf);
 	}

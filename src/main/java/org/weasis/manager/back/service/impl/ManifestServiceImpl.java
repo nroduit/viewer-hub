@@ -1,6 +1,7 @@
 package org.weasis.manager.back.service.impl;
 
 import java.util.Set;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
@@ -46,7 +47,7 @@ public class ManifestServiceImpl implements ManifestService {
 
 	@Override
 	@Async
-	public void buildManifest(String key, SearchCriteria searchCriteria) {
+	public void buildManifest(String key, @Valid SearchCriteria searchCriteria) {
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
 				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria)

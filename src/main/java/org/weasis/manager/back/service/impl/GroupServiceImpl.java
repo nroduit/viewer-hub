@@ -3,6 +3,7 @@ package org.weasis.manager.back.service.impl;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,21 +31,21 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public List<GroupEntity> retrieveGroupsByMember(TargetEntity member) {
+	public List<GroupEntity> retrieveGroupsByMember(@Valid TargetEntity member) {
 		log.debug("retrieveGroupsByMember");
 		// Retrieve the different groups from DB
 		return groupRepository.findByGroupEntityPKMemberId(Objects.nonNull(member) ? member.getId() : null);
 	}
 
 	@Override
-	public List<GroupEntity> retrieveGroupsByGroup(TargetEntity group) {
+	public List<GroupEntity> retrieveGroupsByGroup(@Valid TargetEntity group) {
 		log.debug("retrieveGroupsByGroup");
 		// Retrieve the different groups from DB
 		return groupRepository.findByGroupEntityPKGroupId(Objects.nonNull(group) ? group.getId() : null);
 	}
 
 	@Override
-	public List<GroupEntity> createGroupAssociation(TargetEntity groupEntity, List<TargetEntity> targetEntities) {
+	public List<GroupEntity> createGroupAssociation(@Valid TargetEntity groupEntity, @Valid List<TargetEntity> targetEntities) {
 		log.debug("createGroupAssociation");
 
 		// Create the group association
@@ -56,7 +57,7 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public GroupEntity createGroup(TargetEntity group, TargetEntity target) {
+	public GroupEntity createGroup(@Valid TargetEntity group, @Valid TargetEntity target) {
 		GroupEntity groupEntity = new GroupEntity();
 		GroupEntityPK groupEntityPK = new GroupEntityPK();
 		groupEntityPK.setGroupId(group.getId());
@@ -66,7 +67,7 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public void deleteGroupAssociation(TargetEntity group) {
+	public void deleteGroupAssociation(@Valid TargetEntity group) {
 		log.debug("deleteGroupAssociation");
 
 		// Find associations to delete
@@ -77,7 +78,7 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public void deleteMemberAssociation(TargetEntity member) {
+	public void deleteMemberAssociation(@Valid TargetEntity member) {
 		log.debug("deleteMemberAssociation");
 
 		// Find associations to delete
@@ -88,7 +89,7 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public void deleteMembers(TargetEntity group, List<TargetEntity> members) {
+	public void deleteMembers(@Valid TargetEntity group, @Valid List<TargetEntity> members) {
 		log.debug("deleteMembers");
 
 		// Create the group association
@@ -99,7 +100,7 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public void deleteGroups(TargetEntity member, List<TargetEntity> groups) {
+	public void deleteGroups(@Valid TargetEntity member, @Valid List<TargetEntity> groups) {
 		log.debug("deleteGroups");
 
 		// Create the group association

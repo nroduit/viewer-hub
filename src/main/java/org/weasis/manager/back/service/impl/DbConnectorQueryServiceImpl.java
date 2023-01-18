@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -40,7 +41,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 	@Override
 	public void buildFromStudyAccessionNumbersDbConnector(Manifest manifest, Set<String> studyAccessionNumbers,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_ACCESSION_NUMBERS,
 				studyAccessionNumbers, connector.getDbConnector().getQuery().getAccessionNumberColumn(),
 				DbQueryConstant.IN_ACCESSION_NUMBER);
@@ -50,8 +51,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds, ConnectorProperty connector,
-			SearchCriteria searchCriteria) {
+	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds,
+			@Valid ConnectorProperty connector,	@Valid SearchCriteria searchCriteria) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
 				patientIds, connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
 
@@ -64,7 +65,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 	@Override
 	public void buildFromStudyInstanceUidsDbConnector(Manifest manifest, Set<String> studyInstanceUids,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_STUDY_INSTANCE_UIDS,
 				studyInstanceUids, connector.getDbConnector().getQuery().getStudyInstanceUidColumn(),
 				DbQueryConstant.IN_STUDY_INSTANCE_UID);
@@ -75,7 +76,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 	@Override
 	public void buildFromSeriesInstanceUidsDbConnector(Manifest manifest, Set<String> seriesInstanceUids,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SERIE_INSTANCE_UIDS,
 				seriesInstanceUids, connector.getDbConnector().getQuery().getSerieInstanceUidColumn(),
 				DbQueryConstant.IN_SERIE_INSTANCE_UID);
@@ -86,7 +87,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 	@Override
 	public void buildFromSopInstanceUidsDbConnector(Manifest manifest, Set<String> sopInstanceUids,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SOP_INSTANCE_UIDS,
 				sopInstanceUids, connector.getDbConnector().getQuery().getSopInstanceUidColumn(),
 				DbQueryConstant.IN_SOP_INSTANCE_UID);

@@ -3,6 +3,7 @@ package org.weasis.manager.front.views.weasisconfig.preferences.application;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.List;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
@@ -72,7 +73,7 @@ public class ApplicationPreferencesLogic implements Serializable {
 		}
 	}
 
-	public void userSelection(TargetEntity user) {
+	public void userSelection(@Valid TargetEntity user) {
 		try {
 			List<WeasisProfile> weasisProfiles = profileService.readProfiles(user.getName());
 			view.displayWeasisProfilesField(weasisProfiles);
@@ -83,7 +84,7 @@ public class ApplicationPreferencesLogic implements Serializable {
 		}
 	}
 
-	public void weasisProfileSelection(TargetEntity user, WeasisProfile weasisProfile) {
+	public void weasisProfileSelection(@Valid TargetEntity user, WeasisProfile weasisProfile) {
 		try {
 			List<WeasisModule> weasisModules = moduleService.readWeasisModules(user.getName(), weasisProfile.getName());
 			view.displayWeasisModulesField(weasisModules);
@@ -94,7 +95,7 @@ public class ApplicationPreferencesLogic implements Serializable {
 		}
 	}
 
-	public void weasisModuleSelection(TargetEntity user, WeasisProfile weasisProfile, WeasisModule weasisModule) {
+	public void weasisModuleSelection(@Valid TargetEntity user, WeasisProfile weasisProfile, WeasisModule weasisModule) {
 		try {
 			String preferences = applicationPreferenceService.readWeasisPreferences(user.getName(),
 					weasisProfile.getName(), weasisModule.getName(), true);

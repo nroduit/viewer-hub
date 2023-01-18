@@ -7,6 +7,7 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import org.dcm4che3.data.Attributes;
 import org.dcm4che3.data.Tag;
 import org.dcm4che3.net.service.QueryRetrieveLevel;
@@ -32,13 +33,17 @@ import org.weasis.manager.back.util.DateTimeUtil;
 @Service
 public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryService {
 
+	/**
+	 * Autowired constructor.
+	 */
 	@Autowired
 	public DicomConnectorQueryServiceImpl() {
+		// Autowired constructor.
 	}
 
 	@Override
 	public void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, Set<String> studyAccessionNumbers,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, studyAccessionNumbers,
 				SearchCriteriaType.ACCESSION_NUMBER);
 
@@ -48,7 +53,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	@Override
 	public void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds,
-			ConnectorProperty connector, SearchCriteria searchCriteria) {
+			@Valid ConnectorProperty connector, @Valid SearchCriteria searchCriteria) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, patientIds,
 				SearchCriteriaType.PATIENT_ID);
 
@@ -61,7 +66,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	@Override
 	public void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, Set<String> studyInstanceUids,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, studyInstanceUids,
 				SearchCriteriaType.STUDY_INSTANCE_UID);
 
@@ -71,7 +76,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	@Override
 	public void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, Set<String> seriesInstanceUids,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, seriesInstanceUids,
 				SearchCriteriaType.SERIE_INSTANCE_UID);
 

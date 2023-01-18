@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -81,13 +82,13 @@ public class AssociationServiceImpl implements AssociationService {
 	}
 
 	@Override
-	public List<TargetEntity> retrieveGroupsBelongsTo(TargetEntity targetEntity) {
+	public List<TargetEntity> retrieveGroupsBelongsTo(@Valid TargetEntity targetEntity) {
 		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByMember(targetEntity).stream()
 				.map(g -> g.getGroupEntityPK().getGroupId()).collect(Collectors.toList()));
 	}
 
 	@Override
-	public void updateBelongToMemberOf(TargetEntity target, List<TargetEntity> modifiedBelongToMemberOf) {
+	public void updateBelongToMemberOf(@Valid TargetEntity target, @Valid List<TargetEntity> modifiedBelongToMemberOf) {
 		List<TargetEntity> originalBelongToMemberOf = retrieveBelongToMemberOf(target);
 
 		if (originalBelongToMemberOf.size() > modifiedBelongToMemberOf.size()) {
@@ -131,13 +132,13 @@ public class AssociationServiceImpl implements AssociationService {
 	}
 
 	@Override
-	public boolean createTarget(TargetEntity targetToCreate) {
+	public boolean createTarget(@Valid TargetEntity targetToCreate) {
 		return !targetService.targetExistsByName(targetToCreate.getName())
 				&& !targetService.createTargets(Collections.singletonList(targetToCreate)).isEmpty();
 	}
 
 	@Override
-	public List<LaunchEntity> retrieveLaunches(TargetEntity targetEntity) {
+	public List<LaunchEntity> retrieveLaunches(@Valid TargetEntity targetEntity) {
 		// Retrieve launches/launch config/launch prefered corresponding to the target
 		List<LaunchEntity> launches = launchService.retrieveLaunchesById(targetEntity);
 		List<LaunchConfigEntity> launchConfigEntities = launchService.retrieveLaunchConfigsById(

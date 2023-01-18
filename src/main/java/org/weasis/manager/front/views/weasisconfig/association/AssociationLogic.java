@@ -3,6 +3,7 @@ package org.weasis.manager.front.views.weasisconfig.association;
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -92,7 +93,7 @@ public class AssociationLogic {
 	 * @param targetToAdd Target to create
 	 * @return true if target has been created
 	 */
-	public boolean addTarget(TargetEntity targetToAdd) {
+	public boolean addTarget(@Valid TargetEntity targetToAdd) {
 		return associationService.createTarget(targetToAdd);
 	}
 
@@ -101,7 +102,7 @@ public class AssociationLogic {
 	 * @param target Target
 	 * @return launch found
 	 */
-	public List<LaunchEntity> retrieveLaunches(TargetEntity target) {
+	public List<LaunchEntity> retrieveLaunches(@Valid TargetEntity target) {
 		return associationService.retrieveLaunches(target);
 	}
 

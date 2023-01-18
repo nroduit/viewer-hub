@@ -3,6 +3,7 @@ package org.weasis.manager.back.service.impl;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -65,7 +66,7 @@ public class TargetServiceImpl implements TargetService {
 	}
 
 	@Override
-	public List<TargetEntity> createTargets(List<TargetEntity> targets) {
+	public List<TargetEntity> createTargets(@Valid List<TargetEntity> targets) {
 		log.debug("createTargets");
 		// Save the targets provided
 		return targetRepository.saveAll(targets);
@@ -82,14 +83,14 @@ public class TargetServiceImpl implements TargetService {
 	}
 
 	@Override
-	public boolean containsAGroup(List<TargetEntity> targets) {
+	public boolean containsAGroup(@Valid List<TargetEntity> targets) {
 		return targets.stream().anyMatch(t -> Objects.equals(TargetType.HOST_GROUP,
 				targetRepository.findByNameIgnoreCase(t.getName()).getType())
 				|| Objects.equals(TargetType.USER_GROUP, targetRepository.findByNameIgnoreCase(t.getName()).getType()));
 	}
 
 	@Override
-	public void checkParametersAssociation(String groupName, List<TargetEntity> targets, TargetType targetType,
+	public void checkParametersAssociation(String groupName, @Valid List<TargetEntity> targets, TargetType targetType,
 			String messageType) {
 
 		// Determine the target type of the group
@@ -132,7 +133,7 @@ public class TargetServiceImpl implements TargetService {
 	}
 
 	@Override
-	public void deleteTarget(TargetEntity target) {
+	public void deleteTarget(@Valid TargetEntity target) {
 		// Delete target
 		targetRepository.delete(target);
 	}

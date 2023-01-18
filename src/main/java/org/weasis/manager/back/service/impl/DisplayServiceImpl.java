@@ -1,5 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -34,7 +35,7 @@ public class DisplayServiceImpl implements DisplayService {
 	}
 
 	@Override
-	public String retrieveWeasisLaunchUrl(SearchCriteria searchCriteria) {
+	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria) {
 		// Hash parameters to build the key
 		String key = cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
 

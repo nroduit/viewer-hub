@@ -12,6 +12,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Collectors;
+import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
@@ -85,7 +86,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public void createLaunchPreference(TargetEntity targetEntity, WeasisConfig weasisConfig,
+	public void createLaunchPreference(@Valid TargetEntity targetEntity, WeasisConfig weasisConfig,
 			LaunchPreference launchPreference) {
 		log.debug("createLaunchPreference");
 
@@ -110,7 +111,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public LaunchPreferencesData getLaunchPreferences(TargetEntity target, WeasisConfig selectedWeasisConfig)
+	public LaunchPreferencesData getLaunchPreferences(@Valid TargetEntity target, WeasisConfig selectedWeasisConfig)
 			throws SQLException {
 		log.debug("getLaunchPreferences");
 
@@ -148,7 +149,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public void updateLaunchPreference(TargetEntity target, WeasisConfig weasisConfig,
+	public void updateLaunchPreference(@Valid TargetEntity target, WeasisConfig weasisConfig,
 			LaunchPreference launchPreference) throws SQLException {
 		log.debug("updateLaunchPreference");
 
@@ -164,7 +165,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public void deleteLaunchPreference(TargetEntity target, WeasisConfig weasisConfig, Long launchPreferenceId)
+	public void deleteLaunchPreference(@Valid TargetEntity target, WeasisConfig weasisConfig, Long launchPreferenceId)
 			throws SQLException {
 		log.debug("deleteLaunchPreference");
 
@@ -258,8 +259,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public void fillAssociatedEntitiesLaunches(List<TargetEntity> targets, List<LaunchPreferredEntity> launchPrefered,
-			List<LaunchConfigEntity> launchConfigs, List<LaunchEntity> launches) {
+	public void fillAssociatedEntitiesLaunches(@Valid List<TargetEntity> targets, @Valid List<LaunchPreferredEntity> launchPrefered,
+			@Valid List<LaunchConfigEntity> launchConfigs, List<LaunchEntity> launches) {
 
 		Predicate<LaunchEntity> fillAssociatedEntitiesNotValid = launch -> {
 
@@ -267,15 +268,17 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			Optional<TargetEntity> target = targets.stream().filter(
 					targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
 					.findAny();
-			if (!target.isPresent())
+			if (!target.isPresent()){
 				return true;
+			}
 			launch.setAssociatedTarget(target.get());
 
 			// Prefered
 			Optional<LaunchPreferredEntity> prefered = launchPrefered.stream().filter(preferedEntity -> Objects
 					.equals(launch.getLaunchEntityPK().getLaunchPreferredId(), preferedEntity.getId())).findAny();
-			if (!prefered.isPresent())
+			if (!prefered.isPresent()) {
 				return true;
+			}
 			launch.setAssociatedPreferred(prefered.get());
 
 			// Config
@@ -283,8 +286,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 					.stream().filter(launchConfigEntity -> Objects
 							.equals(launch.getLaunchEntityPK().getLaunchConfigId(), launchConfigEntity.getId()))
 					.findAny();
-			if (!config.isPresent())
+			if (!config.isPresent()) {
 				return true;
+			}
 			launch.setAssociatedConfig(config.get());
 
 			return false;
@@ -470,7 +474,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public List<LaunchPreferredEntity> createLaunchPrefered(List<LaunchPreferredEntity> launchPrefered) {
+	public List<LaunchPreferredEntity> createLaunchPrefered(@Valid List<LaunchPreferredEntity> launchPrefered) {
 		log.debug("createLaunchPrefered");
 		// Save the launch prefered provided
 		return launchPreferredRepository.saveAll(launchPrefered);

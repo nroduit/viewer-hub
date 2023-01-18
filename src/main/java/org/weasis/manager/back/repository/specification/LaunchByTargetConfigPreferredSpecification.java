@@ -10,6 +10,7 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Path;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import javax.validation.Valid;
 import org.springframework.data.jpa.domain.Specification;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
@@ -24,10 +25,15 @@ public class LaunchByTargetConfigPreferredSpecification implements Specification
 	@Serial
 	private static final long serialVersionUID = -4108425249170166771L;
 
+	private static final String LAUNCH_ENTITY_PK = "launchEntityPK";
+
+	@Valid
 	private final List<TargetEntity> targets;
 
+	@Valid
 	private final List<LaunchConfigEntity> configs;
 
+	@Valid
 	private final List<LaunchPreferredEntity> preferred;
 
 	/**
@@ -49,9 +55,9 @@ public class LaunchByTargetConfigPreferredSpecification implements Specification
 		List<Predicate> predicates = new ArrayList<>();
 
 		// Paths
-		Path<Long> pTargetId = root.get("launchEntityPK").get("targetId");
-		Path<Long> pConfigId = root.get("launchEntityPK").get("launchConfigId");
-		Path<Long> pPreferredId = root.get("launchEntityPK").get("launchPreferredId");
+		Path<Long> pTargetId = root.get(LAUNCH_ENTITY_PK).get("targetId");
+		Path<Long> pConfigId = root.get(LAUNCH_ENTITY_PK).get("launchConfigId");
+		Path<Long> pPreferredId = root.get(LAUNCH_ENTITY_PK).get("launchPreferredId");
 
 		// Target
 		if (targets != null && !targets.isEmpty()) {
