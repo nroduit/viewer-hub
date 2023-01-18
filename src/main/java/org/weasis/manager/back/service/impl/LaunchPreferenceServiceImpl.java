@@ -259,8 +259,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public void fillAssociatedEntitiesLaunches(@Valid List<TargetEntity> targets, @Valid List<LaunchPreferredEntity> launchPrefered,
-			@Valid List<LaunchConfigEntity> launchConfigs, List<LaunchEntity> launches) {
+	public void fillAssociatedEntitiesLaunches(@Valid List<TargetEntity> targets,
+			@Valid List<LaunchPreferredEntity> launchPrefered, @Valid List<LaunchConfigEntity> launchConfigs,
+			List<LaunchEntity> launches) {
 
 		Predicate<LaunchEntity> fillAssociatedEntitiesNotValid = launch -> {
 
@@ -268,7 +269,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			Optional<TargetEntity> target = targets.stream().filter(
 					targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
 					.findAny();
-			if (!target.isPresent()){
+			if (!target.isPresent()) {
 				return true;
 			}
 			launch.setAssociatedTarget(target.get());

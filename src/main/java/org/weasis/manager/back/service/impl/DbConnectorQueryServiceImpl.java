@@ -52,7 +52,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 	@Override
 	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds,
-			@Valid ConnectorProperty connector,	@Valid SearchCriteria searchCriteria) {
+			@Valid ConnectorProperty connector, @Valid SearchCriteria searchCriteria) {
 		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
 				patientIds, connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
 

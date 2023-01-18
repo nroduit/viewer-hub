@@ -95,7 +95,8 @@ public class ApplicationPreferencesLogic implements Serializable {
 		}
 	}
 
-	public void weasisModuleSelection(@Valid TargetEntity user, WeasisProfile weasisProfile, WeasisModule weasisModule) {
+	public void weasisModuleSelection(@Valid TargetEntity user, WeasisProfile weasisProfile,
+			WeasisModule weasisModule) {
 		try {
 			String preferences = applicationPreferenceService.readWeasisPreferences(user.getName(),
 					weasisProfile.getName(), weasisModule.getName(), true);

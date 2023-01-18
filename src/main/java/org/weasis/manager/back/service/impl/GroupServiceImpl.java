@@ -45,7 +45,8 @@ public class GroupServiceImpl implements GroupService {
 	}
 
 	@Override
-	public List<GroupEntity> createGroupAssociation(@Valid TargetEntity groupEntity, @Valid List<TargetEntity> targetEntities) {
+	public List<GroupEntity> createGroupAssociation(@Valid TargetEntity groupEntity,
+			@Valid List<TargetEntity> targetEntities) {
 		log.debug("createGroupAssociation");
 
 		// Create the group association

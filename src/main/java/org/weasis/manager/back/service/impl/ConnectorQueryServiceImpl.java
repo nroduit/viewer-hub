@@ -38,7 +38,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds,@Valid SearchCriteria searchCriteria) {
+	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, @Valid SearchCriteria searchCriteria) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
