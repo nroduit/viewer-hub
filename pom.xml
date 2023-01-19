@@ -373,6 +373,12 @@
             <directory>${project.basedir}/packages</directory>
           </resource>
         </resources>
+        <testResources>
+          <testResource>
+            <directory>${project.basedir}/src/test/resources</directory>
+            <filtering>true</filtering>
+          </testResource>
+        </testResources>
       </build>
     </profile>
   </profiles>

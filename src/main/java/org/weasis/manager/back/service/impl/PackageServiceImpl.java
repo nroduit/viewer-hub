@@ -18,6 +18,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import org.apache.maven.artifact.versioning.ComparableVersion;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
@@ -58,8 +59,8 @@ public class PackageServiceImpl implements PackageService {
 						.toURI()))) {
 
 			// Retrieve list of available weasis-manager package versions
-			Set<String> availableWeasisManagerPackageVersions = streamPaths.filter(Files::isDirectory)
-					.map(Path::getFileName).map(Path::toString).collect(Collectors.toSet());
+			Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
+					streamPaths);
 
 			// Read mapping minimal version from existing releases
 			List<MinimalReleaseVersion> minimalReleaseVersions = retrieveMinimalReleaseVersions();
@@ -101,12 +102,24 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
+	 * Retrieve directory names of the available versions of Weasis installed in
+	 * weasis-manager
+	 * @param streamPaths Path of the directories
+	 * @return Names of the directories
+	 */
+	@NotNull
+	Set<String> retrieveAvailableWeasisManagerPackageVersions(Stream<Path> streamPaths) {
+		return streamPaths.filter(Files::isDirectory).map(Path::getFileName).map(Path::toString)
+				.collect(Collectors.toSet());
+	}
+
+	/**
 	 * Read mapping minimal version from existing releases
 	 * @return mapping minimal version from existing releases
 	 * @throws IOException IOException
 	 * @throws URISyntaxException URISyntaxException
 	 */
-	private List<MinimalReleaseVersion> retrieveMinimalReleaseVersions() throws IOException, URISyntaxException {
+	List<MinimalReleaseVersion> retrieveMinimalReleaseVersions() throws IOException, URISyntaxException {
 		ObjectMapper objectMapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
 		return objectMapper.readValue(
 				Paths.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
@@ -124,8 +137,8 @@ public class PackageServiceImpl implements PackageService {
 	 * @return mapping between the different versions requested and the available package
 	 * installed in weasis-manager depending on minimal versions of releases
 	 */
-	private Map<String, String> determineAvailablePackageVersionMapping(
-			Set<String> availableWeasisManagerPackageVersions, List<MinimalReleaseVersion> minimalReleaseVersions) {
+	Map<String, String> determineAvailablePackageVersionMapping(Set<String> availableWeasisManagerPackageVersions,
+			List<MinimalReleaseVersion> minimalReleaseVersions) {
 
 		// Retrieve the different qualifiers
 		Set<String> qualifiers = retrieveDistinctQualifiers(availableWeasisManagerPackageVersions);

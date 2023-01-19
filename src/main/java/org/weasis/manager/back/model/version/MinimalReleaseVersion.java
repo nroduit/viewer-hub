@@ -11,6 +11,23 @@ public class MinimalReleaseVersion {
 
 	private String minimalVersion;
 
+	/**
+	 * Empty constructor
+	 */
+	public MinimalReleaseVersion() {
+		// Empty constructor
+	}
+
+	/**
+	 * Constructor with parameters
+	 * @param releaseVersion Release Version
+	 * @param minimalVersion Minimal Version
+	 */
+	public MinimalReleaseVersion(String releaseVersion, String minimalVersion) {
+		this.releaseVersion = releaseVersion;
+		this.minimalVersion = minimalVersion;
+	}
+
 	public String getReleaseVersion() {
 		return releaseVersion;
 	}
