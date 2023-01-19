@@ -103,8 +103,10 @@ class PackageServiceImplTest {
 	void when_retrievingAvailablePackageVersionToUse_should_returnCorrectVersion() {
 		// Mock
 		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.3-HUG"))).thenReturn("4.0.2-HUG");
-		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.2"+PackageUtil.NO_QUALIFIER))).thenReturn("4.0.1");
-		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.3"+PackageUtil.NO_QUALIFIER))).thenReturn("4.0.1");
+		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.2" + PackageUtil.NO_QUALIFIER)))
+				.thenReturn("4.0.1");
+		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.3" + PackageUtil.NO_QUALIFIER)))
+				.thenReturn("4.0.1");
 		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.2-HUG"))).thenReturn("4.0.2-HUG");
 		ReflectionTestUtils.setField(packageService, "defaultPackageVersionNumber", "4.0.2");
 
@@ -121,7 +123,6 @@ class PackageServiceImplTest {
 		toTest = packageService.retrieveAvailablePackageVersionToUse(null, "-HUG");
 		assertThat(toTest).isEqualTo("4.0.2-HUG");
 	}
-
 
 	@NotNull
 	private static Map<String, String> buildAvailablePackageVersionMappingToCompare() {
