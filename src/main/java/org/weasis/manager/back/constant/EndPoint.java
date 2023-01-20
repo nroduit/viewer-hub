@@ -5,7 +5,7 @@ package org.weasis.manager.back.constant;
  */
 public class EndPoint {
 
-	// Paths
+  // Paths
 	private static final String PREFIX_PATH = "/weasisconfig/ws";
 
 	// Group
@@ -35,4 +35,7 @@ public class EndPoint {
 	// Display
 	public static final String DISPLAY_PATH = "/display";
 
+	public static final String WEASIS_PATH = "/weasis";
+
+	public static final String IHE_INVOKE_IMAGE_DISPLAY_PATH = "/IHEInvokeImageDisplay";
 }

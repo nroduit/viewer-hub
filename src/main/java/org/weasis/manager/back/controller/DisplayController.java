@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.view.RedirectView;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.service.CryptographyService;
@@ -52,11 +53,10 @@ public class DisplayController {
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
-	@GetMapping("/IHEInvokeImageDisplay")
+	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
-			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
-		// TODO: workaround=> currently not working if in the search criteria model : due
-		// to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
+			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
+		// TODO: workaround=> currently not working with different name =>  conflict ? to do JacksonConfig
 		weasisIHESearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisIHESearchCriteria);
@@ -71,24 +71,23 @@ public class DisplayController {
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
-	@GetMapping("/weasis")
+	@GetMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
-			@RequestParam(value = "ext-cfg", required = false) String extCfg) {
-		// TODO: workaround=> currently not working if in the search criteria model : due
-		// to hyphen => cf PackageServiceImpl to fix => to do JacksonConfig
+			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
+		// TODO: workaround=> currently not working with different name => conflict ? to do JacksonConfig
 		weasisSearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisSearchCriteria);
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
 	}
 
-	@PostMapping("/IHEInvokeImageDisplay")
+	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
 		return launchWeasisWithIHEParameters(weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
 	}
 
-	@PostMapping("/weasis")
+	@PostMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
 		return launchWeasisWithoutIHEParameters(weasisSearchCriteria, weasisSearchCriteria.getExtCfg());

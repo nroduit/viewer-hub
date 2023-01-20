@@ -6,7 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
+import org.weasis.manager.back.constant.CommandName;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.DisplayService;
@@ -16,9 +18,6 @@ import org.weasis.manager.back.util.StringUtil;
 @Service
 @Slf4j
 public class DisplayServiceImpl implements DisplayService {
-
-	// Protocol for launching weasis
-	public static final String LAUNCH_URL_WEASIS_COMMANDS_CONFIG = "weasis://%s %s";
 
 	// Services
 	private final CacheService cacheService;
@@ -73,8 +72,8 @@ public class DisplayServiceImpl implements DisplayService {
 
 		// Build launch url which will depend on argument command existence
 		String launchUrl = argumentCommands == null
-				? LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(dicomGetManifestCommand, weasisConfigCommand)
-				: LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(argumentCommands, weasisConfigCommand);
+				? CommandName.LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(dicomGetManifestCommand, weasisConfigCommand)
+				: CommandName.LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(argumentCommands, weasisConfigCommand);
 
 		log.info("[LAUNCH URL]\n " + launchUrl + " \n[SEARCH CRITERIA] " + searchCriteria);
 		return launchUrl;
@@ -101,10 +100,10 @@ public class DisplayServiceImpl implements DisplayService {
 		UriComponentsBuilder uriBuilderRetrieveManifest = UriComponentsBuilder
 				.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.MANIFEST_PATH))
 				// Manifest key
-				.queryParam("key", key);
+				.queryParam(ParamName.KEY, key);
 
 		// Weasis dicom get command
-		return "$dicom:get -w \"%s\"".formatted(uriBuilderRetrieveManifest.toUriString());
+		return "%s \"%s\"".formatted(CommandName.WEASIS_DICOM_GET_COMMAND,uriBuilderRetrieveManifest.toUriString());
 	}
 
 	/**
@@ -123,23 +122,23 @@ public class DisplayServiceImpl implements DisplayService {
 		// Add additional params if existing in initial request
 		// Properties
 		if (!searchCriteria.getPro().isEmpty()) {
-			uriBuilderLaunchConfig.queryParam("pro", searchCriteria.getPro());
+			uriBuilderLaunchConfig.queryParam(ParamName.PRO, searchCriteria.getPro());
 		}
 		// User
 		if (searchCriteria.getUser() != null && !searchCriteria.getUser().isBlank()) {
-			uriBuilderLaunchConfig.queryParam("user", searchCriteria.getUser());
+			uriBuilderLaunchConfig.queryParam(ParamName.USER, searchCriteria.getUser());
 		}
 		// Host
 		if (searchCriteria.getHost() != null && !searchCriteria.getHost().isBlank()) {
-			uriBuilderLaunchConfig.queryParam("host", searchCriteria.getHost());
+			uriBuilderLaunchConfig.queryParam(ParamName.HOST, searchCriteria.getHost());
 		}
 		// Ext-cfg
 		if (searchCriteria.getExtCfg() != null && !searchCriteria.getExtCfg().isBlank()) {
-			uriBuilderLaunchConfig.queryParam("ext-cfg", searchCriteria.getExtCfg());
+			uriBuilderLaunchConfig.queryParam(ParamName.EXT_CFG, searchCriteria.getExtCfg());
 		}
 
 		// Weasis config command
-		return "$weasis:config wcfg=\"%s\"".formatted(uriBuilderLaunchConfig.toUriString());
+		return  "%s\"%s\"".formatted(CommandName.WEASIS_CONFIG_COMMAND, uriBuilderLaunchConfig.toUriString());
 	}
 
 }
