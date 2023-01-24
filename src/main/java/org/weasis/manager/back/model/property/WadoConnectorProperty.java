@@ -33,6 +33,25 @@ public class WadoConnectorProperty {
 
 	private Map<String, String> httpTags = new HashMap<>();
 
+	public WadoConnectorProperty() {
+	}
+
+	public WadoConnectorProperty(String url, String login, String password, String transferSyntaxUid,
+			Integer compressionRate, Boolean requireOnlySOPInstanceUID, String additionnalParameters,
+			Set<@Pattern(
+					regexp = "0x[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]") String> overrideDicomTags,
+			Map<String, String> httpTags) {
+		this.url = url;
+		this.login = login;
+		this.password = password;
+		this.transferSyntaxUid = transferSyntaxUid;
+		this.compressionRate = compressionRate;
+		this.requireOnlySOPInstanceUID = requireOnlySOPInstanceUID;
+		this.additionnalParameters = additionnalParameters;
+		this.overrideDicomTags = overrideDicomTags;
+		this.httpTags = httpTags;
+	}
+
 	public String getUrl() {
 		return url;
 	}

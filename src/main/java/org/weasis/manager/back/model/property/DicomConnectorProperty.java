@@ -17,6 +17,21 @@ public class DicomConnectorProperty {
 
 	private Integer port;
 
+	public DicomConnectorProperty() {
+	}
+
+	public DicomConnectorProperty(String callingAet, String aet, String host, Integer port,
+			DicomConnectorTlsProperty tls, DicomConnectorKeyStoreProperty keyStore,
+			DicomConnectorTrustStoreProperty truststore) {
+		this.callingAet = callingAet;
+		this.aet = aet;
+		this.host = host;
+		this.port = port;
+		this.tls = tls;
+		this.keyStore = keyStore;
+		this.truststore = truststore;
+	}
+
 	private DicomConnectorTlsProperty tls;
 
 	private DicomConnectorKeyStoreProperty keyStore;

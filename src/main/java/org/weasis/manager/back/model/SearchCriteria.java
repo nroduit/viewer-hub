@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Set;
@@ -28,7 +29,7 @@ public abstract class SearchCriteria {
 
 	private List<String> arg = new ArrayList<>();
 
-	private Set<String> archive = new HashSet<>();
+	private LinkedHashSet<String> archive = new LinkedHashSet<>();
 
 	// Patient request filters
 	private LocalDateTime lowerDateTime;
@@ -82,12 +83,12 @@ public abstract class SearchCriteria {
 				.map(d -> deAccent(d).toLowerCase()).collect(Collectors.toSet());
 	}
 
-	public Set<String> getArchive() {
+	public LinkedHashSet<String> getArchive() {
 		return archive;
 	}
 
-	public void setArchive(Set<String> archive) {
-		this.archive = StringUtil.splitCommaSeparatedValuesToList(archive);
+	public void setArchive(LinkedHashSet<String> archive) {
+		this.archive = (LinkedHashSet<String>) StringUtil.splitCommaSeparatedValuesToList(archive);
 	}
 
 	public List<String> getArg() {

@@ -1,7 +1,8 @@
 package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.Set;
+import java.util.LinkedHashSet;
+import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -79,7 +80,7 @@ class DisplayControllerTest {
     // Init data
     WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
     weasisSearchCriteria.setUser("test");
-    weasisSearchCriteria.setArchive(Set.of("archiveNotExisting"));
+    weasisSearchCriteria.setArchive(new LinkedHashSet<>(List.of("archiveNotExisting")));
 
     // Mock service
     Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any())).thenReturn("launchUrl");
@@ -138,7 +139,7 @@ class DisplayControllerTest {
   void when_launchWeasisWithoutIHEParameters_with_invalidData_and_postRequest_should_beBadRequest() throws Exception {
     // Init data
     WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
-    weasisSearchCriteria.setArchive(Set.of("archiveNotExisting"));
+    weasisSearchCriteria.setArchive(new LinkedHashSet<>(List.of("archiveNotExisting")));
 
     // Mock service
     Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any())).thenReturn("launchUrl");

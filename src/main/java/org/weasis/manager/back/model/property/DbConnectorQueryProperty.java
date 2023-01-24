@@ -16,6 +16,20 @@ public class DbConnectorQueryProperty {
 
 	private String sopInstanceUidColumn;
 
+	public DbConnectorQueryProperty() {
+	}
+
+	public DbConnectorQueryProperty(String select, String accessionNumberColumn,
+			String patientIdColumn,
+			String studyInstanceUidColumn, String serieInstanceUidColumn, String sopInstanceUidColumn) {
+		this.select = select;
+		this.accessionNumberColumn = accessionNumberColumn;
+		this.patientIdColumn = patientIdColumn;
+		this.studyInstanceUidColumn = studyInstanceUidColumn;
+		this.serieInstanceUidColumn = serieInstanceUidColumn;
+		this.sopInstanceUidColumn = sopInstanceUidColumn;
+	}
+
 	public String getSelect() {
 		return select;
 	}

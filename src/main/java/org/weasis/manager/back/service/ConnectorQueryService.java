@@ -1,5 +1,6 @@
 package org.weasis.manager.back.service;
 
+import java.util.LinkedHashSet;
 import java.util.Set;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
@@ -23,7 +24,7 @@ public interface ConnectorQueryService {
 	 * @param studyInstanceUids Study instance uids to look for
 	 * @param archives Archives
 	 */
-	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, Set<String> archives);
+	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives);
 
 	/**
 	 * Fill manifest from study accession numbers requests
@@ -31,7 +32,7 @@ public interface ConnectorQueryService {
 	 * @param studyAccessionNumbers Study accession numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers, Set<String> archives);
+	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers, LinkedHashSet<String> archives);
 
 	/**
 	 * Fill manifest from serie instance uids requests
@@ -39,7 +40,7 @@ public interface ConnectorQueryService {
 	 * @param seriesInstanceUids Serie instance uids numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, Set<String> archives);
+	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives);
 
 	/**
 	 * Fill manifest from sop instance uids requests
@@ -47,6 +48,6 @@ public interface ConnectorQueryService {
 	 * @param sopInstanceUids Sop instance uids numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, Set<String> archives);
+	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives);
 
 }

@@ -31,7 +31,7 @@ public class StringUtil {
 	 * @return Set values
 	 */
 	public static Set<String> splitCommaSeparatedValuesToList(Set<String> listToEvaluate) {
-		Set<String> listToReturn = new LinkedHashSet<>();
+		LinkedHashSet<String> listToReturn = new LinkedHashSet<>();
 		listToEvaluate.stream().filter(valueToFilter -> valueToFilter != null && !valueToFilter.isBlank())
 				.forEach(valueToEvaluate -> {
 					if (valueToEvaluate.contains(COMMA)) {

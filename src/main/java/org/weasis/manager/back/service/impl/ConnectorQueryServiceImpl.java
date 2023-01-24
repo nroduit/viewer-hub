@@ -1,6 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -52,7 +52,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, Set<String> archives) {
+	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -67,7 +67,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 
 	@Override
 	public void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
-			Set<String> archives) {
+			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -82,7 +82,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, Set<String> archives) {
+	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -96,7 +96,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, Set<String> archives) {
+	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -113,15 +113,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	 * @param archives Archive to evaluate
 	 * @return List of connector properties
 	 */
-	private Set<ConnectorProperty> retrieveConnectors(Set<String> archives) {
+	LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives) {
 		// If archive list empty: parse defined default ordered connectors config
 		// otherwise parse requested archives
-		return archives.isEmpty() ? new HashSet<>(connectorConfigurationProperties.getConnectors().values())
-				: archives.stream()
+		return archives.isEmpty() ? new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
+				:  archives.stream()
 						.map(archive -> connectorConfigurationProperties.getConnectors().values().stream()
 								.filter(c -> Objects.equals(c.getId(), archive)).findFirst()
 								.orElseThrow(() -> new TechnicalException("Connector id not existing:" + archive)))
-						.collect(Collectors.toSet());
+						.collect(Collectors.toCollection(LinkedHashSet::new));
 	}
 
 }

@@ -2,7 +2,8 @@ package org.weasis.manager.back.service.impl;
 
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
-import java.util.Set;
+import java.util.LinkedHashSet;
+import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -39,7 +40,7 @@ class CacheServiceImplTest {
 	void when_searchParametersChange_then_keyBuiltShouldBeDifferent() {
 		// Build keys
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
-		weasisSearchCriteria.setArchive(Set.of("A", "B"));
+		weasisSearchCriteria.setArchive(new LinkedHashSet<>(List.of("A", "B")));
 		String key = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
 		weasisSearchCriteria.getArchive().add("C");
 		String keyToCompare = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
