@@ -1,10 +1,6 @@
 package org.weasis.manager.back.constant;
 
-public class CommandName {
-
-	private CommandName() {
-		// Private constructor to hide implicit one
-	}
+public final class CommandName {
 
 	public static final String WEASIS_CONFIG_COMMAND = "$weasis:config wcfg=";
 
@@ -13,4 +9,7 @@ public class CommandName {
 	// Protocol for launching weasis
 	public static final String LAUNCH_URL_WEASIS_COMMANDS_CONFIG = "weasis://%s %s";
 
+	private CommandName() {
+		// Private constructor to hide implicit one
+	}
 }

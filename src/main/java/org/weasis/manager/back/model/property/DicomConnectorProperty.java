@@ -17,6 +17,12 @@ public class DicomConnectorProperty {
 
 	private Integer port;
 
+	private DicomConnectorTlsProperty tls;
+
+	private DicomConnectorKeyStoreProperty keyStore;
+
+	private DicomConnectorTrustStoreProperty truststore;
+
 	public DicomConnectorProperty() {
 	}
 
@@ -31,12 +37,6 @@ public class DicomConnectorProperty {
 		this.keyStore = keyStore;
 		this.truststore = truststore;
 	}
-
-	private DicomConnectorTlsProperty tls;
-
-	private DicomConnectorKeyStoreProperty keyStore;
-
-	private DicomConnectorTrustStoreProperty truststore;
 
 	public String getAet() {
 		return aet;

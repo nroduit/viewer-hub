@@ -1,10 +1,6 @@
 package org.weasis.manager.back.constant;
 
-public class ParamName {
-
-	private ParamName() {
-		// Private constructor to hide implicit one
-	}
+public final class ParamName {
 
 	public static final String PRO = "pro";
 
@@ -21,5 +17,9 @@ public class ParamName {
 	public static final String ARCHIVE = "archive";
 
 	public static final String KEY = "key";
+
+  private ParamName() {
+    // Private constructor to hide implicit one
+  }
 
 }
