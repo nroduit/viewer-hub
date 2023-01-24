@@ -103,7 +103,7 @@ public class DisplayServiceImpl implements DisplayService {
 				.queryParam(ParamName.KEY, key);
 
 		// Weasis dicom get command
-		return "%s \"%s\"".formatted(CommandName.WEASIS_DICOM_GET_COMMAND,uriBuilderRetrieveManifest.toUriString());
+		return "%s \"%s\"".formatted(CommandName.WEASIS_DICOM_GET_COMMAND, uriBuilderRetrieveManifest.toUriString());
 	}
 
 	/**
@@ -138,7 +138,7 @@ public class DisplayServiceImpl implements DisplayService {
 		}
 
 		// Weasis config command
-		return  "%s\"%s\"".formatted(CommandName.WEASIS_CONFIG_COMMAND, uriBuilderLaunchConfig.toUriString());
+		return "%s\"%s\"".formatted(CommandName.WEASIS_CONFIG_COMMAND, uriBuilderLaunchConfig.toUriString());
 	}
 
 }

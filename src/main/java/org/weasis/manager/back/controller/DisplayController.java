@@ -56,7 +56,8 @@ public class DisplayController {
 	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		// TODO: workaround=> currently not working with different name =>  conflict ? to do JacksonConfig
+		// TODO: workaround=> currently not working with different name => conflict ? to
+		// do JacksonConfig
 		weasisIHESearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisIHESearchCriteria);
@@ -74,7 +75,8 @@ public class DisplayController {
 	@GetMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		// TODO: workaround=> currently not working with different name => conflict ? to do JacksonConfig
+		// TODO: workaround=> currently not working with different name => conflict ? to
+		// do JacksonConfig
 		weasisSearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisSearchCriteria);
