@@ -52,7 +52,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives) {
+	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids,
+			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -82,7 +83,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives) {
+	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids,
+			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -96,7 +98,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives) {
+	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids,
+			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (Objects.equals(ConnectorType.DB, connector.getType())) {
@@ -117,7 +120,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		// If archive list empty: parse defined default ordered connectors config
 		// otherwise parse requested archives
 		return archives.isEmpty() ? new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
-				:  archives.stream()
+				: archives.stream()
 						.map(archive -> connectorConfigurationProperties.getConnectors().values().stream()
 								.filter(c -> Objects.equals(c.getId(), archive)).findFirst()
 								.orElseThrow(() -> new TechnicalException("Connector id not existing:" + archive)))

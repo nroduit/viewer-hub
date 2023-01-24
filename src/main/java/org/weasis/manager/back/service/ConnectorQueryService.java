@@ -32,7 +32,8 @@ public interface ConnectorQueryService {
 	 * @param studyAccessionNumbers Study accession numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers, LinkedHashSet<String> archives);
+	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
+			LinkedHashSet<String> archives);
 
 	/**
 	 * Fill manifest from serie instance uids requests

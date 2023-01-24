@@ -476,8 +476,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private Instance buildSopInstanceFromAttribute(Attributes patientStudySerieSopInstanceAttribute) {
 		return new Instance(patientStudySerieSopInstanceAttribute.getString(Tag.SOPInstanceUID),
-				patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber) != null ?
-						Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)): null);
+				patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber) != null
+						? Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)) : null);
 	}
 
 	/**
@@ -489,8 +489,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private static Serie buildSerieFromAttribute(ConnectorProperty connector, Attributes patientStudySerieAttribute) {
 		return new Serie(patientStudySerieAttribute.getString(Tag.SeriesInstanceUID),
 				patientStudySerieAttribute.getString(Tag.SeriesDescription),
-				patientStudySerieAttribute.getString(Tag.SeriesNumber) != null ?
-						Integer.parseInt(patientStudySerieAttribute.getString(Tag.SeriesNumber)) : null,
+				patientStudySerieAttribute.getString(Tag.SeriesNumber) != null
+						? Integer.parseInt(patientStudySerieAttribute.getString(Tag.SeriesNumber)) : null,
 				patientStudySerieAttribute.getString(Tag.Modality), connector.getWado().getTransferSyntaxUid(),
 				connector.getWado().getCompressionRate());
 	}

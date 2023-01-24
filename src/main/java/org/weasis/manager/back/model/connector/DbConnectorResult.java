@@ -47,11 +47,10 @@ public class DbConnectorResult {
 	public DbConnectorResult() {
 	}
 
-	public DbConnectorResult(String patientName, String patientId, LocalDate patientBirthDate,
-			String patientSex, String studyInstanceUid, String studyId, LocalDate studyDate,
-			String accessionNumber, String referringPhysicianName, String studyDescription,
-			String seriesInstanceUid, String modality, String seriesDescription, Integer seriesNumber,
-			String sopInstanceUid, Integer instanceNumber) {
+	public DbConnectorResult(String patientName, String patientId, LocalDate patientBirthDate, String patientSex,
+			String studyInstanceUid, String studyId, LocalDate studyDate, String accessionNumber,
+			String referringPhysicianName, String studyDescription, String seriesInstanceUid, String modality,
+			String seriesDescription, Integer seriesNumber, String sopInstanceUid, Integer instanceNumber) {
 		this.patientName = patientName;
 		this.patientId = patientId;
 		this.patientBirthDate = patientBirthDate;

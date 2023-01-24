@@ -31,7 +31,8 @@ import org.weasis.manager.back.service.DbConnectorQueryService;
 @Slf4j
 class DbConnectorQueryServiceImplTest {
 
-	private final NamedParameterJdbcTemplate namedParameterJdbcTemplateMock = Mockito.mock(NamedParameterJdbcTemplate.class);
+	private final NamedParameterJdbcTemplate namedParameterJdbcTemplateMock = Mockito
+			.mock(NamedParameterJdbcTemplate.class);
 
 	private final TenantIdentifierResolver currentTenantMock = Mockito.mock(TenantIdentifierResolver.class);
 
@@ -43,56 +44,58 @@ class DbConnectorQueryServiceImplTest {
 	public void setUp() {
 		// Mock
 		List<DbConnectorResult> dbConnectorResults = new ArrayList<>();
-		DbConnectorResult dbConnectorResult  = new DbConnectorResult("patientName", "patientId", LocalDate.of(2023,1,1),
-				"O", "studyInstanceUid", "studyId", LocalDate.of(2023,1,1),
-				"accessionNumber", "referringPhysicianName", "studyDescription",
-				"seriesInstanceUid",  "modality",  "seriesDescription", 2,
-				 "sopInstanceUid", 1);
+		DbConnectorResult dbConnectorResult = new DbConnectorResult("patientName", "patientId",
+				LocalDate.of(2023, 1, 1), "O", "studyInstanceUid", "studyId", LocalDate.of(2023, 1, 1),
+				"accessionNumber", "referringPhysicianName", "studyDescription", "seriesInstanceUid", "modality",
+				"seriesDescription", 2, "sopInstanceUid", 1);
 		dbConnectorResults.add(dbConnectorResult);
 
-		Mockito.when(namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(
-				SqlParameterSource.class), Mockito.any(RowMapper.class))).thenReturn(dbConnectorResults);
+		Mockito.when(namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+				Mockito.any(RowMapper.class))).thenReturn(dbConnectorResults);
 
 		DbConnectorQueryProperty dbConnectorQueryProperty = new DbConnectorQueryProperty("select",
 				"accessionNumberColumn", "patientIdColumn", "studyInstanceUidColumn", "serieInstanceUidColumn",
 				"sopInstanceUidColumn");
-		DbConnectorProperty dbConnectorProperty = new DbConnectorProperty("user", "password",
-				"uri", "driver",  dbConnectorQueryProperty);
+		DbConnectorProperty dbConnectorProperty = new DbConnectorProperty("user", "password", "uri", "driver",
+				dbConnectorQueryProperty);
 		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
-		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB,wadoConnectorProperty, dbConnectorProperty, null);
+		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, wadoConnectorProperty, dbConnectorProperty,
+				null);
 
 		// Create mocked service
 		dbConnectorQueryService = new DbConnectorQueryServiceImpl(currentTenantMock, namedParameterJdbcTemplateMock);
 	}
 
-	 @Test
-	 void when_buildingFromStudyAccessionNumbers_with_validData_should_callServices() {
+	@Test
+	void when_buildingFromStudyAccessionNumbers_with_validData_should_callServices() {
 		// Init data
-		 Manifest manifest= new Manifest();
-		 Set<String> studyAccessionNumbers = new HashSet<>();
-		 studyAccessionNumbers.add("studyAccessionNumber");
+		Manifest manifest = new Manifest();
+		Set<String> studyAccessionNumbers = new HashSet<>();
+		studyAccessionNumbers.add("studyAccessionNumber");
 
-		 // Call service
-		dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers, connectorProperty);
+		// Call service
+		dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
+				connectorProperty);
 
-		 // Test results
-		 Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		 Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
-				 Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
-		 Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
-	 }
+		// Test results
+		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
+		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
+				Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
+		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
+	}
 
 	@Test
 	void when_buildingFromPatientIds_with_validData_should_callServices() {
 		// Init data
-		Manifest manifest= new Manifest();
+		Manifest manifest = new Manifest();
 		Set<String> patientIds = new HashSet<>();
 		patientIds.add("patientIds");
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connectorProperty, weasisSearchCriteria);
+		dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connectorProperty,
+				weasisSearchCriteria);
 
 		// Test results
 		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
@@ -104,7 +107,7 @@ class DbConnectorQueryServiceImplTest {
 	@Test
 	void when_buildingFromStudyInstanceUids_with_validData_should_callServices() {
 		// Init data
-		Manifest manifest= new Manifest();
+		Manifest manifest = new Manifest();
 		Set<String> studyInstanceUids = new HashSet<>();
 		studyInstanceUids.add("studyInstanceUids");
 
@@ -121,7 +124,7 @@ class DbConnectorQueryServiceImplTest {
 	@Test
 	void when_buildingFromSeriesInstanceUids_with_validData_should_callServices() {
 		// Init data
-		Manifest manifest= new Manifest();
+		Manifest manifest = new Manifest();
 		Set<String> seriesInstanceUids = new HashSet<>();
 		seriesInstanceUids.add("seriesInstanceUids");
 
@@ -138,7 +141,7 @@ class DbConnectorQueryServiceImplTest {
 	@Test
 	void when_buildingFromSopInstanceUids_with_validData_should_callServices() {
 		// Init data
-		Manifest manifest= new Manifest();
+		Manifest manifest = new Manifest();
 		Set<String> sopInstanceUids = new HashSet<>();
 		sopInstanceUids.add("sopInstanceUids");
 

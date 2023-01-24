@@ -31,18 +31,18 @@ class DisplayServiceImplTest {
 		ReflectionTestUtils.setField(displayService, "weasisManagerServerUrl", "http://test.com");
 	}
 
-	 @Test
-	 void when_retrievingWeasisLaunchUrl_should_callMethodToBuildKey() {
-		 // Init data
-		 WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+	@Test
+	void when_retrievingWeasisLaunchUrl_should_callMethodToBuildKey() {
+		// Init data
+		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
-		 // Call service
-		 displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		// Call service
+		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
 
-		 // Test results
-		 Mockito.verify(cacheServiceMock, Mockito.times(1))
-				 .constructManifestKeyDependingOnSearchParameters(Mockito.any());
-	 }
+		// Test results
+		Mockito.verify(cacheServiceMock, Mockito.times(1))
+				.constructManifestKeyDependingOnSearchParameters(Mockito.any());
+	}
 
 	@Test
 	void when_retrievingWeasisLaunchUrl_withKeyAlreadyExistingInCache_should_notCallServiceToBuildManifest() {
@@ -73,8 +73,7 @@ class DisplayServiceImplTest {
 		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.times(1))
-				.buildManifest(Mockito.anyString(), Mockito.any());
+		Mockito.verify(manifestServiceMock, Mockito.times(1)).buildManifest(Mockito.anyString(), Mockito.any());
 	}
 
 	@Test
@@ -94,7 +93,9 @@ class DisplayServiceImplTest {
 		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
 
 		// Test results
-		assertEquals("weasis://$dicom:get -w \"http://test.com/manifest?key=key\" $weasis:config wcfg=\"http://test.com/weasisconfig/ws/launchConfig?pro=pro&user=user&host=host&ext-cfg=extCfg\"", launchUrl);
+		assertEquals(
+				"weasis://$dicom:get -w \"http://test.com/manifest?key=key\" $weasis:config wcfg=\"http://test.com/weasisconfig/ws/launchConfig?pro=pro&user=user&host=host&ext-cfg=extCfg\"",
+				launchUrl);
 	}
 
 	@Test
@@ -115,7 +116,9 @@ class DisplayServiceImplTest {
 		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
 
 		// Test results
-		assertEquals("weasis://$acquire:patient -s H4s $weasis:config wcfg=\"http://test.com/weasisconfig/ws/launchConfig?pro=pro&user=user&host=host&ext-cfg=extCfg\"", launchUrl);
+		assertEquals(
+				"weasis://$acquire:patient -s H4s $weasis:config wcfg=\"http://test.com/weasisconfig/ws/launchConfig?pro=pro&user=user&host=host&ext-cfg=extCfg\"",
+				launchUrl);
 	}
 
 }
