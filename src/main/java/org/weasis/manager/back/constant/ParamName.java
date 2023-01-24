@@ -18,8 +18,8 @@ public final class ParamName {
 
 	public static final String KEY = "key";
 
-  private ParamName() {
-    // Private constructor to hide implicit one
-  }
+	private ParamName() {
+		// Private constructor to hide implicit one
+	}
 
 }
