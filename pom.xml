@@ -364,7 +364,7 @@
             <configuration>
               <excludes>
                 <exclude>**/weasis-package/**</exclude>
-                <exclude>**/org/weasis/manager/front/**</exclude>
+                <exclude>org/weasis/manager/front/**/*</exclude>
               </excludes>
             </configuration>
           </plugin>

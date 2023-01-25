@@ -86,7 +86,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	@Override
 	public void buildFromSopInstanceUidsDicomConnector(Manifest manifest, Set<String> sopInstanceUids,
-			ConnectorProperty connector) {
+			@Valid ConnectorProperty connector) {
 		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, sopInstanceUids,
 				SearchCriteriaType.SOP_INSTANCE_UID);
 

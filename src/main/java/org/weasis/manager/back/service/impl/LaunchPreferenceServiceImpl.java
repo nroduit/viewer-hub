@@ -467,7 +467,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public List<LaunchConfigEntity> createLaunchConfigs(List<LaunchConfigEntity> configs) {
+	public List<LaunchConfigEntity> createLaunchConfigs(@Valid List<LaunchConfigEntity> configs) {
 		log.debug("createLaunchConfigs");
 
 		// Save the launch config provided
@@ -631,10 +631,11 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			LaunchPreferredEntity launchPreferedFound = launchPreferredRepository.findByName(launchPreferedName);
 
 			// Check if launch prefered is associated to a launch
-			if (launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId()))
+			if (launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId())) {
 				// case there is a launch associated to the launch prefered:
 				throw new ConstraintException(
 						"Delete not done: a launch is associated to the launch prefered. Please remove launch before deleting launch prefered.");
+			}
 		}
 	}
 
@@ -650,7 +651,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public List<LaunchEntity> retrieveGroupLaunches(TargetEntity group, String launchConfigName) {
+	public List<LaunchEntity> retrieveGroupLaunches(@Valid TargetEntity group, String launchConfigName) {
 
 		// Get the config corresponding to the name requested or if launch config name is
 		// null retrieve all the launch configs
@@ -700,7 +701,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	}
 
 	@Override
-	public List<LaunchEntity> retrieveLaunchesById(TargetEntity targetEntity) {
+	public List<LaunchEntity> retrieveLaunchesById(@Valid TargetEntity targetEntity) {
 		return launchRepository.findByLaunchEntityPKTargetId(targetEntity.getId());
 	}
 
