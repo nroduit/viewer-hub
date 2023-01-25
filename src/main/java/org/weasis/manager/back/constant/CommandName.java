@@ -12,4 +12,5 @@ public final class CommandName {
 	private CommandName() {
 		// Private constructor to hide implicit one
 	}
+
 }
