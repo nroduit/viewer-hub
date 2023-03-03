@@ -19,7 +19,9 @@ public enum TargetType {
 	// User
 	USER("USER", "User", 3),
 	// User group
-	USER_GROUP("USERGROUP", "User Group", 4);
+	USER_GROUP("USERGROUP", "User Group", 4),
+	// Default
+	DEFAULT("DEFAULT", "Default", 5);
 
 	/**
 	 * Code of the enum

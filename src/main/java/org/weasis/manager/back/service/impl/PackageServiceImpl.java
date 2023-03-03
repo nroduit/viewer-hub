@@ -24,7 +24,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.controller.exception.TechnicalException;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
+import org.weasis.manager.back.repository.PackageVersionRepository;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.PackageUtil;
@@ -42,12 +44,16 @@ public class PackageServiceImpl implements PackageService {
 	// Services
 	private final CacheService cacheService;
 
+	private final PackageVersionRepository packageVersionRepository;
+
 	/**
 	 * Autowired constructor
 	 */
 	@Autowired
-	public PackageServiceImpl(final CacheService cacheService) {
+	public PackageServiceImpl(final CacheService cacheService,
+			final PackageVersionRepository packageVersionRepository) {
 		this.cacheService = cacheService;
+		this.packageVersionRepository = packageVersionRepository;
 	}
 
 	@Override
@@ -76,8 +82,8 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@Override
-	public String retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier) {
-		String availablePackageVersionToUse;
+	public PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier) {
+		PackageVersionEntity availablePackageVersionToUse;
 		// Retrieve default qualifier (handle no qualifier case)
 		String defaultQualifierToUse = defaultPackageVersionQualifier == null
 				|| defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER : defaultPackageVersionQualifier;
@@ -323,8 +329,20 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private void refreshPackageVersionCache(Map<String, String> availablePackageVersionMapping) {
 		availablePackageVersionMapping.keySet().forEach(key -> {
-			cacheService.removePackageVersion(key);
-			cacheService.putPackageVersion(key, availablePackageVersionMapping.get(key));
+			String value = availablePackageVersionMapping.get(key);
+			if (key != null && value != null) {
+				// Remove the previous value
+				cacheService.removePackageVersion(key);
+				// Retrieve the entity corresponding to the value in the DB
+				String qualifier = value.contains(StringUtil.HYPHEN) ? value.substring(value.indexOf(StringUtil.HYPHEN))
+						: null;
+				String version = value.contains(StringUtil.HYPHEN)
+						? value.substring(0, value.indexOf(StringUtil.HYPHEN)) : value;
+				// Retrieve the entity corresponding to the value in the DB and set the
+				// entity in the cache
+				cacheService.putPackageVersion(key,
+						packageVersionRepository.findByVersionNumberAndQualifier(version, qualifier));
+			}
 		});
 	}
 

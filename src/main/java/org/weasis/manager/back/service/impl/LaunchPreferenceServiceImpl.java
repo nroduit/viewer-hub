@@ -14,6 +14,7 @@ import java.util.function.Predicate;
 import java.util.stream.Collectors;
 import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -22,27 +23,37 @@ import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
+import org.weasis.manager.back.controller.exception.WeasisException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.LaunchEntityPK;
 import org.weasis.manager.back.entity.LaunchPreferredEntity;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
+import org.weasis.manager.back.entity.comparator.TargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
+import org.weasis.manager.back.enums.WeasisLevelMessageType;
 import org.weasis.manager.back.model.LaunchPreference;
 import org.weasis.manager.back.model.LaunchPreferencesData;
 import org.weasis.manager.back.model.PreferenceLaunch;
 import org.weasis.manager.back.model.WeasisConfig;
+import org.weasis.manager.back.model.weasis.WeasisMessage;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.LaunchPreferredRepository;
 import org.weasis.manager.back.repository.LaunchRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.LaunchByTargetConfigPreferredSpecification;
+import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
+import org.weasis.manager.back.service.PackageService;
+import org.weasis.manager.back.util.JsonUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
+import org.weasis.manager.back.util.PackageUtil;
+import org.weasis.manager.back.util.StringUtil;
 import org.weasis.manager.back.util.XmlUtil;
 
 /**
@@ -67,6 +78,10 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	// Services
 	private final GroupService groupService;
 
+	private final PackageService packageService;
+
+	private final CacheService cacheService;
+
 	/**
 	 * Autowired constructor with parameters
 	 * @param launchRepository Launch Repository
@@ -75,14 +90,16 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	 * @param targetRepository Target Repository
 	 */
 	@Autowired
-	public LaunchPreferenceServiceImpl(LaunchRepository launchRepository, LaunchConfigRepository launchConfigRepository,
-			LaunchPreferredRepository launchPreferredRepository, TargetRepository targetRepository,
-			GroupService groupService) {
+	public LaunchPreferenceServiceImpl(final LaunchRepository launchRepository, final LaunchConfigRepository launchConfigRepository,
+			final LaunchPreferredRepository launchPreferredRepository, final TargetRepository targetRepository,
+			final GroupService groupService, final PackageService packageService, final CacheService cacheService) {
 		this.launchRepository = launchRepository;
 		this.launchConfigRepository = launchConfigRepository;
 		this.launchPreferredRepository = launchPreferredRepository;
 		this.targetRepository = targetRepository;
 		this.groupService = groupService;
+		this.packageService = packageService;
+		this.cacheService = cacheService;
 	}
 
 	@Override
@@ -196,7 +213,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
-			String user, String host, String config) {
+			String user, String host, String config, String userAgent) {
 		// Retrieve Launches in DB and sort them by order of targets
 		List<LaunchEntity> launchesSorted = retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user,
 				config, null);
@@ -204,11 +221,60 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		// Filter to have only one unique prefered name
 		List<LaunchEntity> launchesSortedAndFiltered =
 				// filter to have only one unique prefered name
-				launchesSorted.stream().filter(distinctByKey(l -> l.getAssociatedPreferred().getName().toLowerCase()))
-						.collect(Collectors.toList());
+				launchesSorted.stream().filter(distinctByKey(l -> l.getAssociatedPreferred().getName().toLowerCase())).toList();
 
 		// Mapping in initial launch property map
-		return mapInInitialLaunchPropertiesMap(launchPropertiesMap, launchesSortedAndFiltered);
+		MultiValueMap<String, String> launchPropertiesFilledWithDBValues = mapInInitialLaunchPropertiesMap(
+				launchPropertiesMap, launchesSortedAndFiltered);
+
+		// Determine weasis package version to use
+		// TODO: change with entity package version + load at startup the different versions
+		// in database => handle import of versions
+		PackageVersionEntity packageVersionToUse = determineWeasisPackageVersion(userAgent, launchPropertiesFilledWithDBValues);
+		// Throw an exception if packageVersion not found
+		if (packageVersionToUse == null) {
+			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
+					"Version not installed on server", WeasisLevelMessageType.WARN)));
+		}
+
+		// Get the config corresponding to the name requested
+		LaunchConfigEntity launchConfigEntity = launchConfigRepository.findByName(config);
+
+		// Retrieve the groups of the host/user and sort them by priority
+		List<TargetEntity> targetsToLookFor = retrieveTargetsToLookFor(host, user)
+				.stream().filter(g -> Objects.equals(g.getType(), TargetType.USER_GROUP) ||Objects.equals(g.getType(), TargetType.HOST_GROUP)).toList();
+		targetsToLookFor.sort(new TargetOrderComparator());
+
+		// Set in the variables of freemarker
+		launchPropertiesFilledWithDBValues.add(
+				PackageUtil.FREEMARKER_CONFIG_CACHE_KEY, retrieveConfigToUse(packageVersionToUse,
+						launchConfigEntity == null || "DEFAULT".equalsIgnoreCase(launchConfigEntity.getName()) ?
+						null : launchConfigEntity, targetsToLookFor));
+
+		return launchPropertiesFilledWithDBValues;
+	}
+
+	/* peut etre utiliser plutot OverrideConfigEntity dans le cache ou pas a reflechir et a tester TODO*/
+	public String retrieveConfigToUse(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig, List<TargetEntity> groups) {
+		String keyToUse;
+		String byDefault = cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(packageVersion.getId(), null, null);
+		if (launchConfig == null && groups.isEmpty()){
+			keyToUse = byDefault;
+		}
+		else if(launchConfig != null && groups.isEmpty()){
+			keyToUse = cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(packageVersion.getId(), launchConfig.getId(), null);
+		}
+		else {
+			keyToUse = groups.stream().filter(group -> cacheService
+							.getFelixWeasisConfigProperties(
+									cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(
+											packageVersion.getId(), launchConfig.getId(), group.getId())) != null).findFirst()
+					.map(
+							group -> cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(
+									packageVersion.getId(), launchConfig.getId(), group.getId())).orElse(byDefault);
+		}
+		return	keyToUse;
 	}
 
 	@Override
@@ -221,16 +287,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	@Override
 	public List<LaunchEntity> retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(String host, String user,
 			String configName, String preferedType) {
-		List<TargetEntity> targetsToLookFor = new ArrayList<>();
-
-		// Find targets corresponding to the groups of the host
-		if (host != null && !host.isEmpty()) {
-			fillTargetsToLookFor(host, TargetType.HOST, targetsToLookFor);
-		}
-		// Find targets corresponding to the groups of the user
-		if (user != null && !user.isEmpty()) {
-			fillTargetsToLookFor(user, TargetType.USER, targetsToLookFor);
-		}
+		// Retrieve targets to look for: current target + groups of the target
+		List<TargetEntity> targetsToLookFor = retrieveTargetsToLookFor(host, user);
 
 		// Get the config corresponding to the name requested
 		LaunchConfigEntity launchConfigEntity = launchConfigRepository.findByName(configName);
@@ -251,11 +309,26 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		fillAssociatedEntitiesLaunches(targetsToLookFor, launchPreferedEntities,
 				Collections.singletonList(launchConfigEntity), launches);
 
-		// Sort launches by targets' order
+		// Sort launches by targets' order in order to retrieve the highest priority group
 		launches.sort(new LaunchByTargetOrderComparator());
 
 		// Return the launches found
 		return launches;
+	}
+
+	@NotNull
+	private List<TargetEntity> retrieveTargetsToLookFor(String host, String user) {
+		List<TargetEntity> targetsToLookFor = new ArrayList<>();
+
+		// Find targets corresponding to the groups of the host
+		if (host != null && !host.isEmpty()) {
+			fillTargetsToLookFor(host, TargetType.HOST, targetsToLookFor);
+		}
+		// Find targets corresponding to the groups of the user
+		if (user != null && !user.isEmpty()) {
+			fillTargetsToLookFor(user, TargetType.USER, targetsToLookFor);
+		}
+		return targetsToLookFor;
 	}
 
 	@Override
@@ -296,6 +369,32 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		};
 
 		launches.removeIf(fillAssociatedEntitiesNotValid);
+	}
+
+	/**
+	 * Determine version to use
+	 * @param userAgent User Agent
+	 * @param launchPropertiesMap Launch Properties associated to the user/host
+	 */
+	private PackageVersionEntity determineWeasisPackageVersion(String userAgent, MultiValueMap<String, String> launchPropertiesMap) {
+		String version = null;
+
+		// Retrieve version xx.xx.xx
+		if (userAgent != null && userAgent.contains(StringUtil.LEFT_PARENTHESIS)) {
+			String weasisVersion = userAgent.substring(0, userAgent.indexOf(StringUtil.LEFT_PARENTHESIS));
+			if (weasisVersion.contains(StringUtil.SLASH)) {
+				version = weasisVersion.substring(weasisVersion.indexOf(StringUtil.SLASH) + 1).trim();
+			}
+		}
+
+		// TODO: TEMP TO REMOVE only local
+		version = "3.8.2";
+
+		// Retrieve qualifier if defined in launch configuration
+		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null
+				? launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()).stream().findFirst().orElse(null) : null;
+
+		return packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
 	}
 
 	/**

@@ -113,6 +113,14 @@
       <artifactId>jackson-databind</artifactId>
       <version>${jackson.version}</version>
     </dependency>
+    <!-- ================== -->
+    <!-- Jackson Properties -->
+    <!-- ================== -->
+    <dependency>
+      <groupId>com.fasterxml.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-properties</artifactId>
+      <version>${jackson.version}</version>
+    </dependency>
 
     <!-- =========== -->
     <!--    Vaadin   -->
@@ -364,7 +372,7 @@
             <configuration>
               <excludes>
                 <exclude>**/weasis-package/**</exclude>
-                <exclude>org/weasis/manager/front/**/*</exclude>
+                <exclude>**/org/weasis/manager/front/**/*</exclude>
               </excludes>
             </configuration>
           </plugin>

@@ -2,6 +2,7 @@ package org.weasis.manager.back.service;
 
 import java.io.IOException;
 import java.net.URISyntaxException;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 
 /**
  * Service managing package versions
@@ -22,6 +23,6 @@ public interface PackageService {
 	 * @param qualifier Qualifier depending on groups of the user/host
 	 * @return package version to use
 	 */
-	String retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier);
+	PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier);
 
 }

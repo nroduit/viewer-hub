@@ -1,0 +1,86 @@
+package org.weasis.manager.back.entity;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+/**
+ * Entity for the table package version.
+ */
+@Entity
+@Table(name = "package_version")
+public class PackageVersionEntity extends AuditEntity implements Serializable {
+
+	@Serial
+	private static final long serialVersionUID = 8209781345903940843L;
+
+	private Long id;
+
+	private String versionNumber;
+
+	private String qualifier;
+
+	private String description;
+
+	@Id
+	@Column(name = "id", nullable = false)
+	@GeneratedValue(strategy = GenerationType.AUTO)
+	@Schema(description = "Id of the package version")
+	public Long getId() {
+		return id;
+	}
+
+	public void setId(Long id) {
+		this.id = id;
+	}
+
+	public String getVersionNumber() {
+		return versionNumber;
+	}
+
+	public void setVersionNumber(String versionNumber) {
+		this.versionNumber = versionNumber;
+	}
+
+	public String getQualifier() {
+		return qualifier;
+	}
+
+	public void setQualifier(String qualifier) {
+		this.qualifier = qualifier;
+	}
+
+	public String getDescription() {
+		return description;
+	}
+
+	public void setDescription(String description) {
+		this.description = description;
+	}
+
+	@Override
+	public boolean equals(Object o) {
+		if (this == o) {
+			return true;
+		}
+		if (o == null || getClass() != o.getClass()) {
+			return false;
+		}
+		PackageVersionEntity that = (PackageVersionEntity) o;
+		return Objects.equals(id, that.id) && Objects.equals(versionNumber,
+				that.versionNumber) && Objects.equals(qualifier, that.qualifier)
+				&& Objects.equals(description, that.description);
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(id, versionNumber, qualifier, description);
+	}
+}

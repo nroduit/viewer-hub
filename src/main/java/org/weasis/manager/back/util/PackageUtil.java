@@ -6,4 +6,7 @@ public class PackageUtil {
 
 	public static final String FREEMARKER_PACKAGE_VERSION = "packageVersion";
 
+	public static final String FREEMARKER_PACKAGE_VERSION_ID = "packageVersionId";
+  public static final String FREEMARKER_PACKAGE_CONFIG_ID = "packageConfigId";
+  public static final String FREEMARKER_CONFIG_CACHE_KEY = "configCacheKey";
 }

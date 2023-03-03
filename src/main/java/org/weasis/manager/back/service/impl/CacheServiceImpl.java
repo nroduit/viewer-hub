@@ -2,7 +2,6 @@ package org.weasis.manager.back.service.impl;
 
 import java.util.Collection;
 import java.util.Objects;
-import java.util.stream.Collectors;
 import javax.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.cache.Cache;
@@ -11,9 +10,12 @@ import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.constant.CacheName;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.SearchCriteria;
+import org.weasis.manager.back.model.config.FelixWeasisConfigProperties;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
+import org.weasis.manager.back.util.StringUtil;
 
 @Service
 public class CacheServiceImpl implements CacheService {
@@ -24,9 +26,13 @@ public class CacheServiceImpl implements CacheService {
 
 	private final Cache packageVersionCache;
 
+	private final Cache felixWeasisConfigPropertiesCache;
+
 	private final RedisTemplate<String, Manifest> manifestRedisTemplate;
 
-	private final RedisTemplate<String, String> packageVersionRedisTemplate;
+	private final RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplate;
+
+	private final RedisTemplate<String, FelixWeasisConfigProperties> felixWeasisConfigPropertiesRedisTemplate;
 
 	private final RedisCacheManager redisCacheManager;
 
@@ -34,23 +40,36 @@ public class CacheServiceImpl implements CacheService {
 
 	private final String prefixKeySearchPackageVersionCache;
 
+	private final String prefixKeySearchFelixWeasisConfigPropertiesCache;
+
 	private final String patternSearchAllKeysManifestCache;
 
 	private final String patternSearchAllKeysPackageVersionCache;
 
+	private final String patternSearchAllKeysFelixWeasisConfigPropertiesCache;
+
 	@Autowired
 	public CacheServiceImpl(RedisCacheManager redisCacheManager, RedisTemplate<String, Manifest> manifestRedisTemplate,
-			RedisTemplate<String, String> packageVersionRedisTemplate) {
+			RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplate,
+			RedisTemplate<String, FelixWeasisConfigProperties> felixWeasisConfigPropertiesRedisTemplate) {
 		this.redisCacheManager = redisCacheManager;
 		this.manifestCache = redisCacheManager.getCache(CacheName.MANIFEST);
 		this.packageVersionCache = redisCacheManager.getCache(CacheName.PACKAGE_VERSION);
+		this.felixWeasisConfigPropertiesCache = redisCacheManager.getCache(CacheName.FELIX_WEASIS_CONFIG_PROPERTIES);
 		this.manifestRedisTemplate = manifestRedisTemplate;
 		this.packageVersionRedisTemplate = packageVersionRedisTemplate;
+		this.felixWeasisConfigPropertiesRedisTemplate = felixWeasisConfigPropertiesRedisTemplate;
 		this.prefixKeySearchManifestCache = "%s%s".formatted(CacheName.MANIFEST, KEY_SEPARATOR);
 		this.prefixKeySearchPackageVersionCache = "%s%s".formatted(CacheName.PACKAGE_VERSION, KEY_SEPARATOR);
+		this.prefixKeySearchFelixWeasisConfigPropertiesCache = "%s%s"
+				.formatted(CacheName.FELIX_WEASIS_CONFIG_PROPERTIES, KEY_SEPARATOR);
 		this.patternSearchAllKeysManifestCache = "%s*".formatted(prefixKeySearchManifestCache);
 		this.patternSearchAllKeysPackageVersionCache = "%s*".formatted(prefixKeySearchPackageVersionCache);
+		this.patternSearchAllKeysFelixWeasisConfigPropertiesCache = "%s*"
+				.formatted(prefixKeySearchFelixWeasisConfigPropertiesCache);
 	}
+
+	// ================= Manifest ====================
 
 	@Override
 	public String constructManifestKeyDependingOnSearchParameters(@Valid SearchCriteria searchCriteria) {
@@ -80,7 +99,7 @@ public class CacheServiceImpl implements CacheService {
 				.filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchManifestCache.length()).map(k -> {
 					ValueWrapper keyValue = manifestCache.get(k.substring(prefixKeySearchManifestCache.length()));
 					return keyValue != null ? (Manifest) keyValue.get() : null;
-				}).collect(Collectors.toList());
+				}).toList();
 	}
 
 	@Override
@@ -90,16 +109,18 @@ public class CacheServiceImpl implements CacheService {
 				.forEach(k -> removeManifest(k.substring(prefixKeySearchManifestCache.length())));
 	}
 
+	// ================= Package Version ====================
+
 	@Override
-	public String putPackageVersion(String versionRequested, String versionToUse) {
+	public PackageVersionEntity putPackageVersion(String versionRequested, PackageVersionEntity versionToUse) {
 		ValueWrapper valueFromCache = packageVersionCache.putIfAbsent(versionRequested, versionToUse);
-		return valueFromCache != null ? (String) valueFromCache.get() : null;
+		return valueFromCache != null ? (PackageVersionEntity) valueFromCache.get() : null;
 	}
 
 	@Override
-	public String getPackageVersion(String versionRequested) {
+	public PackageVersionEntity getPackageVersion(String versionRequested) {
 		ValueWrapper valueFromCache = packageVersionCache.get(versionRequested);
-		return valueFromCache != null ? (String) valueFromCache.get() : null;
+		return valueFromCache != null ? (PackageVersionEntity) valueFromCache.get() : null;
 	}
 
 	@Override
@@ -108,14 +129,14 @@ public class CacheServiceImpl implements CacheService {
 	}
 
 	@Override
-	public Collection<String> getAllPackageVersion() {
+	public Collection<PackageVersionEntity> getAllPackageVersion() {
 		return Objects.requireNonNull(packageVersionRedisTemplate.keys(patternSearchAllKeysPackageVersionCache))
 				.stream().filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchPackageVersionCache.length())
 				.map(k -> {
 					ValueWrapper keyValue = packageVersionCache
 							.get(k.substring(prefixKeySearchPackageVersionCache.length()));
-					return keyValue != null ? (String) keyValue.get() : null;
-				}).collect(Collectors.toList());
+					return keyValue != null ? (PackageVersionEntity) keyValue.get() : null;
+				}).toList();
 	}
 
 	@Override
@@ -123,6 +144,65 @@ public class CacheServiceImpl implements CacheService {
 		Objects.requireNonNull(packageVersionRedisTemplate.keys(patternSearchAllKeysPackageVersionCache)).stream()
 				.filter(Objects::nonNull).filter(c -> c.length() > prefixKeySearchPackageVersionCache.length())
 				.forEach(k -> removePackageVersion(k.substring(prefixKeySearchPackageVersionCache.length())));
+	}
+
+	// ================= Felix Weasis Configuration Properties ====================
+
+	@Override
+	public String constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(Long packageVersionId,
+			Long launchConfigId, Long groupId) {
+		String keyToReturn = null;
+		if (packageVersionId != null && launchConfigId != null && groupId != null) {
+			keyToReturn = "%d%s%d%s%d".formatted(packageVersionId, StringUtil.HYPHEN, launchConfigId,
+					StringUtil.HYPHEN, groupId);
+		} else if (packageVersionId != null && launchConfigId != null) {
+			keyToReturn = "%d%s%d".formatted(packageVersionId, StringUtil.HYPHEN, launchConfigId);
+		}
+		else if (packageVersionId != null) {
+			keyToReturn = packageVersionId.toString();
+		}
+		return keyToReturn;
+	}
+
+	@Override
+	public FelixWeasisConfigProperties putFelixWeasisConfigProperties(String key,
+			FelixWeasisConfigProperties felixWeasisConfigProperties) {
+		ValueWrapper valueFromCache = felixWeasisConfigPropertiesCache.putIfAbsent(key, felixWeasisConfigProperties);
+		return valueFromCache != null ? (FelixWeasisConfigProperties) valueFromCache.get() : null;
+	}
+
+	@Override
+	public FelixWeasisConfigProperties getFelixWeasisConfigProperties(String key) {
+		ValueWrapper valueFromCache = felixWeasisConfigPropertiesCache.get(key);
+		return valueFromCache != null ? (FelixWeasisConfigProperties) valueFromCache.get() : null;
+	}
+
+	@Override
+	public void removeFelixWeasisConfigProperties(String key) {
+		felixWeasisConfigPropertiesCache.evictIfPresent(key);
+	}
+
+	@Override
+	public Collection<FelixWeasisConfigProperties> getAllFelixWeasisConfigProperties() {
+		return Objects
+				.requireNonNull(felixWeasisConfigPropertiesRedisTemplate
+						.keys(patternSearchAllKeysFelixWeasisConfigPropertiesCache))
+				.stream().filter(Objects::nonNull)
+				.filter(c -> c.length() > prefixKeySearchFelixWeasisConfigPropertiesCache.length()).map(k -> {
+					ValueWrapper keyValue = felixWeasisConfigPropertiesCache
+							.get(k.substring(prefixKeySearchFelixWeasisConfigPropertiesCache.length()));
+					return keyValue != null ? (FelixWeasisConfigProperties) keyValue.get() : null;
+				}).toList();
+	}
+
+	@Override
+	public void removeAllFelixWeasisConfigProperties() {
+		Objects.requireNonNull(
+				felixWeasisConfigPropertiesRedisTemplate.keys(patternSearchAllKeysFelixWeasisConfigPropertiesCache))
+				.stream().filter(Objects::nonNull)
+				.filter(c -> c.length() > prefixKeySearchFelixWeasisConfigPropertiesCache.length())
+				.forEach(k -> removeFelixWeasisConfigProperties(
+						k.substring(prefixKeySearchFelixWeasisConfigPropertiesCache.length())));
 	}
 
 }

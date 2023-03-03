@@ -18,6 +18,7 @@ import org.springframework.ui.Model;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.web.context.WebApplicationContext;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.service.impl.LaunchPreferenceServiceImpl;
 import org.weasis.manager.back.service.impl.PackageServiceImpl;
@@ -67,13 +68,19 @@ class LaunchConfigControllerTest {
 		propertiesMap.add("cdbExt", "{svr}/weasis-package/${packageVersion!}");
 		propertiesMap.add("host", "pc-13850");
 
+		PackageVersionEntity packageVersionEntityMocked = new PackageVersionEntity();
+		packageVersionEntityMocked.setVersionNumber("1.0.0");
+		packageVersionEntityMocked.setVersionNumber("-TEST");
+		packageVersionEntityMocked.setId(1L);
+
 		// Mock service to return launch value
 		Mockito.when(launchPreferenceService.buildLaunchConfiguration(Mockito.any(), Mockito.eq(null),
-				Mockito.anyString(), Mockito.anyString())).thenReturn(propertiesMap);
+				Mockito.anyString(), Mockito.anyString(), Mockito.anyString())).thenReturn(propertiesMap);
 		Mockito.doCallRealMethod().when(launchPreferenceService).freeMarkerModelMapping(Mockito.any(Model.class),
 				Mockito.any(MultiValueMap.class));
+
 		Mockito.when(packageService.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any()))
-				.thenReturn("1.0.0-TEST");
+				.thenReturn(packageVersionEntityMocked);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -87,7 +94,7 @@ class LaunchConfigControllerTest {
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/launchConfig").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
-						"<property name=\"felix.extended.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/weasis-package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\" />")));
+						"<property name=\"felix.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/weasis-package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\" />")));
 	}
 
 }

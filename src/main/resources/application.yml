@@ -57,3 +57,8 @@ server:
 #    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml
   use-forward-headers: true
   use-relative-redirects: true
+
+#  - Weasis
+weasis:
+  config:
+    filename: config.properties
