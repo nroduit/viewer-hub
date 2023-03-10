@@ -1,15 +1,22 @@
 package org.weasis.manager.back.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
+import com.fasterxml.jackson.dataformat.javaprop.JavaPropsMapper;
 import java.io.IOException;
 import java.net.URISyntaxException;
+import java.nio.file.FileVisitResult;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.nio.file.SimpleFileVisitor;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
@@ -24,11 +31,18 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.controller.exception.TechnicalException;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntityPK;
 import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
+import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
 import org.weasis.manager.back.service.CacheService;
+import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
+import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.StringUtil;
 
@@ -46,20 +60,33 @@ public class PackageServiceImpl implements PackageService {
 
 	private final PackageVersionRepository packageVersionRepository;
 
+private final OverrideConfigService overrideConfigService;
+
+private final LaunchConfigRepository launchConfigRepository;
+
+private final TargetService targetService;
+
 	/**
 	 * Autowired constructor
 	 */
 	@Autowired
 	public PackageServiceImpl(final CacheService cacheService,
-			final PackageVersionRepository packageVersionRepository) {
+			final PackageVersionRepository packageVersionRepository,
+			final OverrideConfigService overrideConfigService,
+			final LaunchConfigRepository launchConfigRepository,
+			final TargetService targetService) {
 		this.cacheService = cacheService;
 		this.packageVersionRepository = packageVersionRepository;
+		this.overrideConfigService = overrideConfigService;
+		this.launchConfigRepository = launchConfigRepository;
+		this.targetService = targetService;
 	}
 
 	@Override
 	// Every 24h
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
-	public void refreshAvailablePackageVersionMapping() {
+//	@PostConstruct
+	public void refreshAvailablePackageVersion() {
 		try (Stream<Path> streamPaths = Files.list(Paths.get(
 				Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
 						.toURI()))) {
@@ -67,6 +94,9 @@ public class PackageServiceImpl implements PackageService {
 			// Retrieve list of available weasis-manager package versions
 			Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
 					streamPaths);
+
+			// Check if a package version is missing in DB and add it if necessary
+			refreshPackageVersionInDb(availableWeasisManagerPackageVersions);
 
 			// Read mapping minimal version from existing releases
 			List<MinimalReleaseVersion> minimalReleaseVersions = retrieveMinimalReleaseVersions();
@@ -76,8 +106,17 @@ public class PackageServiceImpl implements PackageService {
 					minimalReleaseVersions));
 		}
 		catch (IOException | URISyntaxException e) {
-			throw new TechnicalException(
-					"Issue when trying to refresh package version mapping: %s".formatted(e.getMessage()));
+			throw new TechnicalException("Issue when trying to refresh package version: %s".formatted(e.getMessage()));
+		}
+
+		try (Stream<Path> streamPaths = Files.list(Paths.get(
+				Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+						.toURI()))) {
+			// Load configurations properties in db if not already present
+			loadConfigurationPropertiesInDb(streamPaths);
+		}
+		catch (IOException | URISyntaxException e) {
+			throw new TechnicalException("Issue when trying to refresh package version: %s".formatted(e.getMessage()));
 		}
 	}
 
@@ -108,6 +147,45 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
+	 * Check if a package version is missing in DB and add it if necessary
+	 * @param availableWeasisManagerPackageVersions versions to evaluate
+	 */
+	private void refreshPackageVersionInDb(Set<String> availableWeasisManagerPackageVersions) {
+		// Retrieve all package versions in db
+		List<PackageVersionEntity> existingVersionsInDb = packageVersionRepository.findAll();
+
+		// Format the versions in xx.xx.xx-QUALIFIER
+		List<String> formattedExistingVersionsInDb = existingVersionsInDb.stream().map(e -> e.getQualifier() != null ?
+				e.getVersionNumber() + e.getQualifier() : e.getVersionNumber()).toList();
+
+		// Retrieve the versions available in the weasis-package but not set in the db
+		List<String> versionsNotExistingInDb = new ArrayList<>(availableWeasisManagerPackageVersions.stream()
+				.filter(av -> !formattedExistingVersionsInDb.contains(av)).toList());
+
+		// Case no hyphen
+		Set<PackageVersionEntity> versionsToAddInDb = versionsNotExistingInDb.stream()
+				.filter(v -> !v.contains(StringUtil.HYPHEN)).map(v -> {
+					PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
+					packageVersionEntity.setVersionNumber(v);
+					packageVersionEntity.setDescription("Version %s".formatted(v));
+					return packageVersionEntity;
+				}).collect(Collectors.toSet());
+
+		// Case hyphen
+		versionsToAddInDb.addAll(versionsNotExistingInDb.stream()
+				.filter(v -> v.contains(StringUtil.HYPHEN)).map(v -> {
+					PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
+					packageVersionEntity.setVersionNumber(v.substring(0, v.indexOf(StringUtil.HYPHEN)));
+					packageVersionEntity.setQualifier(v.substring(v.indexOf(StringUtil.HYPHEN)));
+					packageVersionEntity.setDescription("Version %s".formatted(v));
+					return packageVersionEntity;
+				}).collect(Collectors.toSet()));
+
+		// Save in the db the missing versions
+		packageVersionRepository.saveAll(versionsToAddInDb);
+	}
+
+	/**
 	 * Retrieve directory names of the available versions of Weasis installed in
 	 * weasis-manager
 	 * @param streamPaths Path of the directories
@@ -117,6 +195,99 @@ public class PackageServiceImpl implements PackageService {
 	Set<String> retrieveAvailableWeasisManagerPackageVersions(Stream<Path> streamPaths) {
 		return streamPaths.filter(Files::isDirectory).map(Path::getFileName).map(Path::toString)
 				.collect(Collectors.toSet());
+	}
+
+	/**
+	 * Load configurations properties in db if not already present
+	 * @param streamPaths Path of the directories
+	 */
+	private void loadConfigurationPropertiesInDb(Stream<Path> streamPaths) {
+
+		// Retrieve default launch_config and target
+		LaunchConfigEntity defaultLaunchConfig = launchConfigRepository.findByNameIgnoreCase("default");
+		TargetEntity defaultTarget = targetService.retrieveTargetByName("default");
+
+		streamPaths.filter(Files::isDirectory).forEach(path -> {
+			Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
+//			Set<OverrideConfigEntity> defaultOverrideConfig = new HashSet<>();
+			PackageVersionEntity packageVersionEntity = retrievePackageVersionEntity(path.getFileName().toString());
+//			OverrideConfigEntity defaultOverrideConfig;
+
+			try {
+
+				if (Files.exists(Paths.get(path+"/conf"))){
+					Files.walkFileTree(Paths.get(path+"/conf"), new SimpleFileVisitor<Path>() {
+						@Override
+						public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+							String fileName = file.getFileName().toString();
+							if (!Files.isDirectory(file)) {
+								try {
+									if(Objects.equals("config.properties", fileName) &&
+											!overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, defaultLaunchConfig, defaultTarget)) {
+										// Read the properties file and fill the entity to save
+										extractPropertiesAndBuildConfigToPersist(file, defaultLaunchConfig,
+												packageVersionEntity,
+												defaultTarget, overrideConfigEntities);
+//										defaultOverrideConfig.add(overrideConfigEntity);
+									}
+//									else if (Objects.equals("ext-config.properties", file.getFileName().toString())
+//									&& !defaultOverrideConfig.isEmpty()){
+//										Optional<OverrideConfigEntity> defaultOverrideConfigOptional = defaultOverrideConfig.stream()
+//												.findFirst();
+//										if (defaultOverrideConfigOptional.isPresent()){
+//											defaultOverrideConfigOptional.get()
+// TODO										} TODO ? does it will be deleted in future versions?
+//
+//									}
+									else if (fileName.contains("ext-config-") && fileName.contains(".properties")){
+										String launchConfigName = fileName.substring("ext-config-".length(),
+												fileName.indexOf(".properties"));
+										LaunchConfigEntity launchConfigFound = launchConfigRepository.findByNameIgnoreCase(
+												launchConfigName);
+
+										if(launchConfigFound != null
+										&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigFound, defaultTarget)){
+											// Read the properties file and fill the entity to save
+											extractPropertiesAndBuildConfigToPersist(file, launchConfigFound, packageVersionEntity, defaultTarget,
+													overrideConfigEntities);
+										}
+									}
+								} catch (IOException e) {
+									throw new RuntimeException(e);
+								}
+							}
+							return FileVisitResult.CONTINUE;
+						}
+					});
+				}
+
+			} catch (IOException e) {
+				throw new RuntimeException(e);
+			}
+
+			overrideConfigService.saveAll(overrideConfigEntities);
+		});
+
+
+	}
+
+	private void extractPropertiesAndBuildConfigToPersist(Path file, LaunchConfigEntity launchConfig,
+			PackageVersionEntity packageVersion, TargetEntity target,
+			Set<OverrideConfigEntity> overrideConfigEntities) throws IOException {
+		OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper()
+			// TODO temp to remove when fixing all issues
+				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+				.readValue(
+				file.toFile(), OverrideConfigEntity.class);
+		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
+		overrideConfigEntityPK.setPackageVersionId(packageVersion.getId());
+		overrideConfigEntityPK.setLaunchConfigId(launchConfig.getId());
+		overrideConfigEntityPK.setTargetId(target.getId());
+		overrideConfigEntity.setOverrideConfigEntityPK(overrideConfigEntityPK);
+		overrideConfigEntity.setPackageVersion(packageVersion);
+		overrideConfigEntity.setLaunchConfig(launchConfig);
+		overrideConfigEntity.setTarget(target);
+		overrideConfigEntities.add(overrideConfigEntity);
 	}
 
 	/**
@@ -333,17 +504,27 @@ public class PackageServiceImpl implements PackageService {
 			if (key != null && value != null) {
 				// Remove the previous value
 				cacheService.removePackageVersion(key);
-				// Retrieve the entity corresponding to the value in the DB
-				String qualifier = value.contains(StringUtil.HYPHEN) ? value.substring(value.indexOf(StringUtil.HYPHEN))
-						: null;
-				String version = value.contains(StringUtil.HYPHEN)
-						? value.substring(0, value.indexOf(StringUtil.HYPHEN)) : value;
+
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
-				cacheService.putPackageVersion(key,
-						packageVersionRepository.findByVersionNumberAndQualifier(version, qualifier));
+				cacheService.putPackageVersion(key, retrievePackageVersionEntity(value) /*
+						packageVersionRepository.findByVersionNumberAndQualifier(version, qualifier)*/);
 			}
 		});
+	}
+
+	/**
+	 * Retrieve the entity corresponding to the version in the DB
+	 * @param version Version to evaluate
+	 * @return entity found
+	 */
+	private PackageVersionEntity retrievePackageVersionEntity(String version) {
+		// Retrieve the entity corresponding to the version in the DB
+		String qualifier = version.contains(StringUtil.HYPHEN) ?
+				version.substring(version.indexOf(StringUtil.HYPHEN)) : null;
+		String versionNumber = version.contains(StringUtil.HYPHEN)
+				? version.substring(0, version.indexOf(StringUtil.HYPHEN)) : version;
+		return packageVersionRepository.findByVersionNumberAndQualifier(versionNumber, qualifier);
 	}
 
 }

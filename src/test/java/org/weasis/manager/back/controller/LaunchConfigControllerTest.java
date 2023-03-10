@@ -63,9 +63,12 @@ class LaunchConfigControllerTest {
 		propertiesMap.add("svr", "http://weasis-manager-dev.hcuge.ch");
 		propertiesMap.add("pro", "weasis.i18n ${svr}/weasis-i18n\n");
 		propertiesMap.add("cfgExt", "${cdbExt}/conf/ext-config${extCfg!}.properties");
-		propertiesMap.add("cfg", "${cdb}/conf/config.properties");
+//		propertiesMap.add("cfg", "${cdb}/conf/config.properties");
+		propertiesMap.add("configCacheKey", "1.1.1");
+//		propertiesMap.add("cfg", "${svr}/overrideConfig/properties/${configCacheKey!}");
+		propertiesMap.add("cfg", "${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&launchConfigId=${launchConfigId!}&groupId=${groupId!}");
 		propertiesMap.add("cdb", "${svr}/weasis${ver!}");
-		propertiesMap.add("cdbExt", "{svr}/weasis-package/${packageVersion!}");
+		propertiesMap.add("cdbExt", "${svr}/weasis-package/${packageVersion!}");
 		propertiesMap.add("host", "pc-13850");
 
 		PackageVersionEntity packageVersionEntityMocked = new PackageVersionEntity();
@@ -94,7 +97,8 @@ class LaunchConfigControllerTest {
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/launchConfig").param("host", "pc-13850"))
 				.andExpect(MockMvcResultMatchers.status().isOk())
 				.andExpect(MockMvcResultMatchers.content().string(containsString(
-						"<property name=\"felix.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/weasis-package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\" />")));
+//						"<property name=\"felix.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/weasis-package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\" />")));
+						"<property name=\"felix.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/overrideConfig/properties/1.1.1\" />")));
 	}
 
 }

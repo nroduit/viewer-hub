@@ -98,7 +98,7 @@ public interface CacheService {
 	 * If group id null => key:  "package version id"-"launch config id"
 	 * If group id and launch config id null => key: "package version id"
 	 */
-	String constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(Long packageVersionId,
+	String constructConfigurationPropertiesKey(Long packageVersionId,
 			Long launchConfigId, Long groupId);
 
 	/**

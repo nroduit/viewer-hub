@@ -19,9 +19,9 @@ public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEn
    * @param targetId Target to evaluate
    * @return true if the override config exists
    */
-    boolean  existsByPackageVersionIdLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId, Long targetId);
+    boolean  existsByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId, Long targetId);
 
 
-  OverrideConfigEntity  findByPackageVersionIdLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId, Long targetId);
+  OverrideConfigEntity  findByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId, Long targetId);
 
 }

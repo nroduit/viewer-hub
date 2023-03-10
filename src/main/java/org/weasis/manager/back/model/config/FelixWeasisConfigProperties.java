@@ -1,5 +1,7 @@
 package org.weasis.manager.back.model.config;
 
+import org.weasis.manager.back.entity.properties.Weasis;
+
 public class FelixWeasisConfigProperties {
 
 	private Weasis weasis = new Weasis();

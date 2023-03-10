@@ -1,5 +1,6 @@
 package org.weasis.manager.back.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.time.LocalDateTime;
 import javax.persistence.Column;
 import javax.persistence.EntityListeners;
@@ -15,23 +16,27 @@ import org.springframework.data.jpa.domain.support.AuditingEntityListener;
  * Audit entity used to follow changes in the database
  */
 @MappedSuperclass
-@EntityListeners({ AuditingEntityListener.class/*, AuditUserListener.class*/ })
+@EntityListeners({ AuditingEntityListener.class })
 public class AuditEntity {
 
 	@CreatedDate
 	@Column(name = "created_date", updatable = false, columnDefinition = "TIMESTAMP")
+	@JsonIgnore
 	private LocalDateTime createdDate;
 
 	@LastModifiedDate
 	@Column(name = "last_update", columnDefinition = "TIMESTAMP")
+	@JsonIgnore
 	private LocalDateTime lastUpdate;
 
 	@CreatedBy
 	@Column(name = "created_by", updatable = false)
+	@JsonIgnore
 	private String createdBy;
 
 	@LastModifiedBy
 	@Column(name = "modified_by")
+	@JsonIgnore
 	private String modifiedBy;
 
 	public LocalDateTime getCreatedDate() {

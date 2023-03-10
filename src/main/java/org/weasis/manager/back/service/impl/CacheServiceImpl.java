@@ -10,6 +10,7 @@ import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.constant.CacheName;
+import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.config.FelixWeasisConfigProperties;
@@ -149,7 +150,7 @@ public class CacheServiceImpl implements CacheService {
 	// ================= Felix Weasis Configuration Properties ====================
 
 	@Override
-	public String constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(Long packageVersionId,
+	public String constructConfigurationPropertiesKey(Long packageVersionId,
 			Long launchConfigId, Long groupId) {
 		String keyToReturn = null;
 		if (packageVersionId != null && launchConfigId != null && groupId != null) {
@@ -160,6 +161,9 @@ public class CacheServiceImpl implements CacheService {
 		}
 		else if (packageVersionId != null) {
 			keyToReturn = packageVersionId.toString();
+		}
+		else {
+			throw new TechnicalException("Error in cache when determining key for configuration properties: package version null");
 		}
 		return keyToReturn;
 	}

@@ -23,6 +23,7 @@ import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
+import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.controller.exception.WeasisException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -49,6 +50,7 @@ import org.weasis.manager.back.repository.specification.LaunchByTargetConfigPref
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
+import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.JsonUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
@@ -75,6 +77,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 	private final TargetRepository targetRepository;
 
+	private final OverrideConfigService overrideConfigService;
+
 	// Services
 	private final GroupService groupService;
 
@@ -90,9 +94,11 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	 * @param targetRepository Target Repository
 	 */
 	@Autowired
-	public LaunchPreferenceServiceImpl(final LaunchRepository launchRepository, final LaunchConfigRepository launchConfigRepository,
+	public LaunchPreferenceServiceImpl(final LaunchRepository launchRepository,
+			final LaunchConfigRepository launchConfigRepository,
 			final LaunchPreferredRepository launchPreferredRepository, final TargetRepository targetRepository,
-			final GroupService groupService, final PackageService packageService, final CacheService cacheService) {
+			final GroupService groupService, final PackageService packageService, final CacheService cacheService,
+			final  OverrideConfigService overrideConfigService) {
 		this.launchRepository = launchRepository;
 		this.launchConfigRepository = launchConfigRepository;
 		this.launchPreferredRepository = launchPreferredRepository;
@@ -100,6 +106,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		this.groupService = groupService;
 		this.packageService = packageService;
 		this.cacheService = cacheService;
+		this.overrideConfigService = overrideConfigService;
 	}
 
 	@Override
@@ -221,60 +228,122 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		// Filter to have only one unique prefered name
 		List<LaunchEntity> launchesSortedAndFiltered =
 				// filter to have only one unique prefered name
-				launchesSorted.stream().filter(distinctByKey(l -> l.getAssociatedPreferred().getName().toLowerCase())).toList();
+				launchesSorted.stream().filter(distinctByKey(l -> l.getAssociatedPreferred().getName().toLowerCase()))
+						.toList();
 
 		// Mapping in initial launch property map
-		MultiValueMap<String, String> launchPropertiesFilledWithDBValues = mapInInitialLaunchPropertiesMap(
+		MultiValueMap<String, String> launchProperties = mapInInitialLaunchPropertiesMap(
 				launchPropertiesMap, launchesSortedAndFiltered);
 
 		// Determine weasis package version to use
-		// TODO: change with entity package version + load at startup the different versions
-		// in database => handle import of versions
-		PackageVersionEntity packageVersionToUse = determineWeasisPackageVersion(userAgent, launchPropertiesFilledWithDBValues);
-		// Throw an exception if packageVersion not found
-		if (packageVersionToUse == null) {
-			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
-					"Version not installed on server", WeasisLevelMessageType.WARN)));
-		}
+		PackageVersionEntity packageVersionToUse = determineWeasisPackageVersion(userAgent, launchProperties);
 
+		// Determine the url which will be used to retrieve the configuration properties for the
+		// package version/ launch config/group of the user/host requested
+		determineConfigurationPropertiesUrl(user, host, config, launchProperties, packageVersionToUse);
+
+		return launchProperties;
+	}
+
+	/**
+	 * Determine the url which will be used to retrieve the configuration properties for the
+	 *  package version/ launch config/group of the user/host requested
+	 * @param user User
+	 * @param host Host
+	 * @param config Config
+	 * @param launchProperties Launch properties
+	 * @param packageVersionToUse Package version
+	 */
+	private void determineConfigurationPropertiesUrl(String user, String host, String config,
+			MultiValueMap<String, String> launchProperties,
+			PackageVersionEntity packageVersionToUse) {
 		// Get the config corresponding to the name requested
-		LaunchConfigEntity launchConfigEntity = launchConfigRepository.findByName(config);
+		LaunchConfigEntity launchConfigEntity = launchConfigRepository.findByNameIgnoreCase(config);
 
 		// Retrieve the groups of the host/user and sort them by priority
-		List<TargetEntity> targetsToLookFor = retrieveTargetsToLookFor(host, user)
-				.stream().filter(g -> Objects.equals(g.getType(), TargetType.USER_GROUP) ||Objects.equals(g.getType(), TargetType.HOST_GROUP)).toList();
+		List<TargetEntity> targetsToLookFor = new ArrayList<>(retrieveTargetsToLookFor(host, user).stream()
+				.filter(g -> Objects.equals(g.getType(), TargetType.USER_GROUP)
+						|| Objects.equals(g.getType(), TargetType.HOST_GROUP))
+				.toList());
 		targetsToLookFor.sort(new TargetOrderComparator());
 
 		// Set in the variables of freemarker
-		launchPropertiesFilledWithDBValues.add(
-				PackageUtil.FREEMARKER_CONFIG_CACHE_KEY, retrieveConfigToUse(packageVersionToUse,
-						launchConfigEntity == null || "DEFAULT".equalsIgnoreCase(launchConfigEntity.getName()) ?
-						null : launchConfigEntity, targetsToLookFor));
+		// TODO
+//		launchProperties.add(PackageUtil.FREEMARKER_CONFIG_CACHE_KEY,
+//				retrieveConfigToUse(packageVersionToUse, launchConfigEntity, targetsToLookFor));
 
-		return launchPropertiesFilledWithDBValues;
+		retrieveOverrideConfigToUse(packageVersionToUse, launchConfigEntity, targetsToLookFor, launchProperties);
 	}
 
-	/* peut etre utiliser plutot OverrideConfigEntity dans le cache ou pas a reflechir et a tester TODO*/
-	public String retrieveConfigToUse(PackageVersionEntity packageVersion,
-			LaunchConfigEntity launchConfig, List<TargetEntity> groups) {
-		String keyToUse;
-		String byDefault = cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(packageVersion.getId(), null, null);
-		if (launchConfig == null && groups.isEmpty()){
-			keyToUse = byDefault;
+	/**
+	 * Retrieve the key of the configuration properties cache to use depending on the
+	 * launch config and the groups of the user/host
+	 * @param packageVersion Package version to evaluate
+	 * @param launchConfig Launch config to evaluate
+	 * @param groups Groups of the user/host
+	 * @return key of the cache
+	 */
+	public /*String*/ void retrieveOverrideConfigToUse(PackageVersionEntity packageVersion, LaunchConfigEntity launchConfig,
+			List<TargetEntity> groups, MultiValueMap<String, String> launchProperties) {
+//		String keyToReturn;
+
+		// Corresponds to the version imported in the server without modifications by
+		// configuration nor groups
+//		String byDefault = cacheService.constructConfigurationPropertiesKey(packageVersion.getId(), null, null);
+
+		// Package version never null otherwise should have thrown an exception before: set directly the package version
+		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID, packageVersion.getId().toString());
+
+		if (launchConfig == null) {
+//			keyToReturn = byDefault;
+				fillFreeMarkerPropertiesDefaultLaunchConfig(launchProperties);
+				fillFreeMarkerPropertiesDefaultTarget(launchProperties);
 		}
-		else if(launchConfig != null && groups.isEmpty()){
-			keyToUse = cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(packageVersion.getId(), launchConfig.getId(), null);
+		else if (groups.isEmpty()) {
+//			keyToReturn = cacheService.constructConfigurationPropertiesKey(packageVersion.getId(), launchConfig.getId(),
+//					null);
+			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID, launchConfig.getId().toString());
+			fillFreeMarkerPropertiesDefaultTarget(launchProperties);
 		}
 		else {
-			keyToUse = groups.stream().filter(group -> cacheService
-							.getFelixWeasisConfigProperties(
-									cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(
-											packageVersion.getId(), launchConfig.getId(), group.getId())) != null).findFirst()
-					.map(
-							group -> cacheService.constructFelixWeasisConfigPropertiesKeyDependingOnVersionConfigGroup(
-									packageVersion.getId(), launchConfig.getId(), group.getId())).orElse(byDefault);
+//			keyToReturn = groups.stream()
+//					.filter(group -> cacheService.getFelixWeasisConfigProperties(
+//							cacheService.constructConfigurationPropertiesKey(packageVersion.getId(),
+//									launchConfig.getId(), group.getId())) != null)
+//					.findFirst().map(group -> cacheService.constructConfigurationPropertiesKey(packageVersion.getId(),
+//							launchConfig.getId(), group.getId()))
+//					.orElse(byDefault);
+
+			TargetEntity groupToUse = groups.stream()
+					.filter(group -> overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersion, launchConfig, group))
+					.findFirst()
+					.orElse(retrieveDefaultTarget());
+			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID, launchConfig.getId().toString());
+			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID, groupToUse.getId().toString());
 		}
-		return	keyToUse;
+//		return keyToReturn;
+	}
+
+	private void fillFreeMarkerPropertiesDefaultLaunchConfig(MultiValueMap<String, String> launchProperties){
+		LaunchConfigEntity defaultLaunchConfigEntity = launchConfigRepository.findByNameIgnoreCase("default");
+		if (defaultLaunchConfigEntity != null){
+			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID, defaultLaunchConfigEntity.getId().toString());
+		}
+		else {
+			throw new TechnicalException("Default launch config not configured in database");
+		}
+	}
+
+	private void fillFreeMarkerPropertiesDefaultTarget(MultiValueMap<String, String> launchProperties){
+		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID,  retrieveDefaultTarget().getId().toString());
+	}
+
+	private TargetEntity retrieveDefaultTarget(){
+		TargetEntity defaultTargetEntity = targetRepository.findByNameIgnoreCase("default");
+		if (defaultTargetEntity == null){
+			throw new TechnicalException("Default target not configured in database");
+		}
+		return defaultTargetEntity;
 	}
 
 	@Override
@@ -376,8 +445,10 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 	 * @param userAgent User Agent
 	 * @param launchPropertiesMap Launch Properties associated to the user/host
 	 */
-	private PackageVersionEntity determineWeasisPackageVersion(String userAgent, MultiValueMap<String, String> launchPropertiesMap) {
+	private PackageVersionEntity determineWeasisPackageVersion(String userAgent,
+			MultiValueMap<String, String> launchPropertiesMap) {
 		String version = null;
+		PackageVersionEntity packageVersionEntityToReturn;
 
 		// Retrieve version xx.xx.xx
 		if (userAgent != null && userAgent.contains(StringUtil.LEFT_PARENTHESIS)) {
@@ -394,7 +465,21 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null
 				? launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()).stream().findFirst().orElse(null) : null;
 
-		return packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
+		// Retrieve the package version
+		packageVersionEntityToReturn =  packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
+
+		// Throw an exception if packageVersion not found
+		if (packageVersionEntityToReturn == null) {
+			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
+					"Version not installed on server", WeasisLevelMessageType.WARN)));
+		}
+		
+		// Set in the variables of freemarker
+		launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION,
+				packageVersionEntityToReturn.getQualifier() == null ? packageVersionEntityToReturn.getVersionNumber()
+						: packageVersionEntityToReturn.getVersionNumber() + packageVersionEntityToReturn.getQualifier());
+		
+		return packageVersionEntityToReturn;
 	}
 
 	/**
@@ -526,7 +611,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			if (!groups.isEmpty()) {
 				List<TargetEntity> groupsTargets = groups.stream()
 						.map(g -> targetRepository.findById(g.getGroupEntityPK().getGroupId()))
-						.filter(Optional::isPresent).map(Optional::get).collect(Collectors.toList());
+						.filter(Optional::isPresent).map(Optional::get).toList();
 				// Add the groups corresponding to the target
 				targetsToLookFor.addAll(groupsTargets);
 			}

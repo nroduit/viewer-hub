@@ -14,11 +14,9 @@
         <constraints nullable="false" primaryKey="true" primaryKeyName="package_version_pkey"/>
       </column>
       <column name="version_number" type="VARCHAR(255)">
-        <constraints nullable="false" unique="true" uniqueConstraintName="unique_version_qualifier"/>
+        <constraints nullable="false"/>
       </column>
-      <column name="qualifier" type="VARCHAR(255)">
-        <constraints nullable="false" unique="true" uniqueConstraintName="unique_version_qualifier"/>
-      </column>
+      <column name="qualifier" type="VARCHAR(255)"/>
       <column name="description" type="VARCHAR(255)"/>
       <column name="created_date" type="TIMESTAMP"/>
       <column name="last_update" type="TIMESTAMP"/>
@@ -28,6 +26,30 @@
   </changeSet>
 
   <changeSet author="weasis-manager" id="1.1-2">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists indexName="package_version_version_qualifier_unique_idx"/>
+      </not>
+    </preConditions>
+    <sql>
+      CREATE UNIQUE INDEX package_version_version_qualifier_unique_idx ON package_version (version_number, qualifier)
+        WHERE qualifier IS NOT NULL;
+    </sql>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.1-3">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists indexName="package_version_qualifier_idx"/>
+      </not>
+    </preConditions>
+    <sql>
+      CREATE UNIQUE INDEX package_version_qualifier_idx ON package_version (version_number)
+        WHERE qualifier IS NULL;
+    </sql>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.1-4">
     <preConditions onFail="MARK_RAN">
       <not>
         <tableExists tableName="override_config"/>
@@ -43,7 +65,58 @@
       <column name="target_id" type="BIGINT">
         <constraints nullable="false" primaryKey="true" primaryKeyName="override_config_pkey"></constraints>
       </column>
-      <column name="name" type="VARCHAR(255)"/>
+      <column name="weasis_name" type="VARCHAR(255)"/>
+      <column name="weasis_version" type="VARCHAR(255)"/>
+      <column name="weasis_profile" type="VARCHAR(255)"/>
+      <column name="weasis_aet" type="VARCHAR(255)"/>
+      <column name="weasis_release_notes" type="VARCHAR(255)"/>
+      <column name="weasis_copyrights" type="VARCHAR(255)"/>
+      <column name="weasis_main_ui" type="VARCHAR(255)"/>
+      <column name="weasis_resources_url" type="VARCHAR(255)"/>
+      <column name="weasis_help_online" type="VARCHAR(255)"/>
+      <column name="weasis_help_shortcuts" type="VARCHAR(255)"/>
+      <column name="weasis_look_macosx" type="VARCHAR(255)"/>
+      <column name="weasis_contextmenu_lutshape" type="VARCHAR(255)"/>
+      <column name="weasis_contextmenu_lut" type="VARCHAR(255)"/>
+      <column name="weasis_contextmenu_filter" type="VARCHAR(255)"/>
+      <column name="weasis_min_native_version" type="VARCHAR(255)"/>
+      <column name="weasis_clean_previous_version" type="VARCHAR(255)"/>
+      <column name="weasis_portable_dicom_directory" type="VARCHAR(255)"/>
+      <column name="weasis_all_cinetoolbar_visible" type="VARCHAR(255)"/>
+      <column name="weasis_all_keyobjecttoolbar_visible" type="VARCHAR(255)"/>
+      <column name="framework_system_packages_extra_basic" type="VARCHAR(4000)"/>
+      <column name="weasis_dicom_viewer2d_all_rotationtoolbar_visible" type="VARCHAR(255)"/>
+      <column name="jpeg_lossy_rgb_manufacturer_list" type="VARCHAR(255)"/>
+      <column name="org_osgi_framework_system_packages_extra" type="VARCHAR(255)"/>
+      <column name="org_osgi_framework_storage" type="VARCHAR(255)"/>
+      <column name="org_osgi_framework_storage_clean" type="VARCHAR(255)"/>
+      <column name="org_osgi_framework_startlevel_beginning" type="VARCHAR(255)"/>
+      <column name="org_apache_sling_commons_log_level" type="VARCHAR(255)"/>
+      <column name="felix_startlevel_bundle" type="VARCHAR(255)"/>
+      <column name="felix_native_processor_alias_arm_le" type="VARCHAR(255)"/>
+      <column name="felix_log_level" type="VARCHAR(255)"/>
+      <column name="felix_cache_rootdir" type="VARCHAR(255)"/>
+      <column name="felix_auto_start_1" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_2" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_3" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_5" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_7" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_10" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_12" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_15" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_23" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_30" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_35" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_40" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_60" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_70" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_75" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_85" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_86" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_100" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_110" type="VARCHAR(2000)"/>
+      <column name="weasis_update_release" type="VARCHAR(255)"/>
+      <column name="weasis_look" type="VARCHAR(255)"/>
       <column name="created_date" type="TIMESTAMP"/>
       <column name="last_update" type="TIMESTAMP"/>
       <column name="created_by" type="VARCHAR(255)"/>
@@ -51,7 +124,7 @@
     </createTable>
   </changeSet>
 
-  <changeSet author="weasis-manager" id="1.1-3">
+  <changeSet author="weasis-manager" id="1.1-5">
     <preConditions onFail="MARK_RAN">
       <not>
         <foreignKeyConstraintExists foreignKeyName="override_config_package_version_id_fkey"/>
@@ -63,7 +136,7 @@
       referencedTableName="package_version" validate="true"/>
   </changeSet>
 
-  <changeSet author="weasis-manager" id="1.1-4">
+  <changeSet author="weasis-manager" id="1.1-6">
     <preConditions onFail="MARK_RAN">
       <not>
         <foreignKeyConstraintExists foreignKeyName="override_config_launch_config_id_fkey"/>
@@ -75,7 +148,7 @@
       referencedTableName="launch_config" validate="true"/>
   </changeSet>
 
-  <changeSet author="weasis-manager" id="1.1-5">
+  <changeSet author="weasis-manager" id="1.1-7">
     <preConditions onFail="MARK_RAN">
       <not>
         <foreignKeyConstraintExists foreignKeyName="override_config_target_id_fkey"/>

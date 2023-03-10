@@ -314,7 +314,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call service
 		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-				"user", "host", "config");
+				"user", "host", "config", "userAgent");
 
 		// Test results
 		assertEquals(1, map.size());

@@ -28,7 +28,8 @@
 
 		<#if !(cfg?has_content) || assignFromTemplate??  >
 <#--			<#assign cfg = r'${cdb}/conf/config.properties'>-->
-			<#assign cfg = r'${svr}/overrideConfig/properties/${configCacheKey!}'>
+<#--			<#assign cfg = r'${svr}/overrideConfig/properties/${configCacheKey!}'>-->
+			<#assign cfg = r'${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&launchConfigId=${launchConfigId!}&groupId=${groupId!}'>
 		</#if>
 
 		<#if !(cdbExt?has_content) || assignFromTemplate??  >

@@ -100,7 +100,7 @@ class PackageServiceImplTest {
 		Mockito.when(packageVersionRepositoryMock.findByVersionNumberAndQualifier(anyString(), anyString())).thenReturn(new PackageVersionEntity());
 
 		// Call method
-		packageService.refreshAvailablePackageVersionMapping();
+		packageService.refreshAvailablePackageVersion();
 
 		// Test results
 		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).removePackageVersion(Mockito.any());
