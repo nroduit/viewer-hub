@@ -104,7 +104,7 @@
       <column name="felix_auto_start_10" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_12" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_15" type="VARCHAR(2000)"/>
-      <column name="felix_auto_start_23" type="VARCHAR(2000)"/>
+      <column name="felix_auto_install_23" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_30" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_35" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_40" type="VARCHAR(2000)"/>
@@ -112,7 +112,7 @@
       <column name="felix_auto_start_70" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_75" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_85" type="VARCHAR(2000)"/>
-      <column name="felix_auto_start_86" type="VARCHAR(2000)"/>
+      <column name="felix_auto_install_86" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_100" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_110" type="VARCHAR(2000)"/>
       <column name="weasis_update_release" type="VARCHAR(255)"/>

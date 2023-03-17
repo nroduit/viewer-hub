@@ -1,10 +1,10 @@
 package org.weasis.manager.back.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsMapper;
+import com.fasterxml.jackson.dataformat.javaprop.JavaPropsSchema;
 import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.FileVisitResult;
@@ -238,7 +238,13 @@ private final TargetService targetService;
 //											defaultOverrideConfigOptional.get()
 // TODO										} TODO ? does it will be deleted in future versions?
 //
-//									}
+//									}// ne pas tenir compte du ext-config pour l instant
+
+									// TODO revoir chargement en base pour tenir compte du config.properties pour les autres config
+									// => cad charger par defaut les valeurs du config.properties pour 3d, dicomizer, etc et surcharger par les valeurs des ext-config-3d etc
+									// car pour l'instant valeurs à null dans la db pour les valeurs de base du config.properties
+									// => revoir le merge
+
 									else if (fileName.contains("ext-config-") && fileName.contains(".properties")){
 										String launchConfigName = fileName.substring("ext-config-".length(),
 												fileName.indexOf(".properties"));
@@ -253,6 +259,7 @@ private final TargetService targetService;
 										}
 									}
 								} catch (IOException e) {
+									// TODO
 									throw new RuntimeException(e);
 								}
 							}
@@ -274,11 +281,17 @@ private final TargetService targetService;
 	private void extractPropertiesAndBuildConfigToPersist(Path file, LaunchConfigEntity launchConfig,
 			PackageVersionEntity packageVersion, TargetEntity target,
 			Set<OverrideConfigEntity> overrideConfigEntities) throws IOException {
+
+		JavaPropsSchema schema = JavaPropsSchema.emptySchema()
+				.withoutPathSeparator();
+
 		OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper()
-			// TODO temp to remove when fixing all issues
-				.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-				.readValue(
-				file.toFile(), OverrideConfigEntity.class);
+//				.configure(
+//						DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
+				.readerFor(OverrideConfigEntity.class)
+				.with(schema)
+				.readValue(file.toFile());
+
 		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
 		overrideConfigEntityPK.setPackageVersionId(packageVersion.getId());
 		overrideConfigEntityPK.setLaunchConfigId(launchConfig.getId());
