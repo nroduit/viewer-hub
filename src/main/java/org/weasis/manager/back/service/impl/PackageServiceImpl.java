@@ -30,6 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.constant.PropertiesFileName;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
@@ -60,20 +61,18 @@ public class PackageServiceImpl implements PackageService {
 
 	private final PackageVersionRepository packageVersionRepository;
 
-private final OverrideConfigService overrideConfigService;
+	private final OverrideConfigService overrideConfigService;
 
-private final LaunchConfigRepository launchConfigRepository;
+	private final LaunchConfigRepository launchConfigRepository;
 
-private final TargetService targetService;
+	private final TargetService targetService;
 
 	/**
 	 * Autowired constructor
 	 */
 	@Autowired
-	public PackageServiceImpl(final CacheService cacheService,
-			final PackageVersionRepository packageVersionRepository,
-			final OverrideConfigService overrideConfigService,
-			final LaunchConfigRepository launchConfigRepository,
+	public PackageServiceImpl(final CacheService cacheService, final PackageVersionRepository packageVersionRepository,
+			final OverrideConfigService overrideConfigService, final LaunchConfigRepository launchConfigRepository,
 			final TargetService targetService) {
 		this.cacheService = cacheService;
 		this.packageVersionRepository = packageVersionRepository;
@@ -85,7 +84,7 @@ private final TargetService targetService;
 	@Override
 	// Every 24h
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
-//	@PostConstruct
+	// @PostConstruct
 	public void refreshAvailablePackageVersion() {
 		try (Stream<Path> streamPaths = Files.list(Paths.get(
 				Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
@@ -155,8 +154,9 @@ private final TargetService targetService;
 		List<PackageVersionEntity> existingVersionsInDb = packageVersionRepository.findAll();
 
 		// Format the versions in xx.xx.xx-QUALIFIER
-		List<String> formattedExistingVersionsInDb = existingVersionsInDb.stream().map(e -> e.getQualifier() != null ?
-				e.getVersionNumber() + e.getQualifier() : e.getVersionNumber()).toList();
+		List<String> formattedExistingVersionsInDb = existingVersionsInDb.stream()
+				.map(e -> e.getQualifier() != null ? e.getVersionNumber() + e.getQualifier() : e.getVersionNumber())
+				.toList();
 
 		// Retrieve the versions available in the weasis-package but not set in the db
 		List<String> versionsNotExistingInDb = new ArrayList<>(availableWeasisManagerPackageVersions.stream()
@@ -172,14 +172,13 @@ private final TargetService targetService;
 				}).collect(Collectors.toSet());
 
 		// Case hyphen
-		versionsToAddInDb.addAll(versionsNotExistingInDb.stream()
-				.filter(v -> v.contains(StringUtil.HYPHEN)).map(v -> {
-					PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
-					packageVersionEntity.setVersionNumber(v.substring(0, v.indexOf(StringUtil.HYPHEN)));
-					packageVersionEntity.setQualifier(v.substring(v.indexOf(StringUtil.HYPHEN)));
-					packageVersionEntity.setDescription("Version %s".formatted(v));
-					return packageVersionEntity;
-				}).collect(Collectors.toSet()));
+		versionsToAddInDb.addAll(versionsNotExistingInDb.stream().filter(v -> v.contains(StringUtil.HYPHEN)).map(v -> {
+			PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
+			packageVersionEntity.setVersionNumber(v.substring(0, v.indexOf(StringUtil.HYPHEN)));
+			packageVersionEntity.setQualifier(v.substring(v.indexOf(StringUtil.HYPHEN)));
+			packageVersionEntity.setDescription("Version %s".formatted(v));
+			return packageVersionEntity;
+		}).collect(Collectors.toSet()));
 
 		// Save in the db the missing versions
 		packageVersionRepository.saveAll(versionsToAddInDb);
@@ -202,96 +201,97 @@ private final TargetService targetService;
 	 * @param streamPaths Path of the directories
 	 */
 	private void loadConfigurationPropertiesInDb(Stream<Path> streamPaths) {
-
 		// Retrieve default launch_config and target
 		LaunchConfigEntity defaultLaunchConfig = launchConfigRepository.findByNameIgnoreCase("default");
 		TargetEntity defaultTarget = targetService.retrieveTargetByName("default");
-
+		// Loop on folder paths
 		streamPaths.filter(Files::isDirectory).forEach(path -> {
 			Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
-//			Set<OverrideConfigEntity> defaultOverrideConfig = new HashSet<>();
 			PackageVersionEntity packageVersionEntity = retrievePackageVersionEntity(path.getFileName().toString());
-//			OverrideConfigEntity defaultOverrideConfig;
-
+			// Needed to be effectively final
+			final OverrideConfigEntity[] defaultOverrideConfig = { null };
 			try {
-
-				if (Files.exists(Paths.get(path+"/conf"))){
-					Files.walkFileTree(Paths.get(path+"/conf"), new SimpleFileVisitor<Path>() {
-						@Override
-						public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-							String fileName = file.getFileName().toString();
-							if (!Files.isDirectory(file)) {
-								try {
-									if(Objects.equals("config.properties", fileName) &&
-											!overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, defaultLaunchConfig, defaultTarget)) {
-										// Read the properties file and fill the entity to save
-										extractPropertiesAndBuildConfigToPersist(file, defaultLaunchConfig,
-												packageVersionEntity,
-												defaultTarget, overrideConfigEntities);
-//										defaultOverrideConfig.add(overrideConfigEntity);
-									}
-//									else if (Objects.equals("ext-config.properties", file.getFileName().toString())
-//									&& !defaultOverrideConfig.isEmpty()){
-//										Optional<OverrideConfigEntity> defaultOverrideConfigOptional = defaultOverrideConfig.stream()
-//												.findFirst();
-//										if (defaultOverrideConfigOptional.isPresent()){
-//											defaultOverrideConfigOptional.get()
-// TODO										} TODO ? does it will be deleted in future versions?
-//
-//									}// ne pas tenir compte du ext-config pour l instant
-
-									// TODO revoir chargement en base pour tenir compte du config.properties pour les autres config
-									// => cad charger par defaut les valeurs du config.properties pour 3d, dicomizer, etc et surcharger par les valeurs des ext-config-3d etc
-									// car pour l'instant valeurs à null dans la db pour les valeurs de base du config.properties
-									// => revoir le merge
-
-									else if (fileName.contains("ext-config-") && fileName.contains(".properties")){
-										String launchConfigName = fileName.substring("ext-config-".length(),
-												fileName.indexOf(".properties"));
-										LaunchConfigEntity launchConfigFound = launchConfigRepository.findByNameIgnoreCase(
-												launchConfigName);
-
-										if(launchConfigFound != null
-										&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigFound, defaultTarget)){
-											// Read the properties file and fill the entity to save
-											extractPropertiesAndBuildConfigToPersist(file, launchConfigFound, packageVersionEntity, defaultTarget,
-													overrideConfigEntities);
-										}
-									}
-								} catch (IOException e) {
-									// TODO
-									throw new RuntimeException(e);
-								}
-							}
-							return FileVisitResult.CONTINUE;
-						}
-					});
+				Path configFolderPath = Paths.get(path + PropertiesFileName.PATH_CONF_FOLDER);
+				if (Files.exists(configFolderPath)) {
+					// Browse content of folder
+					Files.walkFileTree(configFolderPath, configurationToPersitFileVisitor(defaultLaunchConfig,
+							defaultTarget, overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
 				}
-
-			} catch (IOException e) {
-				throw new RuntimeException(e);
 			}
-
+			catch (IOException e) {
+				throw new TechnicalException(
+						"Issue when load configuration properties in db: %s".formatted(e.getMessage()));
+			}
+			// Save configuration built in db
 			overrideConfigService.saveAll(overrideConfigEntities);
 		});
-
-
 	}
 
-	private void extractPropertiesAndBuildConfigToPersist(Path file, LaunchConfigEntity launchConfig,
-			PackageVersionEntity packageVersion, TargetEntity target,
-			Set<OverrideConfigEntity> overrideConfigEntities) throws IOException {
+	@NotNull
+	private SimpleFileVisitor<Path> configurationToPersitFileVisitor(LaunchConfigEntity defaultLaunchConfig,
+			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
+			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
+		return new SimpleFileVisitor<>() {
+			@Override
+			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+				determineConfigurationToPersist(file, packageVersionEntity, defaultLaunchConfig, defaultTarget,
+						defaultOverrideConfig, overrideConfigEntities);
+				return FileVisitResult.CONTINUE;
+			}
+		};
+	}
 
-		JavaPropsSchema schema = JavaPropsSchema.emptySchema()
-				.withoutPathSeparator();
+	private void determineConfigurationToPersist(Path file, PackageVersionEntity packageVersionEntity,
+			LaunchConfigEntity defaultLaunchConfig, TargetEntity defaultTarget,
+			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities) {
+		String fileName = file.getFileName().toString();
+		if (!Files.isDirectory(file)) {
+			try {
+				if (Objects.equals(PropertiesFileName.CONFIG_PROPERTIES_FILENAME, fileName)
+						&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
+								defaultLaunchConfig, defaultTarget)) {
+					// Read the properties file and fill the entity to save
+					// Keep the default config in order to fill the other config (3d,
+					// dicomizer, etc..) with default values
+					defaultOverrideConfig[0] = extractPropertiesAndBuildConfigToPersist(file, defaultLaunchConfig,
+							packageVersionEntity, defaultTarget, null);
+					overrideConfigEntities.add(defaultOverrideConfig[0]);
 
-		OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper()
-//				.configure(
-//						DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-				.readerFor(OverrideConfigEntity.class)
-				.with(schema)
-				.readValue(file.toFile());
+				}
+				else if (fileName.contains(PropertiesFileName.EXT_CONFIG_PATTERN_NAME)
+						&& fileName.contains(PropertiesFileName.EXTENSION_PROPERTIES_FILE)) {
+					String launchConfigName = fileName.substring(PropertiesFileName.EXT_CONFIG_PATTERN_NAME.length(),
+							fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
+					LaunchConfigEntity launchConfigFound = launchConfigRepository
+							.findByNameIgnoreCase(launchConfigName);
+					if (launchConfigFound != null
+							&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
+									launchConfigFound, defaultTarget)) {
+						// Read the properties file and fill the entity to save
+						overrideConfigEntities.add(extractPropertiesAndBuildConfigToPersist(file, launchConfigFound,
+								packageVersionEntity, defaultTarget, defaultOverrideConfig[0]));
+					}
+				}
+			}
+			catch (IOException e) {
+				throw new TechnicalException(
+						"Issue when load configuration properties in db: %s".formatted(e.getMessage()));
+			}
+		}
+	}
 
+	private OverrideConfigEntity extractPropertiesAndBuildConfigToPersist(Path file, LaunchConfigEntity launchConfig,
+			PackageVersionEntity packageVersion, TargetEntity target, OverrideConfigEntity defaultOverrideConfig)
+			throws IOException {
+		// Read properties from file
+		JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
+		OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper().readerFor(OverrideConfigEntity.class)
+				.with(schema).readValue(file.toFile());
+
+		// For null values, copy values from default override config
+		overrideConfigEntity.copyDefaultProperties(defaultOverrideConfig);
+
+		// Create key for new entity to save
 		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
 		overrideConfigEntityPK.setPackageVersionId(packageVersion.getId());
 		overrideConfigEntityPK.setLaunchConfigId(launchConfig.getId());
@@ -300,7 +300,8 @@ private final TargetService targetService;
 		overrideConfigEntity.setPackageVersion(packageVersion);
 		overrideConfigEntity.setLaunchConfig(launchConfig);
 		overrideConfigEntity.setTarget(target);
-		overrideConfigEntities.add(overrideConfigEntity);
+
+		return overrideConfigEntity;
 	}
 
 	/**
@@ -520,8 +521,11 @@ private final TargetService targetService;
 
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
-				cacheService.putPackageVersion(key, retrievePackageVersionEntity(value) /*
-						packageVersionRepository.findByVersionNumberAndQualifier(version, qualifier)*/);
+				cacheService.putPackageVersion(key, retrievePackageVersionEntity(
+						value) /*
+								 * packageVersionRepository.
+								 * findByVersionNumberAndQualifier(version, qualifier)
+								 */);
 			}
 		});
 	}
@@ -533,8 +537,8 @@ private final TargetService targetService;
 	 */
 	private PackageVersionEntity retrievePackageVersionEntity(String version) {
 		// Retrieve the entity corresponding to the version in the DB
-		String qualifier = version.contains(StringUtil.HYPHEN) ?
-				version.substring(version.indexOf(StringUtil.HYPHEN)) : null;
+		String qualifier = version.contains(StringUtil.HYPHEN) ? version.substring(version.indexOf(StringUtil.HYPHEN))
+				: null;
 		String versionNumber = version.contains(StringUtil.HYPHEN)
 				? version.substring(0, version.indexOf(StringUtil.HYPHEN)) : version;
 		return packageVersionRepository.findByVersionNumberAndQualifier(versionNumber, qualifier);

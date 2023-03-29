@@ -14,7 +14,6 @@ import org.springframework.data.redis.cache.RedisCacheManager;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
-import org.weasis.manager.back.model.config.FelixWeasisConfigProperties;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 
@@ -29,7 +28,7 @@ class CacheServiceImplTest {
 
 	private final RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplateMock = Mockito.mock(RedisTemplate.class);
 
-	private final RedisTemplate<String, FelixWeasisConfigProperties> felixWeasisConfigPropertiesRedisTemplateMock = Mockito.mock(RedisTemplate.class);
+//	private final RedisTemplate<String, FelixWeasisConfigProperties> felixWeasisConfigPropertiesRedisTemplateMock = Mockito.mock(RedisTemplate.class);
 
 	// Service
 	private CacheService cacheService;
@@ -37,7 +36,7 @@ class CacheServiceImplTest {
 	@BeforeEach
 	public void setUp() {
 		cacheService = new CacheServiceImpl(redisCacheManagerMock, manifestRedisTemplateMock,
-				packageVersionRedisTemplateMock, felixWeasisConfigPropertiesRedisTemplateMock);
+				packageVersionRedisTemplateMock/*, felixWeasisConfigPropertiesRedisTemplateMock*/);
 	}
 
 	@Test
