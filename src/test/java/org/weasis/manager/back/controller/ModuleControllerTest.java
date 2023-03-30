@@ -57,7 +57,7 @@ class ModuleControllerTest {
 
 		// Mock service to return launch value
 		Mockito.when(moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
-				.thenReturn(Collections.singletonList(weasisModule));
+			.thenReturn(Collections.singletonList(weasisModule));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -72,10 +72,12 @@ class ModuleControllerTest {
 		// .value(Matchers.containsString("<weasisModules><weasisModule><id>1</id><name>nameModule</name></weasisModule></weasisModules>"));
 
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules").param("user", "jdcs")
-						.param("profile", "default"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string(containsString(
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules")
+				.param("user", "jdcs")
+				.param("profile", "default"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string(containsString(
 						"<?xml version='1.0' encoding='UTF-8'?><weasisModules><weasisModule><id>1</id><name>nameModule</name></weasisModule></weasisModules>")));
 	}
 
@@ -94,7 +96,7 @@ class ModuleControllerTest {
 
 		// Mock service to return launch value
 		Mockito.when(moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
-				.thenReturn(Collections.singletonList(weasisModule));
+			.thenReturn(Collections.singletonList(weasisModule));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -104,9 +106,10 @@ class ModuleControllerTest {
 		// .build())
 		// .exchange()
 		// .expectStatus().isBadRequest();
-		this.mockMvc.perform(
-				MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules").param("user", "").param("profile", ""))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+		this.mockMvc
+			.perform(
+					MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules").param("user", "").param("profile", ""))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 }

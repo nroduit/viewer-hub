@@ -38,9 +38,9 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	}
 
 	@Override
-	public OverrideConfigEntity retrieveProperties(Long packageVersionId, Long launchConfigId,
-			Long groupId) {
-		return overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersionId, launchConfigId, groupId);
+	public OverrideConfigEntity retrieveProperties(Long packageVersionId, Long launchConfigId, Long groupId) {
+		return overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersionId,
+				launchConfigId, groupId);
 	}
 
 	@Override
@@ -54,4 +54,5 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	public void saveAll(Set<OverrideConfigEntity> overrideConfigEntities) {
 		overrideConfigRepository.saveAll(overrideConfigEntities);
 	}
+
 }

@@ -39,7 +39,7 @@ public class RedisConfiguration {
 	@Bean(name = "manifestRedisTemplate")
 	public RedisTemplate<String, Manifest> manifestRedisTemplate(RedisConnectionFactory connectionFactory) {
 		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
-				.registerModule(new JavaTimeModule());
+			.registerModule(new JavaTimeModule());
 
 		Jackson2JsonRedisSerializer<Manifest> serializer = new Jackson2JsonRedisSerializer<>(Manifest.class);
 		serializer.setObjectMapper(objectMapper);
@@ -57,11 +57,13 @@ public class RedisConfiguration {
 	 * @return RedisTemplate for the package version
 	 */
 	@Bean(name = "packageVersionRedisTemplate")
-	public RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplate(RedisConnectionFactory connectionFactory) {
+	public RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplate(
+			RedisConnectionFactory connectionFactory) {
 		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
-				.registerModule(new JavaTimeModule());
+			.registerModule(new JavaTimeModule());
 
-		Jackson2JsonRedisSerializer<PackageVersionEntity> serializer = new Jackson2JsonRedisSerializer<>(PackageVersionEntity.class);
+		Jackson2JsonRedisSerializer<PackageVersionEntity> serializer = new Jackson2JsonRedisSerializer<>(
+				PackageVersionEntity.class);
 		serializer.setObjectMapper(objectMapper);
 
 		RedisTemplate<String, PackageVersionEntity> template = new RedisTemplate<>();
@@ -76,20 +78,24 @@ public class RedisConfiguration {
 	 * @param connectionFactory connection factory
 	 * @return RedisTemplate for the Felix-Weasis configuration properties
 	 */
-//	@Bean(name = "felixWeasisConfigPropertiesRedisTemplate")
-//	public RedisTemplate<String, FelixWeasisConfigProperties> felixWeasisConfigPropertiesRedisTemplate(RedisConnectionFactory connectionFactory) {
-//		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
-//				.registerModule(new JavaTimeModule());
-//
-//		Jackson2JsonRedisSerializer<FelixWeasisConfigProperties> serializer = new Jackson2JsonRedisSerializer<>(FelixWeasisConfigProperties.class);
-//		serializer.setObjectMapper(objectMapper);
-//
-//		RedisTemplate<String, FelixWeasisConfigProperties> template = new RedisTemplate<>();
-//		template.setConnectionFactory(connectionFactory);
-//		template.setKeySerializer(new StringRedisSerializer());
-//		template.setValueSerializer(serializer);
-//		return template;
-//	}
+	// @Bean(name = "felixWeasisConfigPropertiesRedisTemplate")
+	// public RedisTemplate<String, FelixWeasisConfigProperties>
+	// felixWeasisConfigPropertiesRedisTemplate(RedisConnectionFactory connectionFactory)
+	// {
+	// ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
+	// .registerModule(new JavaTimeModule());
+	//
+	// Jackson2JsonRedisSerializer<FelixWeasisConfigProperties> serializer = new
+	// Jackson2JsonRedisSerializer<>(FelixWeasisConfigProperties.class);
+	// serializer.setObjectMapper(objectMapper);
+	//
+	// RedisTemplate<String, FelixWeasisConfigProperties> template = new
+	// RedisTemplate<>();
+	// template.setConnectionFactory(connectionFactory);
+	// template.setKeySerializer(new StringRedisSerializer());
+	// template.setValueSerializer(serializer);
+	// return template;
+	// }
 
 	/**
 	 * Configure cache names + ttl
@@ -98,12 +104,14 @@ public class RedisConfiguration {
 	@Bean
 	public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
 		return (builder) -> builder
-				.withCacheConfiguration(CacheName.MANIFEST,
-						RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(5)))
-				.withCacheConfiguration(CacheName.PACKAGE_VERSION,
-						RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ZERO))
-			/*	.withCacheConfiguration(CacheName.FELIX_WEASIS_CONFIG_PROPERTIES,
-						RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ZERO))*/;
+			.withCacheConfiguration(CacheName.MANIFEST,
+					RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(5)))
+			.withCacheConfiguration(CacheName.PACKAGE_VERSION,
+					RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ZERO))
+		/*
+		 * .withCacheConfiguration(CacheName.FELIX_WEASIS_CONFIG_PROPERTIES,
+		 * RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ZERO))
+		 */;
 	}
 
 }

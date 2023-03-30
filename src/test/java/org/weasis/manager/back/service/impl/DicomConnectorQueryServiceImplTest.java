@@ -60,8 +60,10 @@ class DicomConnectorQueryServiceImplTest {
 		attributes.setValue(Tag.PatientID, VR.LO, "patientId");
 		attributes.setValue(Tag.PatientSex, VR.CS, "O");
 		dicomState.getDicomRSP().add(attributes);
-		cFindMock.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
-				Mockito.any())).thenReturn(dicomState);
+		cFindMock
+			.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
+					Mockito.any()))
+			.thenReturn(dicomState);
 
 		// Create mocked service
 		dicomConnectorQueryService = new DicomConnectorQueryServiceImpl();

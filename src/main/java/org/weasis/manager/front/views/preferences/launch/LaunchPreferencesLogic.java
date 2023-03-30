@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.preferences.launch;
+package org.weasis.manager.front.views.preferences.launch;
 
 import java.io.Serializable;
 import java.sql.SQLException;
@@ -181,7 +181,7 @@ public class LaunchPreferencesLogic implements Serializable {
 			}
 
 			if (!launchPreferencesData.getPreferenceVersion()
-					.equals(previousLaunchPreferencesData.getPreferenceVersion())) {
+				.equals(previousLaunchPreferencesData.getPreferenceVersion())) {
 				String launchPreferenceName = LaunchPreference.LAUNCH_PREFERENCE_NAME_VERSION;
 				Long launchPreferenceId = launchPreferenceService.getLaunchPreferedId(launchPreferenceName);
 				if ((previousLaunchPreferencesData.getPreferenceVersion() == null

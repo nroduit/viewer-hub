@@ -31,12 +31,12 @@ import org.weasis.manager.back.service.DicomConnectorQueryService;
 class ConnectorQueryServiceImplTest {
 
 	private final ConnectorConfigurationProperties connectorConfigurationPropertiesMock = Mockito
-			.mock(ConnectorConfigurationProperties.class);
+		.mock(ConnectorConfigurationProperties.class);
 
 	private final DbConnectorQueryService dbConnectorQueryServiceMock = Mockito.mock(DbConnectorQueryService.class);
 
 	private final DicomConnectorQueryService dicomConnectorQueryServiceMock = Mockito
-			.mock(DicomConnectorQueryService.class);
+		.mock(DicomConnectorQueryService.class);
 
 	private ConnectorQueryServiceImpl connectorQueryService;
 
@@ -134,10 +134,10 @@ class ConnectorQueryServiceImplTest {
 		connectorQueryService.buildFromPatientIds(new Manifest(), Set.of("uid"), weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1)).buildFromPatientIdsDbConnector(Mockito.any(),
-				Mockito.any(), Mockito.any(), Mockito.any());
-		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never()).buildFromPatientIdsDicomConnector(Mockito.any(),
-				Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1))
+			.buildFromPatientIdsDbConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
+			.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -150,10 +150,10 @@ class ConnectorQueryServiceImplTest {
 		connectorQueryService.buildFromPatientIds(new Manifest(), Set.of("uid"), weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never()).buildFromPatientIdsDbConnector(Mockito.any(),
-				Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+			.buildFromPatientIdsDbConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -167,9 +167,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
-				.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -183,9 +183,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -199,9 +199,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
-				.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -215,9 +215,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -231,9 +231,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
-				.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -247,9 +247,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -262,10 +262,10 @@ class ConnectorQueryServiceImplTest {
 		connectorQueryService.buildFromSopInstanceUids(new Manifest(), Set.of("uid"), archives);
 
 		// Test results
-		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1)).buildFromSopInstanceUidsDbConnector(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.times(1))
+			.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
-				.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -278,10 +278,10 @@ class ConnectorQueryServiceImplTest {
 		connectorQueryService.buildFromSopInstanceUids(new Manifest(), Set.of("uid"), archives);
 
 		// Test results
-		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never()).buildFromSopInstanceUidsDbConnector(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+			.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 }

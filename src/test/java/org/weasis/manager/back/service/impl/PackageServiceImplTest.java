@@ -22,8 +22,11 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
+import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
 import org.weasis.manager.back.service.CacheService;
+import org.weasis.manager.back.service.OverrideConfigService;
+import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.PackageUtil;
 
 @ExtendWith(MockitoExtension.class)
@@ -31,14 +34,21 @@ import org.weasis.manager.back.util.PackageUtil;
 class PackageServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
+
+	private final OverrideConfigService overrideConfigServiceMock = Mockito.mock(OverrideConfigService.class);
+
+	private final TargetService targetServiceMock = Mockito.mock(TargetService.class);
+
 	private final PackageVersionRepository packageVersionRepositoryMock = Mockito.mock(PackageVersionRepository.class);
+
+	private final LaunchConfigRepository launchConfigRepositoryMock = Mockito.mock(LaunchConfigRepository.class);
 
 	private PackageServiceImpl packageService;
 
-
 	@BeforeEach
 	public void setUp() {
-		packageService = new PackageServiceImpl(cacheServiceMock, packageVersionRepositoryMock);
+		packageService = new PackageServiceImpl(cacheServiceMock, packageVersionRepositoryMock,
+				overrideConfigServiceMock, launchConfigRepositoryMock, targetServiceMock);
 	}
 
 	@Test
@@ -46,14 +56,14 @@ class PackageServiceImplTest {
 			throws IOException, URISyntaxException {
 		// Call method
 		Set<String> availableWeasisManagerPackageVersions = packageService
-				.retrieveAvailableWeasisManagerPackageVersions(Files.list(Paths.get(Objects
-						.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+			.retrieveAvailableWeasisManagerPackageVersions(Files.list(Paths.get(
+					Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
 						.toURI())));
 
 		// Test results
 		assertThat(availableWeasisManagerPackageVersions.size()).isEqualTo(6);
 		assertThat(availableWeasisManagerPackageVersions.containsAll(buildAvailableWeasisManagerPackageVersions()))
-				.isTrue();
+			.isTrue();
 	}
 
 	@NotNull
@@ -87,7 +97,7 @@ class PackageServiceImplTest {
 
 		// Call method
 		Map<String, String> availablePackageVersionMapping = packageService
-				.determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions, minimalReleaseVersions);
+			.determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions, minimalReleaseVersions);
 
 		// Test results
 		assertThat(availablePackageVersionMapping.size()).isEqualTo(36);
@@ -97,14 +107,16 @@ class PackageServiceImplTest {
 	@Test
 	void when_refreshingAvailablePackageVersionMapping_should_callCacheServiceToRefreshCache() {
 		// Mock
-		Mockito.when(packageVersionRepositoryMock.findByVersionNumberAndQualifier(anyString(), anyString())).thenReturn(new PackageVersionEntity());
+		Mockito.when(packageVersionRepositoryMock.findByVersionNumberAndQualifier(anyString(), anyString()))
+			.thenReturn(new PackageVersionEntity());
 
 		// Call method
 		packageService.refreshAvailablePackageVersion();
 
 		// Test results
 		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).removePackageVersion(Mockito.any());
-		Mockito.verify(packageVersionRepositoryMock, Mockito.atLeastOnce()).findByVersionNumberAndQualifier(anyString(), anyString());
+		Mockito.verify(packageVersionRepositoryMock, Mockito.atLeastOnce())
+			.findByVersionNumberAndQualifier(anyString(), anyString());
 		Mockito.verify(cacheServiceMock, Mockito.atLeast(1)).putPackageVersion(Mockito.any(), Mockito.any());
 	}
 
@@ -117,17 +129,19 @@ class PackageServiceImplTest {
 		packageVersionEntity402HUG.setVersionNumber("4.0.2");
 		packageVersionEntity402HUG.setQualifier("-HUG");
 
-		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.3-HUG"))).thenReturn(packageVersionEntity402HUG);
+		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.3-HUG")))
+			.thenReturn(packageVersionEntity402HUG);
 		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.2" + PackageUtil.NO_QUALIFIER)))
-				.thenReturn(packageVersionEntity401);
+			.thenReturn(packageVersionEntity401);
 		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.3" + PackageUtil.NO_QUALIFIER)))
-				.thenReturn(packageVersionEntity401);
-		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.2-HUG"))).thenReturn(packageVersionEntity402HUG);
+			.thenReturn(packageVersionEntity401);
+		Mockito.when(cacheServiceMock.getPackageVersion(Mockito.eq("4.0.2-HUG")))
+			.thenReturn(packageVersionEntity402HUG);
 		ReflectionTestUtils.setField(packageService, "defaultPackageVersionNumber", "4.0.2");
 
 		// Call and test method
 		PackageVersionEntity toTest = packageService.retrieveAvailablePackageVersionToUse("4.0.3", "-HUG");
-		assertThat(toTest.getVersionNumber()+toTest.getQualifier()).isEqualTo("4.0.2-HUG");
+		assertThat(toTest.getVersionNumber() + toTest.getQualifier()).isEqualTo("4.0.2-HUG");
 
 		toTest = packageService.retrieveAvailablePackageVersionToUse(null, null);
 		assertThat(toTest.getVersionNumber()).isEqualTo("4.0.1");
@@ -138,7 +152,7 @@ class PackageServiceImplTest {
 		assertThat(toTest.getQualifier()).isNull();
 
 		toTest = packageService.retrieveAvailablePackageVersionToUse(null, "-HUG");
-		assertThat(toTest.getVersionNumber()+toTest.getQualifier()).isEqualTo("4.0.2-HUG");
+		assertThat(toTest.getVersionNumber() + toTest.getQualifier()).isEqualTo("4.0.2-HUG");
 	}
 
 	@NotNull

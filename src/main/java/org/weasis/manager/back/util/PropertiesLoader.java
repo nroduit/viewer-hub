@@ -18,8 +18,9 @@ public class PropertiesLoader {
 	public static void loadProperties() {
 		log.debug("Load properties");
 
-		try (InputStream is = Thread.currentThread().getContextClassLoader()
-				.getResourceAsStream(LAUNCH_PROPERTIES_FILENAME)) {
+		try (InputStream is = Thread.currentThread()
+			.getContextClassLoader()
+			.getResourceAsStream(LAUNCH_PROPERTIES_FILENAME)) {
 			launchProperties.load(is);
 
 			launchPropertyMap = new LinkedMultiValueMap<>();

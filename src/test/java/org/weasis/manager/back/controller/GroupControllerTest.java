@@ -73,14 +73,14 @@ class GroupControllerTest {
 		GroupEntity groupEntity = GroupRepositoryTest.buildGroup(group, targetA);
 
 		// Mock service
-		doNothing().when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doNothing().when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER_GROUP)))
-				.thenReturn(group);
+			.thenReturn(group);
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
-				.thenReturn(targetA);
+			.thenReturn(targetA);
 		Mockito.when(groupService.createGroupAssociation(Mockito.any(), Mockito.any()))
-				.thenReturn(Collections.singletonList(groupEntity));
+			.thenReturn(Collections.singletonList(groupEntity));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -97,11 +97,13 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"association\":{\"groupId\":888,\"memberId\":333}}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/users")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
-						.string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/users")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(
+					MockMvcResultMatchers.content().string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
 	}
 
 	/**
@@ -125,14 +127,14 @@ class GroupControllerTest {
 		GroupEntity groupEntity = GroupRepositoryTest.buildGroup(group, targetA);
 
 		// Mock service
-		doNothing().when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doNothing().when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST_GROUP)))
-				.thenReturn(group);
+			.thenReturn(group);
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
-				.thenReturn(targetA);
+			.thenReturn(targetA);
 		Mockito.when(groupService.createGroupAssociation(Mockito.any(), Mockito.any()))
-				.thenReturn(Collections.singletonList(groupEntity));
+			.thenReturn(Collections.singletonList(groupEntity));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -149,11 +151,13 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"association\":{\"groupId\":888,\"memberId\":333}}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/hosts")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
-						.string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/hosts")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(
+					MockMvcResultMatchers.content().string("[{\"association\":{\"groupId\":888,\"memberId\":333}}]"));
 	}
 
 	/**
@@ -168,8 +172,8 @@ class GroupControllerTest {
 	@Test
 	void shouldAssociateUsersToUserGroupCaseError() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
-				Mockito.any(), Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -185,10 +189,12 @@ class GroupControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not created: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/users")
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/users")
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
-				.param("groupName", "groupName")).andExpect(MockMvcResultMatchers.status().isBadRequest());
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -204,8 +210,8 @@ class GroupControllerTest {
 	void shouldAssociateHostsToHostGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
-				Mockito.any(), Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/group/hosts")
@@ -220,10 +226,12 @@ class GroupControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not created: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/hosts")
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/group/hosts")
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
-				.param("groupName", "groupName")).andExpect(MockMvcResultMatchers.status().isBadRequest());
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -244,12 +252,12 @@ class GroupControllerTest {
 		TargetEntity targetA = GroupRepositoryTest.buildTarget(true, 333L, "aaaa", TargetType.USER);
 
 		// Mock service
-		doNothing().when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doNothing().when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER_GROUP)))
-				.thenReturn(group);
+			.thenReturn(group);
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
-				.thenReturn(targetA);
+			.thenReturn(targetA);
 		Mockito.doNothing().when(groupService).deleteMembers(Mockito.any(), Mockito.any());
 
 		// Call service and test results
@@ -268,10 +276,11 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("members deleted");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/users")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk());
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/users")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
@@ -292,12 +301,12 @@ class GroupControllerTest {
 		TargetEntity targetA = GroupRepositoryTest.buildTarget(true, 333L, "aaaa", TargetType.HOST);
 
 		// Mock service
-		doNothing().when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(),
-				Mockito.anyString());
+		doNothing().when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST_GROUP)))
-				.thenReturn(group);
+			.thenReturn(group);
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
-				.thenReturn(targetA);
+			.thenReturn(targetA);
 		Mockito.doNothing().when(groupService).deleteMembers(Mockito.any(), Mockito.any());
 
 		// Call service and test results
@@ -316,13 +325,14 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("members deleted");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/hosts")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						// .content("[\n" + " { \n" + " \"name\":\"aaaa\" \n" + " } \n" +
-						// "]")
-						.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]").param("groupName", "groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string("members deleted"));
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/hosts")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				// .content("[\n" + " { \n" + " \"name\":\"aaaa\" \n" + " } \n" +
+				// "]")
+				.content("[{\"name\":\"aaaa\",\"type\":\"HOST\"}]")
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content().string("members deleted"));
 	}
 
 	/**
@@ -338,8 +348,8 @@ class GroupControllerTest {
 	void shouldDeleteUsersFromUserGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
-				Mockito.any(), Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -356,10 +366,12 @@ class GroupControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not deleted: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/users")
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/users")
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
-				.param("groupName", "groupName")).andExpect(MockMvcResultMatchers.status().isBadRequest());
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -375,8 +387,8 @@ class GroupControllerTest {
 	void shouldDeleteHostsFromHostGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService).checkParametersAssociation(Mockito.any(), Mockito.any(),
-				Mockito.any(), Mockito.anyString());
+		doThrow(ParameterException.class).when(targetService)
+			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -393,10 +405,12 @@ class GroupControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Associations not deleted: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/hosts")
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/group/hosts")
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    { \n" + "        \"name\":\"aaaa\" \n" + "    } \n" + "]")
-				.param("groupName", "groupName")).andExpect(MockMvcResultMatchers.status().isBadRequest());
+				.param("groupName", "groupName"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -423,10 +437,11 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"USERGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"USERGROUP\"}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users")
-						.contentType(MediaType.APPLICATION_JSON_VALUE))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"USERGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"USERGROUP\"}]"));
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users")
+				.contentType(MediaType.APPLICATION_JSON_VALUE))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"USERGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"USERGROUP\"}]"));
 	}
 
 	/**
@@ -453,10 +468,11 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"HOSTGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"HOSTGROUP\"}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts")
-						.contentType(MediaType.APPLICATION_JSON_VALUE))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"HOSTGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"HOSTGROUP\"}]"));
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts")
+				.contentType(MediaType.APPLICATION_JSON_VALUE))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":888,\"name\":\"GROUPNAMEA\",\"type\":\"HOSTGROUP\"},{\"id\":999,\"name\":\"GROUPNAMEB\",\"type\":\"HOSTGROUP\"}]"));
 
 	}
 
@@ -476,7 +492,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Group name with type USERGROUP not found\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users/ "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -495,7 +511,7 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Group name with type HOSTGROUP not found\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts/ "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -517,7 +533,7 @@ class GroupControllerTest {
 		// Mock service
 		Mockito.when(targetService.retrieveTargetsByIds(Mockito.anyList())).thenReturn(Arrays.asList(userA, userB));
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
-				.thenReturn(group);
+			.thenReturn(group);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -527,8 +543,9 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"USERA\",\"type\":\"USER\"},{\"id\":999,\"name\":\"USERB\",\"type\":\"USER\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/users/groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"id\":888,\"name\":\"USERA\",\"type\":\"USER\"},{\"id\":999,\"name\":\"USERB\",\"type\":\"USER\"}]"));
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":888,\"name\":\"USERA\",\"type\":\"USER\"},{\"id\":999,\"name\":\"USERB\",\"type\":\"USER\"}]"));
 
 	}
 
@@ -551,7 +568,7 @@ class GroupControllerTest {
 		// Mock service
 		Mockito.when(targetService.retrieveTargetsByIds(Mockito.anyList())).thenReturn(Arrays.asList(hostA, hostB));
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
-				.thenReturn(group);
+			.thenReturn(group);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -561,8 +578,9 @@ class GroupControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":888,\"name\":\"HOSTA\",\"type\":\"HOST\"},{\"id\":999,\"name\":\"HOSTB\",\"type\":\"HOST\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/group/hosts/groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"id\":888,\"name\":\"HOSTA\",\"type\":\"HOST\"},{\"id\":999,\"name\":\"HOSTB\",\"type\":\"HOST\"}]"));
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":888,\"name\":\"HOSTA\",\"type\":\"HOST\"},{\"id\":999,\"name\":\"HOSTB\",\"type\":\"HOST\"}]"));
 
 	}
 

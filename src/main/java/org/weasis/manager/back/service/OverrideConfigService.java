@@ -19,16 +19,19 @@ public interface OverrideConfigService {
 	 * @param groupId Group id
 	 * @return the configuration found
 	 */
-  OverrideConfigEntity retrieveProperties(Long packageVersionId, Long launchConfigId, Long groupId);
+	OverrideConfigEntity retrieveProperties(Long packageVersionId, Long launchConfigId, Long groupId);
 
-  /**
-	 * Check that the package version (ex: xx.xx.xx-QUALIFIER)/ config (ex:3d) / target exists in the OverrideConfig repository
+	/**
+	 * Check that the package version (ex: xx.xx.xx-QUALIFIER)/ config (ex:3d) / target
+	 * exists in the OverrideConfig repository
 	 * @param packageVersion Package version to evaluate
 	 * @param launchConfig Launch Config to evaluate
 	 * @param target Target to evaluate
 	 * @return true if the override config exists
 	 */
-	boolean existOverrideConfigWithVersionConfigTarget(PackageVersionEntity packageVersion, LaunchConfigEntity launchConfig, TargetEntity target);
+	boolean existOverrideConfigWithVersionConfigTarget(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig, TargetEntity target);
 
 	void saveAll(Set<OverrideConfigEntity> overrideConfigEntities);
+
 }

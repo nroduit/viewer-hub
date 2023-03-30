@@ -150,15 +150,17 @@ public class Patient implements Serializable {
 	 */
 	public void merge(Patient patientToMerge) {
 		// Retrieve studies to merge that are already in the current patient
-		Set<Study> studiesAlreadyInPatient = patientToMerge.getStudies().stream()
-				.filter(s -> studies.stream()
-						.anyMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
-				.collect(Collectors.toSet());
+		Set<Study> studiesAlreadyInPatient = patientToMerge.getStudies()
+			.stream()
+			.filter(s -> studies.stream()
+				.anyMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
+			.collect(Collectors.toSet());
 		// Retrieve studies to merge that are not already in the current patient
-		Set<Study> studiesNotAlreadyInPatient = patientToMerge.getStudies().stream()
-				.filter(s -> studies.stream()
-						.noneMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
-				.collect(Collectors.toSet());
+		Set<Study> studiesNotAlreadyInPatient = patientToMerge.getStudies()
+			.stream()
+			.filter(s -> studies.stream()
+				.noneMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
+			.collect(Collectors.toSet());
 
 		// Studies not in current patient: add directly the studies
 		studies.addAll(studiesNotAlreadyInPatient);
@@ -167,8 +169,8 @@ public class Patient implements Serializable {
 		// and merge them with the studies to merge
 		studiesAlreadyInPatient.forEach(studyAlreadyInPatient -> {
 			Optional<Study> optionalStudy = studies.stream()
-					.filter(s -> Objects.equals(s.getStudyInstanceUID(), studyAlreadyInPatient.getStudyInstanceUID()))
-					.findFirst();
+				.filter(s -> Objects.equals(s.getStudyInstanceUID(), studyAlreadyInPatient.getStudyInstanceUID()))
+				.findFirst();
 			if (optionalStudy.isPresent()) {
 				Study study = optionalStudy.get();
 				study.merge(studyAlreadyInPatient);

@@ -7,19 +7,19 @@ import org.springframework.data.domain.AuditorAware;
 import org.springframework.data.jpa.repository.config.EnableJpaAuditing;
 
 @Configuration
-@EnableJpaAuditing(auditorAwareRef="auditorProvider")
+@EnableJpaAuditing(auditorAwareRef = "auditorProvider")
 public class AuditorAwareConfiguration {
-    
-    private final AuditorAwareImpl auditorAware;
 
-    @Autowired
-    public AuditorAwareConfiguration(final AuditorAwareImpl auditorAware) {
-        this.auditorAware = auditorAware;
-    }
+	private final AuditorAwareImpl auditorAware;
 
-    @Bean
-    AuditorAware<String> auditorProvider() {
-        return auditorAware;
-    }
+	@Autowired
+	public AuditorAwareConfiguration(final AuditorAwareImpl auditorAware) {
+		this.auditorAware = auditorAware;
+	}
+
+	@Bean
+	AuditorAware<String> auditorProvider() {
+		return auditorAware;
+	}
 
 }

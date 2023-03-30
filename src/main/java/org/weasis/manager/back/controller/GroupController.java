@@ -140,8 +140,8 @@ public class GroupController {
 				Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
 		// retrieve the targets
 		List<TargetEntity> targetEntities = targets.stream()
-				.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
-				.collect(Collectors.toList());
+			.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
+			.collect(Collectors.toList());
 		// save in database
 		List<GroupEntity> groupAssociations = groupService.createGroupAssociation(groupEntity, targetEntities);
 
@@ -217,8 +217,8 @@ public class GroupController {
 				Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
 		// retrieve the targets
 		List<TargetEntity> targetEntities = members.stream()
-				.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
-				.collect(Collectors.toList());
+			.map(t -> targetService.retrieveTargetByNameAndType(t.getName(), targetType))
+			.collect(Collectors.toList());
 		// delete in database
 		groupService.deleteMembers(groupEntity, targetEntities);
 		log.info(RESULT_MEMBERS_DELETED);
@@ -331,8 +331,10 @@ public class GroupController {
 		else {
 			// retrieve targets from the group
 			List<TargetEntity> targetEntities = targetService
-					.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(group).stream()
-							.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList()));
+				.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(group)
+					.stream()
+					.map(g -> g.getGroupEntityPK().getMemberId())
+					.collect(Collectors.toList()));
 			log.info("Retrieved targets from group %s".formatted(groupName));
 			response = ResponseEntity.ok().body(targetEntities);
 		}

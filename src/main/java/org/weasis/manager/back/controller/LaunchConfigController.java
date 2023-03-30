@@ -50,7 +50,6 @@ public class LaunchConfigController {
 	@Value("${weasis.package.version.default.qualifier}")
 	private String defaultPackageVersionQualifier;
 
-
 	public static final String PARAM_USER = "user";
 
 	public static final String PARAM_HOST = "host";
@@ -68,7 +67,9 @@ public class LaunchConfigController {
 	private static final UnaryOperator<String> hostWithoutPrefix = s -> s.replaceFirst("^(?i)host_", "");
 
 	private static final Function<String, Optional<String>> optionalValidParam = str -> Optional.ofNullable(str)
-			.map(String::trim).filter(s -> !(s.isEmpty())).map(String::toLowerCase);
+		.map(String::trim)
+		.filter(s -> !(s.isEmpty()))
+		.map(String::toLowerCase);
 
 	//////////////////////////////////////////////////////////////////////////////
 
@@ -117,16 +118,17 @@ public class LaunchConfigController {
 	 * @return the generated launch preference config
 	 */
 	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
-	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams, HttpServletRequest request, Model model) {
+	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
+			HttpServletRequest request, Model model) {
 		log.debug("retrieveLaunchConfigPreferences");
 
 		// HANDLE launchConfig.properties PARAMETERS
 		MultiValueMap<String, String> launchPropertiesMap = PropertiesLoader.getNewLaunchPropertyMap();
 
 		// HANDLE QUERY REQUEST PARAMETERS
-		requestParams.forEach((key, valueList) ->
-				valueList.forEach(value -> MultiValueMapUtil.multiValueMapAddFirst(launchPropertiesMap, key.trim(),
-				removeEnglobingQuotes(Objects.toString(value, "").trim()))));
+		requestParams.forEach((key, valueList) -> valueList
+			.forEach(value -> MultiValueMapUtil.multiValueMapAddFirst(launchPropertiesMap, key.trim(),
+					removeEnglobingQuotes(Objects.toString(value, "").trim()))));
 		// TODO handle properties valueList to handle only one property key in the
 		// launchPropertiesMap
 		// >> get inspired from WeasisConfig.handleRequestPropertyParameter(..)
@@ -149,15 +151,17 @@ public class LaunchConfigController {
 		String extendedConfig = optionalValidParam.apply(extendedConfigParam).orElse(DEFAULT_PROFILE);
 
 		// Build Launch Configuration
-		MultiValueMap<String, String> launchProperties
-				= launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, user, host, extendedConfig, request.getHeader("User-Agent"));
+		MultiValueMap<String, String> launchProperties = launchPreferenceService
+			.buildLaunchConfiguration(launchPropertiesMap, user, host, extendedConfig, request.getHeader("User-Agent"));
 
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);
 
 		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchProperties;
-		log.info("[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet().stream()
-				.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k)).collect(Collectors.joining(",\n")));
+		log.info("[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet()
+			.stream()
+			.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
+			.collect(Collectors.joining(",\n")));
 
 		return "launchConfigTemplate";
 	}

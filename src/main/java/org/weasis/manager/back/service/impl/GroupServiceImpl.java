@@ -50,8 +50,9 @@ public class GroupServiceImpl implements GroupService {
 		log.debug("createGroupAssociation");
 
 		// Create the group association
-		List<GroupEntity> groups = targetEntities.stream().map(t -> createGroup(groupEntity, t))
-				.collect(Collectors.toList());
+		List<GroupEntity> groups = targetEntities.stream()
+			.map(t -> createGroup(groupEntity, t))
+			.collect(Collectors.toList());
 
 		// Save in database
 		return groupRepository.saveAll(groups);

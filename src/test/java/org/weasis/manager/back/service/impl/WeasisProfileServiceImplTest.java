@@ -43,7 +43,7 @@ class WeasisProfileServiceImplTest {
 		// Mock repositories
 		// Profile
 		Mockito.when(preferenceRepositoryMock.findByTargetName(Mockito.anyString()))
-				.thenReturn(Collections.singletonList(preferenceEntity));
+			.thenReturn(Collections.singletonList(preferenceEntity));
 		Mockito.when(profileRepositoryMock.findAll()).thenReturn(Collections.singletonList(profile));
 
 		// Build mocked service

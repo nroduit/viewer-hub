@@ -86,9 +86,9 @@ public class PackageServiceImpl implements PackageService {
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
 	// @PostConstruct
 	public void refreshAvailablePackageVersion() {
-		try (Stream<Path> streamPaths = Files.list(Paths.get(
-				Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
-						.toURI()))) {
+		try (Stream<Path> streamPaths = Files.list(Paths
+			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+				.toURI()))) {
 
 			// Retrieve list of available weasis-manager package versions
 			Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
@@ -108,9 +108,9 @@ public class PackageServiceImpl implements PackageService {
 			throw new TechnicalException("Issue when trying to refresh package version: %s".formatted(e.getMessage()));
 		}
 
-		try (Stream<Path> streamPaths = Files.list(Paths.get(
-				Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
-						.toURI()))) {
+		try (Stream<Path> streamPaths = Files.list(Paths
+			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+				.toURI()))) {
 			// Load configurations properties in db if not already present
 			loadConfigurationPropertiesInDb(streamPaths);
 		}
@@ -128,19 +128,19 @@ public class PackageServiceImpl implements PackageService {
 
 		if (qualifier == null && weasisVersionRequested == null) {
 			availablePackageVersionToUse = cacheService
-					.getPackageVersion("%s%s".formatted(defaultPackageVersionNumber, defaultQualifierToUse));
+				.getPackageVersion("%s%s".formatted(defaultPackageVersionNumber, defaultQualifierToUse));
 		}
 		else if (qualifier == null && weasisVersionRequested != null) {
 			availablePackageVersionToUse = cacheService
-					.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
+				.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
 		}
 		else if (qualifier != null && weasisVersionRequested == null) {
 			availablePackageVersionToUse = cacheService
-					.getPackageVersion("%s%s".formatted(defaultPackageVersionNumber, qualifier));
+				.getPackageVersion("%s%s".formatted(defaultPackageVersionNumber, qualifier));
 		}
 		else {
 			availablePackageVersionToUse = cacheService
-					.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
+				.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
 		}
 		return availablePackageVersionToUse;
 	}
@@ -155,21 +155,24 @@ public class PackageServiceImpl implements PackageService {
 
 		// Format the versions in xx.xx.xx-QUALIFIER
 		List<String> formattedExistingVersionsInDb = existingVersionsInDb.stream()
-				.map(e -> e.getQualifier() != null ? e.getVersionNumber() + e.getQualifier() : e.getVersionNumber())
-				.toList();
+			.map(e -> e.getQualifier() != null ? e.getVersionNumber() + e.getQualifier() : e.getVersionNumber())
+			.toList();
 
 		// Retrieve the versions available in the weasis-package but not set in the db
 		List<String> versionsNotExistingInDb = new ArrayList<>(availableWeasisManagerPackageVersions.stream()
-				.filter(av -> !formattedExistingVersionsInDb.contains(av)).toList());
+			.filter(av -> !formattedExistingVersionsInDb.contains(av))
+			.toList());
 
 		// Case no hyphen
 		Set<PackageVersionEntity> versionsToAddInDb = versionsNotExistingInDb.stream()
-				.filter(v -> !v.contains(StringUtil.HYPHEN)).map(v -> {
-					PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
-					packageVersionEntity.setVersionNumber(v);
-					packageVersionEntity.setDescription("Version %s".formatted(v));
-					return packageVersionEntity;
-				}).collect(Collectors.toSet());
+			.filter(v -> !v.contains(StringUtil.HYPHEN))
+			.map(v -> {
+				PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
+				packageVersionEntity.setVersionNumber(v);
+				packageVersionEntity.setDescription("Version %s".formatted(v));
+				return packageVersionEntity;
+			})
+			.collect(Collectors.toSet());
 
 		// Case hyphen
 		versionsToAddInDb.addAll(versionsNotExistingInDb.stream().filter(v -> v.contains(StringUtil.HYPHEN)).map(v -> {
@@ -192,8 +195,10 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	@NotNull
 	Set<String> retrieveAvailableWeasisManagerPackageVersions(Stream<Path> streamPaths) {
-		return streamPaths.filter(Files::isDirectory).map(Path::getFileName).map(Path::toString)
-				.collect(Collectors.toSet());
+		return streamPaths.filter(Files::isDirectory)
+			.map(Path::getFileName)
+			.map(Path::toString)
+			.collect(Collectors.toSet());
 	}
 
 	/**
@@ -263,7 +268,7 @@ public class PackageServiceImpl implements PackageService {
 					String launchConfigName = fileName.substring(PropertiesFileName.EXT_CONFIG_PATTERN_NAME.length(),
 							fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
 					LaunchConfigEntity launchConfigFound = launchConfigRepository
-							.findByNameIgnoreCase(launchConfigName);
+						.findByNameIgnoreCase(launchConfigName);
 					if (launchConfigFound != null
 							&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
 									launchConfigFound, defaultTarget)) {
@@ -286,7 +291,8 @@ public class PackageServiceImpl implements PackageService {
 		// Read properties from file
 		JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
 		OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper().readerFor(OverrideConfigEntity.class)
-				.with(schema).readValue(file.toFile());
+			.with(schema)
+			.readValue(file.toFile());
 
 		// For null values, copy values from default override config
 		overrideConfigEntity.copyDefaultProperties(defaultOverrideConfig);
@@ -312,10 +318,14 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	List<MinimalReleaseVersion> retrieveMinimalReleaseVersions() throws IOException, URISyntaxException {
 		ObjectMapper objectMapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
-		return objectMapper.readValue(
-				Paths.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader()
-						.getResource("weasis-package/mapping-minimal-version.json")).toURI()).toFile(),
-				new TypeReference<>() {
+		return objectMapper
+			.readValue(Paths
+				.get(Objects
+					.requireNonNull(Thread.currentThread()
+						.getContextClassLoader()
+						.getResource("weasis-package/mapping-minimal-version.json"))
+					.toURI())
+				.toFile(), new TypeReference<>() {
 				});
 	}
 
@@ -360,9 +370,9 @@ public class PackageServiceImpl implements PackageService {
 			Map<String, Set<ComparableVersion>> reverseOrderedComparableVersionAvailableMapByQualifier) {
 		Map<String, String> availablePackageVersionMapping = new HashMap<>();
 		qualifiers.forEach(qualifier -> minimalReleaseVersions
-				.forEach(minimalReleaseVersion -> evaluateAvailablePackageVersionMapping(
-						reverseOrderedComparableVersionAvailableMapByQualifier, availablePackageVersionMapping,
-						qualifier, minimalReleaseVersion)));
+			.forEach(minimalReleaseVersion -> evaluateAvailablePackageVersionMapping(
+					reverseOrderedComparableVersionAvailableMapByQualifier, availablePackageVersionMapping, qualifier,
+					minimalReleaseVersion)));
 		return availablePackageVersionMapping;
 	}
 
@@ -393,15 +403,20 @@ public class PackageServiceImpl implements PackageService {
 		// Retrieve the reverse ordered versions for this specific qualifier filtered by
 		// major release number
 		LinkedHashSet<ComparableVersion> availableVersionsToCompare = reverseOrderedComparableVersionAvailableMapByQualifier
-				.get(qualifier).stream().filter(Objects::nonNull).filter(v -> v.toString().contains(StringUtil.DOT))
-				.filter(av -> Objects.equals(majorReleaseNumber,
-						av.toString().substring(0, av.toString().indexOf(StringUtil.DOT))))
-				.collect(Collectors.toCollection(LinkedHashSet::new));
+			.get(qualifier)
+			.stream()
+			.filter(Objects::nonNull)
+			.filter(v -> v.toString().contains(StringUtil.DOT))
+			.filter(av -> Objects.equals(majorReleaseNumber,
+					av.toString().substring(0, av.toString().indexOf(StringUtil.DOT))))
+			.collect(Collectors.toCollection(LinkedHashSet::new));
 
 		// Find the latest version installed in weasis-manager above the minimal version
 		// of the release
 		ComparableVersion comparableVersion = availableVersionsToCompare.stream()
-				.filter(av -> av.compareTo(comparableMinimalVersion) > 0).findFirst().orElse(null);
+			.filter(av -> av.compareTo(comparableMinimalVersion) > 0)
+			.findFirst()
+			.orElse(null);
 
 		// Fill the map with release version + qualifier installed => version installed
 		// found for this specific qualifier
@@ -429,13 +444,13 @@ public class PackageServiceImpl implements PackageService {
 		Map<String, Set<ComparableVersion>> reverseOrderedComparableVersionMapByQualifier = new HashMap<>();
 		qualifiers.forEach(qualifier -> {
 			Set<ComparableVersion> comparableVersionsAvailableForSpecificQualifierReverseOrder = Objects
-					.equals(PackageUtil.NO_QUALIFIER, qualifier)
-							// Qualifiers without Hyphen
-							? retrieveReverseOrderAvailablePackageVersionWithoutHyphen(
-									availableWeasisManagerPackageVersions)
-							// Qualifiers with Hyphen
-							: retrieveReverseOrderAvailablePackageVersionWithHyphen(
-									availableWeasisManagerPackageVersions, qualifier);
+				.equals(PackageUtil.NO_QUALIFIER, qualifier)
+						// Qualifiers without Hyphen
+						? retrieveReverseOrderAvailablePackageVersionWithoutHyphen(
+								availableWeasisManagerPackageVersions)
+						// Qualifiers with Hyphen
+						: retrieveReverseOrderAvailablePackageVersionWithHyphen(availableWeasisManagerPackageVersions,
+								qualifier);
 
 			reverseOrderedComparableVersionMapByQualifier.put(qualifier,
 					comparableVersionsAvailableForSpecificQualifierReverseOrder);
@@ -454,9 +469,12 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private static LinkedHashSet<ComparableVersion> retrieveReverseOrderAvailablePackageVersionWithHyphen(
 			Set<String> availableWeasisManagerPackageVersions, String qualifier) {
-		return availableWeasisManagerPackageVersions.stream().filter(v -> v.contains(qualifier))
-				.map(va -> va.substring(0, va.indexOf(qualifier))).map(ComparableVersion::new)
-				.sorted(Comparator.reverseOrder()).collect(Collectors.toCollection(LinkedHashSet::new));
+		return availableWeasisManagerPackageVersions.stream()
+			.filter(v -> v.contains(qualifier))
+			.map(va -> va.substring(0, va.indexOf(qualifier)))
+			.map(ComparableVersion::new)
+			.sorted(Comparator.reverseOrder())
+			.collect(Collectors.toCollection(LinkedHashSet::new));
 	}
 
 	/**
@@ -467,9 +485,11 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private static LinkedHashSet<ComparableVersion> retrieveReverseOrderAvailablePackageVersionWithoutHyphen(
 			Set<String> availableWeasisManagerPackageVersions) {
-		return availableWeasisManagerPackageVersions.stream().filter(v -> !v.contains(StringUtil.HYPHEN))
-				.map(ComparableVersion::new).sorted(Comparator.reverseOrder())
-				.collect(Collectors.toCollection(LinkedHashSet::new));
+		return availableWeasisManagerPackageVersions.stream()
+			.filter(v -> !v.contains(StringUtil.HYPHEN))
+			.map(ComparableVersion::new)
+			.sorted(Comparator.reverseOrder())
+			.collect(Collectors.toCollection(LinkedHashSet::new));
 	}
 
 	/**
@@ -481,8 +501,9 @@ public class PackageServiceImpl implements PackageService {
 	private Set<String> retrieveDistinctQualifiers(Set<String> availableWeasisManagerPackageVersions) {
 		// Qualifiers with Hyphen
 		Set<String> qualifiers = availableWeasisManagerPackageVersions.stream()
-				.filter(av -> av.contains(StringUtil.HYPHEN)).map(v -> v.substring(v.indexOf(StringUtil.HYPHEN)))
-				.collect(Collectors.toSet());
+			.filter(av -> av.contains(StringUtil.HYPHEN))
+			.map(v -> v.substring(v.indexOf(StringUtil.HYPHEN)))
+			.collect(Collectors.toSet());
 
 		// No qualifiers
 		if (doesExistAvailablePackageWithoutQualifierAndDefaultQualifierNotFilled(
@@ -503,9 +524,10 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private boolean doesExistAvailablePackageWithoutQualifierAndDefaultQualifierNotFilled(
 			Set<String> availableWeasisManagerPackageVersions) {
-		return !availableWeasisManagerPackageVersions.stream().filter(av -> !av.contains(StringUtil.HYPHEN))
-				.collect(Collectors.toSet()).isEmpty()
-				&& (defaultPackageVersionQualifier == null || defaultPackageVersionQualifier.isBlank());
+		return !availableWeasisManagerPackageVersions.stream()
+			.filter(av -> !av.contains(StringUtil.HYPHEN))
+			.collect(Collectors.toSet())
+			.isEmpty() && (defaultPackageVersionQualifier == null || defaultPackageVersionQualifier.isBlank());
 	}
 
 	/**

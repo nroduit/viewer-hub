@@ -6,8 +6,7 @@ import java.util.Comparator;
 import org.weasis.manager.back.entity.TargetEntity;
 
 /**
- * Comparator used to order target by targets types Order define in the enum
- * TargetType
+ * Comparator used to order target by targets types Order define in the enum TargetType
  */
 public class TargetOrderComparator implements Comparator<TargetEntity>, Serializable {
 

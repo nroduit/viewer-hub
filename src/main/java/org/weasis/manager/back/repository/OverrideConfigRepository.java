@@ -11,17 +11,18 @@ import org.weasis.manager.back.entity.OverrideConfigEntityPK;
 @Repository
 public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEntity, OverrideConfigEntityPK> {
 
+	/**
+	 * Check that the package version (ex: xx.xx.xx-QUALIFIER)/ config (ex:3d) / target
+	 * exists in the OverrideConfig repository
+	 * @param packageVersionId Package version to evaluate
+	 * @param launchConfigId Launch Config to evaluate
+	 * @param targetId Target to evaluate
+	 * @return true if the override config exists
+	 */
+	boolean existsByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
+			Long targetId);
 
-  /**
-   * Check that the package version (ex: xx.xx.xx-QUALIFIER)/ config (ex:3d) / target exists in the OverrideConfig repository
-   * @param packageVersionId Package version to evaluate
-   * @param launchConfigId Launch Config to evaluate
-   * @param targetId Target to evaluate
-   * @return true if the override config exists
-   */
-    boolean  existsByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId, Long targetId);
-
-
-  OverrideConfigEntity  findByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId, Long targetId);
+	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
+			Long targetId);
 
 }

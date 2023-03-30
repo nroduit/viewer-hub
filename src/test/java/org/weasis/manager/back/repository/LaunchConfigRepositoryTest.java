@@ -174,7 +174,7 @@ public class LaunchConfigRepositoryTest {
 
 		// Retrieve entity
 		List<LaunchConfigEntity> entities = repository
-				.findByNameIn(Arrays.asList(launchConfigEntityFirst.getName(), launchConfigEntitySecond.getName()));
+			.findByNameIn(Arrays.asList(launchConfigEntityFirst.getName(), launchConfigEntitySecond.getName()));
 
 		// Test result
 		assertEquals(2, entities.size());

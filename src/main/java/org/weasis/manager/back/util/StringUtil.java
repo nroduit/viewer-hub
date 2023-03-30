@@ -32,15 +32,16 @@ public class StringUtil {
 	 */
 	public static Set<String> splitCommaSeparatedValuesToList(Set<String> listToEvaluate) {
 		LinkedHashSet<String> listToReturn = new LinkedHashSet<>();
-		listToEvaluate.stream().filter(valueToFilter -> valueToFilter != null && !valueToFilter.isBlank())
-				.forEach(valueToEvaluate -> {
-					if (valueToEvaluate.contains(COMMA)) {
-						listToReturn.addAll(Stream.of(valueToEvaluate.split(COMMA)).map(String::trim).toList());
-					}
-					else {
-						listToReturn.add(valueToEvaluate.trim());
-					}
-				});
+		listToEvaluate.stream()
+			.filter(valueToFilter -> valueToFilter != null && !valueToFilter.isBlank())
+			.forEach(valueToEvaluate -> {
+				if (valueToEvaluate.contains(COMMA)) {
+					listToReturn.addAll(Stream.of(valueToEvaluate.split(COMMA)).map(String::trim).toList());
+				}
+				else {
+					listToReturn.add(valueToEvaluate.trim());
+				}
+			});
 		return listToReturn;
 	}
 

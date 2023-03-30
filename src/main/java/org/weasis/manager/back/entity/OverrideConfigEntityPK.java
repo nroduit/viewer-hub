@@ -62,12 +62,12 @@ public class OverrideConfigEntityPK implements Serializable {
 		}
 		OverrideConfigEntityPK that = (OverrideConfigEntityPK) o;
 		return Objects.equals(packageVersionId, that.packageVersionId)
-				&& Objects.equals(launchConfigId, that.launchConfigId) && Objects.equals(
-				targetId, that.targetId);
+				&& Objects.equals(launchConfigId, that.launchConfigId) && Objects.equals(targetId, that.targetId);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(packageVersionId, launchConfigId, targetId);
 	}
+
 }

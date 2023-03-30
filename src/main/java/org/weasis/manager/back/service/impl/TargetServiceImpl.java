@@ -84,9 +84,11 @@ public class TargetServiceImpl implements TargetService {
 
 	@Override
 	public boolean containsAGroup(@Valid List<TargetEntity> targets) {
-		return targets.stream().anyMatch(t -> Objects.equals(TargetType.HOST_GROUP,
-				targetRepository.findByNameIgnoreCase(t.getName()).getType())
-				|| Objects.equals(TargetType.USER_GROUP, targetRepository.findByNameIgnoreCase(t.getName()).getType()));
+		return targets.stream()
+			.anyMatch(t -> Objects.equals(TargetType.HOST_GROUP,
+					targetRepository.findByNameIgnoreCase(t.getName()).getType())
+					|| Objects.equals(TargetType.USER_GROUP,
+							targetRepository.findByNameIgnoreCase(t.getName()).getType()));
 	}
 
 	@Override
@@ -111,7 +113,7 @@ public class TargetServiceImpl implements TargetService {
 			// case there is one of the target which does not exist
 			throw new ParameterException(
 					"Associations not %s: one of the member does not exist or does not have the correct target type:%s"
-							.formatted(messageType, targetType.getCode()));
+						.formatted(messageType, targetType.getCode()));
 		}
 		else if (containsAGroup(targets)) {
 			// case there is one of the target which is a group

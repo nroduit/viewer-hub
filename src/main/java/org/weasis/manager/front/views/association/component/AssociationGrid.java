@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.association.component;
+package org.weasis.manager.front.views.association.component;
 
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.combobox.MultiSelectComboBox;
@@ -12,7 +12,7 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.AssociationModel;
 import org.weasis.manager.back.model.AssociationModelFilter;
-import org.weasis.manager.front.views.weasisconfig.association.AssociationDataProvider;
+import org.weasis.manager.front.views.association.AssociationDataProvider;
 
 /**
  * Grid for the association view
@@ -75,7 +75,9 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 	 */
 	private Column<AssociationModel> addColumnTargetName() {
 		return addColumn(associationModel -> associationModel.getTarget().getName()).setHeader("Target Name")
-				.setWidth("22%").setSortable(true).setKey("targetNameColumn");
+			.setWidth("22%")
+			.setSortable(true)
+			.setKey("targetNameColumn");
 	}
 
 	/**
@@ -84,7 +86,9 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 	 */
 	private Column<AssociationModel> addColumnBelongToMemberOf() {
 		return addComponentColumn(multiSelectComboBoxBelongToMemberOfValueProvider).setHeader("Belongs to / Member of")
-				.setWidth("60%").setSortable(true).setKey("belongToMemberOfColumn");
+			.setWidth("60%")
+			.setSortable(true)
+			.setKey("belongToMemberOfColumn");
 	}
 
 	/**
@@ -93,8 +97,11 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 	 */
 	private Column<AssociationModel> addColumnTargetType() {
 		return addColumn(associationModel -> associationModel.getTarget().getType().getDescription())
-				.setHeader("Target Type").setWidth("8%").setTextAlign(ColumnTextAlign.CENTER).setSortable(true)
-				.setKey("targetTypeColumn");
+			.setHeader("Target Type")
+			.setWidth("8%")
+			.setTextAlign(ColumnTextAlign.CENTER)
+			.setSortable(true)
+			.setKey("targetTypeColumn");
 	}
 
 	/**

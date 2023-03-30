@@ -143,9 +143,8 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@Column(name = "weasis_all_keyobjecttoolbar_visible")
 	private String weasisAllKeyobjecttoolbarVisible;
 
-
-//	@Embedded
-//	private Weasis weasis;
+	// @Embedded
+	// private Weasis weasis;
 
 	@JsonProperty("org.osgi.framework.system.packages.extra")
 	@Column(name = "org_osgi_framework_system_packages_extra")
@@ -167,9 +166,8 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@Column(name = "org_apache_sling_commons_log_level")
 	private String orgApacheSlingCommonsLogLevel;
 
-
-//	@Embedded
-//	private Org org;
+	// @Embedded
+	// private Org org;
 
 	@JsonProperty("felix.startlevel.bundle")
 	@Column(name = "felix_startlevel_bundle")
@@ -263,23 +261,20 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@Column(name = "felix_auto_start_110")
 	private String felixAutoStart110;
 
+	// @Embedded
+	// private Felix felix;
 
+	// public Weasis getWeasis() {
+	// return weasis;
+	// }
+	//
+	// public void setWeasis(Weasis weasis) {
+	// this.weasis = weasis;
+	// }
 
-//	@Embedded
-//	private Felix felix;
-
-
-//	public Weasis getWeasis() {
-//		return weasis;
-//	}
-//
-//	public void setWeasis(Weasis weasis) {
-//		this.weasis = weasis;
-//	}
-
-public OverrideConfigEntityPK getOverrideConfigEntityPK() {
-	return overrideConfigEntityPK;
-}
+	public OverrideConfigEntityPK getOverrideConfigEntityPK() {
+		return overrideConfigEntityPK;
+	}
 
 	public void setOverrideConfigEntityPK(OverrideConfigEntityPK overrideConfigEntityPK) {
 		this.overrideConfigEntityPK = overrideConfigEntityPK;
@@ -321,8 +316,7 @@ public OverrideConfigEntityPK getOverrideConfigEntityPK() {
 		return weasisDicomViewer2dAllRotationToolbarVisible;
 	}
 
-	public void setWeasisDicomViewer2dAllRotationToolbarVisible(
-			String weasisDicomViewer2dAllRotationToolbarVisible) {
+	public void setWeasisDicomViewer2dAllRotationToolbarVisible(String weasisDicomViewer2dAllRotationToolbarVisible) {
 		this.weasisDicomViewer2dAllRotationToolbarVisible = weasisDicomViewer2dAllRotationToolbarVisible;
 	}
 
@@ -731,75 +725,119 @@ public OverrideConfigEntityPK getOverrideConfigEntityPK() {
 	 * @param defaultOverrideConfig
 	 */
 	public void copyDefaultProperties(OverrideConfigEntity defaultOverrideConfig) {
-		if (defaultOverrideConfig !=  null){
-			frameworkSystemPackagesExtraBasic = frameworkSystemPackagesExtraBasic == null ? defaultOverrideConfig.getFrameworkSystemPackagesExtraBasic(): frameworkSystemPackagesExtraBasic;
-			weasisDicomViewer2dAllRotationToolbarVisible = weasisDicomViewer2dAllRotationToolbarVisible == null ? defaultOverrideConfig.getWeasisDicomViewer2dAllRotationToolbarVisible(): weasisDicomViewer2dAllRotationToolbarVisible;
-			jpegLossyRgbManufacturerList = jpegLossyRgbManufacturerList == null ? defaultOverrideConfig.getJpegLossyRgbManufacturerList(): jpegLossyRgbManufacturerList;
-			weasisName = weasisName == null ? defaultOverrideConfig.getWeasisName(): weasisName;
-			weasisVersion = weasisVersion == null ? defaultOverrideConfig.getWeasisVersion(): weasisVersion;
-			weasisProfile = weasisProfile == null ? defaultOverrideConfig.getWeasisProfile(): weasisProfile;
-			weasisAet = weasisAet == null ? defaultOverrideConfig.getWeasisAet(): weasisAet;
-			weasisReleaseNotes = weasisReleaseNotes == null ? defaultOverrideConfig.getWeasisReleaseNotes(): weasisReleaseNotes;
-			weasisCopyrights = weasisCopyrights == null ? defaultOverrideConfig.getWeasisCopyrights(): weasisCopyrights;
-			weasisUpdateRelease = weasisUpdateRelease == null ? defaultOverrideConfig.getWeasisUpdateRelease(): weasisUpdateRelease;
-			weasisMainUi = weasisMainUi == null ? defaultOverrideConfig.getWeasisMainUi(): weasisMainUi;
-			weasisResourcesUrl = weasisResourcesUrl == null ? defaultOverrideConfig.getWeasisResourcesUrl(): weasisResourcesUrl;
-			weasisHelpOnline = weasisHelpOnline == null ? defaultOverrideConfig.getWeasisHelpOnline(): weasisHelpOnline;
-			weasisHelpShortcuts = weasisHelpShortcuts == null ? defaultOverrideConfig.getWeasisHelpShortcuts(): weasisHelpShortcuts;
-			weasisLookMacosx = weasisLookMacosx == null ? defaultOverrideConfig.getWeasisLookMacosx(): weasisLookMacosx;
-			weasisLook = weasisLook == null ? defaultOverrideConfig.getWeasisLook(): weasisLook;
-			weasisContextmenuLutShape = weasisContextmenuLutShape == null ? defaultOverrideConfig.getWeasisContextmenuLutShape(): weasisContextmenuLutShape;
-			weasisContextmenuLut = weasisContextmenuLut == null ? defaultOverrideConfig.getWeasisContextmenuLut(): weasisContextmenuLut;
-			weasisContextmenuFilter = weasisContextmenuFilter == null ? defaultOverrideConfig.getWeasisContextmenuFilter(): weasisContextmenuFilter;
-			weasisMinNativeVersion = weasisMinNativeVersion == null ? defaultOverrideConfig.getWeasisMinNativeVersion(): weasisMinNativeVersion;
-			weasisCleanPreviousVersion = weasisCleanPreviousVersion == null ? defaultOverrideConfig.getWeasisCleanPreviousVersion(): weasisCleanPreviousVersion;
-			weasisPortableDicomDirectory = weasisPortableDicomDirectory == null ? defaultOverrideConfig.getWeasisPortableDicomDirectory(): weasisPortableDicomDirectory;
-			weasisAllCinetoolbarVisible = weasisAllCinetoolbarVisible == null ? defaultOverrideConfig.getWeasisAllCinetoolbarVisible(): weasisAllCinetoolbarVisible;
-			weasisAllKeyobjecttoolbarVisible = weasisAllKeyobjecttoolbarVisible == null ? defaultOverrideConfig.getWeasisAllKeyobjecttoolbarVisible(): weasisAllKeyobjecttoolbarVisible;
-			orgOsgiFrameworkSystemPackagesExtra = orgOsgiFrameworkSystemPackagesExtra == null ? defaultOverrideConfig.getOrgOsgiFrameworkSystemPackagesExtra(): orgOsgiFrameworkSystemPackagesExtra;
-			orgOsgiFrameworkStorage = orgOsgiFrameworkStorage == null ? defaultOverrideConfig.getOrgOsgiFrameworkStorage(): orgOsgiFrameworkStorage;
-			orgOsgiFrameworkStorageClean = orgOsgiFrameworkStorageClean == null ? defaultOverrideConfig.getOrgOsgiFrameworkStorageClean(): orgOsgiFrameworkStorageClean;
-			orgOsgiFrameworkStartLevelBeginning = orgOsgiFrameworkStartLevelBeginning == null ? defaultOverrideConfig.getOrgOsgiFrameworkStartLevelBeginning(): orgOsgiFrameworkStartLevelBeginning;
-			orgApacheSlingCommonsLogLevel = orgApacheSlingCommonsLogLevel == null ? defaultOverrideConfig.getOrgApacheSlingCommonsLogLevel(): orgApacheSlingCommonsLogLevel;
-			felixStartlevelBundle = felixStartlevelBundle == null ? defaultOverrideConfig.getFelixStartlevelBundle(): felixStartlevelBundle;
-			felixNativeProcessorAliasArmLe = felixNativeProcessorAliasArmLe == null ? defaultOverrideConfig.getFelixNativeProcessorAliasArmLe(): felixNativeProcessorAliasArmLe;
-			felixLogLevel = felixLogLevel == null ? defaultOverrideConfig.getFelixLogLevel(): felixLogLevel;
-			felixCacheRootDir = felixCacheRootDir == null ? defaultOverrideConfig.getFelixCacheRootDir(): felixCacheRootDir;
-			felixAutoStart1 = felixAutoStart1 == null ? defaultOverrideConfig.getFelixAutoStart1(): felixAutoStart1;
-			felixAutoStart2 = felixAutoStart2 == null ? defaultOverrideConfig.getFelixAutoStart2(): felixAutoStart2;
-			felixAutoStart3 = felixAutoStart3 == null ? defaultOverrideConfig.getFelixAutoStart3(): felixAutoStart3;
-			felixAutoStart5 = felixAutoStart5 == null ? defaultOverrideConfig.getFelixAutoStart5(): felixAutoStart5;
-			felixAutoStart7 = felixAutoStart7 == null ? defaultOverrideConfig.getFelixAutoStart7(): felixAutoStart7;
-			felixAutoStart10 = felixAutoStart10 == null ? defaultOverrideConfig.getFelixAutoStart10(): felixAutoStart10;
-			felixAutoStart12 = felixAutoStart12 == null ? defaultOverrideConfig.getFelixAutoStart12(): felixAutoStart12;
-			felixAutoStart15 = felixAutoStart15 == null ? defaultOverrideConfig.getFelixAutoStart15(): felixAutoStart15;
-			felixAutoInstall23 = felixAutoInstall23 == null ? defaultOverrideConfig.getFelixAutoInstall23(): felixAutoInstall23;
-			felixAutoStart30 = felixAutoStart30 == null ? defaultOverrideConfig.getFelixAutoStart30(): felixAutoStart30;
-			felixAutoStart35 = felixAutoStart35 == null ? defaultOverrideConfig.getFelixAutoStart35(): felixAutoStart35;
-			felixAutoStart40 = felixAutoStart40 == null ? defaultOverrideConfig.getFelixAutoStart40(): felixAutoStart40;
-			felixAutoStart60 = felixAutoStart60 == null ? defaultOverrideConfig.getFelixAutoStart60(): felixAutoStart60;
-			felixAutoStart70 = felixAutoStart70 == null ? defaultOverrideConfig.getFelixAutoStart70(): felixAutoStart70;
-			felixAutoStart75 = felixAutoStart75 == null ? defaultOverrideConfig.getFelixAutoStart75(): felixAutoStart75;
-			felixAutoStart85 = felixAutoStart85 == null ? defaultOverrideConfig.getFelixAutoStart85(): felixAutoStart85;
-			felixAutoInstall86 = felixAutoInstall86 == null ? defaultOverrideConfig.getFelixAutoInstall86(): felixAutoInstall86;
-			felixAutoStart100 = felixAutoStart100 == null ? defaultOverrideConfig.getFelixAutoStart100(): felixAutoStart100;
-			felixAutoStart110 = felixAutoStart110 == null ? defaultOverrideConfig.getFelixAutoStart110(): felixAutoStart110;
+		if (defaultOverrideConfig != null) {
+			frameworkSystemPackagesExtraBasic = frameworkSystemPackagesExtraBasic == null
+					? defaultOverrideConfig.getFrameworkSystemPackagesExtraBasic() : frameworkSystemPackagesExtraBasic;
+			weasisDicomViewer2dAllRotationToolbarVisible = weasisDicomViewer2dAllRotationToolbarVisible == null
+					? defaultOverrideConfig.getWeasisDicomViewer2dAllRotationToolbarVisible()
+					: weasisDicomViewer2dAllRotationToolbarVisible;
+			jpegLossyRgbManufacturerList = jpegLossyRgbManufacturerList == null
+					? defaultOverrideConfig.getJpegLossyRgbManufacturerList() : jpegLossyRgbManufacturerList;
+			weasisName = weasisName == null ? defaultOverrideConfig.getWeasisName() : weasisName;
+			weasisVersion = weasisVersion == null ? defaultOverrideConfig.getWeasisVersion() : weasisVersion;
+			weasisProfile = weasisProfile == null ? defaultOverrideConfig.getWeasisProfile() : weasisProfile;
+			weasisAet = weasisAet == null ? defaultOverrideConfig.getWeasisAet() : weasisAet;
+			weasisReleaseNotes = weasisReleaseNotes == null ? defaultOverrideConfig.getWeasisReleaseNotes()
+					: weasisReleaseNotes;
+			weasisCopyrights = weasisCopyrights == null ? defaultOverrideConfig.getWeasisCopyrights()
+					: weasisCopyrights;
+			weasisUpdateRelease = weasisUpdateRelease == null ? defaultOverrideConfig.getWeasisUpdateRelease()
+					: weasisUpdateRelease;
+			weasisMainUi = weasisMainUi == null ? defaultOverrideConfig.getWeasisMainUi() : weasisMainUi;
+			weasisResourcesUrl = weasisResourcesUrl == null ? defaultOverrideConfig.getWeasisResourcesUrl()
+					: weasisResourcesUrl;
+			weasisHelpOnline = weasisHelpOnline == null ? defaultOverrideConfig.getWeasisHelpOnline()
+					: weasisHelpOnline;
+			weasisHelpShortcuts = weasisHelpShortcuts == null ? defaultOverrideConfig.getWeasisHelpShortcuts()
+					: weasisHelpShortcuts;
+			weasisLookMacosx = weasisLookMacosx == null ? defaultOverrideConfig.getWeasisLookMacosx()
+					: weasisLookMacosx;
+			weasisLook = weasisLook == null ? defaultOverrideConfig.getWeasisLook() : weasisLook;
+			weasisContextmenuLutShape = weasisContextmenuLutShape == null
+					? defaultOverrideConfig.getWeasisContextmenuLutShape() : weasisContextmenuLutShape;
+			weasisContextmenuLut = weasisContextmenuLut == null ? defaultOverrideConfig.getWeasisContextmenuLut()
+					: weasisContextmenuLut;
+			weasisContextmenuFilter = weasisContextmenuFilter == null
+					? defaultOverrideConfig.getWeasisContextmenuFilter() : weasisContextmenuFilter;
+			weasisMinNativeVersion = weasisMinNativeVersion == null ? defaultOverrideConfig.getWeasisMinNativeVersion()
+					: weasisMinNativeVersion;
+			weasisCleanPreviousVersion = weasisCleanPreviousVersion == null
+					? defaultOverrideConfig.getWeasisCleanPreviousVersion() : weasisCleanPreviousVersion;
+			weasisPortableDicomDirectory = weasisPortableDicomDirectory == null
+					? defaultOverrideConfig.getWeasisPortableDicomDirectory() : weasisPortableDicomDirectory;
+			weasisAllCinetoolbarVisible = weasisAllCinetoolbarVisible == null
+					? defaultOverrideConfig.getWeasisAllCinetoolbarVisible() : weasisAllCinetoolbarVisible;
+			weasisAllKeyobjecttoolbarVisible = weasisAllKeyobjecttoolbarVisible == null
+					? defaultOverrideConfig.getWeasisAllKeyobjecttoolbarVisible() : weasisAllKeyobjecttoolbarVisible;
+			orgOsgiFrameworkSystemPackagesExtra = orgOsgiFrameworkSystemPackagesExtra == null
+					? defaultOverrideConfig.getOrgOsgiFrameworkSystemPackagesExtra()
+					: orgOsgiFrameworkSystemPackagesExtra;
+			orgOsgiFrameworkStorage = orgOsgiFrameworkStorage == null
+					? defaultOverrideConfig.getOrgOsgiFrameworkStorage() : orgOsgiFrameworkStorage;
+			orgOsgiFrameworkStorageClean = orgOsgiFrameworkStorageClean == null
+					? defaultOverrideConfig.getOrgOsgiFrameworkStorageClean() : orgOsgiFrameworkStorageClean;
+			orgOsgiFrameworkStartLevelBeginning = orgOsgiFrameworkStartLevelBeginning == null
+					? defaultOverrideConfig.getOrgOsgiFrameworkStartLevelBeginning()
+					: orgOsgiFrameworkStartLevelBeginning;
+			orgApacheSlingCommonsLogLevel = orgApacheSlingCommonsLogLevel == null
+					? defaultOverrideConfig.getOrgApacheSlingCommonsLogLevel() : orgApacheSlingCommonsLogLevel;
+			felixStartlevelBundle = felixStartlevelBundle == null ? defaultOverrideConfig.getFelixStartlevelBundle()
+					: felixStartlevelBundle;
+			felixNativeProcessorAliasArmLe = felixNativeProcessorAliasArmLe == null
+					? defaultOverrideConfig.getFelixNativeProcessorAliasArmLe() : felixNativeProcessorAliasArmLe;
+			felixLogLevel = felixLogLevel == null ? defaultOverrideConfig.getFelixLogLevel() : felixLogLevel;
+			felixCacheRootDir = felixCacheRootDir == null ? defaultOverrideConfig.getFelixCacheRootDir()
+					: felixCacheRootDir;
+			felixAutoStart1 = felixAutoStart1 == null ? defaultOverrideConfig.getFelixAutoStart1() : felixAutoStart1;
+			felixAutoStart2 = felixAutoStart2 == null ? defaultOverrideConfig.getFelixAutoStart2() : felixAutoStart2;
+			felixAutoStart3 = felixAutoStart3 == null ? defaultOverrideConfig.getFelixAutoStart3() : felixAutoStart3;
+			felixAutoStart5 = felixAutoStart5 == null ? defaultOverrideConfig.getFelixAutoStart5() : felixAutoStart5;
+			felixAutoStart7 = felixAutoStart7 == null ? defaultOverrideConfig.getFelixAutoStart7() : felixAutoStart7;
+			felixAutoStart10 = felixAutoStart10 == null ? defaultOverrideConfig.getFelixAutoStart10()
+					: felixAutoStart10;
+			felixAutoStart12 = felixAutoStart12 == null ? defaultOverrideConfig.getFelixAutoStart12()
+					: felixAutoStart12;
+			felixAutoStart15 = felixAutoStart15 == null ? defaultOverrideConfig.getFelixAutoStart15()
+					: felixAutoStart15;
+			felixAutoInstall23 = felixAutoInstall23 == null ? defaultOverrideConfig.getFelixAutoInstall23()
+					: felixAutoInstall23;
+			felixAutoStart30 = felixAutoStart30 == null ? defaultOverrideConfig.getFelixAutoStart30()
+					: felixAutoStart30;
+			felixAutoStart35 = felixAutoStart35 == null ? defaultOverrideConfig.getFelixAutoStart35()
+					: felixAutoStart35;
+			felixAutoStart40 = felixAutoStart40 == null ? defaultOverrideConfig.getFelixAutoStart40()
+					: felixAutoStart40;
+			felixAutoStart60 = felixAutoStart60 == null ? defaultOverrideConfig.getFelixAutoStart60()
+					: felixAutoStart60;
+			felixAutoStart70 = felixAutoStart70 == null ? defaultOverrideConfig.getFelixAutoStart70()
+					: felixAutoStart70;
+			felixAutoStart75 = felixAutoStart75 == null ? defaultOverrideConfig.getFelixAutoStart75()
+					: felixAutoStart75;
+			felixAutoStart85 = felixAutoStart85 == null ? defaultOverrideConfig.getFelixAutoStart85()
+					: felixAutoStart85;
+			felixAutoInstall86 = felixAutoInstall86 == null ? defaultOverrideConfig.getFelixAutoInstall86()
+					: felixAutoInstall86;
+			felixAutoStart100 = felixAutoStart100 == null ? defaultOverrideConfig.getFelixAutoStart100()
+					: felixAutoStart100;
+			felixAutoStart110 = felixAutoStart110 == null ? defaultOverrideConfig.getFelixAutoStart110()
+					: felixAutoStart110;
 		}
 	}
 
-  //	public Org getOrg() {
-//		return org;
-//	}
-//
-//	public void setOrg(Org org) {
-//		this.org = org;
-//	}
+	// public Org getOrg() {
+	// return org;
+	// }
+	//
+	// public void setOrg(Org org) {
+	// this.org = org;
+	// }
 
-//	public Felix getFelix() {
-//		return felix;
-//	}
-//
-//	public void setFelix(Felix felix) {
-//		this.felix = felix;
-//	}
+	// public Felix getFelix() {
+	// return felix;
+	// }
+	//
+	// public void setFelix(Felix felix) {
+	// this.felix = felix;
+	// }
+
 }

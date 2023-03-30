@@ -43,11 +43,11 @@ class GroupServiceImplTest {
 
 		// GroupRepository behaviour
 		Mockito.when(groupRepositoryMock.findByGroupEntityPKMemberId(Mockito.anyLong()))
-				.thenReturn(Collections.singletonList(groupUser));
+			.thenReturn(Collections.singletonList(groupUser));
 		Mockito.when(groupRepositoryMock.findByGroupEntityPKGroupId(Mockito.anyLong()))
-				.thenReturn(Collections.singletonList(groupUser));
+			.thenReturn(Collections.singletonList(groupUser));
 		Mockito.when(groupRepositoryMock.saveAll(Mockito.any()))
-				.thenReturn(Collections.singletonList(groupAssociation));
+			.thenReturn(Collections.singletonList(groupAssociation));
 		Mockito.doNothing().when(groupRepositoryMock).deleteAll(Mockito.anyList());
 
 		// Build the mocked target service

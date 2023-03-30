@@ -176,9 +176,10 @@ class DisplayControllerTest {
 
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content(weasisSearchCriteriaString))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content(weasisSearchCriteriaString))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	private void launchWeasisWithIHEParametersPostRequestInvalidDataShouldBeBadRequest(
@@ -193,30 +194,33 @@ class DisplayControllerTest {
 
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content(weasisSearchCriteriaString))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content(weasisSearchCriteriaString))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	private void launchWeasisWithoutIHEParametersGetRequestInvalidDataShouldBeBadRequest(
 			WeasisSearchCriteria weasisSearchCriteria, String extCfg) throws Exception {
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
-						.param(ParamName.USER, weasisSearchCriteria.getUser()).param(ParamName.EXT_CFG, extCfg)
-						.param(ParamName.ARCHIVE, weasisSearchCriteria.getArchive().stream().findFirst().get()))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
+				.param(ParamName.USER, weasisSearchCriteria.getUser())
+				.param(ParamName.EXT_CFG, extCfg)
+				.param(ParamName.ARCHIVE, weasisSearchCriteria.getArchive().stream().findFirst().get()))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	private void launchWeasisWithIHEParametersGetRequestInvalidDataShouldBeBadRequest(
 			WeasisIHESearchCriteria weasisIHESearchCriteria, String extCfg) throws Exception {
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-						.param(ParamName.USER, weasisIHESearchCriteria.getUser()).param(ParamName.EXT_CFG, extCfg)
-						.param(ParamName.REQUEST_TYPE, weasisIHESearchCriteria.getRequestType().getCode())
-						.param(ParamName.PATIENT_ID, weasisIHESearchCriteria.getPatientID()))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
+				.param(ParamName.USER, weasisIHESearchCriteria.getUser())
+				.param(ParamName.EXT_CFG, extCfg)
+				.param(ParamName.REQUEST_TYPE, weasisIHESearchCriteria.getRequestType().getCode())
+				.param(ParamName.PATIENT_ID, weasisIHESearchCriteria.getPatientID()))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	private void launchWeasisWithoutIHEParametersPostRequestShouldBeRedirection(
@@ -227,9 +231,10 @@ class DisplayControllerTest {
 
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content(weasisSearchCriteriaString))
-				.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
+			.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content(weasisSearchCriteriaString))
+			.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
 	}
 
 	private void launchWeasisWithIHEParametersPostRequestShouldBeRedirection(
@@ -240,29 +245,32 @@ class DisplayControllerTest {
 
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content(weasisSearchCriteriaString))
-				.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
+			.perform(MockMvcRequestBuilders.post(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content(weasisSearchCriteriaString))
+			.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
 	}
 
 	private void launchWeasisWithoutIHEParametersGetRequestShouldBeRedirection(
 			WeasisSearchCriteria weasisSearchCriteria, String extCfg) throws Exception {
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
-						.param(ParamName.USER, weasisSearchCriteria.getUser()).param(ParamName.EXT_CFG, extCfg))
-				.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
+			.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH)
+				.param(ParamName.USER, weasisSearchCriteria.getUser())
+				.param(ParamName.EXT_CFG, extCfg))
+			.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
 	}
 
 	private void launchWeasisWithIHEParametersGetRequestShouldBeRedirection(
 			WeasisIHESearchCriteria weasisIHESearchCriteria, String extCfg) throws Exception {
 		// Call controller and check status
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-						.param(ParamName.USER, weasisIHESearchCriteria.getUser()).param(ParamName.EXT_CFG, extCfg)
-						.param(ParamName.REQUEST_TYPE, weasisIHESearchCriteria.getRequestType().getCode())
-						.param(ParamName.PATIENT_ID, weasisIHESearchCriteria.getPatientID()))
-				.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
+			.perform(MockMvcRequestBuilders.get(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
+				.param(ParamName.USER, weasisIHESearchCriteria.getUser())
+				.param(ParamName.EXT_CFG, extCfg)
+				.param(ParamName.REQUEST_TYPE, weasisIHESearchCriteria.getRequestType().getCode())
+				.param(ParamName.PATIENT_ID, weasisIHESearchCriteria.getPatientID()))
+			.andExpect(MockMvcResultMatchers.status().is3xxRedirection());
 	}
 
 }

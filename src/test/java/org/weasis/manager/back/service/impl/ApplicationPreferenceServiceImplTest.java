@@ -69,14 +69,14 @@ class ApplicationPreferenceServiceImplTest {
 		Mockito.when(profileRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(profile));
 		// Preference
 		Mockito.when(preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
-				.thenReturn(Collections.singletonList(preferenceEntity));
+			.thenReturn(Collections.singletonList(preferenceEntity));
 		Mockito.when(preferenceRepositoryMock.save(Mockito.any())).thenReturn(null);
 		Mockito.when(preferenceRepositoryMock.findOne(Mockito.any(Specification.class)))
-				.thenReturn(Optional.of(preferenceEntity));
+			.thenReturn(Optional.of(preferenceEntity));
 		Mockito.when(preferenceRepositoryMock.existsByTargetName(Mockito.anyString())).thenReturn(true);
 		// Target
 		Mockito.when(targetRepositoryMock.findOptionalByNameIgnoreCase(Mockito.anyString()))
-				.thenReturn(Optional.of(targetEntity));
+			.thenReturn(Optional.of(targetEntity));
 		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetEntity);
 
 		// Build the mocked target service

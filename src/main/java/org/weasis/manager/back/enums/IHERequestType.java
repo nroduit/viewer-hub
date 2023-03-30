@@ -19,8 +19,10 @@ public enum IHERequestType {
 
 	public static IHERequestType fromCode(String code) {
 		if (code != null) {
-			return Arrays.stream(IHERequestType.values()).filter(i -> Objects.equals(code.trim(), i.getCode()))
-					.findFirst().orElse(null);
+			return Arrays.stream(IHERequestType.values())
+				.filter(i -> Objects.equals(code.trim(), i.getCode()))
+				.findFirst()
+				.orElse(null);
 		}
 		return null;
 	}

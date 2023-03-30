@@ -32,7 +32,7 @@ import org.weasis.manager.back.service.DbConnectorQueryService;
 class DbConnectorQueryServiceImplTest {
 
 	private final NamedParameterJdbcTemplate namedParameterJdbcTemplateMock = Mockito
-			.mock(NamedParameterJdbcTemplate.class);
+		.mock(NamedParameterJdbcTemplate.class);
 
 	private final TenantIdentifierResolver currentTenantMock = Mockito.mock(TenantIdentifierResolver.class);
 
@@ -50,8 +50,10 @@ class DbConnectorQueryServiceImplTest {
 				"seriesDescription", 2, "sopInstanceUid", 1);
 		dbConnectorResults.add(dbConnectorResult);
 
-		Mockito.when(namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
-				Mockito.any(RowMapper.class))).thenReturn(dbConnectorResults);
+		Mockito
+			.when(namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(RowMapper.class)))
+			.thenReturn(dbConnectorResults);
 
 		DbConnectorQueryProperty dbConnectorQueryProperty = new DbConnectorQueryProperty("select",
 				"accessionNumberColumn", "patientIdColumn", "studyInstanceUidColumn", "serieInstanceUidColumn",
@@ -80,8 +82,9 @@ class DbConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
-				Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
+		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(BeanPropertyRowMapper.class));
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
@@ -99,8 +102,9 @@ class DbConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
-				Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
+		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(BeanPropertyRowMapper.class));
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
@@ -116,8 +120,9 @@ class DbConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
-				Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
+		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(BeanPropertyRowMapper.class));
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
@@ -133,8 +138,9 @@ class DbConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
-				Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
+		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(BeanPropertyRowMapper.class));
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
@@ -150,8 +156,9 @@ class DbConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1)).query(Mockito.anyString(),
-				Mockito.any(SqlParameterSource.class), Mockito.any(BeanPropertyRowMapper.class));
+		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(BeanPropertyRowMapper.class));
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 

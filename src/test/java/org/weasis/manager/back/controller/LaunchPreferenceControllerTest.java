@@ -70,8 +70,10 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldReturnNoContentFoundBecauseNoLaunchPreference() throws Exception {
 		// Mock service to return launch value
-		Mockito.when(launchPreferenceService.retrieveLaunchValue(Mockito.anyString(), Mockito.anyString(),
-				Mockito.anyString(), Mockito.anyBoolean())).thenReturn(null);
+		Mockito
+			.when(launchPreferenceService.retrieveLaunchValue(Mockito.anyString(), Mockito.anyString(),
+					Mockito.anyString(), Mockito.anyBoolean()))
+			.thenReturn(null);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -80,7 +82,7 @@ class LaunchPreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch").param("user", "jdcs"))
-				.andExpect(MockMvcResultMatchers.status().isNoContent());
+			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
 	/**
@@ -108,9 +110,10 @@ class LaunchPreferenceControllerTest {
 
 		// Mock
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
-				.thenReturn(new TargetEntity());
+			.thenReturn(new TargetEntity());
 		Mockito.when(launchPreferenceService.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(
-				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any())).thenReturn(launches);
+				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any()))
+			.thenReturn(launches);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -122,9 +125,10 @@ class LaunchPreferenceControllerTest {
 		// .value(Matchers.containsString("<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>1</Id><Name>ext-config</Name><Type>ext-cfg</Type></Prefered><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>3</Id><Name>Argument</Name><Type>arg</Type></Prefered><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>"));
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/").param("host", "pc-13850"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string(containsString(
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/").param("host", "pc-13850"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string(containsString(
 						"<?xml version='1.0' encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>1</Id><Name>ext-config</Name><Type>ext-cfg</Type></Preferred><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>2</Id><Name>Property</Name><Type>pro</Type></Preferred><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>3</Id><Name>Argument</Name><Type>arg</Type></Preferred><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>")));
 
 	}
@@ -147,9 +151,10 @@ class LaunchPreferenceControllerTest {
 
 		// Mock
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
-				.thenReturn(new TargetEntity());
+			.thenReturn(new TargetEntity());
 		Mockito.when(launchPreferenceService.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(
-				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any())).thenReturn(launches);
+				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any()))
+			.thenReturn(launches);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -162,10 +167,10 @@ class LaunchPreferenceControllerTest {
 		// "<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch></Launches>");
 		this.mockMvc
-				.perform(
-						MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string(containsString(
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string(containsString(
 						"<?xml version='1.0' encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>2</Id><Name>Property</Name><Type>pro</Type></Preferred><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch></Launches>")));
 
 	}
@@ -187,8 +192,8 @@ class LaunchPreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("user", "jdcs"))
-				.andExpect(MockMvcResultMatchers.status().isNoContent());
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("user", "jdcs"))
+			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
 	/**
@@ -208,9 +213,8 @@ class LaunchPreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc
-				.perform(
-						MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
-				.andExpect(MockMvcResultMatchers.status().isNoContent());
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
 	/**
@@ -231,7 +235,7 @@ class LaunchPreferenceControllerTest {
 		launchConfigEntitySecond.setId(2L);
 		launchConfigEntitySecond.setName("LaunchConfigName Second");
 		Mockito.when(launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
-				.thenReturn(Arrays.asList(launchConfigEntityFirst, launchConfigEntitySecond));
+			.thenReturn(Arrays.asList(launchConfigEntityFirst, launchConfigEntitySecond));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -252,12 +256,13 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("[{\"id\":1,\"name\":\"LaunchConfigName
 		// First\"},{\"id\":2,\"name\":\"LaunchConfigName Second\"}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"name\":\"LaunchConfigName First\"\n" + "    },\n"
-								+ "    {\n" + "        \"name\":\"LaunchConfigName Second\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"id\":1,\"name\":\"LaunchConfigName First\"},{\"id\":2,\"name\":\"LaunchConfigName Second\"}]"));
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "    {\n" + "        \"name\":\"LaunchConfigName First\"\n" + "    },\n" + "    {\n"
+						+ "        \"name\":\"LaunchConfigName Second\"\n" + "    }\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":1,\"name\":\"LaunchConfigName First\"},{\"id\":2,\"name\":\"LaunchConfigName Second\"}]"));
 
 	}
 
@@ -274,7 +279,7 @@ class LaunchPreferenceControllerTest {
 
 		// Mock service to return configs
 		Mockito.when(launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
-				.thenThrow(new DataIntegrityViolationException("Unique"));
+			.thenThrow(new DataIntegrityViolationException("Unique"));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -294,11 +299,11 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("{\"message\":\"Configs not created: name of the config is empty or
 		// is already saved in database => Unique\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"name\":\"LaunchConfigName First\"\n" + "    },\n"
-								+ "    {\n" + "        \"name\":\"LaunchConfigName Second\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "    {\n" + "        \"name\":\"LaunchConfigName First\"\n" + "    },\n" + "    {\n"
+						+ "        \"name\":\"LaunchConfigName Second\"\n" + "    }\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
 
@@ -319,7 +324,7 @@ class LaunchPreferenceControllerTest {
 		launchConfigEntitySecond.setId(2L);
 		launchConfigEntitySecond.setName("LaunchConfigName Second");
 		Mockito.when(launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
-				.thenReturn(Arrays.asList(launchConfigEntityFirst, launchConfigEntitySecond));
+			.thenReturn(Arrays.asList(launchConfigEntityFirst, launchConfigEntitySecond));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -338,9 +343,10 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Configs not created: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content("[{" + "\"name\":\"\"}]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_config")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[{" + "\"name\":\"\"}]"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -363,7 +369,7 @@ class LaunchPreferenceControllerTest {
 		launchPreferedEntitySecond.setName("LaunchPreferedName Second");
 		launchPreferedEntitySecond.setType("LaunchPreferedType");
 		Mockito.when(launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
-				.thenReturn(Arrays.asList(launchPreferedEntityFirst, launchPreferedEntitySecond));
+			.thenReturn(Arrays.asList(launchPreferedEntityFirst, launchPreferedEntitySecond));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -386,14 +392,15 @@ class LaunchPreferenceControllerTest {
 		// First\",\"type\":\"LaunchPreferedType\"},{\"id\":2,\"name\":\"LaunchPreferedName
 		// Second\",\"type\":\"LaunchPreferedType\"}]");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_prefered")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"name\":\"LaunchPreferedName First\", \n"
-								+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
-								+ "        \"name\":\"LaunchPreferedName Second\", \n"
-								+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"id\":1,\"name\":\"LaunchPreferedName First\",\"type\":\"LaunchPreferedType\"},{\"id\":2,\"name\":\"LaunchPreferedName Second\",\"type\":\"LaunchPreferedType\"}]"));
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_prefered")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "    {\n" + "        \"name\":\"LaunchPreferedName First\", \n"
+						+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
+						+ "        \"name\":\"LaunchPreferedName Second\", \n"
+						+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":1,\"name\":\"LaunchPreferedName First\",\"type\":\"LaunchPreferedType\"},{\"id\":2,\"name\":\"LaunchPreferedName Second\",\"type\":\"LaunchPreferedType\"}]"));
 
 	}
 
@@ -410,7 +417,7 @@ class LaunchPreferenceControllerTest {
 
 		// Mock service to return prefered
 		Mockito.when(launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
-				.thenThrow(new DataIntegrityViolationException("Unique"));
+			.thenThrow(new DataIntegrityViolationException("Unique"));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -432,13 +439,13 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("{\"message\":\"Prefered not created: name of the prefered is empty
 		// or is already saved in database => Unique\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_prefered")
-						.contentType(MediaType.APPLICATION_JSON_VALUE)
-						.content("[\n" + "    {\n" + "        \"name\":\"LaunchPreferedName First\", \n"
-								+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
-								+ "        \"name\":\"LaunchPreferedName Second\", \n"
-								+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_prefered")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "    {\n" + "        \"name\":\"LaunchPreferedName First\", \n"
+						+ "        \"type\":\"LaunchPreferedType\"\n" + "    },\n" + "    {\n"
+						+ "        \"name\":\"LaunchPreferedName Second\", \n"
+						+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 
 	}
 
@@ -461,7 +468,7 @@ class LaunchPreferenceControllerTest {
 		launchPreferedEntitySecond.setName("LaunchPreferedName Second");
 		launchPreferedEntitySecond.setType("LaunchPreferedType");
 		Mockito.when(launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
-				.thenReturn(Arrays.asList(launchPreferedEntityFirst, launchPreferedEntitySecond));
+			.thenReturn(Arrays.asList(launchPreferedEntityFirst, launchPreferedEntitySecond));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -481,12 +488,13 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isBadRequest()
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Prefered not created: wrong parameters\"}");
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_prefered")
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch_prefered")
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "    {\n" + "        \"name\":\"\", \n" + "        \"type\":\"LaunchPreferedType\"\n"
 						+ "    },\n" + "    {\n" + "        \"name\":\"LaunchPreferedName Second\", \n"
 						+ "        \"type\":\"LaunchPreferedType\"\n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -511,7 +519,7 @@ class LaunchPreferenceControllerTest {
 		// Mock service
 		doNothing().when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(), Mockito.anyString());
 		Mockito.when(launchPreferenceService.createLaunches(Mockito.anyList()))
-				.thenReturn(Arrays.asList(launchEntityFirst, launchEntitySecond));
+			.thenReturn(Arrays.asList(launchEntityFirst, launchEntitySecond));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -548,18 +556,18 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"config\":{\"id\":1,\"name\":\"LaunchConfigNameFirst\"},\"preferred\":{\"id\":1,\"name\":\"PreferedNameFirst\",\"type\":\"ext-cfg\"},\"target\":{\"id\":1,\"name\":\"TARGETNAMEFIRST\",\"type\":\"USER\"},\"selection\":\"LaunchValueFirst\"},{\"config\":{\"id\":2,\"name\":\"LaunchConfigNameSecond\"},\"preferred\":{\"id\":2,\"name\":\"PreferedNameSecond\",\"type\":\"ext-cfg\"},\"target\":{\"id\":2,\"name\":\"TARGETNAMESECOND\",\"type\":\"USER\"},\"selection\":\"LaunchValueSecond\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch")
-				.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.content("[\n" + "    { \n" + "        \"config\": {\n"
-						+ "            \"name\":\"LaunchConfigNameFirst\"\n" + "        },\n"
-						+ "        \"prefered\": {\n" + "            \"name\":\"PreferedNameFirst\"\n" + "        },\n"
-						+ "        \"target\": {\n" + "            \"name\":\"TargetNameFirst\"\n" + "        },\n"
-						+ "        \"value\":\"LaunchValueFirst\" \n" + "    },\n" + "    { \n"
-						+ "        \"config\": {\n" + "            \"name\":\"LaunchConfigNameSecond\"\n"
-						+ "        },\n" + "        \"prefered\": {\n" + "            \"name\":\"PreferedNameSecond\"\n"
-						+ "        },\n" + "        \"target\": {\n" + "            \"name\":\"TargetNameSecond\"\n"
-						+ "        },\n" + "        \"value\":\"LaunchValueSecond\" \n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"config\":{\"id\":1,\"name\":\"LaunchConfigNameFirst\"},\"preferred\":{\"id\":1,\"name\":\"PreferedNameFirst\",\"type\":\"ext-cfg\"},\"target\":{\"id\":1,\"name\":\"TARGETNAMEFIRST\",\"type\":\"USER\"},\"selection\":\"LaunchValueFirst\"},{\"config\":{\"id\":2,\"name\":\"LaunchConfigNameSecond\"},\"preferred\":{\"id\":2,\"name\":\"PreferedNameSecond\",\"type\":\"ext-cfg\"},\"target\":{\"id\":2,\"name\":\"TARGETNAMESECOND\",\"type\":\"USER\"},\"selection\":\"LaunchValueSecond\"}]"));
+			.contentType(MediaType.APPLICATION_JSON_VALUE)
+			.content("[\n" + "    { \n" + "        \"config\": {\n" + "            \"name\":\"LaunchConfigNameFirst\"\n"
+					+ "        },\n" + "        \"prefered\": {\n" + "            \"name\":\"PreferedNameFirst\"\n"
+					+ "        },\n" + "        \"target\": {\n" + "            \"name\":\"TargetNameFirst\"\n"
+					+ "        },\n" + "        \"value\":\"LaunchValueFirst\" \n" + "    },\n" + "    { \n"
+					+ "        \"config\": {\n" + "            \"name\":\"LaunchConfigNameSecond\"\n" + "        },\n"
+					+ "        \"prefered\": {\n" + "            \"name\":\"PreferedNameSecond\"\n" + "        },\n"
+					+ "        \"target\": {\n" + "            \"name\":\"TargetNameSecond\"\n" + "        },\n"
+					+ "        \"value\":\"LaunchValueSecond\" \n" + "    }\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"config\":{\"id\":1,\"name\":\"LaunchConfigNameFirst\"},\"preferred\":{\"id\":1,\"name\":\"PreferedNameFirst\",\"type\":\"ext-cfg\"},\"target\":{\"id\":1,\"name\":\"TARGETNAMEFIRST\",\"type\":\"USER\"},\"selection\":\"LaunchValueFirst\"},{\"config\":{\"id\":2,\"name\":\"LaunchConfigNameSecond\"},\"preferred\":{\"id\":2,\"name\":\"PreferedNameSecond\",\"type\":\"ext-cfg\"},\"target\":{\"id\":2,\"name\":\"TARGETNAMESECOND\",\"type\":\"USER\"},\"selection\":\"LaunchValueSecond\"}]"));
 
 	}
 
@@ -576,8 +584,8 @@ class LaunchPreferenceControllerTest {
 	void shouldCreateLaunchPreferenceCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(),
-				Mockito.anyString());
+		doThrow(ParameterException.class).when(launchPreferenceService)
+			.checkParametersLaunches(Mockito.anyList(), Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").build())
@@ -613,17 +621,16 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Launches not created: wrong parameters\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences/launch")
-				.contentType(MediaType.APPLICATION_JSON_VALUE)
-				.content("[\n" + "    { \n" + "        \"config\": {\n"
-						+ "            \"name\":\"LaunchConfigNameFirst\"\n" + "        },\n"
-						+ "        \"prefered\": {\n" + "            \"name\":\"PreferedNameFirst\"\n" + "        },\n"
-						+ "        \"target\": {\n" + "            \"name\":\"TargetNameFirst\"\n" + "        },\n"
-						+ "        \"value\":\"LaunchValueFirst\" \n" + "    },\n" + "    { \n"
-						+ "        \"config\": {\n" + "            \"name\":\"LaunchConfigNameSecond\"\n"
-						+ "        },\n" + "        \"prefered\": {\n" + "            \"name\":\"PreferedNameSecond\"\n"
-						+ "        },\n" + "        \"target\": {\n" + "            \"name\":\"TargetNameSecond\"\n"
-						+ "        },\n" + "        \"value\":\"LaunchValueSecond\" \n" + "    }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.contentType(MediaType.APPLICATION_JSON_VALUE)
+			.content("[\n" + "    { \n" + "        \"config\": {\n" + "            \"name\":\"LaunchConfigNameFirst\"\n"
+					+ "        },\n" + "        \"prefered\": {\n" + "            \"name\":\"PreferedNameFirst\"\n"
+					+ "        },\n" + "        \"target\": {\n" + "            \"name\":\"TargetNameFirst\"\n"
+					+ "        },\n" + "        \"value\":\"LaunchValueFirst\" \n" + "    },\n" + "    { \n"
+					+ "        \"config\": {\n" + "            \"name\":\"LaunchConfigNameSecond\"\n" + "        },\n"
+					+ "        \"prefered\": {\n" + "            \"name\":\"PreferedNameSecond\"\n" + "        },\n"
+					+ "        \"target\": {\n" + "            \"name\":\"TargetNameSecond\"\n" + "        },\n"
+					+ "        \"value\":\"LaunchValueSecond\" \n" + "    }\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -636,7 +643,7 @@ class LaunchPreferenceControllerTest {
 	void shouldDeleteLaunchCaseWrongInput() throws Exception {
 		// Mock service
 		doThrow(ParameterException.class).when(launchPreferenceService)
-				.checkParametersDeleteLaunches(Mockito.anyList());
+			.checkParametersDeleteLaunches(Mockito.anyList());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -651,9 +658,10 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Launches not deleted: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch")
-						.contentType(MediaType.APPLICATION_JSON_VALUE).content("[\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch")
+				.contentType(MediaType.APPLICATION_JSON_VALUE)
+				.content("[\n" + "]"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -700,7 +708,8 @@ class LaunchPreferenceControllerTest {
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
-		this.mockMvc.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch")
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch")
 				.contentType(MediaType.APPLICATION_JSON_VALUE)
 				.content("[\n" + "   {\n" + "       \"config\": {\n" + "           \"name\":\"name config 1\"\n"
 						+ "       },\n" + "       \"prefered\": {\n" + "           \"name\":\"name prefered 1\"\n"
@@ -709,7 +718,7 @@ class LaunchPreferenceControllerTest {
 						+ "           \"name\":\"name config 2\"\n" + "       },\n" + "       \"prefered\": {\n"
 						+ "           \"name\":\"name prefered 2\"\n" + "       },\n" + "       \"target\": {\n"
 						+ "           \"name\":\"name target 2\"\n" + "       }\n" + "   }\n" + "]"))
-				.andExpect(MockMvcResultMatchers.status().isOk());
+			.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
@@ -733,9 +742,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config")
-						.param("launchConfigName", "launchConfigName"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config")
+				.param("launchConfigName", "launchConfigName"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -759,9 +768,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config")
-						.param("launchConfigName", "launchConfigName"))
-				.andExpect(MockMvcResultMatchers.status().isOk());
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_config")
+				.param("launchConfigName", "launchConfigName"))
+			.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
@@ -774,7 +783,7 @@ class LaunchPreferenceControllerTest {
 	void shouldDeletePreferedCaseWrongInput() throws Exception {
 		// Mock service
 		doThrow(ParameterException.class).when(launchPreferenceService)
-				.checkParameterDeleteLaunchPrefered(Mockito.any());
+			.checkParameterDeleteLaunchPrefered(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -786,9 +795,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Delete not done: wrong parameters\"}");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
-						.param("launchPreferedName", "launchPreferedName"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
+				.param("launchPreferedName", "launchPreferedName"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -812,9 +821,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("deleted");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
-						.param("launchPreferedName", "launchPreferedName"))
-				.andExpect(MockMvcResultMatchers.status().isOk());
+			.perform(MockMvcRequestBuilders.delete("/weasisconfig/ws/preferences/launch_prefered")
+				.param("launchPreferedName", "launchPreferedName"))
+			.andExpect(MockMvcResultMatchers.status().isOk());
 	}
 
 	/**
@@ -834,7 +843,7 @@ class LaunchPreferenceControllerTest {
 		// .isEqualTo("{\"message\":\"Group is not existing or group name is not a
 		// group\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/group/ "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -856,7 +865,7 @@ class LaunchPreferenceControllerTest {
 		// Mock data
 		Mockito.when(targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(group);
 		Mockito.when(launchPreferenceService.retrieveGroupLaunches(Mockito.any(TargetEntity.class), Mockito.eq(null)))
-				.thenReturn(Collections.singletonList(launchHost));
+			.thenReturn(Collections.singletonList(launchHost));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -867,8 +876,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"config\":{\"id\":1,\"name\":\"LaunchConfigName\"},\"preferred\":{\"id\":2,\"name\":\"Property\",\"type\":\"pro\"},\"target\":{\"id\":2,\"name\":\"TARGETNAME\",\"type\":\"HOST\"},\"selection\":\"property\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/group/groupName"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content().string(
-						"[{\"config\":{\"id\":1,\"name\":\"LaunchConfigName\"},\"preferred\":{\"id\":2,\"name\":\"Property\",\"type\":\"pro\"},\"target\":{\"id\":2,\"name\":\"TARGETNAME\",\"type\":\"HOST\"},\"selection\":\"property\"}]"));
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"config\":{\"id\":1,\"name\":\"LaunchConfigName\"},\"preferred\":{\"id\":2,\"name\":\"Property\",\"type\":\"pro\"},\"target\":{\"id\":2,\"name\":\"TARGETNAME\",\"type\":\"HOST\"},\"selection\":\"property\"}]"));
 
 	}
 
@@ -888,7 +898,7 @@ class LaunchPreferenceControllerTest {
 
 		// Mock
 		Mockito.when(launchPreferenceService.retrieveLaunchPrefered(Mockito.eq(null)))
-				.thenReturn(Collections.singletonList(launchPreferedEntity));
+			.thenReturn(Collections.singletonList(launchPreferedEntity));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -898,8 +908,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":1,\"name\":\"launchPreferedName\",\"type\":\"launchPreferedType\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch_prefered"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
-						.string("[{\"id\":1,\"name\":\"launchPreferedName\",\"type\":\"launchPreferedType\"}]"));
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":1,\"name\":\"launchPreferedName\",\"type\":\"launchPreferedType\"}]"));
 	}
 
 	/**
@@ -920,7 +931,7 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("{\"message\":\"Prefered type not filled or not existing\"}");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch_prefered/ "))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -940,7 +951,7 @@ class LaunchPreferenceControllerTest {
 		// Mock
 		Mockito.when(launchPreferenceService.existLaunchPreferedPreferedType(Mockito.anyString())).thenReturn(true);
 		Mockito.when(launchPreferenceService.retrieveLaunchPrefered(Mockito.anyString()))
-				.thenReturn(Collections.singletonList(launchPreferedEntity));
+			.thenReturn(Collections.singletonList(launchPreferedEntity));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -951,8 +962,9 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":1,\"name\":\"launchPreferedName\",\"type\":\"launchPreferedType\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch_prefered/preferedType"))
-				.andExpect(MockMvcResultMatchers.status().isOk()).andExpect(MockMvcResultMatchers.content()
-						.string("[{\"id\":1,\"name\":\"launchPreferedName\",\"type\":\"launchPreferedType\"}]"));
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content()
+				.string("[{\"id\":1,\"name\":\"launchPreferedName\",\"type\":\"launchPreferedType\"}]"));
 	}
 
 	/**
@@ -970,7 +982,7 @@ class LaunchPreferenceControllerTest {
 
 		// Mock
 		Mockito.when(launchPreferenceService.retrieveLaunchConfig())
-				.thenReturn(Collections.singletonList(launchConfigEntity));
+			.thenReturn(Collections.singletonList(launchConfigEntity));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -980,8 +992,8 @@ class LaunchPreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("[{\"id\":1,\"name\":\"launchConfigName\"}]");
 		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch_config"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string("[{\"id\":1,\"name\":\"launchConfigName\"}]"));
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content().string("[{\"id\":1,\"name\":\"launchConfigName\"}]"));
 	}
 
 }

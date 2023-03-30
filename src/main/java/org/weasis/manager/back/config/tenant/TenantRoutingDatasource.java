@@ -83,16 +83,17 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	private void fillTargetDataSourcesFromProperties(
 			ConnectorConfigurationProperties connectorConfigurationProperties) {
 		HashMap<Object, Object> targetDataSources = new HashMap<>();
-		connectorConfigurationProperties.getConnectors().keySet().stream()
-				.filter(k -> Objects.nonNull(connectorConfigurationProperties.getConnectors().get(k)) && Objects
-						.equals(connectorConfigurationProperties.getConnectors().get(k).getType(), ConnectorType.DB))
-				.forEach(kdb -> {
-					ConnectorProperty connector = connectorConfigurationProperties.getConnectors().get(kdb);
-					targetDataSources.put(kdb,
-							createDataSource(connector.getDbConnector().getDriver(),
-									connector.getDbConnector().getUri(), connector.getDbConnector().getUser(),
-									connector.getDbConnector().getPassword(), kdb));
-				});
+		connectorConfigurationProperties.getConnectors()
+			.keySet()
+			.stream()
+			.filter(k -> Objects.nonNull(connectorConfigurationProperties.getConnectors().get(k)) && Objects
+				.equals(connectorConfigurationProperties.getConnectors().get(k).getType(), ConnectorType.DB))
+			.forEach(kdb -> {
+				ConnectorProperty connector = connectorConfigurationProperties.getConnectors().get(kdb);
+				targetDataSources.put(kdb,
+						createDataSource(connector.getDbConnector().getDriver(), connector.getDbConnector().getUri(),
+								connector.getDbConnector().getUser(), connector.getDbConnector().getPassword(), kdb));
+			});
 		setTargetDataSources(targetDataSources);
 	}
 

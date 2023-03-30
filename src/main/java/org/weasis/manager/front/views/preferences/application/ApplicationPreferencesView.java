@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.preferences.application;
+package org.weasis.manager.front.views.preferences.application;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasValue.ValueChangeEvent;

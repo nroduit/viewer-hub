@@ -60,8 +60,10 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		log.debug("readWeasisModules");
 
 		// Get all the module ids
-		List<Long> modulesIds = moduleRepository.findAll().stream().map(ModuleEntity::getId)
-				.collect(Collectors.toList());
+		List<Long> modulesIds = moduleRepository.findAll()
+			.stream()
+			.map(ModuleEntity::getId)
+			.collect(Collectors.toList());
 
 		// Get the profile corresponding to the name requested
 		ProfileEntity profile = profileRepository.findByName(profileName);
@@ -77,8 +79,9 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		List<PreferenceEntity> preferences = preferenceRepository.findAll(Specification.where(preferenceSpecification));
 
 		// Transform preference entities into WeasisModule
-		return preferences.stream().map(p -> new WeasisModule(p.getModule().getId(), p.getModule().getName()))
-				.collect(Collectors.toList());
+		return preferences.stream()
+			.map(p -> new WeasisModule(p.getModule().getId(), p.getModule().getName()))
+			.collect(Collectors.toList());
 	}
 
 }

@@ -98,9 +98,9 @@ public class DisplayServiceImpl implements DisplayService {
 	private String retrieveDicomGetManifestCommand(String key) {
 		// Url to retrieve the manifest corresponding to the key
 		UriComponentsBuilder uriBuilderRetrieveManifest = UriComponentsBuilder
-				.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.MANIFEST_PATH))
-				// Manifest key
-				.queryParam(ParamName.KEY, key);
+			.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.MANIFEST_PATH))
+			// Manifest key
+			.queryParam(ParamName.KEY, key);
 
 		// Weasis dicom get command
 		return "%s \"%s\"".formatted(CommandName.WEASIS_DICOM_GET_COMMAND, uriBuilderRetrieveManifest.toUriString());
@@ -113,7 +113,7 @@ public class DisplayServiceImpl implements DisplayService {
 	 */
 	private String retrieveWeasisConfigCommand(SearchCriteria searchCriteria) {
 		UriComponentsBuilder uriBuilderLaunchConfig = UriComponentsBuilder
-				.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.LAUNCH_CONFIG_PATH));
+			.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.LAUNCH_CONFIG_PATH));
 		// Preference Url
 		// TODO: pas nécessaire? déja géré dans endpoint launch config?
 		// .queryParam("pro", "weasis.pref.url+" + weasisManagerServerUrl +

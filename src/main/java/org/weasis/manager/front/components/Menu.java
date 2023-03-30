@@ -92,10 +92,10 @@ public class Menu extends FlexLayout {
 		// Redirect to spring doc/swagger
 		swaggerIcon.getElement().addEventListener("click", e -> {
 			ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
-			UI.getCurrent().getPage()
-					.open(String.format("%s%s",
-							ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString(),
-							EndPoint.SPRING_DOC_PATH), "_blank");
+			UI.getCurrent()
+				.getPage()
+				.open(String.format("%s%s", ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString(),
+						EndPoint.SPRING_DOC_PATH), "_blank");
 		});
 	}
 

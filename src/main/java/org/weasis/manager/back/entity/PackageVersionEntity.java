@@ -74,13 +74,13 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 			return false;
 		}
 		PackageVersionEntity that = (PackageVersionEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(versionNumber,
-				that.versionNumber) && Objects.equals(qualifier, that.qualifier)
-				&& Objects.equals(description, that.description);
+		return Objects.equals(id, that.id) && Objects.equals(versionNumber, that.versionNumber)
+				&& Objects.equals(qualifier, that.qualifier) && Objects.equals(description, that.description);
 	}
 
 	@Override
 	public int hashCode() {
 		return Objects.hash(id, versionNumber, qualifier, description);
 	}
+
 }

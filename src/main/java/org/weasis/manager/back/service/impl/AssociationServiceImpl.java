@@ -56,15 +56,15 @@ public class AssociationServiceImpl implements AssociationService {
 	public Page<AssociationModel> retrieveAssociationModels(AssociationModelFilter associationModelFilter,
 			Pageable pageable) {
 		return targetService
-				.retrieveTargets(hasFilterInputBelongToMemberOf(associationModelFilter),
-						retrieveIdsFilterBelongToMemberOf(associationModelFilter),
-						associationModelFilter.getTargetName(), associationModelFilter.getTargetType(), pageable)
-				.map(targetEntity -> {
-					AssociationModel associationModel = new AssociationModel();
-					associationModel.setTarget(targetEntity);
-					associationModel.setBelongToMemberOf(retrieveBelongToMemberOf(targetEntity));
-					return associationModel;
-				});
+			.retrieveTargets(hasFilterInputBelongToMemberOf(associationModelFilter),
+					retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
+					associationModelFilter.getTargetType(), pageable)
+			.map(targetEntity -> {
+				AssociationModel associationModel = new AssociationModel();
+				associationModel.setTarget(targetEntity);
+				associationModel.setBelongToMemberOf(retrieveBelongToMemberOf(targetEntity));
+				return associationModel;
+			});
 	}
 
 	@Override
@@ -83,8 +83,10 @@ public class AssociationServiceImpl implements AssociationService {
 
 	@Override
 	public List<TargetEntity> retrieveGroupsBelongsTo(@Valid TargetEntity targetEntity) {
-		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByMember(targetEntity).stream()
-				.map(g -> g.getGroupEntityPK().getGroupId()).collect(Collectors.toList()));
+		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByMember(targetEntity)
+			.stream()
+			.map(g -> g.getGroupEntityPK().getGroupId())
+			.collect(Collectors.toList()));
 	}
 
 	@Override
@@ -94,7 +96,9 @@ public class AssociationServiceImpl implements AssociationService {
 		if (originalBelongToMemberOf.size() > modifiedBelongToMemberOf.size()) {
 			// case remove target: find the target to delete
 			TargetEntity targetToRemoveAssociation = originalBelongToMemberOf.stream()
-					.filter(t -> !modifiedBelongToMemberOf.contains(t)).findFirst().orElse(null);
+				.filter(t -> !modifiedBelongToMemberOf.contains(t))
+				.findFirst()
+				.orElse(null);
 			if (targetToRemoveAssociation != null) {
 				if (Objects.equals(targetToRemoveAssociation.getType(), TargetType.HOST)
 						|| Objects.equals(targetToRemoveAssociation.getType(), TargetType.USER)) {
@@ -108,7 +112,9 @@ public class AssociationServiceImpl implements AssociationService {
 		else {
 			// case add target: find the target to add
 			TargetEntity targetToAddAssociation = modifiedBelongToMemberOf.stream()
-					.filter(t -> !originalBelongToMemberOf.contains(t)).findFirst().orElse(null);
+				.filter(t -> !originalBelongToMemberOf.contains(t))
+				.findFirst()
+				.orElse(null);
 			if (targetToAddAssociation != null) {
 				if (Objects.equals(targetToAddAssociation.getType(), TargetType.HOST)
 						|| Objects.equals(targetToAddAssociation.getType(), TargetType.USER)) {
@@ -171,16 +177,20 @@ public class AssociationServiceImpl implements AssociationService {
 			// Find targets containing the input in the filter of the column
 			// BelongToMemberOf
 			List<TargetEntity> targetsContainingNameBelongToMemberOf = targetService
-					.retrieveTargetsContainingName(associationModelFilter.getBelongToMemberOf());
+				.retrieveTargetsContainingName(associationModelFilter.getBelongToMemberOf());
 
 			// Retrieve the ids of targets corresponding to the input
 			if (targetsContainingNameBelongToMemberOf != null) {
 				// Find groups
 				targetsContainingNameBelongToMemberOf.forEach(targetEntity -> {
-					idsFilterBelongToMemberOf.addAll(groupService.retrieveGroupsByGroup(targetEntity).stream()
-							.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toSet()));
-					idsFilterBelongToMemberOf.addAll(groupService.retrieveGroupsByMember(targetEntity).stream()
-							.map(g -> g.getGroupEntityPK().getGroupId()).collect(Collectors.toSet()));
+					idsFilterBelongToMemberOf.addAll(groupService.retrieveGroupsByGroup(targetEntity)
+						.stream()
+						.map(g -> g.getGroupEntityPK().getMemberId())
+						.collect(Collectors.toSet()));
+					idsFilterBelongToMemberOf.addAll(groupService.retrieveGroupsByMember(targetEntity)
+						.stream()
+						.map(g -> g.getGroupEntityPK().getGroupId())
+						.collect(Collectors.toSet()));
 				});
 			}
 		}
@@ -205,8 +215,10 @@ public class AssociationServiceImpl implements AssociationService {
 	 * @return List of targets member of the group
 	 */
 	private List<TargetEntity> retrieveTargetsMemberOf(TargetEntity targetEntity) {
-		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(targetEntity).stream()
-				.map(g -> g.getGroupEntityPK().getMemberId()).collect(Collectors.toList()));
+		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(targetEntity)
+			.stream()
+			.map(g -> g.getGroupEntityPK().getMemberId())
+			.collect(Collectors.toList()));
 	}
 
 }

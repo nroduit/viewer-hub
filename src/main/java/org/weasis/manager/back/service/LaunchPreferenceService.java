@@ -99,7 +99,8 @@ public interface LaunchPreferenceService {
 	 * @param configName Config name
 	 * @param preferedType Prefered type: if null => all prefered type, specific prefered
 	 * type otherwise
-	 * @return List of launch entities ordered (in order to retrieve the highest priority group)
+	 * @return List of launch entities ordered (in order to retrieve the highest priority
+	 * group)
 	 */
 	List<LaunchEntity> retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(String host, String user,
 			String configName, String preferedType);
