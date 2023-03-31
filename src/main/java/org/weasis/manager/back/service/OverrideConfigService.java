@@ -34,4 +34,10 @@ public interface OverrideConfigService {
 
 	void saveAll(Set<OverrideConfigEntity> overrideConfigEntities);
 
+	Set<PackageVersionEntity> retrieveDistinctPackageVersionEntities();
+
+	Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntities();
+
+	Set<TargetEntity> retrieveDistinctGroupEntities();
+
 }
