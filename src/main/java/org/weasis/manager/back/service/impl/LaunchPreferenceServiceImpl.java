@@ -472,8 +472,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 			}
 		}
 
-		// TODO: TEMP TO REMOVE only local
-		version = "3.8.2";
+		// // TODO: TEMP TO REMOVE only local
+		version = "4.0.3";
 
 		// Retrieve qualifier if defined in launch configuration
 		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null

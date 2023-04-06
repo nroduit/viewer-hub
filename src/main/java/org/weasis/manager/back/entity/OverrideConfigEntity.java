@@ -824,6 +824,12 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 		}
 	}
 
+	@Override
+	public String toString() {
+		return "OverrideConfigEntity{" + "packageVersion=" + packageVersion + ", launchConfig=" + launchConfig
+				+ ", target=" + target + '}';
+	}
+
 	// public Org getOrg() {
 	// return org;
 	// }

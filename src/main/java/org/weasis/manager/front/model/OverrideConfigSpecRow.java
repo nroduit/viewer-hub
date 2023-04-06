@@ -3,6 +3,7 @@ package org.weasis.manager.front.model;
 import java.util.function.Function;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 
+// TODO: to remove
 public class OverrideConfigSpecRow {
 
 	private String description;
@@ -27,7 +28,10 @@ public class OverrideConfigSpecRow {
 	}
 
 	public Object getValue(OverrideConfigEntity overrideConfigEntity) {
-		return specSupplier.apply(overrideConfigEntity);
+		return overrideConfigEntity == null ? "" : specSupplier.apply(overrideConfigEntity);
+	}
+
+	public void setValue(OverrideConfigEntity overrideConfigEntity, String s) {
 	}
 
 }

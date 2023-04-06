@@ -1,10 +1,13 @@
 package org.weasis.manager.back.service;
 
 import java.util.Set;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
 
 public interface OverrideConfigService {
 
@@ -39,5 +42,22 @@ public interface OverrideConfigService {
 	Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntities();
 
 	Set<TargetEntity> retrieveDistinctGroupEntities();
+
+	/**
+	 * Retrieve override configs depending on filter and pageable
+	 * @param filter Filter to evaluate
+	 * @param pageable Pageable to evaluate
+	 * @return Override config entities found
+	 */
+	Page<OverrideConfigEntity> retrieveOverrideConfigsPageable(OverrideConfigFilter filter, Pageable pageable);
+
+	/**
+	 * Count override configs depending on filter
+	 * @param filter Filter to evaluate
+	 * @return Count of override configs entities found
+	 */
+	int countOverrideConfigs(OverrideConfigFilter filter);
+
+	boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity);
 
 }

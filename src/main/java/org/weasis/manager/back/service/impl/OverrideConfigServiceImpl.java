@@ -4,6 +4,9 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
@@ -13,7 +16,9 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
 import org.weasis.manager.back.repository.TargetRepository;
+import org.weasis.manager.back.repository.specification.OverrideConfigSpecification;
 import org.weasis.manager.back.service.OverrideConfigService;
+import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
 
 @Service
 public class OverrideConfigServiceImpl implements OverrideConfigService {
@@ -87,6 +92,48 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 					|| Objects.equals(t.getType(), TargetType.USER_GROUP)
 					|| Objects.equals(t.getType(), TargetType.DEFAULT))
 			.collect(Collectors.toSet());
+	}
+
+	@Override
+	public Page<OverrideConfigEntity> retrieveOverrideConfigsPageable(OverrideConfigFilter filter, Pageable pageable) {
+		Page<OverrideConfigEntity> overrideConfigsFound;
+		if (!filter.hasFilter()) {
+			// No filter
+			overrideConfigsFound = overrideConfigRepository.findAll(pageable);
+		}
+		else {
+			// Create the specification and query the override_config table
+			Specification<OverrideConfigEntity> overrideConfigSpecification = new OverrideConfigSpecification(filter);
+			overrideConfigsFound = overrideConfigRepository.findAll(overrideConfigSpecification, pageable);
+		}
+		return overrideConfigsFound;
+	}
+
+	@Override
+	public int countOverrideConfigs(OverrideConfigFilter filter) {
+		int countOverrideConfigs;
+
+		if (!filter.hasFilter()) {
+			// No filter
+			countOverrideConfigs = (int) overrideConfigRepository.count();
+		}
+		else {
+			// Create the specification and query the override config table
+			Specification<OverrideConfigEntity> transferStatusSpecification = new OverrideConfigSpecification(filter);
+			countOverrideConfigs = (int) overrideConfigRepository.count(transferStatusSpecification);
+		}
+		return countOverrideConfigs;
+	}
+
+	@Override
+	public boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity) {
+		if (overrideConfigEntity != null && overrideConfigEntity.getPackageVersion() != null
+				&& overrideConfigEntity.getLaunchConfig() != null && overrideConfigEntity.getTarget() != null) {
+			return overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(
+					overrideConfigEntity.getPackageVersion().getId(), overrideConfigEntity.getLaunchConfig().getId(),
+					overrideConfigEntity.getTarget().getId());
+		}
+		return false;
 	}
 
 }

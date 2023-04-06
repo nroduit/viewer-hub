@@ -83,4 +83,10 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 		return Objects.hash(id, versionNumber, qualifier, description);
 	}
 
+	@Override
+	public String toString() {
+		return "PackageVersionEntity{" + "id=" + id + ", versionNumber='" + versionNumber + '\'' + ", qualifier='"
+				+ qualifier + '\'' + ", description='" + description + '\'' + '}';
+	}
+
 }

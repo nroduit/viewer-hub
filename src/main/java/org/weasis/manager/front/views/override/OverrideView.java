@@ -1,12 +1,22 @@
 package org.weasis.manager.front.views.override;
 
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
+import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.icon.Icon;
+import com.vaadin.flow.component.icon.VaadinIcon;
+import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.router.Route;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
-import org.weasis.manager.front.views.override.component.PackageOverrideComponent;
-import org.weasis.manager.front.views.override.component.PackageSelectionComponent;
+import org.weasis.manager.front.views.override.component.AddGroupConfigDialog;
+import org.weasis.manager.front.views.override.component.OverrideConfigGridItemDetail;
+import org.weasis.manager.front.views.override.component.PackageOverrideGrid;
 
 /**
  * View managing override of package configuration
@@ -21,17 +31,21 @@ public class OverrideView extends AbstractView {
 	// Logic
 	private final transient OverrideLogic overrideLogic;
 
-	// Components
-	PackageSelectionComponent packageSelectionComponent;
+	// UI components
+	private Button refreshGridButton;
 
-	PackageOverrideComponent packageOverrideComponent;
+	private Button createNewGroupConfigButton;
 
-	// Layout
-	private VerticalLayout overrideLayout;
+	private PackageOverrideGrid packageOverrideGrid;
+
+	private final OverrideDataProvider<OverrideConfigEntity> overrideDataProvider;
 
 	@Autowired
-	public OverrideView(OverrideLogic overrideLogic) {
+	public OverrideView(final OverrideLogic overrideLogic,
+			final OverrideDataProvider<OverrideConfigEntity> overrideDataProvider) {
 		this.overrideLogic = overrideLogic;
+		this.overrideDataProvider = overrideDataProvider;
+
 		// Set the view in the service
 		this.overrideLogic.setOverrideView(this);
 
@@ -40,36 +54,102 @@ public class OverrideView extends AbstractView {
 
 		// Add components in the view
 		addComponentsView();
+
+		// Add events listeners
+		addEventListeners();
+
+	}
+
+	private void addEventListeners() {
+		packageOverrideGrid.getOverrideConfigGridItemDetail()
+			.getAllTextFieldsFromGridItemsDetails()
+			.stream()
+			.forEach(textField -> {
+				textField.addBlurListener(e -> {
+					if (textField.getParent().isPresent()
+							&& ((OverrideConfigGridItemDetail) textField.getParent().get()).getBinder() != null
+							&& ((OverrideConfigGridItemDetail) textField.getParent().get()).getBinder()
+								.getBean() != null) {
+						overrideLogic.updateOverrideConfig(
+								((OverrideConfigGridItemDetail) textField.getParent().get()).getBinder().getBean());
+					}
+					textField.setReadOnly(true);
+				});
+			});
 	}
 
 	/**
 	 * Build components
 	 */
 	private void buildComponents() {
-		packageSelectionComponent = new PackageSelectionComponent();
-		packageSelectionComponent.getPackageVersionComboBox().setItems(overrideLogic.retrievePackageVersions());
-		packageSelectionComponent.getLaunchConfigComboBox().setItems(overrideLogic.retrieveLaunchConfigs());
-		packageSelectionComponent.getTargetComboBox().setItems(overrideLogic.retrieveGroups());
+		// Paginated Grid + data provider
+		packageOverrideGrid = new PackageOverrideGrid(overrideDataProvider);
+		overrideDataProvider.setFilter(packageOverrideGrid.getOverrideConfigFilter());
+		packageOverrideGrid.setDataProvider(overrideDataProvider);
 
-		packageOverrideComponent = new PackageOverrideComponent();
+		// Refresh button
+		refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
+		refreshGridButton.addClickListener(buttonClickEvent -> overrideDataProvider.refreshAll());
+		refreshGridButton.setWidthFull();
+
+		// Create new group config
+		createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
+		createNewGroupConfigButton.addClickListener(buttonClickEvent -> addNewGroupConfigListener());
+		createNewGroupConfigButton.setWidthFull();
+	}
+
+	private void addNewGroupConfigListener() {
+		// Create and open dialog
+		AddGroupConfigDialog addGroupConfigDialog = new AddGroupConfigDialog();
+		addGroupConfigDialog.getPackageVersionComboBox().setItems(overrideLogic.retrievePackageVersions());
+		addGroupConfigDialog.getLaunchConfigComboBox().setItems(overrideLogic.retrieveLaunchConfigs());
+		addGroupConfigDialog.getGroupComboBox().setItems(overrideLogic.retrieveGroups());
+
+		addGroupConfigDialog.open();
+
+		// Listener on create button
+		addGroupConfigDialog.getCreateButton().addClickListener(buttonClickEvent -> {
+			// Validate inputs
+			BinderValidationStatus<OverrideConfigEntity> validate = addGroupConfigDialog.getBinder().validate();
+
+			if (validate.isOk()) {
+				// Retrieve target to create
+				OverrideConfigEntity overrideConfigToCreate = addGroupConfigDialog.getBinder().getBean();
+
+				// Create target
+				OverrideConfigEntity overrideConfigCreated = overrideLogic.doesOverrideConfigAlreadyExists(
+						overrideConfigToCreate) ? null : overrideLogic.updateOverrideConfig(overrideConfigToCreate);
+
+				if (overrideConfigCreated != null) {
+					// OverrideConfig has been created
+					displayMessage(
+							new Message(MessageLevel.INFO, MessageFormat.TEXT,
+									String.format("Override config %s has been created", overrideConfigCreated)),
+							MessageType.NOTIFICATION_MESSAGE);
+					packageOverrideGrid.getOverrideDataProvider().refreshAll();
+					addGroupConfigDialog.close();
+				}
+				else {
+					// Override config has not been created because already existing
+					displayMessage(
+							new Message(MessageLevel.WARN, MessageFormat.TEXT, String
+								.format("Override config %s already existing!", overrideConfigToCreate.toString())),
+							MessageType.NOTIFICATION_MESSAGE);
+				}
+			}
+		});
 	}
 
 	/**
 	 * Add components in the view
 	 */
 	private void addComponentsView() {
+		add(packageOverrideGrid);
+		HorizontalLayout buttonLayout = new HorizontalLayout(createNewGroupConfigButton, refreshGridButton);
+		buttonLayout.setWidthFull();
+		add(buttonLayout);
 		setSizeFull();
-
-		// Layout
-		overrideLayout = new VerticalLayout();
-		overrideLayout.setWidthFull();
-		overrideLayout.setSizeFull();
-
-		// Input
-		overrideLayout.add(packageSelectionComponent, packageOverrideComponent);
-
-		// Layout
-		add(overrideLayout);
+		setWidthFull();
 	}
 
 }

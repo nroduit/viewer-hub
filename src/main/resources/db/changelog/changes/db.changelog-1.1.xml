@@ -160,4 +160,27 @@
       referencedTableName="target" validate="true"/>
   </changeSet>
 
+  <changeSet author="weasis-manager" id="1.1-8">
+    <preConditions onFail="MARK_RAN">
+      <tableExists tableName="target"/>
+      <sqlCheck expectedResult="0">SELECT COUNT(*) FROM target WHERE name='DEFAULT' AND type='DEFAULT';</sqlCheck>
+    </preConditions>
+    <insert tableName="target">
+      <column name="id" valueComputed="nextval('hibernate_sequence')" />
+      <column name="name"  value="DEFAULT"/>
+      <column name="type"  value="DEFAULT"/>
+    </insert>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.1-9">
+    <preConditions onFail="MARK_RAN">
+      <tableExists tableName="launch_config"/>
+      <sqlCheck expectedResult="0">SELECT COUNT(*) FROM launch_config WHERE name='default';</sqlCheck>
+    </preConditions>
+    <insert tableName="launch_config">
+      <column name="id" valueComputed="nextval('hibernate_sequence')" />
+      <column name="name"  value="default"/>
+    </insert>
+  </changeSet>
+
 </databaseChangeLog>
