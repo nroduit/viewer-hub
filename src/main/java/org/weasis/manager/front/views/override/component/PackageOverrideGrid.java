@@ -75,7 +75,7 @@ public class PackageOverrideGrid extends PaginatedGrid<OverrideConfigEntity, Ove
 
 		// Pagination
 		// Sets the max number of items to be rendered on the grid for each page
-		setPageSize(33);
+		setPageSize(23);
 		// Sets how many pages should be visible on the pagination before and/or after the
 		// current
 		// selected page

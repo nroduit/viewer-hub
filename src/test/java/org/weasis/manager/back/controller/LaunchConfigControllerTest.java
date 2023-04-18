@@ -68,7 +68,7 @@ class LaunchConfigControllerTest {
 		// propertiesMap.add("cfg",
 		// "${svr}/overrideConfig/properties/${configCacheKey!}");
 		propertiesMap.add("cfg",
-				"${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&launchConfigId=${launchConfigId!}&groupId=${groupId!}");
+				"${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&amp;launchConfigId=${launchConfigId!}&amp;groupId=${groupId!}");
 		propertiesMap.add("cdb", "${svr}/weasis${ver!}");
 		propertiesMap.add("cdbExt", "${svr}/weasis-package/${packageVersion!}");
 		propertiesMap.add("host", "pc-13850");

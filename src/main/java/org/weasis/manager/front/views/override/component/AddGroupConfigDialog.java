@@ -37,7 +37,7 @@ public class AddGroupConfigDialog extends Dialog {
 	 */
 	public AddGroupConfigDialog() {
 
-		setWidth("25%");
+		setWidth("30%");
 		setHeight("15%");
 		setCloseOnEsc(false);
 		setCloseOnOutsideClick(false);
