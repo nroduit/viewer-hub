@@ -27,4 +27,7 @@ public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEn
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
 			Long targetId);
 
+	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetName(Long packageVersionId,
+			Long launchConfigId, String targetName);
+
 }

@@ -64,7 +64,10 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	 */
 	private void setSortOrders() {
 		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
-		builder.thenDesc("packageVersion");
+		builder.thenDesc("packageVersionVersionNumber")
+			.thenAsc("packageVersionQualifier")
+			.thenAsc("launchConfigName")
+			.thenAsc("targetName");
 		defaultSortOrders = builder.build();
 	}
 

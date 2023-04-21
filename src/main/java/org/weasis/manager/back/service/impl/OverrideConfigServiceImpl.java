@@ -57,6 +57,12 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	}
 
 	@Override
+	public OverrideConfigEntity retrieveDefaultGroupProperties(Long packageVersionId, Long launchConfigId) {
+		return overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetName(packageVersionId,
+				launchConfigId, TargetType.DEFAULT.getCode());
+	}
+
+	@Override
 	public boolean existOverrideConfigWithVersionConfigTarget(PackageVersionEntity packageVersion,
 			LaunchConfigEntity launchConfig, TargetEntity target) {
 		return overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersion.getId(),

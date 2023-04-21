@@ -11,6 +11,9 @@ package org.weasis.manager.front.views.override.component;
 
 import org.apache.commons.lang3.StringUtils;
 
+/**
+ * Filter for Override config
+ */
 public class OverrideConfigFilter {
 
 	private String packageVersion;

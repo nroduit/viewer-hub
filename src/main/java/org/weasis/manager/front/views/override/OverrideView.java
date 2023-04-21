@@ -60,22 +60,36 @@ public class OverrideView extends AbstractView {
 
 	}
 
+	/**
+	 * Event listeners:</br>
+	 * - textfields displayed in the different tabs of the grid items details: when focus
+	 * is not anymore on the texfield, update the value of the textfield in database
+	 */
 	private void addEventListeners() {
 		packageOverrideGrid.getOverrideConfigGridItemDetail()
 			.getAllTextFieldsFromGridItemsDetails()
-			.stream()
-			.forEach(textField -> {
-				textField.addBlurListener(e -> {
-					if (textField.getParent().isPresent()
-							&& ((OverrideConfigGridItemDetail) textField.getParent().get()).getBinder() != null
-							&& ((OverrideConfigGridItemDetail) textField.getParent().get()).getBinder()
-								.getBean() != null) {
-						overrideLogic.updateOverrideConfig(
-								((OverrideConfigGridItemDetail) textField.getParent().get()).getBinder().getBean());
-					}
-					textField.setReadOnly(true);
-				});
-			});
+			.forEach(textField -> textField.addBlurListener(e -> {
+				OverrideConfigGridItemDetail overrideConfigGridItemDetail = null;
+
+			// @formatter:off
+				if(textField.getParent().isPresent()
+						&& textField.getParent().get().getParent().isPresent()
+						&& textField.getParent().get().getParent().get().getParent().isPresent()){
+					// Rretrive the item detail corresponding to the textfield
+					overrideConfigGridItemDetail = (OverrideConfigGridItemDetail) textField.getParent().get()
+							.getParent().get().getParent().get();
+				}
+				// @formatter:on
+
+				if (overrideConfigGridItemDetail != null && overrideConfigGridItemDetail.getBinder() != null
+						&& overrideConfigGridItemDetail.getBinder().getBean() != null) {
+					// Update in DB the override config
+					overrideLogic.updateOverrideConfig(overrideConfigGridItemDetail.getBinder().getBean());
+				}
+
+				// Set back the textfield in read only
+				textField.setReadOnly(true);
+			}));
 	}
 
 	/**
@@ -98,6 +112,9 @@ public class OverrideView extends AbstractView {
 		createNewGroupConfigButton.setWidthFull();
 	}
 
+	/**
+	 * Create and display a dialog to add a new group config
+	 */
 	private void addNewGroupConfigListener() {
 		// Create and open dialog
 		AddGroupConfigDialog addGroupConfigDialog = new AddGroupConfigDialog();
@@ -115,6 +132,10 @@ public class OverrideView extends AbstractView {
 			if (validate.isOk()) {
 				// Retrieve target to create
 				OverrideConfigEntity overrideConfigToCreate = addGroupConfigDialog.getBinder().getBean();
+
+				// Retrieve the values of the launch config from the default group and
+				// copy them in the entity to create
+				overrideLogic.copyAllValuesFromDefaultGroupExceptId(overrideConfigToCreate);
 
 				// Create target
 				OverrideConfigEntity overrideConfigCreated = overrideLogic.doesOverrideConfigAlreadyExists(

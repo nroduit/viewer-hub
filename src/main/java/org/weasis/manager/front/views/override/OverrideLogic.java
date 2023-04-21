@@ -50,13 +50,6 @@ public class OverrideLogic {
 		return overrideConfigService.retrieveDistinctGroupEntities();
 	}
 
-// TODO: to remove ?
-	public OverrideConfigEntity retrieveSelectedOverrideConfigEntity(PackageVersionEntity packageVersionEntity,
-			LaunchConfigEntity launchConfigEntity, TargetEntity group) {
-		return packageVersionEntity != null && launchConfigEntity != null && group != null ? overrideConfigService
-			.retrieveProperties(packageVersionEntity.getId(), launchConfigEntity.getId(), group.getId()) : null;
-	}
-
 	/**
 	 * Retrieve Override Configs
 	 * @param filter Filter to apply
@@ -76,12 +69,36 @@ public class OverrideLogic {
 		return overrideConfigService.countOverrideConfigs(filter);
 	}
 
+	/**
+	 * Update an OverrideConfigEntity in DB
+	 * @param overrideConfigEntity OverrideConfigEntity
+	 * @return updated OverrideConfigEntity
+	 */
 	public OverrideConfigEntity updateOverrideConfig(OverrideConfigEntity overrideConfigEntity) {
 		return overrideConfigService.update(overrideConfigEntity);
 	}
 
+	/**
+	 * Check if an OverrideConfigEntity already exists
+	 * @param overrideConfigEntity OverrideConfigEntity
+	 * @return true if the OverrideConfigEntity already exists
+	 */
 	public boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity) {
 		return overrideConfigService.doesOverrideConfigAlreadyExists(overrideConfigEntity);
+	}
+
+	/**
+	 * For the package version/launch config of the entity in parameter, retrieve the
+	 * values from default group and set them in the entity in parameter
+	 * @param overrideConfig Override config to modify
+	 */
+	public void copyAllValuesFromDefaultGroupExceptId(OverrideConfigEntity overrideConfig) {
+		if (overrideConfig != null && overrideConfig.getPackageVersion() != null
+				&& overrideConfig.getPackageVersion().getId() != null && overrideConfig.getLaunchConfig() != null
+				&& overrideConfig.getLaunchConfig().getId() != null) {
+			overrideConfig.replaceNullPropertiesByDefault(overrideConfigService.retrieveDefaultGroupProperties(
+					overrideConfig.getPackageVersion().getId(), overrideConfig.getLaunchConfig().getId()));
+		}
 	}
 
 }

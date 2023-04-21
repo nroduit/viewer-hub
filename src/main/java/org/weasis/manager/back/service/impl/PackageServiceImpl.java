@@ -295,7 +295,7 @@ public class PackageServiceImpl implements PackageService {
 			.readValue(file.toFile());
 
 		// For null values, copy values from default override config
-		overrideConfigEntity.copyDefaultProperties(defaultOverrideConfig);
+		overrideConfigEntity.replaceNullPropertiesByDefault(defaultOverrideConfig);
 
 		// Create key for new entity to save
 		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();

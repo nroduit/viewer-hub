@@ -724,7 +724,7 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	 * Copy default properties
 	 * @param defaultOverrideConfig
 	 */
-	public void copyDefaultProperties(OverrideConfigEntity defaultOverrideConfig) {
+	public void replaceNullPropertiesByDefault(OverrideConfigEntity defaultOverrideConfig) {
 		if (defaultOverrideConfig != null) {
 			frameworkSystemPackagesExtraBasic = frameworkSystemPackagesExtraBasic == null
 					? defaultOverrideConfig.getFrameworkSystemPackagesExtraBasic() : frameworkSystemPackagesExtraBasic;

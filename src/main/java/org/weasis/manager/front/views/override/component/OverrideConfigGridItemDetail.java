@@ -10,8 +10,10 @@
 package org.weasis.manager.front.views.override.component;
 
 import com.vaadin.flow.component.formlayout.FormLayout;
+import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
@@ -20,8 +22,14 @@ import org.weasis.manager.front.components.UIUtil;
 
 public class OverrideConfigGridItemDetail extends FormLayout {
 
+	@Serial
+	private static final long serialVersionUID = 735929040539022724L;
+
 	// ============== Binder ==================
 	private Binder<OverrideConfigEntity> binder;
+
+	// ============== Tabs ==================
+	private TabSheet tabSheet;
 
 	// ============== Textfields ==================
 
@@ -137,18 +145,21 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	// JPEG
 	private TextField jpegLossyRgbManufacturerList;
 
-	// private OverrideConfigEntity overrideConfigEntity;
-
 	/**
 	 * Constructor
 	 */
 	public OverrideConfigGridItemDetail() {
 		binder = new Binder<>(OverrideConfigEntity.class);
 		allTextFieldsFromGridItemsDetails = new ArrayList<>();
+		tabSheet = new TabSheet();
+		add(tabSheet);
 		initTextFields();
 		binder.bindInstanceFields(this);
 	}
 
+	/**
+	 * Build TextFields
+	 */
 	private void initTextFields() {
 		// Weasis
 		initTextFieldsWeasis();
@@ -161,9 +172,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		// Jpeg
 		initTextFieldsJpeg();
 
-		initTextFieldsSize();
+		// Event on textfields
+		allTextFieldsFromGridItemsDetails.forEach(field -> {
+			// Set read only by default
+			field.setReadOnly(true);
+			// Handle event double click on textfields: set them editable
+			field.getElement().addEventListener("dblclick", event -> field.setReadOnly(false));
+		});
 	}
 
+	/**
+	 * Build Jpeg textfields
+	 */
 	private void initTextFieldsJpeg() {
 		jpegLossyRgbManufacturerList = new TextField(WeasisPropertyType.JPEG_LOSSY_RGB_MANUFACTURER_LIST.getCode());
 		allTextFieldsFromGridItemsDetails.add(jpegLossyRgbManufacturerList);
@@ -171,6 +191,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				WeasisPropertyType.JPEG_LOSSY_RGB_MANUFACTURER_LIST.getDescription());
 	}
 
+	/**
+	 * Build Framework Textfields
+	 */
 	private void initTextFieldsFramework() {
 		frameworkSystemPackagesExtraBasic = new TextField(
 				WeasisPropertyType.FRAMEWORK_SYSTEM_PACKAGES_EXTRA_BASIC.getCode());
@@ -179,12 +202,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				WeasisPropertyType.FRAMEWORK_SYSTEM_PACKAGES_EXTRA_BASIC.getDescription());
 	}
 
+	/**
+	 * Build Felix Textfields
+	 */
 	private void initTextFieldsFelix() {
 		initTextFieldsFelixCreateTextFields();
 		initTextFieldsFelixAddInListOfAllTextfields();
 		initTextFieldsFelixAddToolTips();
 	}
 
+	/**
+	 * Add tool tips for Felix textfields
+	 */
 	private void initTextFieldsFelixAddToolTips() {
 		UIUtil.setTooltip(felixStartlevelBundle, WeasisPropertyType.FELIX_START_LEVEL_BUNDLE.getDescription());
 		UIUtil.setTooltip(felixNativeProcessorAliasArmLe,
@@ -212,6 +241,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		UIUtil.setTooltip(felixAutoInstall86, WeasisPropertyType.FELIX_AUTO_INSTALL_86.getDescription());
 	}
 
+	/**
+	 * Add felix textfields in the list of all textfields
+	 */
 	private void initTextFieldsFelixAddInListOfAllTextfields() {
 		allTextFieldsFromGridItemsDetails.add(felixStartlevelBundle);
 		allTextFieldsFromGridItemsDetails.add(felixNativeProcessorAliasArmLe);
@@ -238,6 +270,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(felixAutoInstall86);
 	}
 
+	/**
+	 * Create Felix textfields
+	 */
 	private void initTextFieldsFelixCreateTextFields() {
 		felixStartlevelBundle = new TextField(WeasisPropertyType.FELIX_START_LEVEL_BUNDLE.getCode());
 		felixNativeProcessorAliasArmLe = new TextField(
@@ -265,12 +300,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		felixAutoInstall86 = new TextField(WeasisPropertyType.FELIX_AUTO_INSTALL_86.getCode());
 	}
 
+	/**
+	 * Build Org Textfields
+	 */
 	private void initTextFieldsOrg() {
 		initTextFieldsOrgCreateTextFields();
 		initTextFieldsOrgAddInListOfAllTextfields();
 		initTextFieldsOrgAddToolTips();
 	}
 
+	/**
+	 * Add tool tips for Org textfields
+	 */
 	private void initTextFieldsOrgAddToolTips() {
 		UIUtil.setTooltip(orgOsgiFrameworkSystemPackagesExtra,
 				WeasisPropertyType.ORG_OSGI_FRAMEWORK_SYSTEM_PACKAGE_EXTRA.getDescription());
@@ -284,6 +325,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 
 	}
 
+	/**
+	 * Add org textfields in the list of all textfields
+	 */
 	private void initTextFieldsOrgAddInListOfAllTextfields() {
 		allTextFieldsFromGridItemsDetails.add(orgOsgiFrameworkSystemPackagesExtra);
 		allTextFieldsFromGridItemsDetails.add(orgOsgiFrameworkStorage);
@@ -292,6 +336,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(orgApacheSlingCommonsLogLevel);
 	}
 
+	/**
+	 * Create Org textfields
+	 */
 	private void initTextFieldsOrgCreateTextFields() {
 		orgOsgiFrameworkSystemPackagesExtra = new TextField(
 				WeasisPropertyType.ORG_OSGI_FRAMEWORK_SYSTEM_PACKAGE_EXTRA.getCode());
@@ -302,22 +349,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		orgApacheSlingCommonsLogLevel = new TextField(WeasisPropertyType.ORG_APACHE_SLING_COMMONS_LOG_LEVEL.getCode());
 	}
 
-	private void initTextFieldsSize() {
-		// TODO: currently margin not working between textfields
-		// allTextFieldsFromGridItemsDetails.forEach(t -> t.setMaxWidth("20%"));
-		// allTextFieldsFromGridItemsDetails.forEach(t -> t.setMinWidth("20%"));
-		// allTextFieldsFromGridItemsDetails.forEach(t -> t.getStyle().set("margin-left",
-		// "20px"));
-		// allTextFieldsFromGridItemsDetails.forEach(t -> t.getStyle().set("margin-right",
-		// "20px"));
-	}
-
+	/**
+	 * Build Weasis Textfields
+	 */
 	private void initTextFieldsWeasis() {
 		initTextFieldsWeasisCreateTextFields();
 		initTextFieldsWeasisAddInListOfAllTextfields();
 		initTextFieldsWeasisAddToolTips();
 	}
 
+	/**
+	 * Create Weasis textfields
+	 */
 	private void initTextFieldsWeasisCreateTextFields() {
 		weasisName = new TextField(WeasisPropertyType.WEASIS_NAME.getCode());
 		weasisVersion = new TextField(WeasisPropertyType.WEASIS_VERSION.getCode());
@@ -345,6 +388,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				WeasisPropertyType.WEASIS_DICOM_VIEWER_2D_ALL_ROTATION_TOOLBAR_VISIBLE.getCode());
 	}
 
+	/**
+	 * Add weasis textfields in the list of all textfields
+	 */
 	private void initTextFieldsWeasisAddInListOfAllTextfields() {
 		allTextFieldsFromGridItemsDetails.add(weasisName);
 		allTextFieldsFromGridItemsDetails.add(weasisVersion);
@@ -370,6 +416,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(weasisDicomViewer2dAllRotationToolbarVisible);
 	}
 
+	/**
+	 * Add tool tips for Weasis textfields
+	 */
 	private void initTextFieldsWeasisAddToolTips() {
 		UIUtil.setTooltip(weasisName, WeasisPropertyType.WEASIS_NAME.getDescription());
 		UIUtil.setTooltip(weasisVersion, WeasisPropertyType.WEASIS_VERSION.getDescription());
@@ -401,15 +450,94 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	}
 
 	/**
-	 * Add texfields in component
-	 * @param textFields Textfields to add
+	 * Determine texfields to display
 	 */
-	private void addTextFields(List<TextField> textFields) {
-		textFields.forEach(field -> {
-			field.setReadOnly(true);
-			field.getElement().addEventListener("dblclick", event -> field.setReadOnly(false));
-			add(field);
-		});
+	private void determineTextFieldsDisplay() {
+		// Handle tabSheet
+		setResponsiveSteps(new ResponsiveStep("0", 1));
+		remove(tabSheet);
+		tabSheet = new TabSheet();
+		tabSheet.setWidthFull();
+
+		// Add layouts in tabsheet and add tabsheet in current formLayout
+		tabSheet.add("Weasis", buildWeasisFormLayout());
+		tabSheet.add("Org", buildOrgFormLayout());
+		tabSheet.add("Felix", buildFelixFormLayout());
+		tabSheet.add("Framework", buildFrameworkFormLayout());
+		tabSheet.add("Jpeg", buildJpegFormLayout());
+		// tabSheet.addThemeVariants(TabSheetVariant.LUMO_TABS_CENTERED);
+		add(tabSheet);
+	}
+
+	/**
+	 * Build Jpeg layout
+	 * @return FormLayout built
+	 */
+	private FormLayout buildJpegFormLayout() {
+		FormLayout jpegFormLayout = new FormLayout();
+		jpegFormLayout.add(jpegLossyRgbManufacturerList);
+		jpegFormLayout.setResponsiveSteps(new ResponsiveStep("0", 2));
+		jpegFormLayout.setWidthFull();
+		return jpegFormLayout;
+	}
+
+	/**
+	 * Build Framework layout
+	 * @return FormLayout built
+	 */
+	private FormLayout buildFrameworkFormLayout() {
+		FormLayout frameworkFormLayout = new FormLayout();
+		frameworkFormLayout.add(frameworkSystemPackagesExtraBasic);
+		frameworkFormLayout.setResponsiveSteps(new ResponsiveStep("0", 2));
+		frameworkFormLayout.setWidthFull();
+		return frameworkFormLayout;
+	}
+
+	/**
+	 * Build Felix layout
+	 * @return FormLayout built
+	 */
+	private FormLayout buildFelixFormLayout() {
+		FormLayout felixFormLayout = new FormLayout();
+		felixFormLayout.add(felixStartlevelBundle, felixNativeProcessorAliasArmLe, felixLogLevel, felixCacheRootDir,
+				felixAutoStart1, felixAutoStart2, felixAutoStart3, felixAutoStart5, felixAutoStart7, felixAutoStart10,
+				felixAutoStart12, felixAutoStart15, felixAutoStart30, felixAutoStart35, felixAutoStart40,
+				felixAutoStart60, felixAutoStart70, felixAutoStart75, felixAutoStart85, felixAutoStart100,
+				felixAutoStart110, felixAutoInstall23, felixAutoInstall86);
+		felixFormLayout.setResponsiveSteps(new ResponsiveStep("0", 2));
+		felixFormLayout.setWidthFull();
+		return felixFormLayout;
+	}
+
+	/**
+	 * Build Org layout
+	 * @return FormLayout built
+	 */
+	private FormLayout buildOrgFormLayout() {
+		FormLayout orgFormLayout = new FormLayout();
+		orgFormLayout.add(orgOsgiFrameworkSystemPackagesExtra, orgOsgiFrameworkStorage, orgOsgiFrameworkStorageClean,
+				orgOsgiFrameworkStartLevelBeginning, orgApacheSlingCommonsLogLevel);
+		orgFormLayout.setResponsiveSteps(new ResponsiveStep("0", 3));
+		orgFormLayout.setWidthFull();
+		return orgFormLayout;
+	}
+
+	/**
+	 * Build Weasis layout
+	 * @return FormLayout built
+	 */
+	private FormLayout buildWeasisFormLayout() {
+		FormLayout weasisFormLayout = new FormLayout();
+		weasisFormLayout.add(weasisName, weasisVersion, weasisProfile, weasisAet, weasisReleaseNotes, weasisCopyrights,
+				weasisUpdateRelease, weasisMainUi, weasisResourcesUrl, weasisHelpOnline, weasisHelpShortcuts,
+				weasisLookMacosx, weasisLook, weasisContextmenuLutShape, weasisContextmenuLut, weasisContextmenuFilter,
+				weasisMinNativeVersion, weasisCleanPreviousVersion, weasisPortableDicomDirectory,
+				weasisAllCinetoolbarVisible, weasisAllKeyobjecttoolbarVisible,
+				weasisDicomViewer2dAllRotationToolbarVisible);
+		weasisFormLayout.setResponsiveSteps(new ResponsiveStep("0", 4));
+		weasisFormLayout.setWidthFull();
+		return weasisFormLayout;
+
 	}
 
 	/**
@@ -417,29 +545,7 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	 * @param overrideConfigEntity values to evaluate
 	 */
 	public void buildDetailsToDisplay(OverrideConfigEntity overrideConfigEntity) {
-		determineTextFieldsToDisplay(overrideConfigEntity);
-		setValues(overrideConfigEntity);
-	}
-
-	/**
-	 * Determine texfields to display
-	 * @param overrideConfigEntity Values to evaluate
-	 */
-	private void determineTextFieldsToDisplay(OverrideConfigEntity overrideConfigEntity) {
-		addTextFields(allTextFieldsFromGridItemsDetails);
-	}
-
-	/**
-	 * Populate values in textfields
-	 * @param overrideConfigEntity values to populate
-	 */
-	private void setValues(OverrideConfigEntity overrideConfigEntity) {
-		binder.setBean(null);
-		// Weasis Name
-		weasisName.setValue(checkStringNullValue(overrideConfigEntity.getWeasisName())); // TODO: to remove? because bind this
-		weasisVersion.setValue(checkStringNullValue(overrideConfigEntity.getWeasisVersion())); // TODO: to remove? because bind this
-
-
+		determineTextFieldsDisplay();
 		binder.setBean(overrideConfigEntity);
 	}
 
@@ -492,6 +598,5 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	public void setBinder(Binder<OverrideConfigEntity> binder) {
 		this.binder = binder;
 	}
-
 
 }

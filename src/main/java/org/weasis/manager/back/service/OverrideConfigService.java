@@ -25,6 +25,14 @@ public interface OverrideConfigService {
 	OverrideConfigEntity retrieveProperties(Long packageVersionId, Long launchConfigId, Long groupId);
 
 	/**
+	 * Retrieve the configuration properties for default group
+	 * @param packageVersionId Package version id
+	 * @param launchConfigId Launch config id
+	 * @return the configuration found
+	 */
+	OverrideConfigEntity retrieveDefaultGroupProperties(Long packageVersionId, Long launchConfigId);
+
+	/**
 	 * Check that the package version (ex: xx.xx.xx-QUALIFIER)/ config (ex:3d) / target
 	 * exists in the OverrideConfig repository
 	 * @param packageVersion Package version to evaluate
