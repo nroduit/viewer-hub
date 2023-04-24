@@ -143,9 +143,6 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@Column(name = "weasis_all_keyobjecttoolbar_visible")
 	private String weasisAllKeyobjecttoolbarVisible;
 
-	// @Embedded
-	// private Weasis weasis;
-
 	@JsonProperty("org.osgi.framework.system.packages.extra")
 	@Column(name = "org_osgi_framework_system_packages_extra")
 	private String orgOsgiFrameworkSystemPackagesExtra;
@@ -165,9 +162,6 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@JsonProperty("org.apache.sling.commons.log.level")
 	@Column(name = "org_apache_sling_commons_log_level")
 	private String orgApacheSlingCommonsLogLevel;
-
-	// @Embedded
-	// private Org org;
 
 	@JsonProperty("felix.startlevel.bundle")
 	@Column(name = "felix_startlevel_bundle")
@@ -260,17 +254,6 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@JsonProperty("felix.auto.start.110")
 	@Column(name = "felix_auto_start_110")
 	private String felixAutoStart110;
-
-	// @Embedded
-	// private Felix felix;
-
-	// public Weasis getWeasis() {
-	// return weasis;
-	// }
-	//
-	// public void setWeasis(Weasis weasis) {
-	// this.weasis = weasis;
-	// }
 
 	public OverrideConfigEntityPK getOverrideConfigEntityPK() {
 		return overrideConfigEntityPK;
@@ -829,21 +812,5 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 		return "OverrideConfigEntity{" + "packageVersion=" + packageVersion + ", launchConfig=" + launchConfig
 				+ ", target=" + target + '}';
 	}
-
-	// public Org getOrg() {
-	// return org;
-	// }
-	//
-	// public void setOrg(Org org) {
-	// this.org = org;
-	// }
-
-	// public Felix getFelix() {
-	// return felix;
-	// }
-	//
-	// public void setFelix(Felix felix) {
-	// this.felix = felix;
-	// }
 
 }

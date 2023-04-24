@@ -18,7 +18,6 @@ import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurati
 		WeasisPackageDefaultConfigurationProperties.class, SearchCriteriaConfigurationProperties.class })
 @EnableCaching
 @EnableScheduling
-// @EnableJpaAuditing
 public class WeasisManagerApplication {
 
 	public static void main(String[] args) {

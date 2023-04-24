@@ -24,9 +24,23 @@ public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEn
 	boolean existsByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
 			Long targetId);
 
+	/**
+	 * Find by Package Version Id, Launch ConfigId And Target Id
+	 * @param packageVersionId Package version Id
+	 * @param launchConfigId Launch Config Id
+	 * @param targetId Target Id
+	 * @return OverrideConfigEntity found
+	 */
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
 			Long targetId);
 
+	/**
+	 * Find by Package Version Id, Launch ConfigId And Target name
+	 * @param packageVersionId Package version Id
+	 * @param launchConfigId Launch Config Id
+	 * @param targetName Target Name
+	 * @return OverrideConfigEntity found
+	 */
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetName(Long packageVersionId,
 			Long launchConfigId, String targetName);
 

@@ -543,11 +543,7 @@ public class PackageServiceImpl implements PackageService {
 
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
-				cacheService.putPackageVersion(key, retrievePackageVersionEntity(
-						value) /*
-								 * packageVersionRepository.
-								 * findByVersionNumberAndQualifier(version, qualifier)
-								 */);
+				cacheService.putPackageVersion(key, retrievePackageVersionEntity(value));
 			}
 		});
 	}

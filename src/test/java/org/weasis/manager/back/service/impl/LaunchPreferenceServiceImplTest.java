@@ -46,7 +46,6 @@ import org.weasis.manager.back.repository.LaunchPreferredRepository;
 import org.weasis.manager.back.repository.LaunchRepository;
 import org.weasis.manager.back.repository.LaunchRepositoryTest;
 import org.weasis.manager.back.repository.TargetRepository;
-import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.OverrideConfigService;
@@ -68,8 +67,6 @@ class LaunchPreferenceServiceImplTest {
 	private final GroupService groupServiceMock = Mockito.mock(GroupService.class);
 
 	private final PackageService packageServiceMock = Mockito.mock(PackageService.class);
-
-	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
 
 	private final OverrideConfigService overrideConfigServiceMock = Mockito.mock(OverrideConfigService.class);
 
@@ -149,7 +146,7 @@ class LaunchPreferenceServiceImplTest {
 		// Build the mocked launch preference service
 		launchPreferenceService = new LaunchPreferenceServiceImpl(launchRepositoryMock, launchConfigRepositoryMock,
 				launchPreferedRepositoryMock, targetRepositoryMock, groupServiceMock, packageServiceMock,
-				cacheServiceMock, overrideConfigServiceMock);
+				overrideConfigServiceMock);
 	}
 
 	/**

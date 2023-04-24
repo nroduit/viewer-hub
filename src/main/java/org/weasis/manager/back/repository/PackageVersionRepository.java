@@ -10,6 +10,12 @@ import org.weasis.manager.back.entity.PackageVersionEntity;
 @Repository
 public interface PackageVersionRepository extends JpaRepository<PackageVersionEntity, Long> {
 
+	/**
+	 * Find by version number and qualifier
+	 * @param version Version
+	 * @param qualifier Qualifier
+	 * @return PackageVersionEntity found
+	 */
 	PackageVersionEntity findByVersionNumberAndQualifier(String version, String qualifier);
 
 }

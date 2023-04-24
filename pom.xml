@@ -166,13 +166,6 @@
       </exclusions>
     </dependency>
 
-    <!-- Vaadin - IronIcon -->
-<!--    <dependency>-->
-<!--      <groupId>com.flowingcode.addons</groupId>-->
-<!--      <artifactId>iron-icons</artifactId>-->
-<!--      <version>2.0.0</version>-->
-<!--    </dependency>-->
-
     <!-- Vaadin - Grid pagination -->
     <dependency>
       <groupId>org.vaadin.klaudeta</groupId>

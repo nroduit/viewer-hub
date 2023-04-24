@@ -11,8 +11,18 @@ import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
 
 public interface OverrideConfigService {
 
+	/**
+	 * Create an OverrideConfigEntity
+	 * @param overrideConfig OverrideConfigEntity to save
+	 * @return OverrideConfigEntity saved
+	 */
 	OverrideConfigEntity create(OverrideConfigEntity overrideConfig);
 
+	/**
+	 * Update an OverrideConfigEntity
+	 * @param overrideConfig OverrideConfigEntity to update
+	 * @return OverrideConfigEntity updated
+	 */
 	OverrideConfigEntity update(OverrideConfigEntity overrideConfig);
 
 	/**
@@ -43,12 +53,28 @@ public interface OverrideConfigService {
 	boolean existOverrideConfigWithVersionConfigTarget(PackageVersionEntity packageVersion,
 			LaunchConfigEntity launchConfig, TargetEntity target);
 
+	/**
+	 * Save all OverrideConfigEntities in parameter
+	 * @param overrideConfigEntities OverrideConfigEntities to save
+	 */
 	void saveAll(Set<OverrideConfigEntity> overrideConfigEntities);
 
+	/**
+	 * Retrieve distinct Package version entities
+	 * @return Set of PackageVersionEntity found
+	 */
 	Set<PackageVersionEntity> retrieveDistinctPackageVersionEntities();
 
+	/**
+	 * Retrieve distinct LaunchConfigEntity
+	 * @return Set of LaunchConfigEntity found
+	 */
 	Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntities();
 
+	/**
+	 * Retrieve distinct Group entities
+	 * @return Set of TargetEntity found
+	 */
 	Set<TargetEntity> retrieveDistinctGroupEntities();
 
 	/**
@@ -66,6 +92,11 @@ public interface OverrideConfigService {
 	 */
 	int countOverrideConfigs(OverrideConfigFilter filter);
 
+	/**
+	 * Check if the overrideConfigEntity in parameter already exists in DB
+	 * @param overrideConfigEntity overrideConfigEntity to evaluate
+	 * @return true if already existing
+	 */
 	boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity);
 
 }

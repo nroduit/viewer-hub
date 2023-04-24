@@ -210,16 +210,6 @@ public abstract class SearchCriteria {
 		}
 	}
 
-	// private Optional<String> gzip;
-	//
-	// public Optional<String> getGzip() {
-	// return gzip;
-	// }
-	//
-	// public void setGzip(Optional<String> gzip) {
-	// this.gzip = gzip;
-	// }
-
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {

@@ -29,19 +29,13 @@ class CacheServiceImplTest {
 	private final RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplateMock = Mockito
 		.mock(RedisTemplate.class);
 
-	// private final RedisTemplate<String, FelixWeasisConfigProperties>
-	// felixWeasisConfigPropertiesRedisTemplateMock = Mockito.mock(RedisTemplate.class);
-
 	// Service
 	private CacheService cacheService;
 
 	@BeforeEach
 	public void setUp() {
 		cacheService = new CacheServiceImpl(redisCacheManagerMock, manifestRedisTemplateMock,
-				packageVersionRedisTemplateMock/*
-												 * ,
-												 * felixWeasisConfigPropertiesRedisTemplateMock
-												 */);
+				packageVersionRedisTemplateMock);
 	}
 
 	@Test
