@@ -27,7 +27,7 @@
 		</#if>
 
 		<#if !(cfg?has_content) || assignFromTemplate??  >
-			<#assign cfg = r'${cdb}/conf/config.properties'>
+			<#assign cfg = r'${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&launchConfigId=${launchConfigId!}&groupId=${groupId!}'>
 		</#if>
 
 		<#if !(cdbExt?has_content) || assignFromTemplate??  >
@@ -47,7 +47,6 @@
 			<!-- ${r'${cdb}'} = weasis.codebase.url = '${cdb!}' -->
 			<!-- ${r'${cfg}'} = felix.config.properties = '${cfg!}'  -->
 			<!-- ${r'${cdb-ext}'} = ${r'${cdbExt}'} = weasis.codebase.ext.url = '${cdbExt!}' -->
-			<!-- ${r'${cfg-ext}'} = ${r'${cfgExt}'} = felix.extended.config.properties = '${cfgExt!}' -->
 			<!-- ######################################################################## -->
 			</#if>
 		</#macro>
@@ -67,13 +66,11 @@
 		<#assign "weasis.codebase.url" = cdb!>
 		<#assign "weasis.codebase.ext.url" = cdbExt!>
 		<#assign "felix.config.properties" = cfg!>
-		<#assign "felix.extended.config.properties" = cfgExt!>
 
 		<#--note following interpret shouldn't be required -->
 		<property name="weasis.codebase.url" value= "<@weasis\.codebase\.url?interpret/>" />
 		<property name="felix.config.properties" value="<@felix\.config\.properties?interpret/>" />
 		<property name="weasis.codebase.ext.url" value="<@weasis\.codebase\.ext\.url?interpret/>" />
-		<property name="felix.extended.config.properties" value="<@felix\.extended\.config\.properties?interpret/>" />
 
 		<!--  -->
 

@@ -39,4 +39,7 @@ public class EndPoint {
 
 	public static final String IHE_INVOKE_IMAGE_DISPLAY_PATH = "/IHEInvokeImageDisplay";
 
+	// Override package configuration
+	public static final String OVERRIDE_CONFIG_PATH = "/overrideConfig";
+
 }

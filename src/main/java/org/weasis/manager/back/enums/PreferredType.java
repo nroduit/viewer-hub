@@ -36,7 +36,9 @@ public enum PreferredType {
 	public static PreferredType fromCode(final String code) {
 		if (code != null) {
 			return Arrays.stream(PreferredType.values())
-					.filter(targetType -> code.trim().equalsIgnoreCase(targetType.getCode())).findFirst().orElse(null);
+				.filter(targetType -> code.trim().equalsIgnoreCase(targetType.getCode()))
+				.findFirst()
+				.orElse(null);
 		}
 		return null;
 	}

@@ -232,7 +232,7 @@ class LaunchPreferredRepositoryTest {
 
 		// Retrieve entity
 		List<LaunchPreferredEntity> entities = repository
-				.findByNameIn(Arrays.asList(launchPreferedEntityFirst.getName(), launchPreferedEntitySecond.getName()));
+			.findByNameIn(Arrays.asList(launchPreferedEntityFirst.getName(), launchPreferedEntitySecond.getName()));
 
 		// Test result
 		assertEquals(2, entities.size());

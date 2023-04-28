@@ -169,7 +169,7 @@ public class ArcQuery implements Serializable {
 	 */
 	public boolean containsPatient(String patientId) {
 		return patients.stream()
-				.anyMatch(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId));
+			.anyMatch(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId));
 	}
 
 	/**
@@ -178,8 +178,10 @@ public class ArcQuery implements Serializable {
 	 * @return Patient found
 	 */
 	public Patient retrievePatientFromPatientId(String patientId) {
-		return patients.stream().filter(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId))
-				.findFirst().orElse(null);
+		return patients.stream()
+			.filter(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId))
+			.findFirst()
+			.orElse(null);
 	}
 
 	@Override

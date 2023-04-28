@@ -121,7 +121,7 @@ public class TargetController {
 				// case one of the target is already saved in database
 				throw new ParameterException(
 						"Targets not created: name of the target is empty or is already saved in database => %s"
-								.formatted(e.getMessage()));
+							.formatted(e.getMessage()));
 			}
 		}
 		return response;

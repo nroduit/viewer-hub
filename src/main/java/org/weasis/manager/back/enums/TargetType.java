@@ -19,7 +19,9 @@ public enum TargetType {
 	// User
 	USER("USER", "User", 3),
 	// User group
-	USER_GROUP("USERGROUP", "User Group", 4);
+	USER_GROUP("USERGROUP", "User Group", 4),
+	// Default
+	DEFAULT("DEFAULT", "Default", 5);
 
 	/**
 	 * Code of the enum
@@ -57,7 +59,9 @@ public enum TargetType {
 	public static TargetType fromCode(final String code) {
 		if (code != null) {
 			return Arrays.stream(TargetType.values())
-					.filter(targetType -> code.trim().equalsIgnoreCase(targetType.getCode())).findFirst().orElse(null);
+				.filter(targetType -> code.trim().equalsIgnoreCase(targetType.getCode()))
+				.findFirst()
+				.orElse(null);
 		}
 		return null;
 	}
@@ -70,8 +74,9 @@ public enum TargetType {
 	public static TargetType fromDescription(final String description) {
 		if (description != null) {
 			return Arrays.stream(TargetType.values())
-					.filter(targetType -> description.trim().equalsIgnoreCase(targetType.getDescription())).findFirst()
-					.orElse(null);
+				.filter(targetType -> description.trim().equalsIgnoreCase(targetType.getDescription()))
+				.findFirst()
+				.orElse(null);
 		}
 		return null;
 	}

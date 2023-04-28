@@ -19,6 +19,13 @@ public interface LaunchConfigRepository extends JpaRepository<LaunchConfigEntity
 	LaunchConfigEntity findByName(String configName);
 
 	/**
+	 * Find config entity by name ignoring caase
+	 * @param configName Config Name
+	 * @return Config entity found
+	 */
+	LaunchConfigEntity findByNameIgnoreCase(String configName);
+
+	/**
 	 * Check if the LaunchConfig corresponding to the name in parameter exists
 	 * @param name Name to look for
 	 * @return true if the launch config with the given name exists

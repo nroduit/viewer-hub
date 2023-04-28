@@ -113,7 +113,7 @@ public class Manifest implements Serializable {
 	 */
 	public boolean containsPatient(String patientId, String archiveId) {
 		return this.arcQueries.stream()
-				.anyMatch(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId));
+			.anyMatch(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId));
 	}
 
 	/**
@@ -125,8 +125,10 @@ public class Manifest implements Serializable {
 	 */
 	public Patient retrievePatient(String patientId, String archiveId) {
 		return this.arcQueries.stream()
-				.filter(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId)).findFirst()
-				.map(aqc -> aqc.retrievePatientFromPatientId(patientId)).orElse(null);
+			.filter(aq -> Objects.equals(aq.getArcId(), archiveId) && aq.containsPatient(patientId))
+			.findFirst()
+			.map(aqc -> aqc.retrievePatientFromPatientId(patientId))
+			.orElse(null);
 	}
 
 	/**
@@ -141,19 +143,23 @@ public class Manifest implements Serializable {
 				createAndAddNewArcQuery(connector);
 			}
 
-			getArcQueries().stream().filter(aq -> Objects.equals(aq.getArcId(), connector.getId())).findFirst()
-					.ifPresent(arcQuery -> patients.forEach(patient -> {
-						// Merge existing patient
-						if (arcQuery.containsPatient(patient.getPatientID())) {
-							arcQuery.getPatients().stream()
-									.filter(p -> Objects.equals(p.getPatientID(), patient.getPatientID())).findFirst()
-									.ifPresent(p -> p.merge(patient));
-						}
-						// Create new one
-						else {
-							arcQuery.getPatients().add(patient);
-						}
-					}));
+			getArcQueries().stream()
+				.filter(aq -> Objects.equals(aq.getArcId(), connector.getId()))
+				.findFirst()
+				.ifPresent(arcQuery -> patients.forEach(patient -> {
+					// Merge existing patient
+					if (arcQuery.containsPatient(patient.getPatientID())) {
+						arcQuery.getPatients()
+							.stream()
+							.filter(p -> Objects.equals(p.getPatientID(), patient.getPatientID()))
+							.findFirst()
+							.ifPresent(p -> p.merge(patient));
+					}
+					// Create new one
+					else {
+						arcQuery.getPatients().add(patient);
+					}
+				}));
 		}
 	}
 
@@ -172,7 +178,7 @@ public class Manifest implements Serializable {
 		String wadoPassword = connector.getWado().getPassword();
 		if (wadoLogin != null && wadoPassword != null && !wadoLogin.isBlank() && !wadoPassword.isBlank()) {
 			arcQuery.setWebLogin(Base64.getEncoder()
-					.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
+				.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
 		}
 		// Require Only SOP InstanceUID
 		arcQuery.setRequireOnlySOPInstanceUID(connector.getWado().getRequireOnlySOPInstanceUID() != null
@@ -182,8 +188,12 @@ public class Manifest implements Serializable {
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
 		// Http Tags
-		arcQuery.setHttpTags(connector.getWado().getHttpTags().keySet().stream()
-				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k))).collect(Collectors.toSet()));
+		arcQuery.setHttpTags(connector.getWado()
+			.getHttpTags()
+			.keySet()
+			.stream()
+			.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
+			.collect(Collectors.toSet()));
 
 		getArcQueries().add(arcQuery);
 	}

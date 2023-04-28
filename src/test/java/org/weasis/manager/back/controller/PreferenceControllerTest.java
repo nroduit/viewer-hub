@@ -49,8 +49,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldGetPreferencesForUserProfile() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.any(), Mockito.eq(false))).thenReturn("weasis");
+		Mockito
+			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.any(), Mockito.eq(false)))
+			.thenReturn("weasis");
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -64,10 +66,12 @@ class PreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("weasis");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "jdcs")
-						.param("profile", "default").accept("text/x-java-properties"))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string("weasis"));
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences")
+				.param("user", "jdcs")
+				.param("profile", "default")
+				.accept("text/x-java-properties"))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content().string("weasis"));
 	}
 
 	/**
@@ -79,8 +83,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldNotGetPreferencesForUserProfile() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.any(), Mockito.eq(false))).thenReturn("weasis");
+		Mockito
+			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.any(), Mockito.eq(false)))
+			.thenReturn("weasis");
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -92,9 +98,11 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "")
-						.param("profile", "").accept("text/x-java-properties"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences")
+				.param("user", "")
+				.param("profile", "")
+				.accept("text/x-java-properties"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -107,8 +115,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldGetPreferencesForUserProfileModule() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.anyString(), Mockito.eq(true))).thenReturn("weasis");
+		Mockito
+			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.anyString(), Mockito.eq(true)))
+			.thenReturn("weasis");
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -123,10 +133,13 @@ class PreferenceControllerTest {
 		// .expectBody(String.class)
 		// .isEqualTo("weasis");
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "jdcs")
-						.param("profile", "default").param("module", "weasis").accept(MediaType.APPLICATION_XML_VALUE))
-				.andExpect(MockMvcResultMatchers.status().isOk())
-				.andExpect(MockMvcResultMatchers.content().string("weasis"));
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences")
+				.param("user", "jdcs")
+				.param("profile", "default")
+				.param("module", "weasis")
+				.accept(MediaType.APPLICATION_XML_VALUE))
+			.andExpect(MockMvcResultMatchers.status().isOk())
+			.andExpect(MockMvcResultMatchers.content().string("weasis"));
 	}
 
 	/**
@@ -138,8 +151,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldNotGetPreferencesForUserProfileModule() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.anyString(), Mockito.eq(true))).thenReturn("weasis");
+		Mockito
+			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.anyString(), Mockito.eq(true)))
+			.thenReturn("weasis");
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -152,9 +167,12 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences").param("user", "")
-						.param("profile", "").param("module", "").accept(MediaType.APPLICATION_XML_VALUE))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences")
+				.param("user", "")
+				.param("profile", "")
+				.param("module", "")
+				.accept(MediaType.APPLICATION_XML_VALUE))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -167,8 +185,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldPostPreferencesForUserProfile() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.any(), Mockito.anyString())).thenReturn(OperationType.CREATION);
+		Mockito
+			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.any(), Mockito.anyString()))
+			.thenReturn(OperationType.CREATION);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -181,9 +201,12 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isCreated();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "jdcs")
-						.param("profile", "default").contentType("text/x-java-properties").content("test"))
-				.andExpect(MockMvcResultMatchers.status().isCreated());
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences")
+				.param("user", "jdcs")
+				.param("profile", "default")
+				.contentType("text/x-java-properties")
+				.content("test"))
+			.andExpect(MockMvcResultMatchers.status().isCreated());
 	}
 
 	/**
@@ -195,8 +218,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldNotPostPreferencesForUserProfile() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.any(), Mockito.anyString())).thenReturn(OperationType.CREATION);
+		Mockito
+			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.any(), Mockito.anyString()))
+			.thenReturn(OperationType.CREATION);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -209,9 +234,11 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "")
-						.param("profile", "").contentType("text/x-java-properties"))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences")
+				.param("user", "")
+				.param("profile", "")
+				.contentType("text/x-java-properties"))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 	/**
@@ -224,8 +251,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldPostPreferencesForUserProfileModule() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.any(), Mockito.anyString())).thenReturn(OperationType.CREATION);
+		Mockito
+			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.any(), Mockito.anyString()))
+			.thenReturn(OperationType.CREATION);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -238,10 +267,14 @@ class PreferenceControllerTest {
 		// .bodyValue("test")
 		// .exchange()
 		// .expectStatus().isCreated();
-		this.mockMvc.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "jdcs")
-				.param("profile", "default").param("module", "weasis").contentType(MediaType.APPLICATION_XML_VALUE)
+		this.mockMvc
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences")
+				.param("user", "jdcs")
+				.param("profile", "default")
+				.param("module", "weasis")
+				.contentType(MediaType.APPLICATION_XML_VALUE)
 				.content("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"no\"?><preferences></preferences>"))
-				.andExpect(MockMvcResultMatchers.status().isCreated());
+			.andExpect(MockMvcResultMatchers.status().isCreated());
 	}
 
 	/**
@@ -253,8 +286,10 @@ class PreferenceControllerTest {
 	@Test
 	void shouldNotPostPreferencesForUserProfileModule() throws Exception {
 		// Mock service
-		Mockito.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
-				Mockito.any(), Mockito.anyString())).thenReturn(OperationType.CREATION);
+		Mockito
+			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+					Mockito.any(), Mockito.anyString()))
+			.thenReturn(OperationType.CREATION);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -268,9 +303,12 @@ class PreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isBadRequest();
 		this.mockMvc
-				.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences").param("user", "")
-						.param("profile", "").param("module", "").contentType(MediaType.APPLICATION_XML_VALUE))
-				.andExpect(MockMvcResultMatchers.status().isBadRequest());
+			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences")
+				.param("user", "")
+				.param("profile", "")
+				.param("module", "")
+				.contentType(MediaType.APPLICATION_XML_VALUE))
+			.andExpect(MockMvcResultMatchers.status().isBadRequest());
 	}
 
 }

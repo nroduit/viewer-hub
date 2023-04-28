@@ -79,8 +79,10 @@ public abstract class SearchCriteria {
 	}
 
 	public void setContainsInDescription(Set<String> containsInDescription) {
-		this.containsInDescription = StringUtil.splitCommaSeparatedValuesToList(containsInDescription).stream()
-				.map(d -> deAccent(d).toLowerCase()).collect(Collectors.toSet());
+		this.containsInDescription = StringUtil.splitCommaSeparatedValuesToList(containsInDescription)
+			.stream()
+			.map(d -> deAccent(d).toLowerCase())
+			.collect(Collectors.toSet());
 	}
 
 	public LinkedHashSet<String> getArchive() {
@@ -155,58 +157,58 @@ public abstract class SearchCriteria {
 
 	private void applyPatientRequestFilterMostRecentResults(Set<Patient> patientsToFilter) {
 		if (mostRecentResults != null) {
-			patientsToFilter.stream().filter(patient -> patient.getStudies().size() > mostRecentResults)
-					.forEach(patient -> patient
-							.setStudies(patient.getStudies().stream().filter(study -> study.getStudyDateTime() != null)
-									.sorted((s1, s2) -> s2.getStudyDateTime().compareTo(s1.getStudyDateTime()))
-									.limit(mostRecentResults).collect(Collectors.toSet())));
+			patientsToFilter.stream()
+				.filter(patient -> patient.getStudies().size() > mostRecentResults)
+				.forEach(patient -> patient.setStudies(patient.getStudies()
+					.stream()
+					.filter(study -> study.getStudyDateTime() != null)
+					.sorted((s1, s2) -> s2.getStudyDateTime().compareTo(s1.getStudyDateTime()))
+					.limit(mostRecentResults)
+					.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterUpperDateTime(Set<Patient> patientsToFilter) {
 		if (upperDateTime != null) {
-			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream()
-					.filter(study -> study.getStudyDateTime() != null)
-					.filter(study -> study.getStudyDateTime().isBefore(upperDateTime)).collect(Collectors.toSet())));
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
+				.stream()
+				.filter(study -> study.getStudyDateTime() != null)
+				.filter(study -> study.getStudyDateTime().isBefore(upperDateTime))
+				.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterLowerDateTime(Set<Patient> patientsToFilter) {
 		if (lowerDateTime != null) {
-			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream()
-					.filter(study -> study.getStudyDateTime() != null)
-					.filter(study -> study.getStudyDateTime().isAfter(lowerDateTime)).collect(Collectors.toSet())));
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
+				.stream()
+				.filter(study -> study.getStudyDateTime() != null)
+				.filter(study -> study.getStudyDateTime().isAfter(lowerDateTime))
+				.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterContainsInDescription(Set<Patient> patientsToFilter) {
 		if (!containsInDescription.isEmpty()) {
-			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream().filter(
-					study -> Objects.nonNull(study.getStudyDescription()) && !study.getStudyDescription().isBlank())
-					.filter(study -> containsInDescription.stream().anyMatch(
-							description -> deAccent(study.getStudyDescription()).toLowerCase().contains(description)))
-					.collect(Collectors.toSet())));
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
+				.stream()
+				.filter(study -> Objects.nonNull(study.getStudyDescription()) && !study.getStudyDescription().isBlank())
+				.filter(study -> containsInDescription.stream()
+					.anyMatch(description -> deAccent(study.getStudyDescription()).toLowerCase().contains(description)))
+				.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterModalitiesInStudy(Set<Patient> patientsToFilter) {
 		if (!modalitiesInStudy.isEmpty()) {
-			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies().stream()
-					.filter(study -> study.getSeries().stream()
-							.anyMatch(serie -> modalitiesInStudy.contains(serie.getModality())))
-					.collect(Collectors.toSet())));
+			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
+				.stream()
+				.filter(study -> study.getSeries()
+					.stream()
+					.anyMatch(serie -> modalitiesInStudy.contains(serie.getModality())))
+				.collect(Collectors.toSet())));
 		}
 	}
-
-	// private Optional<String> gzip;
-	//
-	// public Optional<String> getGzip() {
-	// return gzip;
-	// }
-	//
-	// public void setGzip(Optional<String> gzip) {
-	// this.gzip = gzip;
-	// }
 
 	@Override
 	public boolean equals(Object o) {

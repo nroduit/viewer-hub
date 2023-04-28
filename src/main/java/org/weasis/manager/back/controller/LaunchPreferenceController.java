@@ -83,7 +83,9 @@ public class LaunchPreferenceController {
 	private static final UnaryOperator<String> hostWithoutPrefix = s -> s.replaceFirst("^(?i)host_", "");
 
 	private static final Function<String, Optional<String>> optionalValidParam = str -> Optional.ofNullable(str)
-			.map(String::trim).filter(s -> !(s.isEmpty())).map(String::toLowerCase);
+		.map(String::trim)
+		.filter(s -> !(s.isEmpty()))
+		.map(String::toLowerCase);
 
 	// Result
 	private static final String RESULT_DELETED = "deleted";
@@ -208,8 +210,8 @@ public class LaunchPreferenceController {
 			// retrieve the launches: case all => param null, param preferedType
 			// otherwise
 			List<LaunchEntity> launches = launchPreferenceService
-					.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user, launchConfig,
-							Objects.equals(REQUEST_ALL, preferedType) ? null : preferedType);
+				.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user, launchConfig,
+						Objects.equals(REQUEST_ALL, preferedType) ? null : preferedType);
 			log.info("LaunchesByUserHostConfigPreferedType: launches have been retrieved");
 			responseEntity = ResponseEntity.status(HttpStatus.OK).body(new Launches(launches));
 		}
@@ -253,7 +255,7 @@ public class LaunchPreferenceController {
 			log.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
 					configParam));
 			responseEntity = ResponseEntity.status(HttpStatus.OK)
-					.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
+				.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
 		}
 
 		return responseEntity;
@@ -454,7 +456,7 @@ public class LaunchPreferenceController {
 				// case one of the config is already saved in database
 				throw new ParameterException(
 						"Configs not created: name of the config is empty or is already saved in database => %s"
-								.formatted(e.getMessage()));
+							.formatted(e.getMessage()));
 			}
 		}
 		return response;
@@ -509,7 +511,7 @@ public class LaunchPreferenceController {
 			// case one of the prefered is already saved in database
 			throw new ParameterException(
 					"Prefered not created: name of the prefered is empty or is already saved in database => %s"
-							.formatted(e.getMessage()));
+						.formatted(e.getMessage()));
 		}
 
 		return response;

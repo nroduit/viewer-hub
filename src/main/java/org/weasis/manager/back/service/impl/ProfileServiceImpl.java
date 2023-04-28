@@ -44,16 +44,19 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 
 		// Get the distinct list of all profiles from the selected preferences
 		return preferenceEntities.stream()
-				.map(preferenceEntity -> new WeasisProfile(preferenceEntity.getProfile().getId(),
-						preferenceEntity.getProfile().getName()))
-				.distinct().collect(Collectors.toList());
+			.map(preferenceEntity -> new WeasisProfile(preferenceEntity.getProfile().getId(),
+					preferenceEntity.getProfile().getName()))
+			.distinct()
+			.collect(Collectors.toList());
 	}
 
 	@Override
 	public List<WeasisProfile> getAllProfiles() throws SQLException {
 		log.debug("getAllProfiles");
-		return profileRepository.findAll().stream().map(p -> new WeasisProfile(p.getId(), p.getName()))
-				.collect(Collectors.toList());
+		return profileRepository.findAll()
+			.stream()
+			.map(p -> new WeasisProfile(p.getId(), p.getName()))
+			.collect(Collectors.toList());
 	}
 
 }

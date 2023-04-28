@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.association;
+package org.weasis.manager.front.views.association;
 
 import com.vaadin.flow.data.provider.Query;
 import com.vaadin.flow.data.provider.QuerySortOrder;

@@ -305,7 +305,7 @@ class TargetRepositoryTest {
 
 		// Retrieve entity
 		List<TargetEntity> entities = repository
-				.findByNameIn(Arrays.asList(targetEntityFirst.getName(), targetEntitySecond.getName()));
+			.findByNameIn(Arrays.asList(targetEntityFirst.getName(), targetEntitySecond.getName()));
 
 		// Test result
 		assertEquals(2, entities.size());

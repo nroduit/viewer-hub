@@ -78,11 +78,12 @@ public interface LaunchPreferenceService {
 	 * @param user User
 	 * @param host Host
 	 * @param config Configuration selected
+	 * @param userAgent Weasis User agent
 	 * @return MultiValueMap<String, String> corresponding to the map filled with DB
 	 * values(sorted and filtered)
 	 */
 	MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
-			String user, String host, String config);
+			String user, String host, String config, String userAgent);
 
 	/**
 	 * Filter empty values for Prefered not argument nor property
@@ -98,7 +99,8 @@ public interface LaunchPreferenceService {
 	 * @param configName Config name
 	 * @param preferedType Prefered type: if null => all prefered type, specific prefered
 	 * type otherwise
-	 * @return List of launch entities ordered
+	 * @return List of launch entities ordered (in order to retrieve the highest priority
+	 * group)
 	 */
 	List<LaunchEntity> retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(String host, String user,
 			String configName, String preferedType);

@@ -64,7 +64,7 @@ class WeasisModuleServiceImplTest {
 		Mockito.when(profileRepositoryMock.findByName(Mockito.anyString())).thenReturn(profile);
 		// Preference
 		Mockito.when(preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
-				.thenReturn(Collections.singletonList(preferenceEntity));
+			.thenReturn(Collections.singletonList(preferenceEntity));
 		// Target
 		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.any(String.class))).thenReturn(targetEntity);
 

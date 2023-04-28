@@ -178,15 +178,17 @@ public class Study implements Serializable {
 	 */
 	public void merge(Study studyToMerge) {
 		// Retrieve series to merge that are already in the current study
-		Set<Serie> seriesAlreadyInStudy = studyToMerge.getSeries().stream()
-				.filter(s -> series.stream()
-						.anyMatch(serie -> Objects.equals(s.getSeriesInstanceUID(), serie.getSeriesInstanceUID())))
-				.collect(Collectors.toSet());
+		Set<Serie> seriesAlreadyInStudy = studyToMerge.getSeries()
+			.stream()
+			.filter(s -> series.stream()
+				.anyMatch(serie -> Objects.equals(s.getSeriesInstanceUID(), serie.getSeriesInstanceUID())))
+			.collect(Collectors.toSet());
 		// Retrieve series to merge that are not already in the current study
-		Set<Serie> seriesNotAlreadyInStudy = studyToMerge.getSeries().stream()
-				.filter(s -> series.stream()
-						.noneMatch(serie -> Objects.equals(s.getSeriesInstanceUID(), serie.getSeriesInstanceUID())))
-				.collect(Collectors.toSet());
+		Set<Serie> seriesNotAlreadyInStudy = studyToMerge.getSeries()
+			.stream()
+			.filter(s -> series.stream()
+				.noneMatch(serie -> Objects.equals(s.getSeriesInstanceUID(), serie.getSeriesInstanceUID())))
+			.collect(Collectors.toSet());
 
 		// Series not in current study: add directly
 		series.addAll(seriesNotAlreadyInStudy);
@@ -195,8 +197,8 @@ public class Study implements Serializable {
 		// and merge them with the series to merge
 		seriesAlreadyInStudy.forEach(serieToMerge -> {
 			Optional<Serie> optionalSerie = series.stream()
-					.filter(s -> Objects.equals(s.getSeriesInstanceUID(), serieToMerge.getSeriesInstanceUID()))
-					.findFirst();
+				.filter(s -> Objects.equals(s.getSeriesInstanceUID(), serieToMerge.getSeriesInstanceUID()))
+				.findFirst();
 			if (optionalSerie.isPresent()) {
 				Serie serie = optionalSerie.get();
 				serie.merge(serieToMerge);

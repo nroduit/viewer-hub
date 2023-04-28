@@ -61,20 +61,24 @@ public class LaunchByTargetConfigPreferredSpecification implements Specification
 
 		// Target
 		if (targets != null && !targets.isEmpty()) {
-			predicates.add(pTargetId.in(
-					targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
+			predicates.add(pTargetId
+				.in(targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
 		}
 
 		// Config
 		if (configs != null && !configs.isEmpty()) {
-			predicates.add(pConfigId.in(configs.stream().filter(Objects::nonNull).map(LaunchConfigEntity::getId)
-					.collect(Collectors.toList())));
+			predicates.add(pConfigId.in(configs.stream()
+				.filter(Objects::nonNull)
+				.map(LaunchConfigEntity::getId)
+				.collect(Collectors.toList())));
 		}
 
 		// Preferred
 		if (preferred != null && !preferred.isEmpty()) {
-			predicates.add(pPreferredId.in(preferred.stream().filter(Objects::nonNull).map(LaunchPreferredEntity::getId)
-					.collect(Collectors.toList())));
+			predicates.add(pPreferredId.in(preferred.stream()
+				.filter(Objects::nonNull)
+				.map(LaunchPreferredEntity::getId)
+				.collect(Collectors.toList())));
 		}
 
 		return cb.and(predicates.toArray(new Predicate[] {}));

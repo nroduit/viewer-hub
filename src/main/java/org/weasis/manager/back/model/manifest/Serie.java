@@ -159,10 +159,11 @@ public class Serie implements Serializable {
 	 */
 	public void merge(Serie serieToMerge) {
 		// Retrieve instances to merge that are not already in the current serie
-		Set<Instance> instancesNotAlreadyInSerie = serieToMerge.getInstances().stream()
-				.filter(i -> instances.stream()
-						.noneMatch(instance -> Objects.equals(i.getSopInstanceUID(), instance.getSopInstanceUID())))
-				.collect(Collectors.toSet());
+		Set<Instance> instancesNotAlreadyInSerie = serieToMerge.getInstances()
+			.stream()
+			.filter(i -> instances.stream()
+				.noneMatch(instance -> Objects.equals(i.getSopInstanceUID(), instance.getSopInstanceUID())))
+			.collect(Collectors.toSet());
 
 		// Instances not in current serie: add directly
 		instances.addAll(instancesNotAlreadyInSerie);

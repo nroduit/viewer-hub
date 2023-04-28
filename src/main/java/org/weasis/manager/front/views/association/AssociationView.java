@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.association;
+package org.weasis.manager.front.views.association;
 
 import com.vaadin.flow.component.AbstractField;
 import com.vaadin.flow.component.accordion.Accordion;
@@ -33,9 +33,9 @@ import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
-import org.weasis.manager.front.views.weasisconfig.association.component.AssociationAddUserDialog;
-import org.weasis.manager.front.views.weasisconfig.association.component.AssociationGrid;
-import org.weasis.manager.front.views.weasisconfig.association.component.LaunchGrid;
+import org.weasis.manager.front.views.association.component.AssociationAddUserDialog;
+import org.weasis.manager.front.views.association.component.AssociationGrid;
+import org.weasis.manager.front.views.association.component.LaunchGrid;
 
 /**
  * View managing associations
@@ -305,11 +305,12 @@ public class AssociationView extends AbstractView {
 					}
 					// Add accordion panel built to the accordion
 					belongToMemberOfAccordion.add(new AccordionPanel(label, launchGrid))
-							.addThemeVariants(DetailsVariant.FILLED);
+						.addThemeVariants(DetailsVariant.FILLED);
 				}
 				else {
-					belongToMemberOfAccordion.add(String.format("%s [%d]", belongToMemberOfTarget.getName(), 0),
-							new Label("No preferences")).addThemeVariants(DetailsVariant.FILLED);
+					belongToMemberOfAccordion
+						.add(String.format("%s [%d]", belongToMemberOfTarget.getName(), 0), new Label("No preferences"))
+						.addThemeVariants(DetailsVariant.FILLED);
 				}
 			}
 		}

@@ -50,8 +50,8 @@ public class ConnectorUtil {
 		}
 		else if (patientId.contains(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)) {
 			issuerPatientIdDependingHl7Syntax = patientId
-					.substring(patientId.indexOf(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)
-							+ SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX.length());
+				.substring(patientId.indexOf(SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX)
+						+ SearchCriteriaConstant.ENCRYPTED_CIRCUMFLEX.length());
 		}
 		return issuerPatientIdDependingHl7Syntax;
 	}

@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.preferences.launch;
+package org.weasis.manager.front.views.preferences.launch;
 
 import static java.text.MessageFormat.format;
 
@@ -294,23 +294,23 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 			}
 		});
 
-		targetSelector.addCustomValueSetListener(
-				(ComponentEventListener<CustomValueSetEvent<ComboBox<TargetEntity>>>) event -> {
-					String customValue = event.getDetail();
-					TargetEntity targetEntity = new TargetEntity();
-					targetEntity.setName(customValue);
-					switch (selectedTargetType) {
-						case HOST:
-							targetEntity.setType(TargetType.HOST);
-							break;
-						case USER:
-							targetEntity.setType(TargetType.USER);
-							break;
-					}
-					targets.add(targetEntity);
-					targetsDataProvider.refreshAll();
-					targetSelector.setValue(targetEntity);
-				});
+		targetSelector
+			.addCustomValueSetListener((ComponentEventListener<CustomValueSetEvent<ComboBox<TargetEntity>>>) event -> {
+				String customValue = event.getDetail();
+				TargetEntity targetEntity = new TargetEntity();
+				targetEntity.setName(customValue);
+				switch (selectedTargetType) {
+					case HOST:
+						targetEntity.setType(TargetType.HOST);
+						break;
+					case USER:
+						targetEntity.setType(TargetType.USER);
+						break;
+				}
+				targets.add(targetEntity);
+				targetsDataProvider.refreshAll();
+				targetSelector.setValue(targetEntity);
+			});
 	}
 
 	@SuppressWarnings("serial")
@@ -424,7 +424,7 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 			public void onComponentEvent(ClickEvent<Button> event) {
 				try {
 					LaunchPreferencesData initialLaunchPreferencesData = launchPreferencesData
-							.clone(launchPreferencesData);
+						.clone(launchPreferencesData);
 					binder.writeBean(launchPreferencesData);
 
 					logic.saveLaunchPreferences(initialLaunchPreferencesData, launchPreferencesData);
@@ -439,14 +439,14 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 	}
 
 	private void bindFields() {
-		binder.forField(preferenceLaunchSelector).bind(LaunchPreferencesData::getPreferenceLaunch,
-				LaunchPreferencesData::setPreferenceLaunch);
+		binder.forField(preferenceLaunchSelector)
+			.bind(LaunchPreferencesData::getPreferenceLaunch, LaunchPreferencesData::setPreferenceLaunch);
 
-		binder.forField(preferenceConfigSelector).bind(LaunchPreferencesData::getPreferenceConfig,
-				LaunchPreferencesData::setPreferenceConfig);
+		binder.forField(preferenceConfigSelector)
+			.bind(LaunchPreferencesData::getPreferenceConfig, LaunchPreferencesData::setPreferenceConfig);
 
-		binder.forField(preferenceVersionFld).bind(LaunchPreferencesData::getPreferenceVersion,
-				LaunchPreferencesData::setPreferenceVersion);
+		binder.forField(preferenceVersionFld)
+			.bind(LaunchPreferencesData::getPreferenceVersion, LaunchPreferencesData::setPreferenceVersion);
 	}
 
 	private void clearAndDisable(Component component) {

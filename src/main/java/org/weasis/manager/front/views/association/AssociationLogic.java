@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.association;
+package org.weasis.manager.front.views.association;
 
 import java.util.List;
 import java.util.Objects;
@@ -46,16 +46,15 @@ public class AssociationLogic {
 			Pageable pageable) {
 
 		// Check match target names for column BelongToMemberOf
-		if (associationService.hasFilterInputBelongToMemberOf(associationModelFilter)
-				&& !associationService.hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(
-						associationModelFilter.getBelongToMemberOf())) {
+		if (associationService.hasFilterInputBelongToMemberOf(associationModelFilter) && !associationService
+			.hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(associationModelFilter.getBelongToMemberOf())) {
 			associationView
-					.displayMessage(
-							new Message(MessageLevel.INFO, MessageFormat.TEXT,
-									String.format(
-											"Too much target names containing: %s. Please refine your search criteria.",
-											associationModelFilter.getBelongToMemberOf())),
-							MessageType.NOTIFICATION_MESSAGE);
+				.displayMessage(
+						new Message(MessageLevel.INFO, MessageFormat.TEXT,
+								String.format(
+										"Too much target names containing: %s. Please refine your search criteria.",
+										associationModelFilter.getBelongToMemberOf())),
+						MessageType.NOTIFICATION_MESSAGE);
 		}
 
 		return associationService.retrieveAssociationModels(associationModelFilter, pageable);
@@ -114,10 +113,11 @@ public class AssociationLogic {
 	 */
 	public List<LaunchEntity> retrieveLaunchesDuplicates(List<LaunchEntity> launchesSelected,
 			List<LaunchEntity> launchesBelongsToMemberOf) {
-		return launchesSelected.stream().filter(launchSelected -> launchesBelongsToMemberOf.stream()
+		return launchesSelected.stream()
+			.filter(launchSelected -> launchesBelongsToMemberOf.stream()
 				.anyMatch(l -> Objects.equals(l.getAssociatedPreferred(), launchSelected.getAssociatedPreferred())
 						&& Objects.equals(l.getAssociatedConfig(), launchSelected.getAssociatedConfig())))
-				.collect(Collectors.toList());
+			.collect(Collectors.toList());
 	}
 
 	public AssociationView getAssociationView() {

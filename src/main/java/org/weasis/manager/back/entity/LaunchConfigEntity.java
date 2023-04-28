@@ -72,4 +72,9 @@ public class LaunchConfigEntity implements Serializable {
 		return Objects.hash(id, name);
 	}
 
+	@Override
+	public String toString() {
+		return "LaunchConfigEntity{" + "id=" + id + ", name='" + name + '\'' + '}';
+	}
+
 }

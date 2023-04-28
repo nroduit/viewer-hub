@@ -301,7 +301,7 @@ public class LaunchRepositoryTest {
 
 		// Check result
 		assertTrue(launchRepository
-				.existsByLaunchEntityPKLaunchPreferredId(launch.getLaunchEntityPK().getLaunchPreferredId()));
+			.existsByLaunchEntityPKLaunchPreferredId(launch.getLaunchEntityPK().getLaunchPreferredId()));
 	}
 
 	/**
@@ -318,7 +318,7 @@ public class LaunchRepositoryTest {
 
 		// Call method
 		List<LaunchEntity> launchesFound = launchRepository
-				.findByLaunchEntityPKTargetId(launch.getLaunchEntityPK().getTargetId());
+			.findByLaunchEntityPKTargetId(launch.getLaunchEntityPK().getTargetId());
 
 		// Check result
 		assertNotNull(launchesFound);

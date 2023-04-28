@@ -1,5 +1,6 @@
 package org.weasis.manager.back.service;
 
+import javax.validation.Valid;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 
@@ -23,10 +24,22 @@ public interface CryptographyService {
 	String decode(String toDecode);
 
 	/**
+	 * Encode WeasisSearchCriteria values
+	 * @param weasisSearchCriteria values to encode
+	 */
+	void encode(@Valid WeasisSearchCriteria weasisSearchCriteria);
+
+	/**
 	 * Decode WeasisSearchCriteria values
 	 * @param weasisSearchCriteria values to decode
 	 */
 	void decode(WeasisSearchCriteria weasisSearchCriteria);
+
+	/**
+	 * Encode WeasisIHESearchCriteria values
+	 * @param weasisIHESearchCriteria values to encode
+	 */
+	void encode(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria);
 
 	/**
 	 * Decode WeasisIHESearchCriteria values

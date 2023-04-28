@@ -13,10 +13,10 @@ import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -27,20 +27,12 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.MDCConstants;
-import org.weasis.manager.back.controller.exception.WeasisException;
-import org.weasis.manager.back.enums.PreferredType;
-import org.weasis.manager.back.enums.WeasisLevelMessageType;
 import org.weasis.manager.back.model.PerformanceModel;
-import org.weasis.manager.back.model.weasis.WeasisMessage;
 import org.weasis.manager.back.service.LaunchPreferenceService;
-import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.InetUtil;
-import org.weasis.manager.back.util.JsonUtil;
 import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
-import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.PropertiesLoader;
-import org.weasis.manager.back.util.StringUtil;
 
 /**
  * Resource class for Weasis Launch configuration manifest
@@ -51,6 +43,12 @@ import org.weasis.manager.back.util.StringUtil;
 @Validated
 @Slf4j
 public class LaunchConfigController {
+
+	@Value("${weasis.package.version.default.number}")
+	private String defaultPackageVersionNumber;
+
+	@Value("${weasis.package.version.default.qualifier}")
+	private String defaultPackageVersionQualifier;
 
 	public static final String PARAM_USER = "user";
 
@@ -69,7 +67,9 @@ public class LaunchConfigController {
 	private static final UnaryOperator<String> hostWithoutPrefix = s -> s.replaceFirst("^(?i)host_", "");
 
 	private static final Function<String, Optional<String>> optionalValidParam = str -> Optional.ofNullable(str)
-			.map(String::trim).filter(s -> !(s.isEmpty())).map(String::toLowerCase);
+		.map(String::trim)
+		.filter(s -> !(s.isEmpty()))
+		.map(String::toLowerCase);
 
 	//////////////////////////////////////////////////////////////////////////////
 
@@ -97,17 +97,13 @@ public class LaunchConfigController {
 	// Services
 	private final LaunchPreferenceService launchPreferenceService;
 
-	private final PackageService packageService;
-
 	/**
 	 * Autowired constructor
 	 * @param launchPreferenceService Launch Preference Service
 	 */
 	@Autowired
-	public LaunchConfigController(final LaunchPreferenceService launchPreferenceService,
-			final PackageService packageService) {
+	public LaunchConfigController(final LaunchPreferenceService launchPreferenceService) {
 		this.launchPreferenceService = launchPreferenceService;
-		this.packageService = packageService;
 	}
 
 	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
@@ -123,7 +119,6 @@ public class LaunchConfigController {
 	 */
 	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
-			// ServerHttpRequest request, Model model) {
 			HttpServletRequest request, Model model) {
 		log.debug("retrieveLaunchConfigPreferences");
 
@@ -131,12 +126,9 @@ public class LaunchConfigController {
 		MultiValueMap<String, String> launchPropertiesMap = PropertiesLoader.getNewLaunchPropertyMap();
 
 		// HANDLE QUERY REQUEST PARAMETERS
-		requestParams.forEach((key, valueList) -> {
-			valueList.forEach(value -> {
-				MultiValueMapUtil.multiValueMapAddFirst(launchPropertiesMap, key.trim(),
-						removeEnglobingQuotes(Objects.toString(value, "").trim()));
-			});
-		});
+		requestParams.forEach((key, valueList) -> valueList
+			.forEach(value -> MultiValueMapUtil.multiValueMapAddFirst(launchPropertiesMap, key.trim(),
+					removeEnglobingQuotes(Objects.toString(value, "").trim()))));
 		// TODO handle properties valueList to handle only one property key in the
 		// launchPropertiesMap
 		// >> get inspired from WeasisConfig.handleRequestPropertyParameter(..)
@@ -158,55 +150,20 @@ public class LaunchConfigController {
 		// GET_CONFIG from parameter (if not given DEFAULT is used)
 		String extendedConfig = optionalValidParam.apply(extendedConfigParam).orElse(DEFAULT_PROFILE);
 
-		MultiValueMap<String, String> launchPropertiesFilledWithDBValues = new LinkedMultiValueMap<>();
-
 		// Build Launch Configuration
-		launchPropertiesFilledWithDBValues = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, user,
-				host, extendedConfig);
-
-		// Determine weasis package version to use
-		determineWeasisPackageVersion(request.getHeader("User-Agent"), launchPropertiesFilledWithDBValues);
+		MultiValueMap<String, String> launchProperties = launchPreferenceService
+			.buildLaunchConfiguration(launchPropertiesMap, user, host, extendedConfig, request.getHeader("User-Agent"));
 
 		// Map to the freemarker model
-		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesFilledWithDBValues);
+		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);
 
-		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchPropertiesFilledWithDBValues;
-		log.info("[LAUNCH CONFIG PREFERENCES]\n" + launchPropertiesFilledWithDBValues.keySet().stream()
-				.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k)).collect(Collectors.joining(",\n")));
+		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchProperties;
+		log.info("[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet()
+			.stream()
+			.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
+			.collect(Collectors.joining(",\n")));
 
 		return "launchConfigTemplate";
-	}
-
-	/**
-	 * Determine version to use
-	 * @param userAgent User Agent
-	 * @param launchPropertiesMap Launch Properties associated to the user/host
-	 */
-	private void determineWeasisPackageVersion(String userAgent, MultiValueMap<String, String> launchPropertiesMap) {
-		String version = null;
-
-		// Retrieve version xx.xx.xx
-		if (userAgent != null && userAgent.contains(StringUtil.LEFT_PARENTHESIS)) {
-			String weasisVersion = userAgent.substring(0, userAgent.indexOf(StringUtil.LEFT_PARENTHESIS));
-			if (weasisVersion.contains(StringUtil.SLASH)) {
-				version = weasisVersion.substring(weasisVersion.indexOf(StringUtil.SLASH) + 1).trim();
-			}
-		}
-
-		// Retrieve qualifier if defined in launch configuration
-		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null
-				? launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()).stream().findFirst().orElse(null) : null;
-
-		// Set packageVersion in freemarker model otherwise throw an exception
-		String packageVersionToUse = packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
-		if (packageVersionToUse != null) {
-			// Set in the variables of freemarker
-			launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionToUse);
-		}
-		else {
-			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
-					"Version not installed on server", WeasisLevelMessageType.WARN)));
-		}
 	}
 
 	private static String removeEnglobingQuotes(String value) {

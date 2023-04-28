@@ -121,10 +121,13 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		// otherwise parse requested archives
 		return archives.isEmpty() ? new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
 				: archives.stream()
-						.map(archive -> connectorConfigurationProperties.getConnectors().values().stream()
-								.filter(c -> Objects.equals(c.getId(), archive)).findFirst()
-								.orElseThrow(() -> new TechnicalException("Connector id not existing:" + archive)))
-						.collect(Collectors.toCollection(LinkedHashSet::new));
+					.map(archive -> connectorConfigurationProperties.getConnectors()
+						.values()
+						.stream()
+						.filter(c -> Objects.equals(c.getId(), archive))
+						.findFirst()
+						.orElseThrow(() -> new TechnicalException("Connector id not existing:" + archive)))
+					.collect(Collectors.toCollection(LinkedHashSet::new));
 	}
 
 }

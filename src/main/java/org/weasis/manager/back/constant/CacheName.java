@@ -8,7 +8,7 @@ public class CacheName {
 	// Manifest
 	public static final String MANIFEST = "weasis.manifest";
 
-	// Manifest
+	// Package version
 	public static final String PACKAGE_VERSION = "weasis.package.version";
 
 }

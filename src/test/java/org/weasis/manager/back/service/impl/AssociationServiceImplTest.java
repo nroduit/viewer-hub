@@ -36,10 +36,12 @@ class AssociationServiceImplTest {
 		TargetEntity targetEntity = new TargetEntity();
 		Page<TargetEntity> targetEntitiesPage = new PageImpl<>(Collections.singletonList(targetEntity),
 				PageRequest.of(0, 3), 3);
-		Mockito.when(targetServiceMock.retrieveTargets(Mockito.anyBoolean(), Mockito.anySet(), Mockito.anyString(),
-				Mockito.any(TargetType.class), Mockito.any(Pageable.class))).thenReturn(targetEntitiesPage);
+		Mockito
+			.when(targetServiceMock.retrieveTargets(Mockito.anyBoolean(), Mockito.anySet(), Mockito.anyString(),
+					Mockito.any(TargetType.class), Mockito.any(Pageable.class)))
+			.thenReturn(targetEntitiesPage);
 		Mockito.when(targetServiceMock.retrieveTargetsContainingName(Mockito.anyString()))
-				.thenReturn(Collections.singletonList(targetEntity));
+			.thenReturn(Collections.singletonList(targetEntity));
 
 		// Build the mocked target service
 		associationService = new AssociationServiceImpl(targetServiceMock, groupServiceMock,
@@ -58,8 +60,9 @@ class AssociationServiceImplTest {
 		associationService.retrieveAssociationModels(associationModelFilter, PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetServiceMock, Mockito.times(1)).retrieveTargets(Mockito.anyBoolean(), Mockito.anySet(),
-				Mockito.anyString(), Mockito.any(TargetType.class), Mockito.any(Pageable.class));
+		Mockito.verify(targetServiceMock, Mockito.times(1))
+			.retrieveTargets(Mockito.anyBoolean(), Mockito.anySet(), Mockito.anyString(), Mockito.any(TargetType.class),
+					Mockito.any(Pageable.class));
 	}
 
 	@Test
@@ -74,8 +77,9 @@ class AssociationServiceImplTest {
 		associationService.countAssociationModels(associationModelFilter);
 
 		// Test result
-		Mockito.verify(targetServiceMock, Mockito.times(1)).countTargetEntities(Mockito.anyBoolean(), Mockito.anySet(),
-				Mockito.anyString(), Mockito.any(TargetType.class));
+		Mockito.verify(targetServiceMock, Mockito.times(1))
+			.countTargetEntities(Mockito.anyBoolean(), Mockito.anySet(), Mockito.anyString(),
+					Mockito.any(TargetType.class));
 	}
 
 	@Test
@@ -113,11 +117,11 @@ class AssociationServiceImplTest {
 
 		// Test result
 		Mockito.verify(launchPreferenceServiceMock, Mockito.times(1))
-				.retrieveLaunchesById(Mockito.any(TargetEntity.class));
+			.retrieveLaunchesById(Mockito.any(TargetEntity.class));
 		Mockito.verify(launchPreferenceServiceMock, Mockito.times(1)).retrieveLaunchConfigsById(Mockito.anyList());
 		Mockito.verify(launchPreferenceServiceMock, Mockito.times(1)).retrieveLaunchPreferedById(Mockito.anyList());
-		Mockito.verify(launchPreferenceServiceMock, Mockito.times(1)).fillAssociatedEntitiesLaunches(Mockito.anyList(),
-				Mockito.anyList(), Mockito.anyList(), Mockito.anyList());
+		Mockito.verify(launchPreferenceServiceMock, Mockito.times(1))
+			.fillAssociatedEntitiesLaunches(Mockito.anyList(), Mockito.anyList(), Mockito.anyList(), Mockito.anyList());
 	}
 
 	@Test

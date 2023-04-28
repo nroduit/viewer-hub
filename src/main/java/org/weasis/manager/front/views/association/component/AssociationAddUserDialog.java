@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.weasisconfig.association.component;
+package org.weasis.manager.front.views.association.component;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.Shortcuts;
@@ -44,8 +44,9 @@ public class AssociationAddUserDialog extends Dialog {
 		TextField targetNameField = new TextField();
 		targetNameField.setLabel("Target Name");
 		targetNameField.setPlaceholder("Enter Target Name");
-		binder.forField(targetNameField).withValidator(StringUtils::isNotBlank, "Target name is mandatory")
-				.bind(TargetEntity::getName, TargetEntity::setName);
+		binder.forField(targetNameField)
+			.withValidator(StringUtils::isNotBlank, "Target name is mandatory")
+			.bind(TargetEntity::getName, TargetEntity::setName);
 
 		// Target type
 		ComboBox<TargetType> targetTypeComboBox = new ComboBox<>();
@@ -53,8 +54,9 @@ public class AssociationAddUserDialog extends Dialog {
 		targetTypeComboBox.setItemLabelGenerator(TargetType::getDescription);
 		targetTypeComboBox.setPlaceholder("Select Target Type");
 		targetTypeComboBox.setItems(TargetType.values());
-		binder.forField(targetTypeComboBox).withValidator(Objects::nonNull, "Target type is mandatory")
-				.bind(TargetEntity::getType, TargetEntity::setType);
+		binder.forField(targetTypeComboBox)
+			.withValidator(Objects::nonNull, "Target type is mandatory")
+			.bind(TargetEntity::getType, TargetEntity::setType);
 
 		// Layout
 		HorizontalLayout inputLayout = new HorizontalLayout();

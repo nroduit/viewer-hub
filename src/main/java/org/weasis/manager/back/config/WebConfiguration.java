@@ -6,6 +6,7 @@ import com.fasterxml.jackson.dataformat.xml.ser.ToXmlGenerator;
 import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.converter.ByteArrayHttpMessageConverter;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
@@ -26,6 +27,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 	public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
 		converters.add(mappingJackson2XmlHttpMessageConverter(new Jackson2ObjectMapperBuilder()));
 		converters.add(new StringHttpMessageConverter());
+		converters.add(new ByteArrayHttpMessageConverter());
 		converters.add(new MappingJackson2HttpMessageConverter());
 	}
 

@@ -5,7 +5,7 @@ import com.vaadin.flow.component.Html;
 import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.dependency.JsModule;
 import com.vaadin.flow.component.html.Div;
-import com.vaadin.flow.component.icon.IronIcon;
+import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import org.weasis.manager.back.model.Message;
 import org.weasis.manager.back.model.MessageLevel;
@@ -49,7 +49,7 @@ public class MessageBox extends Composite<Div> {
 
 	private Div contentDiv;
 
-	private IronIcon icon;
+	private Icon icon;
 
 	// DATA
 	private Message message;
@@ -163,19 +163,19 @@ public class MessageBox extends Composite<Div> {
 	private void createIcon() {
 		if (message != null) {
 			if (MessageLevel.INFO == message.getLevel()) {
-				icon = new IronIcon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
+				icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
 			}
 			else if (MessageLevel.SUCCESS == message.getLevel()) {
-				icon = new IronIcon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
+				icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
 			}
 			else if (MessageLevel.WARN == message.getLevel()) {
-				icon = new IronIcon(ICONS_COLLECTION, WARNING_ICON);
+				icon = new Icon(ICONS_COLLECTION, WARNING_ICON);
 			}
 			else if (MessageLevel.ERROR == message.getLevel()) {
-				icon = new IronIcon(ICONS_COLLECTION, ERROR_OUTLINE_ICON);
+				icon = new Icon(ICONS_COLLECTION, ERROR_OUTLINE_ICON);
 			}
 			else {
-				icon = new IronIcon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
+				icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
 			}
 		}
 	}

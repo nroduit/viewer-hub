@@ -62,23 +62,96 @@ public class CryptographyServiceImpl implements CryptographyService {
 	}
 
 	@Override
+	public void encode(@Valid WeasisSearchCriteria weasisSearchCriteria) {
+		if (enabled) {
+			// Patient Ids
+			weasisSearchCriteria.setPatientID(weasisSearchCriteria.getPatientID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
+			// Accession numbers
+			weasisSearchCriteria.setAccessionNumber(weasisSearchCriteria.getAccessionNumber()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
+			// Study UIDs
+			weasisSearchCriteria.setStudyUID(weasisSearchCriteria.getStudyUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
+			// Series UIDs
+			weasisSearchCriteria.setSeriesUID(weasisSearchCriteria.getSeriesUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
+			// Objects UIDs
+			weasisSearchCriteria.setObjectUID(weasisSearchCriteria.getObjectUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
+		}
+	}
+
+	@Override
 	public void decode(@Valid WeasisSearchCriteria weasisSearchCriteria) {
 		if (enabled) {
 			// Patient Ids
-			weasisSearchCriteria.setPatientID(weasisSearchCriteria.getPatientID().stream()
-					.filter(StringUtils::isNotBlank).map(this::decode).collect(Collectors.toSet()));
+			weasisSearchCriteria.setPatientID(weasisSearchCriteria.getPatientID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
 			// Accession numbers
-			weasisSearchCriteria.setAccessionNumber(weasisSearchCriteria.getAccessionNumber().stream()
-					.filter(StringUtils::isNotBlank).map(this::decode).collect(Collectors.toSet()));
+			weasisSearchCriteria.setAccessionNumber(weasisSearchCriteria.getAccessionNumber()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
 			// Study UIDs
-			weasisSearchCriteria.setStudyUID(weasisSearchCriteria.getStudyUID().stream().filter(StringUtils::isNotBlank)
-					.map(this::decode).collect(Collectors.toSet()));
+			weasisSearchCriteria.setStudyUID(weasisSearchCriteria.getStudyUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
 			// Series UIDs
-			weasisSearchCriteria.setSeriesUID(weasisSearchCriteria.getSeriesUID().stream()
-					.filter(StringUtils::isNotBlank).map(this::decode).collect(Collectors.toSet()));
+			weasisSearchCriteria.setSeriesUID(weasisSearchCriteria.getSeriesUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
 			// Objects UIDs
-			weasisSearchCriteria.setObjectUID(weasisSearchCriteria.getObjectUID().stream()
-					.filter(StringUtils::isNotBlank).map(this::decode).collect(Collectors.toSet()));
+			weasisSearchCriteria.setObjectUID(weasisSearchCriteria.getObjectUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
+		}
+	}
+
+	@Override
+	public void encode(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
+		if (enabled) {
+			// Patient Id
+			if (StringUtils.isNotBlank(weasisIHESearchCriteria.getPatientID())) {
+				weasisIHESearchCriteria.setPatientID(encode(weasisIHESearchCriteria.getPatientID()));
+			}
+			// Accession numbers
+			weasisIHESearchCriteria.setAccessionNumber(weasisIHESearchCriteria.getAccessionNumber()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
+			// Study UIDs
+			weasisIHESearchCriteria.setStudyUID(weasisIHESearchCriteria.getStudyUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::encode)
+				.collect(Collectors.toSet()));
 		}
 	}
 
@@ -90,11 +163,17 @@ public class CryptographyServiceImpl implements CryptographyService {
 				weasisIHESearchCriteria.setPatientID(decode(weasisIHESearchCriteria.getPatientID()));
 			}
 			// Accession numbers
-			weasisIHESearchCriteria.setAccessionNumber(weasisIHESearchCriteria.getAccessionNumber().stream()
-					.filter(StringUtils::isNotBlank).map(this::decode).collect(Collectors.toSet()));
+			weasisIHESearchCriteria.setAccessionNumber(weasisIHESearchCriteria.getAccessionNumber()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
 			// Study UIDs
-			weasisIHESearchCriteria.setStudyUID(weasisIHESearchCriteria.getStudyUID().stream()
-					.filter(StringUtils::isNotBlank).map(this::decode).collect(Collectors.toSet()));
+			weasisIHESearchCriteria.setStudyUID(weasisIHESearchCriteria.getStudyUID()
+				.stream()
+				.filter(StringUtils::isNotBlank)
+				.map(this::decode)
+				.collect(Collectors.toSet()));
 		}
 	}
 

@@ -1,6 +1,7 @@
 package org.weasis.manager.back.service;
 
 import java.util.Collection;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 
@@ -8,6 +9,8 @@ import org.weasis.manager.back.model.manifest.Manifest;
  * Use to manage cache
  */
 public interface CacheService {
+
+	// ================= Manifest ====================
 
 	/**
 	 * Determine the key depending on the search criteria in parameters
@@ -48,13 +51,15 @@ public interface CacheService {
 	 */
 	void removeAllManifest();
 
+	// ================= Package Version ====================
+
 	/**
 	 * Add the key and package version in the cache
 	 * @param versionRequested Key which represents the version requested
 	 * @param versionToUse Version to add in the cache
 	 * @return Package version set in the cache
 	 */
-	String putPackageVersion(String versionRequested, String versionToUse);
+	PackageVersionEntity putPackageVersion(String versionRequested, PackageVersionEntity versionToUse);
 
 	/**
 	 * Retrieve the package version depending on the package version requested in
@@ -62,7 +67,7 @@ public interface CacheService {
 	 * @param versionRequested Key to retrieve
 	 * @return package version found
 	 */
-	String getPackageVersion(String versionRequested);
+	PackageVersionEntity getPackageVersion(String versionRequested);
 
 	/**
 	 * Remove the package version corresponding to the key
@@ -72,9 +77,9 @@ public interface CacheService {
 
 	/**
 	 * Get all package version
-	 * @return list of package versoin found
+	 * @return list of package version found
 	 */
-	Collection<String> getAllPackageVersion();
+	Collection<PackageVersionEntity> getAllPackageVersion();
 
 	/**
 	 * Remove all package version

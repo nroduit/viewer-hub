@@ -23,7 +23,7 @@ class ManifestServiceImplTest {
 	private final ConnectorQueryService connectorQueryService = Mockito.mock(ConnectorQueryService.class);
 
 	private final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties = Mockito
-			.mock(SearchCriteriaConfigurationProperties.class);
+		.mock(SearchCriteriaConfigurationProperties.class);
 
 	private ManifestService manifestService;
 
@@ -58,8 +58,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromSopInstanceUids(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromSopInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -69,14 +69,14 @@ class ManifestServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 		weasisSearchCriteria.setObjectUID(new LinkedHashSet<>(List.of("uid")));
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.SOP_INSTANCE_UID));
+			.thenReturn(Set.of(QueryLevelType.SOP_INSTANCE_UID));
 
 		// Call service
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromSopInstanceUids(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromSopInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -91,8 +91,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromSeriesInstanceUids(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromSeriesInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -102,14 +102,14 @@ class ManifestServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 		weasisSearchCriteria.setSeriesUID(new LinkedHashSet<>(List.of("uid")));
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.SERIE_INSTANCE_UID));
+			.thenReturn(Set.of(QueryLevelType.SERIE_INSTANCE_UID));
 
 		// Call service
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromSeriesInstanceUids(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromSeriesInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -124,8 +124,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromStudyAccessionNumbers(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -135,14 +135,14 @@ class ManifestServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 		weasisSearchCriteria.setAccessionNumber(new LinkedHashSet<>(List.of("uid")));
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER));
+			.thenReturn(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER));
 
 		// Call service
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromStudyAccessionNumbers(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -157,8 +157,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromStudyInstanceUids(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -168,14 +168,14 @@ class ManifestServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 		weasisSearchCriteria.setStudyUID(new LinkedHashSet<>(List.of("uid")));
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.STUDY_INSTANCE_UID));
+			.thenReturn(Set.of(QueryLevelType.STUDY_INSTANCE_UID));
 
 		// Call service
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromStudyInstanceUids(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -190,8 +190,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromPatientIds(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -201,14 +201,14 @@ class ManifestServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 		weasisSearchCriteria.setPatientID(new LinkedHashSet<>(List.of("uid")));
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.PATIENT_ID));
+			.thenReturn(Set.of(QueryLevelType.PATIENT_ID));
 
 		// Call service
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromPatientIds(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -237,8 +237,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromStudyAccessionNumbers(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -249,14 +249,14 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setAccessionNumber(new LinkedHashSet<>(List.of("uid")));
 		weasisIHESearchCriteria.setRequestType(IHERequestType.STUDY);
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER));
+			.thenReturn(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER));
 
 		// Call service
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromStudyAccessionNumbers(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -272,8 +272,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromStudyInstanceUids(Mockito.any(),
-				Mockito.any(), Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -284,14 +284,14 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setAccessionNumber(new LinkedHashSet<>(List.of("uid")));
 		weasisIHESearchCriteria.setRequestType(IHERequestType.STUDY);
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.STUDY_INSTANCE_UID));
+			.thenReturn(Set.of(QueryLevelType.STUDY_INSTANCE_UID));
 
 		// Call service
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromStudyInstanceUids(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -307,8 +307,8 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.atLeastOnce()).buildFromPatientIds(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
+			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -319,14 +319,14 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setPatientID("uid");
 		weasisIHESearchCriteria.setRequestType(IHERequestType.PATIENT);
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated())
-				.thenReturn(Set.of(QueryLevelType.PATIENT_ID));
+			.thenReturn(Set.of(QueryLevelType.PATIENT_ID));
 
 		// Call service
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
 
 		// Test results
-		Mockito.verify(connectorQueryService, Mockito.never()).buildFromPatientIds(Mockito.any(), Mockito.any(),
-				Mockito.any());
+		Mockito.verify(connectorQueryService, Mockito.never())
+			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test

@@ -41,7 +41,7 @@ class DisplayServiceImplTest {
 
 		// Test results
 		Mockito.verify(cacheServiceMock, Mockito.times(1))
-				.constructManifestKeyDependingOnSearchParameters(Mockito.any());
+			.constructManifestKeyDependingOnSearchParameters(Mockito.any());
 	}
 
 	@Test
@@ -51,7 +51,7 @@ class DisplayServiceImplTest {
 
 		// Mock
 		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
-				.thenReturn(null);
+			.thenReturn(null);
 
 		// Call service
 		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
@@ -67,7 +67,7 @@ class DisplayServiceImplTest {
 
 		// Mock
 		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
-				.thenReturn("key");
+			.thenReturn("key");
 
 		// Call service
 		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
@@ -87,7 +87,7 @@ class DisplayServiceImplTest {
 
 		// Mock
 		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
-				.thenReturn("key");
+			.thenReturn("key");
 
 		// Call service
 		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
@@ -110,7 +110,7 @@ class DisplayServiceImplTest {
 
 		// Mock
 		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
-				.thenReturn("key");
+			.thenReturn("key");
 
 		// Call service
 		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);

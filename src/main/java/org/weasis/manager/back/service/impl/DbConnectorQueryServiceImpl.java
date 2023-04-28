@@ -114,10 +114,12 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 		SqlParameterSource parameters = new MapSqlParameterSource(paramName, searchValues);
 
 		// Execute query
-		List<DbConnectorResult> dbConnectorResults = namedParameterJdbcTemplate.query(
-				new StringBuilder().append(connector.getDbConnector().getQuery().getSelect())
-						.append(DbQueryConstant.AND).append(searchColumnName).append(inParamName).toString(),
-				parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
+		List<DbConnectorResult> dbConnectorResults = namedParameterJdbcTemplate
+			.query(new StringBuilder().append(connector.getDbConnector().getQuery().getSelect())
+				.append(DbQueryConstant.AND)
+				.append(searchColumnName)
+				.append(inParamName)
+				.toString(), parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
 
 		// Route to weasis-manager default db
 		currentTenant.clear();
@@ -138,19 +140,22 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 		if (dbConnectorResults != null) {
 			// Patients
-			patients = dbConnectorResults.stream().map(rs -> new Patient(rs.getPatientId(), rs.getPatientName(),
-					rs.getPatientBirthDate(), DicomPatientSex.valueOf(rs.getPatientSex()))).collect(Collectors.toSet());
+			patients = dbConnectorResults.stream()
+				.map(rs -> new Patient(rs.getPatientId(), rs.getPatientName(), rs.getPatientBirthDate(),
+						DicomPatientSex.valueOf(rs.getPatientSex())))
+				.collect(Collectors.toSet());
 
 			// Studies
 			patients.forEach(patient -> patient.setStudies(dbConnectorResults.stream()
-					.filter(rs -> Objects.equals(rs.getPatientId(), patient.getPatientID()))
-					.map(rsp -> new Study(rsp.getStudyInstanceUid(), rsp.getStudyDescription(), rsp.getStudyDate(),
-							rsp.getAccessionNumber(), rsp.getStudyId(), rsp.getReferringPhysicianName()))
-					.collect(Collectors.toSet())));
+				.filter(rs -> Objects.equals(rs.getPatientId(), patient.getPatientID()))
+				.map(rsp -> new Study(rsp.getStudyInstanceUid(), rsp.getStudyDescription(), rsp.getStudyDate(),
+						rsp.getAccessionNumber(), rsp.getStudyId(), rsp.getReferringPhysicianName()))
+				.collect(Collectors.toSet())));
 
 			// Series
-			patients.forEach(patient -> patient.getStudies().forEach(study -> study.setSeries(dbConnectorResults
-					.stream().filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
+			patients.forEach(patient -> patient.getStudies()
+				.forEach(study -> study.setSeries(dbConnectorResults.stream()
+					.filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
 					.map(rss -> new Serie(rss.getSeriesInstanceUid(), rss.getSeriesDescription(), rss.getSeriesNumber(),
 							rss.getModality(), connector.getWado().getTransferSyntaxUid(),
 							connector.getWado().getCompressionRate()))
@@ -158,10 +163,11 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 			// Instance
 			patients.forEach(patient -> patient.getStudies()
-					.forEach(study -> study.getSeries().forEach(serie -> serie.setInstances(dbConnectorResults.stream()
-							.filter(rs -> Objects.equals(rs.getSeriesInstanceUid(), serie.getSeriesInstanceUID()))
-							.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getInstanceNumber()))
-							.collect(Collectors.toSet())))));
+				.forEach(study -> study.getSeries()
+					.forEach(serie -> serie.setInstances(dbConnectorResults.stream()
+						.filter(rs -> Objects.equals(rs.getSeriesInstanceUid(), serie.getSeriesInstanceUID()))
+						.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getInstanceNumber()))
+						.collect(Collectors.toSet())))));
 		}
 
 		return patients;
