@@ -1,0 +1,54 @@
+package org.weasis.manager.back.service;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
+import org.weasis.manager.back.model.SearchCriteria;
+import org.weasis.manager.back.model.manifest.Manifest;
+
+/**
+ * Used to make requests to the different configured connectors
+ */
+public interface ConnectorQueryService {
+
+	/**
+	 * Fill manifest from patients ids requests
+	 * @param manifest Manifest to fill
+	 * @param patientIds Patient ids to look for
+	 * @param searchCriteria Search criteria
+	 */
+	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria);
+
+	/**
+	 * Fill manifest from study instance uids requests
+	 * @param manifest Manifest to fill
+	 * @param studyInstanceUids Study instance uids to look for
+	 * @param archives Archives
+	 */
+	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives);
+
+	/**
+	 * Fill manifest from study accession numbers requests
+	 * @param manifest Manifest to fill
+	 * @param studyAccessionNumbers Study accession numbers to look for
+	 * @param archives Archives
+	 */
+	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
+			LinkedHashSet<String> archives);
+
+	/**
+	 * Fill manifest from serie instance uids requests
+	 * @param manifest Manifest to fill
+	 * @param seriesInstanceUids Serie instance uids numbers to look for
+	 * @param archives Archives
+	 */
+	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives);
+
+	/**
+	 * Fill manifest from sop instance uids requests
+	 * @param manifest Manifest to fill
+	 * @param sopInstanceUids Sop instance uids numbers to look for
+	 * @param archives Archives
+	 */
+	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives);
+
+}

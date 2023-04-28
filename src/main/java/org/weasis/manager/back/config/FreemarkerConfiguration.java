@@ -1,0 +1,28 @@
+package org.weasis.manager.back.config;
+
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.beans.BeansException;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.config.BeanPostProcessor;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer;
+
+@Configuration
+public class FreemarkerConfiguration implements BeanPostProcessor {
+
+	@Value("${weasis-manager.server.url}")
+	private String weasisManagerServerUrl;
+
+	@Override
+	public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
+		if (bean instanceof FreeMarkerConfigurer) {
+			FreeMarkerConfigurer configurer = (FreeMarkerConfigurer) bean;
+			Map<String, Object> sharedVariables = new HashMap<>();
+			sharedVariables.put("weasisManagerServerUrl", weasisManagerServerUrl);
+			configurer.setFreemarkerVariables(sharedVariables);
+		}
+		return bean;
+	}
+
+}

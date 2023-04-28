@@ -1,0 +1,17 @@
+version: '3.7'
+
+services:
+
+  weasis-manager-db:
+    image: repo-docker.hcuge.ch:9082/postgres:14.4-alpine
+    environment:
+      POSTGRES_DB: weasis-manager
+      POSTGRES_USER: weasis-manager
+      POSTGRES_PASSWORD: weasis-manager
+    ports:
+      - "45101:5432"
+
+  weasis-manager-cache:
+    image: redis:latest
+    ports:
+      - "6379:6379"

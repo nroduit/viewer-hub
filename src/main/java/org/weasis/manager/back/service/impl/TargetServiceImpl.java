@@ -1,0 +1,233 @@
+package org.weasis.manager.back.service.impl;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import javax.validation.Valid;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+import org.weasis.manager.back.controller.exception.ParameterException;
+import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.enums.TargetType;
+import org.weasis.manager.back.repository.TargetRepository;
+import org.weasis.manager.back.service.TargetService;
+
+/**
+ * Service managing the targets
+ */
+@Service
+@Transactional
+@Slf4j
+public class TargetServiceImpl implements TargetService {
+
+	// Repositories
+	private final TargetRepository targetRepository;
+
+	@Autowired
+	public TargetServiceImpl(TargetRepository targetRepository) {
+		this.targetRepository = targetRepository;
+	}
+
+	@Override
+	public List<TargetEntity> retrieveTargets() {
+		return targetRepository.findAll();
+	}
+
+	@Override
+	public List<TargetEntity> retrieveTargetsByType(TargetType targetType) {
+		log.debug("retrieveTargetsByType");
+		// Retrieve the different targets from DB
+		return targetRepository.findByType(targetType);
+	}
+
+	@Override
+	public TargetEntity retrieveTargetByNameAndType(String targetName, TargetType targetType) {
+		log.debug("retrieveTargetByNameAndType");
+		// Retrieve the DB
+		return targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
+	}
+
+	@Override
+	public TargetEntity retrieveTargetByName(String targetName) {
+		log.debug("retrieveTargetByName");
+		// Retrieve the target
+		return targetRepository.findByNameIgnoreCase(targetName);
+	}
+
+	@Override
+	public List<TargetEntity> retrieveTargetsByIds(List<Long> targetIds) {
+		log.debug("retrieveTargetsByIds");
+		// Retrieve the target
+		return targetRepository.findAllById(targetIds);
+	}
+
+	@Override
+	public List<TargetEntity> createTargets(@Valid List<TargetEntity> targets) {
+		log.debug("createTargets");
+		// Save the targets provided
+		return targetRepository.saveAll(targets);
+	}
+
+	@Override
+	public boolean targetExistsByNameAndType(String targetName, TargetType targetType) {
+		return targetRepository.existsByNameIgnoreCaseAndType(targetName, targetType);
+	}
+
+	@Override
+	public boolean targetExistsByName(String targetName) {
+		return targetRepository.existsByNameIgnoreCase(targetName);
+	}
+
+	@Override
+	public boolean containsAGroup(@Valid List<TargetEntity> targets) {
+		return targets.stream()
+			.anyMatch(t -> Objects.equals(TargetType.HOST_GROUP,
+					targetRepository.findByNameIgnoreCase(t.getName()).getType())
+					|| Objects.equals(TargetType.USER_GROUP,
+							targetRepository.findByNameIgnoreCase(t.getName()).getType()));
+	}
+
+	@Override
+	public void checkParametersAssociation(String groupName, @Valid List<TargetEntity> targets, TargetType targetType,
+			String messageType) {
+
+		// Determine the target type of the group
+		TargetType groupType = Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP
+				: TargetType.USER_GROUP;
+
+		if (groupName == null || groupName.trim().isEmpty() || targets.isEmpty()
+				|| targets.stream().anyMatch(t -> t.getName() == null)) {
+			// case there is an error in the name of the group name / group name is empty
+			// / empty target list / wrong parameter in the targets
+			throw new ParameterException("Associations not %s: wrong parameters".formatted(messageType));
+		}
+		else if (!targetExistsByNameAndType(groupName, groupType)) {
+			// case group name does not exist in database
+			throw new ParameterException("Associations not %s: group does not exist".formatted(messageType));
+		}
+		else if (targets.stream().anyMatch(t -> !targetExistsByNameAndType(t.getName(), targetType))) {
+			// case there is one of the target which does not exist
+			throw new ParameterException(
+					"Associations not %s: one of the member does not exist or does not have the correct target type:%s"
+						.formatted(messageType, targetType.getCode()));
+		}
+		else if (containsAGroup(targets)) {
+			// case there is one of the target which is a group
+			throw new ParameterException("Associations not %s: one of the member is a group".formatted(messageType));
+		}
+	}
+
+	@Override
+	public void checkParametersDeleteTarget(String targetName) {
+
+		if (targetName == null || targetName.trim().isEmpty()) {
+			// case there is an error in the name of the target: empty or not filled
+			throw new ParameterException("Delete not done: wrong parameters");
+		}
+		else if (!targetRepository.existsByNameIgnoreCase(targetName)) {
+			// case target not existing
+			throw new ParameterException("Delete not done: target not existing");
+		}
+	}
+
+	@Override
+	public void deleteTarget(@Valid TargetEntity target) {
+		// Delete target
+		targetRepository.delete(target);
+	}
+
+	@Override
+	public Page<TargetEntity> retrieveTargets(boolean hasFilterInputBelongToMemberOf,
+			Set<Long> idsFilterBelongToMemberOf, String targetName, TargetType targetType, Pageable pageable) {
+		Page<TargetEntity> targetsFound;
+
+		// Check which filters have inputs
+		boolean checkFiltersTargetNameTypeEmpty = (targetName == null || targetName.trim().isEmpty())
+				&& targetType == null;
+		boolean checkFiltersTargetNameNotEmptyAndTypeEmpty = targetName != null && !targetName.trim().isEmpty()
+				&& targetType == null;
+
+		// Case no input in the filter BelongToMemberOf
+		if (idsFilterBelongToMemberOf.isEmpty() && !hasFilterInputBelongToMemberOf) {
+			if (checkFiltersTargetNameTypeEmpty) {
+				targetsFound = targetRepository.findAll(pageable);
+			}
+			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
+				targetsFound = targetRepository.findByNameContainingIgnoreCase(targetName, pageable);
+			}
+			else {
+				targetsFound = targetRepository.findByNameContainingIgnoreCaseAndType(targetName, targetType, pageable);
+			}
+		}
+		else {
+			// Case inputs in the filter BelongToMemberOf
+			if (checkFiltersTargetNameTypeEmpty) {
+				targetsFound = targetRepository.findByIdIn(idsFilterBelongToMemberOf, pageable);
+			}
+			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
+				targetsFound = targetRepository.findByNameContainingIgnoreCaseAndIdIn(targetName,
+						idsFilterBelongToMemberOf, pageable);
+			}
+			else {
+				targetsFound = targetRepository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
+						idsFilterBelongToMemberOf, pageable);
+			}
+		}
+
+		return targetsFound;
+	}
+
+	@Override
+	public int countTargetEntities(boolean hasFilterInputBelongToMemberOf, Set<Long> idsFilterBelongToMemberOf,
+			String targetName, TargetType targetType) {
+		int count;
+
+		// Check which filters have inputs
+		boolean checkFiltersTargetNameTypeEmpty = (targetName == null || targetName.trim().isEmpty())
+				&& targetType == null;
+		boolean checkFiltersTargetNameNotEmptyAndTypeEmpty = targetName != null && !targetName.trim().isEmpty()
+				&& targetType == null;
+
+		// Case no input in the filter BelongToMemberOf
+		if (idsFilterBelongToMemberOf.isEmpty() && !hasFilterInputBelongToMemberOf) {
+			if (checkFiltersTargetNameTypeEmpty) {
+				count = (int) targetRepository.count();
+			}
+			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
+				count = targetRepository.countByNameContainingIgnoreCase(targetName);
+			}
+			else {
+				count = targetRepository.countByNameContainingIgnoreCaseAndType(targetName, targetType);
+			}
+		}
+		else {
+			// Case inputs in the filter BelongToMemberOf
+			if (checkFiltersTargetNameTypeEmpty) {
+				count = targetRepository.countByIdIn(idsFilterBelongToMemberOf);
+			}
+			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
+				count = targetRepository.countByNameContainingIgnoreCaseAndIdIn(targetName, idsFilterBelongToMemberOf);
+			}
+			else {
+				count = targetRepository.countByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
+						idsFilterBelongToMemberOf);
+			}
+		}
+		return count;
+	}
+
+	@Override
+	public List<TargetEntity> retrieveTargetsContainingName(String name) {
+		return targetRepository.findByNameContainingIgnoreCase(name);
+	}
+
+	@Override
+	public int countTargetsContainingName(String name) {
+		return targetRepository.countByNameContainingIgnoreCase(name);
+	}
+
+}
