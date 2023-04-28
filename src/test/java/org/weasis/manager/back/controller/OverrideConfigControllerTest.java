@@ -37,7 +37,7 @@ class OverrideConfigControllerTest {
 	}
 
 	@Test
-	void give_validParams_when_retrievingConfigurationProperties_then_shouldBeOk() throws Exception {
+	void given_validParams_when_retrievingConfigurationProperties_then_shouldBeOk() throws Exception {
 		// Init data
 		OverrideConfigEntity overrideConfig = new OverrideConfigEntity();
 		overrideConfig.setWeasisName("weasisName");

@@ -44,24 +44,6 @@ public class OverrideConfigController {
 		this.overrideConfigService = overrideConfigService;
 	}
 
-	// TODO: to remove
-
-	// @PostMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = {
-	// MediaType.APPLICATION_JSON_VALUE })
-	// public OverrideConfigEntity createOverride(@RequestBody @Valid OverrideConfigEntity
-	// overrideConfig) {
-	// return overrideConfigService.create(overrideConfig);
-	// }
-
-	// TODO: to remove
-
-	// @PutMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = {
-	// MediaType.APPLICATION_JSON_VALUE })
-	// public OverrideConfigEntity updateOverride(@RequestBody @Valid OverrideConfigEntity
-	// overrideConfig) {
-	// return overrideConfigService.update(overrideConfig);
-	// }
-
 	@GetMapping(value = "/properties", produces = { MediaType.TEXT_PLAIN_VALUE })
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId)
