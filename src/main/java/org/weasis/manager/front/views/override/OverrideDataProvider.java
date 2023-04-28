@@ -30,16 +30,10 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	// Services
 	private final OverrideLogic overrideLogic;
 
-	// Default sort order
-	private List<QuerySortOrder> defaultSortOrders;
-
 	@Autowired
 	public OverrideDataProvider(OverrideLogic overrideLogic) {
 		super();
 		this.overrideLogic = overrideLogic;
-
-		// Default sort order
-		setSortOrders();
 	}
 
 	@Override
@@ -50,25 +44,18 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 
 	@Override
 	protected List<QuerySortOrder> getDefaultSortOrders() {
-		return defaultSortOrders;
+		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
+		builder.thenDesc("packageVersionVersionNumber")
+			.thenAsc("packageVersionQualifier")
+			.thenAsc("launchConfigName")
+			.thenAsc("targetName");
+		return builder.build();
 	}
 
 	@Override
 	protected int sizeInBackEnd(Query<T, OverrideConfigFilter> query) {
 		OverrideConfigFilter filter = query.getFilter().orElse(new OverrideConfigFilter());
 		return overrideLogic.countOverrideConfigs(filter);
-	}
-
-	/**
-	 * Default sort order
-	 */
-	private void setSortOrders() {
-		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
-		builder.thenDesc("packageVersionVersionNumber")
-			.thenAsc("packageVersionQualifier")
-			.thenAsc("launchConfigName")
-			.thenAsc("targetName");
-		defaultSortOrders = builder.build();
 	}
 
 }

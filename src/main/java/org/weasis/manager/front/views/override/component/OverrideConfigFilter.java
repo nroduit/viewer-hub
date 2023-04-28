@@ -26,7 +26,6 @@ public class OverrideConfigFilter {
 		this.packageVersion = "";
 		this.launchConfig = "";
 		this.group = "";
-
 	}
 
 	public String getPackageVersion() {

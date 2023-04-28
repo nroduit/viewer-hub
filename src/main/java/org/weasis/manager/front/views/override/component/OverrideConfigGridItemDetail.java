@@ -537,7 +537,6 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		weasisFormLayout.setResponsiveSteps(new ResponsiveStep("0", 4));
 		weasisFormLayout.setWidthFull();
 		return weasisFormLayout;
-
 	}
 
 	/**
@@ -547,24 +546,6 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	public void buildDetailsToDisplay(OverrideConfigEntity overrideConfigEntity) {
 		determineTextFieldsDisplay();
 		binder.setBean(overrideConfigEntity);
-	}
-
-	/**
-	 * Check value is not null otherwise return empty string
-	 * @param valueToEvaluate Value to evaluate
-	 * @return if null empty string otherwise value
-	 */
-	private String checkStringNullValue(String valueToEvaluate) {
-		return valueToEvaluate == null ? "" : valueToEvaluate;
-	}
-
-	/**
-	 * Check value is not null otherwise return empty string
-	 * @param valueToEvaluate Value to evaluate
-	 * @return if null empty string otherwise value
-	 */
-	private String checkIntegerNullValue(Integer valueToEvaluate) {
-		return valueToEvaluate == null ? "" : valueToEvaluate.toString();
 	}
 
 	public TextField getWeasisName() {

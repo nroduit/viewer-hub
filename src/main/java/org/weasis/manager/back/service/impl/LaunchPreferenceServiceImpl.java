@@ -1,6 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -63,7 +62,7 @@ import org.weasis.manager.back.util.XmlUtil;
 @Service
 @Transactional
 @Slf4j
-public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Serializable {
+public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	private static final long serialVersionUID = 6169958674513752164L;
 
@@ -237,8 +236,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		PackageVersionEntity packageVersionToUse = determineWeasisPackageVersion(userAgent, launchProperties);
 
 		// Determine the url which will be used to retrieve the configuration properties
-		// for the
-		// package version/ launch config/group of the user/host requested
+		// for the package version/ launch config/group of the user/host requested
 		determineConfigurationPropertiesUrl(user, host, config, launchProperties, packageVersionToUse);
 
 		return launchProperties;
@@ -266,19 +264,20 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 		targetsToLookFor.sort(new TargetOrderComparator());
 
 		// Set in the variables of freemarker
-		retrieveOverrideConfigToUse(packageVersionToUse, launchConfigEntity, targetsToLookFor, launchProperties);
+		fillFreeMarkerMapForLaunchPackageGroupToUse(packageVersionToUse, launchConfigEntity, targetsToLookFor,
+				launchProperties);
 	}
 
 	/**
-	 * Retrieve the key of the configuration properties cache to use depending on the
-	 * launch config and the groups of the user/host
+	 * Fill in the MultiValueMap the package version, group and launch config id in order
+	 * to use them in the freemarker template
 	 * @param packageVersion Package version to evaluate
 	 * @param launchConfig Launch config to evaluate
 	 * @param groups Groups of the user/host
-	 * @return key of the cache
 	 */
-	public void retrieveOverrideConfigToUse(PackageVersionEntity packageVersion, LaunchConfigEntity launchConfig,
-			List<TargetEntity> groups, MultiValueMap<String, String> launchProperties) {
+	public void fillFreeMarkerMapForLaunchPackageGroupToUse(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig, List<TargetEntity> groups,
+			MultiValueMap<String, String> launchProperties) {
 		// Package version never null otherwise should have thrown an exception before:
 		// set directly the package version
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID, packageVersion.getId().toString());
@@ -388,6 +387,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 			// Targets
 			Optional<TargetEntity> target = targets.stream()
+				.filter(Objects::nonNull)
 				.filter(targetEntity -> Objects.equals(launch.getLaunchEntityPK().getTargetId(), targetEntity.getId()))
 				.findAny();
 			if (!target.isPresent()) {
@@ -397,6 +397,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 			// Prefered
 			Optional<LaunchPreferredEntity> prefered = launchPrefered.stream()
+				.filter(Objects::nonNull)
 				.filter(preferedEntity -> Objects.equals(launch.getLaunchEntityPK().getLaunchPreferredId(),
 						preferedEntity.getId()))
 				.findAny();
@@ -407,6 +408,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService, Ser
 
 			// Config
 			Optional<LaunchConfigEntity> config = launchConfigs.stream()
+				.filter(Objects::nonNull)
 				.filter(launchConfigEntity -> Objects.equals(launch.getLaunchEntityPK().getLaunchConfigId(),
 						launchConfigEntity.getId()))
 				.findAny();
