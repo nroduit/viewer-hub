@@ -137,6 +137,7 @@
       <groupId>com.vaadin</groupId>
       <!-- Replace artifactId with vaadin-core to use only free components -->
       <artifactId>vaadin</artifactId>
+      <version>${vaadin.version}</version>
       <exclusions>
         <!-- Webjars are only needed when running in Vaadin 13 compatibility mode -->
         <exclusion>

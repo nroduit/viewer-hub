@@ -370,9 +370,9 @@ public class PackageServiceImpl implements PackageService {
 			Map<String, Set<ComparableVersion>> reverseOrderedComparableVersionAvailableMapByQualifier) {
 		Map<String, String> availablePackageVersionMapping = new HashMap<>();
 		qualifiers.forEach(qualifier -> minimalReleaseVersions
-			.forEach(minimalReleaseVersion -> evaluateAvailablePackageVersionMapping(
+			.forEach(minimalReleaseVersionToEvaluate -> evaluateAvailablePackageVersionMapping(
 					reverseOrderedComparableVersionAvailableMapByQualifier, availablePackageVersionMapping, qualifier,
-					minimalReleaseVersion)));
+					minimalReleaseVersionToEvaluate, minimalReleaseVersions)));
 		return availablePackageVersionMapping;
 	}
 
@@ -383,14 +383,16 @@ public class PackageServiceImpl implements PackageService {
 	 * containing a reverse order list of available package installed in weasis-manager
 	 * @param availablePackageVersionMapping Available package version map to fill
 	 * @param qualifier Qualifier
-	 * @param minimalReleaseVersion Minimal release version
+	 * @param minimalReleaseVersionToEvaluate Minimal release version to evaluate
+	 * @param allMinimalReleaseVersions All minimal release versions
 	 */
 	private static void evaluateAvailablePackageVersionMapping(
 			Map<String, Set<ComparableVersion>> reverseOrderedComparableVersionAvailableMapByQualifier,
 			Map<String, String> availablePackageVersionMapping, String qualifier,
-			MinimalReleaseVersion minimalReleaseVersion) {
+			MinimalReleaseVersion minimalReleaseVersionToEvaluate,
+			List<MinimalReleaseVersion> allMinimalReleaseVersions) {
 		// Retrieve the release version
-		String releaseVersion = minimalReleaseVersion.getReleaseVersion();
+		String releaseVersion = minimalReleaseVersionToEvaluate.getReleaseVersion();
 
 		// Retrieve the major release number of the release version in order to filter the
 		// available package
@@ -398,7 +400,8 @@ public class PackageServiceImpl implements PackageService {
 		String majorReleaseNumber = releaseVersion.substring(0, releaseVersion.indexOf(StringUtil.DOT));
 
 		// Retrieve the minimal version as a ComparableVersion
-		ComparableVersion comparableMinimalVersion = new ComparableVersion(minimalReleaseVersion.getMinimalVersion());
+		ComparableVersion comparableMinimalVersion = new ComparableVersion(
+				minimalReleaseVersionToEvaluate.getMinimalVersion());
 
 		// Retrieve the reverse ordered versions for this specific qualifier filtered by
 		// major release number
@@ -414,7 +417,12 @@ public class PackageServiceImpl implements PackageService {
 		// Find the latest version installed in weasis-manager above the minimal version
 		// of the release
 		ComparableVersion comparableVersion = availableVersionsToCompare.stream()
-			.filter(av -> av.compareTo(comparableMinimalVersion) > 0)
+			.filter(Objects::nonNull)
+			// Keep available versions above the one requested
+			.filter(av -> av.compareTo(comparableMinimalVersion) >= 0)
+			// Keep available versions where the minimum version is below the one
+			// requested
+			.filter(av -> filterOnMinimumVersion(minimalReleaseVersionToEvaluate, allMinimalReleaseVersions, av))
 			.findFirst()
 			.orElse(null);
 
@@ -428,6 +436,29 @@ public class PackageServiceImpl implements PackageService {
 		else {
 			availablePackageVersionMapping.put(releaseVersion + qualifier, null);
 		}
+	}
+
+	/**
+	 * Filter based on minimum version
+	 * @param versionRequested Version requested
+	 * @param allMinimalReleaseVersions All minimal release versions
+	 * @param versionToCheck Version to check
+	 * @return true if the version to check has its minimum version below the one
+	 * requested
+	 */
+	private static boolean filterOnMinimumVersion(MinimalReleaseVersion versionRequested,
+			List<MinimalReleaseVersion> allMinimalReleaseVersions, ComparableVersion versionToCheck) {
+		// Retrieve MinimalReleaseVersion corresponding to the version to check
+		MinimalReleaseVersion versionToFilter = allMinimalReleaseVersions.stream()
+			.filter(a -> Objects.equals(versionToCheck.toString(), a.getReleaseVersion()))
+			.findFirst()
+			.orElse(null);
+		if (versionToFilter != null) {
+			// Verify the version to check has its minimum version below the one requested
+			return new ComparableVersion(versionToFilter.getMinimalVersion())
+				.compareTo(new ComparableVersion(versionRequested.getReleaseVersion())) <= 0;
+		}
+		return false;
 	}
 
 	/**
