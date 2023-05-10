@@ -84,14 +84,45 @@
       <column name="weasis_portable_dicom_directory" type="VARCHAR(255)"/>
       <column name="weasis_all_cinetoolbar_visible" type="VARCHAR(255)"/>
       <column name="weasis_all_keyobjecttoolbar_visible" type="VARCHAR(255)"/>
-      <column name="framework_system_packages_extra_basic" type="VARCHAR(4000)"/>
       <column name="weasis_dicom_viewer2d_all_rotationtoolbar_visible" type="VARCHAR(255)"/>
+      <column name="weasis_look" type="VARCHAR(255)"/>
+      <column name="weasis_update_release" type="VARCHAR(255)"/>
+      <column name="weasis_theme_macosx" type="VARCHAR(255)"/>
+      <column name="weasis_theme" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_global_display" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_global_edit" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_global_required" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_series_display" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_series_edit" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_series_required" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_image_display" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_image_edit" type="VARCHAR(255)"/>
+      <column name="weasis_acquire_meta_image_required" type="VARCHAR(255)"/>
+      <column name="weasis_show_disclaimer" type="VARCHAR(255)"/>
+      <column name="weasis_base_viewer2d_all_rotationtoolbar_enable" type="VARCHAR(255)"/>
+      <column name="weasis_base_viewer2d_all_importtoolbar_enable" type="VARCHAR(255)"/>
+      <column name="weasis_base_viewer2d_all_minitool_enable" type="VARCHAR(255)"/>
+      <column name="weasis_base_viewer2d_all_imagetool_enable" type="VARCHAR(255)"/>
+      <column name="weasis_base_viewer2d_all_measuretool_enable" type="VARCHAR(255)"/>
+      <column name="weasis_toolbar_mouse_left" type="VARCHAR(255)"/>
+      <column name="weasis_toolbar_mouse_middle" type="VARCHAR(255)"/>
+      <column name="weasis_toolbar_mouse_right" type="VARCHAR(255)"/>
+      <column name="weasis_toolbar_mouse_wheel" type="VARCHAR(255)"/>
+      <column name="weasis_toolbar_layout_button" type="VARCHAR(255)"/>
+      <column name="weasis_toolbar_synch_button" type="VARCHAR(255)"/>
+      <column name="framework_system_packages_extra_basic" type="VARCHAR(4000)"/>
       <column name="jpeg_lossy_rgb_manufacturer_list" type="VARCHAR(255)"/>
       <column name="org_osgi_framework_system_packages_extra" type="VARCHAR(255)"/>
       <column name="org_osgi_framework_storage" type="VARCHAR(255)"/>
       <column name="org_osgi_framework_storage_clean" type="VARCHAR(255)"/>
       <column name="org_osgi_framework_startlevel_beginning" type="VARCHAR(255)"/>
       <column name="org_apache_sling_commons_log_level" type="VARCHAR(255)"/>
+      <column name="org_weasis_base_explorer_default_explorer_factory" type="VARCHAR(255)"/>
+      <column name="org_weasis_dicom_explorer_mime_system_app_factory" type="VARCHAR(255)"/>
+      <column name="org_weasis_dicom_explorer_dicom_explorer_factory" type="VARCHAR(255)"/>
+      <column name="org_weasis_dicom_explorer_pref_wado_pref_factory" type="VARCHAR(255)"/>
+      <column name="org_weasis_dicom_expl_pref_dld_series_dld_pref_factory" type="VARCHAR(255)"/>
+      <column name="org_weasis_dicom_explorer_pref_node_dicom_node_pref_factory" type="VARCHAR(255)"/>
       <column name="felix_startlevel_bundle" type="VARCHAR(255)"/>
       <column name="felix_native_processor_alias_arm_le" type="VARCHAR(255)"/>
       <column name="felix_log_level" type="VARCHAR(255)"/>
@@ -108,6 +139,7 @@
       <column name="felix_auto_start_30" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_35" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_40" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_45" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_60" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_70" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_75" type="VARCHAR(2000)"/>
@@ -115,8 +147,9 @@
       <column name="felix_auto_install_86" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_100" type="VARCHAR(2000)"/>
       <column name="felix_auto_start_110" type="VARCHAR(2000)"/>
-      <column name="weasis_update_release" type="VARCHAR(255)"/>
-      <column name="weasis_look" type="VARCHAR(255)"/>
+      <column name="felix_auto_start_115" type="VARCHAR(2000)"/>
+      <column name="felix_auto_start_120" type="VARCHAR(2000)"/>
+      <column name="felix_auto_install_121" type="VARCHAR(2000)"/>
       <column name="created_date" type="TIMESTAMP"/>
       <column name="last_update" type="TIMESTAMP"/>
       <column name="created_by" type="VARCHAR(255)"/>

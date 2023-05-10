@@ -81,6 +81,52 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 
 	private TextField weasisDicomViewer2dAllRotationToolbarVisible;
 
+	private TextField weasisThemeMacosx;
+
+	private TextField weasisTheme;
+
+	private TextField weasisAcquireMetaGlobalDisplay;
+
+	private TextField weasisAcquireMetaGlobalEdit;
+
+	private TextField weasisAcquireMetaGlobalRequired;
+
+	private TextField weasisAcquireMetaSeriesDisplay;
+
+	private TextField weasisAcquireMetaSeriesEdit;
+
+	private TextField weasisAcquireMetaSeriesRequired;
+
+	private TextField weasisAcquireMetaImageDisplay;
+
+	private TextField weasisAcquireMetaImageEdit;
+
+	private TextField weasisAcquireMetaImageRequired;
+
+	private TextField weasisShowDisclaimer;
+
+	private TextField weasisBaseViewer2dAllRotationtoolbarEnable;
+
+	private TextField weasisBaseViewer2dAllImporttoolbarEnable;
+
+	private TextField weasisBaseViewer2dAllMinitoolEnable;
+
+	private TextField weasisBaseViewer2dAllImagetoolEnable;
+
+	private TextField weasisBaseViewer2dAllMeasuretoolEnable;
+
+	private TextField weasisToolbarMouseLeft;
+
+	private TextField weasisToolbarMouseMiddle;
+
+	private TextField weasisToolbarMouseRight;
+
+	private TextField weasisToolbarMouseWheel;
+
+	private TextField weasisToolbarLayoutButton;
+
+	private TextField weasisToolbarSynchButton;
+
 	// Org
 	private TextField orgOsgiFrameworkSystemPackagesExtra;
 
@@ -91,6 +137,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	private TextField orgOsgiFrameworkStartLevelBeginning;
 
 	private TextField orgApacheSlingCommonsLogLevel;
+
+	private TextField orgWeasisBaseExplorerDefaultExplorerFactory;
+
+	private TextField orgWeasisDicomExplorerMimeSystemAppFactory;
+
+	private TextField orgWeasisDicomExplorerDicomExplorerFactory;
+
+	private TextField orgWeasisDicomExplorerPrefWadoPrefFactory;
+
+	private TextField orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory;
+
+	private TextField orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory;
 
 	// Felix
 	private TextField felixStartlevelBundle;
@@ -123,6 +181,8 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 
 	private TextField felixAutoStart40;
 
+	private TextField felixAutoStart45;
+
 	private TextField felixAutoStart60;
 
 	private TextField felixAutoStart70;
@@ -138,6 +198,12 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	private TextField felixAutoInstall23;
 
 	private TextField felixAutoInstall86;
+
+	private TextField felixAutoStart115;
+
+	private TextField felixAutoStart120;
+
+	private TextField felixAutoInstall121;
 
 	// Framework
 	private TextField frameworkSystemPackagesExtraBasic;
@@ -231,6 +297,7 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		UIUtil.setTooltip(felixAutoStart30, WeasisPropertyType.FELIX_AUTO_START_30.getDescription());
 		UIUtil.setTooltip(felixAutoStart35, WeasisPropertyType.FELIX_AUTO_START_35.getDescription());
 		UIUtil.setTooltip(felixAutoStart40, WeasisPropertyType.FELIX_AUTO_START_40.getDescription());
+		UIUtil.setTooltip(felixAutoStart45, WeasisPropertyType.FELIX_AUTO_START_45.getDescription());
 		UIUtil.setTooltip(felixAutoStart60, WeasisPropertyType.FELIX_AUTO_START_60.getDescription());
 		UIUtil.setTooltip(felixAutoStart70, WeasisPropertyType.FELIX_AUTO_START_70.getDescription());
 		UIUtil.setTooltip(felixAutoStart75, WeasisPropertyType.FELIX_AUTO_START_75.getDescription());
@@ -239,6 +306,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		UIUtil.setTooltip(felixAutoStart110, WeasisPropertyType.FELIX_AUTO_START_110.getDescription());
 		UIUtil.setTooltip(felixAutoInstall23, WeasisPropertyType.FELIX_AUTO_INSTALL_23.getDescription());
 		UIUtil.setTooltip(felixAutoInstall86, WeasisPropertyType.FELIX_AUTO_INSTALL_86.getDescription());
+		UIUtil.setTooltip(felixAutoStart115, WeasisPropertyType.FELIX_AUTO_START_115.getDescription());
+		UIUtil.setTooltip(felixAutoStart120, WeasisPropertyType.FELIX_AUTO_START_120.getDescription());
+		UIUtil.setTooltip(felixAutoInstall121, WeasisPropertyType.FELIX_AUTO_INSTALL_121.getDescription());
 	}
 
 	/**
@@ -260,6 +330,7 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart30);
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart35);
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart40);
+		allTextFieldsFromGridItemsDetails.add(felixAutoStart45);
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart60);
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart70);
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart75);
@@ -268,6 +339,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(felixAutoStart110);
 		allTextFieldsFromGridItemsDetails.add(felixAutoInstall23);
 		allTextFieldsFromGridItemsDetails.add(felixAutoInstall86);
+		allTextFieldsFromGridItemsDetails.add(felixAutoStart115);
+		allTextFieldsFromGridItemsDetails.add(felixAutoStart120);
+		allTextFieldsFromGridItemsDetails.add(felixAutoInstall121);
 	}
 
 	/**
@@ -290,6 +364,7 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		felixAutoStart30 = new TextField(WeasisPropertyType.FELIX_AUTO_START_30.getCode());
 		felixAutoStart35 = new TextField(WeasisPropertyType.FELIX_AUTO_START_35.getCode());
 		felixAutoStart40 = new TextField(WeasisPropertyType.FELIX_AUTO_START_40.getCode());
+		felixAutoStart45 = new TextField(WeasisPropertyType.FELIX_AUTO_START_45.getCode());
 		felixAutoStart60 = new TextField(WeasisPropertyType.FELIX_AUTO_START_60.getCode());
 		felixAutoStart70 = new TextField(WeasisPropertyType.FELIX_AUTO_START_70.getCode());
 		felixAutoStart75 = new TextField(WeasisPropertyType.FELIX_AUTO_START_75.getCode());
@@ -298,6 +373,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		felixAutoStart110 = new TextField(WeasisPropertyType.FELIX_AUTO_START_110.getCode());
 		felixAutoInstall23 = new TextField(WeasisPropertyType.FELIX_AUTO_INSTALL_23.getCode());
 		felixAutoInstall86 = new TextField(WeasisPropertyType.FELIX_AUTO_INSTALL_86.getCode());
+		felixAutoStart115 = new TextField(WeasisPropertyType.FELIX_AUTO_START_115.getCode());
+		felixAutoStart120 = new TextField(WeasisPropertyType.FELIX_AUTO_START_120.getCode());
+		felixAutoInstall121 = new TextField(WeasisPropertyType.FELIX_AUTO_INSTALL_121.getCode());
 	}
 
 	/**
@@ -322,7 +400,19 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				WeasisPropertyType.ORG_OSGI_FRAMEWORK_START_LEVEL_BEGINNING.getDescription());
 		UIUtil.setTooltip(orgApacheSlingCommonsLogLevel,
 				WeasisPropertyType.ORG_APACHE_SLING_COMMONS_LOG_LEVEL.getDescription());
-
+		UIUtil.setTooltip(orgWeasisBaseExplorerDefaultExplorerFactory,
+				WeasisPropertyType.ORG_WEASIS_BASE_EXPLORER_DEFAULT_EXPLORER_FACTORY.getDescription());
+		UIUtil.setTooltip(orgWeasisDicomExplorerMimeSystemAppFactory,
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_MIME_SYSTEM_APP_FACTORY.getDescription());
+		UIUtil.setTooltip(orgWeasisDicomExplorerDicomExplorerFactory,
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_DICOM_EXPLORER_FACTORY.getDescription());
+		UIUtil.setTooltip(orgWeasisDicomExplorerPrefWadoPrefFactory,
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_PREF_WADO_PREF_FACTORY.getDescription());
+		UIUtil.setTooltip(orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory,
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_PREF_DOWNLOAD_SERIES_DOWNLOAD_PREF_FACTORY
+					.getDescription());
+		UIUtil.setTooltip(orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory,
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_PREF_NODE_DICOM_NODE_PREF_FACTORY.getDescription());
 	}
 
 	/**
@@ -334,6 +424,12 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(orgOsgiFrameworkStorageClean);
 		allTextFieldsFromGridItemsDetails.add(orgOsgiFrameworkStartLevelBeginning);
 		allTextFieldsFromGridItemsDetails.add(orgApacheSlingCommonsLogLevel);
+		allTextFieldsFromGridItemsDetails.add(orgWeasisBaseExplorerDefaultExplorerFactory);
+		allTextFieldsFromGridItemsDetails.add(orgWeasisDicomExplorerMimeSystemAppFactory);
+		allTextFieldsFromGridItemsDetails.add(orgWeasisDicomExplorerDicomExplorerFactory);
+		allTextFieldsFromGridItemsDetails.add(orgWeasisDicomExplorerPrefWadoPrefFactory);
+		allTextFieldsFromGridItemsDetails.add(orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory);
+		allTextFieldsFromGridItemsDetails.add(orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory);
 	}
 
 	/**
@@ -347,6 +443,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		orgOsgiFrameworkStartLevelBeginning = new TextField(
 				WeasisPropertyType.ORG_OSGI_FRAMEWORK_START_LEVEL_BEGINNING.getCode());
 		orgApacheSlingCommonsLogLevel = new TextField(WeasisPropertyType.ORG_APACHE_SLING_COMMONS_LOG_LEVEL.getCode());
+		orgWeasisBaseExplorerDefaultExplorerFactory = new TextField(
+				WeasisPropertyType.ORG_WEASIS_BASE_EXPLORER_DEFAULT_EXPLORER_FACTORY.getCode());
+		orgWeasisDicomExplorerMimeSystemAppFactory = new TextField(
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_MIME_SYSTEM_APP_FACTORY.getCode());
+		orgWeasisDicomExplorerDicomExplorerFactory = new TextField(
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_DICOM_EXPLORER_FACTORY.getCode());
+		orgWeasisDicomExplorerPrefWadoPrefFactory = new TextField(
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_PREF_WADO_PREF_FACTORY.getCode());
+		orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory = new TextField(
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_PREF_DOWNLOAD_SERIES_DOWNLOAD_PREF_FACTORY.getCode());
+		orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory = new TextField(
+				WeasisPropertyType.ORG_WEASIS_DICOM_EXPLORER_PREF_NODE_DICOM_NODE_PREF_FACTORY.getCode());
 	}
 
 	/**
@@ -386,6 +494,36 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				WeasisPropertyType.WEASIS_ALL_KEY_OBJECT_TOOLBAR_VISIBLE.getCode());
 		weasisDicomViewer2dAllRotationToolbarVisible = new TextField(
 				WeasisPropertyType.WEASIS_DICOM_VIEWER_2D_ALL_ROTATION_TOOLBAR_VISIBLE.getCode());
+		weasisThemeMacosx = new TextField(WeasisPropertyType.WEASIS_THEME_MACOSX.getCode());
+		weasisTheme = new TextField(WeasisPropertyType.WEASIS_THEME.getCode());
+		weasisAcquireMetaGlobalDisplay = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_GLOBAL_DISPLAY.getCode());
+		weasisAcquireMetaGlobalEdit = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_GLOBAL_EDIT.getCode());
+		weasisAcquireMetaGlobalRequired = new TextField(
+				WeasisPropertyType.WEASIS_ACQUIRE_META_GLOBAL_REQUIRED.getCode());
+		weasisAcquireMetaSeriesDisplay = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_SERIES_DISPLAY.getCode());
+		weasisAcquireMetaSeriesEdit = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_SERIES_EDIT.getCode());
+		weasisAcquireMetaSeriesRequired = new TextField(
+				WeasisPropertyType.WEASIS_ACQUIRE_META_SERIES_REQUIRED.getCode());
+		weasisAcquireMetaImageDisplay = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_IMAGE_DISPLAY.getCode());
+		weasisAcquireMetaImageEdit = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_IMAGE_EDIT.getCode());
+		weasisAcquireMetaImageRequired = new TextField(WeasisPropertyType.WEASIS_ACQUIRE_META_IMAGE_REQUIRED.getCode());
+		weasisShowDisclaimer = new TextField(WeasisPropertyType.WEASIS_SHOW_DISCLAIMER.getCode());
+		weasisBaseViewer2dAllRotationtoolbarEnable = new TextField(
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_ROTATION_TOOLBAR_ENABLE.getCode());
+		weasisBaseViewer2dAllImporttoolbarEnable = new TextField(
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_IMPORT_TOOLBAR_ENABLE.getCode());
+		weasisBaseViewer2dAllMinitoolEnable = new TextField(
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_MINI_TOOL_ENABLE.getCode());
+		weasisBaseViewer2dAllImagetoolEnable = new TextField(
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_IMAGE_TOOL_ENABLE.getCode());
+		weasisBaseViewer2dAllMeasuretoolEnable = new TextField(
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_MEASURE_TOOL_ENABLE.getCode());
+		weasisToolbarMouseLeft = new TextField(WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_LEFT.getCode());
+		weasisToolbarMouseMiddle = new TextField(WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_MIDDLE.getCode());
+		weasisToolbarMouseRight = new TextField(WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_RIGHT.getCode());
+		weasisToolbarMouseWheel = new TextField(WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_WHEEL.getCode());
+		weasisToolbarLayoutButton = new TextField(WeasisPropertyType.WEASIS_TOOLBAR_LAYOUT_BUTTON.getCode());
+		weasisToolbarSynchButton = new TextField(WeasisPropertyType.WEASIS_TOOLBAR_SYNCH_BUTTON.getCode());
 	}
 
 	/**
@@ -414,6 +552,29 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		allTextFieldsFromGridItemsDetails.add(weasisAllCinetoolbarVisible);
 		allTextFieldsFromGridItemsDetails.add(weasisAllKeyobjecttoolbarVisible);
 		allTextFieldsFromGridItemsDetails.add(weasisDicomViewer2dAllRotationToolbarVisible);
+		allTextFieldsFromGridItemsDetails.add(weasisThemeMacosx);
+		allTextFieldsFromGridItemsDetails.add(weasisTheme);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaGlobalDisplay);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaGlobalEdit);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaGlobalRequired);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaSeriesDisplay);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaSeriesEdit);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaSeriesRequired);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaImageDisplay);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaImageEdit);
+		allTextFieldsFromGridItemsDetails.add(weasisAcquireMetaImageRequired);
+		allTextFieldsFromGridItemsDetails.add(weasisShowDisclaimer);
+		allTextFieldsFromGridItemsDetails.add(weasisBaseViewer2dAllRotationtoolbarEnable);
+		allTextFieldsFromGridItemsDetails.add(weasisBaseViewer2dAllImporttoolbarEnable);
+		allTextFieldsFromGridItemsDetails.add(weasisBaseViewer2dAllMinitoolEnable);
+		allTextFieldsFromGridItemsDetails.add(weasisBaseViewer2dAllImagetoolEnable);
+		allTextFieldsFromGridItemsDetails.add(weasisBaseViewer2dAllMeasuretoolEnable);
+		allTextFieldsFromGridItemsDetails.add(weasisToolbarMouseLeft);
+		allTextFieldsFromGridItemsDetails.add(weasisToolbarMouseMiddle);
+		allTextFieldsFromGridItemsDetails.add(weasisToolbarMouseRight);
+		allTextFieldsFromGridItemsDetails.add(weasisToolbarMouseWheel);
+		allTextFieldsFromGridItemsDetails.add(weasisToolbarLayoutButton);
+		allTextFieldsFromGridItemsDetails.add(weasisToolbarSynchButton);
 	}
 
 	/**
@@ -447,6 +608,43 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				WeasisPropertyType.WEASIS_ALL_KEY_OBJECT_TOOLBAR_VISIBLE.getDescription());
 		UIUtil.setTooltip(weasisDicomViewer2dAllRotationToolbarVisible,
 				WeasisPropertyType.WEASIS_DICOM_VIEWER_2D_ALL_ROTATION_TOOLBAR_VISIBLE.getDescription());
+		UIUtil.setTooltip(weasisThemeMacosx, WeasisPropertyType.WEASIS_THEME_MACOSX.getDescription());
+		UIUtil.setTooltip(weasisTheme, WeasisPropertyType.WEASIS_THEME.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaGlobalDisplay,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_GLOBAL_DISPLAY.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaGlobalEdit,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_GLOBAL_EDIT.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaGlobalRequired,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_GLOBAL_REQUIRED.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaSeriesDisplay,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_SERIES_DISPLAY.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaSeriesEdit,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_SERIES_EDIT.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaSeriesRequired,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_SERIES_REQUIRED.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaImageDisplay,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_IMAGE_DISPLAY.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaImageEdit,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_IMAGE_EDIT.getDescription());
+		UIUtil.setTooltip(weasisAcquireMetaImageRequired,
+				WeasisPropertyType.WEASIS_ACQUIRE_META_IMAGE_REQUIRED.getDescription());
+		UIUtil.setTooltip(weasisShowDisclaimer, WeasisPropertyType.WEASIS_SHOW_DISCLAIMER.getDescription());
+		UIUtil.setTooltip(weasisBaseViewer2dAllRotationtoolbarEnable,
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_ROTATION_TOOLBAR_ENABLE.getDescription());
+		UIUtil.setTooltip(weasisBaseViewer2dAllImporttoolbarEnable,
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_IMPORT_TOOLBAR_ENABLE.getDescription());
+		UIUtil.setTooltip(weasisBaseViewer2dAllMinitoolEnable,
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_MINI_TOOL_ENABLE.getDescription());
+		UIUtil.setTooltip(weasisBaseViewer2dAllImagetoolEnable,
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_IMAGE_TOOL_ENABLE.getDescription());
+		UIUtil.setTooltip(weasisBaseViewer2dAllMeasuretoolEnable,
+				WeasisPropertyType.WEASIS_BASE_VIEWER_2D_ALL_MEASURE_TOOL_ENABLE.getDescription());
+		UIUtil.setTooltip(weasisToolbarMouseLeft, WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_LEFT.getDescription());
+		UIUtil.setTooltip(weasisToolbarMouseMiddle, WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_MIDDLE.getDescription());
+		UIUtil.setTooltip(weasisToolbarMouseRight, WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_RIGHT.getDescription());
+		UIUtil.setTooltip(weasisToolbarMouseWheel, WeasisPropertyType.WEASIS_TOOLBAR_MOUSE_WHEEL.getDescription());
+		UIUtil.setTooltip(weasisToolbarLayoutButton, WeasisPropertyType.WEASIS_TOOLBAR_LAYOUT_BUTTON.getDescription());
+		UIUtil.setTooltip(weasisToolbarSynchButton, WeasisPropertyType.WEASIS_TOOLBAR_SYNCH_BUTTON.getDescription());
 	}
 
 	/**
@@ -502,8 +700,9 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 		felixFormLayout.add(felixStartlevelBundle, felixNativeProcessorAliasArmLe, felixLogLevel, felixCacheRootDir,
 				felixAutoStart1, felixAutoStart2, felixAutoStart3, felixAutoStart5, felixAutoStart7, felixAutoStart10,
 				felixAutoStart12, felixAutoStart15, felixAutoStart30, felixAutoStart35, felixAutoStart40,
-				felixAutoStart60, felixAutoStart70, felixAutoStart75, felixAutoStart85, felixAutoStart100,
-				felixAutoStart110, felixAutoInstall23, felixAutoInstall86);
+				felixAutoStart45, felixAutoStart60, felixAutoStart70, felixAutoStart75, felixAutoStart85,
+				felixAutoStart100, felixAutoStart110, felixAutoStart115, felixAutoStart120, felixAutoInstall23,
+				felixAutoInstall86, felixAutoInstall121);
 		felixFormLayout.setResponsiveSteps(new ResponsiveStep("0", 2));
 		felixFormLayout.setWidthFull();
 		return felixFormLayout;
@@ -516,7 +715,11 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	private FormLayout buildOrgFormLayout() {
 		FormLayout orgFormLayout = new FormLayout();
 		orgFormLayout.add(orgOsgiFrameworkSystemPackagesExtra, orgOsgiFrameworkStorage, orgOsgiFrameworkStorageClean,
-				orgOsgiFrameworkStartLevelBeginning, orgApacheSlingCommonsLogLevel);
+				orgOsgiFrameworkStartLevelBeginning, orgApacheSlingCommonsLogLevel,
+				orgWeasisBaseExplorerDefaultExplorerFactory, orgWeasisDicomExplorerMimeSystemAppFactory,
+				orgWeasisDicomExplorerDicomExplorerFactory, orgWeasisDicomExplorerPrefWadoPrefFactory,
+				orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory,
+				orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory);
 		orgFormLayout.setResponsiveSteps(new ResponsiveStep("0", 3));
 		orgFormLayout.setWidthFull();
 		return orgFormLayout;
@@ -533,7 +736,16 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				weasisLookMacosx, weasisLook, weasisContextmenuLutShape, weasisContextmenuLut, weasisContextmenuFilter,
 				weasisMinNativeVersion, weasisCleanPreviousVersion, weasisPortableDicomDirectory,
 				weasisAllCinetoolbarVisible, weasisAllKeyobjecttoolbarVisible,
-				weasisDicomViewer2dAllRotationToolbarVisible);
+				weasisDicomViewer2dAllRotationToolbarVisible, weasisThemeMacosx, weasisTheme,
+				weasisAcquireMetaGlobalDisplay, weasisAcquireMetaGlobalEdit, weasisAcquireMetaGlobalRequired,
+				weasisAcquireMetaSeriesDisplay, weasisAcquireMetaSeriesEdit, weasisAcquireMetaSeriesRequired,
+				weasisAcquireMetaImageDisplay, weasisAcquireMetaImageEdit, weasisAcquireMetaImageRequired,
+				weasisShowDisclaimer, weasisBaseViewer2dAllRotationtoolbarEnable,
+				weasisBaseViewer2dAllImporttoolbarEnable, weasisBaseViewer2dAllMinitoolEnable,
+				weasisBaseViewer2dAllImagetoolEnable, weasisBaseViewer2dAllMeasuretoolEnable, weasisToolbarMouseLeft,
+				weasisToolbarMouseMiddle, weasisToolbarMouseRight, weasisToolbarMouseWheel, weasisToolbarLayoutButton,
+				weasisToolbarSynchButton);
+
 		weasisFormLayout.setResponsiveSteps(new ResponsiveStep("0", 4));
 		weasisFormLayout.setWidthFull();
 		return weasisFormLayout;
@@ -546,22 +758,6 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	public void buildDetailsToDisplay(OverrideConfigEntity overrideConfigEntity) {
 		determineTextFieldsDisplay();
 		binder.setBean(overrideConfigEntity);
-	}
-
-	public TextField getWeasisName() {
-		return weasisName;
-	}
-
-	public void setWeasisName(TextField weasisName) {
-		this.weasisName = weasisName;
-	}
-
-	public TextField getWeasisVersion() {
-		return weasisVersion;
-	}
-
-	public void setWeasisVersion(TextField weasisVersion) {
-		this.weasisVersion = weasisVersion;
 	}
 
 	public List<TextField> getAllTextFieldsFromGridItemsDetails() {

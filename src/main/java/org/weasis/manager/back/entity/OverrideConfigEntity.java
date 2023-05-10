@@ -143,6 +143,98 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@Column(name = "weasis_all_keyobjecttoolbar_visible")
 	private String weasisAllKeyobjecttoolbarVisible;
 
+	@JsonProperty("weasis.theme.macosx")
+	@Column(name = "weasis_theme_macosx")
+	private String weasisThemeMacosx;
+
+	@JsonProperty("weasis.theme")
+	@Column(name = "weasis_theme")
+	private String weasisTheme;
+
+	@JsonProperty("weasis.acquire.meta.global.display")
+	@Column(name = "weasis_acquire_meta_global_display")
+	private String weasisAcquireMetaGlobalDisplay;
+
+	@JsonProperty("weasis.acquire.meta.global.edit")
+	@Column(name = "weasis_acquire_meta_global_edit")
+	private String weasisAcquireMetaGlobalEdit;
+
+	@JsonProperty("weasis.acquire.meta.global.required")
+	@Column(name = "weasis_acquire_meta_global_required")
+	private String weasisAcquireMetaGlobalRequired;
+
+	@JsonProperty("weasis.acquire.meta.series.display")
+	@Column(name = "weasis_acquire_meta_series_display")
+	private String weasisAcquireMetaSeriesDisplay;
+
+	@JsonProperty("weasis.acquire.meta.series.edit")
+	@Column(name = "weasis_acquire_meta_series_edit")
+	private String weasisAcquireMetaSeriesEdit;
+
+	@JsonProperty("weasis.acquire.meta.series.required")
+	@Column(name = "weasis_acquire_meta_series_required")
+	private String weasisAcquireMetaSeriesRequired;
+
+	@JsonProperty("weasis.acquire.meta.image.display")
+	@Column(name = "weasis_acquire_meta_image_display")
+	private String weasisAcquireMetaImageDisplay;
+
+	@JsonProperty("weasis.acquire.meta.image.edit")
+	@Column(name = "weasis_acquire_meta_image_edit")
+	private String weasisAcquireMetaImageEdit;
+
+	@JsonProperty("weasis.acquire.meta.image.required")
+	@Column(name = "weasis_acquire_meta_image_required")
+	private String weasisAcquireMetaImageRequired;
+
+	@JsonProperty("weasis.show.disclaimer")
+	@Column(name = "weasis_show_disclaimer")
+	private String weasisShowDisclaimer;
+
+	@JsonProperty("weasis-base-viewer2d.all.rotationtoolbar.enable")
+	@Column(name = "weasis_base_viewer2d_all_rotationtoolbar_enable")
+	private String weasisBaseViewer2dAllRotationtoolbarEnable;
+
+	@JsonProperty("weasis-base-viewer2d.all.importtoolbar.enable")
+	@Column(name = "weasis_base_viewer2d_all_importtoolbar_enable")
+	private String weasisBaseViewer2dAllImporttoolbarEnable;
+
+	@JsonProperty("weasis-base-viewer2d.all.minitool.enable")
+	@Column(name = "weasis_base_viewer2d_all_minitool_enable")
+	private String weasisBaseViewer2dAllMinitoolEnable;
+
+	@JsonProperty("weasis-base-viewer2d.all.imagetool.enable")
+	@Column(name = "weasis_base_viewer2d_all_imagetool_enable")
+	private String weasisBaseViewer2dAllImagetoolEnable;
+
+	@JsonProperty("weasis-base-viewer2d.all.measuretool.enable")
+	@Column(name = "weasis_base_viewer2d_all_measuretool_enable")
+	private String weasisBaseViewer2dAllMeasuretoolEnable;
+
+	@JsonProperty("weasis.toolbar.mouse.left")
+	@Column(name = "weasis_toolbar_mouse_left")
+	private String weasisToolbarMouseLeft;
+
+	@JsonProperty("weasis.toolbar.mouse.middle")
+	@Column(name = "weasis_toolbar_mouse_middle")
+	private String weasisToolbarMouseMiddle;
+
+	@JsonProperty("weasis.toolbar.mouse.right")
+	@Column(name = "weasis_toolbar_mouse_right")
+	private String weasisToolbarMouseRight;
+
+	@JsonProperty("weasis.toolbar.mouse.wheel")
+	@Column(name = "weasis_toolbar_mouse_wheel")
+	private String weasisToolbarMouseWheel;
+
+	@JsonProperty("weasis.toolbar.layout.button")
+	@Column(name = "weasis_toolbar_layout_button")
+	private String weasisToolbarLayoutButton;
+
+	@JsonProperty("weasis.toolbar.synch.button")
+	@Column(name = "weasis_toolbar_synch_button")
+	private String weasisToolbarSynchButton;
+
 	@JsonProperty("org.osgi.framework.system.packages.extra")
 	@Column(name = "org_osgi_framework_system_packages_extra")
 	private String orgOsgiFrameworkSystemPackagesExtra;
@@ -162,6 +254,30 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@JsonProperty("org.apache.sling.commons.log.level")
 	@Column(name = "org_apache_sling_commons_log_level")
 	private String orgApacheSlingCommonsLogLevel;
+
+	@JsonProperty("org.weasis.base.explorer.DefaultExplorerFactory")
+	@Column(name = "org_weasis_base_explorer_default_explorer_factory")
+	private String orgWeasisBaseExplorerDefaultExplorerFactory;
+
+	@JsonProperty("org.weasis.dicom.explorer.MimeSystemAppFactory")
+	@Column(name = "org_weasis_dicom_explorer_mime_system_app_factory")
+	private String orgWeasisDicomExplorerMimeSystemAppFactory;
+
+	@JsonProperty("org.weasis.dicom.explorer.DicomExplorerFactory")
+	@Column(name = "org_weasis_dicom_explorer_dicom_explorer_factory")
+	private String orgWeasisDicomExplorerDicomExplorerFactory;
+
+	@JsonProperty("org.weasis.dicom.explorer.pref.WadoPrefFactory")
+	@Column(name = "org_weasis_dicom_explorer_pref_wado_pref_factory")
+	private String orgWeasisDicomExplorerPrefWadoPrefFactory;
+
+	@JsonProperty("org.weasis.dicom.explorer.pref.download.SeriesDownloadPrefFactory")
+	@Column(name = "org_weasis_dicom_expl_pref_dld_series_dld_pref_factory")
+	private String orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory;
+
+	@JsonProperty("org.weasis.dicom.explorer.pref.node.DicomNodePrefFactory")
+	@Column(name = "org_weasis_dicom_explorer_pref_node_dicom_node_pref_factory")
+	private String orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory;
 
 	@JsonProperty("felix.startlevel.bundle")
 	@Column(name = "felix_startlevel_bundle")
@@ -254,6 +370,22 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	@JsonProperty("felix.auto.start.110")
 	@Column(name = "felix_auto_start_110")
 	private String felixAutoStart110;
+
+	@JsonProperty("felix.auto.start.115")
+	@Column(name = "felix_auto_start_115")
+	private String felixAutoStart115;
+
+	@JsonProperty("felix.auto.start.120")
+	@Column(name = "felix_auto_start_120")
+	private String felixAutoStart120;
+
+	@JsonProperty("felix.auto.install.121")
+	@Column(name = "felix_auto_install_121")
+	private String felixAutoInstall121;
+
+	@JsonProperty("felix.auto.start.45")
+	@Column(name = "felix_auto_start_45")
+	private String felixAutoStart45;
 
 	public OverrideConfigEntityPK getOverrideConfigEntityPK() {
 		return overrideConfigEntityPK;
@@ -703,6 +835,272 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 		this.felixAutoStart110 = felixAutoStart110;
 	}
 
+	public String getWeasisThemeMacosx() {
+		return weasisThemeMacosx;
+	}
+
+	public void setWeasisThemeMacosx(String weasisThemeMacosx) {
+		this.weasisThemeMacosx = weasisThemeMacosx;
+	}
+
+	public String getWeasisTheme() {
+		return weasisTheme;
+	}
+
+	public void setWeasisTheme(String weasisTheme) {
+		this.weasisTheme = weasisTheme;
+	}
+
+	public String getWeasisAcquireMetaGlobalDisplay() {
+		return weasisAcquireMetaGlobalDisplay;
+	}
+
+	public void setWeasisAcquireMetaGlobalDisplay(String weasisAcquireMetaGlobalDisplay) {
+		this.weasisAcquireMetaGlobalDisplay = weasisAcquireMetaGlobalDisplay;
+	}
+
+	public String getWeasisAcquireMetaGlobalEdit() {
+		return weasisAcquireMetaGlobalEdit;
+	}
+
+	public void setWeasisAcquireMetaGlobalEdit(String weasisAcquireMetaGlobalEdit) {
+		this.weasisAcquireMetaGlobalEdit = weasisAcquireMetaGlobalEdit;
+	}
+
+	public String getWeasisAcquireMetaGlobalRequired() {
+		return weasisAcquireMetaGlobalRequired;
+	}
+
+	public void setWeasisAcquireMetaGlobalRequired(String weasisAcquireMetaGlobalRequired) {
+		this.weasisAcquireMetaGlobalRequired = weasisAcquireMetaGlobalRequired;
+	}
+
+	public String getWeasisAcquireMetaSeriesDisplay() {
+		return weasisAcquireMetaSeriesDisplay;
+	}
+
+	public void setWeasisAcquireMetaSeriesDisplay(String weasisAcquireMetaSeriesDisplay) {
+		this.weasisAcquireMetaSeriesDisplay = weasisAcquireMetaSeriesDisplay;
+	}
+
+	public String getWeasisAcquireMetaSeriesEdit() {
+		return weasisAcquireMetaSeriesEdit;
+	}
+
+	public void setWeasisAcquireMetaSeriesEdit(String weasisAcquireMetaSeriesEdit) {
+		this.weasisAcquireMetaSeriesEdit = weasisAcquireMetaSeriesEdit;
+	}
+
+	public String getWeasisAcquireMetaImageDisplay() {
+		return weasisAcquireMetaImageDisplay;
+	}
+
+	public void setWeasisAcquireMetaImageDisplay(String weasisAcquireMetaImageDisplay) {
+		this.weasisAcquireMetaImageDisplay = weasisAcquireMetaImageDisplay;
+	}
+
+	public String getWeasisAcquireMetaImageEdit() {
+		return weasisAcquireMetaImageEdit;
+	}
+
+	public void setWeasisAcquireMetaImageEdit(String weasisAcquireMetaImageEdit) {
+		this.weasisAcquireMetaImageEdit = weasisAcquireMetaImageEdit;
+	}
+
+	public String getWeasisAcquireMetaImageRequired() {
+		return weasisAcquireMetaImageRequired;
+	}
+
+	public void setWeasisAcquireMetaImageRequired(String weasisAcquireMetaImageRequired) {
+		this.weasisAcquireMetaImageRequired = weasisAcquireMetaImageRequired;
+	}
+
+	public String getWeasisShowDisclaimer() {
+		return weasisShowDisclaimer;
+	}
+
+	public void setWeasisShowDisclaimer(String weasisShowDisclaimer) {
+		this.weasisShowDisclaimer = weasisShowDisclaimer;
+	}
+
+	public String getWeasisBaseViewer2dAllRotationtoolbarEnable() {
+		return weasisBaseViewer2dAllRotationtoolbarEnable;
+	}
+
+	public void setWeasisBaseViewer2dAllRotationtoolbarEnable(String weasisBaseViewer2dAllRotationtoolbarEnable) {
+		this.weasisBaseViewer2dAllRotationtoolbarEnable = weasisBaseViewer2dAllRotationtoolbarEnable;
+	}
+
+	public String getWeasisBaseViewer2dAllImporttoolbarEnable() {
+		return weasisBaseViewer2dAllImporttoolbarEnable;
+	}
+
+	public void setWeasisBaseViewer2dAllImporttoolbarEnable(String weasisBaseViewer2dAllImporttoolbarEnable) {
+		this.weasisBaseViewer2dAllImporttoolbarEnable = weasisBaseViewer2dAllImporttoolbarEnable;
+	}
+
+	public String getWeasisBaseViewer2dAllMinitoolEnable() {
+		return weasisBaseViewer2dAllMinitoolEnable;
+	}
+
+	public void setWeasisBaseViewer2dAllMinitoolEnable(String weasisBaseViewer2dAllMinitoolEnable) {
+		this.weasisBaseViewer2dAllMinitoolEnable = weasisBaseViewer2dAllMinitoolEnable;
+	}
+
+	public String getWeasisBaseViewer2dAllImagetoolEnable() {
+		return weasisBaseViewer2dAllImagetoolEnable;
+	}
+
+	public void setWeasisBaseViewer2dAllImagetoolEnable(String weasisBaseViewer2dAllImagetoolEnable) {
+		this.weasisBaseViewer2dAllImagetoolEnable = weasisBaseViewer2dAllImagetoolEnable;
+	}
+
+	public String getWeasisBaseViewer2dAllMeasuretoolEnable() {
+		return weasisBaseViewer2dAllMeasuretoolEnable;
+	}
+
+	public void setWeasisBaseViewer2dAllMeasuretoolEnable(String weasisBaseViewer2dAllMeasuretoolEnable) {
+		this.weasisBaseViewer2dAllMeasuretoolEnable = weasisBaseViewer2dAllMeasuretoolEnable;
+	}
+
+	public String getWeasisToolbarMouseLeft() {
+		return weasisToolbarMouseLeft;
+	}
+
+	public void setWeasisToolbarMouseLeft(String weasisToolbarMouseLeft) {
+		this.weasisToolbarMouseLeft = weasisToolbarMouseLeft;
+	}
+
+	public String getWeasisToolbarMouseMiddle() {
+		return weasisToolbarMouseMiddle;
+	}
+
+	public void setWeasisToolbarMouseMiddle(String weasisToolbarMouseMiddle) {
+		this.weasisToolbarMouseMiddle = weasisToolbarMouseMiddle;
+	}
+
+	public String getWeasisToolbarMouseRight() {
+		return weasisToolbarMouseRight;
+	}
+
+	public void setWeasisToolbarMouseRight(String weasisToolbarMouseRight) {
+		this.weasisToolbarMouseRight = weasisToolbarMouseRight;
+	}
+
+	public String getWeasisToolbarMouseWheel() {
+		return weasisToolbarMouseWheel;
+	}
+
+	public void setWeasisToolbarMouseWheel(String weasisToolbarMouseWheel) {
+		this.weasisToolbarMouseWheel = weasisToolbarMouseWheel;
+	}
+
+	public String getWeasisToolbarSynchButton() {
+		return weasisToolbarSynchButton;
+	}
+
+	public void setWeasisToolbarSynchButton(String weasisToolbarSynchButton) {
+		this.weasisToolbarSynchButton = weasisToolbarSynchButton;
+	}
+
+	public String getOrgWeasisBaseExplorerDefaultExplorerFactory() {
+		return orgWeasisBaseExplorerDefaultExplorerFactory;
+	}
+
+	public void setOrgWeasisBaseExplorerDefaultExplorerFactory(String orgWeasisBaseExplorerDefaultExplorerFactory) {
+		this.orgWeasisBaseExplorerDefaultExplorerFactory = orgWeasisBaseExplorerDefaultExplorerFactory;
+	}
+
+	public String getOrgWeasisDicomExplorerDicomExplorerFactory() {
+		return orgWeasisDicomExplorerDicomExplorerFactory;
+	}
+
+	public void setOrgWeasisDicomExplorerDicomExplorerFactory(String orgWeasisDicomExplorerDicomExplorerFactory) {
+		this.orgWeasisDicomExplorerDicomExplorerFactory = orgWeasisDicomExplorerDicomExplorerFactory;
+	}
+
+	public String getOrgWeasisDicomExplorerPrefWadoPrefFactory() {
+		return orgWeasisDicomExplorerPrefWadoPrefFactory;
+	}
+
+	public void setOrgWeasisDicomExplorerPrefWadoPrefFactory(String orgWeasisDicomExplorerPrefWadoPrefFactory) {
+		this.orgWeasisDicomExplorerPrefWadoPrefFactory = orgWeasisDicomExplorerPrefWadoPrefFactory;
+	}
+
+	public String getOrgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory() {
+		return orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory;
+	}
+
+	public void setOrgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory(
+			String orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory) {
+		this.orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory = orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory;
+	}
+
+	public String getOrgWeasisDicomExplorerPrefNodeDicomNodePrefFactory() {
+		return orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory;
+	}
+
+	public void setOrgWeasisDicomExplorerPrefNodeDicomNodePrefFactory(
+			String orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory) {
+		this.orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory = orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory;
+	}
+
+	public String getFelixAutoStart115() {
+		return felixAutoStart115;
+	}
+
+	public void setFelixAutoStart115(String felixAutoStart115) {
+		this.felixAutoStart115 = felixAutoStart115;
+	}
+
+	public String getFelixAutoStart120() {
+		return felixAutoStart120;
+	}
+
+	public void setFelixAutoStart120(String felixAutoStart120) {
+		this.felixAutoStart120 = felixAutoStart120;
+	}
+
+	public String getFelixAutoInstall121() {
+		return felixAutoInstall121;
+	}
+
+	public void setFelixAutoInstall121(String felixAutoInstall121) {
+		this.felixAutoInstall121 = felixAutoInstall121;
+	}
+
+	public String getFelixAutoStart45() {
+		return felixAutoStart45;
+	}
+
+	public void setFelixAutoStart45(String felixAutoStart45) {
+		this.felixAutoStart45 = felixAutoStart45;
+	}
+
+	public String getWeasisAcquireMetaSeriesRequired() {
+		return weasisAcquireMetaSeriesRequired;
+	}
+
+	public void setWeasisAcquireMetaSeriesRequired(String weasisAcquireMetaSeriesRequired) {
+		this.weasisAcquireMetaSeriesRequired = weasisAcquireMetaSeriesRequired;
+	}
+
+	public String getWeasisToolbarLayoutButton() {
+		return weasisToolbarLayoutButton;
+	}
+
+	public void setWeasisToolbarLayoutButton(String weasisToolbarLayoutButton) {
+		this.weasisToolbarLayoutButton = weasisToolbarLayoutButton;
+	}
+
+	public String getOrgWeasisDicomExplorerMimeSystemAppFactory() {
+		return orgWeasisDicomExplorerMimeSystemAppFactory;
+	}
+
+	public void setOrgWeasisDicomExplorerMimeSystemAppFactory(String orgWeasisDicomExplorerMimeSystemAppFactory) {
+		this.orgWeasisDicomExplorerMimeSystemAppFactory = orgWeasisDicomExplorerMimeSystemAppFactory;
+	}
+
 	/**
 	 * Copy default properties
 	 * @param defaultOverrideConfig
@@ -804,6 +1202,82 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 					: felixAutoStart100;
 			felixAutoStart110 = felixAutoStart110 == null ? defaultOverrideConfig.getFelixAutoStart110()
 					: felixAutoStart110;
+			felixAutoStart115 = felixAutoStart115 == null ? defaultOverrideConfig.getFelixAutoStart115()
+					: felixAutoStart115;
+			felixAutoStart120 = felixAutoStart120 == null ? defaultOverrideConfig.getFelixAutoStart120()
+					: felixAutoStart120;
+			felixAutoInstall121 = felixAutoInstall121 == null ? defaultOverrideConfig.getFelixAutoInstall121()
+					: felixAutoInstall121;
+			felixAutoStart45 = felixAutoStart45 == null ? defaultOverrideConfig.getFelixAutoStart45()
+					: felixAutoStart45;
+			weasisThemeMacosx = weasisThemeMacosx == null ? defaultOverrideConfig.getWeasisThemeMacosx()
+					: weasisThemeMacosx;
+			weasisTheme = weasisTheme == null ? defaultOverrideConfig.getWeasisTheme() : weasisTheme;
+			weasisAcquireMetaGlobalDisplay = weasisAcquireMetaGlobalDisplay == null
+					? defaultOverrideConfig.getWeasisAcquireMetaGlobalDisplay() : weasisAcquireMetaGlobalDisplay;
+			weasisAcquireMetaGlobalEdit = weasisAcquireMetaGlobalEdit == null
+					? defaultOverrideConfig.getWeasisAcquireMetaGlobalEdit() : weasisAcquireMetaGlobalEdit;
+			weasisAcquireMetaGlobalRequired = weasisAcquireMetaGlobalRequired == null
+					? defaultOverrideConfig.getWeasisAcquireMetaGlobalRequired() : weasisAcquireMetaGlobalRequired;
+			weasisAcquireMetaSeriesDisplay = weasisAcquireMetaSeriesDisplay == null
+					? defaultOverrideConfig.getWeasisAcquireMetaSeriesDisplay() : weasisAcquireMetaSeriesDisplay;
+			weasisAcquireMetaSeriesEdit = weasisAcquireMetaSeriesEdit == null
+					? defaultOverrideConfig.getWeasisAcquireMetaSeriesEdit() : weasisAcquireMetaSeriesEdit;
+			weasisAcquireMetaImageDisplay = weasisAcquireMetaImageDisplay == null
+					? defaultOverrideConfig.getWeasisAcquireMetaImageDisplay() : weasisAcquireMetaImageDisplay;
+			weasisAcquireMetaImageEdit = weasisAcquireMetaImageEdit == null
+					? defaultOverrideConfig.getWeasisAcquireMetaImageEdit() : weasisAcquireMetaImageEdit;
+			weasisAcquireMetaImageRequired = weasisAcquireMetaImageRequired == null
+					? defaultOverrideConfig.getWeasisAcquireMetaImageRequired() : weasisAcquireMetaImageRequired;
+			weasisShowDisclaimer = weasisShowDisclaimer == null ? defaultOverrideConfig.getWeasisShowDisclaimer()
+					: weasisShowDisclaimer;
+			weasisBaseViewer2dAllRotationtoolbarEnable = weasisBaseViewer2dAllRotationtoolbarEnable == null
+					? defaultOverrideConfig.getWeasisBaseViewer2dAllRotationtoolbarEnable()
+					: weasisBaseViewer2dAllRotationtoolbarEnable;
+			weasisBaseViewer2dAllImporttoolbarEnable = weasisBaseViewer2dAllImporttoolbarEnable == null
+					? defaultOverrideConfig.getWeasisBaseViewer2dAllImporttoolbarEnable()
+					: weasisBaseViewer2dAllImporttoolbarEnable;
+			weasisBaseViewer2dAllMinitoolEnable = weasisBaseViewer2dAllMinitoolEnable == null
+					? defaultOverrideConfig.getWeasisBaseViewer2dAllMinitoolEnable()
+					: weasisBaseViewer2dAllMinitoolEnable;
+			weasisBaseViewer2dAllImagetoolEnable = weasisBaseViewer2dAllImagetoolEnable == null
+					? defaultOverrideConfig.getWeasisBaseViewer2dAllImagetoolEnable()
+					: weasisBaseViewer2dAllImagetoolEnable;
+			weasisBaseViewer2dAllMeasuretoolEnable = weasisBaseViewer2dAllMeasuretoolEnable == null
+					? defaultOverrideConfig.getWeasisBaseViewer2dAllMeasuretoolEnable()
+					: weasisBaseViewer2dAllMeasuretoolEnable;
+			weasisToolbarMouseLeft = weasisToolbarMouseLeft == null ? defaultOverrideConfig.getWeasisToolbarMouseLeft()
+					: weasisToolbarMouseLeft;
+			weasisToolbarMouseMiddle = weasisToolbarMouseMiddle == null
+					? defaultOverrideConfig.getWeasisToolbarMouseMiddle() : weasisToolbarMouseMiddle;
+			weasisToolbarMouseRight = weasisToolbarMouseRight == null
+					? defaultOverrideConfig.getWeasisToolbarMouseRight() : weasisToolbarMouseRight;
+			weasisToolbarMouseWheel = weasisToolbarMouseWheel == null
+					? defaultOverrideConfig.getWeasisToolbarMouseWheel() : weasisToolbarMouseWheel;
+			weasisToolbarSynchButton = weasisToolbarSynchButton == null
+					? defaultOverrideConfig.getWeasisToolbarSynchButton() : weasisToolbarSynchButton;
+			orgWeasisBaseExplorerDefaultExplorerFactory = orgWeasisBaseExplorerDefaultExplorerFactory == null
+					? defaultOverrideConfig.getOrgWeasisBaseExplorerDefaultExplorerFactory()
+					: orgWeasisBaseExplorerDefaultExplorerFactory;
+			orgWeasisDicomExplorerDicomExplorerFactory = orgWeasisDicomExplorerDicomExplorerFactory == null
+					? defaultOverrideConfig.getOrgWeasisDicomExplorerDicomExplorerFactory()
+					: orgWeasisDicomExplorerDicomExplorerFactory;
+			orgWeasisDicomExplorerPrefWadoPrefFactory = orgWeasisDicomExplorerPrefWadoPrefFactory == null
+					? defaultOverrideConfig.getOrgWeasisDicomExplorerPrefWadoPrefFactory()
+					: orgWeasisDicomExplorerPrefWadoPrefFactory;
+			orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory = orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory == null
+					? defaultOverrideConfig.getOrgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory()
+					: orgWeasisDicomExplorerPrefDownloadSeriesDownloadPrefFactory;
+			orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory = orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory == null
+					? defaultOverrideConfig.getOrgWeasisDicomExplorerPrefNodeDicomNodePrefFactory()
+					: orgWeasisDicomExplorerPrefNodeDicomNodePrefFactory;
+			orgWeasisDicomExplorerMimeSystemAppFactory = orgWeasisDicomExplorerMimeSystemAppFactory == null
+					? defaultOverrideConfig.getOrgWeasisDicomExplorerMimeSystemAppFactory()
+					: orgWeasisDicomExplorerMimeSystemAppFactory;
+			weasisToolbarLayoutButton = weasisToolbarLayoutButton == null
+					? defaultOverrideConfig.getWeasisToolbarLayoutButton() : weasisToolbarLayoutButton;
+			weasisAcquireMetaSeriesRequired = weasisAcquireMetaSeriesRequired == null
+					? defaultOverrideConfig.getWeasisAcquireMetaSeriesRequired() : weasisAcquireMetaSeriesRequired;
 		}
 	}
 

@@ -11,6 +11,8 @@ public class MinimalReleaseVersion {
 
 	private String minimalVersion;
 
+	private String i18nVersion;
+
 	/**
 	 * Empty constructor
 	 */
@@ -23,9 +25,10 @@ public class MinimalReleaseVersion {
 	 * @param releaseVersion Release Version
 	 * @param minimalVersion Minimal Version
 	 */
-	public MinimalReleaseVersion(String releaseVersion, String minimalVersion) {
+	public MinimalReleaseVersion(String releaseVersion, String minimalVersion, String i18nVersion) {
 		this.releaseVersion = releaseVersion;
 		this.minimalVersion = minimalVersion;
+		this.i18nVersion = i18nVersion;
 	}
 
 	public String getReleaseVersion() {
@@ -44,6 +47,14 @@ public class MinimalReleaseVersion {
 		this.minimalVersion = minimalVersion;
 	}
 
+	public String getI18nVersion() {
+		return i18nVersion;
+	}
+
+	public void setI18nVersion(String i18nVersion) {
+		this.i18nVersion = i18nVersion;
+	}
+
 	@Override
 	public boolean equals(Object o) {
 		if (this == o) {
@@ -54,12 +65,12 @@ public class MinimalReleaseVersion {
 		}
 		MinimalReleaseVersion that = (MinimalReleaseVersion) o;
 		return Objects.equals(releaseVersion, that.releaseVersion)
-				&& Objects.equals(minimalVersion, that.minimalVersion);
+				&& Objects.equals(minimalVersion, that.minimalVersion) && Objects.equals(i18nVersion, that.i18nVersion);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(releaseVersion, minimalVersion);
+		return Objects.hash(releaseVersion, minimalVersion, i18nVersion);
 	}
 
 }
