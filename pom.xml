@@ -365,7 +365,7 @@
             <artifactId>jacoco-maven-plugin</artifactId>
             <configuration>
               <excludes>
-                <exclude>**/weasis-package/**</exclude>
+                <exclude>**/weasis/**/*</exclude>
                 <exclude>**/org/weasis/manager/front/**/*</exclude>
               </excludes>
             </configuration>
@@ -377,7 +377,7 @@
             <filtering>true</filtering>
           </resource>
           <resource>
-            <directory>${project.basedir}/packages</directory>
+            <directory>${project.basedir}/resources-packages</directory>
           </resource>
         </resources>
         <testResources>

@@ -5,25 +5,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsMapper;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsSchema;
-import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.file.FileVisitResult;
-import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.nio.file.SimpleFileVisitor;
-import java.nio.file.attribute.BasicFileAttributes;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,11 +13,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.constant.PropertiesFileName;
 import org.weasis.manager.back.controller.exception.TechnicalException;
-import org.weasis.manager.back.entity.LaunchConfigEntity;
-import org.weasis.manager.back.entity.OverrideConfigEntity;
-import org.weasis.manager.back.entity.OverrideConfigEntityPK;
-import org.weasis.manager.back.entity.PackageVersionEntity;
-import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
@@ -46,6 +23,14 @@ import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.StringUtil;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.*;
+import java.nio.file.attribute.BasicFileAttributes;
+import java.util.*;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 @Service
 public class PackageServiceImpl implements PackageService {
@@ -87,7 +72,7 @@ public class PackageServiceImpl implements PackageService {
 	// @PostConstruct
 	public void refreshAvailablePackageVersion() {
 		try (Stream<Path> streamPaths = Files.list(Paths
-			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
 				.toURI()))) {
 
 			// Retrieve list of available weasis-manager package versions
@@ -109,7 +94,7 @@ public class PackageServiceImpl implements PackageService {
 		}
 
 		try (Stream<Path> streamPaths = Files.list(Paths
-			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
 				.toURI()))) {
 			// Load configurations properties in db if not already present
 			loadConfigurationPropertiesInDb(streamPaths);
@@ -158,7 +143,7 @@ public class PackageServiceImpl implements PackageService {
 			.map(e -> e.getQualifier() != null ? e.getVersionNumber() + e.getQualifier() : e.getVersionNumber())
 			.toList();
 
-		// Retrieve the versions available in the weasis-package but not set in the db
+		// Retrieve the versions available in the weasis/package but not set in the db
 		List<String> versionsNotExistingInDb = new ArrayList<>(availableWeasisManagerPackageVersions.stream()
 			.filter(av -> !formattedExistingVersionsInDb.contains(av))
 			.toList());
@@ -219,7 +204,7 @@ public class PackageServiceImpl implements PackageService {
 				Path configFolderPath = Paths.get(path + PropertiesFileName.PATH_CONF_FOLDER);
 				if (Files.exists(configFolderPath)) {
 					// Browse content of folder
-					Files.walkFileTree(configFolderPath, configurationToPersitFileVisitor(defaultLaunchConfig,
+					Files.walkFileTree(configFolderPath, configurationToPersistFileVisitor(defaultLaunchConfig,
 							defaultTarget, overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
 				}
 			}
@@ -233,9 +218,9 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@NotNull
-	private SimpleFileVisitor<Path> configurationToPersitFileVisitor(LaunchConfigEntity defaultLaunchConfig,
-			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
-			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
+	private SimpleFileVisitor<Path> configurationToPersistFileVisitor(LaunchConfigEntity defaultLaunchConfig,
+																	  TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
+																	  PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
 		return new SimpleFileVisitor<>() {
 			@Override
 			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
@@ -323,7 +308,7 @@ public class PackageServiceImpl implements PackageService {
 				.get(Objects
 					.requireNonNull(Thread.currentThread()
 						.getContextClassLoader()
-						.getResource("weasis-package/mapping-minimal-version.json"))
+						.getResource("weasis/mapping-minimal-version.json"))
 					.toURI())
 				.toFile(), new TypeReference<>() {
 				});
