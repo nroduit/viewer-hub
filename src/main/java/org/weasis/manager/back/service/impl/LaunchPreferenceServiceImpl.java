@@ -1,17 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Function;
-import java.util.function.Predicate;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,13 +12,7 @@ import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.controller.exception.WeasisException;
-import org.weasis.manager.back.entity.GroupEntity;
-import org.weasis.manager.back.entity.LaunchConfigEntity;
-import org.weasis.manager.back.entity.LaunchEntity;
-import org.weasis.manager.back.entity.LaunchEntityPK;
-import org.weasis.manager.back.entity.LaunchPreferredEntity;
-import org.weasis.manager.back.entity.PackageVersionEntity;
-import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.entity.comparator.TargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
@@ -50,11 +32,15 @@ import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
-import org.weasis.manager.back.util.JsonUtil;
-import org.weasis.manager.back.util.MultiValueMapUtil;
-import org.weasis.manager.back.util.PackageUtil;
-import org.weasis.manager.back.util.StringUtil;
-import org.weasis.manager.back.util.XmlUtil;
+import org.weasis.manager.back.util.*;
+
+import javax.validation.Valid;
+import java.sql.SQLException;
+import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.Function;
+import java.util.function.Predicate;
+import java.util.stream.Collectors;
 
 /**
  * CRUD (Create, Read, Update and Delete) methods for Weasis Launch Preferences
@@ -281,6 +267,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Package version never null otherwise should have thrown an exception before:
 		// set directly the package version
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID, packageVersion.getId().toString());
+
+		// I18n
+		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_I18N_VERSION, packageVersion.getI18nVersion());
 
 		if (launchConfig == null) {
 			fillFreeMarkerPropertiesDefaultLaunchConfig(launchProperties);

@@ -13,12 +13,13 @@ import com.vaadin.flow.component.formlayout.FormLayout;
 import com.vaadin.flow.component.tabs.TabSheet;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
-import java.io.Serial;
-import java.util.ArrayList;
-import java.util.List;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.enums.WeasisPropertyType;
 import org.weasis.manager.front.components.UIUtil;
+
+import java.io.Serial;
+import java.util.ArrayList;
+import java.util.List;
 
 public class OverrideConfigGridItemDetail extends FormLayout {
 

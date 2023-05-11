@@ -1,15 +1,11 @@
 package org.weasis.manager.back.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
+
+import javax.persistence.*;
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
 
 /**
  * Entity for the table package version.
@@ -26,6 +22,8 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	private String versionNumber;
 
 	private String qualifier;
+
+	private String i18nVersion;
 
 	private String description;
 
@@ -57,6 +55,14 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 		this.qualifier = qualifier;
 	}
 
+	public String getI18nVersion() {
+		return i18nVersion;
+	}
+
+	public void setI18nVersion(String i18nVersion) {
+		this.i18nVersion = i18nVersion;
+	}
+
 	public String getDescription() {
 		return description;
 	}
@@ -67,26 +73,26 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 
 	@Override
 	public boolean equals(Object o) {
-		if (this == o) {
+		if (this == o)
 			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || getClass() != o.getClass())
 			return false;
-		}
 		PackageVersionEntity that = (PackageVersionEntity) o;
 		return Objects.equals(id, that.id) && Objects.equals(versionNumber, that.versionNumber)
-				&& Objects.equals(qualifier, that.qualifier) && Objects.equals(description, that.description);
+				&& Objects.equals(qualifier, that.qualifier) && Objects.equals(i18nVersion, that.i18nVersion)
+				&& Objects.equals(description, that.description);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, versionNumber, qualifier, description);
+		return Objects.hash(id, versionNumber, qualifier, i18nVersion, description);
 	}
 
 	@Override
 	public String toString() {
 		return "PackageVersionEntity{" + "id=" + id + ", versionNumber='" + versionNumber + '\'' + ", qualifier='"
-				+ qualifier + '\'' + ", description='" + description + '\'' + '}';
+				+ qualifier + '\'' + ", i18nVersion='" + i18nVersion + '\'' + ", description='" + description + '\''
+				+ '}';
 	}
 
 }

@@ -79,11 +79,11 @@ public class PackageServiceImpl implements PackageService {
 			Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
 					streamPaths);
 
-			// Check if a package version is missing in DB and add it if necessary
-			refreshPackageVersionInDb(availableWeasisManagerPackageVersions);
-
 			// Read mapping minimal version from existing releases
 			List<MinimalReleaseVersion> minimalReleaseVersions = retrieveMinimalReleaseVersions();
+
+			// Check if a package version is missing in DB and add it if necessary
+			refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
 
 			// Refresh cache
 			refreshPackageVersionCache(determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions,
@@ -133,8 +133,10 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Check if a package version is missing in DB and add it if necessary
 	 * @param availableWeasisManagerPackageVersions versions to evaluate
+	 * @param minimalReleaseVersions minimal release versions
 	 */
-	private void refreshPackageVersionInDb(Set<String> availableWeasisManagerPackageVersions) {
+	private void refreshPackageVersionInDb(Set<String> availableWeasisManagerPackageVersions,
+			List<MinimalReleaseVersion> minimalReleaseVersions) {
 		// Retrieve all package versions in db
 		List<PackageVersionEntity> existingVersionsInDb = packageVersionRepository.findAll();
 
@@ -145,6 +147,7 @@ public class PackageServiceImpl implements PackageService {
 
 		// Retrieve the versions available in the weasis/package but not set in the db
 		List<String> versionsNotExistingInDb = new ArrayList<>(availableWeasisManagerPackageVersions.stream()
+			.filter(Objects::nonNull)
 			.filter(av -> !formattedExistingVersionsInDb.contains(av))
 			.toList());
 
@@ -154,6 +157,7 @@ public class PackageServiceImpl implements PackageService {
 			.map(v -> {
 				PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
 				packageVersionEntity.setVersionNumber(v);
+				packageVersionEntity.setI18nVersion(retrieveI18nFromVersionNumber(v, minimalReleaseVersions));
 				packageVersionEntity.setDescription("Version %s".formatted(v));
 				return packageVersionEntity;
 			})
@@ -162,14 +166,36 @@ public class PackageServiceImpl implements PackageService {
 		// Case hyphen
 		versionsToAddInDb.addAll(versionsNotExistingInDb.stream().filter(v -> v.contains(StringUtil.HYPHEN)).map(v -> {
 			PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
-			packageVersionEntity.setVersionNumber(v.substring(0, v.indexOf(StringUtil.HYPHEN)));
+			String versionNumber = v.substring(0, v.indexOf(StringUtil.HYPHEN));
+			packageVersionEntity.setVersionNumber(versionNumber);
 			packageVersionEntity.setQualifier(v.substring(v.indexOf(StringUtil.HYPHEN)));
+			packageVersionEntity.setI18nVersion(retrieveI18nFromVersionNumber(versionNumber, minimalReleaseVersions));
 			packageVersionEntity.setDescription("Version %s".formatted(v));
 			return packageVersionEntity;
 		}).collect(Collectors.toSet()));
 
 		// Save in the db the missing versions
 		packageVersionRepository.saveAll(versionsToAddInDb);
+	}
+
+	/**
+	 * Retrieve i18n version from version number in the list of minimal release version
+	 * @param versionNumber version number to evaluate
+	 * @param minimalReleaseVersions list of minimal release versions
+	 * @return the i18n version found for the version number requested
+	 */
+	private String retrieveI18nFromVersionNumber(String versionNumber,
+			List<MinimalReleaseVersion> minimalReleaseVersions) {
+		String i18nVersionFound = null;
+		if (versionNumber != null) {
+			MinimalReleaseVersion minimalReleaseVersionFound = minimalReleaseVersions.stream()
+				.filter(Objects::nonNull)
+				.filter(m -> Objects.equals(m.getReleaseVersion(), versionNumber))
+				.findFirst()
+				.orElse(null);
+			i18nVersionFound = minimalReleaseVersionFound != null ? minimalReleaseVersionFound.getI18nVersion() : null;
+		}
+		return i18nVersionFound;
 	}
 
 	/**
@@ -219,8 +245,8 @@ public class PackageServiceImpl implements PackageService {
 
 	@NotNull
 	private SimpleFileVisitor<Path> configurationToPersistFileVisitor(LaunchConfigEntity defaultLaunchConfig,
-																	  TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
-																	  PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
+			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
+			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
 		return new SimpleFileVisitor<>() {
 			@Override
 			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
@@ -303,15 +329,11 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	List<MinimalReleaseVersion> retrieveMinimalReleaseVersions() throws IOException, URISyntaxException {
 		ObjectMapper objectMapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
-		return objectMapper
-			.readValue(Paths
-				.get(Objects
-					.requireNonNull(Thread.currentThread()
-						.getContextClassLoader()
-						.getResource("weasis/mapping-minimal-version.json"))
-					.toURI())
-				.toFile(), new TypeReference<>() {
-				});
+		return objectMapper.readValue(Paths.get(Objects
+			.requireNonNull(
+					Thread.currentThread().getContextClassLoader().getResource("weasis/mapping-minimal-version.json"))
+			.toURI()).toFile(), new TypeReference<>() {
+			});
 	}
 
 	/**

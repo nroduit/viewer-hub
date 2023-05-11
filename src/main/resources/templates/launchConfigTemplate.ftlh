@@ -78,12 +78,14 @@
 			<property name="weasis.user" value="${user?trim}" />
 		</#if>
 
+		<#if i18nVersion?has_content>
+			<property name="weasis.i18n" value="${weasisManagerServerUrl}/weasis/i18n/${i18nVersion!?trim}" />
+		</#if>
+
 		<#macro setProperty property>
 			<@'<#assign interpretedProperty = "${property?trim}">'?interpret/>
-
 			<#local propertyName = interpretedProperty?keep_before(' ')>
 			<#local propertyValue= interpretedProperty?keep_after(' ')?no_esc>
-
 			<property name="${propertyName}" value="${propertyValue}"/>
 		</#macro>
 

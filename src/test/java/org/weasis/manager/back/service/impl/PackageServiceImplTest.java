@@ -78,7 +78,8 @@ class PackageServiceImplTest {
 		MinimalReleaseVersion minimalReleaseVersionExample = new MinimalReleaseVersion();
 		minimalReleaseVersionExample.setReleaseVersion("4.0.3");
 		minimalReleaseVersionExample.setMinimalVersion("4.0.0");
-		assertThat(minimalReleaseVersions.size()).isEqualTo(12);
+		minimalReleaseVersionExample.setI18nVersion("3.0.0-SNAPSHOT");
+		assertThat(minimalReleaseVersions.size()).isEqualTo(13);
 		assertThat(minimalReleaseVersions.contains(minimalReleaseVersionExample)).isTrue();
 	}
 

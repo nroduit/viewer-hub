@@ -16,4 +16,6 @@ public class PackageUtil {
 
 	public static final String FREEMARKER_CONFIG_CACHE_KEY = "configCacheKey";
 
+	public static final String FREEMARKER_PROPERTIES_I18N_VERSION = "i18nVersion";
+
 }
