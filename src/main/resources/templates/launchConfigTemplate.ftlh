@@ -1,6 +1,13 @@
 <#ftl output_format="XML"> 
 <?xml version="1.0" encoding="UTF-8"?>
 <weasisConfig>
+	<arguments>
+	<#list arg as argument>
+		<argument>${argument}</argument>
+	</#list>
+	</arguments>
+
+<#if arg?? >
 	<javaOptions>
 		<@show_marker/>
 
@@ -40,14 +47,14 @@
 
 		<#macro show_marker>
 			<#if showMarker??>
-			<!-- ########################## Template Markers : ##########################-->
-			<!-- ${r'${ver}'} = weasis.version = '${ver!}' -->
-			<!-- ${r'${ext-cfg}'} = ${r'${extCfg}'} = weasis.extended.configuration.name = '${extCfg!}' -->
-			<!-- ${r'${svr}'} = weasis.server.url = '${svr!}' -->
-			<!-- ${r'${cdb}'} = weasis.codebase.url = '${cdb!}' -->
-			<!-- ${r'${cfg}'} = felix.config.properties = '${cfg!}'  -->
-			<!-- ${r'${cdb-ext}'} = ${r'${cdbExt}'} = weasis.codebase.ext.url = '${cdbExt!}' -->
-			<!-- ######################################################################## -->
+				<!-- ########################## Template Markers : ##########################-->
+				<!-- ${r'${ver}'} = weasis.version = '${ver!}' -->
+				<!-- ${r'${ext-cfg}'} = ${r'${extCfg}'} = weasis.extended.configuration.name = '${extCfg!}' -->
+				<!-- ${r'${svr}'} = weasis.server.url = '${svr!}' -->
+				<!-- ${r'${cdb}'} = weasis.codebase.url = '${cdb!}' -->
+				<!-- ${r'${cfg}'} = felix.config.properties = '${cfg!}'  -->
+				<!-- ${r'${cdb-ext}'} = ${r'${cdbExt}'} = weasis.codebase.ext.url = '${cdbExt!}' -->
+				<!-- ######################################################################## -->
 			</#if>
 		</#macro>
 
@@ -72,12 +79,12 @@
 		<property name="felix.config.properties" value="<@felix\.config\.properties?interpret/>" />
 		<property name="weasis.codebase.ext.url" value="<@weasis\.codebase\.ext\.url?interpret/>" />
 
-		<!--  -->
-
+		<!-- weasis user property -->
 		<#if user?has_content >
 			<property name="weasis.user" value="${user?trim}" />
 		</#if>
 
+		<!-- i18n version property -->
 		<#if i18nVersion?has_content>
 			<property name="weasis.i18n" value="${weasisManagerServerUrl}/weasis/i18n/${i18nVersion!?trim}" />
 		</#if>
@@ -94,13 +101,6 @@
 		</#list>
 
 	</javaOptions>
-
-<#if arg?? >
-	<arguments>
-	<#list arg as argument>
-		<argument>${argument}</argument>
-	</#list>
-	</arguments>
 </#if>
 
 </weasisConfig>
