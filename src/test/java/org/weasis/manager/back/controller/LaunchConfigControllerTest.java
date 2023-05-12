@@ -1,7 +1,5 @@
 package org.weasis.manager.back.controller;
 
-import static org.hamcrest.Matchers.containsString;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -21,6 +19,8 @@ import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.service.impl.LaunchPreferenceServiceImpl;
 import org.weasis.manager.back.service.impl.PackageServiceImpl;
+
+import static org.hamcrest.Matchers.containsString;
 
 /**
  * Tests for LaunchConfigController
@@ -70,7 +70,7 @@ class LaunchConfigControllerTest {
 		propertiesMap.add("cfg",
 				"${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&amp;launchConfigId=${launchConfigId!}&amp;groupId=${groupId!}");
 		propertiesMap.add("cdb", "${svr}/weasis${ver!}");
-		propertiesMap.add("cdbExt", "${svr}/weasis-package/${packageVersion!}");
+		propertiesMap.add("cdbExt", "${svr}/weasis/package/${packageVersion!}");
 		propertiesMap.add("host", "pc-13850");
 
 		PackageVersionEntity packageVersionEntityMocked = new PackageVersionEntity();
@@ -104,7 +104,7 @@ class LaunchConfigControllerTest {
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
 						// "<property name=\"felix.config.properties\"
-						// value=\"http://weasis-manager-dev.hcuge.ch/weasis-package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\"
+						// value=\"http://weasis-manager-dev.hcuge.ch/weasis/package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\"
 						// />")));
 						"<property name=\"felix.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/overrideConfig/properties/1.1.1\" />")));
 	}

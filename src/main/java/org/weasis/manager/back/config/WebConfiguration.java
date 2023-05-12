@@ -3,7 +3,6 @@ package org.weasis.manager.back.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.fasterxml.jackson.dataformat.xml.ser.ToXmlGenerator;
-import java.util.List;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.ByteArrayHttpMessageConverter;
@@ -15,6 +14,8 @@ import org.springframework.http.converter.xml.MappingJackson2XmlHttpMessageConve
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import java.util.List;
 
 /**
  * Configuration for the Spring MVC part and serialization/deserialization Jackson
@@ -51,7 +52,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 		registry.addResourceHandler("/img/**").addResourceLocations("classpath:META-INF/resources/img/");
 		registry.addResourceHandler("/icons/**").addResourceLocations("classpath:META-INF/resources/icons/");
 		registry.addResourceHandler("/logo/**").addResourceLocations("classpath:META-INF/resources/logo/");
-		registry.addResourceHandler("/weasis-package/**").addResourceLocations("classpath:weasis-package/");
+		registry.addResourceHandler("/weasis/**").addResourceLocations("classpath:weasis/");
 	}
 
 }

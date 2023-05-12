@@ -1,17 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
-import static org.mockito.ArgumentMatchers.anyString;
-
-import java.io.IOException;
-import java.net.URISyntaxException;
-import java.nio.file.Files;
-import java.nio.file.Paths;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
@@ -28,6 +16,15 @@ import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.PackageUtil;
+
+import java.io.IOException;
+import java.net.URISyntaxException;
+import java.nio.file.Files;
+import java.nio.file.Paths;
+import java.util.*;
+
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.mockito.ArgumentMatchers.anyString;
 
 @ExtendWith(MockitoExtension.class)
 @Slf4j
@@ -57,7 +54,7 @@ class PackageServiceImplTest {
 		// Call method
 		Set<String> availableWeasisManagerPackageVersions = packageService
 			.retrieveAvailableWeasisManagerPackageVersions(Files.list(Paths.get(
-					Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis-package"))
+					Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
 						.toURI())));
 
 		// Test results
@@ -81,7 +78,8 @@ class PackageServiceImplTest {
 		MinimalReleaseVersion minimalReleaseVersionExample = new MinimalReleaseVersion();
 		minimalReleaseVersionExample.setReleaseVersion("4.0.3");
 		minimalReleaseVersionExample.setMinimalVersion("4.0.0");
-		assertThat(minimalReleaseVersions.size()).isEqualTo(12);
+		minimalReleaseVersionExample.setI18nVersion("3.0.0-SNAPSHOT");
+		assertThat(minimalReleaseVersions.size()).isEqualTo(13);
 		assertThat(minimalReleaseVersions.contains(minimalReleaseVersionExample)).isTrue();
 	}
 

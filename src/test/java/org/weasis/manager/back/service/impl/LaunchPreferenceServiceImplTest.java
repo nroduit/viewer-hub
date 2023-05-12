@@ -1,25 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
-
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Collections;
-import java.util.LinkedList;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.stream.Collectors;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -32,30 +12,26 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
-import org.weasis.manager.back.entity.GroupEntity;
-import org.weasis.manager.back.entity.GroupEntityPK;
-import org.weasis.manager.back.entity.LaunchConfigEntity;
-import org.weasis.manager.back.entity.LaunchEntity;
-import org.weasis.manager.back.entity.LaunchEntityPK;
-import org.weasis.manager.back.entity.LaunchPreferredEntity;
-import org.weasis.manager.back.entity.PackageVersionEntity;
-import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.LaunchPreference;
 import org.weasis.manager.back.model.LaunchPreferencesData;
 import org.weasis.manager.back.model.WeasisConfig;
-import org.weasis.manager.back.repository.GroupRepositoryTest;
-import org.weasis.manager.back.repository.LaunchConfigRepository;
-import org.weasis.manager.back.repository.LaunchPreferredRepository;
-import org.weasis.manager.back.repository.LaunchRepository;
-import org.weasis.manager.back.repository.LaunchRepositoryTest;
-import org.weasis.manager.back.repository.TargetRepository;
+import org.weasis.manager.back.repository.*;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.PackageUtil;
+
+import java.sql.SQLException;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.ArgumentMatchers.*;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class LaunchPreferenceServiceImplTest {
@@ -341,7 +317,7 @@ class LaunchPreferenceServiceImplTest {
 				"user", "host", "config", "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
-		assertEquals(6, map.size());
+		assertEquals(7, map.size());
 		assertEquals("weasis", map.get(PreferredType.EXT_CFG.getCode()).get(0));
 	}
 
