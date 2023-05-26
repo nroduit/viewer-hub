@@ -19,7 +19,8 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.List;
 
 /**
- * Configuration for the Spring MVC part, serialization/deserialization Jackson, resources packages
+ * Configuration for the Spring MVC part, serialization/deserialization Jackson, resources
+ * packages
  */
 @Configuration
 @EnableWebMvc

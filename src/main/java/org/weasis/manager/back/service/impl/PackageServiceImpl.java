@@ -433,9 +433,8 @@ public class PackageServiceImpl implements PackageService {
 
 					// Browse content of folder in order to find other configs (with
 					// default found above)
-					Files.walkFileTree(configFolderPath,
-							configurationNotDefaultToPersistFileVisitor(defaultTarget,
-									overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
+					Files.walkFileTree(configFolderPath, configurationNotDefaultToPersistFileVisitor(defaultTarget,
+							overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
 				}
 			}
 			catch (IOException e) {
@@ -462,14 +461,14 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@NotNull
-	private SimpleFileVisitor<Path> configurationNotDefaultToPersistFileVisitor(
-			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
-			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
+	private SimpleFileVisitor<Path> configurationNotDefaultToPersistFileVisitor(TargetEntity defaultTarget,
+			Set<OverrideConfigEntity> overrideConfigEntities, PackageVersionEntity packageVersionEntity,
+			OverrideConfigEntity[] defaultOverrideConfig) {
 		return new SimpleFileVisitor<>() {
 			@Override
 			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-				determineNotDefaultConfigurationToPersist(file, packageVersionEntity,
-						defaultTarget, defaultOverrideConfig, overrideConfigEntities);
+				determineNotDefaultConfigurationToPersist(file, packageVersionEntity, defaultTarget,
+						defaultOverrideConfig, overrideConfigEntities);
 				return FileVisitResult.CONTINUE;
 			}
 		};
@@ -500,8 +499,9 @@ public class PackageServiceImpl implements PackageService {
 		}
 	}
 
-	private void determineNotDefaultConfigurationToPersist(Path file, PackageVersionEntity packageVersionEntity, TargetEntity defaultTarget,
-			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities) {
+	private void determineNotDefaultConfigurationToPersist(Path file, PackageVersionEntity packageVersionEntity,
+			TargetEntity defaultTarget, OverrideConfigEntity[] defaultOverrideConfig,
+			Set<OverrideConfigEntity> overrideConfigEntities) {
 		String fileName = file.getFileName().toString();
 		if (!Files.isDirectory(file)) {
 			try {
