@@ -26,7 +26,7 @@ public class OverrideView extends AbstractView {
 
 	public static final String ROUTE = "override";
 
-	public static final String VIEW_NAME = "Package configuration";
+	public static final String VIEW_NAME = " Package";
 
 	// Logic
 	private final transient OverrideLogic overrideLogic;

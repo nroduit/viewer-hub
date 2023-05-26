@@ -1,8 +1,5 @@
 package org.weasis.manager.back.controller;
 
-import static org.hamcrest.Matchers.containsString;
-import static org.mockito.ArgumentMatchers.anyLong;
-
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -20,6 +17,9 @@ import org.springframework.web.context.WebApplicationContext;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.service.OverrideConfigService;
+
+import static org.hamcrest.Matchers.containsString;
+import static org.mockito.ArgumentMatchers.anyLong;
 
 @WithMockUser
 @ExtendWith(SpringExtension.class)

@@ -41,6 +41,21 @@ public class PackageServiceImpl implements PackageService {
 	@Value("${weasis.package.version.default.qualifier}")
 	private String defaultPackageVersionQualifier;
 
+	@Value("${weasis-manager.resources-packages.path}")
+	private String weasisManagerResourcesPackagesPath;
+
+	@Value("${weasis-manager.resources-packages.weasis.path}")
+	private String weasisManagerResourcesPackagesWeasisPath;
+
+	@Value("${weasis-manager.resources-packages.weasis.package.path}")
+	private String weasisManagerResourcesPackagesWeasisPackagePath;
+
+	@Value("${weasis-manager.resources-packages.weasis.i18n.path}")
+	private String weasisManagerResourcesPackagesWeasisI18nPath;
+
+	@Value("${weasis-manager.resources-packages.weasis.mapping-minimal-version.path}")
+	private String weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath;
+
 	// Services
 	private final CacheService cacheService;
 
@@ -69,38 +84,221 @@ public class PackageServiceImpl implements PackageService {
 	@Override
 	// Every 24h
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
-	// @PostConstruct
 	public void refreshAvailablePackageVersion() {
-		try (Stream<Path> streamPaths = Files.list(Paths
-			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
-				.toURI()))) {
 
-			// Retrieve list of available weasis-manager package versions
-			Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
-					streamPaths);
+		// new FileInputStream("/resources/packages/test.txt");
 
-			// Read mapping minimal version from existing releases
-			List<MinimalReleaseVersion> minimalReleaseVersions = retrieveMinimalReleaseVersions();
+		// Load class path resources packages in volume if missing
+		// TODO: to remove: no more resources-packages in classpath => everything is in
+		// volume now
+		// TODO: to remove only after import is done because some methods can be reused
+		// loadInVolumeMissingWeasisClassPathResourcesPackages();
 
-			// Check if a package version is missing in DB and add it if necessary
-			refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
+		// Check if the volume has a weasis folder + weasis/i18n + weasis/package in the
+		// resources package. If not existing create them
+		checkWeasisPackagesFoldersExistInVolumeOtherwiseCreateThem();
 
-			// Refresh cache
-			refreshPackageVersionCache(determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions,
-					minimalReleaseVersions));
+		// Check if json file containing the mapping of minimal versions is present
+		if (doesMappingMinimalVersionFileExists()) {
+			// TODO adapt to use volume resources instead of classpath resources
+			try (Stream<Path> streamPaths = Files.list(Paths.get(weasisManagerResourcesPackagesWeasisPackagePath))) {
+
+				// TODO to delete
+				// try (Stream<Path> streamPaths = Files.list(Paths
+				// .get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
+				// .toURI()))) {
+
+				// Retrieve list of available weasis-manager package versions
+				Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
+						streamPaths);
+
+				// Read mapping minimal version from existing releases
+				List<MinimalReleaseVersion> minimalReleaseVersions = retrieveMinimalReleaseVersions();
+
+				// Check if a package version is missing in DB and add it if necessary
+				refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
+
+				// Refresh cache
+				refreshPackageVersionCache(determineAvailablePackageVersionMapping(
+						availableWeasisManagerPackageVersions, minimalReleaseVersions));
+			}
+			catch (IOException | URISyntaxException e) {
+				throw new TechnicalException(
+						"Issue when trying to refresh package version: %s".formatted(e.getMessage()));
+			}
+
+			try (Stream<Path> streamPaths = Files.list(Paths.get(weasisManagerResourcesPackagesWeasisPackagePath))) {
+				// Load configurations properties in db if not already present
+				loadConfigurationPropertiesInDb(streamPaths);
+			}
+			catch (IOException e) {
+				throw new TechnicalException(
+						"Issue when trying to refresh package version: %s".formatted(e.getMessage()));
+			}
 		}
-		catch (IOException | URISyntaxException e) {
-			throw new TechnicalException("Issue when trying to refresh package version: %s".formatted(e.getMessage()));
-		}
+	}
 
-		try (Stream<Path> streamPaths = Files.list(Paths
-			.get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
-				.toURI()))) {
-			// Load configurations properties in db if not already present
-			loadConfigurationPropertiesInDb(streamPaths);
+	/**
+	 * Check if json file containing the mapping of minimal versions is present.
+	 * @return true if the file is present
+	 */
+	private boolean doesMappingMinimalVersionFileExists() {
+		return Files.exists(Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath))
+				&& !Files.isDirectory(Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath));
+	}
+
+	// /**
+	// * Check the versions of weasis in the resource folder resources-packages/weasis
+	// * compared to the versions stored in the volume. If a version is missing in the
+	// * volume, add the version in the volume.
+	// */
+	// private void loadInVolumeMissingWeasisClassPathResourcesPackages() {
+	//
+	// // Check if the volume has a weasis folder + weasis/i18n + weasis/package in the
+	// // resources package. If not existing create them
+	// checkWeasisPackagesFoldersExistInVolumeOtherwiseCreateThem();
+	//
+	// // TODO: try this to test: for local classpath: marche pas pour jar..packeto?
+	// URL location =
+	// WeasisManagerApplication.class.getProtectionDomain().getCodeSource().getLocation();
+	// Path path = null;
+	// try {
+	// path = Paths.get(location.toURI() + "weasis/package/");
+	// }
+	// catch (URISyntaxException e) {
+	// throw new RuntimeException(e);
+	// }
+	// try (Stream<Path> pathStream = Files.list(path)) {
+	// Set<String> strings = retrieveAvailableWeasisManagerPackageVersions(pathStream);
+	// }
+	// catch (IOException e) {
+	// throw new RuntimeException(e);
+	// }
+	//
+	// // // Compare packages and if not present in the volume, add them
+	// // TODO: to set back
+	// // try (Stream<Path> streamPathsClassPath = Files.list(Paths
+	// //
+	// .get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
+	// // .toURI()));
+	// // Stream<Path> streamPathsVolume = Files
+	// // .list(Paths.get(weasisManagerResourcesPackagesWeasisPackagePath))) {
+	//
+	// // Compare packages and if not present in the volume, add them
+	// try (Stream<Path> streamPathsClassPath = Files.list(Paths
+	// .get(Objects.requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package"))
+	// .toURI()));
+	// Stream<Path> streamPathsVolume = Files
+	// .list(Paths.get(weasisManagerResourcesPackagesWeasisPackagePath))) {
+	//
+	// // Retrieve list of available weasis-manager package versions in classpath and
+	// // in volume
+	// Set<String> availableClassPathPackageVersions =
+	// retrieveAvailableWeasisManagerPackageVersions(
+	// streamPathsClassPath);
+	// Set<String> availableVolumePackageVersions =
+	// retrieveAvailableWeasisManagerPackageVersions(
+	// streamPathsVolume);
+	//
+	// // Compare missing versions and add them in volume
+	// addMissingVersionsInVolume(availableClassPathPackageVersions,
+	// availableVolumePackageVersions);
+	// }
+	// catch (IOException | URISyntaxException e) {
+	// throw new TechnicalException("Issue when trying to load missing classpath resources
+	// in volume packages: %s"
+	// .formatted(e.getMessage()));
+	// }
+	//
+	// // Compare I18n: TODO same as package above
+	//
+	// // Check minimal version.json exist otherwise add it from classpath resources
+	// // folder: TODO
+	//
+	// // try (Stream<Path> streamPaths =
+	// // Files.list(Paths.get(weasisManagerDockerResourcesPackagePath))) {}
+	// }
+
+	// /**
+	// * Compare missing versions and add them in volume
+	// * @param availableClassPathPackageVersions
+	// * @param availableVolumePackageVersions
+	// */
+	// private void addMissingVersionsInVolume(Set<String>
+	// availableClassPathPackageVersions,
+	// Set<String> availableVolumePackageVersions) {
+	// // Compare missing versions
+	// Set<String> missingVolumeVersionsComparedToClassPath =
+	// availableClassPathPackageVersions.stream()
+	// .filter(v -> !availableVolumePackageVersions.contains(v))
+	// .collect(Collectors.toSet());
+	//
+	// // Add missing versions in volume
+	//
+	// missingVolumeVersionsComparedToClassPath.forEach(v -> {
+	// try {
+	// Path pathOrigin = Paths.get(Objects
+	// .requireNonNull(Thread.currentThread().getContextClassLoader().getResource("weasis/package/"
+	// + v))
+	// .toURI());
+	// Path pathDestination = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath);
+	// copyFolder(pathOrigin, pathDestination);
+	// }
+	// catch (URISyntaxException e) {
+	// throw new TechnicalException(
+	// "Issue when copying missing versions in volume: %s".formatted(e.getMessage()));
+	// }
+	// });
+	//
+	// }
+
+	// public void copyFolder(Path src, Path dest) {
+	// try (Stream<Path> stream = Files.walk(src)) {
+	// stream.forEach(source -> copy(source, dest));
+	// }
+	// catch (IOException e) {
+	// throw new TechnicalException("Issue when copying missing versions in volume:
+	// %s".formatted(e.getMessage()));
+	// }
+	//
+	// }
+	//
+	// private void copy(Path source, Path dest) {
+	// try {
+	// Files.copy(source, dest);
+	// }
+	// catch (Exception e) {
+	// throw new TechnicalException("Issue when copying missing versions in volume:
+	// %s".formatted(e.getMessage()));
+	// }
+	// }
+
+	/**
+	 * Check that weasis folder + weasis/i18n + weasis/package exist in the package
+	 * resources folder in the volume otherwise create them
+	 */
+	private void checkWeasisPackagesFoldersExistInVolumeOtherwiseCreateThem() {
+		// Package
+		Path pathPackage = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath);
+		if (!(Files.exists(pathPackage) && Files.isDirectory(pathPackage))) {
+			try {
+				Files.createDirectories(pathPackage);
+			}
+			catch (IOException e) {
+				throw new TechnicalException(
+						"Issue when creating weasis/package directories in volume: %s".formatted(e.getMessage()));
+			}
 		}
-		catch (IOException | URISyntaxException e) {
-			throw new TechnicalException("Issue when trying to refresh package version: %s".formatted(e.getMessage()));
+		// I18n
+		Path pathI18n = Paths.get(weasisManagerResourcesPackagesWeasisI18nPath);
+		if (!(Files.exists(pathI18n) && Files.isDirectory(pathI18n))) {
+			try {
+				Files.createDirectories(pathI18n);
+			}
+			catch (IOException e) {
+				throw new TechnicalException(
+						"Issue when creating weasis/i18n directories in volume: %s".formatted(e.getMessage()));
+			}
 		}
 	}
 
@@ -229,9 +427,15 @@ public class PackageServiceImpl implements PackageService {
 			try {
 				Path configFolderPath = Paths.get(path + PropertiesFileName.PATH_CONF_FOLDER);
 				if (Files.exists(configFolderPath)) {
-					// Browse content of folder
-					Files.walkFileTree(configFolderPath, configurationToPersistFileVisitor(defaultLaunchConfig,
+					// Browse content of folder in order to find the default config
+					Files.walkFileTree(configFolderPath, configurationDefaultToPersistFileVisitor(defaultLaunchConfig,
 							defaultTarget, overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
+
+					// Browse content of folder in order to find other configs (with
+					// default found above)
+					Files.walkFileTree(configFolderPath,
+							configurationNotDefaultToPersistFileVisitor(defaultTarget,
+									overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
 				}
 			}
 			catch (IOException e) {
@@ -244,20 +448,34 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@NotNull
-	private SimpleFileVisitor<Path> configurationToPersistFileVisitor(LaunchConfigEntity defaultLaunchConfig,
+	private SimpleFileVisitor<Path> configurationDefaultToPersistFileVisitor(LaunchConfigEntity defaultLaunchConfig,
 			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
 			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
 		return new SimpleFileVisitor<>() {
 			@Override
 			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-				determineConfigurationToPersist(file, packageVersionEntity, defaultLaunchConfig, defaultTarget,
+				determineDefaultConfigurationToPersist(file, packageVersionEntity, defaultLaunchConfig, defaultTarget,
 						defaultOverrideConfig, overrideConfigEntities);
 				return FileVisitResult.CONTINUE;
 			}
 		};
 	}
 
-	private void determineConfigurationToPersist(Path file, PackageVersionEntity packageVersionEntity,
+	@NotNull
+	private SimpleFileVisitor<Path> configurationNotDefaultToPersistFileVisitor(
+			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
+			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
+		return new SimpleFileVisitor<>() {
+			@Override
+			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
+				determineNotDefaultConfigurationToPersist(file, packageVersionEntity,
+						defaultTarget, defaultOverrideConfig, overrideConfigEntities);
+				return FileVisitResult.CONTINUE;
+			}
+		};
+	}
+
+	private void determineDefaultConfigurationToPersist(Path file, PackageVersionEntity packageVersionEntity,
 			LaunchConfigEntity defaultLaunchConfig, TargetEntity defaultTarget,
 			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities) {
 		String fileName = file.getFileName().toString();
@@ -274,7 +492,20 @@ public class PackageServiceImpl implements PackageService {
 					overrideConfigEntities.add(defaultOverrideConfig[0]);
 
 				}
-				else if (fileName.contains(PropertiesFileName.EXT_CONFIG_PATTERN_NAME)
+			}
+			catch (IOException e) {
+				throw new TechnicalException(
+						"Issue when load configuration properties in db: %s".formatted(e.getMessage()));
+			}
+		}
+	}
+
+	private void determineNotDefaultConfigurationToPersist(Path file, PackageVersionEntity packageVersionEntity, TargetEntity defaultTarget,
+			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities) {
+		String fileName = file.getFileName().toString();
+		if (!Files.isDirectory(file)) {
+			try {
+				if (fileName.contains(PropertiesFileName.EXT_CONFIG_PATTERN_NAME)
 						&& fileName.contains(PropertiesFileName.EXTENSION_PROPERTIES_FILE)) {
 					String launchConfigName = fileName.substring(PropertiesFileName.EXT_CONFIG_PATTERN_NAME.length(),
 							fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
@@ -329,11 +560,9 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	List<MinimalReleaseVersion> retrieveMinimalReleaseVersions() throws IOException, URISyntaxException {
 		ObjectMapper objectMapper = new ObjectMapper().setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
-		return objectMapper.readValue(Paths.get(Objects
-			.requireNonNull(
-					Thread.currentThread().getContextClassLoader().getResource("weasis/mapping-minimal-version.json"))
-			.toURI()).toFile(), new TypeReference<>() {
-			});
+		return objectMapper.readValue(Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath).toFile(),
+				new TypeReference<>() {
+				});
 	}
 
 	/**

@@ -1,6 +1,5 @@
 package org.weasis.manager.front.views.override;
 
-import java.util.Set;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -11,6 +10,8 @@ import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+
+import java.util.Set;
 
 /**
  * Logic managing override of package configuration

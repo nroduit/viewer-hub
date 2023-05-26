@@ -1,13 +1,6 @@
 <#ftl output_format="XML"> 
 <?xml version="1.0" encoding="UTF-8"?>
 <weasisConfig>
-	<arguments>
-	<#list arg as argument>
-		<argument>${argument}</argument>
-	</#list>
-	</arguments>
-
-<#if arg?? >
 	<javaOptions>
 		<@show_marker/>
 
@@ -81,19 +74,19 @@
 
 		<!-- weasis user property -->
 		<#if user?has_content >
-			<property name="weasis.user" value="${user?trim}" />
+		<property name="weasis.user" value="${user?trim}" />
 		</#if>
 
 		<!-- i18n version property -->
 		<#if i18nVersion?has_content>
-			<property name="weasis.i18n" value="${weasisManagerServerUrl}/weasis/i18n/${i18nVersion!?trim}" />
+		<property name="weasis.i18n" value="${weasisManagerServerUrl}/weasis/i18n/${i18nVersion!?trim}" />
 		</#if>
 
 		<#macro setProperty property>
 			<@'<#assign interpretedProperty = "${property?trim}">'?interpret/>
 			<#local propertyName = interpretedProperty?keep_before(' ')>
 			<#local propertyValue= interpretedProperty?keep_after(' ')?no_esc>
-			<property name="${propertyName}" value="${propertyValue}"/>
+		<property name="${propertyName}" value="${propertyValue}"/>
 		</#macro>
 
 		<#list pro as property>
@@ -101,7 +94,14 @@
 		</#list>
 
 	</javaOptions>
-</#if>
+
+	<#if arg?? >
+	<arguments>
+		<#list arg as argument>
+		<argument>${argument}</argument>
+		</#list>
+	</arguments>
+	</#if>
 
 </weasisConfig>
 
