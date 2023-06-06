@@ -21,6 +21,8 @@ public class StringUtil {
 
 	public static final String LEFT_PARENTHESIS = "(";
 
+	public static final String EMPTY_STRING = "";
+
 	private StringUtil() {
 		// Private constructor to hide implicit one
 	}

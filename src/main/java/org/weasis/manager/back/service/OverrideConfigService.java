@@ -100,4 +100,24 @@ public interface OverrideConfigService {
 	 */
 	boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity);
 
+	/**
+	 * Delete all OverrideConfigEntities By Package Version
+	 * @param packageVersion Package version to delete
+	 */
+	void deleteAllOverrideConfigEntitiesByPackageVersion(PackageVersionEntity packageVersion);
+
+	/**
+	 * Delete all OverrideConfigEntities By Package Version and Launch Config
+	 * @param packageVersion Package version to delete
+	 * @param launchConfig Launch config to delete
+	 */
+	void deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig);
+
+	/**
+	 * Delete selected overrideConfigEntity
+	 * @param overrideConfigEntity to delete
+	 */
+	void deleteOverrideConfigEntity(OverrideConfigEntity overrideConfigEntity);
+
 }

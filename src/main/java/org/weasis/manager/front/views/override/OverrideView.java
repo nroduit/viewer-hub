@@ -1,11 +1,15 @@
 package org.weasis.manager.front.views.override;
 
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
+import com.vaadin.flow.component.grid.contextmenu.GridMenuItem;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
+import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
+import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.model.Message;
@@ -14,9 +18,12 @@ import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
-import org.weasis.manager.front.views.override.component.AddGroupConfigDialog;
-import org.weasis.manager.front.views.override.component.OverrideConfigGridItemDetail;
-import org.weasis.manager.front.views.override.component.PackageOverrideGrid;
+import org.weasis.manager.front.views.override.component.*;
+
+import java.util.Set;
+
+import static org.weasis.manager.back.constant.PropertiesFileName.I18N_PATTERN_NAME;
+import static org.weasis.manager.back.constant.PropertiesFileName.PACKAGE_PATTERN_NAME;
 
 /**
  * View managing override of package configuration
@@ -39,6 +46,8 @@ public class OverrideView extends AbstractView {
 	private PackageOverrideGrid packageOverrideGrid;
 
 	private final OverrideDataProvider<OverrideConfigEntity> overrideDataProvider;
+
+	private PackageVersionUpload packageVersionUpload;
 
 	@Autowired
 	public OverrideView(final OverrideLogic overrideLogic,
@@ -63,9 +72,56 @@ public class OverrideView extends AbstractView {
 	/**
 	 * Event listeners:</br>
 	 * - textfields displayed in the different tabs of the grid items details: when focus
-	 * is not anymore on the texfield, update the value of the textfield in database
+	 * is not anymore on the texField, update the value of the textField in database
 	 */
 	private void addEventListeners() {
+		// TexFields in the grid
+		textFieldsPackageOverrideGridEventsListener();
+		// Upload package version
+		uploadPackageVersionListener();
+	}
+
+	/**
+	 * Handle upload of translation i18n and weasis-native package version
+	 */
+	private void uploadPackageVersionListener() {
+		PackageVersionFileUpload packageVersionFileUpload = packageVersionUpload.getPackageVersionFileUpload();
+		// Manage the upload of the version (i18n+package) to add
+		packageVersionFileUpload.addSucceededListener(event -> {
+			if (event.getFileName() != null) {
+				if (event.getFileName().contains(I18N_PATTERN_NAME)) {
+					overrideLogic.handleI18nVersionToUpload(packageVersionFileUpload.getMemoryBuffer().getInputStream(),
+							event.getFileName());
+				}
+				else if (event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
+					String packageVersion = packageVersionUpload.getPackageVersionToUploadTextField().getValue();
+					if (packageVersion != null && !packageVersion.isBlank()
+							&& packageVersion.matches("^[0-9]{1,4}\\.[0-9]{1,4}\\.[0-9]{1,4}\\-[A-Z]{1,20}")) {
+						overrideLogic.handlePackageVersionToUpload(
+								packageVersionFileUpload.getMemoryBuffer().getInputStream(),
+								packageVersionUpload.getPackageVersionToUploadTextField().getValue());
+						overrideDataProvider.refreshAll();
+					}
+					else {
+						packageVersionUpload.getPackageVersionToUploadTextField().setInvalid(true);
+						packageVersionUpload.getPackageVersionToUploadTextField()
+							.setErrorMessage("Version should match pattern xxxx.xxxx.xxxx with qualifier (-QUALIFIER)");
+						packageVersionUpload.getPackageVersionFileUpload().clearFileList();
+						displayMessage(
+								new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+										"Please fill the version before importing a new package"),
+								MessageType.NOTIFICATION_MESSAGE);
+					}
+				}
+			}
+		});
+	}
+
+	/**
+	 * Textfields displayed in the different tabs of the grid items details: when focus *
+	 * is not anymore on the texfield, update the value of the textfield in database
+	 */
+	private void textFieldsPackageOverrideGridEventsListener() {
 		packageOverrideGrid.getOverrideConfigGridItemDetail()
 			.getAllTextFieldsFromGridItemsDetails()
 			.forEach(textField -> textField.addBlurListener(e -> {
@@ -75,7 +131,7 @@ public class OverrideView extends AbstractView {
 				if(textField.getParent().isPresent()
 						&& textField.getParent().get().getParent().isPresent()
 						&& textField.getParent().get().getParent().get().getParent().isPresent()){
-					// Rretrive the item detail corresponding to the textfield
+					// Retrieve the item detail corresponding to the textField
 					overrideConfigGridItemDetail = (OverrideConfigGridItemDetail) textField.getParent().get()
 							.getParent().get().getParent().get();
 				}
@@ -96,10 +152,14 @@ public class OverrideView extends AbstractView {
 	 * Build components
 	 */
 	private void buildComponents() {
-		// Paginated Grid + data provider
+		// Upload component
+		packageVersionUpload = new PackageVersionUpload();
+
+		// Paginated Grid + data provider + right click context menu
 		packageOverrideGrid = new PackageOverrideGrid(overrideDataProvider);
 		overrideDataProvider.setFilter(packageOverrideGrid.getOverrideConfigFilter());
 		packageOverrideGrid.setDataProvider(overrideDataProvider);
+		createPackageOverrideGridContextMenu();
 
 		// Refresh button
 		refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
@@ -110,6 +170,69 @@ public class OverrideView extends AbstractView {
 		createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
 		createNewGroupConfigButton.addClickListener(buttonClickEvent -> addNewGroupConfigListener());
 		createNewGroupConfigButton.setWidthFull();
+	}
+
+	/**
+	 * Handle right click event on the grid
+	 */
+	private void createPackageOverrideGridContextMenu() {
+		GridContextMenu<OverrideConfigEntity> ctxMenu = packageOverrideGrid.addContextMenu();
+		packageOverrideGrid.getElement()
+			.addEventListener("vaadin-context-menu-before-open", packageOverrideGridContextMenuEventListener(ctxMenu));
+	}
+
+	/**
+	 * Right click on the grid
+	 * @param ctxMenu Context menu
+	 * @return DomEventListener
+	 */
+	@NotNull
+	private DomEventListener packageOverrideGridContextMenuEventListener(
+			GridContextMenu<OverrideConfigEntity> ctxMenu) {
+		return e -> {
+			Set<OverrideConfigEntity> items = packageOverrideGrid.getSelectedItems();
+			ctxMenu.removeAll();
+			if (items.isEmpty()) {
+				ctxMenu.addItem("Please select a version in the grid");
+			}
+			else {
+				// Dynamically populate the ctx menu
+				buildDeleteItemContextMenu(ctxMenu, items);
+			}
+		};
+	}
+
+	/**
+	 * Delete context menu
+	 * @param ctxMenu context menu
+	 * @param items Items
+	 */
+	private void buildDeleteItemContextMenu(GridContextMenu<OverrideConfigEntity> ctxMenu,
+			Set<OverrideConfigEntity> items) {
+		for (OverrideConfigEntity o : items) {
+			String itemSelected = "%s%s/%s/%s".formatted(o.getPackageVersion().getVersionNumber(),
+					o.getPackageVersion().getQualifier() == null ? "" : o.getPackageVersion().getQualifier(),
+					o.getLaunchConfig().getName(), o.getTarget().getName());
+			GridMenuItem<OverrideConfigEntity> deleteContextMenuItem = ctxMenu
+				.addItem("Delete %s ?".formatted(itemSelected));
+			deleteContextMenuItem.addComponentAsFirst(VaadinIcon.TRASH.create());
+			deleteContextMenuItem.addMenuItemClickListener(ev -> ev.getItem().ifPresent(ov -> {
+				try {
+					// Delete version in volume
+					overrideLogic.deleteVersion(ov);
+					// Refresh grid
+					overrideDataProvider.refreshAll();
+					// Display message
+					displayMessage(
+							new Message(MessageLevel.INFO, MessageFormat.TEXT, "%s deleted".formatted(itemSelected)),
+							MessageType.NOTIFICATION_MESSAGE);
+				}
+				catch (Exception e) {
+					displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+							"%s not deleted".formatted(itemSelected)), MessageType.NOTIFICATION_MESSAGE);
+				}
+			}));
+		}
 	}
 
 	/**
@@ -165,9 +288,14 @@ public class OverrideView extends AbstractView {
 	 * Add components in the view
 	 */
 	private void addComponentsView() {
+		// Upload
+		add(packageVersionUpload);
+		// Grid
 		add(packageOverrideGrid);
+		// Buttons
 		HorizontalLayout buttonLayout = new HorizontalLayout(createNewGroupConfigButton, refreshGridButton);
 		buttonLayout.setWidthFull();
+
 		add(buttonLayout);
 		setSizeFull();
 		setWidthFull();

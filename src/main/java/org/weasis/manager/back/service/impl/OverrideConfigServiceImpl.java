@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
@@ -137,6 +138,25 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 					overrideConfigEntity.getTarget().getId());
 		}
 		return false;
+	}
+
+	@Override
+	@Transactional
+	public void deleteAllOverrideConfigEntitiesByPackageVersion(PackageVersionEntity packageVersion) {
+		overrideConfigRepository.deleteByPackageVersion(packageVersion);
+	}
+
+	@Override
+	@Transactional
+	public void deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig) {
+		overrideConfigRepository.deleteByPackageVersionAndLaunchConfig(packageVersion, launchConfig);
+	}
+
+	@Override
+	@Transactional
+	public void deleteOverrideConfigEntity(OverrideConfigEntity overrideConfigEntity) {
+		overrideConfigRepository.delete(overrideConfigEntity);
 	}
 
 }

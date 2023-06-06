@@ -9,8 +9,10 @@ import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.service.OverrideConfigService;
+import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
 
+import java.io.InputStream;
 import java.util.Set;
 
 /**
@@ -25,9 +27,12 @@ public class OverrideLogic {
 	// Service
 	private final OverrideConfigService overrideConfigService;
 
+	private final PackageService packageService;
+
 	@Autowired
-	public OverrideLogic(final OverrideConfigService overrideConfigService) {
+	public OverrideLogic(final OverrideConfigService overrideConfigService, final PackageService packageService) {
 		this.overrideConfigService = overrideConfigService;
+		this.packageService = packageService;
 		this.overrideView = null;
 	}
 
@@ -100,6 +105,33 @@ public class OverrideLogic {
 			overrideConfig.replaceNullPropertiesByDefault(overrideConfigService.retrieveDefaultGroupProperties(
 					overrideConfig.getPackageVersion().getId(), overrideConfig.getLaunchConfig().getId()));
 		}
+	}
+
+	/**
+	 * Delete package version selected
+	 * @param overrideConfigEntity OverrideConfigEntity to delete in the volume
+	 */
+	public void deleteVersion(OverrideConfigEntity overrideConfigEntity) {
+		// Delete resource in volume
+		packageService.deleteResourcePackageVersion(overrideConfigEntity);
+	}
+
+	/**
+	 * Manage the upload of the package version to add
+	 * @param fileData InputStream corresponding to the zip file to extract
+	 * @param versionToUpload Version to upload
+	 */
+	public void handlePackageVersionToUpload(InputStream fileData, String versionToUpload) {
+		packageService.handlePackageVersionToUpload(fileData, versionToUpload);
+	}
+
+	/**
+	 * Manage the upload of the i18n version to add
+	 * @param fileData InputStream corresponding to the zip file to extract
+	 * @param fileName File name
+	 */
+	public void handleI18nVersionToUpload(InputStream fileData, String fileName) {
+		packageService.handleI18nVersionToUpload(fileData, fileName);
 	}
 
 }

@@ -8,11 +8,12 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.data.binder.Binder;
-import java.util.Objects;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
+
+import java.util.Objects;
 
 /**
  * Dialog modal use to create an override config for a group with existing package version
@@ -50,8 +51,9 @@ public class AddGroupConfigDialog extends Dialog {
 		// Package version
 		packageVersionComboBox = new ComboBox<>();
 		packageVersionComboBox.setLabel("Package version");
-		packageVersionComboBox.setItemLabelGenerator(
-				packageVersionEntity -> packageVersionEntity.getVersionNumber() + packageVersionEntity.getQualifier());
+		packageVersionComboBox.setItemLabelGenerator(packageVersionEntity -> packageVersionEntity.getQualifier() == null
+				? packageVersionEntity.getVersionNumber()
+				: packageVersionEntity.getVersionNumber() + packageVersionEntity.getQualifier());
 		packageVersionComboBox.setPlaceholder("Select package version");
 		binder.forField(packageVersionComboBox)
 			.withValidator(Objects::nonNull, "Package version is mandatory")
