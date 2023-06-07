@@ -95,8 +95,8 @@ public class OverrideView extends AbstractView {
 				}
 				else if (event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
 					String packageVersion = packageVersionUpload.getPackageVersionToUploadTextField().getValue();
-					if (packageVersion != null && !packageVersion.isBlank()
-							&& packageVersion.matches("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$")) {
+					if (packageVersion != null && !packageVersion.isBlank() && packageVersion
+						.matches("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$")) {
 						overrideLogic.handlePackageVersionToUpload(
 								packageVersionFileUpload.getMemoryBuffer().getInputStream(),
 								packageVersionUpload.getPackageVersionToUploadTextField().getValue());
@@ -105,7 +105,8 @@ public class OverrideView extends AbstractView {
 					else {
 						packageVersionUpload.getPackageVersionToUploadTextField().setInvalid(true);
 						packageVersionUpload.getPackageVersionToUploadTextField()
-							.setErrorMessage("Version should match pattern xxx.xxx.xxx with an optional qualifier (-QUALIFIER)");
+							.setErrorMessage(
+									"Version should match pattern xxx.xxx.xxx with an optional qualifier (-QUALIFIER)");
 						packageVersionUpload.getPackageVersionFileUpload().clearFileList();
 						displayMessage(
 								new Message(MessageLevel.ERROR, MessageFormat.TEXT,
