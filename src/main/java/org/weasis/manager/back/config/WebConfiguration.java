@@ -3,6 +3,7 @@ package org.weasis.manager.back.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.fasterxml.jackson.dataformat.xml.ser.ToXmlGenerator;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.converter.ByteArrayHttpMessageConverter;
@@ -18,11 +19,15 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import java.util.List;
 
 /**
- * Configuration for the Spring MVC part and serialization/deserialization Jackson
+ * Configuration for the Spring MVC part, serialization/deserialization Jackson, resources
+ * packages
  */
 @Configuration
 @EnableWebMvc
 public class WebConfiguration implements WebMvcConfigurer {
+
+	@Value("${weasis-manager.resources-packages.weasis.path}")
+	private String weasisManagerResourcesPackagesWeasisPath;
 
 	@Override
 	public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
@@ -48,11 +53,12 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 	@Override
 	public void addResourceHandlers(ResourceHandlerRegistry registry) {
-		// resource handler for images and icons
+		// resource handler for images, icons, packages
 		registry.addResourceHandler("/img/**").addResourceLocations("classpath:META-INF/resources/img/");
 		registry.addResourceHandler("/icons/**").addResourceLocations("classpath:META-INF/resources/icons/");
 		registry.addResourceHandler("/logo/**").addResourceLocations("classpath:META-INF/resources/logo/");
-		registry.addResourceHandler("/weasis/**").addResourceLocations("classpath:weasis/");
+		registry.addResourceHandler("/weasis/**")
+			.addResourceLocations("file:%s/".formatted(weasisManagerResourcesPackagesWeasisPath));
 	}
 
 }

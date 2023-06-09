@@ -1,24 +1,22 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
-import org.weasis.manager.back.entity.LaunchConfigEntity;
-import org.weasis.manager.back.entity.OverrideConfigEntity;
-import org.weasis.manager.back.entity.OverrideConfigEntityPK;
-import org.weasis.manager.back.entity.PackageVersionEntity;
-import org.weasis.manager.back.entity.TargetEntity;
+import org.springframework.transaction.annotation.Transactional;
+import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.OverrideConfigSpecification;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class OverrideConfigServiceImpl implements OverrideConfigService {
@@ -140,6 +138,25 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 					overrideConfigEntity.getTarget().getId());
 		}
 		return false;
+	}
+
+	@Override
+	@Transactional
+	public void deleteAllOverrideConfigEntitiesByPackageVersion(PackageVersionEntity packageVersion) {
+		overrideConfigRepository.deleteByPackageVersion(packageVersion);
+	}
+
+	@Override
+	@Transactional
+	public void deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig) {
+		overrideConfigRepository.deleteByPackageVersionAndLaunchConfig(packageVersion, launchConfig);
+	}
+
+	@Override
+	@Transactional
+	public void deleteOverrideConfigEntity(OverrideConfigEntity overrideConfigEntity) {
+		overrideConfigRepository.delete(overrideConfigEntity);
 	}
 
 }

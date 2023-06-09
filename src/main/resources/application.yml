@@ -35,6 +35,11 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 100MB
+      max-request-size: 100MB
 
 # - Eureka
 eureka:
@@ -48,6 +53,17 @@ eureka:
 weasis-manager:
   server:
     url: ${BACKEND_URI}
+  # - Resources package in volume
+  resources-packages:
+    path: ${PACKAGES_RESOURCES_PATH}
+    weasis:
+      path: '${PACKAGES_RESOURCES_PATH}/weasis'
+      package:
+        path: '${PACKAGES_RESOURCES_PATH}/weasis/package'
+      i18n:
+        path: '${PACKAGES_RESOURCES_PATH}/weasis/i18n'
+      mapping-minimal-version:
+        path: '${PACKAGES_RESOURCES_PATH}/weasis/mapping-minimal-version.json'
 
 server:
 # Enable response compression: currently not working

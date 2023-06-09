@@ -1,8 +1,11 @@
 package org.weasis.manager.back.service;
 
-import java.io.IOException;
-import java.net.URISyntaxException;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
+
+import java.io.IOException;
+import java.io.InputStream;
+import java.net.URISyntaxException;
 
 /**
  * Service managing package versions
@@ -25,5 +28,26 @@ public interface PackageService {
 	 * @return package version to use
 	 */
 	PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier);
+
+	/**
+	 * Depending on the overrideConfig in parameter, remove the folder or config
+	 * properties file and update the db for package version and override config table
+	 * @param overrideConfigEntity OverrideConfigEntity to delete
+	 */
+	void deleteResourcePackageVersion(OverrideConfigEntity overrideConfigEntity);
+
+	/**
+	 * Upload the zip file containing the different bundles/package of the version to add
+	 * @param fileData InputStream corresponding to the zip file to extract
+	 * @param versionToUpload Version to upload
+	 */
+	void handlePackageVersionToUpload(InputStream fileData, String versionToUpload);
+
+	/**
+	 * Upload the zip file containing the i18n version to add
+	 * @param fileData InputStream corresponding to the zip file to extract
+	 * @param fileName File name ex: weasis-i18n-dist-3.0.0-SNAPSHOT.zip
+	 */
+	void handleI18nVersionToUpload(InputStream fileData, String fileName);
 
 }

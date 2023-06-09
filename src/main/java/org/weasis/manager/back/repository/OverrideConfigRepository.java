@@ -3,8 +3,10 @@ package org.weasis.manager.back.repository;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntityPK;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 
 /**
  * Repository for the entity OverrideConfig.
@@ -43,5 +45,18 @@ public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEn
 	 */
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetName(Long packageVersionId,
 			Long launchConfigId, String targetName);
+
+	/**
+	 * Delete all OverrideConfig entities by package version
+	 * @param packageVersion Package version to evaluate
+	 */
+	void deleteByPackageVersion(PackageVersionEntity packageVersion);
+
+	/**
+	 * Delete all OverrideConfig entities by package version and launch config
+	 * @param packageVersion Package version to evaluate
+	 * @param launchConfig Launch Config to evaluate
+	 */
+	void deleteByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion, LaunchConfigEntity launchConfig);
 
 }

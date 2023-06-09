@@ -15,11 +15,12 @@ import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import java.io.Serial;
 import org.vaadin.klaudeta.PaginatedGrid;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.front.components.UIUtil;
 import org.weasis.manager.front.views.override.OverrideDataProvider;
+
+import java.io.Serial;
 
 /**
  * Grid for the package override view
@@ -75,7 +76,7 @@ public class PackageOverrideGrid extends PaginatedGrid<OverrideConfigEntity, Ove
 
 		// Pagination
 		// Sets the max number of items to be rendered on the grid for each page
-		setPageSize(23);
+		setPageSize(20);
 
 		// Sets how many pages should be visible on the pagination before and/or after the
 		// current selected page
@@ -171,8 +172,10 @@ public class PackageOverrideGrid extends PaginatedGrid<OverrideConfigEntity, Ove
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnPackageVersion() {
-		return addColumn(overrideConfigEntity -> overrideConfigEntity.getPackageVersion().getVersionNumber()
-				+ overrideConfigEntity.getPackageVersion().getQualifier())
+		return addColumn(overrideConfigEntity -> overrideConfigEntity.getPackageVersion().getQualifier() == null
+				? overrideConfigEntity.getPackageVersion().getVersionNumber()
+				: overrideConfigEntity.getPackageVersion().getVersionNumber()
+						+ overrideConfigEntity.getPackageVersion().getQualifier())
 			.setHeader("Package version")
 			.setWidth("20%")
 			.setSortable(false)

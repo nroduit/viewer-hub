@@ -1,6 +1,5 @@
 package org.weasis.manager.back.service;
 
-import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -8,6 +7,8 @@ import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+
+import java.util.Set;
 
 public interface OverrideConfigService {
 
@@ -98,5 +99,25 @@ public interface OverrideConfigService {
 	 * @return true if already existing
 	 */
 	boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity);
+
+	/**
+	 * Delete all OverrideConfigEntities By Package Version
+	 * @param packageVersion Package version to delete
+	 */
+	void deleteAllOverrideConfigEntitiesByPackageVersion(PackageVersionEntity packageVersion);
+
+	/**
+	 * Delete all OverrideConfigEntities By Package Version and Launch Config
+	 * @param packageVersion Package version to delete
+	 * @param launchConfig Launch config to delete
+	 */
+	void deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion,
+			LaunchConfigEntity launchConfig);
+
+	/**
+	 * Delete selected overrideConfigEntity
+	 * @param overrideConfigEntity to delete
+	 */
+	void deleteOverrideConfigEntity(OverrideConfigEntity overrideConfigEntity);
 
 }

@@ -15,6 +15,7 @@ import org.weasis.manager.back.controller.exception.WeasisException;
 import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.entity.comparator.TargetOrderComparator;
+import org.weasis.manager.back.enums.LaunchConfigType;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.enums.WeasisLevelMessageType;
@@ -291,7 +292,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	}
 
 	private void fillFreeMarkerPropertiesDefaultLaunchConfig(MultiValueMap<String, String> launchProperties) {
-		LaunchConfigEntity defaultLaunchConfigEntity = launchConfigRepository.findByNameIgnoreCase("default");
+		LaunchConfigEntity defaultLaunchConfigEntity = launchConfigRepository
+			.findByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode());
 		if (defaultLaunchConfigEntity != null) {
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID,
 					defaultLaunchConfigEntity.getId().toString());
@@ -306,7 +308,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	}
 
 	private TargetEntity retrieveDefaultTarget() {
-		TargetEntity defaultTargetEntity = targetRepository.findByNameIgnoreCase("default");
+		TargetEntity defaultTargetEntity = targetRepository.findByNameIgnoreCase(TargetType.DEFAULT.getCode());
 		if (defaultTargetEntity == null) {
 			throw new TechnicalException("Default target not configured in database");
 		}
