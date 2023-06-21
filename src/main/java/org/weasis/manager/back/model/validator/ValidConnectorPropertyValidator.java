@@ -16,11 +16,12 @@
 
 package org.weasis.manager.back.model.validator;
 
-import java.util.Objects;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.property.ConnectorProperty;
+
+import java.util.Objects;
 
 /**
  * ValidConnectorPropertyValidator: used to check valid connector properties configuration

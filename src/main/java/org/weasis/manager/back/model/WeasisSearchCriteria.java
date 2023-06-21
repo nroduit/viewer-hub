@@ -1,10 +1,11 @@
 package org.weasis.manager.back.model;
 
+import jakarta.validation.constraints.NotNull;
+import org.weasis.manager.back.util.StringUtil;
+
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import javax.validation.constraints.NotNull;
-import org.weasis.manager.back.util.StringUtil;
 
 /**
  * Model which represents the search criteria when launching Weasis

@@ -9,17 +9,14 @@
  */
 package org.weasis.manager.back.repository.specification;
 
-import java.util.ArrayList;
-import java.util.List;
-import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Path;
-import javax.persistence.criteria.Predicate;
-import javax.persistence.criteria.Root;
+import jakarta.persistence.criteria.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.jpa.domain.Specification;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Override config specification: used to look for entries depending on criteria

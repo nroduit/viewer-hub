@@ -1,10 +1,11 @@
 package org.weasis.manager.back.model.property;
 
-import java.util.Objects;
-import javax.validation.Valid;
-import javax.validation.constraints.NotNull;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.validator.ValidConnectorProperty;
+
+import java.util.Objects;
 
 @NotNull
 @ValidConnectorProperty

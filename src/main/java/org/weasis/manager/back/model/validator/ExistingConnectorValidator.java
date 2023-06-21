@@ -16,8 +16,8 @@
 
 package org.weasis.manager.back.model.validator;
 
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;

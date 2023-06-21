@@ -15,14 +15,15 @@ import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouteAlias;
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.model.WeasisModule;
 import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
+
+import java.util.ArrayList;
+import java.util.List;
 
 @Route(value = ApplicationPreferencesView.ROUTE, layout = MainLayout.class)
 @RouteAlias(value = "", layout = MainLayout.class)
@@ -209,7 +210,7 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 		userSelector.setClearButtonVisible(true);
 		userSelector.setEnabled(false);
 
-		userSelector.setDataProvider(usersDataProvider);
+		userSelector.setItems(usersDataProvider);
 
 		userSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<TargetEntity>>() {
 
@@ -240,7 +241,7 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 		weasisProfileSelector.setClearButtonVisible(true);
 		weasisProfileSelector.setEnabled(false);
 
-		weasisProfileSelector.setDataProvider(weasisProfilesDataProvider);
+		weasisProfileSelector.setItems(weasisProfilesDataProvider);
 
 		weasisProfileSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisProfile>>() {
 
@@ -271,7 +272,7 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 		weasisModuleSelector.setClearButtonVisible(true);
 		weasisModuleSelector.setEnabled(false);
 
-		weasisModuleSelector.setDataProvider(weasisModulesDataProvider);
+		weasisModuleSelector.setItems(weasisModulesDataProvider);
 
 		weasisModuleSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisModule>>() {
 

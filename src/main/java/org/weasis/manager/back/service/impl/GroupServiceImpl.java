@@ -1,9 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,6 +10,10 @@ import org.weasis.manager.back.entity.GroupEntityPK;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.repository.GroupRepository;
 import org.weasis.manager.back.service.GroupService;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * Service managing the groups

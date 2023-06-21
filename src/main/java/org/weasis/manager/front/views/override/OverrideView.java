@@ -156,7 +156,7 @@ public class OverrideView extends AbstractView {
 		// Upload component
 		packageVersionUpload = new PackageVersionUpload();
 
-		// Paginated Grid + data provider + right click context menu
+		// Grid + data provider + right click context menu
 		packageOverrideGrid = new PackageOverrideGrid(overrideDataProvider);
 		overrideDataProvider.setFilter(packageOverrideGrid.getOverrideConfigFilter());
 		packageOverrideGrid.setDataProvider(overrideDataProvider);

@@ -1,6 +1,6 @@
 package org.weasis.manager.back.service;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 

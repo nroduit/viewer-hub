@@ -1,8 +1,9 @@
 package org.weasis.manager.back.model;
 
-import java.io.Serializable;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.weasis.manager.back.entity.TargetEntity;
+
+import java.io.Serializable;
 
 public class LaunchPreferencesData implements Serializable {
 

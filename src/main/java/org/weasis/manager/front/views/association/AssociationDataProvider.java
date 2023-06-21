@@ -3,13 +3,14 @@ package org.weasis.manager.front.views.association;
 import com.vaadin.flow.data.provider.Query;
 import com.vaadin.flow.data.provider.QuerySortOrder;
 import com.vaadin.flow.data.provider.QuerySortOrderBuilder;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 import org.vaadin.artur.spring.dataprovider.FilterablePageableDataProvider;
 import org.weasis.manager.back.model.AssociationModelFilter;
+
+import java.util.List;
 
 /**
  * Association data provider which will handle pagination in the backend

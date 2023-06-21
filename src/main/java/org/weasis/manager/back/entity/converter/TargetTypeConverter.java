@@ -1,7 +1,7 @@
 package org.weasis.manager.back.entity.converter;
 
-import javax.persistence.AttributeConverter;
-import javax.persistence.Converter;
+import jakarta.persistence.AttributeConverter;
+import jakarta.persistence.Converter;
 import org.weasis.manager.back.enums.TargetType;
 
 /**

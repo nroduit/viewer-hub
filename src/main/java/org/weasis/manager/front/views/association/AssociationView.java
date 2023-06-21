@@ -16,26 +16,19 @@ import com.vaadin.flow.component.splitlayout.SplitLayout;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.function.ValueProvider;
 import com.vaadin.flow.router.Route;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.AssociationModel;
-import org.weasis.manager.back.model.Message;
-import org.weasis.manager.back.model.MessageFormat;
-import org.weasis.manager.back.model.MessageLevel;
-import org.weasis.manager.back.model.MessageType;
+import org.weasis.manager.back.model.*;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 import org.weasis.manager.front.views.association.component.AssociationAddUserDialog;
 import org.weasis.manager.front.views.association.component.AssociationGrid;
 import org.weasis.manager.front.views.association.component.LaunchGrid;
+
+import java.util.*;
 
 /**
  * View managing associations
@@ -83,7 +76,7 @@ public class AssociationView extends AbstractView {
 	 * Build components
 	 */
 	private void buildComponents() {
-		// Paginated Grid + data provider
+		// Grid + data provider
 		associationGrid = new AssociationGrid(associationDataProvider,
 				createMultiSelectComboBoxBelongToMemberOfValueProvider());
 		associationDataProvider.setFilter(associationGrid.getAssociationModelFilter());

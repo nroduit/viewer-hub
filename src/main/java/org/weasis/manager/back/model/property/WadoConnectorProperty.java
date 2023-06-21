@@ -1,11 +1,12 @@
 package org.weasis.manager.back.model.property;
 
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
+import org.springframework.validation.annotation.Validated;
+
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Set;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Pattern;
-import org.springframework.validation.annotation.Validated;
 
 @Validated
 public class WadoConnectorProperty {

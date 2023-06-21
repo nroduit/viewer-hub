@@ -16,11 +16,12 @@
 
 package org.weasis.manager.back.model.validator;
 
-import java.util.Objects;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
+
+import java.util.Objects;
 
 /**
  * IHERequiredParameterValidator: used to check required search parameters depending on

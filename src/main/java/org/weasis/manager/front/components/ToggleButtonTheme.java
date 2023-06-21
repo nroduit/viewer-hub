@@ -9,6 +9,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.theme.lumo.Lumo;
 
 @Uses(Icon.class)
+@Uses(ToggleButton.class)
 public class ToggleButtonTheme extends HorizontalLayout {
 
 	private final ToggleButton toggleButton;
@@ -19,6 +20,7 @@ public class ToggleButtonTheme extends HorizontalLayout {
 		Icon moonIcon = new Icon(VaadinIcon.MOON_O);
 		Icon sunIcon = new Icon(VaadinIcon.SUN_O);
 		toggleButton = new ToggleButton();
+		toggleButton.addClassName("toggle");
 
 		// read local storage theme
 		UI.getCurrent()

@@ -10,12 +10,12 @@
 package org.weasis.manager.front.views.override.component;
 
 import com.vaadin.flow.component.Unit;
+import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
-import org.vaadin.klaudeta.PaginatedGrid;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.front.components.UIUtil;
 import org.weasis.manager.front.views.override.OverrideDataProvider;
@@ -25,7 +25,7 @@ import java.io.Serial;
 /**
  * Grid for the package override view
  */
-public class PackageOverrideGrid extends PaginatedGrid<OverrideConfigEntity, OverrideConfigFilter> {
+public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 	// Tooltips
 	public static final String TOOLTIP_FILTER_BY_PACKAGE_VERSION = "Filter by package version";
@@ -55,7 +55,7 @@ public class PackageOverrideGrid extends PaginatedGrid<OverrideConfigEntity, Ove
 
 		// Set size for the grid
 		setWidthFull();
-		setHeight(90, Unit.PERCENTAGE);
+		setHeight(86, Unit.PERCENTAGE);
 
 		// Themes of the grid
 		addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
@@ -73,14 +73,6 @@ public class PackageOverrideGrid extends PaginatedGrid<OverrideConfigEntity, Ove
 
 		// Create filters on rows
 		createFiltersOnRows(packageVersionColumn, launchConfigColumn, groupColumn);
-
-		// Pagination
-		// Sets the max number of items to be rendered on the grid for each page
-		setPageSize(20);
-
-		// Sets how many pages should be visible on the pagination before and/or after the
-		// current selected page
-		setPaginatorSize(2);
 	}
 
 	/**

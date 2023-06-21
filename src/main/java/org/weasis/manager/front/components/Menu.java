@@ -64,6 +64,8 @@ public class Menu extends FlexLayout {
 		VerticalLayout themeLayout = new VerticalLayout(toggleButtonTheme, swaggerIcon);
 		themeLayout.getElement().getStyle().set("align-items", "center");
 		add(themeLayout);
+
+		setFlexDirection(FlexDirection.COLUMN);
 	}
 
 	/**

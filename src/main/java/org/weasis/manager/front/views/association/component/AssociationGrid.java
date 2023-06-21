@@ -3,11 +3,11 @@ package org.weasis.manager.front.views.association.component;
 import com.vaadin.flow.component.combobox.ComboBox;
 import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
+import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.function.ValueProvider;
-import org.vaadin.klaudeta.PaginatedGrid;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.AssociationModel;
@@ -17,9 +17,7 @@ import org.weasis.manager.front.views.association.AssociationDataProvider;
 /**
  * Grid for the association view
  */
-public class AssociationGrid extends PaginatedGrid<AssociationModel, AssociationModelFilter> {
-
-	private static final long serialVersionUID = 7487292527201937763L;
+public class AssociationGrid extends Grid<AssociationModel> {
 
 	// Filter grid rows
 	private transient AssociationModelFilter associationModelFilter;
@@ -39,7 +37,6 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 	 * @param multiSelectComboBoxBelongToMemberOfValueProvider Value provider for column
 	 * BelongToMemberOf
 	 */
-	// public AssociationGrid(ListDataProvider<AssociationModel> originalDataProvider,
 	public AssociationGrid(AssociationDataProvider<AssociationModel> originalDataProvider,
 			ValueProvider<AssociationModel, MultiSelectComboBox<TargetEntity>> multiSelectComboBoxBelongToMemberOfValueProvider) {
 
@@ -48,7 +45,6 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 
 		// Set size for the grid
 		setWidthFull();
-		// setHeightByRows(true);
 
 		// Build columns
 		// Target name
@@ -60,13 +56,6 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 
 		// Create filters on rows
 		createFiltersOnRows(targetNameColumn, targetTypeColumn, belongToMemberOfColumn);
-
-		// Pagination
-		// Sets the max number of items to be rendered on the grid for each page
-		setPageSize(10);
-		// Sets how many pages should be visible on the pagination before and/or after the
-		// current selected page
-		setPaginatorSize(2);
 	}
 
 	/**
@@ -77,7 +66,7 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 		return addColumn(associationModel -> associationModel.getTarget().getName()).setHeader("Target Name")
 			.setWidth("22%")
 			.setSortable(true)
-			.setKey("targetNameColumn");
+			.setKey("name");
 	}
 
 	/**
@@ -87,8 +76,7 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 	private Column<AssociationModel> addColumnBelongToMemberOf() {
 		return addComponentColumn(multiSelectComboBoxBelongToMemberOfValueProvider).setHeader("Belongs to / Member of")
 			.setWidth("60%")
-			.setSortable(true)
-			.setKey("belongToMemberOfColumn");
+			.setSortable(false); // If sortable, define a comparator
 	}
 
 	/**
@@ -101,7 +89,7 @@ public class AssociationGrid extends PaginatedGrid<AssociationModel, Association
 			.setWidth("8%")
 			.setTextAlign(ColumnTextAlign.CENTER)
 			.setSortable(true)
-			.setKey("targetTypeColumn");
+			.setKey("type");
 	}
 
 	/**
