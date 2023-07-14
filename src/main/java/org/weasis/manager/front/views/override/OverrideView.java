@@ -49,6 +49,8 @@ public class OverrideView extends AbstractView {
 
 	private PackageVersionUpload packageVersionUpload;
 
+	// private UI ui;
+
 	@Autowired
 	public OverrideView(final OverrideLogic overrideLogic,
 			final OverrideDataProvider<OverrideConfigEntity> overrideDataProvider) {
@@ -66,7 +68,6 @@ public class OverrideView extends AbstractView {
 
 		// Add events listeners
 		addEventListeners();
-
 	}
 
 	/**
@@ -100,7 +101,6 @@ public class OverrideView extends AbstractView {
 						overrideLogic.handlePackageVersionToUpload(
 								packageVersionFileUpload.getMemoryBuffer().getInputStream(),
 								packageVersionUpload.getPackageVersionToUploadTextField().getValue());
-						overrideDataProvider.refreshAll();
 					}
 					else {
 						packageVersionUpload.getPackageVersionToUploadTextField().setInvalid(true);
@@ -165,12 +165,12 @@ public class OverrideView extends AbstractView {
 		// Refresh button
 		refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
 		refreshGridButton.addClickListener(buttonClickEvent -> overrideDataProvider.refreshAll());
-		refreshGridButton.setWidthFull();
+		refreshGridButton.setMinWidth("47%");
 
 		// Create new group config
 		createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
 		createNewGroupConfigButton.addClickListener(buttonClickEvent -> addNewGroupConfigListener());
-		createNewGroupConfigButton.setWidthFull();
+		createNewGroupConfigButton.setMinWidth("47%");
 	}
 
 	/**
@@ -294,12 +294,32 @@ public class OverrideView extends AbstractView {
 		// Grid
 		add(packageOverrideGrid);
 		// Buttons
-		HorizontalLayout buttonLayout = new HorizontalLayout(createNewGroupConfigButton, refreshGridButton);
+		HorizontalLayout buttonLayout = new HorizontalLayout(refreshGridButton, createNewGroupConfigButton);
 		buttonLayout.setWidthFull();
 
 		add(buttonLayout);
 		setSizeFull();
 		setWidthFull();
+	}
+
+	// @Override
+	// protected void onAttach(AttachEvent attachEvent) {
+	// super.onAttach(attachEvent);
+	// ui = attachEvent.getUI();
+	// }
+
+	// TODO: refresh not working
+	public void clearUploadedFileAndRefresh() {
+		// ui.access(() -> {
+		// TODO refresh and clear list not working if user doesn't click on refresh button
+		// or click to remove uploaded file:
+		packageVersionUpload.getPackageVersionFileUpload().clearFileList();
+		packageVersionUpload.getPackageVersionToUploadTextField().clear();
+		// http://jira.hcuge.ch/projects/WEASISMGR/issues/WEASISMGR-35
+		packageOverrideGrid.getOverrideDataProvider().refreshAll();
+		// ui.getPage().reload();
+		//// ui.navigate(OverrideView.class);
+		// });
 	}
 
 }

@@ -1,10 +1,5 @@
 package org.weasis.manager.back.controller;
 
-import static org.mockito.Mockito.doNothing;
-import static org.mockito.Mockito.doThrow;
-
-import java.util.Arrays;
-import java.util.Collections;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -19,6 +14,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import org.weasis.manager.back.config.s3.S3ClientConfigurationProperties;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.TargetEntity;
@@ -26,6 +22,12 @@ import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.GroupRepositoryTest;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.TargetService;
+
+import java.util.Arrays;
+import java.util.Collections;
+
+import static org.mockito.Mockito.doNothing;
+import static org.mockito.Mockito.doThrow;
 
 /**
  * Tests for WeasisGroupResource
@@ -46,6 +48,9 @@ class GroupControllerTest {
 
 	@MockBean
 	private GroupService groupService;
+
+	@MockBean
+	private S3ClientConfigurationProperties s3ClientConfigurationProperties;
 
 	@BeforeEach
 	public void setUp(WebApplicationContext wac) {

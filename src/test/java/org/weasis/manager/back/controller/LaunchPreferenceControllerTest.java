@@ -15,6 +15,7 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import org.weasis.manager.back.config.s3.S3ClientConfigurationProperties;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
@@ -55,6 +56,9 @@ class LaunchPreferenceControllerTest {
 
 	@MockBean
 	private TargetService targetService;
+
+	@MockBean
+	private S3ClientConfigurationProperties s3ClientConfigurationProperties;
 
 	@BeforeEach
 	public void setUp(WebApplicationContext wac) {

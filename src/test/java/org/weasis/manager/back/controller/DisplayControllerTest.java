@@ -1,8 +1,6 @@
 package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.LinkedHashSet;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -18,6 +16,7 @@ import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
+import org.weasis.manager.back.config.s3.S3ClientConfigurationProperties;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.enums.IHERequestType;
@@ -25,6 +24,9 @@ import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.service.CryptographyService;
 import org.weasis.manager.back.service.DisplayService;
+
+import java.util.LinkedHashSet;
+import java.util.List;
 
 @WithMockUser
 @ExtendWith(SpringExtension.class)
@@ -41,6 +43,9 @@ class DisplayControllerTest {
 
 	@MockBean
 	ConnectorConfigurationProperties connectorConfigurationProperties;
+
+	@MockBean
+	private S3ClientConfigurationProperties s3ClientConfigurationProperties;
 
 	@BeforeEach
 	public void setUp(WebApplicationContext wac) {

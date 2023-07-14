@@ -28,4 +28,6 @@ public class PropertiesFileName {
 
 	public static final String BIN_DIST_WEASIS_PATH = "bin-dist/weasis/";
 
+	public static final String BIN_DIST_WEASIS_RESOURCES_PATH = "bin-dist/weasis/resources/";
+
 }

@@ -1,0 +1,100 @@
+
+package org.weasis.manager.back.config.s3;
+
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
+import org.weasis.manager.back.controller.exception.TechnicalException;
+import software.amazon.awssdk.core.async.AsyncResponseTransformer;
+import software.amazon.awssdk.services.s3.S3AsyncClient;
+import software.amazon.awssdk.services.s3.model.GetObjectRequest;
+import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
+import software.amazon.awssdk.services.s3.model.S3Object;
+
+import java.io.InputStream;
+import java.util.List;
+import java.util.Set;
+import java.util.concurrent.ExecutionException;
+import java.util.stream.Collectors;
+
+/**
+ * Class used to download in S3
+ */
+@Slf4j
+@Component
+public class DownloadResource {
+
+	private final S3AsyncClient s3AsyncClient;
+
+	private final S3ClientConfigurationProperties s3config;
+
+	@Autowired
+	public DownloadResource(final S3AsyncClient s3AsyncClient, final S3ClientConfigurationProperties s3config) {
+		this.s3config = s3config;
+		this.s3AsyncClient = s3AsyncClient;
+	}
+
+	/**
+	 * Check existence of S3 objects with prefix key in parameter
+	 * @param key Key to retrieve
+	 * @return true if objects are present with the prefix key path in parameter
+	 */
+	public boolean checkS3KeyExists(String key) {
+		try {
+			return retrieveS3KeysFromPrefix(key).stream().findFirst().isPresent();
+		}
+		catch (TechnicalException e) {
+			throw new TechnicalException(
+					"Issue when checking existence of the S3 key %s:%s".formatted(key, e.getMessage()));
+		}
+	}
+
+	/**
+	 * Retrieve S3 keys from prefix
+	 * @param prefix Prefix to evaluate
+	 * @return Set of keys
+	 */
+	public Set<String> retrieveS3KeysFromPrefix(String prefix) {
+		return retrieveS3ObjectsFromPrefix(prefix).stream().map(S3Object::key).collect(Collectors.toSet());
+	}
+
+	/**
+	 * Retrieve S3 objects from prefix
+	 * @param prefix Prefix to evaluate
+	 * @return List of S3 objects found
+	 */
+	public List<S3Object> retrieveS3ObjectsFromPrefix(String prefix) {
+		try {
+			// Retrieve objects with key prefix in parameter
+			ListObjectsV2Request listObjectsV2Request = ListObjectsV2Request.builder()
+				.bucket(s3config.getBucket())
+				.prefix(prefix)
+				.build();
+			return s3AsyncClient.listObjectsV2(listObjectsV2Request).get().contents();
+		}
+		catch (InterruptedException | ExecutionException e) {
+			throw new TechnicalException(
+					"Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
+		}
+	}
+
+	/**
+	 * Retrieve S3 object from the key in parameter
+	 * @param key Key ot retrieve
+	 * @return InputStream corresponding to the S3 object
+	 */
+	public InputStream retrieveS3ObjectInputStream(String key) {
+		try {
+			GetObjectRequest getObjectRequest = GetObjectRequest.builder()
+				.bucket(s3config.getBucket())
+				.key(key)
+				.build();
+			return s3AsyncClient.getObject(getObjectRequest, AsyncResponseTransformer.toBlockingInputStream()).get();
+		}
+		catch (ExecutionException | InterruptedException e) {
+			throw new TechnicalException(
+					"Issue when retrieving S3 object from key %s:%s".formatted(key, e.getMessage()));
+		}
+	}
+
+}
