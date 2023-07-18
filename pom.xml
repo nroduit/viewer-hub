@@ -31,7 +31,7 @@
     <vaadin.version>24.1.0</vaadin.version>
     <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
     <maven.artifact.version>3.8.6</maven.artifact.version>
-    <node.version>v19.1.0</node.version>
+    <node.version>v20.3.1</node.version>
     <awssdk.version>2.20.90</awssdk.version>
     <springdoc-openapi-ui.version>1.7.0</springdoc-openapi-ui.version>
   </properties>
