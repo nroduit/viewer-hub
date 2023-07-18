@@ -352,10 +352,12 @@
           <execution>
             <goals>
               <goal>prepare-frontend</goal>
-<!--              <goal>build-frontend</goal>-->
             </goals>
           </execution>
         </executions>
+        <configuration>
+          <pnpmEnable>true</pnpmEnable>
+        </configuration>
         <groupId>com.vaadin</groupId>
         <version>${vaadin.version}</version>
       </plugin>

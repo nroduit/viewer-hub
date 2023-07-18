@@ -89,3 +89,7 @@ server:
 weasis:
   config:
     filename: config.properties
+
+vaadin:
+  pnpm:
+    enable: true
