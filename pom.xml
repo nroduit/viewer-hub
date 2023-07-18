@@ -352,6 +352,7 @@
           <execution>
             <goals>
               <goal>prepare-frontend</goal>
+              <goal>build-frontend</goal>
             </goals>
           </execution>
         </executions>
@@ -394,7 +395,7 @@
               </execution>
             </executions>
             <configuration>
-<!--              <pnpmEnable>true</pnpmEnable>-->
+              <pnpmEnable>true</pnpmEnable>
               <nodeVersion>${node.version}</nodeVersion>
               <forceProductionBuild>true</forceProductionBuild>
 <!--              <ciBuild>true</ciBuild>-->
