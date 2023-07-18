@@ -396,6 +396,7 @@
             <configuration>
               <pnpmEnable>true</pnpmEnable>
               <nodeVersion>${node.version}</nodeVersion>
+              <forceProductionBuild>true</forceProductionBuild>
             </configuration>
           </plugin>
           <plugin>
