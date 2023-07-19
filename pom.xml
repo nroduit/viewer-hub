@@ -358,6 +358,13 @@
         <groupId>com.vaadin</groupId>
         <version>${vaadin.version}</version>
       </plugin>
+      <plugin>
+        <artifactId>maven-clean-plugin</artifactId>
+        <version>3.3.1</version>
+        <configuration>
+          <failOnError>false</failOnError>
+        </configuration>
+      </plugin>
     </plugins>
   </build>
 
@@ -398,13 +405,6 @@
 <!--              <nodeVersion>${node.version}</nodeVersion>-->
 <!--              <forceProductionBuild>true</forceProductionBuild>-->
 <!--              <ciBuild>true</ciBuild>-->
-            </configuration>
-          </plugin>
-          <plugin>
-            <artifactId>maven-clean-plugin</artifactId>
-            <version>3.3.1</version>
-            <configuration>
-              <failOnError>false</failOnError>
             </configuration>
           </plugin>
           <plugin>
