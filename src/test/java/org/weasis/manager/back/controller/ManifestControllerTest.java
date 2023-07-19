@@ -19,7 +19,6 @@ import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
 
-
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = ManifestController.class)

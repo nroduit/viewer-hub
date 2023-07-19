@@ -19,7 +19,6 @@ import org.weasis.manager.back.service.TargetService;
 
 import java.util.Collections;
 
-
 @ExtendWith(MockitoExtension.class)
 class AssociationServiceImplTest {
 

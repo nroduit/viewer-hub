@@ -28,7 +28,6 @@ import org.weasis.manager.back.service.DisplayService;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = DisplayController.class)

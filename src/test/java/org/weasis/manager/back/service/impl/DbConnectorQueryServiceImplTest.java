@@ -24,7 +24,6 @@ import org.weasis.manager.back.service.DbConnectorQueryService;
 import java.time.LocalDate;
 import java.util.*;
 
-
 @ExtendWith(MockitoExtension.class)
 @Slf4j
 class DbConnectorQueryServiceImplTest {

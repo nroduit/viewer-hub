@@ -17,7 +17,6 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-
 class ManifestServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
