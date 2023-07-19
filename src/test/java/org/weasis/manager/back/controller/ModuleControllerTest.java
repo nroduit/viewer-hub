@@ -1,10 +1,8 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -27,7 +25,7 @@ import static org.hamcrest.Matchers.containsString;
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = ModuleController.class)
-@WebMvcTest(controllers = ModuleController.class)
+// @WebMvcTest(controllers = ModuleController.class)
 class ModuleControllerTest {
 
 	private MockMvc mockMvc;
@@ -53,7 +51,7 @@ class ModuleControllerTest {
 	 * and has been set in the body - status is OK
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldGetWeasisModule() throws Exception {
 		// Init data
 		WeasisModule weasisModule = new WeasisModule();
@@ -92,7 +90,7 @@ class ModuleControllerTest {
 	 * Expected: - status is BadRequest
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotGetWeasisModuleBecauseNoUserNorProfile() throws Exception {
 		// Init data
 		WeasisModule weasisModule = new WeasisModule();

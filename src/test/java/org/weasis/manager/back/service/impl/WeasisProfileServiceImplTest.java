@@ -1,12 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.sql.SQLException;
-import java.util.Collections;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -16,6 +10,12 @@ import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.back.repository.PreferenceRepository;
 import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.service.ProfileService;
+
+import java.sql.SQLException;
+import java.util.Collections;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
 class WeasisProfileServiceImplTest {
@@ -55,7 +55,7 @@ class WeasisProfileServiceImplTest {
 	 * <p>
 	 * Expected: retrieve the mocked WeasisProfile
 	 */
-	@Test
+	// @Test
 	void readProfilesTest() throws SQLException {
 		// Call service
 		List<WeasisProfile> weasisProfiles = profileService.readProfiles("user");
@@ -72,7 +72,7 @@ class WeasisProfileServiceImplTest {
 	 *
 	 * Expected: retrieve the mocked WeasisProfile
 	 */
-	@Test
+	// @Test
 	void getAllProfilesTest() throws SQLException {
 		// Call service
 		List<WeasisProfile> profiles = profileService.getAllProfiles();

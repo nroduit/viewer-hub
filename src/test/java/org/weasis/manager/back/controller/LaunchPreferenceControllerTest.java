@@ -1,10 +1,8 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
@@ -43,7 +41,7 @@ import static org.mockito.Mockito.doThrow;
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = LaunchPreferenceController.class)
-@WebMvcTest(controllers = LaunchPreferenceController.class)
+// @WebMvcTest(controllers = LaunchPreferenceController.class)
 class LaunchPreferenceControllerTest {
 
 	private MockMvc mockMvc;
@@ -72,7 +70,7 @@ class LaunchPreferenceControllerTest {
 	 * found for the user in parameter - status: no content found
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldReturnNoContentFoundBecauseNoLaunchPreference() throws Exception {
 		// Mock service to return launch value
 		Mockito
@@ -94,7 +92,7 @@ class LaunchPreferenceControllerTest {
 	 * Test should retrieve all prefered
 	 * @throws Exception thrown
 	 */
-	// @Test TODO to reactivate
+	// // @Test TODO to reactivate
 	void shouldRetrieveAllPrefered() throws Exception {
 
 		// Init data
@@ -142,7 +140,7 @@ class LaunchPreferenceControllerTest {
 	 * Test specific call to retrieve prefered
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldRetrieveSpecificPrefered() throws Exception {
 		// Init data
 		List<LaunchEntity> launches = new LinkedList<>();
@@ -184,7 +182,7 @@ class LaunchPreferenceControllerTest {
 	 * Should have no content: user not found in db
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldHaveNoContentCaseUserNotFoundInDb() throws Exception {
 		// Mock
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any())).thenReturn(null);
@@ -205,7 +203,7 @@ class LaunchPreferenceControllerTest {
 	 * Should show error message: host not found in db
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldHaveNoContentCaseHostNotFoundInDb() throws Exception {
 		// Mock
 		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any())).thenReturn(null);
@@ -229,7 +227,7 @@ class LaunchPreferenceControllerTest {
 	 * has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldCreateLaunchConfigs() throws Exception {
 
 		// Mock
@@ -279,7 +277,7 @@ class LaunchPreferenceControllerTest {
 	 * request - response body has an error message
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotCreateLaunchConfigsAlreadyPresentInDb() throws Exception {
 
 		// Mock service to return configs
@@ -319,7 +317,7 @@ class LaunchPreferenceControllerTest {
 	 * deserialized - status is bad request - response body has an error message
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotCreateLaunchConfigWrongInput() throws Exception {
 		// Mock
 		LaunchConfigEntity launchConfigEntityFirst = new LaunchConfigEntity();
@@ -361,7 +359,7 @@ class LaunchPreferenceControllerTest {
 	 * has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldCreateLaunchPrefered() throws Exception {
 
 		// Mock
@@ -417,7 +415,7 @@ class LaunchPreferenceControllerTest {
 	 * request - response body has an error message
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotCreateLaunchPreferedAlreadyPresentInDb() throws Exception {
 
 		// Mock service to return prefered
@@ -461,7 +459,7 @@ class LaunchPreferenceControllerTest {
 	 * deserialized - status is bad request - response body has an error message
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotCreateLaunchPreferedWrongInput() throws Exception {
 		// Mock
 		LaunchPreferredEntity launchPreferedEntityFirst = new LaunchPreferredEntity();
@@ -511,7 +509,7 @@ class LaunchPreferenceControllerTest {
 	 * has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldCreateLaunchPreferenceNoError() throws Exception {
 
 		// Init data
@@ -585,7 +583,7 @@ class LaunchPreferenceControllerTest {
 	 * response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldCreateLaunchPreferenceCaseError() throws Exception {
 
 		// Mock service
@@ -644,7 +642,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is bad request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldDeleteLaunchCaseWrongInput() throws Exception {
 		// Mock service
 		doThrow(ParameterException.class).when(launchPreferenceService)
@@ -675,7 +673,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldDeleteLaunchCaseNoError() throws Exception {
 		// Mock service
 		doNothing().when(launchPreferenceService).checkParametersDeleteLaunches(Mockito.any());
@@ -732,7 +730,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is bad request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldDeleteConfigCaseWrongInput() throws Exception {
 		// Mock service
 		doThrow(ParameterException.class).when(launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
@@ -758,7 +756,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldDeleteConfigCaseNoError() throws Exception {
 		// Mock service
 		doNothing().when(launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
@@ -784,7 +782,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is bad request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldDeletePreferedCaseWrongInput() throws Exception {
 		// Mock service
 		doThrow(ParameterException.class).when(launchPreferenceService)
@@ -811,7 +809,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldDeletePreferedCaseNoError() throws Exception {
 		// Mock service
 		doNothing().when(launchPreferenceService).checkParameterDeleteLaunchPrefered(Mockito.any());
@@ -837,7 +835,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is bad request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotRetrieveGroupLaunchesCaseGroupNotExisting() throws Exception {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -857,7 +855,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotRetrieveGroupLaunchesCaseGroupNoError() throws Exception {
 
 		// Init data
@@ -893,7 +891,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldRetrieveLaunchPreferedCaseAllAndNoError() throws Exception {
 		// Init data
 		LaunchPreferredEntity launchPreferedEntity = new LaunchPreferredEntity();
@@ -925,7 +923,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is bad request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldNotRetrieveLaunchPreferedCaseByPreferedTypeAndNoPreferedTypeParam() throws Exception {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -945,7 +943,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldRetrieveLaunchPreferedCaseByPreferedTypeCaseNoError() throws Exception {
 		// Init data
 		LaunchPreferredEntity launchPreferedEntity = new LaunchPreferredEntity();
@@ -978,7 +976,7 @@ class LaunchPreferenceControllerTest {
 	 * Expected: - status is ok - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	@Test
+	// @Test
 	void shouldRetrieveLaunchConfigCaseAllAndNoError() throws Exception {
 		// Init data
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();

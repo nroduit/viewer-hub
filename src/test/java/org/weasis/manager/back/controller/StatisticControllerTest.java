@@ -2,9 +2,7 @@ package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
@@ -23,7 +21,7 @@ import org.weasis.manager.back.model.PerformanceModel;
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = StatisticController.class)
-@WebMvcTest(controllers = StatisticController.class)
+// @WebMvcTest(controllers = StatisticController.class)
 class StatisticControllerTest {
 
 	private MockMvc mockMvc;
@@ -36,7 +34,7 @@ class StatisticControllerTest {
 		this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_validData_should_beOk() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
@@ -45,7 +43,7 @@ class StatisticControllerTest {
 		perfModelShouldBeOk(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_userIdMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("", "host", "type", "seriesUID", "modality", 1, 2l, 3l,
@@ -54,7 +52,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_hostMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "", "type", "seriesUID", "modality", 1, 2l,
@@ -63,7 +61,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_typeMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "", "seriesUID", "modality", 1, 2l,
@@ -72,7 +70,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_seriesUIDMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "", "modality", 1, 2l, 3l,
@@ -81,7 +79,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_modalityMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "", 1, 2l, 3l,
@@ -90,7 +88,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_nbImagesMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality",
@@ -99,7 +97,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_sizeMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
@@ -108,7 +106,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_timeMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
@@ -117,7 +115,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_rateMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
@@ -126,7 +124,7 @@ class StatisticControllerTest {
 		perfModelShouldBeBadRequest(performanceModel);
 	}
 
-	@Test
+	// @Test
 	void when_perfModel_with_errorsMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,

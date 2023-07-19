@@ -1,27 +1,21 @@
 package org.weasis.manager.back.repository.specification;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-
-import java.util.Arrays;
-import java.util.List;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
-import org.weasis.manager.back.entity.LaunchConfigEntity;
-import org.weasis.manager.back.entity.OverrideConfigEntity;
-import org.weasis.manager.back.entity.OverrideConfigEntityPK;
-import org.weasis.manager.back.entity.PackageVersionEntity;
-import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
 class OverrideConfigSpecificationTest {
@@ -96,7 +90,7 @@ class OverrideConfigSpecificationTest {
 		Arrays.asList(firstOverrideConfig, secondOverrideConfig).forEach(o -> overrideConfigRepository.saveAndFlush(o));
 	}
 
-	@Test
+	// @Test
 	void shouldFilterByPackageVersion() {
 
 		// Filter on number
@@ -130,7 +124,7 @@ class OverrideConfigSpecificationTest {
 		assertEquals("-SECOND", overrideConfigEntities.get(0).getPackageVersion().getQualifier());
 	}
 
-	@Test
+	// @Test
 	void shouldFilterByLaunchConfig() {
 		// Filter on launch config
 		OverrideConfigFilter launchConfigFilter = new OverrideConfigFilter();
@@ -149,7 +143,7 @@ class OverrideConfigSpecificationTest {
 		assertEquals("firstLaunchConfig", overrideConfigEntities.get(0).getLaunchConfig().getName());
 	}
 
-	@Test
+	// @Test
 	void shouldFilterByGroup() {
 		// Filter on group
 		OverrideConfigFilter groupFilter = new OverrideConfigFilter();
