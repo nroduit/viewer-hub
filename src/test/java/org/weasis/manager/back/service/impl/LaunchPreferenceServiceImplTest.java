@@ -1,6 +1,8 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -32,6 +34,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.ArgumentMatchers.*;
 import static org.mockito.Mockito.when;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 class LaunchPreferenceServiceImplTest {
 
@@ -132,7 +135,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: retrieve the mocked value "Value"
 	 */
-	// @Test
+	@Test
 	void shouldRetrieveLaunchValueRequested() {
 		// Call service
 		String valueToTest = launchPreferenceService.retrieveLaunchValue("TargetName", "ConfigName", "PreferedName",
@@ -148,7 +151,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: retrieve the mocked value and findAll has been called once
 	 */
-	// @Test
+	@Test
 	void shouldRetrieveAllWeasisConfig() {
 		// Call service
 		List<WeasisConfig> weasisConfigs = launchPreferenceService.getAllWeasisConfig();
@@ -163,7 +166,7 @@ class LaunchPreferenceServiceImplTest {
 	/**
 	 * Should call save method to create a new launch
 	 */
-	// @Test
+	@Test
 	void shouldCreateLaunchPreferenceTest() {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();
@@ -187,7 +190,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: id found: 1
 	 */
-	// @Test
+	@Test
 	void shouldGetLaunchPreferedIdTest() {
 
 		// Call service
@@ -204,7 +207,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: - the different call to the repositories are made - the value "weasis"
 	 * has been retrieve in the launch preference value
 	 */
-	// @Test
+	@Test
 	void shouldGetLaunchPreferencesTest() throws SQLException {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();
@@ -229,7 +232,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - save has been called to update the launch repository
 	 */
-	// @Test
+	@Test
 	void shouldUpdateLaunchPreferenceTest() throws SQLException {
 
 		// Init data
@@ -250,7 +253,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - delete has been called to delete the selected launch entity
 	 */
-	// @Test
+	@Test
 	void shouldDeleteLaunchPreference() throws SQLException {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();
@@ -270,7 +273,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - Retrieve the launch entity mocked
 	 */
-	// @Test
+	@Test
 	void shouldRetrieveLaunchesByHostUserConfigOrderByTargets() {
 		// Call service
 		List<LaunchEntity> launchEntities = launchPreferenceService
@@ -292,7 +295,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: retrieve mocked values - key: PreferedType.EXT_CFG - value: weasis
 	 */
 
-	// @Test
+	@Test
 	void shouldBuildLaunchConfiguration() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
@@ -320,7 +323,7 @@ class LaunchPreferenceServiceImplTest {
 		assertEquals("weasis", map.get(PreferredType.EXT_CFG.getCode()).get(0));
 	}
 
-	// @Test
+	@Test
 	void when_buildLaunchConfiguration_with_launchConfigNull_should_useDefaultLaunchConfigAndDefaultTarget() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
@@ -362,7 +365,7 @@ class LaunchPreferenceServiceImplTest {
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID).get(0));
 	}
 
-	// @Test
+	@Test
 	void when_buildLaunchConfiguration_with_launchConfigNotNullGroupsEmpty_should_useLaunchConfigIdDefaultTarget() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
@@ -404,7 +407,7 @@ class LaunchPreferenceServiceImplTest {
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID).get(0));
 	}
 
-	// @Test
+	@Test
 	void when_buildLaunchConfiguration_with_launchConfigNonNullGroupsNonEmpty_should_useLaunchConfigIdTargetId() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
@@ -465,7 +468,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: List<LaunchEntity>: - LaunchEntity -> Prefered Name=xxx Value=1 -
 	 * LaunchEntity -> Prefered Name=yyy Value=3
 	 */
-	// @Test
+	@Test
 	void shouldDistinctByKey() {
 		// Init data
 		List<LaunchEntity> launches = new LinkedList<>();
@@ -510,7 +513,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: Attributes have been added Key: Property Values {aaa bbb}, {ccc ddd} Key:
 	 * Argument Values {eee fff}, {ggg hhh} Key: other Values {iii}
 	 */
-	// @Test
+	@Test
 	void shouldAddValuesInFreemarkerModel() {
 		// Init data
 		Model model = new ExtendedModelMap();
@@ -552,7 +555,7 @@ class LaunchPreferenceServiceImplTest {
 	 * LaunchEntity Other Empty Values Expected: should return false Test: LaunchEntity
 	 * Other No Empty Values Expected: should return true
 	 */
-	// @Test
+	@Test
 	void checkOnEmptyValuesTest() {
 		// Test: LaunchEntity Property Empty Values Expected: should return true
 		LaunchEntity launchEntity = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
@@ -578,7 +581,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: saveAll on repository has been called
 	 */
-	// @Test
+	@Test
 	void createLaunchConfigsTest() {
 
 		// Init data
@@ -598,7 +601,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: saveAll on repository has been called
 	 */
-	// @Test
+	@Test
 	void createLaunchPreferedTest() {
 		// Init data
 		LaunchPreferredEntity launchPreferedEntity = new LaunchPreferredEntity();
@@ -619,7 +622,7 @@ class LaunchPreferenceServiceImplTest {
 	 * - Case there is an error in the request body or empty lists Expected: Bad request +
 	 * ErrorMessage in the body with correct value
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateLaunchesCaseWrongParametersTest() {
 		// Init data
 		List<LaunchEntity> launches = new ArrayList<>();
@@ -635,7 +638,7 @@ class LaunchPreferenceServiceImplTest {
 	 * - Case config name does not exist in database Expected: Bad request + ErrorMessage
 	 * in the body with correct value
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateLaunchesCaseConfigNameDoesNotExistTest() {
 		// Init data
 		List<LaunchEntity> launches = new ArrayList<>();
@@ -657,7 +660,7 @@ class LaunchPreferenceServiceImplTest {
 	 * - Case prefered name does not exist in database Expected: Parameter exception
 	 * thrown
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateLaunchesCasePreferedNameDoesNotExistTest() {
 		// Init data
 		List<LaunchEntity> launches = new ArrayList<>();
@@ -679,7 +682,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * - Case target name does not exist in database Expected: Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateLaunchesCaseTargetNameDoesNotExistTest() {
 		// Init data
 		List<LaunchEntity> launches = new ArrayList<>();
@@ -702,7 +705,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * - Case no errors Expected: no exception thrown
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateLaunchesCaseNoErrorTest() {
 		// Init data
 		List<LaunchEntity> launches = new ArrayList<>();
@@ -724,7 +727,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - saveAll has been called - entities are returned with correct values
 	 */
-	// @Test
+	@Test
 	void createLaunchesTest() {
 
 		// Mock repositories
@@ -774,7 +777,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: no exception thrown
 	 */
-	// @Test
+	@Test
 	void checkParametersDeleteLaunchesCaseNoErrorTest() {
 
 		// Init data
@@ -798,7 +801,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: ParameterException
 	 */
-	// @Test
+	@Test
 	void checkParametersDeleteLaunchesCaseSomeLaunchesDoesNotExistTest() {
 		// Init data
 		List<LaunchEntity> launches = new ArrayList<>();
@@ -821,7 +824,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: deleteAll has been called
 	 */
-	// @Test
+	@Test
 	void deleteLaunchesTest() {
 
 		// Init data
@@ -842,7 +845,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: return true
 	 */
-	// @Test
+	@Test
 	void hasLaunchWithTargetNameCaseLaunchFoundTest() {
 
 		// Mock data
@@ -857,7 +860,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: return false
 	 */
-	// @Test
+	@Test
 	void hasLaunchWithTargetNameCaseLaunchNotFoundTest() {
 
 		// Mock data
@@ -872,7 +875,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchConfigCaseWrongParametersTest() {
 		// Call service and test results
 		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParameterDeleteLaunchConfig(""));
@@ -883,7 +886,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchConfigCaseLaunchConfigNotExistingTest() {
 		// Mock data
 		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(false);
@@ -899,7 +902,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - Constraint Exception
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchConfigCaseLaunchAssociatedTest() {
 		// Mock data
 		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
@@ -915,7 +918,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - no exception thrown
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchConfigCaseNoErrorTest() {
 		// Mock data
 		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
@@ -930,7 +933,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: Delete has been called
 	 */
-	// @Test
+	@Test
 	void deleteLaunchConfigTest() {
 
 		// call service
@@ -945,7 +948,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: ParameterException thrown
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchPreferedCaseWrongParametersTest() {
 		// Call service and test results
 		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParameterDeleteLaunchPrefered(""));
@@ -956,7 +959,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: ParameterException thrown
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchPreferedCaseLaunchPreferedNotExistingTest() {
 
 		// Mock data
@@ -973,7 +976,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: -Constraint exception
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchPreferedCaseLaunchAssociatedTest() {
 		// Mock data
 		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
@@ -989,7 +992,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - no exception
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteLaunchPreferedCaseNoErrorTest() {
 		// Mock data
 		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
@@ -1004,7 +1007,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: Delete has been called
 	 */
-	// @Test
+	@Test
 	void deleteLaunchPreferedTest() {
 
 		// call service
@@ -1019,7 +1022,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - retrieve the mocked launch entities - config is null: findAll is called
 	 */
-	// @Test
+	@Test
 	void retrieveGroupLaunchesCaseConfigNullTest() {
 		// Init data
 		// Host group
@@ -1042,7 +1045,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: - retrieve the mocked launch entities - config is not null: findByName is
 	 * called
 	 */
-	// @Test
+	@Test
 	void retrieveGroupLaunchesCaseConfigNotNullTest() {
 		// Init data
 		// Host group
@@ -1065,7 +1068,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: - retrieve the mocked launch prefered entities - prefered type is null:
 	 * findAll is called
 	 */
-	// @Test
+	@Test
 	void retrieveLaunchPreferedCasePreferedTypeNullTest() {
 		// call service
 		List<LaunchPreferredEntity> launchPreferedEntities = launchPreferenceService.retrieveLaunchPrefered(null);
@@ -1082,7 +1085,7 @@ class LaunchPreferenceServiceImplTest {
 	 * Expected: - retrieve the mocked launch prefered entities - prefered type is not
 	 * null: findByType is called
 	 */
-	// @Test
+	@Test
 	void retrieveLaunchPreferedCasePreferedTypeNotNullTest() {
 		// call service
 		List<LaunchPreferredEntity> launchPreferedEntities = launchPreferenceService
@@ -1099,7 +1102,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - return false
 	 */
-	// @Test
+	@Test
 	void existLaunchPreferedPreferedTypeCaseNotExistingTest() {
 		// Mock
 		when(launchPreferedRepositoryMock.existsByType(anyString())).thenReturn(false);
@@ -1117,7 +1120,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - return true
 	 */
-	// @Test
+	@Test
 	void existLaunchPreferedPreferedTypeCaseIsExistingTest() {
 		// Mock
 		when(launchPreferedRepositoryMock.existsByType(anyString())).thenReturn(true);
@@ -1135,7 +1138,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - findAll of launchConfigRepository has been called
 	 */
-	// @Test
+	@Test
 	void retrieveLaunchConfigTest() {
 		// call service
 		List<LaunchConfigEntity> launchConfigEntities = launchPreferenceService.retrieveLaunchConfig();
@@ -1151,7 +1154,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - findByLaunchEntityPKTargetId of launchRepository has been called
 	 */
-	// @Test
+	@Test
 	void retrieveLaunchesByIdTest() {
 
 		TargetEntity targetEntity = new TargetEntity();
@@ -1169,7 +1172,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - findAllById of launchConfigRepository has been called
 	 */
-	// @Test
+	@Test
 	void retrieveLaunchConfigsByIdTest() {
 		// call service
 		launchPreferenceService.retrieveLaunchConfigsById(Collections.singletonList(1L));
@@ -1183,7 +1186,7 @@ class LaunchPreferenceServiceImplTest {
 	 * <p>
 	 * Expected: - findAllById of launchPreferedRepository has been called
 	 */
-	// @Test
+	@Test
 	void retrieveLaunchPreferedByIdTest() {
 		// call service
 		launchPreferenceService.retrieveLaunchPreferedById(Collections.singletonList(1L));

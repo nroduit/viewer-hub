@@ -2,6 +2,8 @@ package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.ModuleEntity;
@@ -15,6 +17,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 class PreferenceRepositoryTest {
@@ -66,7 +69,7 @@ class PreferenceRepositoryTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	void shouldSaveAndFindARecord() {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();
@@ -93,7 +96,7 @@ class PreferenceRepositoryTest {
 	/**
 	 * Test find all.
 	 */
-	// @Test
+	@Test
 	void shouldFindAllRecords() {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();
@@ -114,7 +117,7 @@ class PreferenceRepositoryTest {
 	/**
 	 * Test modification of a record.
 	 */
-	// @Test
+	@Test
 	void shouldModifyRecord() {
 
 		String initialText = "Target";
@@ -148,7 +151,7 @@ class PreferenceRepositoryTest {
 	/**
 	 * Test delete record.
 	 */
-	// @Test
+	@Test
 	void shouldDeleteRecord() {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();
@@ -178,7 +181,7 @@ class PreferenceRepositoryTest {
 	/**
 	 * Test the existsByWeaPrefCUser method
 	 */
-	// @Test
+	@Test
 	void shouldCheckIfUserExist() {
 
 		// Create an entity to save
@@ -199,7 +202,7 @@ class PreferenceRepositoryTest {
 		assertFalse(preferenceRepository.existsByTargetName("TARGET"));
 	}
 
-	// @Test
+	@Test
 	void shouldFindPreferenceByTargetName() {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();

@@ -1,8 +1,10 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -24,10 +26,11 @@ import static org.hamcrest.Matchers.containsString;
 /**
  * Tests for LaunchConfigController
  */
+@Disabled
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = LaunchConfigController.class)
-// @WebMvcTest(controllers = LaunchConfigController.class)
+@WebMvcTest(controllers = LaunchConfigController.class)
 class LaunchConfigControllerTest {
 
 	private MockMvc mockMvc;
@@ -54,7 +57,7 @@ class LaunchConfigControllerTest {
 	 * @throws Exception thrown
 	 */
 	// TODO: to reactivate
-	// // @Test
+	// @Test
 	void shouldRetrieveLaunchesByHostUserConfigOrderByTargetsAndFiltered() throws Exception {
 		// Mocked data
 		MultiValueMap<String, String> propertiesMap = new LinkedMultiValueMap<>();

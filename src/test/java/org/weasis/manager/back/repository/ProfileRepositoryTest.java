@@ -1,6 +1,8 @@
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.ProfileEntity;
@@ -10,6 +12,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 class ProfileRepositoryTest {
@@ -20,7 +23,7 @@ class ProfileRepositoryTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	void shouldSaveAndFindARecord() {
 		// Create an entity to save
 		ProfileEntity entity = new ProfileEntity();
@@ -48,7 +51,7 @@ class ProfileRepositoryTest {
 	/**
 	 * Test find all.
 	 */
-	// @Test
+	@Test
 	void shouldFindAllRecords() {
 		// Create an entity to save
 		ProfileEntity entity = new ProfileEntity();
@@ -71,7 +74,7 @@ class ProfileRepositoryTest {
 	/**
 	 * Test modification of a record.
 	 */
-	// @Test
+	@Test
 	void shouldModifyRecord() {
 
 		String initialText = "InitialText";
@@ -105,7 +108,7 @@ class ProfileRepositoryTest {
 	/**
 	 * Test delete record.
 	 */
-	// @Test
+	@Test
 	void shouldDeleteRecord() {
 		// Create an entity to save
 		ProfileEntity entity = new ProfileEntity();
@@ -137,7 +140,7 @@ class ProfileRepositoryTest {
 	/**
 	 * Test the existsByWeaProfileCName method
 	 */
-	// @Test
+	@Test
 	void shouldCheckIfProfileExist() {
 
 		// Create an entity to save

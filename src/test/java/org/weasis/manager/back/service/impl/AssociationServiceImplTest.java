@@ -1,6 +1,8 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -18,6 +20,7 @@ import org.weasis.manager.back.service.TargetService;
 
 import java.util.Collections;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 class AssociationServiceImplTest {
 
@@ -48,7 +51,7 @@ class AssociationServiceImplTest {
 				launchPreferenceServiceMock);
 	}
 
-	// @Test
+	@Test
 	void retrieveAssociationModelsTest() {
 		// Init data
 		AssociationModelFilter associationModelFilter = new AssociationModelFilter();
@@ -65,7 +68,7 @@ class AssociationServiceImplTest {
 					Mockito.any(Pageable.class));
 	}
 
-	// @Test
+	@Test
 	void countAssociationModelsTest() {
 		// Init data
 		AssociationModelFilter associationModelFilter = new AssociationModelFilter();
@@ -82,7 +85,7 @@ class AssociationServiceImplTest {
 					Mockito.any(TargetType.class));
 	}
 
-	// @Test
+	@Test
 	void retrieveGroupsBelongsToTest() {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();
@@ -95,7 +98,7 @@ class AssociationServiceImplTest {
 		Mockito.verify(groupServiceMock, Mockito.times(1)).retrieveGroupsByMember(Mockito.any(TargetEntity.class));
 	}
 
-	// @Test
+	@Test
 	void retrieveTargetsTest() {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();
@@ -107,7 +110,7 @@ class AssociationServiceImplTest {
 		Mockito.verify(targetServiceMock, Mockito.times(1)).retrieveTargets();
 	}
 
-	// @Test
+	@Test
 	void retrieveLaunchesTest() {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();
@@ -124,7 +127,7 @@ class AssociationServiceImplTest {
 			.fillAssociatedEntitiesLaunches(Mockito.anyList(), Mockito.anyList(), Mockito.anyList(), Mockito.anyList());
 	}
 
-	// @Test
+	@Test
 	void createTargetTest() {
 		// Init data
 		TargetEntity targetEntity = new TargetEntity();

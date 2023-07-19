@@ -1,6 +1,8 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
 import org.weasis.manager.back.enums.IHERequestType;
@@ -16,6 +18,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
+@Disabled
 class ManifestServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
@@ -33,7 +36,7 @@ class ManifestServiceImplTest {
 				searchCriteriaConfigurationProperties);
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_weasisSearchCriteria_should_putManifestInCache() {
 
 		// Init data
@@ -46,7 +49,7 @@ class ManifestServiceImplTest {
 		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifest(Mockito.anyString(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_sopInstanceUids_should_callCorrespondingMethod() {
 
 		// Init data
@@ -62,7 +65,7 @@ class ManifestServiceImplTest {
 			.buildFromSopInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_sopInstanceUidsDeactivated_should_notCallCorrespondingMethod() {
 
 		// Init data
@@ -79,7 +82,7 @@ class ManifestServiceImplTest {
 			.buildFromSopInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_serieInstanceUids_should_callCorrespondingMethod() {
 
 		// Init data
@@ -95,7 +98,7 @@ class ManifestServiceImplTest {
 			.buildFromSeriesInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_serieInstanceUidsDeactivated_should_notCallCorrespondingMethod() {
 
 		// Init data
@@ -112,7 +115,7 @@ class ManifestServiceImplTest {
 			.buildFromSeriesInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_studyAccessionsNumber_should_callCorrespondingMethod() {
 
 		// Init data
@@ -128,7 +131,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_studyAccessionsNumberDeactivated_should_notCallCorrespondingMethod() {
 
 		// Init data
@@ -145,7 +148,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_studyUids_should_callCorrespondingMethod() {
 
 		// Init data
@@ -161,7 +164,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_studyUidsDeactivated_should_notCallCorrespondingMethod() {
 
 		// Init data
@@ -178,7 +181,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_patientIds_should_callCorrespondingMethod() {
 
 		// Init data
@@ -194,7 +197,7 @@ class ManifestServiceImplTest {
 			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithoutIHE_with_patientIdsDeactivated_should_notCallCorrespondingMethod() {
 
 		// Init data
@@ -211,7 +214,7 @@ class ManifestServiceImplTest {
 			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithIHE_with_weasisIHESearchCriteria_should_putManifestInCache() {
 
 		// Init data
@@ -224,7 +227,7 @@ class ManifestServiceImplTest {
 		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifest(Mockito.anyString(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithIHE_with_iheRequestTypeStudyAndAccessionNumber_should_callCorrespondingMethod() {
 
 		// Init data
@@ -241,7 +244,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifest_with_iheRequestTypeStudyAndStudyAccessionsNumberDeactivated_should_notCallCorrespondingMethod() {
 
 		// Init data
@@ -259,7 +262,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyAccessionNumbers(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithIHE_with_iheRequestTypeStudyAndStudyInstanceUids_should_callCorrespondingMethod() {
 
 		// Init data
@@ -276,7 +279,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithIHE_with_iheRequestTypeStudyAndStudyInstanceUidsDeactivated_should_callCorrespondingMethod() {
 
 		// Init data
@@ -294,7 +297,7 @@ class ManifestServiceImplTest {
 			.buildFromStudyInstanceUids(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithIHE_with_iheRequestTypePatientAndPatientIds_should_callCorrespondingMethod() {
 
 		// Init data
@@ -311,7 +314,7 @@ class ManifestServiceImplTest {
 			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_buildingManifestWithIHE_with_iheRequestTypePatientAndPatientIdsDeactivated_should_callCorrespondingMethod() {
 
 		// Init data
@@ -329,7 +332,7 @@ class ManifestServiceImplTest {
 			.buildFromPatientIds(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingManifest_should_putGetManifestFromCache() {
 
 		// Call service

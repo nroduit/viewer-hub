@@ -1,6 +1,8 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -23,6 +25,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 class WeasisModuleServiceImplTest {
 
@@ -76,7 +79,7 @@ class WeasisModuleServiceImplTest {
 	/**
 	 * Test to retrieve all modules
 	 */
-	// @Test
+	@Test
 	void readWeasisModulesTest() throws SQLException {
 		// Call service
 		List<WeasisModule> weasisModules = moduleService.readWeasisModules("user", "profileName");

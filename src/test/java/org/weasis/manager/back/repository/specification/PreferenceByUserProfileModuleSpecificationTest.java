@@ -2,6 +2,8 @@ package org.weasis.manager.back.repository.specification;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
@@ -22,6 +24,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.data.jpa.domain.Specification.where;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 class PreferenceByUserProfileModuleSpecificationTest {
@@ -73,7 +76,7 @@ class PreferenceByUserProfileModuleSpecificationTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	void shouldFindEntityWithSpecification() {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();

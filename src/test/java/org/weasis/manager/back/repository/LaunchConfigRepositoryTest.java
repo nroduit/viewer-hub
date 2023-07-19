@@ -1,6 +1,8 @@
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -11,6 +13,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 public class LaunchConfigRepositoryTest {
@@ -21,7 +24,7 @@ public class LaunchConfigRepositoryTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	public void shouldSaveAndFindARecord() {
 		// Create an entity to save
 		LaunchConfigEntity entity = new LaunchConfigEntity();
@@ -48,7 +51,7 @@ public class LaunchConfigRepositoryTest {
 	/**
 	 * Test find all.
 	 */
-	// @Test
+	@Test
 	void shouldFindAllRecords() {
 		// Create an entity to save
 		LaunchConfigEntity entity = new LaunchConfigEntity();
@@ -71,7 +74,7 @@ public class LaunchConfigRepositoryTest {
 	/**
 	 * Test modification of a record.
 	 */
-	// @Test
+	@Test
 	void shouldModifyRecord() {
 
 		String initialText = "InitialText";
@@ -105,7 +108,7 @@ public class LaunchConfigRepositoryTest {
 	/**
 	 * Test delete record.
 	 */
-	// @Test
+	@Test
 	void shouldDeleteRecord() {
 		// Create an entity to save
 		LaunchConfigEntity entity = new LaunchConfigEntity();
@@ -136,7 +139,7 @@ public class LaunchConfigRepositoryTest {
 	/**
 	 * Test findByName method
 	 */
-	// @Test
+	@Test
 	void shouldFindConfigByName() {
 		// Create entity
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
@@ -156,7 +159,7 @@ public class LaunchConfigRepositoryTest {
 	/**
 	 * Test findByNameIn method
 	 */
-	// @Test
+	@Test
 	void shouldFindLaunchConfigByNames() {
 		// Create entity
 		LaunchConfigEntity launchConfigEntityFirst = new LaunchConfigEntity();

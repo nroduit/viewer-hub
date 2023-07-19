@@ -1,8 +1,11 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -17,9 +20,10 @@ import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
 
+@Disabled
 @WithMockUser
 @ExtendWith(SpringExtension.class)
-// @WebMvcTest(controllers = ManifestController.class)
+@WebMvcTest(controllers = ManifestController.class)
 class ManifestControllerTest {
 
 	private MockMvc mockMvc;
@@ -35,19 +39,19 @@ class ManifestControllerTest {
 		this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
 	}
 
-	// @Test
+	@Test
 	void when_retrieveXmlManifest_with_validData_should_beOk() throws Exception {
 		// Get and test results
 		retrieveXmlManifestShouldBeOk("key");
 	}
 
-	// @Test
+	@Test
 	void when_retrieveXmlManifest_with_key_blank_should_beBadRequest() throws Exception {
 		// Get and test results
 		retrieveXmlManifestShouldBeBadRequest(" ");
 	}
 
-	// @Test
+	@Test
 	void when_retrieveXmlManifest_with_key_null_should_beBadRequest() throws Exception {
 		// Get and test results
 		retrieveXmlManifestShouldBeBadRequest(null);

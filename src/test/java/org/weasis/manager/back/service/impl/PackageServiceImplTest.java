@@ -3,6 +3,8 @@ package org.weasis.manager.back.service.impl;
 import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -27,6 +29,7 @@ import java.util.*;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.mockito.ArgumentMatchers.anyString;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 @Slf4j
 class PackageServiceImplTest {
@@ -55,7 +58,7 @@ class PackageServiceImplTest {
 				applicationEventPublisherMock);
 	}
 
-	// @Test
+	@Test
 	void when_retrieveAvailableWeasisManagerPackageVersions_should_retrieveFolderNamesInWeasisPackage()
 			throws IOException, URISyntaxException {
 		// Call method
@@ -75,7 +78,7 @@ class PackageServiceImplTest {
 		return Set.of("4.0.3-TEST", "3.8.2-HUG", "4.0.2-TEST", "4.0.2-HUG", "3.8.2-TEST", "4.0.1", "4.1.0-HUG");
 	}
 
-	// // @Test
+	// @Test
 	// TODO to reactivate and modify in order to test in local as now I take the path from
 	// the volume + parameter path
 	// Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath)
@@ -95,7 +98,7 @@ class PackageServiceImplTest {
 	// assertThat(minimalReleaseVersions.contains(minimalReleaseVersionExample)).isTrue();
 	// }
 
-	// @Test
+	@Test
 	void when_determiningAvailablePackageVersionMapping_should_mapCoherentVersions() {
 
 		// init data
@@ -114,7 +117,7 @@ class PackageServiceImplTest {
 		assertThat(availablePackageVersionMapping.equals(toCompare)).isTrue();
 	}
 
-	// // @Test
+	// @Test
 	// TODO to reactivate and modify in order to test in local as now I take the path from
 	// the volume
 	void when_refreshingAvailablePackageVersionMapping_should_callCacheServiceToRefreshCache() {
@@ -132,7 +135,7 @@ class PackageServiceImplTest {
 		Mockito.verify(cacheServiceMock, Mockito.atLeast(1)).putPackageVersion(Mockito.any(), Mockito.any());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingAvailablePackageVersionToUse_should_returnCorrectVersion() {
 		// Mock
 		PackageVersionEntity packageVersionEntity401 = new PackageVersionEntity();

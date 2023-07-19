@@ -1,5 +1,7 @@
 package org.weasis.manager.back.entity;
 
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
@@ -13,6 +15,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Tests for LaunchByTargetOrderComparator
  */
+@Disabled
 class LaunchByTargetOrderComparatorTest {
 
 	/**
@@ -30,7 +33,7 @@ class LaunchByTargetOrderComparatorTest {
 	 * <p>
 	 * Collections.sort(launches, new LaunchByTargetOrderComparator());
 	 */
-	// @Test
+	@Test
 	public void shouldOrderLaunchByTargetType() {
 		// Init data
 		List<LaunchEntity> launches = new LinkedList<>();

@@ -1,6 +1,8 @@
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.*;
@@ -12,6 +14,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 public class LaunchRepositoryTest {
@@ -31,7 +34,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	void shouldSaveAndFindARecord() {
 
 		// Save the entity
@@ -70,7 +73,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test find all.
 	 */
-	// @Test
+	@Test
 	void shouldFindAllRecords() {
 		// Save the entity
 		buildAndSaveGenericLaunchEntity();
@@ -88,7 +91,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test modification of a record.
 	 */
-	// @Test
+	@Test
 	void shouldModifyRecord() {
 
 		// Save the entity
@@ -119,7 +122,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test delete record.
 	 */
-	// @Test
+	@Test
 	void shouldDeleteRecord() {
 		// Save the entity
 		LaunchEntity entity = buildAndSaveGenericLaunchEntity();
@@ -250,7 +253,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test on method existsByLaunchEntityPKTargetId
 	 */
-	// @Test
+	@Test
 	void shouldCheckExistsByLaunchEntityPKTargetId() {
 		// Build launch
 		LaunchEntity launch = LaunchRepositoryTest.buildLaunchEntity(867L, "TargetName", TargetType.USER, 1L,
@@ -266,7 +269,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test on method existsByLaunchEntityPKLaunchConfigId
 	 */
-	// @Test
+	@Test
 	void shouldCheckExistsByLaunchEntityPKLaunchConfigId() {
 		// Build launch
 		LaunchEntity launch = LaunchRepositoryTest.buildLaunchEntity(867L, "TargetName", TargetType.USER, 1L,
@@ -283,7 +286,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test on method existsByLaunchEntityPKLaunchPreferedId
 	 */
-	// @Test
+	@Test
 	void shouldCheckExistsByLaunchEntityPKLaunchPreferedId() {
 		// Build launch
 		LaunchEntity launch = LaunchRepositoryTest.buildLaunchEntity(867L, "TargetName", TargetType.USER, 1L,
@@ -300,7 +303,7 @@ public class LaunchRepositoryTest {
 	/**
 	 * Test on method findByLaunchEntityPKTargetId
 	 */
-	// @Test
+	@Test
 	void shouldFindLaunchByTargetId() {
 		// Build launch
 		LaunchEntity launch = LaunchRepositoryTest.buildLaunchEntity(867L, "TargetName", TargetType.USER, 1L,

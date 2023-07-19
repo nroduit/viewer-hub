@@ -1,6 +1,8 @@
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.GroupEntity;
@@ -13,6 +15,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 public class GroupRepositoryTest {
@@ -58,7 +61,7 @@ public class GroupRepositoryTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	void shouldSaveAndFindARecord() {
 		// Create an entity to save
 		TargetEntity targetGroup = buildTarget(false, null, "group", TargetType.USER_GROUP);
@@ -97,7 +100,7 @@ public class GroupRepositoryTest {
 	/**
 	 * Test find all.
 	 */
-	// @Test
+	@Test
 	void shouldFindAllRecords() {
 		// Create an entity to save
 		TargetEntity targetGroup = buildTarget(false, null, "group", TargetType.USER_GROUP);
@@ -124,7 +127,7 @@ public class GroupRepositoryTest {
 	/**
 	 * Test delete record.
 	 */
-	// @Test
+	@Test
 	void shouldDeleteRecord() {
 		// Create an entity to save
 		TargetEntity targetGroup = buildTarget(false, null, "group", TargetType.USER_GROUP);
@@ -163,7 +166,7 @@ public class GroupRepositoryTest {
 	 * Should call method findByGroupEntityPKMemberId and retrieve entity saved in
 	 * database
 	 */
-	// @Test
+	@Test
 	void shouldFindByGroupEntityPKMemberId() {
 		// Create an entity to save
 		TargetEntity targetGroup = buildTarget(false, null, "group", TargetType.USER_GROUP);
@@ -189,7 +192,7 @@ public class GroupRepositoryTest {
 	/**
 	 * Should call method findByGroupEntityPKGroupId and retrieve entity saved in database
 	 */
-	// @Test
+	@Test
 	void shouldFindByGroupEntityPKGroupId() {
 		// Create an entity to save
 		TargetEntity targetGroup = buildTarget(false, null, "group", TargetType.USER_GROUP);

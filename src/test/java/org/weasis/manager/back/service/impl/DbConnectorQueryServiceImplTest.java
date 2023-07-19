@@ -2,6 +2,8 @@ package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -23,6 +25,7 @@ import org.weasis.manager.back.service.DbConnectorQueryService;
 import java.time.LocalDate;
 import java.util.*;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 @Slf4j
 class DbConnectorQueryServiceImplTest {
@@ -65,7 +68,7 @@ class DbConnectorQueryServiceImplTest {
 		dbConnectorQueryService = new DbConnectorQueryServiceImpl(currentTenantMock, namedParameterJdbcTemplateMock);
 	}
 
-	// @Test
+	@Test
 	void when_buildingFromStudyAccessionNumbers_with_validData_should_callServices() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -84,7 +87,7 @@ class DbConnectorQueryServiceImplTest {
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
-	// @Test
+	@Test
 	void when_buildingFromPatientIds_with_validData_should_callServices() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -104,7 +107,7 @@ class DbConnectorQueryServiceImplTest {
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
-	// @Test
+	@Test
 	void when_buildingFromStudyInstanceUids_with_validData_should_callServices() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -122,7 +125,7 @@ class DbConnectorQueryServiceImplTest {
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
-	// @Test
+	@Test
 	void when_buildingFromSeriesInstanceUids_with_validData_should_callServices() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -140,7 +143,7 @@ class DbConnectorQueryServiceImplTest {
 		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
 	}
 
-	// @Test
+	@Test
 	void when_buildingFromSopInstanceUids_with_validData_should_callServices() {
 		// Init data
 		Manifest manifest = new Manifest();

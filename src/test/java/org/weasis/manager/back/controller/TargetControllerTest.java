@@ -1,8 +1,11 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
@@ -29,10 +32,11 @@ import static org.mockito.Mockito.doNothing;
 /**
  * Tests for TargetController
  */
+@Disabled
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = TargetController.class)
-// @WebMvcTest(controllers = TargetController.class)
+@WebMvcTest(controllers = TargetController.class)
 class TargetControllerTest {
 
 	private MockMvc mockMvc;
@@ -65,7 +69,7 @@ class TargetControllerTest {
 	 * status is OK - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	// @Test
+	@Test
 	void shouldCreateTargets() throws Exception {
 
 		// Init data
@@ -140,7 +144,7 @@ class TargetControllerTest {
 	 * deserialized - status is bad request - response body has an error message
 	 * @throws Exception thrown
 	 */
-	// @Test
+	@Test
 	void shouldNotCreateTargetsWrongInput() throws Exception {
 
 		// Init data
@@ -190,7 +194,7 @@ class TargetControllerTest {
 	 * response body has an error message
 	 * @throws Exception thrown
 	 */
-	// @Test
+	@Test
 	void shouldNotCreateTargetsTargetAlreadyPresentInDb() throws Exception {
 
 		// Mock service to return targets
@@ -245,7 +249,7 @@ class TargetControllerTest {
 	 * response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	// @Test
+	@Test
 	void shouldDeleteTargetsCaseNoError() throws Exception {
 		// Init data
 		TargetEntity targetHostGroup = GroupRepositoryTest.buildTarget(true, 2L, "Target HostGroup",
@@ -279,7 +283,7 @@ class TargetControllerTest {
 	 * Expected: - status is bad request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	// @Test
+	@Test
 	void shouldDeleteTargetsCaseEmptyName() throws Exception {
 		// Mock service
 		Mockito.doCallRealMethod().when(targetService).checkParametersDeleteTarget(Mockito.any());
@@ -304,7 +308,7 @@ class TargetControllerTest {
 	 * request - response body has the correct values and format
 	 * @throws Exception thrown
 	 */
-	// @Test
+	@Test
 	public void shouldDeleteTargetsCaseLaunchStillAssociated() throws Exception {
 		// Init data
 		TargetEntity targetUser = GroupRepositoryTest.buildTarget(true, 2L, "Target User", TargetType.USER);

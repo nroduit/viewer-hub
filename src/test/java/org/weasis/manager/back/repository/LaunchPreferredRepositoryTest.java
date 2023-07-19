@@ -1,6 +1,8 @@
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.weasis.manager.back.entity.LaunchPreferredEntity;
@@ -12,6 +14,7 @@ import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 @Slf4j
 class LaunchPreferredRepositoryTest {
@@ -22,7 +25,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test save and find by id.
 	 */
-	// @Test
+	@Test
 	void shouldSaveAndFindARecord() {
 		// Create an entity to save
 		LaunchPreferredEntity entity = new LaunchPreferredEntity();
@@ -50,7 +53,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test find all.
 	 */
-	// @Test
+	@Test
 	void shouldFindAllRecords() {
 		// Create an entity to save
 		LaunchPreferredEntity entity = new LaunchPreferredEntity();
@@ -74,7 +77,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test modification of a record.
 	 */
-	// @Test
+	@Test
 	void shouldModifyRecord() {
 
 		String initialText = "InitialText";
@@ -109,7 +112,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test delete record.
 	 */
-	// @Test
+	@Test
 	void shouldDeleteRecord() {
 		// Create an entity to save
 		LaunchPreferredEntity entity = new LaunchPreferredEntity();
@@ -142,7 +145,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test findByName method
 	 */
-	// @Test
+	@Test
 	void shouldFindPreferredByName() {
 		// Create entity
 		LaunchPreferredEntity launchPreferedEntity = new LaunchPreferredEntity();
@@ -163,7 +166,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test findByType method
 	 */
-	// @Test
+	@Test
 	public void shouldFindPreferedByType() {
 		// Create entity
 		LaunchPreferredEntity launchPreferedEntityFirst = new LaunchPreferredEntity();
@@ -191,7 +194,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test method existsByName
 	 */
-	// @Test
+	@Test
 	void shouldCheckExistByName() {
 		// Create entity
 		LaunchPreferredEntity entity = new LaunchPreferredEntity();
@@ -212,7 +215,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test findByNameIn method
 	 */
-	// @Test
+	@Test
 	void shouldFindLaunchPreferedByNames() {
 		// Create entity
 		LaunchPreferredEntity launchPreferedEntityFirst = new LaunchPreferredEntity();
@@ -240,7 +243,7 @@ class LaunchPreferredRepositoryTest {
 	/**
 	 * Test method existsByType
 	 */
-	// @Test
+	@Test
 	public void shouldExistByType() {
 		// Create entity
 		LaunchPreferredEntity launchPreferedEntity = new LaunchPreferredEntity();

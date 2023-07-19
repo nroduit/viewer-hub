@@ -2,6 +2,8 @@ package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -27,6 +29,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.*;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 @Slf4j
 class CacheServiceImplTest {
@@ -80,7 +83,7 @@ class CacheServiceImplTest {
 
 	// ============================= Manifest ================================
 
-	// @Test
+	@Test
 	void when_searchParametersChange_then_keyBuiltShouldBeDifferent() {
 		// Build keys
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
@@ -93,7 +96,7 @@ class CacheServiceImplTest {
 		assertNotEquals(key, keyToCompare);
 	}
 
-	// @Test
+	@Test
 	void given_newEntryInCache_when_addingInManifestCache_then_shouldReturnManifestAdded(){
 		// Given
 		when(manifestCacheMock.putIfAbsent(anyString(), any(Manifest.class))).thenReturn(manifestValueWrapper);
@@ -106,7 +109,7 @@ class CacheServiceImplTest {
 		assertThat(manifestReturned.getUid()).isEqualTo("uid");
 	}
 
-	// @Test
+	@Test
 	void given_existingEntryInManifestCache_when_retrievingThisEntry_then_shouldReturnExistingManifest(){
 		// Given
 		when(manifestCacheMock.get(anyString())).thenReturn(manifestValueWrapper);
@@ -119,7 +122,7 @@ class CacheServiceImplTest {
 		assertThat(manifestReturned.getUid()).isEqualTo("uid");
 	}
 
-	// @Test
+	@Test
 	void given_existingEntryInManifestCache_when_removingThisEntry_then_shouldRemoveEntry() {
 		// Given
 		doCallRealMethod().when(manifestCacheMock).evictIfPresent(any());
@@ -131,7 +134,7 @@ class CacheServiceImplTest {
 		verify(manifestCacheMock, times(1)).evictIfPresent("hash");
 	}
 
-	// @Test
+	@Test
 	void given_existingEntriesInManifestCache_when_retrievingTheseEntries_then_shouldReturnExistingManifests(){
 		// Given
 		when(manifestCacheMock.get(anyString())).thenReturn(manifestValueWrapper);
@@ -146,7 +149,7 @@ class CacheServiceImplTest {
 		assertTrue(manifestsReturned.contains(manifest));
 	}
 
-	// @Test
+	@Test
 	void given_existingEntryInManifestCache_when_removingAllEntries_then_shouldRemoveEntries() {
 		// Given
 		doCallRealMethod().when(manifestCacheMock).evictIfPresent(any());
@@ -162,7 +165,7 @@ class CacheServiceImplTest {
 
 	// ============================= Package Version =========================
 
-	// @Test
+	@Test
 	void given_newEntryInCache_when_addingInPackageVersionCache_then_shouldReturnPackageVersionAdded(){
 		// Given
 		when(packageVersionCacheMock.putIfAbsent(anyString(), any(PackageVersionEntity.class))).thenReturn(packageVersionValueWrapper);
@@ -175,7 +178,7 @@ class CacheServiceImplTest {
 		assertThat(packageVersionReturned.getVersionNumber()).isEqualTo("4.1.0");
 	}
 
-	// @Test
+	@Test
 	void given_existingEntryInPackageVersionCache_when_retrievingThisEntry_then_shouldReturnExistingPackageVersion(){
 		// Given
 		when(packageVersionCacheMock.get(anyString())).thenReturn(packageVersionValueWrapper);
@@ -188,7 +191,7 @@ class CacheServiceImplTest {
 		assertThat(packageVersionReturned.getVersionNumber()).isEqualTo("4.1.0");
 	}
 
-	// @Test
+	@Test
 	void given_existingEntryInPackageVersionCache_when_removingThisEntry_then_shouldRemoveEntry() {
 		// Given
 		doCallRealMethod().when(packageVersionCacheMock).evictIfPresent(any());
@@ -200,7 +203,7 @@ class CacheServiceImplTest {
 		verify(packageVersionCacheMock, times(1)).evictIfPresent("versionRequested");
 	}
 
-	// @Test
+	@Test
 	void given_existingEntriesInPackageVersionCache_when_retrievingTheseEntries_then_shouldReturnExistingPackageVersions(){
 		// Given
 		when(packageVersionCacheMock.get(anyString())).thenReturn(packageVersionValueWrapper);
@@ -215,7 +218,7 @@ class CacheServiceImplTest {
 		assertTrue(allPackageVersion.contains(packageVersionEntity));
 	}
 
-	// @Test
+	@Test
 	void given_existingEntryInPackageVersionCache_when_removingAllEntries_then_shouldRemoveEntries() {
 		// Given
 		doCallRealMethod().when(packageVersionCacheMock).evictIfPresent(any());

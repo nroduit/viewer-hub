@@ -1,6 +1,8 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -25,6 +27,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.*;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 class OverrideConfigServiceImplTest {
 
@@ -40,7 +43,7 @@ class OverrideConfigServiceImplTest {
 		overrideConfigService = new OverrideConfigServiceImpl(overrideConfigRepositoryMock, targetRepositoryMock);
 	}
 
-	// @Test
+	@Test
 	void when_creatingNewConfig_should_callRepositoryToSave() {
 		// Init data
 		OverrideConfigEntity overrideConfig = new OverrideConfigEntity();
@@ -53,7 +56,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).save(any());
 	}
 
-	// @Test
+	@Test
 	void when_updatingConfig_should_callRepositoryToSave() {
 		// Init data
 
@@ -79,7 +82,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).save(any());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingProperties_should_callRepositoryToFind() {
 		// Call service
 		overrideConfigService.retrieveProperties(1L, 1L, 1L);
@@ -89,7 +92,7 @@ class OverrideConfigServiceImplTest {
 			.findByPackageVersionIdAndLaunchConfigIdAndTargetId(anyLong(), anyLong(), anyLong());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingDefaultGroupProperties_should_callRepositoryToFind() {
 		// Call service
 		overrideConfigService.retrieveDefaultGroupProperties(1L, 1L);
@@ -100,7 +103,7 @@ class OverrideConfigServiceImplTest {
 					Mockito.eq(TargetType.DEFAULT.getCode()));
 	}
 
-	// @Test
+	@Test
 	void when_checkingExistOverrideConfig_should_callCallCorrectRepositoryMethod() {
 		// Init data
 		PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
@@ -119,7 +122,7 @@ class OverrideConfigServiceImplTest {
 			.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(anyLong(), anyLong(), anyLong());
 	}
 
-	// @Test
+	@Test
 	void when_saving_should_callCallCorrectRepositoryMethod() {
 		// Init data
 		Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
@@ -131,7 +134,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).saveAll(any());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingDistinctPackageVersionEntities_should_callCallCorrectRepositoryMethodAndCollectPackage() {
 
 		// Init data
@@ -154,7 +157,7 @@ class OverrideConfigServiceImplTest {
 		assertEquals(1L, packageVersionEntities.stream().findFirst().get().getId());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingDistinctLaunchConfigEntities_should_callCallCorrectRepositoryMethodAndCollectLaunchConfig() {
 
 		// Init data
@@ -176,7 +179,7 @@ class OverrideConfigServiceImplTest {
 		assertEquals(1L, launchConfigEntities.stream().findFirst().get().getId());
 	}
 
-	// @Test
+	@Test
 	void when_retrievingDistinctGroupEntities_should_callCallCorrectRepositoryMethodAndCollectGroups() {
 
 		// Init data
@@ -198,7 +201,7 @@ class OverrideConfigServiceImplTest {
 		assertEquals(3, groupEntities.size());
 	}
 
-	// @Test
+	@Test
 	void when_retrieveOverrideConfigsPageable_without_filter_should_callCorrectRepositoryMethod() {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 
@@ -209,7 +212,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).findAll(any(Pageable.class));
 	}
 
-	// @Test
+	@Test
 	void when_retrieveOverrideConfigsPageable_with_filter_should_callCorrectRepositoryMethod() {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 		overrideConfigFilter.setLaunchConfig("launchConfig");
@@ -221,7 +224,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).findAll(any(Specification.class), any(Pageable.class));
 	}
 
-	// @Test
+	@Test
 	void when_countingOverrideConfigs_without_filter_should_callCorrectRepositoryMethod() {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 
@@ -232,7 +235,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).count();
 	}
 
-	// @Test
+	@Test
 	void when_countingOverrideConfigs_with_filter_should_callCorrectRepositoryMethod() {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 		overrideConfigFilter.setLaunchConfig("launchConfig");
@@ -244,7 +247,7 @@ class OverrideConfigServiceImplTest {
 		Mockito.verify(overrideConfigRepositoryMock, times(1)).count(any(Specification.class));
 	}
 
-	// @Test
+	@Test
 	void when_checkingOverrideConfigAlreadyExists_withParameterNull_should_returnFalse() {
 		// Call service
 		boolean toTest = overrideConfigService.doesOverrideConfigAlreadyExists(new OverrideConfigEntity());
@@ -253,7 +256,7 @@ class OverrideConfigServiceImplTest {
 		assertFalse(toTest);
 	}
 
-	// @Test
+	@Test
 	void when_checkingOverrideConfigAlreadyExists_withValidParameters_should_callCorrectRepositoryMethod() {
 
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();

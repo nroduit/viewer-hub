@@ -2,8 +2,11 @@ package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
@@ -26,9 +29,10 @@ import org.weasis.manager.back.service.DisplayService;
 import java.util.LinkedHashSet;
 import java.util.List;
 
+@Disabled
 @WithMockUser
 @ExtendWith(SpringExtension.class)
-// @WebMvcTest(controllers = DisplayController.class)
+@WebMvcTest(controllers = DisplayController.class)
 class DisplayControllerTest {
 
 	private MockMvc mockMvc;
@@ -50,7 +54,7 @@ class DisplayControllerTest {
 		this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithoutIHEParameters_with_validData_and_getRequest_should_beRedirection() throws Exception {
 		// Init data
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
@@ -63,7 +67,7 @@ class DisplayControllerTest {
 		launchWeasisWithoutIHEParametersGetRequestShouldBeRedirection(weasisSearchCriteria, "extCfg");
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithIHEParameters_with_validData_and_getRequest_should_beRedirection() throws Exception {
 		// Init data
 		WeasisIHESearchCriteria weasisIHESearchCriteria = new WeasisIHESearchCriteria();
@@ -78,7 +82,7 @@ class DisplayControllerTest {
 		launchWeasisWithIHEParametersGetRequestShouldBeRedirection(weasisIHESearchCriteria, "extCfg");
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithoutIHEParameters_with_invalidData_and_getRequest_should_beBadRequest() throws Exception {
 		// Init data
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
@@ -93,7 +97,7 @@ class DisplayControllerTest {
 		launchWeasisWithoutIHEParametersGetRequestInvalidDataShouldBeBadRequest(weasisSearchCriteria, "extCfg");
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithIHEParameters_with_invalidData_and_getRequest_should_beBadRequest() throws Exception {
 		// Init data
 		WeasisIHESearchCriteria weasisIHESearchCriteria = new WeasisIHESearchCriteria();
@@ -109,7 +113,7 @@ class DisplayControllerTest {
 		launchWeasisWithIHEParametersGetRequestInvalidDataShouldBeBadRequest(weasisIHESearchCriteria, "extCfg");
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithoutIHEParameters_with_validData_and_postRequest_should_beRedirection() throws Exception {
 		// Init data
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
@@ -123,7 +127,7 @@ class DisplayControllerTest {
 		launchWeasisWithoutIHEParametersPostRequestShouldBeRedirection(weasisSearchCriteria);
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithIHEParameters_with_validData_and_postRequest_should_beRedirection() throws Exception {
 		// Init data
 		WeasisIHESearchCriteria weasisIHESearchCriteria = new WeasisIHESearchCriteria();
@@ -138,7 +142,7 @@ class DisplayControllerTest {
 		launchWeasisWithIHEParametersPostRequestShouldBeRedirection(weasisIHESearchCriteria);
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithoutIHEParameters_with_invalidData_and_postRequest_should_beBadRequest() throws Exception {
 		// Init data
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
@@ -152,7 +156,7 @@ class DisplayControllerTest {
 		launchWeasisWithoutIHEParametersPostRequestInvalidDataShouldBeBadRequest(weasisSearchCriteria);
 	}
 
-	// @Test
+	@Test
 	void when_launchWeasisWithIHEParameters_with_invalidData_and_postRequest_should_beBadRequest() throws Exception {
 		// Init data
 		WeasisIHESearchCriteria weasisIHESearchCriteria = new WeasisIHESearchCriteria();

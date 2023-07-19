@@ -1,6 +1,8 @@
 package org.weasis.manager.back.repository.specification;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
@@ -17,6 +19,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @DataJpaTest
 class OverrideConfigSpecificationTest {
 
@@ -90,7 +93,7 @@ class OverrideConfigSpecificationTest {
 		Arrays.asList(firstOverrideConfig, secondOverrideConfig).forEach(o -> overrideConfigRepository.saveAndFlush(o));
 	}
 
-	// @Test
+	@Test
 	void shouldFilterByPackageVersion() {
 
 		// Filter on number
@@ -124,7 +127,7 @@ class OverrideConfigSpecificationTest {
 		assertEquals("-SECOND", overrideConfigEntities.get(0).getPackageVersion().getQualifier());
 	}
 
-	// @Test
+	@Test
 	void shouldFilterByLaunchConfig() {
 		// Filter on launch config
 		OverrideConfigFilter launchConfigFilter = new OverrideConfigFilter();
@@ -143,7 +146,7 @@ class OverrideConfigSpecificationTest {
 		assertEquals("firstLaunchConfig", overrideConfigEntities.get(0).getLaunchConfig().getName());
 	}
 
-	// @Test
+	@Test
 	void shouldFilterByGroup() {
 		// Filter on group
 		OverrideConfigFilter groupFilter = new OverrideConfigFilter();

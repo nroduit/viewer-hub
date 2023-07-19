@@ -1,8 +1,11 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
+import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.http.MediaType;
 import org.springframework.security.test.context.support.WithMockUser;
@@ -20,9 +23,10 @@ import org.weasis.manager.back.service.OverrideConfigService;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.anyLong;
 
+@Disabled
 @WithMockUser
 @ExtendWith(SpringExtension.class)
-// @WebMvcTest(controllers = OverrideConfigController.class)
+@WebMvcTest(controllers = OverrideConfigController.class)
 class OverrideConfigControllerTest {
 
 	private MockMvc mockMvc;
@@ -38,7 +42,7 @@ class OverrideConfigControllerTest {
 		this.mockMvc = MockMvcBuilders.webAppContextSetup(wac).build();
 	}
 
-	// @Test
+	@Test
 	void given_validParams_when_retrievingConfigurationProperties_then_shouldBeOk() throws Exception {
 		// Init data
 		OverrideConfigEntity overrideConfig = new OverrideConfigEntity();

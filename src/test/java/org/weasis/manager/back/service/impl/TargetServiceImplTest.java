@@ -1,6 +1,8 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Disabled;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
@@ -18,6 +20,7 @@ import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @ExtendWith(MockitoExtension.class)
 class TargetServiceImplTest {
 
@@ -69,7 +72,7 @@ class TargetServiceImplTest {
 	/**
 	 * Test to retrieve all users in target repository by type User
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsByTypeUserTest() {
 		// Call service
 		List<TargetEntity> users = targetService.retrieveTargetsByType(TargetType.USER);
@@ -83,7 +86,7 @@ class TargetServiceImplTest {
 	/**
 	 * Test to retrieve all host in target repository by type Host
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsByTypeHostTest() {
 		// Call service
 		List<TargetEntity> hosts = targetService.retrieveTargetsByType(TargetType.HOST);
@@ -97,7 +100,7 @@ class TargetServiceImplTest {
 	/**
 	 * Test to retrieve all users in target repository by type User
 	 */
-	// @Test
+	@Test
 	void retrieveTargetByNameAndTypeUserTest() {
 		// Call service
 		TargetEntity user = targetService.retrieveTargetByNameAndType("name", TargetType.USER);
@@ -112,7 +115,7 @@ class TargetServiceImplTest {
 	/**
 	 * Test to retrieve all host in target repository by type Host
 	 */
-	// @Test
+	@Test
 	void retrieveTargetByNameAndTypeHostTest() {
 		// Call service
 		TargetEntity host = targetService.retrieveTargetByNameAndType("name", TargetType.HOST);
@@ -127,7 +130,7 @@ class TargetServiceImplTest {
 	/**
 	 * Test to retrieve target by name
 	 */
-	// @Test
+	@Test
 	void retrieveTargetByNameTest() {
 		// Call service
 		TargetEntity host = targetService.retrieveTargetByName("TargetHostgroup");
@@ -141,7 +144,7 @@ class TargetServiceImplTest {
 	/**
 	 * Test create targets
 	 */
-	// @Test
+	@Test
 	void createTargetsTest() {
 		// Init data
 		List<TargetEntity> targetsTosave = new ArrayList<>();
@@ -163,7 +166,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: repository existsByNameAndType has been called
 	 */
-	// @Test
+	@Test
 	void targetExistsByNameAndType() {
 		// Call service
 		targetService.targetExistsByNameAndType("targetName", TargetType.HOST);
@@ -178,7 +181,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: detect that the list contains a group
 	 */
-	// @Test
+	@Test
 	void containsAGroup() {
 
 		// TargetEntity HostGroup
@@ -201,7 +204,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateAssociationCaseWrongParameters() {
 		// Init data
 		List<TargetEntity> targets = new ArrayList<>();
@@ -221,7 +224,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: ParameterException
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateAssociationCaseGroupNameDoesNotExistInDb() {
 		// Mock data
 		Mockito
@@ -247,7 +250,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateAssociationCaseTargetsContainGroup() {
 		// Mock data
 		Mockito
@@ -273,7 +276,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateAssociationCaseMemberDoesNotExist() {
 
 		// Init data
@@ -304,7 +307,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: should not throw exception
 	 */
-	// @Test
+	@Test
 	void checkParametersCreateAssociationCaseNoError() {
 
 		// Init data
@@ -335,7 +338,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParametersDeleteTargetCaseWrongParametersTest() {
 		// Call service
 		assertThrows(ParameterException.class, () -> targetService.checkParametersDeleteTarget(""));
@@ -346,7 +349,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: - Parameter exception
 	 */
-	// @Test
+	@Test
 	void checkParametersDeleteTargetCaseTargetNotExistingTest() {
 		// Init data
 		Instant tStart = Instant.now();
@@ -363,7 +366,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: - exception not thrown
 	 */
-	// @Test
+	@Test
 	void checkParameterDeleteTargetCaseNoErrorTest() {
 
 		// Mock data
@@ -378,7 +381,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Delete has been called
 	 */
-	// @Test
+	@Test
 	void deleteTargetTest() {
 
 		// call service
@@ -393,7 +396,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Mocked entities have been found
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsByIdsTest() {
 		// call service
 		List<TargetEntity> targetEntities = targetService.retrieveTargetsByIds(Arrays.asList(1L, 2L));
@@ -408,7 +411,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Repository findAll has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTest() {
 		// call service
 		List<TargetEntity> targetEntities = targetService.retrieveTargets();
@@ -423,7 +426,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Repository existsByNameIgnoreCase has been called
 	 */
-	// @Test
+	@Test
 	void targetExistsByNameTest() {
 		// call service
 		boolean exists = targetService.targetExistsByName("Test");
@@ -438,7 +441,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Repository findByNameContainingIgnoreCase has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsContainingNameTest() {
 		// call service
 		List<TargetEntity> targetEntities = targetService.retrieveTargetsContainingName("Test");
@@ -453,7 +456,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Repository countByNameContainingIgnoreCase has been called
 	 */
-	// @Test
+	@Test
 	void countTargetsContainingNameTest() {
 		// call service
 		int count = targetService.countTargetsContainingName("Test");
@@ -469,7 +472,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Find all has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTestCaseFindAll() {
 
 		// call service
@@ -484,7 +487,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: findByNameContainingIgnoreCase has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCase() {
 
 		// call service
@@ -500,7 +503,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: findByNameContainingIgnoreCaseAndType has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCaseAndType() {
 
 		// call service
@@ -517,7 +520,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: findByIdIn has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTestCaseFindByIdIn() {
 
 		// call service
@@ -534,7 +537,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: findByNameContainingIgnoreCaseAndIdIn has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCaseAndIdIn() {
 
 		// call service
@@ -551,7 +554,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: findByNameContainingIgnoreCaseAndTypeAndIdIn has been called
 	 */
-	// @Test
+	@Test
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCaseAndTypeAndIdIn() {
 
 		// call service
@@ -570,7 +573,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: Count has been called
 	 */
-	// @Test
+	@Test
 	void countTargetEntitiesTestCaseCount() {
 
 		// call service
@@ -585,7 +588,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: countByNameContainingIgnoreCase has been called
 	 */
-	// @Test
+	@Test
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCase() {
 
 		// call service
@@ -600,7 +603,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: countByNameContainingIgnoreCaseAndType has been called
 	 */
-	// @Test
+	@Test
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCaseAndType() {
 
 		// call service
@@ -616,7 +619,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: countByIdIn has been called
 	 */
-	// @Test
+	@Test
 	void countTargetEntitiesTestCaseFindByIdIn() {
 
 		// call service
@@ -631,7 +634,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: countByNameContainingIgnoreCaseAndIdIn has been called
 	 */
-	// @Test
+	@Test
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCaseAndIdIn() {
 
 		// call service
@@ -647,7 +650,7 @@ class TargetServiceImplTest {
 	 * <p>
 	 * Expected: countByNameContainingIgnoreCaseAndTypeAndIdIn has been called
 	 */
-	// @Test
+	@Test
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCaseAndTypeAndIdIn() {
 
 		// call service
