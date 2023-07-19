@@ -6,7 +6,6 @@ import org.springframework.util.MultiValueMap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-
 class MultiValueMapUtilTest {
 
 	/**

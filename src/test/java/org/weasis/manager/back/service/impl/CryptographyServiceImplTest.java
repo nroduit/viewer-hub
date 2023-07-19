@@ -10,7 +10,6 @@ import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-
 class CryptographyServiceImplTest {
 
 	private CryptographyServiceImpl cryptographyService;

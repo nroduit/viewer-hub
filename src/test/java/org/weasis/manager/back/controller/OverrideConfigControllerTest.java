@@ -22,7 +22,6 @@ import org.weasis.manager.back.service.OverrideConfigService;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.anyLong;
 
-
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = OverrideConfigController.class)
