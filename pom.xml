@@ -356,7 +356,7 @@
           </execution>
         </executions>
         <configuration>
-          <runNpmInstall>false</runNpmInstall>
+          <runNpmInstall>true</runNpmInstall>
         </configuration>
         <groupId>com.vaadin</groupId>
         <version>${vaadin.version}</version>
@@ -400,7 +400,7 @@
               <pnpmEnable>true</pnpmEnable>
               <nodeVersion>${node.version}</nodeVersion>
               <forceProductionBuild>true</forceProductionBuild>
-              <runNpmInstall>false</runNpmInstall>
+              <runNpmInstall>true</runNpmInstall>
 <!--              <ciBuild>true</ciBuild>-->
             </configuration>
           </plugin>
