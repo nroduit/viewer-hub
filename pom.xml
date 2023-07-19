@@ -397,7 +397,7 @@
               <pnpmEnable>true</pnpmEnable>
               <nodeVersion>${node.version}</nodeVersion>
               <forceProductionBuild>true</forceProductionBuild>
-              <generatedTsFolder>${project.basedir}/frontend/generated2</generatedTsFolder>
+              <skipDevBundleRebuild>true</skipDevBundleRebuild>
 <!--              <ciBuild>true</ciBuild>-->
             </configuration>
           </plugin>
