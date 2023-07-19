@@ -395,8 +395,8 @@
             </executions>
             <configuration>
               <pnpmEnable>true</pnpmEnable>
-              <nodeVersion>${node.version}</nodeVersion>
-              <forceProductionBuild>true</forceProductionBuild>
+<!--              <nodeVersion>${node.version}</nodeVersion>-->
+<!--              <forceProductionBuild>true</forceProductionBuild>-->
 <!--              <ciBuild>true</ciBuild>-->
             </configuration>
           </plugin>
