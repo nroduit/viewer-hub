@@ -2,7 +2,6 @@ package org.weasis.manager.back.repository.specification;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
@@ -22,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.springframework.data.jpa.domain.Specification.where;
 
-@Disabled
+
 @DataJpaTest
 @Slf4j
 class LaunchByTargetConfigPreferredSpecificationTest {

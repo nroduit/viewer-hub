@@ -1,7 +1,6 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -26,7 +25,7 @@ import static org.hamcrest.Matchers.containsString;
 /**
  * Tests for LaunchConfigController
  */
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = LaunchConfigController.class)

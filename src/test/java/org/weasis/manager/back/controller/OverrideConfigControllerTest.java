@@ -1,7 +1,6 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -23,7 +22,7 @@ import org.weasis.manager.back.service.OverrideConfigService;
 import static org.hamcrest.Matchers.containsString;
 import static org.mockito.ArgumentMatchers.anyLong;
 
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = OverrideConfigController.class)

@@ -1,13 +1,12 @@
 package org.weasis.manager.back.util;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@Disabled
+
 class MultiValueMapUtilTest {
 
 	/**

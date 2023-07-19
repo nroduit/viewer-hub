@@ -1,6 +1,5 @@
 package org.weasis.manager.back.entity;
 
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
@@ -15,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 /**
  * Tests for LaunchByTargetOrderComparator
  */
-@Disabled
+
 class LaunchByTargetOrderComparatorTest {
 
 	/**

@@ -2,7 +2,6 @@ package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
@@ -21,7 +20,7 @@ import org.weasis.manager.back.model.PerformanceModel;
 /**
  * Tests for TargetController
  */
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = StatisticController.class)

@@ -1,7 +1,6 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -41,7 +40,7 @@ import static org.mockito.Mockito.doThrow;
 /**
  * Tests for LaunchPreferenceController
  */
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = LaunchPreferenceController.class)

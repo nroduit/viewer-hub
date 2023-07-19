@@ -2,7 +2,6 @@ package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -29,7 +28,7 @@ import org.weasis.manager.back.service.DisplayService;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = DisplayController.class)

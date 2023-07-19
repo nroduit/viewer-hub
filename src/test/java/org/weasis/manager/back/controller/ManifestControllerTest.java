@@ -1,7 +1,6 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -20,7 +19,7 @@ import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
 
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 @WebMvcTest(controllers = ManifestController.class)

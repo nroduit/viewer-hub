@@ -1,7 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
 import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
@@ -18,7 +17,7 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-@Disabled
+
 class ManifestServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);

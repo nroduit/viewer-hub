@@ -1,7 +1,6 @@
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -32,7 +31,7 @@ import static org.mockito.Mockito.doNothing;
 /**
  * Tests for TargetController
  */
-@Disabled
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = TargetController.class)
