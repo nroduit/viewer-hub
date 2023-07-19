@@ -89,7 +89,3 @@ server:
 weasis:
   config:
     filename: config.properties
-
-vaadin:
-  frontend:
-    hotdeploy: true
