@@ -358,13 +358,6 @@
         <groupId>com.vaadin</groupId>
         <version>${vaadin.version}</version>
       </plugin>
-      <plugin>
-        <artifactId>maven-clean-plugin</artifactId>
-        <version>3.3.1</version>
-        <configuration>
-          <failOnError>false</failOnError>
-        </configuration>
-      </plugin>
     </plugins>
   </build>
 
