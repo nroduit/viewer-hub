@@ -5,6 +5,7 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.weasis.manager.back.controller.exception.TechnicalException;
+import org.weasis.manager.back.util.StringUtil;
 import software.amazon.awssdk.core.async.AsyncResponseTransformer;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
 import software.amazon.awssdk.services.s3.model.GetObjectRequest;
@@ -68,7 +69,7 @@ public class DownloadResource {
 			// Retrieve objects with key prefix in parameter
 			ListObjectsV2Request listObjectsV2Request = ListObjectsV2Request.builder()
 				.bucket(s3config.getBucket())
-				.prefix(prefix)
+				.prefix(StringUtil.prefixWithoutStartingWithS3Separator(prefix))
 				.build();
 			return s3AsyncClient.listObjectsV2(listObjectsV2Request).get().contents();
 		}
