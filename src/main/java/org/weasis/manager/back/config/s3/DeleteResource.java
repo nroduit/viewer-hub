@@ -5,10 +5,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import software.amazon.awssdk.services.s3.S3AsyncClient;
 import software.amazon.awssdk.services.s3.model.DeleteObjectsRequest;
+import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
 import software.amazon.awssdk.services.s3.model.ObjectIdentifier;
 
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
 /**
  * Class used to delete in S3
@@ -30,8 +32,9 @@ public class DeleteResource {
 	/**
 	 * Delete objects in S3 based on keys in parameters
 	 * @param keys Keys to delete
+	 * @return CompletableFuture
 	 */
-	public void deleteObjects(Set<String> keys) {
+	public CompletableFuture<DeleteObjectsResponse> deleteObjects(Set<String> keys) {
 		// Retrieve the object identifiers
 		List<ObjectIdentifier> objectIdentifiers = keys.stream()
 			.map(key -> ObjectIdentifier.builder().key(key).build())
@@ -44,7 +47,7 @@ public class DeleteResource {
 			.build();
 
 		// Delete objects
-		s3AsyncClient.deleteObjects(deleteObjectsRequest);
+		return s3AsyncClient.deleteObjects(deleteObjectsRequest);
 	}
 
 }

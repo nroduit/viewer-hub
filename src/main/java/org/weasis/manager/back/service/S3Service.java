@@ -1,5 +1,6 @@
 package org.weasis.manager.back.service;
 
+import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 import software.amazon.awssdk.transfer.s3.model.CompletedCopy;
 
@@ -53,7 +54,8 @@ public interface S3Service {
 	/**
 	 * Delete S3 objects from a prefix in parameter
 	 * @param prefixKey Prefix key to evaluate
+	 * @return CompletableFuture
 	 */
-	void deleteS3Objects(String prefixKey);
+	CompletableFuture<DeleteObjectsResponse> deleteS3Objects(String prefixKey);
 
 }

@@ -63,7 +63,7 @@ public class StringUtil {
 	 * @return Prefix updated
 	 */
 	public static String prefixWithoutStartingWithS3Separator(String prefix) {
-		return prefix != null && prefix.startsWith("/") ? prefix.substring(1): prefix;
+		return prefix != null && prefix.startsWith("/") ? prefix.substring(1) : prefix;
 	}
 
 }

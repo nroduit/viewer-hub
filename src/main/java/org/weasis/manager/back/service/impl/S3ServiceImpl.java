@@ -9,6 +9,7 @@ import org.weasis.manager.back.config.s3.DownloadResource;
 import org.weasis.manager.back.config.s3.UploadResource;
 import org.weasis.manager.back.service.S3Service;
 import org.weasis.manager.back.util.StringUtil;
+import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 import software.amazon.awssdk.transfer.s3.model.CompletedCopy;
 
@@ -78,11 +79,12 @@ public class S3ServiceImpl implements S3Service {
 	}
 
 	@Override
-	public void deleteS3Objects(String prefixKey) {
+	public CompletableFuture<DeleteObjectsResponse> deleteS3Objects(String prefixKey) {
 		if (StringUtils.isNotBlank(prefixKey)) {
-			deleteResource
+			return deleteResource
 				.deleteObjects(downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefixKey)));
 		}
+		return CompletableFuture.completedFuture(null);
 	}
 
 }

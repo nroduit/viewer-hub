@@ -26,6 +26,7 @@ import org.weasis.manager.back.service.*;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.StringUtil;
 import org.weasis.manager.front.views.override.component.RefreshPackageGridEvent;
+import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 import software.amazon.awssdk.transfer.s3.model.CompletedCopy;
 
@@ -488,7 +489,17 @@ public class PackageServiceImpl implements PackageService {
 			deleteResourceInDbPackageVersion(overrideConfigEntity);
 
 			// S3
-			deleteResourcePackageVersionInS3(overrideConfigEntity);
+			deleteResourcePackageVersionInS3(overrideConfigEntity).whenComplete((result, throwable) -> {
+				if (throwable == null) {
+					// Refresh available package versions
+					refreshAvailablePackageVersion();
+				}
+				else {
+					throw new TechnicalException(
+							"Issue when deleting resources files in S3:%s".formatted(throwable.getMessage()));
+				}
+			});
+
 		}
 	}
 
@@ -535,13 +546,15 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Delete in the S3 the folder or config properties file
 	 * @param overrideConfigEntity to evaluate
+	 * @return CompletableFuture
 	 */
-	private void deleteResourcePackageVersionInS3(OverrideConfigEntity overrideConfigEntity) {
+	private CompletableFuture<DeleteObjectsResponse> deleteResourcePackageVersionInS3(
+			OverrideConfigEntity overrideConfigEntity) {
 		// Case delete the entire package version folder if launch config default and
 		// group is default
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			s3Service.deleteS3Objects("%s/%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
+			return s3Service.deleteS3Objects("%s/%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier()));
@@ -549,13 +562,15 @@ public class PackageServiceImpl implements PackageService {
 		// Case delete only the config version selected (properties file) only if the
 		// group is default
 		else if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
+			return s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(
+					weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier(),
 					PropertiesFileName.PATH_CONF_FOLDER, PropertiesFileName.EXT_PATTERN_NAME,
 					overrideConfigEntity.getLaunchConfig().getName(), PropertiesFileName.EXTENSION_PROPERTIES_FILE));
 		}
+		return CompletableFuture.completedFuture(null);
 	}
 
 	/**
@@ -1048,11 +1063,12 @@ public class PackageServiceImpl implements PackageService {
 	 * @param availablePackageVersionMapping Map used to refresh the cache
 	 */
 	private void refreshPackageVersionCache(Map<String, String> availablePackageVersionMapping) {
+		// Remove all the values from package version cache
+		cacheService.removeAllPackageVersion();
+
 		availablePackageVersionMapping.keySet().forEach(key -> {
 			String value = availablePackageVersionMapping.get(key);
 			if (key != null && value != null) {
-				// Remove the previous value
-				cacheService.removePackageVersion(key);
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
 				cacheService.putPackageVersion(key, retrievePackageVersionEntity(value));
