@@ -2,6 +2,8 @@ package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,8 +23,6 @@ import org.weasis.manager.back.util.MDCUtil;
 import org.weasis.manager.back.util.MultiValueMapUtil;
 import org.weasis.manager.back.util.PropertiesLoader;
 
-import javax.servlet.http.HttpServletRequest;
-import javax.validation.Valid;
 import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;

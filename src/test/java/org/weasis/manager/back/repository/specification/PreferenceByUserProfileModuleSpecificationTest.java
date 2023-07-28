@@ -1,11 +1,5 @@
 package org.weasis.manager.back.repository.specification;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.springframework.data.jpa.domain.Specification.where;
-
-import java.util.Arrays;
-import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -21,6 +15,13 @@ import org.weasis.manager.back.repository.ModuleRepository;
 import org.weasis.manager.back.repository.PreferenceRepository;
 import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.repository.TargetRepository;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.springframework.data.jpa.domain.Specification.where;
 
 @DataJpaTest
 @Slf4j

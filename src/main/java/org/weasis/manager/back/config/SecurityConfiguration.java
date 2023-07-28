@@ -16,15 +16,17 @@
 
 package org.weasis.manager.back.config;
 
-import ch.hcuge.springcloud.security.oauth2.resource.keycloak.web.KeycloakConverter;
-import org.springframework.beans.factory.annotation.Value;
+import ch.hcuge.springcloud.security.oauth2.resource.keycloak.KeycloakJwtGrantedAuthoritiesConverter;
 import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.boot.actuate.context.ShutdownEndpoint;
 import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
+// TODO to clean
 //@Configuration
 //@EnableWebSecurity
 // public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
@@ -52,23 +54,19 @@ import org.springframework.security.web.SecurityFilterChain;
 //
 // }
 
+@Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
 
 	private static final String LOGIN_URL = "/login";
 
 	@Bean
-	KeycloakConverter keycloakConverter(@Value("${spring.application.name}") String applicationName) {
-		return new KeycloakConverter(applicationName);
-	}
-
-	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http, KeycloakConverter keycloakConverter)
-			throws Exception {
+	public SecurityFilterChain securityFilterChain(HttpSecurity http,
+			KeycloakJwtGrantedAuthoritiesConverter keycloakJwtGrantedAuthoritiesConverter) throws Exception {
 		// @formatter:off
-		http.csrf().ignoringAntMatchers( "/**",LOGIN_URL).and()
+		http.csrf().ignoringRequestMatchers( "/**",LOGIN_URL).and()
 				.authorizeHttpRequests((authorize) -> authorize
-						.antMatchers("/actuator/**").permitAll()
+								.requestMatchers(new AntPathRequestMatcher("/actuator/**")).permitAll()
 						.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class)).denyAll()
 						// TODO currently no security: find a way for Weasis (kiosque)
 //						.anyRequest().authenticated()

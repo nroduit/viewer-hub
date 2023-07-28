@@ -1,14 +1,10 @@
 package org.weasis.manager.back.util;
 
-import java.net.InetAddress;
-import java.util.Arrays;
-import java.util.Enumeration;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Objects;
-import java.util.Optional;
-import javax.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletRequest;
 import lombok.extern.slf4j.Slf4j;
+
+import java.net.InetAddress;
+import java.util.*;
 
 @Slf4j
 public class InetUtil {

@@ -1,8 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.List;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,6 +11,10 @@ import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.DisplayService;
 import org.weasis.manager.back.service.ManifestService;
+
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
 @Slf4j

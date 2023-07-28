@@ -1,6 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.Collections;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -17,6 +16,8 @@ import org.weasis.manager.back.service.AssociationService;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.TargetService;
+
+import java.util.Collections;
 
 @ExtendWith(MockitoExtension.class)
 class AssociationServiceImplTest {

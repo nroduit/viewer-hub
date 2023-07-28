@@ -7,6 +7,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
@@ -14,6 +15,7 @@ import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.OverrideConfigService;
+import org.weasis.manager.back.service.S3Service;
 import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.PackageUtil;
 
@@ -40,12 +42,18 @@ class PackageServiceImplTest {
 
 	private final LaunchConfigRepository launchConfigRepositoryMock = Mockito.mock(LaunchConfigRepository.class);
 
+	private final S3Service s3ServiceMock = Mockito.mock(S3Service.class);
+
+	private final ApplicationEventPublisher applicationEventPublisherMock = Mockito
+		.mock(ApplicationEventPublisher.class);
+
 	private PackageServiceImpl packageService;
 
 	@BeforeEach
 	public void setUp() {
 		packageService = new PackageServiceImpl(cacheServiceMock, packageVersionRepositoryMock,
-				overrideConfigServiceMock, launchConfigRepositoryMock, targetServiceMock);
+				overrideConfigServiceMock, launchConfigRepositoryMock, targetServiceMock, s3ServiceMock,
+				applicationEventPublisherMock);
 	}
 
 	@Test

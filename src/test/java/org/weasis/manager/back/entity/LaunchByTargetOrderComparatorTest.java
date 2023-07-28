@@ -1,18 +1,20 @@
 package org.weasis.manager.back.entity;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.util.LinkedList;
-import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.LaunchRepositoryTest;
 
+import java.util.LinkedList;
+import java.util.List;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 /**
  * Tests for LaunchByTargetOrderComparator
  */
+
 class LaunchByTargetOrderComparatorTest {
 
 	/**

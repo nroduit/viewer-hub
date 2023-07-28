@@ -1,8 +1,10 @@
 package org.weasis.manager.front.views.override;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
@@ -11,6 +13,7 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+import org.weasis.manager.front.views.override.component.RefreshPackageGridEvent;
 
 import java.io.InputStream;
 import java.util.Set;
@@ -132,6 +135,12 @@ public class OverrideLogic {
 	 */
 	public void handleI18nVersionToUpload(InputStream fileData, String fileName) {
 		packageService.handleI18nVersionToUpload(fileData, fileName);
+	}
+
+	@Async
+	@EventListener
+	public void onRefreshPackageGridEvent(RefreshPackageGridEvent refreshPackageGridEvent) {
+		overrideView.clearUploadedFileAndRefresh();
 	}
 
 }

@@ -5,11 +5,13 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsMapper;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsSchema;
+import lombok.extern.slf4j.Slf4j;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.constant.PropertiesFileName;
@@ -20,27 +22,33 @@ import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
-import org.weasis.manager.back.service.CacheService;
-import org.weasis.manager.back.service.OverrideConfigService;
-import org.weasis.manager.back.service.PackageService;
-import org.weasis.manager.back.service.TargetService;
+import org.weasis.manager.back.service.*;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.StringUtil;
+import org.weasis.manager.front.views.override.component.RefreshPackageGridEvent;
+import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
+import software.amazon.awssdk.services.s3.model.PutObjectResponse;
+import software.amazon.awssdk.transfer.s3.model.CompletedCopy;
 
-import java.io.*;
-import java.nio.file.*;
-import java.nio.file.attribute.BasicFileAttributes;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.util.*;
+import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import static org.weasis.manager.back.constant.PropertiesFileName.*;
 
 @Service
+@Slf4j
 public class PackageServiceImpl implements PackageService {
 
 	@Value("${weasis.package.version.default.number}")
@@ -75,103 +83,143 @@ public class PackageServiceImpl implements PackageService {
 
 	private final TargetService targetService;
 
+	private final S3Service s3Service;
+
+	private final ApplicationEventPublisher applicationEventPublisher;
+
 	/**
 	 * Autowired constructor
 	 */
 	@Autowired
 	public PackageServiceImpl(final CacheService cacheService, final PackageVersionRepository packageVersionRepository,
 			final OverrideConfigService overrideConfigService, final LaunchConfigRepository launchConfigRepository,
-			final TargetService targetService) {
+			final TargetService targetService, final S3Service s3Service,
+			final ApplicationEventPublisher applicationEventPublisher) {
 		this.cacheService = cacheService;
 		this.packageVersionRepository = packageVersionRepository;
 		this.overrideConfigService = overrideConfigService;
 		this.launchConfigRepository = launchConfigRepository;
 		this.targetService = targetService;
+		this.s3Service = s3Service;
+		this.applicationEventPublisher = applicationEventPublisher;
 	}
 
 	@Override
 	// Every 24h
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
 	public void refreshAvailablePackageVersion() {
-		// Check if the volume has a weasis folder + weasis/i18n + weasis/package in the
-		// resources package. If not existing create them
-		checkWeasisPackagesFoldersExistInVolumeOtherwiseCreateThem();
-
 		// Check if json file containing the mapping of minimal versions is present
 		if (doesMappingMinimalVersionFileExists()) {
-			try (Stream<Path> streamPaths = Files.list(Paths.get(weasisManagerResourcesPackagesWeasisPackagePath))) {
-				// Retrieve list of available weasis-manager package versions
-				Set<String> availableWeasisManagerPackageVersions = retrieveAvailableWeasisManagerPackageVersions(
-						streamPaths);
 
-				// Read mapping minimal version from existing releases
-				List<MinimalReleaseVersion> minimalReleaseVersions = retrieveMinimalReleaseVersions(
-						Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath));
+			// Retrieve list of available weasis-manager package versions
+			Set<String> availableWeasisManagerPackageVersions = retrieveS3AvailableWeasisManagerPackageVersions();
 
-				// Check if a package version is missing in DB and add it if necessary
-				refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
+			// Read mapping minimal version from existing releases
+			List<MinimalReleaseVersion> minimalReleaseVersions = retrieveS3MinimalReleaseVersions(
+					weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 
-				// Refresh cache
-				refreshPackageVersionCache(determineAvailablePackageVersionMapping(
-						availableWeasisManagerPackageVersions, minimalReleaseVersions));
-			}
-			catch (IOException e) {
-				throw new TechnicalException(
-						"Issue when trying to refresh package version: %s".formatted(e.getMessage()));
-			}
+			// Check if a package version is missing in DB and add it if necessary
+			refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
 
-			try (Stream<Path> streamPaths = Files.list(Paths.get(weasisManagerResourcesPackagesWeasisPackagePath))) {
-				// Load configurations properties in db if not already present
-				loadConfigurationPropertiesInDb(streamPaths);
-			}
-			catch (IOException e) {
-				throw new TechnicalException(
-						"Issue when trying to refresh package version: %s".formatted(e.getMessage()));
-			}
+			// Refresh cache
+			refreshPackageVersionCache(determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions,
+					minimalReleaseVersions));
+
+			// Load configurations properties in db if not already present
+			loadS3ConfigurationPropertiesInDb(availableWeasisManagerPackageVersions);
 		}
 	}
 
 	@Override
 	public void handlePackageVersionToUpload(InputStream fileData, String versionToUpload) {
-		if (versionToUpload != null && !versionToUpload.isBlank()) {
-			// Create output directory where the zip file will be uploaded
-			Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath).resolve(versionToUpload);
-			if (!Files.exists(outDir)) {
-				createDirectories(outDir);
+		try (fileData) {
+			if (versionToUpload != null && !versionToUpload.isBlank()) {
+				// Determine the output directory key where the zip file will be uploaded
+				Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath).resolve(versionToUpload);
+
+				// Create an outputStream in order to duplicate InputStream for
+				// asynchronous processes: upload of the version and zip resources are
+				// done in parallel
+				try (ByteArrayOutputStream baos = copyInputStreamToOutputStream(fileData)) {
+					// Upload version package in S3, update db and check if the
+					// mapping-minimal-version.json file should be updated with a more
+					// recent version
+					uploadVersionInS3(outDir, baos);
+
+					// Zip resources folder and set the zipped file at the root level of
+					// the package folder
+					zipResourcesFolderToRootPackageFolder(new ByteArrayInputStream(baos.toByteArray()), outDir);
+				}
 			}
-
-			// Create an outputStream in order to duplicate InputStream
-			ByteArrayOutputStream baos = copyInputStreamToOutputStream(fileData);
-
-			// Create only folder structure
-			createFolderStructureForPackageFileToUpload(new ByteArrayInputStream(baos.toByteArray()), outDir);
-
-			// Upload files in folders
-			extractPackageFilesToUploadInFolderStructure(new ByteArrayInputStream(baos.toByteArray()), outDir);
-
-			// Check if mapping-minimal-version.json should be overridden: if yes replace
-			// it with the new version at the root level of the package to import
-			compareReplaceMappingMinimalVersion(outDir);
-
-			// Zip resources folder and set the zipped file at the root level of the
-			// package folder
-			zipResourcesFolderToRootPackageFolder(outDir);
-
-			// Update db based on new files added in package
-			refreshAvailablePackageVersion();
+		}
+		catch (IOException e) {
+			throw new TechnicalException("Issue when uploading package version:%s".formatted(e.getMessage()));
 		}
 	}
 
 	/**
-	 * Check if mapping-minimal-version.json should be overridden: if yes replace // it
-	 * with the new version at the root level of the package to import
-	 * @param outDir Output directory
+	 * Upload version package in S3, update db and check if the
+	 * mapping-minimal-version.json file should be updated with a more recent version
+	 * @param outDir Output path key in S3
+	 * @param baos OutputStream to process containing the files to upload
 	 */
-	private void compareReplaceMappingMinimalVersion(Path outDir) {
+	private void uploadVersionInS3(Path outDir, ByteArrayOutputStream baos) {
+		// Upload files in S3
+		List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(
+				new ByteArrayInputStream(baos.toByteArray()), outDir);
+
+		// When all uploads have been done
+		CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
+			.whenComplete((result, throwable) -> {
+				if (throwable == null) {
+					// Check if mapping-minimal-version.json should be overridden: if yes
+					// replace it with the new version at the root level of the package to
+					// import
+					compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
+						// If no issue when processing comparison
+						if (comparaisonThrowable == null) {
+							// Update db and cache based on new files added in package
+							refreshAvailablePackageVersion();
+							// Send event to the front in order to refresh the grid
+							applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
+						}
+					});
+				}
+				else {
+					throw new TechnicalException(
+							"Issue when uploading files in S3, at least one future didn't end well:%s"
+								.formatted(throwable.getMessage()));
+				}
+			});
+	}
+
+	/**
+	 * Retrieve in S3 available weasis manager package version
+	 * @return Set of versions available
+	 */
+	private Set<String> retrieveS3AvailableWeasisManagerPackageVersions() {
+		return s3Service.retrieveS3KeysFromPrefix(weasisManagerResourcesPackagesWeasisPackagePath)
+			.stream()
+			.filter(Objects::nonNull)
+			.map(key -> {
+				// Transform resources/packages/weasis/package/4.1.0-QUALIFIER/... en
+				// 4.1.0-QUALIFIER/....
+				String versionFolderKeys = key.substring(weasisManagerResourcesPackagesWeasisPackagePath.length());
+				// Transform 4.1.0-QUALIFIER/... en 4.1.0-QUALIFIER
+				return versionFolderKeys.substring(0, versionFolderKeys.indexOf("/"));
+			})
+			.collect(Collectors.toSet());
+	}
+
+	/**
+	 * Check if mapping-minimal-version.json should be overridden: if yes replace it with
+	 * the new version at the root level of the package to import
+	 * @param outDir Output directory
+	 * @return
+	 */
+	private CompletableFuture<CompletedCopy> compareReplaceMappingMinimalVersion(Path outDir) {
 		// File to import
-		Path toImportFilePath = outDir.resolve(CONF_FOLDER_NAME).resolve(VERSION_COMPATIBILITY_FILE_NAME);
-		// Existing file
-		Path existingFilePath = Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+		String toImportFilePath = outDir.resolve(CONF_FOLDER_NAME).resolve(VERSION_COMPATIBILITY_FILE_NAME).toString();
 
 		// Check if file mapping-minimal-version.json already exists
 		if (doesMappingMinimalVersionFileExists()) {
@@ -180,19 +228,23 @@ public class PackageServiceImpl implements PackageService {
 			// version
 			ComparableVersion maxVersionToImport = retrieveMaxReleaseVersion(toImportFilePath);
 			// Read mapping minimal version from existing file and get max release version
-			ComparableVersion maxVersionExisting = retrieveMaxReleaseVersion(existingFilePath);
+			ComparableVersion maxVersionExisting = retrieveMaxReleaseVersion(
+					weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 
 			// If max release version is the file to import: replace the previous file
 			if (maxVersionToImport != null && maxVersionExisting != null
 					&& maxVersionToImport.compareTo(maxVersionExisting) > 0) {
 				// Replace file
-				copyFileFromTo(toImportFilePath, existingFilePath, REPLACE_EXISTING);
+				return s3Service.copyS3ObjectFromTo(toImportFilePath,
+						weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 			}
 		}
 		else {
 			// Copy directly the file in the resources package folder
-			copyFileFromTo(toImportFilePath, existingFilePath, REPLACE_EXISTING);
+			return s3Service.copyS3ObjectFromTo(toImportFilePath,
+					weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 		}
+		return CompletableFuture.completedFuture(null);
 	}
 
 	/**
@@ -201,8 +253,8 @@ public class PackageServiceImpl implements PackageService {
 	 * @return Comparable version
 	 */
 	@Nullable
-	private ComparableVersion retrieveMaxReleaseVersion(Path mappingMinimalVersionFilePath) {
-		return retrieveMinimalReleaseVersions(mappingMinimalVersionFilePath).stream()
+	private ComparableVersion retrieveMaxReleaseVersion(String mappingMinimalVersionFilePath) {
+		return retrieveS3MinimalReleaseVersions(mappingMinimalVersionFilePath).stream()
 			.map(MinimalReleaseVersion::getReleaseVersion)
 			.map(ComparableVersion::new)
 			.max(Comparator.naturalOrder())
@@ -210,108 +262,95 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Copy file from source to destination
-	 * @param sourcePath Source path
-	 * @param destinationPath Destination path
-	 * @param copyOption Option used for copy
+	 * Zip resources folder from input zip file and set the zipped file at the root of the
+	 * package to import
 	 */
-	private static void copyFileFromTo(Path sourcePath, Path destinationPath, StandardCopyOption copyOption) {
-		try {
-			Files.copy(sourcePath, destinationPath, copyOption);
-		}
-		catch (IOException e) {
-			throw new TechnicalException("Issue when copying file from %s to %s:%s".formatted(sourcePath.toString(),
-					destinationPath.toString(), e.getMessage()));
-		}
-	}
-
-	/**
-	 * Zip resources folder from volume and set the zipped file at the root of the package
-	 * to import
-	 */
-	private void zipResourcesFolderToRootPackageFolder(Path outDir) {
+	private void zipResourcesFolderToRootPackageFolder(ByteArrayInputStream zipFileInputStream, Path outDir) {
+		// Path key where the zip generated will be uploaded in S3
 		Path zipFileOutPath = outDir.resolve(RESOURCES_ZIP_FILE_NAME);
-		Path sourceFolderPath = outDir.resolve(RESOURCES_FOLDER_NAME);
+		// Object to upload in S3
+		byte[] zipFile;
 
-		try (FileOutputStream fos = new FileOutputStream(zipFileOutPath.toFile());
-				ZipOutputStream zos = new ZipOutputStream(fos)) {
-			Files.walkFileTree(sourceFolderPath, new SimpleFileVisitor<>() {
-				@Override
-				public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) throws IOException {
-					zos.putNextEntry(new ZipEntry(sourceFolderPath.relativize(file).toString()));
-					Files.copy(file, zos);
-					zos.closeEntry();
-					return FileVisitResult.CONTINUE;
-				}
-			});
+		// Build the zip output stream
+		try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+			try (ZipOutputStream zos = new ZipOutputStream(baos)) {
+				// Process the input zip file and write in the zip output stream
+				processInputZipFileAndWriteInResourcesZipOutputStream(zipFileInputStream, outDir, zos);
+			}
+			// Retrieve the file generated
+			zipFile = baos.toByteArray();
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when zipping resources folder:%s".formatted(e.getMessage()));
 		}
+		// Upload the zip created in S3
+		if (zipFile.length != 0) {
+			s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
+		}
+	}
 
+	/**
+	 * Process the input zip file and write in resources zip output stream
+	 * @param zipFileInputStream Input stream
+	 * @param outDir Output path
+	 * @param zos Zip output stream
+	 * @throws IOException issue when processing zip file
+	 */
+	private static void processInputZipFileAndWriteInResourcesZipOutputStream(ByteArrayInputStream zipFileInputStream,
+			Path outDir, ZipOutputStream zos) throws IOException {
+		try (ZipInputStream zis = new ZipInputStream(zipFileInputStream)) {
+			ZipEntry ze;
+			while ((ze = zis.getNextEntry()) != null) {
+				if (ze.getName().contains(BIN_DIST_WEASIS_RESOURCES_PATH)
+						&& !Objects.equals(ze.getName(), BIN_DIST_WEASIS_RESOURCES_PATH)) {
+					// Remove bin-dist/weasis/resources/ from destination path
+					Path filePath = outDir.resolve(ze.getName().substring(BIN_DIST_WEASIS_RESOURCES_PATH.length()));
+					if (!ze.isDirectory()) {
+						// Copy file from original zip to new zipped resources file
+						copyZipInputToZipOutput(outDir, zos, zis, filePath);
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * Copy the zip entry to zip output stream
+	 * @param outDir Output path
+	 * @param zos ZipOutputStream
+	 * @param zis ZipInputStream
+	 * @param filePath Path of the input zip entry
+	 */
+	private static void copyZipInputToZipOutput(Path outDir, ZipOutputStream zos, ZipInputStream zis, Path filePath) {
+		try (ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream()) {
+			// Extract zip file
+			zis.transferTo(byteArrayOutputStream);
+			try (InputStream inputStream = new ByteArrayInputStream(byteArrayOutputStream.toByteArray())) {
+				// Copy to zip output stream
+				zos.putNextEntry(new ZipEntry(StringUtil.pathWithS3Separator(
+						Paths.get(StringUtil.pathWithS3Separator(outDir.toString())).relativize(filePath).toString())));
+				zos.write(inputStream.readAllBytes());
+				zos.closeEntry();
+			}
+		}
+		catch (IOException e) {
+			throw new TechnicalException(
+					"Issue when copying the zip entry to zip output stream:%s".formatted(e.getMessage()));
+		}
 	}
 
 	@Override
 	public void handleI18nVersionToUpload(InputStream fileData, String fileName) {
-		// Create output directory where the zip file will be uploaded
-		String folderName = fileName.substring(I18N_PATTERN_NAME.length(), fileName.indexOf(ZIP_EXTENSION));
+		try (fileData) {
+			// Create output directory where the zip file will be uploaded
+			Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisI18nPath)
+				.resolve(fileName.substring(I18N_PATTERN_NAME.length(), fileName.indexOf(ZIP_EXTENSION)));
 
-		Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisI18nPath).resolve(folderName);
-		if (!Files.exists(outDir)) {
-			createDirectories(outDir);
-		}
-
-		// Create an outputStream in order to duplicate InputStream
-		ByteArrayOutputStream baos = copyInputStreamToOutputStream(fileData);
-
-		// Create only folder structure
-		createFolderStructureForI18nFileToUpload(new ByteArrayInputStream(baos.toByteArray()), outDir);
-
-		// Upload files in folders
-		extractI18nFilesToUploadInFolderStructure(new ByteArrayInputStream(baos.toByteArray()), outDir);
-
-	}
-
-	/**
-	 * Upload i18n files in folders
-	 * @param fileData Files
-	 * @param outDir Output directory
-	 */
-	private void extractI18nFilesToUploadInFolderStructure(ByteArrayInputStream fileData, Path outDir) {
-		byte[] buffer = new byte[2048];
-		try (ZipInputStream zis = new ZipInputStream(fileData)) {
-			ZipEntry ze;
-			while ((ze = zis.getNextEntry()) != null) {
-				Path filePath = outDir.resolve(ze.getName());
-				if (!ze.isDirectory()) {
-					// Copy file from zip to volume
-					extractZippedFileToDestination(buffer, zis, filePath);
-				}
-			}
+			// Upload files in S3
+			extractI18nFilesToUploadInS3(fileData, outDir);
 		}
 		catch (IOException e) {
-			throw new TechnicalException("Issue when uploading i18n version:%s".formatted(e.getMessage()));
-		}
-	}
-
-	/**
-	 * Create only folder structure for i18n upload
-	 * @param fileData Files
-	 * @param outDir Output directory
-	 */
-	private void createFolderStructureForI18nFileToUpload(ByteArrayInputStream fileData, Path outDir) {
-		try (ZipInputStream zis = new ZipInputStream(fileData)) {
-			ZipEntry ze;
-			while ((ze = zis.getNextEntry()) != null) {
-				Path filePath = outDir.resolve(ze.getName());
-				if (!Files.exists(filePath) && ze.isDirectory()) {
-					// Case directory not existing in volume: create it
-					createDirectories(filePath);
-				}
-			}
-		}
-		catch (IOException e) {
-			throw new TechnicalException("Issue when uploading i18n version:%s".formatted(e.getMessage()));
+			throw new TechnicalException("Issue when uploading i18n:%s".formatted(e.getMessage()));
 		}
 	}
 
@@ -333,26 +372,32 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Upload package files in folders
+	 * Upload package files in S3
 	 * @param fileData Files
 	 * @param outDir Output directory
+	 * @return List of CompletableFuture generated
 	 */
-	private void extractPackageFilesToUploadInFolderStructure(InputStream fileData, Path outDir) {
-		byte[] buffer = new byte[2048];
+	private List<CompletableFuture<PutObjectResponse>> extractPackageFilesToUploadInS3(InputStream fileData,
+			Path outDir) {
+		List<CompletableFuture<PutObjectResponse>> futures = new ArrayList<>();
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
 			ZipEntry ze;
 			while ((ze = zis.getNextEntry()) != null) {
 				if (ze.getName().contains(BIN_DIST_WEASIS_PATH)
 						&& !Objects.equals(ze.getName(), BIN_DIST_WEASIS_PATH)) {
-
 					// Remove bin-dist/weasis/ from destination path
 					Path filePath = outDir.resolve(ze.getName().substring(BIN_DIST_WEASIS_PATH.length()));
 					if (!ze.isDirectory()) {
-						// Copy file from zip to volume
-						extractZippedFileToDestination(buffer, zis, filePath);
+						// Copy file from zip to s3
+						CompletableFuture<PutObjectResponse> completableFuture = extractZippedFileToS3(zis, filePath);
+						if (completableFuture != null) {
+							// add in list to wait all the futures to be processed
+							futures.add(completableFuture);
+						}
 					}
 				}
 			}
+			return futures;
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when uploading package version:%s".formatted(e.getMessage()));
@@ -360,59 +405,42 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Copy file from zip to volume
-	 * @param buffer Buffer
-	 * @param zis ZipInputStream
-	 * @param outputFilePath Path
-	 * @throws IOException IOException
-	 */
-	private static void extractZippedFileToDestination(byte[] buffer, ZipInputStream zis, Path outputFilePath)
-			throws IOException {
-		try (FileOutputStream fos = new FileOutputStream(outputFilePath.toFile());
-				BufferedOutputStream bos = new BufferedOutputStream(fos, buffer.length)) {
-			int len;
-			while ((len = zis.read(buffer)) > 0) {
-				bos.write(buffer, 0, len);
-			}
-		}
-	}
-
-	/**
-	 * Create only folder structure for package upload
+	 * Upload i18n files in folders
 	 * @param fileData Files
 	 * @param outDir Output directory
 	 */
-	private void createFolderStructureForPackageFileToUpload(InputStream fileData, Path outDir) {
+	private void extractI18nFilesToUploadInS3(InputStream fileData, Path outDir) {
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
 			ZipEntry ze;
 			while ((ze = zis.getNextEntry()) != null) {
-				if (ze.getName().contains(BIN_DIST_WEASIS_PATH)
-						&& !Objects.equals(ze.getName(), BIN_DIST_WEASIS_PATH)) {
-					Path filePath = outDir.resolve(ze.getName().substring(BIN_DIST_WEASIS_PATH.length()));
-
-					if (!Files.exists(filePath) && ze.isDirectory()) {
-						// Case directory not existing in volume: create it
-						createDirectories(filePath);
-					}
+				Path filePath = outDir.resolve(ze.getName());
+				if (!ze.isDirectory()) {
+					// Copy file from zip to S3
+					extractZippedFileToS3(zis, filePath);
 				}
 			}
 		}
 		catch (IOException e) {
-			throw new TechnicalException("Issue when uploading package version:%s".formatted(e.getMessage()));
+			throw new TechnicalException("Issue when uploading i18n version:%s".formatted(e.getMessage()));
 		}
 	}
 
 	/**
-	 * Create directories corresponding to the path in parameter
-	 * @param path Path to evaluate
+	 * Copy file from zip to S3
+	 * @param zis ZipInputStream
+	 * @param path Path
+	 * @return
 	 */
-	private static void createDirectories(Path path) {
-		try {
-			Files.createDirectories(path);
+	private CompletableFuture<PutObjectResponse> extractZippedFileToS3(ZipInputStream zis, Path path) {
+		try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
+			// Extract zip file
+			zis.transferTo(baos);
+
+			// Upload object in S3
+			return s3Service.uploadObjectInS3(new ByteArrayInputStream(baos.toByteArray()), path.toString());
 		}
 		catch (IOException e) {
-			throw new TechnicalException(
-					"Issue when creating directories %s in volume: %s".formatted(path.getFileName(), e.getMessage()));
+			throw new TechnicalException("Issue when extracting zip file:%s".formatted(e.getMessage()));
 		}
 	}
 
@@ -421,25 +449,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @return true if the file is present
 	 */
 	private boolean doesMappingMinimalVersionFileExists() {
-		return Files.exists(Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath))
-				&& !Files.isDirectory(Paths.get(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath));
-	}
-
-	/**
-	 * Check that weasis folder + weasis/i18n + weasis/package exist in the package
-	 * resources folder in the volume otherwise create them
-	 */
-	private void checkWeasisPackagesFoldersExistInVolumeOtherwiseCreateThem() {
-		// Package
-		Path pathPackage = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath);
-		if (!(Files.exists(pathPackage) && Files.isDirectory(pathPackage))) {
-			createDirectories(pathPackage);
-		}
-		// I18n
-		Path pathI18n = Paths.get(weasisManagerResourcesPackagesWeasisI18nPath);
-		if (!(Files.exists(pathI18n) && Files.isDirectory(pathI18n))) {
-			createDirectories(pathI18n);
-		}
+		return s3Service.doesS3KeyExists(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 	}
 
 	@Override
@@ -478,8 +488,18 @@ public class PackageServiceImpl implements PackageService {
 			// Update PackageVersion table
 			deleteResourceInDbPackageVersion(overrideConfigEntity);
 
-			// Volume
-			deleteResourcePackageVersionInVolume(overrideConfigEntity);
+			// S3
+			deleteResourcePackageVersionInS3(overrideConfigEntity).whenComplete((result, throwable) -> {
+				if (throwable == null) {
+					// Refresh available package versions
+					refreshAvailablePackageVersion();
+				}
+				else {
+					throw new TechnicalException(
+							"Issue when deleting resources files in S3:%s".formatted(throwable.getMessage()));
+				}
+			});
+
 		}
 	}
 
@@ -524,15 +544,17 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Delete in the volume the folder or config properties file
+	 * Delete in the S3 the folder or config properties file
 	 * @param overrideConfigEntity to evaluate
+	 * @return CompletableFuture
 	 */
-	private void deleteResourcePackageVersionInVolume(OverrideConfigEntity overrideConfigEntity) {
+	private CompletableFuture<DeleteObjectsResponse> deleteResourcePackageVersionInS3(
+			OverrideConfigEntity overrideConfigEntity) {
 		// Case delete the entire package version folder if launch config default and
 		// group is default
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			deleteFromVolume("%s/%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
+			return s3Service.deleteS3Objects("%s/%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier()));
@@ -540,35 +562,15 @@ public class PackageServiceImpl implements PackageService {
 		// Case delete only the config version selected (properties file) only if the
 		// group is default
 		else if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			deleteFromVolume("%s/%s%s%s/%s%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
+			return s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(
+					weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier(),
 					PropertiesFileName.PATH_CONF_FOLDER, PropertiesFileName.EXT_PATTERN_NAME,
 					overrideConfigEntity.getLaunchConfig().getName(), PropertiesFileName.EXTENSION_PROPERTIES_FILE));
 		}
-	}
-
-	/**
-	 * Delete in the volume the path in parameter
-	 * @param pathToDelete Path to delete
-	 */
-	private void deleteFromVolume(String pathToDelete) {
-		try (Stream<Path> pathsToDelete = Files.walk(Paths.get(pathToDelete))) {
-			pathsToDelete.sorted(Comparator.reverseOrder()).forEach(path -> {
-				try {
-					Files.delete(path);
-				}
-				catch (IOException e) {
-					throw new TechnicalException("Issue when deleting the path %s in the volume: %s"
-						.formatted(pathToDelete, e.getMessage()));
-				}
-			});
-		}
-		catch (IOException e) {
-			throw new TechnicalException(
-					"Issue when deleting the path %s in the volume: %s".formatted(pathToDelete, e.getMessage()));
-		}
+		return CompletableFuture.completedFuture(null);
 	}
 
 	/**
@@ -654,36 +656,43 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Load configurations properties in db if not already present
-	 * @param streamPaths Path of the directories
+	 * Load S3 configurations properties in db if not already present
 	 */
-	private void loadConfigurationPropertiesInDb(Stream<Path> streamPaths) {
+	private void loadS3ConfigurationPropertiesInDb(Set<String> availableWeasisManagerPackageVersions) {
 		// Retrieve default launch_config and target
 		LaunchConfigEntity defaultLaunchConfig = launchConfigRepository
 			.findByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode());
 		TargetEntity defaultTarget = targetService.retrieveTargetByName(TargetType.DEFAULT.getCode());
 		// Loop on folder paths
-		streamPaths.filter(Files::isDirectory).forEach(path -> {
+		availableWeasisManagerPackageVersions.forEach(availableVersion -> {
 			Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
-			PackageVersionEntity packageVersionEntity = retrievePackageVersionEntity(path.getFileName().toString());
+			PackageVersionEntity packageVersionEntity = retrievePackageVersionEntity(availableVersion);
 			// Needed to be effectively final
 			final OverrideConfigEntity[] defaultOverrideConfig = { null };
-			try {
-				Path configFolderPath = Paths.get(path + PropertiesFileName.PATH_CONF_FOLDER);
-				if (Files.exists(configFolderPath)) {
-					// Browse content of folder in order to find the default config
-					Files.walkFileTree(configFolderPath, configurationDefaultToPersistFileVisitor(defaultLaunchConfig,
-							defaultTarget, overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
+			// Config folder key for this version
+			String configFolderKey = StringUtil.pathWithS3Separator(
+					Paths
+						.get(weasisManagerResourcesPackagesWeasisPackagePath, availableVersion,
+								PropertiesFileName.PATH_CONF_FOLDER)
+						.toString());
 
-					// Browse content of folder in order to find other configs (with
-					// default found above)
-					Files.walkFileTree(configFolderPath, configurationNotDefaultToPersistFileVisitor(defaultTarget,
-							overrideConfigEntities, packageVersionEntity, defaultOverrideConfig));
-				}
-			}
-			catch (IOException e) {
-				throw new TechnicalException(
-						"Issue when load configuration properties in db: %s".formatted(e.getMessage()));
+			// Default properties file key for this version
+			String defaultConfigPropertiesFileKey = StringUtil.pathWithS3Separator(
+					Paths.get(configFolderKey, PropertiesFileName.CONFIG_PROPERTIES_FILENAME).toString());
+
+			// Check config folder exist and default config exists
+			if (s3Service.doesS3KeyExists(configFolderKey)
+					&& s3Service.doesS3KeyExists(defaultConfigPropertiesFileKey)) {
+				// Find the default config file for the version to evaluate, extract
+				// properties and build overrideConfigEntity to persist
+				determineDefaultConfigurationFromS3ToPersist(defaultConfigPropertiesFileKey, packageVersionEntity,
+						defaultLaunchConfig, defaultTarget, defaultOverrideConfig, overrideConfigEntities);
+
+				// Browse content of folder in order to find other configs (with default
+				// found above)
+				s3Service.retrieveS3KeysFromPrefix(configFolderKey)
+					.forEach(key -> determineNotDefaultConfigurationFromS3ToPersist(key, packageVersionEntity,
+							defaultTarget, defaultOverrideConfig, overrideConfigEntities));
 			}
 			// Save configuration built in db
 			overrideConfigService.saveAll(overrideConfigEntities);
@@ -691,82 +700,32 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * File visitor for default properties files
-	 * @param defaultLaunchConfig Default LaunchConfigEntity
-	 * @param defaultTarget Default target
-	 * @param overrideConfigEntities List of OverrideConfigEntity to persist
-	 * @param packageVersionEntity PackageVersionEntity
-	 * @param defaultOverrideConfig Default OverrideConfigEntity
-	 * @return SimpleFileVisitor<Path>
-	 */
-	@NotNull
-	private SimpleFileVisitor<Path> configurationDefaultToPersistFileVisitor(LaunchConfigEntity defaultLaunchConfig,
-			TargetEntity defaultTarget, Set<OverrideConfigEntity> overrideConfigEntities,
-			PackageVersionEntity packageVersionEntity, OverrideConfigEntity[] defaultOverrideConfig) {
-		return new SimpleFileVisitor<>() {
-			@Override
-			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-				determineDefaultConfigurationToPersist(file, packageVersionEntity, defaultLaunchConfig, defaultTarget,
-						defaultOverrideConfig, overrideConfigEntities);
-				return FileVisitResult.CONTINUE;
-			}
-		};
-	}
-
-	/**
-	 * File visitor for not default properties files
-	 * @param defaultTarget Default target
-	 * @param overrideConfigEntities List of OverrideConfigEntity to persiste
-	 * @param packageVersionEntity PackageVersionEntity
-	 * @param defaultOverrideConfig Default OverrideConfigEntity
-	 * @return SimpleFileVisitor<Path>
-	 */
-	@NotNull
-	private SimpleFileVisitor<Path> configurationNotDefaultToPersistFileVisitor(TargetEntity defaultTarget,
-			Set<OverrideConfigEntity> overrideConfigEntities, PackageVersionEntity packageVersionEntity,
-			OverrideConfigEntity[] defaultOverrideConfig) {
-		return new SimpleFileVisitor<>() {
-			@Override
-			public FileVisitResult visitFile(Path file, BasicFileAttributes attrs) {
-				determineNotDefaultConfigurationToPersist(file, packageVersionEntity, defaultTarget,
-						defaultOverrideConfig, overrideConfigEntities);
-				return FileVisitResult.CONTINUE;
-			}
-		};
-	}
-
-	/**
 	 * Manage the default configuration properties file (config.properties) Extract the
 	 * properties and transform them in OverrideConfigEntity
-	 * @param filePath Path of the file to evaluate in order to know the launch_config
-	 * associated
+	 * @param key Path/key of the default configuration properties file
 	 * @param packageVersionEntity PackageVersionEntity to evaluate
 	 * @param defaultLaunchConfig LaunchConfigEntity to evaluate
 	 * @param defaultTarget Default target
 	 * @param defaultOverrideConfig OverrideConfigEntity which corresponds to the default
 	 * @param overrideConfigEntities List of OverrideConfigEntity to persist
 	 */
-	private void determineDefaultConfigurationToPersist(Path filePath, PackageVersionEntity packageVersionEntity,
+	private void determineDefaultConfigurationFromS3ToPersist(String key, PackageVersionEntity packageVersionEntity,
 			LaunchConfigEntity defaultLaunchConfig, TargetEntity defaultTarget,
 			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities) {
-		String fileName = filePath.getFileName().toString();
-		if (!Files.isDirectory(filePath)) {
-			try {
-				if (Objects.equals(PropertiesFileName.CONFIG_PROPERTIES_FILENAME, fileName)
-						&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
-								defaultLaunchConfig, defaultTarget)) {
-					// Read the properties file and fill the entity to save
-					// Keep the default config in order to fill the other config (3d,
-					// dicomizer, etc..) with default values
-					defaultOverrideConfig[0] = extractPropertiesAndBuildConfigToPersist(filePath, defaultLaunchConfig,
-							packageVersionEntity, defaultTarget, null);
-					overrideConfigEntities.add(defaultOverrideConfig[0]);
-				}
+		try {
+			if (!overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
+					defaultLaunchConfig, defaultTarget)) {
+				// Read the properties file and fill the entity to save
+				// Keep the default config in order to fill the other config (3d,
+				// dicomizer, etc..) with default values
+				defaultOverrideConfig[0] = extractS3PropertiesAndBuildConfigToPersist(key, defaultLaunchConfig,
+						packageVersionEntity, defaultTarget, null);
+				overrideConfigEntities.add(defaultOverrideConfig[0]);
 			}
-			catch (IOException e) {
-				throw new TechnicalException(
-						"Issue when load configuration properties in db: %s".formatted(e.getMessage()));
-			}
+		}
+		catch (Exception e) {
+			throw new TechnicalException(
+					"Issue when loading configuration properties in db: %s".formatted(e.getMessage()));
 		}
 	}
 
@@ -774,91 +733,97 @@ public class PackageServiceImpl implements PackageService {
 	 * Manage others configuration properties files (ex: ext-dicomizer.properties,
 	 * ext-3d.properties) Extract the properties and transform them in
 	 * OverrideConfigEntity
-	 * @param filePath Path of the file to evaluate in order to know the launch_config
+	 * @param key Path/key of the file to evaluate in order to know the launch_config
 	 * associated
 	 * @param packageVersionEntity PackageVersionEntity to evaluate
 	 * @param defaultTarget Default target
 	 * @param defaultOverrideConfig OverrideConfigEntity which corresponds to the default
 	 * @param overrideConfigEntities List of OverrideConfigEntity to persist
 	 */
-	private void determineNotDefaultConfigurationToPersist(Path filePath, PackageVersionEntity packageVersionEntity,
+	private void determineNotDefaultConfigurationFromS3ToPersist(String key, PackageVersionEntity packageVersionEntity,
 			TargetEntity defaultTarget, OverrideConfigEntity[] defaultOverrideConfig,
 			Set<OverrideConfigEntity> overrideConfigEntities) {
-		String fileName = filePath.getFileName().toString();
-		if (!Files.isDirectory(filePath)) {
-			try {
-				if (fileName.contains(PropertiesFileName.EXT_PATTERN_NAME)
-						&& fileName.contains(PropertiesFileName.EXTENSION_PROPERTIES_FILE)
-						&& !Objects.equals(fileName, EXT_CONFIG_PROPERTIES_FILENAME)) {
-					String launchConfigName = fileName.substring(PropertiesFileName.EXT_PATTERN_NAME.length(),
-							fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
-					LaunchConfigEntity launchConfigFound = launchConfigRepository
-						.findByNameIgnoreCase(launchConfigName);
-					if (launchConfigFound != null
-							&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
-									launchConfigFound, defaultTarget)) {
-						// Read the properties file and fill the entity to save
-						overrideConfigEntities.add(extractPropertiesAndBuildConfigToPersist(filePath, launchConfigFound,
-								packageVersionEntity, defaultTarget, defaultOverrideConfig[0]));
-					}
+		String fileName = Paths.get(key).getFileName().toString();
+		try {
+			if (fileName.contains(PropertiesFileName.EXT_PATTERN_NAME)
+					&& fileName.contains(PropertiesFileName.EXTENSION_PROPERTIES_FILE)
+					&& !Objects.equals(fileName, EXT_CONFIG_PROPERTIES_FILENAME)) {
+				String launchConfigName = fileName.substring(PropertiesFileName.EXT_PATTERN_NAME.length(),
+						fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
+				LaunchConfigEntity launchConfigFound = launchConfigRepository.findByNameIgnoreCase(launchConfigName);
+				if (launchConfigFound != null
+						&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
+								launchConfigFound, defaultTarget)) {
+					// Read the properties file and fill the entity to save
+					overrideConfigEntities.add(extractS3PropertiesAndBuildConfigToPersist(key, launchConfigFound,
+							packageVersionEntity, defaultTarget, defaultOverrideConfig[0]));
 				}
 			}
-			catch (IOException e) {
-				throw new TechnicalException(
-						"Issue when load configuration properties in db: %s".formatted(e.getMessage()));
-			}
+		}
+		catch (Exception e) {
+			throw new TechnicalException(
+					"Issue when loading configuration properties in db: %s".formatted(e.getMessage()));
 		}
 	}
 
 	/**
 	 * Extract properties from file path and build OverrideConfigEntity to persist
-	 * @param filePath Path of the file to load
+	 * @param key S3 key to retrieve
 	 * @param launchConfig LaunchConfigEntity to evaluate
 	 * @param packageVersion PackageVersionEntity to evaluate
 	 * @param target TargetEntity to evaluate
 	 * @param defaultOverrideConfig OverrideConfigEntity which corresponds to the default
 	 * @return OverrideConfigEntity to persist
-	 * @throws IOException IOException
 	 */
-	private OverrideConfigEntity extractPropertiesAndBuildConfigToPersist(Path filePath,
-			LaunchConfigEntity launchConfig, PackageVersionEntity packageVersion, TargetEntity target,
-			OverrideConfigEntity defaultOverrideConfig) throws IOException {
+	private OverrideConfigEntity extractS3PropertiesAndBuildConfigToPersist(String key, LaunchConfigEntity launchConfig,
+			PackageVersionEntity packageVersion, TargetEntity target, OverrideConfigEntity defaultOverrideConfig) {
+		OverrideConfigEntity overrideConfigEntity;
+
 		// Read properties from file
-		JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
-		OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper().readerFor(OverrideConfigEntity.class)
-			.with(schema)
-			.readValue(filePath.toFile());
+		try (InputStream inputStream = s3Service.retrieveS3Object(key)) {
+			JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
+			overrideConfigEntity = new JavaPropsMapper().readerFor(OverrideConfigEntity.class)
+				.with(schema)
+				.readValue(inputStream);
+		}
+		catch (IOException e) {
+			throw new TechnicalException(
+					"Issue when reading s3 default config properties:%s".formatted(e.getMessage()));
+		}
 
-		// For null values, copy values from default override config
-		overrideConfigEntity.replaceNullPropertiesByDefault(defaultOverrideConfig);
+		if (overrideConfigEntity != null) {
+			// For null values, copy values from default override config
+			overrideConfigEntity.replaceNullPropertiesByDefault(defaultOverrideConfig);
 
-		// Create key for new entity to save
-		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
-		overrideConfigEntityPK.setPackageVersionId(packageVersion.getId());
-		overrideConfigEntityPK.setLaunchConfigId(launchConfig.getId());
-		overrideConfigEntityPK.setTargetId(target.getId());
-		overrideConfigEntity.setOverrideConfigEntityPK(overrideConfigEntityPK);
-		overrideConfigEntity.setPackageVersion(packageVersion);
-		overrideConfigEntity.setLaunchConfig(launchConfig);
-		overrideConfigEntity.setTarget(target);
+			// Create key for new entity to save
+			OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
+			overrideConfigEntityPK.setPackageVersionId(packageVersion.getId());
+			overrideConfigEntityPK.setLaunchConfigId(launchConfig.getId());
+			overrideConfigEntityPK.setTargetId(target.getId());
+			overrideConfigEntity.setOverrideConfigEntityPK(overrideConfigEntityPK);
+			overrideConfigEntity.setPackageVersion(packageVersion);
+			overrideConfigEntity.setLaunchConfig(launchConfig);
+			overrideConfigEntity.setTarget(target);
 
+		}
 		return overrideConfigEntity;
 	}
 
 	/**
-	 * Read mapping minimal version from existing releases
-	 * @return mapping minimal version from existing releases
+	 * Read mapping minimal version from S3
+	 * @param key Key to retrieve
+	 * @return mapping minimal version from S3
 	 */
-	List<MinimalReleaseVersion> retrieveMinimalReleaseVersions(Path minimalReleaseVersionsPath) {
-		try {
+	private List<MinimalReleaseVersion> retrieveS3MinimalReleaseVersions(String key) {
+		try (InputStream responseInputStream = s3Service.retrieveS3Object(key)) {
 			ObjectMapper objectMapper = new ObjectMapper()
 				.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
-			return objectMapper.readValue(minimalReleaseVersionsPath.toFile(), new TypeReference<>() {
+			return objectMapper.readValue(responseInputStream, new TypeReference<>() {
 			});
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when trying to retrieve minimal release versions from file %s: %s"
-				.formatted(minimalReleaseVersionsPath.toString(), e.getMessage()));
+				.formatted(key, e.getMessage()));
 		}
 	}
 
@@ -1098,11 +1063,12 @@ public class PackageServiceImpl implements PackageService {
 	 * @param availablePackageVersionMapping Map used to refresh the cache
 	 */
 	private void refreshPackageVersionCache(Map<String, String> availablePackageVersionMapping) {
+		// Remove all the values from package version cache
+		cacheService.removeAllPackageVersion();
+
 		availablePackageVersionMapping.keySet().forEach(key -> {
 			String value = availablePackageVersionMapping.get(key);
 			if (key != null && value != null) {
-				// Remove the previous value
-				cacheService.removePackageVersion(key);
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
 				cacheService.putPackageVersion(key, retrievePackageVersionEntity(value));

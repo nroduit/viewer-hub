@@ -1,9 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -15,6 +12,10 @@ import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.service.TargetService;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 /**
  * Service managing the targets

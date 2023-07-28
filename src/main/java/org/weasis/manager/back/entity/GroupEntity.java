@@ -1,14 +1,10 @@
 package org.weasis.manager.back.entity;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
+import jakarta.persistence.*;
+
 import java.io.Serializable;
 import java.util.Objects;
-import javax.persistence.AttributeOverride;
-import javax.persistence.AttributeOverrides;
-import javax.persistence.Column;
-import javax.persistence.EmbeddedId;
-import javax.persistence.Entity;
-import javax.persistence.Table;
 
 /**
  * Entity for the table groups.

@@ -1,11 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
@@ -16,14 +11,15 @@ import org.weasis.manager.back.config.tenant.TenantIdentifierResolver;
 import org.weasis.manager.back.constant.DbQueryConstant;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.connector.DbConnectorResult;
-import org.weasis.manager.back.model.manifest.DicomPatientSex;
-import org.weasis.manager.back.model.manifest.Instance;
-import org.weasis.manager.back.model.manifest.Manifest;
-import org.weasis.manager.back.model.manifest.Patient;
-import org.weasis.manager.back.model.manifest.Serie;
-import org.weasis.manager.back.model.manifest.Study;
+import org.weasis.manager.back.model.manifest.*;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.DbConnectorQueryService;
+
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {

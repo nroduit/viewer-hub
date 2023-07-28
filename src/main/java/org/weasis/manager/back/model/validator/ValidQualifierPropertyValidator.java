@@ -16,11 +16,12 @@
 
 package org.weasis.manager.back.model.validator;
 
-import java.util.Objects;
-import javax.validation.ConstraintValidator;
-import javax.validation.ConstraintValidatorContext;
+import jakarta.validation.ConstraintValidator;
+import jakarta.validation.ConstraintValidatorContext;
 import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurationProperties;
 import org.weasis.manager.back.util.StringUtil;
+
+import java.util.Objects;
 
 /**
  * ValidQualifierPropertyValidator: used to check valid qualifier in properties

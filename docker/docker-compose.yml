@@ -2,6 +2,7 @@ version: '3.7'
 
 services:
 
+  # Postgres SQL
   weasis-manager-db:
     image: repo-docker.hcuge.ch:9082/postgres:14.4-alpine
     environment:
@@ -11,7 +12,27 @@ services:
     ports:
       - "45101:5432"
 
+  # Redis Cache
   weasis-manager-cache:
     image: redis:latest
     ports:
       - "6379:6379"
+
+  # Minio for using S3 cloud storage API minio:latest
+  minio-storage:
+    image: minio/minio:latest
+    command: server --console-address ":9090" /resources
+    ports:
+      - "9080:9000"
+      - "9090:9090"
+    environment:
+      MINIO_ROOT_USER: weasis-manager
+      MINIO_ROOT_PASSWORD: weasis-manager
+      AWS_ACCESS_KEY_ID: access-key
+      AWS_SECRET_ACCESS_KEY: secret-key
+    volumes:
+      - minio_storage:/resources
+
+volumes:
+  minio_storage:
+    name: local_weasis_manager_minio

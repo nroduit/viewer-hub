@@ -1,18 +1,18 @@
 package org.weasis.manager.back.config.properties;
 
-import java.util.LinkedHashMap;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.boot.context.properties.ConfigurationProperties;
-import org.springframework.boot.context.properties.ConstructorBinding;
 import org.springframework.validation.annotation.Validated;
 import org.weasis.manager.back.model.property.ConnectorProperty;
+
+import java.util.LinkedHashMap;
 
 /**
  * Used to retrieve the different connector configuration properties from config server
  * (DB, DICOM, DICOM WEB)
  */
 @ConfigurationProperties(prefix = "connector")
-@ConstructorBinding
+// @ConstructorBinding
 @Validated
 public class ConnectorConfigurationProperties {
 

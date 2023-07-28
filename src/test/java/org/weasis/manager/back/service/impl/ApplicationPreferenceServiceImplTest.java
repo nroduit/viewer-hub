@@ -1,10 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-
-import java.sql.SQLException;
-import java.util.Collections;
-import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -22,6 +17,12 @@ import org.weasis.manager.back.repository.PreferenceRepository;
 import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
+
+import java.sql.SQLException;
+import java.util.Collections;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 @ExtendWith(MockitoExtension.class)
 class ApplicationPreferenceServiceImplTest {

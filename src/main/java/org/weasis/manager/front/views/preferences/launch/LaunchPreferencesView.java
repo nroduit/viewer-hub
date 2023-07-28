@@ -1,7 +1,5 @@
 package org.weasis.manager.front.views.preferences.launch;
 
-import static java.text.MessageFormat.format;
-
 import com.vaadin.flow.component.ClickEvent;
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.ComponentEventListener;
@@ -29,20 +27,17 @@ import com.vaadin.flow.data.value.ValueChangeMode;
 import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.Route;
-import java.util.ArrayList;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.LaunchPreferencesData;
-import org.weasis.manager.back.model.Message;
-import org.weasis.manager.back.model.MessageFormat;
-import org.weasis.manager.back.model.MessageLevel;
-import org.weasis.manager.back.model.MessageType;
-import org.weasis.manager.back.model.PreferenceLaunch;
-import org.weasis.manager.back.model.WeasisConfig;
+import org.weasis.manager.back.model.*;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
+
+import java.util.ArrayList;
+import java.util.List;
+
+import static java.text.MessageFormat.format;
 
 @Route(value = LaunchPreferencesView.ROUTE, layout = MainLayout.class)
 public class LaunchPreferencesView extends AbstractView implements AfterNavigationObserver {
@@ -275,7 +270,7 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 		targetSelector.setEnabled(false);
 		targetSelector.setAllowCustomValue(true);
 
-		targetSelector.setDataProvider(targetsDataProvider);
+		targetSelector.setItems(targetsDataProvider);
 
 		targetSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<TargetEntity>>() {
 
@@ -322,7 +317,7 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 		weasisConfigSelector.setClearButtonVisible(true);
 		weasisConfigSelector.setEnabled(false);
 
-		weasisConfigSelector.setDataProvider(weasisConfigDataProvider);
+		weasisConfigSelector.setItems(weasisConfigDataProvider);
 
 		weasisConfigSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisConfig>>() {
 
@@ -379,7 +374,7 @@ public class LaunchPreferencesView extends AbstractView implements AfterNavigati
 		preferenceConfigSelector.setClearButtonVisible(true);
 		preferenceConfigSelector.setEnabled(false);
 
-		preferenceConfigSelector.setDataProvider(allWeasisConfigDataProvider);
+		preferenceConfigSelector.setItems(allWeasisConfigDataProvider);
 	}
 
 	private void createPreferenceVersionFld() {

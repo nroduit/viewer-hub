@@ -1,22 +1,18 @@
 package org.weasis.manager.front.views.preferences.application;
 
-import java.io.Serializable;
-import java.sql.SQLException;
-import java.util.List;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
-import org.weasis.manager.back.model.Message;
-import org.weasis.manager.back.model.MessageFormat;
-import org.weasis.manager.back.model.MessageLevel;
-import org.weasis.manager.back.model.MessageType;
-import org.weasis.manager.back.model.WeasisModule;
-import org.weasis.manager.back.model.WeasisProfile;
+import org.weasis.manager.back.model.*;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
 import org.weasis.manager.back.service.ApplicationPreferenceUserService;
 import org.weasis.manager.back.service.ModuleService;
 import org.weasis.manager.back.service.ProfileService;
+
+import java.io.Serializable;
+import java.sql.SQLException;
+import java.util.List;
 
 @Service
 public class ApplicationPreferencesLogic implements Serializable {

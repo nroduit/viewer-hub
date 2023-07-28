@@ -12,6 +12,9 @@ spring:
     name: weasis-manager
     version: '@project.version@'
   cloud:
+    aws:
+      s3:
+        path-style-access-enabled: true # Used for s3 resources
     config:
       discovery:
         enabled: false
@@ -35,6 +38,14 @@ spring:
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
+#    In order to still use the unique hibernate_sequence, otherwise we should create a sequence table_name_seq for
+#  each tables
+  jpa:
+    properties:
+      hibernate:
+        id:
+          db_structure_naming_strategy: legacy
+
   servlet:
     multipart:
       enabled: true
@@ -49,21 +60,21 @@ eureka:
     service-url:
       defaultZone: ${EUREKA_CLIENT_SERVICE_URL_DEFAULT_ZONE}
 
-# - Server Url
+# - Weasis-manager
 weasis-manager:
+  # - Server Url
   server:
     url: ${BACKEND_URI}
-  # - Resources package in volume
+  # - Resources package in s3
   resources-packages:
-    path: ${PACKAGES_RESOURCES_PATH}
     weasis:
-      path: '${PACKAGES_RESOURCES_PATH}/weasis'
+      path: '${weasis-manager.resources-packages.path}/weasis'
       package:
-        path: '${PACKAGES_RESOURCES_PATH}/weasis/package'
+        path: '${weasis-manager.resources-packages.path}/weasis/package'
       i18n:
-        path: '${PACKAGES_RESOURCES_PATH}/weasis/i18n'
+        path: '${weasis-manager.resources-packages.path}/weasis/i18n'
       mapping-minimal-version:
-        path: '${PACKAGES_RESOURCES_PATH}/weasis/mapping-minimal-version.json'
+        path: '${weasis-manager.resources-packages.path}/weasis/mapping-minimal-version.json'
 
 server:
 # Enable response compression: currently not working
@@ -71,7 +82,7 @@ server:
 #    enabled: true
   # The comma-separated list of mime types that should be compressed
 #    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml
-  use-forward-headers: true
+#  use-forward-headers: true  TODO set currently in comment for tests, TODO to remove?
   use-relative-redirects: true
 
 #  - Weasis

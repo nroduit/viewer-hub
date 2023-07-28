@@ -1,23 +1,17 @@
 package org.weasis.manager.back.repository;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertFalse;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-
-import java.util.List;
-import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.weasis.manager.back.entity.LaunchConfigEntity;
-import org.weasis.manager.back.entity.LaunchEntity;
-import org.weasis.manager.back.entity.LaunchEntityPK;
-import org.weasis.manager.back.entity.LaunchPreferredEntity;
-import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
+
+import java.util.List;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.*;
 
 @DataJpaTest
 @Slf4j

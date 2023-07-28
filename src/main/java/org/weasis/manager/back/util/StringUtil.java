@@ -47,4 +47,23 @@ public class StringUtil {
 		return listToReturn;
 	}
 
+	/**
+	 * Ensure that the path will use / separator even when testing on Windows: used for S3
+	 * paths
+	 * @param path Path to transform
+	 * @return Paths updated
+	 */
+	public static String pathWithS3Separator(String path) {
+		return path != null ? path.replace("\\", "/") : null;
+	}
+
+	/**
+	 * Ensure that the prefix will not start with / separator
+	 * @param prefix Prefix to transform
+	 * @return Prefix updated
+	 */
+	public static String prefixWithoutStartingWithS3Separator(String prefix) {
+		return prefix != null && prefix.startsWith("/") ? prefix.substring(1) : prefix;
+	}
+
 }

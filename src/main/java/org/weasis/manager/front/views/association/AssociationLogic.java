@@ -1,22 +1,18 @@
 package org.weasis.manager.front.views.association;
 
-import java.util.List;
-import java.util.Objects;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
-import org.weasis.manager.back.model.AssociationModel;
-import org.weasis.manager.back.model.AssociationModelFilter;
-import org.weasis.manager.back.model.Message;
-import org.weasis.manager.back.model.MessageFormat;
-import org.weasis.manager.back.model.MessageLevel;
-import org.weasis.manager.back.model.MessageType;
+import org.weasis.manager.back.model.*;
 import org.weasis.manager.back.service.AssociationService;
+
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * Logic managing associations

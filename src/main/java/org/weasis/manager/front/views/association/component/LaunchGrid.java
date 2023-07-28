@@ -2,9 +2,10 @@ package org.weasis.manager.front.views.association.component;
 
 import com.vaadin.flow.component.dependency.CssImport;
 import com.vaadin.flow.component.grid.Grid;
+import org.weasis.manager.back.entity.LaunchEntity;
+
 import java.util.Collection;
 import java.util.Objects;
-import org.weasis.manager.back.entity.LaunchEntity;
 
 /**
  * Grid which represents the Launch/LaunchConfig/LaunchPrefered
@@ -18,9 +19,6 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * Constructor
 	 */
 	public LaunchGrid() {
-		// Set size for the grid
-		setHeightByRows(true);
-
 		// Build columns
 		// Config name
 		addColumnConfigName();

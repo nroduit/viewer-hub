@@ -2,21 +2,15 @@ package org.weasis.manager.back.entity;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import org.weasis.manager.back.entity.converter.TargetTypeConverter;
+import org.weasis.manager.back.enums.TargetType;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Objects;
-import javax.persistence.Basic;
-import javax.persistence.Column;
-import javax.persistence.Convert;
-import javax.persistence.Entity;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Table;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import org.weasis.manager.back.entity.converter.TargetTypeConverter;
-import org.weasis.manager.back.enums.TargetType;
 
 /**
  * Entity for the table Target.

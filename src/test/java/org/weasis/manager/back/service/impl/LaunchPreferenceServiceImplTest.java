@@ -263,7 +263,7 @@ class LaunchPreferenceServiceImplTest {
 		launchPreferenceService.deleteLaunchPreference(targetEntity, weasisConfig, 1L);
 
 		// Test results
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).delete(any());
+		Mockito.verify(launchRepositoryMock, Mockito.times(1)).delete(any(LaunchEntity.class));
 	}
 
 	/**

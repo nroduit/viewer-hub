@@ -3,9 +3,13 @@ package org.weasis.manager.back.config;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.dataformat.xml.XmlMapper;
 import com.fasterxml.jackson.dataformat.xml.ser.ToXmlGenerator;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.ResourceLoader;
 import org.springframework.http.converter.ByteArrayHttpMessageConverter;
 import org.springframework.http.converter.HttpMessageConverter;
 import org.springframework.http.converter.StringHttpMessageConverter;
@@ -15,7 +19,10 @@ import org.springframework.http.converter.xml.MappingJackson2XmlHttpMessageConve
 import org.springframework.web.servlet.config.annotation.EnableWebMvc;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+import org.springframework.web.servlet.resource.PathResourceResolver;
+import org.weasis.manager.back.config.s3.S3ClientConfigurationProperties;
 
+import java.io.IOException;
 import java.util.List;
 
 /**
@@ -28,6 +35,16 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 	@Value("${weasis-manager.resources-packages.weasis.path}")
 	private String weasisManagerResourcesPackagesWeasisPath;
+
+	private final S3ClientConfigurationProperties s3config;
+
+	private final ResourceLoader resourceLoader;
+
+	@Autowired
+	public WebConfiguration(S3ClientConfigurationProperties s3config, ResourceLoader resourceLoader) {
+		this.s3config = s3config;
+		this.resourceLoader = resourceLoader;
+	}
 
 	@Override
 	public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
@@ -58,7 +75,30 @@ public class WebConfiguration implements WebMvcConfigurer {
 		registry.addResourceHandler("/icons/**").addResourceLocations("classpath:META-INF/resources/icons/");
 		registry.addResourceHandler("/logo/**").addResourceLocations("classpath:META-INF/resources/logo/");
 		registry.addResourceHandler("/weasis/**")
-			.addResourceLocations("file:%s/".formatted(weasisManagerResourcesPackagesWeasisPath));
+			.addResourceLocations("s3://%s/".formatted(s3config.getBucket()))
+			.resourceChain(true)
+			.addResolver(s3WeasisResourceResolver());
+	}
+
+	/**
+	 * Retrieve the resource in S3 for the resource handler /weasis
+	 * @return PathResourceResolver created
+	 */
+	@NotNull
+	private PathResourceResolver s3WeasisResourceResolver() {
+		return new PathResourceResolver() {
+			@Override
+			protected Resource getResource(@NotNull String resourcePath, @NotNull Resource location)
+					throws IOException {
+				// Retrieve the s3 resource
+				Resource s3Resource = resourceLoader.getResource("s3://%s%s/%s".formatted(s3config.getBucket(),
+						weasisManagerResourcesPackagesWeasisPath, resourcePath));
+				if (s3Resource.exists() && s3Resource.isReadable()) {
+					return s3Resource;
+				}
+				return super.getResource(resourcePath, location);
+			}
+		};
 	}
 
 }

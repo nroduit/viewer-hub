@@ -1,9 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.Collections;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
@@ -15,6 +11,11 @@ import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
 import org.weasis.manager.back.service.ManifestService;
+
+import java.util.Collections;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Set;
 
 class ManifestServiceImplTest {
 

@@ -1,10 +1,6 @@
 package org.weasis.manager.back.service.impl;
 
-import java.util.LinkedHashSet;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -17,6 +13,11 @@ import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.ConnectorQueryService;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
+
+import java.util.LinkedHashSet;
+import java.util.Objects;
+import java.util.Set;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j

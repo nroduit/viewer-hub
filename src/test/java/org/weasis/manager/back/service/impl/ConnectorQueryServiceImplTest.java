@@ -1,12 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -18,13 +11,17 @@ import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
-import org.weasis.manager.back.model.property.ConnectorProperty;
-import org.weasis.manager.back.model.property.DbConnectorProperty;
-import org.weasis.manager.back.model.property.DbConnectorQueryProperty;
-import org.weasis.manager.back.model.property.DicomConnectorProperty;
-import org.weasis.manager.back.model.property.WadoConnectorProperty;
+import org.weasis.manager.back.model.property.*;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
 @Slf4j

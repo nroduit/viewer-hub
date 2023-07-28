@@ -1,11 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -26,6 +20,9 @@ import org.weasis.manager.back.model.property.DbConnectorProperty;
 import org.weasis.manager.back.model.property.DbConnectorQueryProperty;
 import org.weasis.manager.back.model.property.WadoConnectorProperty;
 import org.weasis.manager.back.service.DbConnectorQueryService;
+
+import java.time.LocalDate;
+import java.util.*;
 
 @ExtendWith(MockitoExtension.class)
 @Slf4j

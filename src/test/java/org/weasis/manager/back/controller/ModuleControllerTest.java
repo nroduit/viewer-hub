@@ -1,8 +1,5 @@
 package org.weasis.manager.back.controller;
 
-import static org.hamcrest.Matchers.containsString;
-
-import java.util.Collections;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -16,12 +13,18 @@ import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.test.web.servlet.result.MockMvcResultMatchers;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
+import org.weasis.manager.back.config.s3.S3ClientConfigurationProperties;
 import org.weasis.manager.back.model.WeasisModule;
 import org.weasis.manager.back.service.ModuleService;
+
+import java.util.Collections;
+
+import static org.hamcrest.Matchers.containsString;
 
 /**
  * Tests for ModuleController
  */
+
 @WithMockUser
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = ModuleController.class)
@@ -35,6 +38,9 @@ class ModuleControllerTest {
 
 	@MockBean
 	private ModuleService moduleService;
+
+	@MockBean
+	private S3ClientConfigurationProperties s3ClientConfigurationProperties;
 
 	@BeforeEach
 	public void setUp(WebApplicationContext wac) {
