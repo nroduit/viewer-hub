@@ -64,7 +64,8 @@ public class SecurityConfiguration {
 	public SecurityFilterChain securityFilterChain(HttpSecurity http,
 			KeycloakJwtGrantedAuthoritiesConverter keycloakJwtGrantedAuthoritiesConverter) throws Exception {
 		// @formatter:off
-		http.csrf().ignoringRequestMatchers( "/**",LOGIN_URL).and()
+		http
+				.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/**"),AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 				.authorizeHttpRequests((authorize) -> authorize
 								.requestMatchers(new AntPathRequestMatcher("/actuator/**")).permitAll()
 						.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class)).denyAll()

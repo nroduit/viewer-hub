@@ -6,7 +6,6 @@ import org.dcm4che3.data.Tag;
 import org.dcm4che3.data.VR;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.MockedStatic;
@@ -76,8 +75,8 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	@Disabled
-	// TODO TO REACTIVATE
+//	@Disabled
+//	// TODO TO REACTIVATE
 	void when_buildingFromStudyAccessionNumbers_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -96,8 +95,8 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	@Disabled
-	// TODO TO REACTIVATE
+//	@Disabled
+//	// TODO TO REACTIVATE
 	void when_buildingFromPatientIds_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -117,8 +116,8 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	@Disabled
-	// TODO TO REACTIVATE
+//	@Disabled
+//	// TODO TO REACTIVATE
 	void when_buildingFromStudyInstanceUids_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -137,8 +136,8 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	@Disabled
-	// TODO TO REACTIVATE
+//	@Disabled
+//	// TODO TO REACTIVATE
 	void when_buildingFromSeriesInstanceUids_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -157,7 +156,7 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	@Disabled
+//	@Disabled
 	// TODO TO REACTIVATE
 	void when_buildingFromSopInstanceUids_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
