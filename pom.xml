@@ -8,8 +8,10 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
+
 <!--        <version>3.1.2-2022.0.2-1.0-SNAPSHOT</version>-->
-        <version>3.0.7-2022.0.2-1.0-SNAPSHOT</version>
+        <version>3.0.8-2022.0.2-1.0-SNAPSHOT</version>
+<!--        <version>3.0.7-2022.0.2-1.0-SNAPSHOT</version>-->
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -35,6 +37,7 @@
         <node.version>v20.3.1</node.version>
         <awssdk.version>2.20.90</awssdk.version>
         <springdoc-openapi-ui.version>1.7.0</springdoc-openapi-ui.version>
+<!--        <springboot.version>3.0.9</springboot.version>-->
     </properties>
 
     <dependencyManagement>
@@ -49,12 +52,13 @@
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-parent</artifactId>
-                <version>${springboot.version}</version>
+<!--                <version>${springboot.version}</version>-->
             </dependency>
             <dependency>
                 <groupId>io.awspring.cloud</groupId>
                 <artifactId>spring-cloud-aws-dependencies</artifactId>
-                <version>3.0.0</version>
+<!--                <version>3.0.0</version>-->
+                <version>3.0.1</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -95,6 +99,7 @@
         <dependency>
             <artifactId>spring-boot-starter-data-jpa</artifactId>
             <groupId>org.springframework.boot</groupId>
+<!--            <version>${springboot.version}</version>-->
         </dependency>
 
         <!-- =========== -->
@@ -233,11 +238,13 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-cache</artifactId>
+<!--            <version>${springboot.version}</version>-->
         </dependency>
 
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-data-redis</artifactId>
+<!--            <version>${springboot.version}</version>-->
         </dependency>
 
         <!-- ============================ -->
@@ -300,6 +307,7 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+<!--            <version>${springboot.version}</version>-->
             <scope>test</scope>
         </dependency>
         <dependency>
