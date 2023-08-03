@@ -75,8 +75,6 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	// @Disabled
-	// // TODO TO REACTIVATE
 	void when_buildingFromStudyAccessionNumbers_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -95,8 +93,6 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	// @Disabled
-	// // TODO TO REACTIVATE
 	void when_buildingFromPatientIds_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -116,8 +112,6 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	// @Disabled
-	// // TODO TO REACTIVATE
 	void when_buildingFromStudyInstanceUids_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -136,8 +130,6 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	// @Disabled
-	// // TODO TO REACTIVATE
 	void when_buildingFromSeriesInstanceUids_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();
@@ -156,8 +148,6 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	// @Disabled
-	// TODO TO REACTIVATE
 	void when_buildingFromSopInstanceUids_with_validData_should_addCorrectValuesInManifest() {
 		// Init data
 		Manifest manifest = new Manifest();

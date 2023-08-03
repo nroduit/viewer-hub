@@ -26,34 +26,6 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 
-// TODO to clean
-//@Configuration
-//@EnableWebSecurity
-// public class SecurityConfiguration extends WebSecurityConfigurerAdapter {
-//
-// private static final String LOGIN_URL = "/login";
-//
-// @Override
-// protected void configure(HttpSecurity http) throws Exception {
-// http.csrf().ignoringAntMatchers("/**",
-// LOGIN_URL).and().authorizeRequests().anyRequest().permitAll();
-// }
-//
-// @Override
-// public void configure(WebSecurity web) {
-// // Access to static resources, bypassing Spring security.
-// web.ignoring().antMatchers("/VAADIN/**",
-// // the standard favicon URI
-// "/favicon.ico",
-// // web application manifest
-// "/manifest.webmanifest", "/sw.js", "/offline.html",
-// "/sw-runtime-resources-precache.js",
-// // icons and images
-// "/icons/logo**", "/logo/weasis.svg");
-// }
-//
-// }
-
 @Configuration
 @EnableWebSecurity
 public class SecurityConfiguration {
@@ -65,7 +37,8 @@ public class SecurityConfiguration {
 			KeycloakJwtGrantedAuthoritiesConverter keycloakJwtGrantedAuthoritiesConverter) throws Exception {
 		// @formatter:off
 		http
-				.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/**"),AntPathRequestMatcher.antMatcher(LOGIN_URL)))
+				.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher("/**"),
+						AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 				.authorizeHttpRequests((authorize) -> authorize
 								.requestMatchers(new AntPathRequestMatcher("/actuator/**")).permitAll()
 						.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class)).denyAll()
