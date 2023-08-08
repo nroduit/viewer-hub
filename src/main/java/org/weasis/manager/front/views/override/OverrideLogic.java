@@ -1,26 +1,35 @@
 package org.weasis.manager.front.views.override;
 
+import lombok.Getter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+import org.weasis.manager.front.views.override.component.PackageVersionFileUpload;
 import org.weasis.manager.front.views.override.component.RefreshPackageGridEvent;
 
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.Set;
 
 /**
  * Logic managing override of package configuration
  */
+@Getter
 @Service
 public class OverrideLogic {
 
@@ -37,10 +46,6 @@ public class OverrideLogic {
 		this.overrideConfigService = overrideConfigService;
 		this.packageService = packageService;
 		this.overrideView = null;
-	}
-
-	public OverrideView getOverrideView() {
-		return overrideView;
 	}
 
 	public void setOverrideView(OverrideView overrideView) {
@@ -133,7 +138,7 @@ public class OverrideLogic {
 	 * @param fileData InputStream corresponding to the zip file to extract
 	 * @param fileName File name
 	 */
-	public void handleI18nVersionToUpload(InputStream fileData, String fileName) {
+	public void handleUploadI18n(InputStream fileData, String fileName) {
 		packageService.handleI18nVersionToUpload(fileData, fileName);
 	}
 
@@ -141,6 +146,56 @@ public class OverrideLogic {
 	@EventListener
 	public void onRefreshPackageGridEvent(RefreshPackageGridEvent refreshPackageGridEvent) {
 		overrideView.clearUploadedFileAndRefresh();
+	}
+
+	/**
+	 * Handle upload of weasis-native package version
+	 */
+	public void handleUploadWeasisNative(PackageVersionFileUpload packageVersionFileUpload) {
+		try (InputStream fileDataInputStream = packageVersionFileUpload.getMemoryBuffer().getInputStream()) {
+
+			// Determine the version to upload, if incorrect format return null
+			String versionToUpload = checkVersionToUpload(fileDataInputStream);
+
+			// Reset the input stream in order to start again the browsing of the zip file to import
+			resetInputStream(fileDataInputStream);
+
+			if (versionToUpload != null) {
+				handlePackageVersionToUpload(fileDataInputStream, versionToUpload);
+			}
+			else {
+				overrideView.getPackageVersionUpload().getPackageVersionFileUpload().clearFileList();
+				overrideView.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+						"Issue when importing: rebuild before importing your weasis-native zip file with appropriate version in the property weasis.version of the file config.properties "),
+						MessageType.NOTIFICATION_MESSAGE);
+			}
+		}
+		catch (IOException e){
+			throw new TechnicalException("Issue when getting the input stream of the upload component:%s".formatted(e.getMessage()));
+		}
+	}
+
+	/**
+	 * Reset the input stream in order to start again the browsing of the stream
+	 * @param inputStream To reset
+	 */
+	private static void resetInputStream(InputStream inputStream) {
+		try {
+			inputStream.reset();
+		}
+		catch (IOException e) {
+			throw new TechnicalException("Issue during reset of the inputStream:%s".formatted(e.getMessage()));
+		}
+	}
+
+	/**
+	 * Determine the version to upload, if incorrect format return null.
+	 * @param fileData To evaluate
+	 * @return null if incorrect format of the version, otherwise return the version to
+	 * upload
+	 */
+	public String checkVersionToUpload(InputStream fileData) {
+		return packageService.checkWeasisNativeVersionToUpload(fileData);
 	}
 
 }
