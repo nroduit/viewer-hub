@@ -157,7 +157,8 @@ public class OverrideLogic {
 			// Determine the version to upload, if incorrect format return null
 			String versionToUpload = checkVersionToUpload(fileDataInputStream);
 
-			// Reset the input stream in order to start again the browsing of the zip file to import
+			// Reset the input stream in order to start again the browsing of the zip file
+			// to import
 			resetInputStream(fileDataInputStream);
 
 			if (versionToUpload != null) {
@@ -170,8 +171,9 @@ public class OverrideLogic {
 						MessageType.NOTIFICATION_MESSAGE);
 			}
 		}
-		catch (IOException e){
-			throw new TechnicalException("Issue when getting the input stream of the upload component:%s".formatted(e.getMessage()));
+		catch (IOException e) {
+			throw new TechnicalException(
+					"Issue when getting the input stream of the upload component:%s".formatted(e.getMessage()));
 		}
 	}
 

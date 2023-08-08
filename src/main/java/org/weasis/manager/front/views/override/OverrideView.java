@@ -303,7 +303,7 @@ public class OverrideView extends AbstractView {
 		// TODO refresh and clear list not working if user doesn't click on refresh button
 		// or click to remove uploaded file:
 		packageVersionUpload.getPackageVersionFileUpload().clearFileList();
-//		packageVersionUpload.getPackageVersionToUploadTextField().clear();
+		// packageVersionUpload.getPackageVersionToUploadTextField().clear();
 		// http://jira.hcuge.ch/projects/WEASISMGR/issues/WEASISMGR-35
 		packageOverrideGrid.getOverrideDataProvider().refreshAll();
 		// ui.getPage().reload();
