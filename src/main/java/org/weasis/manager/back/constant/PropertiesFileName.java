@@ -30,4 +30,7 @@ public class PropertiesFileName {
 
 	public static final String BIN_DIST_WEASIS_RESOURCES_PATH = "bin-dist/weasis/resources/";
 
+	public static final String BIN_DIST_WEASIS_CONF_CONFIG_PROPERTIES_FILE_PATH = "%s%s/%s"
+		.formatted(BIN_DIST_WEASIS_PATH, CONF_FOLDER_NAME, CONFIG_PROPERTIES_FILENAME);
+
 }

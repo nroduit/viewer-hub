@@ -354,6 +354,36 @@ public class PackageServiceImpl implements PackageService {
 		}
 	}
 
+	@Override
+	public String checkWeasisNativeVersionToUpload(InputStream fileData) {
+		try (ZipInputStream zis = new ZipInputStream(fileData)) {
+			ZipEntry ze;
+			while ((ze = zis.getNextEntry()) != null) {
+				if (!ze.isDirectory() && Objects.equals(ze.getName(),
+						PropertiesFileName.BIN_DIST_WEASIS_CONF_CONFIG_PROPERTIES_FILE_PATH)) {
+					// Retrieve the file config.properties in the zip
+					JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
+					OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper()
+						.readerFor(OverrideConfigEntity.class)
+						.with(schema)
+						.readValue(zis);
+					// Retrieve version of weasis (property weasis.version) and check if
+					// the format is correct
+					return overrideConfigEntity.getWeasisVersion() != null
+							&& !overrideConfigEntity.getWeasisVersion().isBlank()
+							&& overrideConfigEntity.getWeasisVersion()
+								.matches("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$")
+										? overrideConfigEntity.getWeasisVersion() : null;
+				}
+			}
+		}
+		catch (IOException e) {
+			throw new TechnicalException(
+					"Issue when checking version of the weasis-native zip file to import:%s".formatted(e.getMessage()));
+		}
+		return null;
+	}
+
 	/**
 	 * Create an outputStream in order to duplicate InputStream
 	 * @param inputStream InputStream

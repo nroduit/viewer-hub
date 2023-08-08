@@ -9,6 +9,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
+import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
@@ -20,6 +21,7 @@ import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 import org.weasis.manager.front.views.override.component.*;
 
+import java.io.Serial;
 import java.util.Set;
 
 import static org.weasis.manager.back.constant.PropertiesFileName.I18N_PATTERN_NAME;
@@ -30,6 +32,9 @@ import static org.weasis.manager.back.constant.PropertiesFileName.PACKAGE_PATTER
  */
 @Route(value = OverrideView.ROUTE, layout = MainLayout.class)
 public class OverrideView extends AbstractView {
+
+	@Serial
+	private static final long serialVersionUID = 2988446382652942038L;
 
 	public static final String ROUTE = "override";
 
@@ -47,6 +52,7 @@ public class OverrideView extends AbstractView {
 
 	private final OverrideDataProvider<OverrideConfigEntity> overrideDataProvider;
 
+	@Getter
 	private PackageVersionUpload packageVersionUpload;
 
 	// private UI ui;
@@ -91,28 +97,11 @@ public class OverrideView extends AbstractView {
 		packageVersionFileUpload.addSucceededListener(event -> {
 			if (event.getFileName() != null) {
 				if (event.getFileName().contains(I18N_PATTERN_NAME)) {
-					overrideLogic.handleI18nVersionToUpload(packageVersionFileUpload.getMemoryBuffer().getInputStream(),
+					overrideLogic.handleUploadI18n(packageVersionFileUpload.getMemoryBuffer().getInputStream(),
 							event.getFileName());
 				}
 				else if (event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
-					String packageVersion = packageVersionUpload.getPackageVersionToUploadTextField().getValue();
-					if (packageVersion != null && !packageVersion.isBlank() && packageVersion
-						.matches("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$")) {
-						overrideLogic.handlePackageVersionToUpload(
-								packageVersionFileUpload.getMemoryBuffer().getInputStream(),
-								packageVersionUpload.getPackageVersionToUploadTextField().getValue());
-					}
-					else {
-						packageVersionUpload.getPackageVersionToUploadTextField().setInvalid(true);
-						packageVersionUpload.getPackageVersionToUploadTextField()
-							.setErrorMessage(
-									"Version should match pattern xxx.xxx.xxx with an optional qualifier (-QUALIFIER)");
-						packageVersionUpload.getPackageVersionFileUpload().clearFileList();
-						displayMessage(
-								new Message(MessageLevel.ERROR, MessageFormat.TEXT,
-										"Please fill the version before importing a new package"),
-								MessageType.NOTIFICATION_MESSAGE);
-					}
+					overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
 				}
 			}
 		});
@@ -314,7 +303,7 @@ public class OverrideView extends AbstractView {
 		// TODO refresh and clear list not working if user doesn't click on refresh button
 		// or click to remove uploaded file:
 		packageVersionUpload.getPackageVersionFileUpload().clearFileList();
-		packageVersionUpload.getPackageVersionToUploadTextField().clear();
+		// packageVersionUpload.getPackageVersionToUploadTextField().clear();
 		// http://jira.hcuge.ch/projects/WEASISMGR/issues/WEASISMGR-35
 		packageOverrideGrid.getOverrideDataProvider().refreshAll();
 		// ui.getPage().reload();
