@@ -69,6 +69,10 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 
 	@Override
 	public void saveAll(Set<OverrideConfigEntity> overrideConfigEntities) {
+		// Fill the link between the property and the overrideConfig parent before saving
+		overrideConfigEntities.forEach(o -> o.getWeasisPropertyEntities().forEach(p -> p.setOverrideConfigEntity(o)));
+
+		// Save
 		overrideConfigRepository.saveAll(overrideConfigEntities);
 	}
 

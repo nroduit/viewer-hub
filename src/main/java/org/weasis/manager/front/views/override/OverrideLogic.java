@@ -110,8 +110,9 @@ public class OverrideLogic {
 		if (overrideConfig != null && overrideConfig.getPackageVersion() != null
 				&& overrideConfig.getPackageVersion().getId() != null && overrideConfig.getLaunchConfig() != null
 				&& overrideConfig.getLaunchConfig().getId() != null) {
-			overrideConfig.replaceNullPropertiesByDefault(overrideConfigService.retrieveDefaultGroupProperties(
-					overrideConfig.getPackageVersion().getId(), overrideConfig.getLaunchConfig().getId()));
+			overrideConfig.replaceNullOrNotExistingPropertiesByDefault(
+					overrideConfigService.retrieveDefaultGroupProperties(overrideConfig.getPackageVersion().getId(),
+							overrideConfig.getLaunchConfig().getId()));
 		}
 	}
 
@@ -157,10 +158,6 @@ public class OverrideLogic {
 			// Determine the version to upload, if incorrect format return null
 			String versionToUpload = checkVersionToUpload(fileDataInputStream);
 
-			// Reset the input stream in order to start again the browsing of the zip file
-			// to import
-			resetInputStream(fileDataInputStream);
-
 			if (versionToUpload != null) {
 				handlePackageVersionToUpload(fileDataInputStream, versionToUpload);
 			}
@@ -174,19 +171,6 @@ public class OverrideLogic {
 		catch (IOException e) {
 			throw new TechnicalException(
 					"Issue when getting the input stream of the upload component:%s".formatted(e.getMessage()));
-		}
-	}
-
-	/**
-	 * Reset the input stream in order to start again the browsing of the stream
-	 * @param inputStream To reset
-	 */
-	private static void resetInputStream(InputStream inputStream) {
-		try {
-			inputStream.reset();
-		}
-		catch (IOException e) {
-			throw new TechnicalException("Issue during reset of the inputStream:%s".formatted(e.getMessage()));
 		}
 	}
 

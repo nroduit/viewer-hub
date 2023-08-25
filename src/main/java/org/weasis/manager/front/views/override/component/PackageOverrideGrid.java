@@ -80,7 +80,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return the renderer created
 	 */
 	private ComponentRenderer<OverrideConfigGridItemDetail, OverrideConfigEntity> createOverrideConfigDetails() {
-		overrideConfigGridItemDetail = new OverrideConfigGridItemDetail();
+		overrideConfigGridItemDetail = new OverrideConfigGridItemDetail(
+				overrideDataProvider.getOverrideLogic().getOverrideView());
 		return new ComponentRenderer<>(() -> overrideConfigGridItemDetail,
 				OverrideConfigGridItemDetail::buildDetailsToDisplay);
 	}

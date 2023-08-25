@@ -12,14 +12,15 @@ package org.weasis.manager.front.views.override;
 import com.vaadin.flow.data.provider.Query;
 import com.vaadin.flow.data.provider.QuerySortOrder;
 import com.vaadin.flow.data.provider.QuerySortOrderBuilder;
-import java.io.Serial;
-import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 import org.vaadin.artur.spring.dataprovider.FilterablePageableDataProvider;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
+
+import java.io.Serial;
+import java.util.List;
 
 @Component
 public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, OverrideConfigFilter> {
@@ -56,6 +57,10 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	protected int sizeInBackEnd(Query<T, OverrideConfigFilter> query) {
 		OverrideConfigFilter filter = query.getFilter().orElse(new OverrideConfigFilter());
 		return overrideLogic.countOverrideConfigs(filter);
+	}
+
+	public OverrideLogic getOverrideLogic() {
+		return overrideLogic;
 	}
 
 }

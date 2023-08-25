@@ -1,5 +1,7 @@
 package org.weasis.manager.back.model.version;
 
+import org.weasis.manager.back.util.VersionUtil;
+
 import java.util.Objects;
 
 /**
@@ -71,6 +73,16 @@ public class MinimalReleaseVersion {
 	@Override
 	public int hashCode() {
 		return Objects.hash(releaseVersion, minimalVersion, i18nVersion);
+	}
+
+	public void cleaningQualifierForReleaseAndMinimalVersion() {
+		// Release version
+		String releaseVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(releaseVersion);
+		releaseVersion = releaseVersionWithoutQualifier != null ? releaseVersionWithoutQualifier : releaseVersion;
+
+		// Minimal version
+		String minimalVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(minimalVersion);
+		minimalVersion = minimalVersionWithoutQualifier != null ? minimalVersionWithoutQualifier : minimalVersion;
 	}
 
 }
