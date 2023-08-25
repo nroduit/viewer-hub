@@ -3,8 +3,6 @@ package org.weasis.manager.back.service.impl;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.dataformat.javaprop.JavaPropsMapper;
-import com.fasterxml.jackson.dataformat.javaprop.JavaPropsSchema;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.jetbrains.annotations.NotNull;
@@ -19,10 +17,12 @@ import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.LaunchConfigType;
 import org.weasis.manager.back.enums.TargetType;
+import org.weasis.manager.back.enums.WeasisProperties;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
 import org.weasis.manager.back.service.*;
+import org.weasis.manager.back.util.JacksonUtil;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.StringUtil;
 import org.weasis.manager.front.views.override.component.RefreshPackageGridEvent;
@@ -50,6 +50,10 @@ import static org.weasis.manager.back.constant.PropertiesFileName.*;
 @Service
 @Slf4j
 public class PackageServiceImpl implements PackageService {
+
+	public static final String VERIFY_WEASIS_NATIVE_VERSION_REGEX = "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$";
+
+	public static final String STARTING_VERSION_TO_USE_JSON_PARSING = "4.2.0";
 
 	@Value("${weasis.package.version.default.number}")
 	private String defaultPackageVersionNumber;
@@ -356,32 +360,140 @@ public class PackageServiceImpl implements PackageService {
 
 	@Override
 	public String checkWeasisNativeVersionToUpload(InputStream fileData) {
+		String versionToReturn = null;
+
+		// Check if we should use json or properties files parsing for the import
+		// depending on the presence of the base.json in the zip file
+		boolean useJsonParsing = shouldUseJsonParsing(fileData);
+
+		// Reset the input stream in order to start again the browsing of the zip file
+		// to import
+		resetInputStream(fileData);
+
+		// Retrieve and check the version to import
+		versionToReturn = useJsonParsing ? checkWeasisNativeVersionToUploadJsonFile(fileData)
+				: checkWeasisNativeVersionToUploadPropertiesFile(fileData);
+
+		// Reset the input stream in order to start again the browsing of the zip file
+		// to import
+		resetInputStream(fileData);
+
+		return versionToReturn;
+	}
+
+	@Nullable
+	private String checkWeasisNativeVersionToUploadJsonFile(InputStream fileData) {
+		try (ZipInputStream zis = new ZipInputStream(fileData)) {
+			ZipEntry ze;
+			while ((ze = zis.getNextEntry()) != null) {
+				if (!ze.isDirectory()
+						&& Objects.equals(ze.getName(), PropertiesFileName.BIN_DIST_WEASIS_CONF_BASE_JSON_FILE_PATH)) {
+					// Retrieve the file base.json in the zip
+					OverrideConfigEntity overrideConfigEntity = JacksonUtil.deserializeJsonOverrideConfigEntity(zis);
+
+					// Retrieve version of weasis (property weasis.version) and check if
+					// the format is correct
+					return retrieveAndCheckWeasisNativeVersion(overrideConfigEntity);
+				}
+			}
+		}
+		catch (IOException e) {
+			throw new TechnicalException(
+					"Issue when checking version of the weasis-native zip file to import (using json file):%s"
+						.formatted(e.getMessage()));
+		}
+		return null;
+	}
+
+	@Nullable
+	private static String checkWeasisNativeVersionToUploadPropertiesFile(InputStream fileData) {
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
 			ZipEntry ze;
 			while ((ze = zis.getNextEntry()) != null) {
 				if (!ze.isDirectory() && Objects.equals(ze.getName(),
 						PropertiesFileName.BIN_DIST_WEASIS_CONF_CONFIG_PROPERTIES_FILE_PATH)) {
 					// Retrieve the file config.properties in the zip
-					JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
-					OverrideConfigEntity overrideConfigEntity = new JavaPropsMapper()
-						.readerFor(OverrideConfigEntity.class)
-						.with(schema)
-						.readValue(zis);
+					OverrideConfigEntity overrideConfigEntity = JacksonUtil
+						.deserializePropertiesOverrideConfigEntity(zis);
+
 					// Retrieve version of weasis (property weasis.version) and check if
 					// the format is correct
-					return overrideConfigEntity.getWeasisVersion() != null
-							&& !overrideConfigEntity.getWeasisVersion().isBlank()
-							&& overrideConfigEntity.getWeasisVersion()
-								.matches("^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$")
-										? overrideConfigEntity.getWeasisVersion() : null;
+					return retrieveAndCheckWeasisNativeVersion(overrideConfigEntity);
 				}
 			}
 		}
 		catch (IOException e) {
 			throw new TechnicalException(
-					"Issue when checking version of the weasis-native zip file to import:%s".formatted(e.getMessage()));
+					"Issue when checking version of the weasis-native zip file to import (using properties file):%s"
+						.formatted(e.getMessage()));
 		}
 		return null;
+	}
+
+	@Nullable
+	private static String retrieveAndCheckWeasisNativeVersion(OverrideConfigEntity overrideConfigEntity) {
+		WeasisPropertyEntity weasisPropertyEntity = overrideConfigEntity.getWeasisPropertyEntities()
+			.stream()
+			.filter(p -> Objects.equals(p.getCode(), "weasis.version"))
+			.findFirst()
+			.orElse(null);
+		if (weasisPropertyEntity != null) {
+			return weasisPropertyEntity.getValue() != null && !weasisPropertyEntity.getValue().isBlank()
+					&& weasisPropertyEntity.getValue().matches(VERIFY_WEASIS_NATIVE_VERSION_REGEX)
+							? weasisPropertyEntity.getValue() : null;
+		}
+		return null;
+	}
+
+	/**
+	 * Check if we should use json or properties files parsing for the import depending on
+	 * the presence of the base.json in the zip file
+	 * @param fileData InputStream to evaluate
+	 * @return true if base.json is present in the zip stream
+	 */
+	private boolean shouldUseJsonParsing(InputStream fileData) {
+		try (ZipInputStream zis = new ZipInputStream(fileData)) {
+			ZipEntry ze;
+			while ((ze = zis.getNextEntry()) != null) {
+				if (!ze.isDirectory()
+						&& Objects.equals(ze.getName(), PropertiesFileName.BIN_DIST_WEASIS_CONF_BASE_JSON_FILE_PATH)) {
+					return true;
+				}
+			}
+		}
+		catch (IOException e) {
+			throw new TechnicalException("Issue when checking if json files should be used to import properties:%s"
+				.formatted(e.getMessage()));
+		}
+		return false;
+	}
+
+	/**
+	 * Check if we should use json parsing depending on the version number. Starting
+	 * version 4.2.0 of Weasis, configuration files are in json instead of properties.
+	 * @param packageVersionEntity Package version entity to evaluate
+	 * @return true if json parsing should be used
+	 */
+	private boolean shouldUseJsonParsing(PackageVersionEntity packageVersionEntity) {
+		if (packageVersionEntity != null && packageVersionEntity.getVersionNumber() != null) {
+			ComparableVersion startingVersionToUseJson = new ComparableVersion(STARTING_VERSION_TO_USE_JSON_PARSING);
+			ComparableVersion versionToEvaluate = new ComparableVersion(packageVersionEntity.getVersionNumber());
+			return versionToEvaluate.compareTo(startingVersionToUseJson) >= 0;
+		}
+		return false;
+	}
+
+	/**
+	 * Reset the input stream in order to start again the browsing of the stream
+	 * @param inputStream To reset
+	 */
+	private static void resetInputStream(InputStream inputStream) {
+		try {
+			inputStream.reset();
+		}
+		catch (IOException e) {
+			throw new TechnicalException("Issue during reset of the inputStream:%s".formatted(e.getMessage()));
+		}
 	}
 
 	/**
@@ -697,6 +809,11 @@ public class PackageServiceImpl implements PackageService {
 		availableWeasisManagerPackageVersions.forEach(availableVersion -> {
 			Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
 			PackageVersionEntity packageVersionEntity = retrievePackageVersionEntity(availableVersion);
+
+			// Flag to know if we should use json parsing or properties parsing of
+			// configuration files
+			boolean useJsonParsing = shouldUseJsonParsing(packageVersionEntity);
+
 			// Needed to be effectively final
 			final OverrideConfigEntity[] defaultOverrideConfig = { null };
 			// Config folder key for this version
@@ -708,7 +825,11 @@ public class PackageServiceImpl implements PackageService {
 
 			// Default properties file key for this version
 			String defaultConfigPropertiesFileKey = StringUtil.pathWithS3Separator(
-					Paths.get(configFolderKey, PropertiesFileName.CONFIG_PROPERTIES_FILENAME).toString());
+					Paths
+						.get(configFolderKey,
+								useJsonParsing ? PropertiesFileName.BASE_JSON_FILENAME
+										: PropertiesFileName.CONFIG_PROPERTIES_FILENAME)
+						.toString());
 
 			// Check config folder exist and default config exists
 			if (s3Service.doesS3KeyExists(configFolderKey)
@@ -716,13 +837,14 @@ public class PackageServiceImpl implements PackageService {
 				// Find the default config file for the version to evaluate, extract
 				// properties and build overrideConfigEntity to persist
 				determineDefaultConfigurationFromS3ToPersist(defaultConfigPropertiesFileKey, packageVersionEntity,
-						defaultLaunchConfig, defaultTarget, defaultOverrideConfig, overrideConfigEntities);
+						defaultLaunchConfig, defaultTarget, defaultOverrideConfig, overrideConfigEntities,
+						useJsonParsing);
 
 				// Browse content of folder in order to find other configs (with default
 				// found above)
 				s3Service.retrieveS3KeysFromPrefix(configFolderKey)
 					.forEach(key -> determineNotDefaultConfigurationFromS3ToPersist(key, packageVersionEntity,
-							defaultTarget, defaultOverrideConfig, overrideConfigEntities));
+							defaultTarget, defaultOverrideConfig, overrideConfigEntities, useJsonParsing));
 			}
 			// Save configuration built in db
 			overrideConfigService.saveAll(overrideConfigEntities);
@@ -730,18 +852,22 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Manage the default configuration properties file (config.properties) Extract the
-	 * properties and transform them in OverrideConfigEntity
+	 * Manage the default configuration properties file (config.properties if version <
+	 * 4.2.0 or base.json if version >= 4.2.0). Extract the properties and transform them
+	 * in OverrideConfigEntity
 	 * @param key Path/key of the default configuration properties file
 	 * @param packageVersionEntity PackageVersionEntity to evaluate
 	 * @param defaultLaunchConfig LaunchConfigEntity to evaluate
 	 * @param defaultTarget Default target
 	 * @param defaultOverrideConfig OverrideConfigEntity which corresponds to the default
 	 * @param overrideConfigEntities List of OverrideConfigEntity to persist
+	 * @param useJsonParsing Flag to know if json parsing of properties file should be
+	 * used
 	 */
 	private void determineDefaultConfigurationFromS3ToPersist(String key, PackageVersionEntity packageVersionEntity,
 			LaunchConfigEntity defaultLaunchConfig, TargetEntity defaultTarget,
-			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities) {
+			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities,
+			boolean useJsonParsing) {
 		try {
 			if (!overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
 					defaultLaunchConfig, defaultTarget)) {
@@ -749,7 +875,7 @@ public class PackageServiceImpl implements PackageService {
 				// Keep the default config in order to fill the other config (3d,
 				// dicomizer, etc..) with default values
 				defaultOverrideConfig[0] = extractS3PropertiesAndBuildConfigToPersist(key, defaultLaunchConfig,
-						packageVersionEntity, defaultTarget, null);
+						packageVersionEntity, defaultTarget, null, useJsonParsing);
 				overrideConfigEntities.add(defaultOverrideConfig[0]);
 			}
 		}
@@ -761,33 +887,30 @@ public class PackageServiceImpl implements PackageService {
 
 	/**
 	 * Manage others configuration properties files (ex: ext-dicomizer.properties,
-	 * ext-3d.properties) Extract the properties and transform them in
-	 * OverrideConfigEntity
+	 * ext-3d.properties for version < 4.2.0 or ext-dicomizer.json for version >= 4.2.0).
+	 * Extract the properties and transform them in OverrideConfigEntity
 	 * @param key Path/key of the file to evaluate in order to know the launch_config
 	 * associated
 	 * @param packageVersionEntity PackageVersionEntity to evaluate
 	 * @param defaultTarget Default target
 	 * @param defaultOverrideConfig OverrideConfigEntity which corresponds to the default
 	 * @param overrideConfigEntities List of OverrideConfigEntity to persist
+	 * @param useJsonParsing Flag to know if json parsing of properties file should be
+	 * used
 	 */
 	private void determineNotDefaultConfigurationFromS3ToPersist(String key, PackageVersionEntity packageVersionEntity,
 			TargetEntity defaultTarget, OverrideConfigEntity[] defaultOverrideConfig,
-			Set<OverrideConfigEntity> overrideConfigEntities) {
+			Set<OverrideConfigEntity> overrideConfigEntities, boolean useJsonParsing) {
 		String fileName = Paths.get(key).getFileName().toString();
 		try {
-			if (fileName.contains(PropertiesFileName.EXT_PATTERN_NAME)
-					&& fileName.contains(PropertiesFileName.EXTENSION_PROPERTIES_FILE)
-					&& !Objects.equals(fileName, EXT_CONFIG_PROPERTIES_FILENAME)) {
-				String launchConfigName = fileName.substring(PropertiesFileName.EXT_PATTERN_NAME.length(),
-						fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
-				LaunchConfigEntity launchConfigFound = launchConfigRepository.findByNameIgnoreCase(launchConfigName);
-				if (launchConfigFound != null
-						&& !overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
-								launchConfigFound, defaultTarget)) {
-					// Read the properties file and fill the entity to save
-					overrideConfigEntities.add(extractS3PropertiesAndBuildConfigToPersist(key, launchConfigFound,
-							packageVersionEntity, defaultTarget, defaultOverrideConfig[0]));
-				}
+			// Retrieve the launch config based on the file name
+			LaunchConfigEntity launchConfigFound = retrieveLaunchConfigAssociatedToFileName(useJsonParsing, fileName);
+
+			if (launchConfigFound != null && !overrideConfigService
+				.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigFound, defaultTarget)) {
+				// Read the properties file and fill the entity to save
+				overrideConfigEntities.add(extractS3PropertiesAndBuildConfigToPersist(key, launchConfigFound,
+						packageVersionEntity, defaultTarget, defaultOverrideConfig[0], useJsonParsing));
 			}
 		}
 		catch (Exception e) {
@@ -797,46 +920,98 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
+	 * Retrieve the launch config by parsing the name of the file.
+	 * @param useJsonParsing If config files are in json
+	 * @param fileName File name to evaluate
+	 * @return Launch config found
+	 */
+	@Nullable
+	private LaunchConfigEntity retrieveLaunchConfigAssociatedToFileName(boolean useJsonParsing, String fileName) {
+		LaunchConfigEntity launchConfigFound = null;
+		String launchConfigName = null;
+
+		// Retrieve the launch config name based on the file name
+		// Case Json files
+		if (useJsonParsing && fileName.contains(PropertiesFileName.EXTENSION_JSON_FILE)) {
+			launchConfigName = fileName.substring(0, fileName.indexOf(PropertiesFileName.EXTENSION_JSON_FILE));
+		}
+		// Case properties file
+		else if (!useJsonParsing && fileName.contains(PropertiesFileName.EXT_PATTERN_NAME)
+				&& fileName.contains(PropertiesFileName.EXTENSION_PROPERTIES_FILE)
+				&& !Objects.equals(fileName, EXT_CONFIG_PROPERTIES_FILENAME)) {
+			launchConfigName = fileName.substring(PropertiesFileName.EXT_PATTERN_NAME.length(),
+					fileName.indexOf(PropertiesFileName.EXTENSION_PROPERTIES_FILE));
+		}
+
+		// Retrieve the launch config associated to the parsing of the file name
+		if (launchConfigName != null) {
+			launchConfigFound = launchConfigRepository.findByNameIgnoreCase(launchConfigName);
+		}
+		return launchConfigFound;
+	}
+
+	/**
 	 * Extract properties from file path and build OverrideConfigEntity to persist
 	 * @param key S3 key to retrieve
 	 * @param launchConfig LaunchConfigEntity to evaluate
 	 * @param packageVersion PackageVersionEntity to evaluate
 	 * @param target TargetEntity to evaluate
 	 * @param defaultOverrideConfig OverrideConfigEntity which corresponds to the default
+	 * @param useJsonParsing Flag to know if json parsing of properties file should be
+	 * used
 	 * @return OverrideConfigEntity to persist
 	 */
 	private OverrideConfigEntity extractS3PropertiesAndBuildConfigToPersist(String key, LaunchConfigEntity launchConfig,
-			PackageVersionEntity packageVersion, TargetEntity target, OverrideConfigEntity defaultOverrideConfig) {
+			PackageVersionEntity packageVersion, TargetEntity target, OverrideConfigEntity defaultOverrideConfig,
+			boolean useJsonParsing) {
 		OverrideConfigEntity overrideConfigEntity;
 
 		// Read properties from file
 		try (InputStream inputStream = s3Service.retrieveS3Object(key)) {
-			JavaPropsSchema schema = JavaPropsSchema.emptySchema().withoutPathSeparator();
-			overrideConfigEntity = new JavaPropsMapper().readerFor(OverrideConfigEntity.class)
-				.with(schema)
-				.readValue(inputStream);
+			overrideConfigEntity = useJsonParsing ? JacksonUtil.deserializeJsonOverrideConfigEntity(inputStream)
+					: JacksonUtil.deserializePropertiesOverrideConfigEntity(inputStream);
+
+			// For version with properties config files, still use the enum to fill
+			// missing attributes.
+			// To remove when not supporting anymore properties config files
+			if (!useJsonParsing) {
+				fillMissingPropertiesViaEnum(overrideConfigEntity);
+			}
 		}
 		catch (IOException e) {
-			throw new TechnicalException(
-					"Issue when reading s3 default config properties:%s".formatted(e.getMessage()));
+			throw new TechnicalException("Issue when reading s3 config properties:%s".formatted(e.getMessage()));
 		}
 
-		if (overrideConfigEntity != null) {
-			// For null values, copy values from default override config
-			overrideConfigEntity.replaceNullPropertiesByDefault(defaultOverrideConfig);
+		// For null values, copy values from default override config
+		overrideConfigEntity.replaceNullOrNotExistingPropertiesByDefault(defaultOverrideConfig);
 
-			// Create key for new entity to save
-			OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
-			overrideConfigEntityPK.setPackageVersionId(packageVersion.getId());
-			overrideConfigEntityPK.setLaunchConfigId(launchConfig.getId());
-			overrideConfigEntityPK.setTargetId(target.getId());
-			overrideConfigEntity.setOverrideConfigEntityPK(overrideConfigEntityPK);
-			overrideConfigEntity.setPackageVersion(packageVersion);
-			overrideConfigEntity.setLaunchConfig(launchConfig);
-			overrideConfigEntity.setTarget(target);
+		// Create key for new entity to save OverrideConfig
+		overrideConfigEntity.setOverrideConfigEntityPK(OverrideConfigEntityPK.builder()
+			.packageVersionId(packageVersion.getId())
+			.launchConfigId(launchConfig.getId())
+			.targetId(target.getId())
+			.build());
+		overrideConfigEntity.setPackageVersion(packageVersion);
+		overrideConfigEntity.setLaunchConfig(launchConfig);
+		overrideConfigEntity.setTarget(target);
 
-		}
 		return overrideConfigEntity;
+	}
+
+	/**
+	 * For older version of Weasis (< 4.2.0), fill missing information via enum
+	 * @param overrideConfigEntity Entity to evaluate
+	 */
+	private void fillMissingPropertiesViaEnum(OverrideConfigEntity overrideConfigEntity) {
+		// Category
+		overrideConfigEntity.getWeasisPropertyEntities()
+			.stream()
+			.filter(weasisPropertyEntity -> Objects.nonNull(weasisPropertyEntity)
+					&& Objects.nonNull(weasisPropertyEntity.getCode()))
+			.forEach(weasisPropertyEntity -> weasisPropertyEntity
+				.setCategory(WeasisProperties.fromCode(weasisPropertyEntity.getCode()) != null
+						? WeasisProperties.fromCode(weasisPropertyEntity.getCode()).getWeasisPropertyCategory()
+						: null));
 	}
 
 	/**
@@ -848,8 +1023,16 @@ public class PackageServiceImpl implements PackageService {
 		try (InputStream responseInputStream = s3Service.retrieveS3Object(key)) {
 			ObjectMapper objectMapper = new ObjectMapper()
 				.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
-			return objectMapper.readValue(responseInputStream, new TypeReference<>() {
-			});
+
+			// Retrieve the minimal release versions
+			List<MinimalReleaseVersion> minimalReleaseVersions = objectMapper.readValue(responseInputStream,
+					new TypeReference<>() {
+					});
+
+			// Clean versions without qualifier for release and minimal versions
+			minimalReleaseVersions.forEach(MinimalReleaseVersion::cleaningQualifierForReleaseAndMinimalVersion);
+
+			return minimalReleaseVersions;
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when trying to retrieve minimal release versions from file %s: %s"

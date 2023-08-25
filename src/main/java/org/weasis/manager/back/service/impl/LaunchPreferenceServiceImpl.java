@@ -441,7 +441,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 		// Throw an exception if packageVersion not found
 		if (packageVersionEntityToReturn == null) {
-			throw new WeasisException(JsonUtil.serialize(new WeasisMessage("Package version",
+			throw new WeasisException(JacksonUtil.serializeIntoJson(new WeasisMessage("Package version",
 					"Version not installed on server", WeasisLevelMessageType.WARN)));
 		}
 

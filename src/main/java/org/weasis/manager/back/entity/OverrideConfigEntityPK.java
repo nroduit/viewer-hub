@@ -3,6 +3,9 @@ package org.weasis.manager.back.entity;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embeddable;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.NoArgsConstructor;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -12,6 +15,9 @@ import java.util.Objects;
  * Embeddable key for the table override_config.
  */
 @Embeddable
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class OverrideConfigEntityPK implements Serializable {
 
 	@Serial

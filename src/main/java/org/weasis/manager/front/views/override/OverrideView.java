@@ -6,6 +6,7 @@ import com.vaadin.flow.component.grid.contextmenu.GridMenuItem;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
+import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
@@ -13,6 +14,7 @@ import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.enums.WeasisPropertyCategory;
 import org.weasis.manager.back.model.Message;
 import org.weasis.manager.back.model.MessageFormat;
 import org.weasis.manager.back.model.MessageLevel;
@@ -22,6 +24,8 @@ import org.weasis.manager.front.views.AbstractView;
 import org.weasis.manager.front.views.override.component.*;
 
 import java.io.Serial;
+import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import static org.weasis.manager.back.constant.PropertiesFileName.I18N_PATTERN_NAME;
@@ -83,7 +87,7 @@ public class OverrideView extends AbstractView {
 	 */
 	private void addEventListeners() {
 		// TexFields in the grid
-		textFieldsPackageOverrideGridEventsListener();
+		// textFieldsPackageOverrideGridEventsListener();
 		// Upload package version
 		uploadPackageVersionListener();
 	}
@@ -111,21 +115,26 @@ public class OverrideView extends AbstractView {
 	 * Textfields displayed in the different tabs of the grid items details: when focus *
 	 * is not anymore on the texfield, update the value of the textfield in database
 	 */
-	private void textFieldsPackageOverrideGridEventsListener() {
-		packageOverrideGrid.getOverrideConfigGridItemDetail()
-			.getAllTextFieldsFromGridItemsDetails()
-			.forEach(textField -> textField.addBlurListener(e -> {
+	public void textFieldsPackageOverrideGridEventsListener() {
+		// Retrieve the map containing all textFields
+		Map<WeasisPropertyCategory, List<TextField>> allTextFieldsByCategory = packageOverrideGrid
+			.getOverrideConfigGridItemDetail()
+			.getAllTextFieldsByCategory();
+
+		allTextFieldsByCategory.keySet()
+			.forEach(k -> allTextFieldsByCategory.get(k).forEach(textField -> textField.addBlurListener(e -> {
 				OverrideConfigGridItemDetail overrideConfigGridItemDetail = null;
 
-			// @formatter:off
-				if(textField.getParent().isPresent()
-						&& textField.getParent().get().getParent().isPresent()
-						&& textField.getParent().get().getParent().get().getParent().isPresent()){
+				if (textField.getParent().isPresent() && textField.getParent().get().getParent().isPresent()
+						&& textField.getParent().get().getParent().get().getParent().isPresent()) {
 					// Retrieve the item detail corresponding to the textField
-					overrideConfigGridItemDetail = (OverrideConfigGridItemDetail) textField.getParent().get()
-							.getParent().get().getParent().get();
+					overrideConfigGridItemDetail = (OverrideConfigGridItemDetail) textField.getParent()
+						.get()
+						.getParent()
+						.get()
+						.getParent()
+						.get();
 				}
-				// @formatter:on
 
 				if (overrideConfigGridItemDetail != null && overrideConfigGridItemDetail.getBinder() != null
 						&& overrideConfigGridItemDetail.getBinder().getBean() != null) {
@@ -135,7 +144,7 @@ public class OverrideView extends AbstractView {
 
 				// Set back the textfield in read only
 				textField.setReadOnly(true);
-			}));
+			})));
 	}
 
 	/**
