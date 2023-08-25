@@ -85,9 +85,9 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 				.toList();
 
 			List<WeasisPropertyEntity> propertiesToAdd = defaultOverrideConfig.getWeasisPropertyEntities()
-					.stream()
-					.filter(p -> missingCodes.contains(p.getCode()))
-					.toList();
+				.stream()
+				.filter(p -> missingCodes.contains(p.getCode()))
+				.toList();
 
 			ArrayList<WeasisPropertyEntity> modifiableList = new ArrayList<>(weasisPropertyEntities);
 			modifiableList.addAll(propertiesToAdd.stream().map(WeasisPropertyEntity::copy).toList());
