@@ -49,6 +49,7 @@
             <dependency>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-starter-parent</artifactId>
+                <version>${springboot.version}</version>
             </dependency>
             <dependency>
                 <groupId>io.awspring.cloud</groupId>
@@ -282,6 +283,7 @@
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <version>${h2.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <!-- ================== -->
@@ -305,6 +307,7 @@
             <groupId>io.awspring.cloud</groupId>
             <artifactId>spring-cloud-aws-test</artifactId>
             <version>3.0.1</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
