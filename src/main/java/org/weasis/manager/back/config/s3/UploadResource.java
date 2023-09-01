@@ -60,8 +60,6 @@ public class UploadResource {
 		try (inputStream) {
 			// Push object in S3
 			return s3AsyncClient.putObject(PutObjectRequest.builder().bucket(s3config.getBucket()).key(key).build(),
-					// AsyncRequestBody.fromBytes(inputStream.readAllBytes()));
-					// AsyncRequestBody.fromByteBuffer(ByteBuffer.wrap(inputStream.readAllBytes())));
 					AsyncRequestBody.fromInputStream(inputStream, (long) inputStream.available(),
 							Executors.newSingleThreadExecutor()));
 		}

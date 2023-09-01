@@ -168,22 +168,19 @@ public class PackageServiceImpl implements PackageService {
 	 * @param baos OutputStream to process containing the files to upload
 	 */
 	private void uploadVersionInS3(Path outDir, ByteArrayOutputStream baos) {
-
 		try (InputStream inputStream = new ByteArrayInputStream(baos.toByteArray())) {
 
 			// Upload files in S3
-			List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(
-					/* new ByteArrayInputStream(baos.toByteArray()) */inputStream, outDir);
+			List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(inputStream,
+					outDir);
 
 			// When all uploads have been done
 			CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
 				.whenComplete((result, throwable) -> {
 					if (throwable == null) {
 						// Check if mapping-minimal-version.json should be overridden: if
-						// yes
-						// replace it with the new version at the root level of the
-						// package to
-						// import
+						// yes replace it with the new version at the root level of the
+						// package to import
 						compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
 							// If no issue when processing comparison
 							if (comparaisonThrowable == null) {
@@ -202,9 +199,8 @@ public class PackageServiceImpl implements PackageService {
 				});
 		}
 		catch (IOException e) {
-			throw new RuntimeException(e);
+			throw new TechnicalException("Issue when uploading files in S3:%s".formatted(e.getMessage()));
 		}
-
 	}
 
 	/**
