@@ -282,6 +282,7 @@
             <groupId>com.h2database</groupId>
             <artifactId>h2</artifactId>
             <version>${h2.version}</version>
+            <scope>test</scope>
         </dependency>
 
         <!-- ================== -->
@@ -305,6 +306,7 @@
             <groupId>io.awspring.cloud</groupId>
             <artifactId>spring-cloud-aws-test</artifactId>
             <version>3.0.1</version>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
@@ -395,8 +397,8 @@
                         </executions>
                         <configuration>
                             <pnpmEnable>true</pnpmEnable>
-                            <!--              <nodeVersion>${node.version}</nodeVersion>-->
-                            <!--              <forceProductionBuild>true</forceProductionBuild>-->
+<!--                            <nodeVersion>${node.version}</nodeVersion>-->
+<!--                            <forceProductionBuild>true</forceProductionBuild>-->
                             <!--              <ciBuild>true</ciBuild>-->
                         </configuration>
                     </plugin>
