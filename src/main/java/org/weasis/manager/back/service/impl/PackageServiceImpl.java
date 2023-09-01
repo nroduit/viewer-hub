@@ -169,11 +169,11 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private void uploadVersionInS3(Path outDir, ByteArrayOutputStream baos) {
 
-		try(InputStream inputStream = new ByteArrayInputStream(baos.toByteArray())) {
+		try (InputStream inputStream = new ByteArrayInputStream(baos.toByteArray())) {
 
 			// Upload files in S3
 			List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(
-					/*new ByteArrayInputStream(baos.toByteArray())*/inputStream, outDir);
+					/* new ByteArrayInputStream(baos.toByteArray()) */inputStream, outDir);
 
 			// When all uploads have been done
 			CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
@@ -200,11 +200,12 @@ public class PackageServiceImpl implements PackageService {
 									.formatted(throwable.getMessage()));
 					}
 				});
-		} catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+		}
+		catch (IOException e) {
+			throw new RuntimeException(e);
+		}
 
-    }
+	}
 
 	/**
 	 * Retrieve in S3 available weasis manager package version
