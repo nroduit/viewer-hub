@@ -168,34 +168,43 @@ public class PackageServiceImpl implements PackageService {
 	 * @param baos OutputStream to process containing the files to upload
 	 */
 	private void uploadVersionInS3(Path outDir, ByteArrayOutputStream baos) {
-		// Upload files in S3
-		List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(
-				new ByteArrayInputStream(baos.toByteArray()), outDir);
 
-		// When all uploads have been done
-		CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
-			.whenComplete((result, throwable) -> {
-				if (throwable == null) {
-					// Check if mapping-minimal-version.json should be overridden: if yes
-					// replace it with the new version at the root level of the package to
-					// import
-					compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
-						// If no issue when processing comparison
-						if (comparaisonThrowable == null) {
-							// Update db and cache based on new files added in package
-							refreshAvailablePackageVersion();
-							// Send event to the front in order to refresh the grid
-							applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
-						}
-					});
-				}
-				else {
-					throw new TechnicalException(
-							"Issue when uploading files in S3, at least one future didn't end well:%s"
-								.formatted(throwable.getMessage()));
-				}
-			});
-	}
+		try(InputStream inputStream = new ByteArrayInputStream(baos.toByteArray())) {
+
+			// Upload files in S3
+			List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(
+					/*new ByteArrayInputStream(baos.toByteArray())*/inputStream, outDir);
+
+			// When all uploads have been done
+			CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
+				.whenComplete((result, throwable) -> {
+					if (throwable == null) {
+						// Check if mapping-minimal-version.json should be overridden: if
+						// yes
+						// replace it with the new version at the root level of the
+						// package to
+						// import
+						compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
+							// If no issue when processing comparison
+							if (comparaisonThrowable == null) {
+								// Update db and cache based on new files added in package
+								refreshAvailablePackageVersion();
+								// Send event to the front in order to refresh the grid
+								applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
+							}
+						});
+					}
+					else {
+						throw new TechnicalException(
+								"Issue when uploading files in S3, at least one future didn't end well:%s"
+									.formatted(throwable.getMessage()));
+					}
+				});
+		} catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+    }
 
 	/**
 	 * Retrieve in S3 available weasis manager package version

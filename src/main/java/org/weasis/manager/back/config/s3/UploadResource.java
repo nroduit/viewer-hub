@@ -15,6 +15,7 @@ import software.amazon.awssdk.transfer.s3.model.CompletedCopy;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.Executors;
 
 /**
  * Class used to upload in S3
@@ -59,7 +60,10 @@ public class UploadResource {
 		try (inputStream) {
 			// Push object in S3
 			return s3AsyncClient.putObject(PutObjectRequest.builder().bucket(s3config.getBucket()).key(key).build(),
-					AsyncRequestBody.fromBytes(inputStream.readAllBytes()));
+					// AsyncRequestBody.fromBytes(inputStream.readAllBytes()));
+					// AsyncRequestBody.fromByteBuffer(ByteBuffer.wrap(inputStream.readAllBytes())));
+					AsyncRequestBody.fromInputStream(inputStream, (long) inputStream.available(),
+							Executors.newSingleThreadExecutor()));
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when uploading object in S3:%s".formatted(e.getMessage()));
