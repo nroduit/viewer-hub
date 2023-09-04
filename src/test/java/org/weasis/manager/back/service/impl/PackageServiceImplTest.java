@@ -9,6 +9,7 @@ import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.weasis.manager.back.config.properties.EnvironmentOverrideProperties;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
@@ -47,13 +48,15 @@ class PackageServiceImplTest {
 	private final ApplicationEventPublisher applicationEventPublisherMock = Mockito
 		.mock(ApplicationEventPublisher.class);
 
+	private final EnvironmentOverrideProperties environmentOverridePropertiesMock = Mockito.mock(EnvironmentOverrideProperties.class);
+
 	private PackageServiceImpl packageService;
 
 	@BeforeEach
 	public void setUp() {
 		packageService = new PackageServiceImpl(cacheServiceMock, packageVersionRepositoryMock,
 				overrideConfigServiceMock, launchConfigRepositoryMock, targetServiceMock, s3ServiceMock,
-				applicationEventPublisherMock);
+				applicationEventPublisherMock, environmentOverridePropertiesMock);
 	}
 
 	@Test
