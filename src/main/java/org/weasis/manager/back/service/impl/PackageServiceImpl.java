@@ -881,8 +881,8 @@ public class PackageServiceImpl implements PackageService {
 							.findFirst()
 							.ifPresent(weasisPropertyEntityToModify -> {
 								String envOverrideValue = environmentOverrideProperties.getOverride()
-										.get(p.getLaunchConfig().getName())
-										.get(epc);
+									.get(p.getLaunchConfig().getName())
+									.get(epc);
 								// Environment override: value + default value
 								weasisPropertyEntityToModify.setValue(envOverrideValue);
 								weasisPropertyEntityToModify.setDefaultValue(envOverrideValue);

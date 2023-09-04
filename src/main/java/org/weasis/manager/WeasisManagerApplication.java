@@ -16,7 +16,8 @@ import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurati
 @EnableVaadin(value = "org.weasis.manager")
 @EnableAsync
 @EnableConfigurationProperties({ ConnectorConfigurationProperties.class,
-		WeasisPackageDefaultConfigurationProperties.class, SearchCriteriaConfigurationProperties.class , EnvironmentOverrideProperties.class})
+		WeasisPackageDefaultConfigurationProperties.class, SearchCriteriaConfigurationProperties.class,
+		EnvironmentOverrideProperties.class })
 @EnableCaching
 @EnableScheduling
 public class WeasisManagerApplication {

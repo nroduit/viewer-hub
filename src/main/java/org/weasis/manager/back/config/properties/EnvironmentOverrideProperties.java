@@ -14,7 +14,7 @@ import java.util.Map;
 @Getter
 public class EnvironmentOverrideProperties {
 
-    @Valid
-    private final Map<String, Map<String, String>> override;
+	@Valid
+	private final Map<String, Map<String, String>> override;
 
 }

@@ -48,7 +48,8 @@ class PackageServiceImplTest {
 	private final ApplicationEventPublisher applicationEventPublisherMock = Mockito
 		.mock(ApplicationEventPublisher.class);
 
-	private final EnvironmentOverrideProperties environmentOverridePropertiesMock = Mockito.mock(EnvironmentOverrideProperties.class);
+	private final EnvironmentOverrideProperties environmentOverridePropertiesMock = Mockito
+		.mock(EnvironmentOverrideProperties.class);
 
 	private PackageServiceImpl packageService;
 
