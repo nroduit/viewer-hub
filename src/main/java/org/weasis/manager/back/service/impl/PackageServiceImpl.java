@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
+import org.weasis.manager.back.config.properties.EnvironmentOverrideProperties;
 import org.weasis.manager.back.constant.PropertiesFileName;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.entity.*;
@@ -91,6 +92,8 @@ public class PackageServiceImpl implements PackageService {
 
 	private final ApplicationEventPublisher applicationEventPublisher;
 
+	private final EnvironmentOverrideProperties environmentOverrideProperties;
+
 	/**
 	 * Autowired constructor
 	 */
@@ -98,7 +101,8 @@ public class PackageServiceImpl implements PackageService {
 	public PackageServiceImpl(final CacheService cacheService, final PackageVersionRepository packageVersionRepository,
 			final OverrideConfigService overrideConfigService, final LaunchConfigRepository launchConfigRepository,
 			final TargetService targetService, final S3Service s3Service,
-			final ApplicationEventPublisher applicationEventPublisher) {
+			final ApplicationEventPublisher applicationEventPublisher,
+			final EnvironmentOverrideProperties environmentOverrideProperties) {
 		this.cacheService = cacheService;
 		this.packageVersionRepository = packageVersionRepository;
 		this.overrideConfigService = overrideConfigService;
@@ -106,6 +110,7 @@ public class PackageServiceImpl implements PackageService {
 		this.targetService = targetService;
 		this.s3Service = s3Service;
 		this.applicationEventPublisher = applicationEventPublisher;
+		this.environmentOverrideProperties = environmentOverrideProperties;
 	}
 
 	@Override
@@ -852,8 +857,39 @@ public class PackageServiceImpl implements PackageService {
 					.forEach(key -> determineNotDefaultConfigurationFromS3ToPersist(key, packageVersionEntity,
 							defaultTarget, defaultOverrideConfig, overrideConfigEntities, useJsonParsing));
 			}
+
+			// Modify the properties to take into account the environment properties
+			adaptPropertiesByEnvironment(overrideConfigEntities);
+
 			// Save configuration built in db
 			overrideConfigService.saveAll(overrideConfigEntities);
+		});
+	}
+
+	/**
+	 * Modify the properties to take into account the environment properties
+	 * @param overrideConfigEntities Properties to evaluate
+	 */
+	private void adaptPropertiesByEnvironment(Set<OverrideConfigEntity> overrideConfigEntities) {
+		overrideConfigEntities.forEach(p -> {
+			if (environmentOverrideProperties.getOverride().containsKey(p.getLaunchConfig().getName())) {
+				environmentOverrideProperties.getOverride().get(p.getLaunchConfig().getName()).keySet().forEach(epc -> {
+					if (p.getWeasisPropertyEntities().stream().anyMatch(wpe -> Objects.equals(wpe.getCode(), epc))) {
+						p.getWeasisPropertyEntities()
+							.stream()
+							.filter(wpe -> Objects.equals(wpe.getCode(), epc))
+							.findFirst()
+							.ifPresent(weasisPropertyEntityToModify -> {
+								String envOverrideValue = environmentOverrideProperties.getOverride()
+									.get(p.getLaunchConfig().getName())
+									.get(epc);
+								// Environment override: value + default value
+								weasisPropertyEntityToModify.setValue(envOverrideValue);
+								weasisPropertyEntityToModify.setDefaultValue(envOverrideValue);
+							});
+					}
+				});
+			}
 		});
 	}
 
