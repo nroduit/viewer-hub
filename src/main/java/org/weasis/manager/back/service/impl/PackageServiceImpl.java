@@ -264,6 +264,7 @@ public class PackageServiceImpl implements PackageService {
 //		}
 //	}
 
+	// TODO to clean and refactor: only for tests
 	private List<CompletableFuture<PutObjectResponse>> uploadVersionInS3(Path outDir, InputStream inputStream) {
 			// Upload files in S3
 			return extractPackageFilesToUploadInS3(inputStream,
