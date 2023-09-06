@@ -241,10 +241,15 @@ public class OverrideView extends AbstractView {
 		// Create and open dialog
 		AddGroupConfigDialog addGroupConfigDialog = new AddGroupConfigDialog();
 		addGroupConfigDialog.getPackageVersionComboBox().setItems(overrideLogic.retrievePackageVersions());
-		addGroupConfigDialog.getLaunchConfigComboBox().setItems(overrideLogic.retrieveLaunchConfigs());
 		addGroupConfigDialog.getGroupComboBox().setItems(overrideLogic.retrieveGroups());
 
+		// Open the popup
 		addGroupConfigDialog.open();
+
+		// Listener on package version: retrieve only the launch configs which correspond to the package version selected
+		addGroupConfigDialog.getPackageVersionComboBox()
+			.addValueChangeListener(event -> addGroupConfigDialog.getLaunchConfigComboBox()
+				.setItems(overrideLogic.retrieveLaunchConfigsByPackageVersion(event.getValue())));
 
 		// Listener on create button
 		addGroupConfigDialog.getCreateButton().addClickListener(buttonClickEvent -> {

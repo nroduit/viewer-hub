@@ -60,6 +60,10 @@ public class OverrideLogic {
 		return overrideConfigService.retrieveDistinctLaunchConfigEntities();
 	}
 
+	public Set<LaunchConfigEntity> retrieveLaunchConfigsByPackageVersion(PackageVersionEntity packageVersionEntity) {
+		return overrideConfigService.retrieveDistinctLaunchConfigEntitiesByPackageVersion(packageVersionEntity);
+	}
+
 	public Set<TargetEntity> retrieveGroups() {
 		return overrideConfigService.retrieveDistinctGroupEntities();
 	}
