@@ -246,7 +246,8 @@ public class OverrideView extends AbstractView {
 		// Open the popup
 		addGroupConfigDialog.open();
 
-		// Listener on package version: retrieve only the launch configs which correspond to the package version selected
+		// Listener on package version: retrieve only the launch configs which correspond
+		// to the package version selected
 		addGroupConfigDialog.getPackageVersionComboBox()
 			.addValueChangeListener(event -> addGroupConfigDialog.getLaunchConfigComboBox()
 				.setItems(overrideLogic.retrieveLaunchConfigsByPackageVersion(event.getValue())));

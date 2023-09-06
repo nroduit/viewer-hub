@@ -101,8 +101,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	public Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntitiesByPackageVersion(
 			PackageVersionEntity packageVersionEntity) {
 		if (packageVersionEntity != null) {
-			return overrideConfigRepository.findByPackageVersionId(packageVersionEntity
-				.getId())
+			return overrideConfigRepository.findByPackageVersionId(packageVersionEntity.getId())
 				.stream()
 				.map(OverrideConfigEntity::getLaunchConfig)
 				.collect(Collectors.toSet());
