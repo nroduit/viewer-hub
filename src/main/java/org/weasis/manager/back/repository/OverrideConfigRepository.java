@@ -8,6 +8,8 @@ import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntityPK;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 
+import java.util.List;
+
 /**
  * Repository for the entity OverrideConfig.
  */
@@ -45,6 +47,13 @@ public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEn
 	 */
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetName(Long packageVersionId,
 			Long launchConfigId, String targetName);
+
+	/**
+	 * Find by Package Version Id
+	 * @param packageVersionId Package version Id
+	 * @return OverrideConfigEntities found
+	 */
+	List<OverrideConfigEntity> findByPackageVersionId(Long packageVersionId);
 
 	/**
 	 * Delete all OverrideConfig entities by package version

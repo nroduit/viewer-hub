@@ -73,6 +73,14 @@ public interface OverrideConfigService {
 	Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntities();
 
 	/**
+	 * Retrieve distinct LaunchConfigEntity for a package version
+	 * @param packageVersionEntity Package version to evaluate
+	 * @return Set of LaunchConfigEntity found
+	 */
+	Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntitiesByPackageVersion(
+			PackageVersionEntity packageVersionEntity);
+
+	/**
 	 * Retrieve distinct Group entities
 	 * @return Set of TargetEntity found
 	 */

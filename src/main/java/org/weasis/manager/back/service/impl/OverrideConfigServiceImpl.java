@@ -14,6 +14,7 @@ import org.weasis.manager.back.repository.specification.OverrideConfigSpecificat
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
 
+import java.util.Collections;
 import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -45,6 +46,10 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		overrideConfigEntityPK.setLaunchConfigId(overrideConfig.getLaunchConfig().getId());
 		overrideConfigEntityPK.setTargetId(overrideConfig.getTarget().getId());
 		overrideConfig.setOverrideConfigEntityPK(overrideConfigEntityPK);
+
+		// Fill the link between the property and the overrideConfig parent before saving
+		overrideConfig.getWeasisPropertyEntities().forEach(p -> p.setOverrideConfigEntity(overrideConfig));
+
 		return overrideConfigRepository.save(overrideConfig);
 	}
 
@@ -90,6 +95,18 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 			.stream()
 			.map(OverrideConfigEntity::getLaunchConfig)
 			.collect(Collectors.toSet());
+	}
+
+	@Override
+	public Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntitiesByPackageVersion(
+			PackageVersionEntity packageVersionEntity) {
+		if (packageVersionEntity != null) {
+			return overrideConfigRepository.findByPackageVersionId(packageVersionEntity.getId())
+				.stream()
+				.map(OverrideConfigEntity::getLaunchConfig)
+				.collect(Collectors.toSet());
+		}
+		return Collections.emptySet();
 	}
 
 	@Override
