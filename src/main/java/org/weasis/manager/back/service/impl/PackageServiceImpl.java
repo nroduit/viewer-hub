@@ -166,14 +166,55 @@ public class PackageServiceImpl implements PackageService {
 					// Upload version package in S3, update db and check if the
 					// mapping-minimal-version.json file should be updated with a more
 					// recent version
-					uploadVersionInS3(outDir, fileData);
+				List<CompletableFuture<PutObjectResponse>> completableFutures = uploadVersionInS3(outDir, fileData);
 
-					// Reset the stream
-					fileData.reset();
+				// TODO to clean and refactor: only for tests
+				CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
+						.whenComplete((result, throwable) -> {
+							if (throwable == null) {
+								// Reset the stream
+								try {
+									fileData.reset();
+								} catch (IOException e) {
+									throw new RuntimeException(e);
+								}
 
-					// Zip resources folder and set the zipped file at the root level of
-					// the package folder
-					zipResourcesFolderToRootPackageFolder(fileData, outDir);
+								// Zip resources folder and set the zipped file at the root level of
+								// the package folder
+								completableFutures.add(zipResourcesFolderToRootPackageFolder(fileData, outDir));
+							}
+							else {
+								throw new TechnicalException(
+										"Issue when uploading files in S3, at least one future didn't end well:%s"
+												.formatted(throwable.getMessage()));
+							}
+						});
+
+				// TODO to clean and refactor: only for tests
+
+				// When all uploads have been done
+				CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
+						.whenComplete((result, throwable) -> {
+							if (throwable == null) {
+								// Check if mapping-minimal-version.json should be overridden: if
+								// yes replace it with the new version at the root level of the
+								// package to import
+								compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
+									// If no issue when processing comparison
+									if (comparaisonThrowable == null) {
+										// Update db and cache based on new files added in package
+										refreshAvailablePackageVersion();
+										// Send event to the front in order to refresh the grid
+										applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
+									}
+								});
+							}
+							else {
+								throw new TechnicalException(
+										"Issue when uploading files in S3, at least one future didn't end well:%s"
+												.formatted(throwable.getMessage()));
+							}
+						});
 			}
 		}
 		catch (IOException e) {
@@ -223,34 +264,12 @@ public class PackageServiceImpl implements PackageService {
 //		}
 //	}
 
-	private void uploadVersionInS3(Path outDir, InputStream inputStream) {
+	private List<CompletableFuture<PutObjectResponse>> uploadVersionInS3(Path outDir, InputStream inputStream) {
 			// Upload files in S3
-			List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(inputStream,
+			return extractPackageFilesToUploadInS3(inputStream,
 					outDir);
 
-			// When all uploads have been done
-			CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
-					.whenComplete((result, throwable) -> {
-						if (throwable == null) {
-							// Check if mapping-minimal-version.json should be overridden: if
-							// yes replace it with the new version at the root level of the
-							// package to import
-							compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
-								// If no issue when processing comparison
-								if (comparaisonThrowable == null) {
-									// Update db and cache based on new files added in package
-									refreshAvailablePackageVersion();
-									// Send event to the front in order to refresh the grid
-									applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
-								}
-							});
-						}
-						else {
-							throw new TechnicalException(
-									"Issue when uploading files in S3, at least one future didn't end well:%s"
-											.formatted(throwable.getMessage()));
-						}
-					});
+
 
 	}
 
@@ -326,7 +345,7 @@ public class PackageServiceImpl implements PackageService {
 	 * Zip resources folder from input zip file and set the zipped file at the root of the
 	 * package to import
 	 */
-	private void zipResourcesFolderToRootPackageFolder(InputStream zipFileInputStream, Path outDir) {
+	private CompletableFuture<PutObjectResponse> zipResourcesFolderToRootPackageFolder(InputStream zipFileInputStream, Path outDir) {
 		// Path key where the zip generated will be uploaded in S3
 		Path zipFileOutPath = outDir.resolve(RESOURCES_ZIP_FILE_NAME);
 		// Object to upload in S3
@@ -346,8 +365,9 @@ public class PackageServiceImpl implements PackageService {
 		}
 		// Upload the zip created in S3
 		if (zipFile.length != 0) {
-			s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
+			return s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
 		}
+		return CompletableFuture.completedFuture(null);
 	}
 
 	/**
