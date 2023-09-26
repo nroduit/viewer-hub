@@ -5,8 +5,8 @@ select setval('hibernate_sequence', nextval('pk_hug_weasis_pref'));
 -- groups
 ALTER TABLE groups RENAME CONSTRAINT "group_id_fk" TO "groups_group_id_fkey";
 ALTER TABLE groups RENAME CONSTRAINT "member_id_fk" TO "groups_member_id_fkey";
-ALTER INDEX groups_id_idx RENAME TO groups_group_id_index;
-ALTER INDEX groups_member_idx RENAME TO groups_member_id_index;
+CREATE INDEX groups_group_id_index ON groups USING btree(group_id);
+CREATE INDEX groups_member_id_index ON groups USING btree(member_id);
 
 -- launch
 ALTER TABLE launch RENAME COLUMN launch_prefered_id TO launch_preferred_id;
@@ -49,7 +49,7 @@ ALTER TABLE preference ALTER COLUMN content TYPE VARCHAR;
 ALTER TABLE preference RENAME COLUMN wea_pref_d_creation_date TO creation_date;
 ALTER TABLE preference RENAME COLUMN wea_pref_d_update_date TO update_date;
 ALTER INDEX hug_weasis_pref_pkey RENAME TO preference_pkey;
-DROP INDEX pref_users;
+DROP INDEX idx_pref_user;
 INSERT INTO target (name, id, type) SELECT DISTINCT(UPPER(wea_pref_c_user)), NEXTVAL('hibernate_sequence') , 'USER'  FROM preference WHERE target_id IS NULL AND length(wea_pref_c_user) <= 4 ON CONFLICT DO NOTHING;
 INSERT INTO target (name, id, type) SELECT DISTINCT(UPPER(wea_pref_c_user)), NEXTVAL('hibernate_sequence') , 'HOST'  FROM preference WHERE target_id IS NULL AND length(wea_pref_c_user) > 4 ON CONFLICT DO NOTHING;
 UPDATE preference pref SET target_id=(SELECT tar.id FROM target tar where tar.name=UPPER(pref.wea_pref_c_user)) where 1=1;
