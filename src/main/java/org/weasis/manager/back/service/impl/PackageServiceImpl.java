@@ -146,7 +146,7 @@ public class PackageServiceImpl implements PackageService {
 				// Determine the output directory key where the zip file will be uploaded
 				Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath).resolve(versionToUpload);
 
-				// Upload version package in S3,zip resource folder,  check if the
+				// Upload version package in S3,zip resource folder, check if the
 				// mapping-minimal-version.json file should be updated with a more
 				// recent version and refresh cache and db
 
@@ -549,8 +549,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @param outDir Output directory
 	 * @return List of CompletableFuture generated
 	 */
-	private List<CompletableFuture<PutObjectResponse>> uploadVersionInS3(InputStream fileData,
-																		 Path outDir) {
+	private List<CompletableFuture<PutObjectResponse>> uploadVersionInS3(InputStream fileData, Path outDir) {
 		List<CompletableFuture<PutObjectResponse>> futures = new ArrayList<>();
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
 			ZipEntry ze;
