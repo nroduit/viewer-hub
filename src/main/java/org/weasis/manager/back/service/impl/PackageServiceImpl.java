@@ -146,19 +146,18 @@ public class PackageServiceImpl implements PackageService {
 				// Determine the output directory key where the zip file will be uploaded
 				Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath).resolve(versionToUpload);
 
-				// Create an outputStream in order to duplicate InputStream for
-				// asynchronous processes: upload of the version and zip resources are
-				// done in parallel
-				try (ByteArrayOutputStream baos = copyInputStreamToOutputStream(fileData)) {
-					// Upload version package in S3, update db and check if the
-					// mapping-minimal-version.json file should be updated with a more
-					// recent version
-					uploadVersionInS3(outDir, baos);
+				// Upload version package in S3,zip resource folder, check if the
+				// mapping-minimal-version.json file should be updated with a more
+				// recent version and refresh cache and db
 
-					// Zip resources folder and set the zipped file at the root level of
-					// the package folder
-					zipResourcesFolderToRootPackageFolder(new ByteArrayInputStream(baos.toByteArray()), outDir);
-				}
+				// Upload version package in S3
+				List<CompletableFuture<PutObjectResponse>> completableFutures = uploadVersionInS3(fileData, outDir);
+
+				// Manage zip of the resources folder when all future are terminated
+				handleZipResourceFolder(fileData, completableFutures, outDir);
+
+				// When all uploads have been done
+				handleReplacementOfMappingMinimalVersionAndRefresh(completableFutures, outDir);
 			}
 		}
 		catch (IOException e) {
@@ -167,45 +166,63 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Upload version package in S3, update db and check if the
-	 * mapping-minimal-version.json file should be updated with a more recent version
-	 * @param outDir Output path key in S3
-	 * @param baos OutputStream to process containing the files to upload
+	 * When all uploads have been done: - Handle replacement of file
+	 * mapping-minimal-version.json - Refresh cache and db
+	 * @param completableFutures future to wait for
+	 * @param outDir Output path
 	 */
-	private void uploadVersionInS3(Path outDir, ByteArrayOutputStream baos) {
-		try (InputStream inputStream = new ByteArrayInputStream(baos.toByteArray())) {
+	private void handleReplacementOfMappingMinimalVersionAndRefresh(
+			List<CompletableFuture<PutObjectResponse>> completableFutures, Path outDir) {
+		CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
+			.whenComplete((result, throwable) -> {
+				if (throwable == null) {
+					// Check if mapping-minimal-version.json should be overridden:
+					// if yes replace it with the new version at the root level of
+					// the package to import
+					compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
+						// If no issue when processing comparison
+						if (comparaisonThrowable == null) {
+							// Update db and cache based on new files added in
+							// package
+							refreshAvailablePackageVersion();
+							// Send event to the front in order to refresh the
+							// grid
+							applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
+						}
+					});
+				}
+				else {
+					throw new TechnicalException(
+							"Issue when uploading files in S3, at least one future didn't end well:%s"
+								.formatted(throwable.getMessage()));
+				}
+			});
+	}
 
-			// Upload files in S3
-			List<CompletableFuture<PutObjectResponse>> completableFutures = extractPackageFilesToUploadInS3(inputStream,
-					outDir);
+	/**
+	 * Manage zip of the resources folder when all future are terminated
+	 * @param fileData InputStream
+	 * @param completableFutures Futures to wait for
+	 * @param outDir Output path
+	 */
+	private void handleZipResourceFolder(InputStream fileData,
+			List<CompletableFuture<PutObjectResponse>> completableFutures, Path outDir) {
+		CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
+			.whenComplete((result, throwable) -> {
+				if (throwable == null) {
+					// Reset the stream
+					resetInputStream(fileData);
 
-			// When all uploads have been done
-			CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
-				.whenComplete((result, throwable) -> {
-					if (throwable == null) {
-						// Check if mapping-minimal-version.json should be overridden: if
-						// yes replace it with the new version at the root level of the
-						// package to import
-						compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
-							// If no issue when processing comparison
-							if (comparaisonThrowable == null) {
-								// Update db and cache based on new files added in package
-								refreshAvailablePackageVersion();
-								// Send event to the front in order to refresh the grid
-								applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
-							}
-						});
-					}
-					else {
-						throw new TechnicalException(
-								"Issue when uploading files in S3, at least one future didn't end well:%s"
-									.formatted(throwable.getMessage()));
-					}
-				});
-		}
-		catch (IOException e) {
-			throw new TechnicalException("Issue when uploading files in S3:%s".formatted(e.getMessage()));
-		}
+					// Zip resources folder and set the zipped file at the root
+					// level of the package folder
+					completableFutures.add(zipResourcesFolderToRootPackageFolder(fileData, outDir));
+				}
+				else {
+					throw new TechnicalException(
+							"Issue when uploading files in S3, at least one future didn't end well:%s"
+								.formatted(throwable.getMessage()));
+				}
+			});
 	}
 
 	/**
@@ -280,7 +297,8 @@ public class PackageServiceImpl implements PackageService {
 	 * Zip resources folder from input zip file and set the zipped file at the root of the
 	 * package to import
 	 */
-	private void zipResourcesFolderToRootPackageFolder(ByteArrayInputStream zipFileInputStream, Path outDir) {
+	private CompletableFuture<PutObjectResponse> zipResourcesFolderToRootPackageFolder(InputStream zipFileInputStream,
+			Path outDir) {
 		// Path key where the zip generated will be uploaded in S3
 		Path zipFileOutPath = outDir.resolve(RESOURCES_ZIP_FILE_NAME);
 		// Object to upload in S3
@@ -300,8 +318,9 @@ public class PackageServiceImpl implements PackageService {
 		}
 		// Upload the zip created in S3
 		if (zipFile.length != 0) {
-			s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
+			return s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
 		}
+		return CompletableFuture.completedFuture(null);
 	}
 
 	/**
@@ -311,7 +330,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @param zos Zip output stream
 	 * @throws IOException issue when processing zip file
 	 */
-	private static void processInputZipFileAndWriteInResourcesZipOutputStream(ByteArrayInputStream zipFileInputStream,
+	private static void processInputZipFileAndWriteInResourcesZipOutputStream(InputStream zipFileInputStream,
 			Path outDir, ZipOutputStream zos) throws IOException {
 		try (ZipInputStream zis = new ZipInputStream(zipFileInputStream)) {
 			ZipEntry ze;
@@ -530,8 +549,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @param outDir Output directory
 	 * @return List of CompletableFuture generated
 	 */
-	private List<CompletableFuture<PutObjectResponse>> extractPackageFilesToUploadInS3(InputStream fileData,
-			Path outDir) {
+	private List<CompletableFuture<PutObjectResponse>> uploadVersionInS3(InputStream fileData, Path outDir) {
 		List<CompletableFuture<PutObjectResponse>> futures = new ArrayList<>();
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
 			ZipEntry ze;
