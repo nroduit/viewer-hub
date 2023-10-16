@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -30,6 +31,7 @@ import java.util.stream.Collectors;
 @Tag(name = "Override config", description = "API Endpoints for managing override of Weasis configuration")
 @Slf4j
 @Validated
+@RefreshScope
 public class OverrideConfigController {
 
 	@Value("${weasis.config.filename:config.properties}")

@@ -9,6 +9,7 @@ import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
@@ -50,6 +51,7 @@ import static org.weasis.manager.back.constant.PropertiesFileName.*;
 
 @Service
 @Slf4j
+@RefreshScope
 public class PackageServiceImpl implements PackageService {
 
 	public static final String VERIFY_WEASIS_NATIVE_VERSION_REGEX = "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$";
@@ -61,12 +63,6 @@ public class PackageServiceImpl implements PackageService {
 
 	@Value("${weasis.package.version.default.qualifier}")
 	private String defaultPackageVersionQualifier;
-
-	@Value("${weasis-manager.resources-packages.path}")
-	private String weasisManagerResourcesPackagesPath;
-
-	@Value("${weasis-manager.resources-packages.weasis.path}")
-	private String weasisManagerResourcesPackagesWeasisPath;
 
 	@Value("${weasis-manager.resources-packages.weasis.package.path}")
 	private String weasisManagerResourcesPackagesWeasisPackagePath;
