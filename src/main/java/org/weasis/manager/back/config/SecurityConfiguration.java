@@ -63,7 +63,8 @@ public class SecurityConfiguration {
 			.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher(EndPoint.ALL_REMAINING_PATH),
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 			.authorizeHttpRequests(authorize -> authorize
-					// TODO: currently no security on these endpoints: find a way for Weasis (kiosque)
+				// TODO: currently no security on these endpoints: find a way for Weasis
+				// (kiosque)
 				.requestMatchers("/actuator/**", EndPoint.DISPLAY_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.GROUP_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.LAUNCH_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH,
