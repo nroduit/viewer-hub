@@ -16,6 +16,7 @@ import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouteAlias;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.model.WeasisModule;
 import org.weasis.manager.back.model.WeasisProfile;
@@ -27,6 +28,7 @@ import java.util.List;
 
 @Route(value = ApplicationPreferencesView.ROUTE, layout = MainLayout.class)
 @RouteAlias(value = "", layout = MainLayout.class)
+@Secured({ "ROLE_admin" })
 public class ApplicationPreferencesView extends AbstractView implements AfterNavigationObserver {
 
 	public static final String ROUTE = "apppref";

@@ -28,6 +28,7 @@ import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.Route;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.*;
@@ -40,6 +41,7 @@ import java.util.List;
 import static java.text.MessageFormat.format;
 
 @Route(value = LaunchPreferencesView.ROUTE, layout = MainLayout.class)
+@Secured({ "ROLE_admin" })
 public class LaunchPreferencesView extends AbstractView implements AfterNavigationObserver {
 
 	private static final long serialVersionUID = 1L;
