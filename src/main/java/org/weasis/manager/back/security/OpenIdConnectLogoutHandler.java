@@ -19,8 +19,6 @@ import org.springframework.security.web.authentication.logout.SecurityContextLog
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.util.UriComponentsBuilder;
 
-
-
 /**
  * Handle IDP logout
  */

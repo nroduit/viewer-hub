@@ -58,7 +58,8 @@ public class SecurityConfiguration {
 			KeycloakJwtGrantedAuthoritiesConverter keycloakJwtGrantedAuthoritiesConverter) throws Exception {
 
 		http
-			// Disables cross-site request forgery (CSRF) protection for main route and login
+			// Disables cross-site request forgery (CSRF) protection for main route and
+			// login
 			.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher(EndPoint.ALL_REMAINING_PATH),
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 			.authorizeHttpRequests(authorize -> authorize
@@ -87,7 +88,6 @@ public class SecurityConfiguration {
 		return http.build();
 	}
 
-
 	/**
 	 * Extract roles from access token and set authorities in the authenticated user
 	 * @return OAuth2UserService
@@ -107,7 +107,7 @@ public class SecurityConfiguration {
 			// TODO: to delete when mapping is done
 			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = new HashSet<>();
 			grantedAuthoritiesFromAccessToken.add(new SimpleGrantedAuthority(
-					/*"ROLE_admin"*/"ROLE_user"/* SecurityRole.ADMIN_ROLE.getRole() */));
+					/* "ROLE_admin" */"ROLE_user"/* SecurityRole.ADMIN_ROLE.getRole() */));
 
 			// Update the user with roles found
 			return new DefaultOidcUser(grantedAuthoritiesFromAccessToken, oidcUser.getIdToken(),
