@@ -39,7 +39,6 @@ import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.Token;
 import org.weasis.manager.back.security.OpenIdConnectLogoutHandler;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -62,7 +61,7 @@ public class SecurityConfiguration {
 			// Disables cross-site request forgery (CSRF) protection for main route and login
 			.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher(EndPoint.ALL_REMAINING_PATH),
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
-			.authorizeHttpRequests((authorize) -> authorize
+			.authorizeHttpRequests(authorize -> authorize
 				.requestMatchers("/actuator/**", EndPoint.DISPLAY_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.GROUP_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.LAUNCH_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH,
@@ -99,13 +98,11 @@ public class SecurityConfiguration {
 			// Get the user from the request
 			OidcUser oidcUser = oidcUserService.loadUser(userRequest);
 
-			// TODO to modify when mapping is done with ad weasis-manager
-			// // Decode access token
-			// Jwt jwt = decodeAccessToken(userRequest.getAccessToken());
-			//
-			// // Retrieve roles from access token
-			// Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken =
-			// retrieveRolesFromAccessToken(jwt);
+			// Decode access token
+			Jwt jwt = decodeAccessToken(userRequest.getAccessToken());
+
+			// Retrieve roles from access token
+			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = retrieveRolesFromAccessToken(jwt);
 
 			// TODO: to delete when mapping is done
 			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = new HashSet<>();
