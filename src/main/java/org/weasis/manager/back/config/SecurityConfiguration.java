@@ -58,8 +58,7 @@ public class SecurityConfiguration {
 			KeycloakJwtGrantedAuthoritiesConverter keycloakJwtGrantedAuthoritiesConverter) throws Exception {
 
 		http
-			// Disables cross-site request forgery (CSRF) protection for main route and
-			// login
+			// Disables cross-site request forgery (CSRF) protection for main route and login
 			.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher(EndPoint.ALL_REMAINING_PATH),
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 			.authorizeHttpRequests(authorize -> authorize
