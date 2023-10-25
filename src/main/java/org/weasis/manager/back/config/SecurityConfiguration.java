@@ -64,8 +64,10 @@ public class SecurityConfiguration {
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 			.authorizeHttpRequests(authorize -> authorize
 				// TODO: currently no security on these endpoints: find a way for Weasis
-				// (kiosque)
-				.requestMatchers("/actuator/**", EndPoint.DISPLAY_PATH + EndPoint.ALL_REMAINING_PATH,
+				// (kiosque) + wait for secured client requests
+				.requestMatchers("/actuator/**",
+						// Controllers
+						EndPoint.DISPLAY_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.GROUP_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.LAUNCH_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH,
@@ -74,7 +76,9 @@ public class SecurityConfiguration {
 						EndPoint.OVERRIDE_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH,
 						EndPoint.STATISTIC_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.TARGET_PATH + EndPoint.ALL_REMAINING_PATH)
+						EndPoint.TARGET_PATH + EndPoint.ALL_REMAINING_PATH,
+						// Resources for weasis
+						EndPoint.WEASIS_PATH + EndPoint.ALL_REMAINING_PATH)
 				.permitAll()
 				.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class))
 				.denyAll()
