@@ -110,12 +110,6 @@ public class SecurityConfiguration {
 			// Retrieve roles from access token
 			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = retrieveRolesFromAccessToken(jwt);
 
-			// TODO: to delete when mapping is done: only for tests
-			// Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = new
-			// HashSet<>();
-			// grantedAuthoritiesFromAccessToken.add(new SimpleGrantedAuthority(
-			// "ROLE_admin" /* "ROLE_user" *//* SecurityRole.ADMIN_ROLE.getRole() */));
-
 			// Update the user with roles found
 			return new DefaultOidcUser(grantedAuthoritiesFromAccessToken, oidcUser.getIdToken(),
 					oidcUser.getUserInfo());
