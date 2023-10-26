@@ -13,6 +13,7 @@ import com.vaadin.flow.router.Route;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.enums.WeasisPropertyCategory;
 import org.weasis.manager.back.model.Message;
@@ -35,6 +36,7 @@ import static org.weasis.manager.back.constant.PropertiesFileName.PACKAGE_PATTER
  * View managing override of package configuration
  */
 @Route(value = OverrideView.ROUTE, layout = MainLayout.class)
+@Secured({ "ROLE_admin" })
 public class OverrideView extends AbstractView {
 
 	@Serial

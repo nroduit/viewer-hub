@@ -18,6 +18,7 @@ import com.vaadin.flow.function.ValueProvider;
 import com.vaadin.flow.router.Route;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
@@ -34,6 +35,7 @@ import java.util.*;
  * View managing associations
  */
 @Route(value = AssociationView.ROUTE, layout = MainLayout.class)
+@Secured({ "ROLE_admin" })
 public class AssociationView extends AbstractView {
 
 	private static final long serialVersionUID = 5648280472926050104L;

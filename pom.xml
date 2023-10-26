@@ -8,8 +8,8 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
-<!--        <version>3.1.2-2022.0.2-1.0-SNAPSHOT</version>-->
         <version>3.0.8-2022.0.2-1.0-SNAPSHOT</version>
+        <!--        <version>3.1.4-2022.0.4-1.0-SNAPSHOT</version>-->
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -397,8 +397,8 @@
                         </executions>
                         <configuration>
                             <pnpmEnable>true</pnpmEnable>
-<!--                            <nodeVersion>${node.version}</nodeVersion>-->
-<!--                            <forceProductionBuild>true</forceProductionBuild>-->
+                            <!--                            <nodeVersion>${node.version}</nodeVersion>-->
+                            <!--                            <forceProductionBuild>true</forceProductionBuild>-->
                             <!--              <ciBuild>true</ciBuild>-->
                         </configuration>
                     </plugin>

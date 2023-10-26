@@ -18,6 +18,7 @@ import com.vaadin.flow.component.tabs.Tabs;
 import com.vaadin.flow.router.RouterLink;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.util.SecurityUtil;
 
 @NpmPackage(value = "@polymer/iron-icons", version = "3.0.1")
 @JsModule("@polymer/iron-icons/iron-icons.js")
@@ -64,6 +65,13 @@ public class Menu extends FlexLayout {
 		VerticalLayout themeLayout = new VerticalLayout(toggleButtonTheme, swaggerIcon);
 		themeLayout.getElement().getStyle().set("align-items", "center");
 		add(themeLayout);
+
+		// logout menu item
+		Button logoutButton = new Button("Logout", VaadinIcon.SIGN_OUT.create());
+		logoutButton.addClickListener(event -> SecurityUtil.signOut());
+
+		logoutButton.addThemeVariants(ButtonVariant.LUMO_ERROR);
+		add(logoutButton);
 
 		setFlexDirection(FlexDirection.COLUMN);
 	}

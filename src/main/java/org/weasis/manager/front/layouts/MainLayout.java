@@ -10,6 +10,8 @@ import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.FlexLayout;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.router.RouterLayout;
+import org.springframework.security.access.annotation.Secured;
+import org.weasis.manager.back.util.SecurityUtil;
 import org.weasis.manager.front.components.Menu;
 import org.weasis.manager.front.help.HelpView;
 import org.weasis.manager.front.views.association.AssociationView;
@@ -26,6 +28,7 @@ import org.weasis.manager.front.views.preferences.launch.LaunchPreferencesView;
 @Route(value = "mainLayout")
 @SuppressWarnings("serial")
 @Uses(Icon.class)
+@Secured({ "ROLE_admin" })
 public class MainLayout extends FlexLayout implements RouterLayout {
 
 	private final Menu menu;
@@ -55,10 +58,9 @@ public class MainLayout extends FlexLayout implements RouterLayout {
 	 * @param icon Icon to apply to the menu
 	 */
 	private void addSecuredMenu(Class<? extends Component> securedClass, String viewName, Icon icon) {
-		// Security currently deactivated
-		// if (SecurityUtil.isAccessGranted(securedClass)) {
-		menu.addView(securedClass, viewName, icon);
-		// }
+		if (SecurityUtil.isAccessGranted(securedClass)) {
+			menu.addView(securedClass, viewName, icon);
+		}
 	}
 
 }
