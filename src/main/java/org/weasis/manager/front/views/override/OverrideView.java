@@ -98,9 +98,9 @@ public class OverrideView extends AbstractView {
 		PackageVersionFileUpload packageVersionFileUpload = packageVersionUpload.getPackageVersionFileUpload();
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
-            if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
-                overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
-            }
+			if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
+				overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
+			}
 		});
 	}
 
