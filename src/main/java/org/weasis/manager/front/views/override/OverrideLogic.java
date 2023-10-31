@@ -48,16 +48,18 @@ public class OverrideLogic {
 		this.overrideView = null;
 	}
 
+	@Async
+	@EventListener
+	public void onRefreshPackageGridEvent(RefreshPackageGridEvent refreshPackageGridEvent) {
+		overrideView.clearUploadedFileAndRefresh();
+	}
+
 	public void setOverrideView(OverrideView overrideView) {
 		this.overrideView = overrideView;
 	}
 
 	public Set<PackageVersionEntity> retrievePackageVersions() {
 		return overrideConfigService.retrieveDistinctPackageVersionEntities();
-	}
-
-	public Set<LaunchConfigEntity> retrieveLaunchConfigs() {
-		return overrideConfigService.retrieveDistinctLaunchConfigEntities();
 	}
 
 	public Set<LaunchConfigEntity> retrieveLaunchConfigsByPackageVersion(PackageVersionEntity packageVersionEntity) {
@@ -136,21 +138,6 @@ public class OverrideLogic {
 	 */
 	public void handlePackageVersionToUpload(InputStream fileData, String versionToUpload) {
 		packageService.handlePackageVersionToUpload(fileData, versionToUpload);
-	}
-
-	/**
-	 * Manage the upload of the i18n version to add
-	 * @param fileData InputStream corresponding to the zip file to extract
-	 * @param fileName File name
-	 */
-	public void handleUploadI18n(InputStream fileData, String fileName) {
-		packageService.handleI18nVersionToUpload(fileData, fileName);
-	}
-
-	@Async
-	@EventListener
-	public void onRefreshPackageGridEvent(RefreshPackageGridEvent refreshPackageGridEvent) {
-		overrideView.clearUploadedFileAndRefresh();
 	}
 
 	/**

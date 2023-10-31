@@ -67,9 +67,6 @@ public class PackageServiceImpl implements PackageService {
 	@Value("${weasis-manager.resources-packages.weasis.package.path}")
 	private String weasisManagerResourcesPackagesWeasisPackagePath;
 
-	@Value("${weasis-manager.resources-packages.weasis.i18n.path}")
-	private String weasisManagerResourcesPackagesWeasisI18nPath;
-
 	@Value("${weasis-manager.resources-packages.weasis.mapping-minimal-version.path}")
 	private String weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath;
 
@@ -243,7 +240,7 @@ public class PackageServiceImpl implements PackageService {
 	 * Check if mapping-minimal-version.json should be overridden: if yes replace it with
 	 * the new version at the root level of the package to import
 	 * @param outDir Output directory
-	 * @return
+	 * @return CompletableFuture
 	 */
 	private CompletableFuture<CompletedCopy> compareReplaceMappingMinimalVersion(Path outDir) {
 		// File to import
@@ -370,24 +367,7 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@Override
-	public void handleI18nVersionToUpload(InputStream fileData, String fileName) {
-		try (fileData) {
-			// Create output directory where the zip file will be uploaded
-			Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisI18nPath)
-				.resolve(fileName.substring(I18N_PATTERN_NAME.length(), fileName.indexOf(ZIP_EXTENSION)));
-
-			// Upload files in S3
-			extractI18nFilesToUploadInS3(fileData, outDir);
-		}
-		catch (IOException e) {
-			throw new TechnicalException("Issue when uploading i18n:%s".formatted(e.getMessage()));
-		}
-	}
-
-	@Override
 	public String checkWeasisNativeVersionToUpload(InputStream fileData) {
-		String versionToReturn = null;
-
 		// Check if we should use json or properties files parsing for the import
 		// depending on the presence of the base.json in the zip file
 		boolean useJsonParsing = shouldUseJsonParsing(fileData);
@@ -397,7 +377,7 @@ public class PackageServiceImpl implements PackageService {
 		resetInputStream(fileData);
 
 		// Retrieve and check the version to import
-		versionToReturn = useJsonParsing ? checkWeasisNativeVersionToUploadJsonFile(fileData)
+		String versionToReturn = useJsonParsing ? checkWeasisNativeVersionToUploadJsonFile(fileData)
 				: checkWeasisNativeVersionToUploadPropertiesFile(fileData);
 
 		// Reset the input stream in order to start again the browsing of the zip file
@@ -572,31 +552,10 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Upload i18n files in folders
-	 * @param fileData Files
-	 * @param outDir Output directory
-	 */
-	private void extractI18nFilesToUploadInS3(InputStream fileData, Path outDir) {
-		try (ZipInputStream zis = new ZipInputStream(fileData)) {
-			ZipEntry ze;
-			while ((ze = zis.getNextEntry()) != null) {
-				Path filePath = outDir.resolve(ze.getName());
-				if (!ze.isDirectory()) {
-					// Copy file from zip to S3
-					extractZippedFileToS3(zis, filePath);
-				}
-			}
-		}
-		catch (IOException e) {
-			throw new TechnicalException("Issue when uploading i18n version:%s".formatted(e.getMessage()));
-		}
-	}
-
-	/**
 	 * Copy file from zip to S3
 	 * @param zis ZipInputStream
 	 * @param path Path
-	 * @return
+	 * @return CompletableFuture
 	 */
 	private CompletableFuture<PutObjectResponse> extractZippedFileToS3(ZipInputStream zis, Path path) {
 		try (ByteArrayOutputStream baos = new ByteArrayOutputStream()) {
@@ -684,9 +643,9 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Delete OverrideConfig entities: <br/>
 	 * - if launch config default and target default: delete all override config entities
-	 * corresponding to the package version of the overrride config entity selected <br/>
+	 * corresponding to the package version of the override config entity selected <br/>
 	 * - if target default : delete all override config entities corresponding to the
-	 * package version and the launch config of the overrride config entity selected <br/>
+	 * package version and the launch config of the override config entity selected <br/>
 	 * - otherwise delete the override config selected
 	 * @param overrideConfigEntity to evaluate
 	 */

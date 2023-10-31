@@ -1,11 +1,14 @@
 package org.weasis.manager.back.model;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+
+import java.io.Serial;
 import java.io.Serializable;
 
 public class WeasisModule implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = 6406133215322044079L;
 
 	private Long id;
 

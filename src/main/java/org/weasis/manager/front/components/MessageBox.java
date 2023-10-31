@@ -11,6 +11,8 @@ import org.weasis.manager.back.model.Message;
 import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
 
+import java.io.Serial;
+
 /**
  * Un MessageBox peut être affiché sous forme d'une notification ou alors dans une
  * fenêtre.
@@ -20,7 +22,8 @@ import org.weasis.manager.back.model.MessageType;
 @CssImport(value = "./styles/message-box.css")
 public class MessageBox extends Composite<Div> {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = 8311860285796401834L;
 
 	private static final String CLASSNAME_INFO = "info";
 
