@@ -16,6 +16,8 @@ import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import lombok.Getter;
+import lombok.Setter;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.front.components.UIUtil;
 import org.weasis.manager.front.views.override.OverrideDataProvider;
@@ -25,6 +27,8 @@ import java.io.Serial;
 /**
  * Grid for the package override view
  */
+@Getter
+@Setter
 public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 	@Serial
@@ -196,26 +200,6 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 			.setWidth("20%")
 			.setSortable(false)
 			.setKey("groupColumn");
-	}
-
-	public OverrideConfigFilter getOverrideConfigFilter() {
-		return overrideConfigFilter;
-	}
-
-	public void setOverrideConfigFilter(OverrideConfigFilter overrideConfigFilter) {
-		this.overrideConfigFilter = overrideConfigFilter;
-	}
-
-	public OverrideDataProvider<OverrideConfigEntity> getOverrideDataProvider() {
-		return overrideDataProvider;
-	}
-
-	public OverrideConfigGridItemDetail getOverrideConfigGridItemDetail() {
-		return overrideConfigGridItemDetail;
-	}
-
-	public void setOverrideConfigGridItemDetail(OverrideConfigGridItemDetail overrideConfigGridItemDetail) {
-		this.overrideConfigGridItemDetail = overrideConfigGridItemDetail;
 	}
 
 }

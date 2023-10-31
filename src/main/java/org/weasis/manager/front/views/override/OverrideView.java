@@ -29,7 +29,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static org.weasis.manager.back.constant.PropertiesFileName.I18N_PATTERN_NAME;
 import static org.weasis.manager.back.constant.PropertiesFileName.PACKAGE_PATTERN_NAME;
 
 /**
@@ -88,34 +87,26 @@ public class OverrideView extends AbstractView {
 	 * is not anymore on the texField, update the value of the textField in database
 	 */
 	private void addEventListeners() {
-		// TexFields in the grid
-		// textFieldsPackageOverrideGridEventsListener();
 		// Upload package version
 		uploadPackageVersionListener();
 	}
 
 	/**
-	 * Handle upload of translation i18n and weasis-native package version
+	 * Handle upload of weasis-native package version
 	 */
 	private void uploadPackageVersionListener() {
 		PackageVersionFileUpload packageVersionFileUpload = packageVersionUpload.getPackageVersionFileUpload();
-		// Manage the upload of the version (i18n+package) to add
+		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
-			if (event.getFileName() != null) {
-				if (event.getFileName().contains(I18N_PATTERN_NAME)) {
-					overrideLogic.handleUploadI18n(packageVersionFileUpload.getMemoryBuffer().getInputStream(),
-							event.getFileName());
-				}
-				else if (event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
-					overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
-				}
-			}
+            if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
+                overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
+            }
 		});
 	}
 
 	/**
 	 * Textfields displayed in the different tabs of the grid items details: when focus *
-	 * is not anymore on the texfield, update the value of the textfield in database
+	 * is not anymore on the textfield, update the value of the textfield in database
 	 */
 	public void textFieldsPackageOverrideGridEventsListener() {
 		// Retrieve the map containing all textFields
@@ -183,7 +174,7 @@ public class OverrideView extends AbstractView {
 	}
 
 	/**
-	 * Right click on the grid
+	 * Right-click on the grid
 	 * @param ctxMenu Context menu
 	 * @return DomEventListener
 	 */

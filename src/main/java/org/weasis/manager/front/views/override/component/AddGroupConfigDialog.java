@@ -8,18 +8,26 @@ import com.vaadin.flow.component.dialog.Dialog;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.data.binder.Binder;
+import lombok.Getter;
+import lombok.Setter;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 
+import java.io.Serial;
 import java.util.Objects;
 
 /**
  * Dialog modal use to create an override config for a group with existing package version
  * and launch config
  */
+@Getter
+@Setter
 public class AddGroupConfigDialog extends Dialog {
+
+	@Serial
+	private static final long serialVersionUID = 6586496556297408055L;
 
 	// Create button
 	private Button createButton;
@@ -103,46 +111,6 @@ public class AddGroupConfigDialog extends Dialog {
 
 		// -- Add components ---
 		add(inputLayout, buttonLayout);
-	}
-
-	public Button getCreateButton() {
-		return createButton;
-	}
-
-	public void setCreateButton(Button createButton) {
-		this.createButton = createButton;
-	}
-
-	public Binder<OverrideConfigEntity> getBinder() {
-		return binder;
-	}
-
-	public void setBinder(Binder<OverrideConfigEntity> binder) {
-		this.binder = binder;
-	}
-
-	public ComboBox<PackageVersionEntity> getPackageVersionComboBox() {
-		return packageVersionComboBox;
-	}
-
-	public void setPackageVersionComboBox(ComboBox<PackageVersionEntity> packageVersionComboBox) {
-		this.packageVersionComboBox = packageVersionComboBox;
-	}
-
-	public ComboBox<LaunchConfigEntity> getLaunchConfigComboBox() {
-		return launchConfigComboBox;
-	}
-
-	public void setLaunchConfigComboBox(ComboBox<LaunchConfigEntity> launchConfigComboBox) {
-		this.launchConfigComboBox = launchConfigComboBox;
-	}
-
-	public ComboBox<TargetEntity> getGroupComboBox() {
-		return groupComboBox;
-	}
-
-	public void setGroupComboBox(ComboBox<TargetEntity> groupComboBox) {
-		this.groupComboBox = groupComboBox;
 	}
 
 }

@@ -9,11 +9,15 @@
  */
 package org.weasis.manager.front.views.override.component;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
 
 /**
  * Filter for Override config
  */
+@Getter
+@Setter
 public class OverrideConfigFilter {
 
 	private String packageVersion;
@@ -26,30 +30,6 @@ public class OverrideConfigFilter {
 		this.packageVersion = "";
 		this.launchConfig = "";
 		this.group = "";
-	}
-
-	public String getPackageVersion() {
-		return packageVersion;
-	}
-
-	public void setPackageVersion(String packageVersion) {
-		this.packageVersion = packageVersion;
-	}
-
-	public String getLaunchConfig() {
-		return launchConfig;
-	}
-
-	public void setLaunchConfig(String launchConfig) {
-		this.launchConfig = launchConfig;
-	}
-
-	public String getGroup() {
-		return group;
-	}
-
-	public void setGroup(String group) {
-		this.group = group;
 	}
 
 	public boolean hasFilter() {

@@ -3,8 +3,17 @@ package org.weasis.manager.front.views.override.component;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.upload.Upload;
 import com.vaadin.flow.component.upload.receivers.MemoryBuffer;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.io.Serial;
+
+@Getter
+@Setter
 public class PackageVersionFileUpload extends Upload {
+
+	@Serial
+	private static final long serialVersionUID = -6171977483444538014L;
 
 	private MemoryBuffer memoryBuffer;
 
@@ -12,16 +21,7 @@ public class PackageVersionFileUpload extends Upload {
 		super();
 		this.memoryBuffer = new MemoryBuffer();
 		this.setReceiver(this.memoryBuffer);
-		this.setDropLabel(new Span(
-				"Drag and drop your file here: weasis-native.zip for importing a new package version or weasis-i18n-dist-X.X.X-SNAPSHOT.zip for importing i18n"));
-	}
-
-	public MemoryBuffer getMemoryBuffer() {
-		return memoryBuffer;
-	}
-
-	public void setMemoryBuffer(MemoryBuffer memoryBuffer) {
-		this.memoryBuffer = memoryBuffer;
+		this.setDropLabel(new Span("Drag and drop your package version here (format weasis-native.zip)"));
 	}
 
 }
