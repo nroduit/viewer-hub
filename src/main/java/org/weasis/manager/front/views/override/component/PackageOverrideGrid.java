@@ -27,15 +27,15 @@ import java.io.Serial;
  */
 public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
+	@Serial
+	private static final long serialVersionUID = 846447925124975065L;
+
 	// Tooltips
 	public static final String TOOLTIP_FILTER_BY_PACKAGE_VERSION = "Filter by package version";
 
 	public static final String TOOLTIP_FILTER_BY_LAUNCH_CONFIG = "Filter by launch config";
 
 	public static final String TOOLTIP_FILTER_BY_GROUP = "Filter by group";
-
-	@Serial
-	private static final long serialVersionUID = 846447925124975065L;
 
 	// Filter grid rows
 	private OverrideConfigFilter overrideConfigFilter;
@@ -61,11 +61,11 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 		addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Build columns
-		// Study uid
+		// Package version
 		Column<OverrideConfigEntity> packageVersionColumn = addColumnPackageVersion();
-		// Serie uid
+		// Launch Config
 		Column<OverrideConfigEntity> launchConfigColumn = addColumnLaunchConfig();
-		// Sop Instance uid
+		// Group
 		Column<OverrideConfigEntity> groupColumn = addColumnGroup();
 
 		// Item Details

@@ -10,10 +10,13 @@ import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.front.components.MessageBox;
 
+import java.io.Serial;
+
 @CssImport(value = "./styles/notification-theme.css", themeFor = "vaadin-notification-card")
 public abstract class AbstractView extends Div {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = -6416630482130380828L;
 
 	private static final int DURATION_MSG_INFO_SUCCESS = 5000;
 

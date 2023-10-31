@@ -144,8 +144,8 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		}
 		else {
 			// Create the specification and query the override config table
-			Specification<OverrideConfigEntity> transferStatusSpecification = new OverrideConfigSpecification(filter);
-			countOverrideConfigs = (int) overrideConfigRepository.count(transferStatusSpecification);
+			Specification<OverrideConfigEntity> overrideConfigSpecification = new OverrideConfigSpecification(filter);
+			countOverrideConfigs = (int) overrideConfigRepository.count(overrideConfigSpecification);
 		}
 		return countOverrideConfigs;
 	}

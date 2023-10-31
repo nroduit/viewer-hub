@@ -23,6 +23,7 @@ import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -31,11 +32,12 @@ import java.util.List;
 @Secured({ "ROLE_admin" })
 public class ApplicationPreferencesView extends AbstractView implements AfterNavigationObserver {
 
+	@Serial
+	private static final long serialVersionUID = -5300666253306864844L;
+
 	public static final String ROUTE = "apppref";
 
 	public static final String VIEW_NAME = "Application preferences";
-
-	private static final long serialVersionUID = 1L;
 
 	// CONTROLLER
 	private final ApplicationPreferencesLogic logic;

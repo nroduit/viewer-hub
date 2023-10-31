@@ -10,6 +10,7 @@ import org.weasis.manager.back.service.ApplicationPreferenceUserService;
 import org.weasis.manager.back.service.ModuleService;
 import org.weasis.manager.back.service.ProfileService;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.List;
@@ -17,7 +18,8 @@ import java.util.List;
 @Service
 public class ApplicationPreferencesLogic implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = -9186033345057468854L;
 
 	// INFO/ERROR MESSAGES
 	private static final String MSG_ERROR_READING_USERS = "Une erreur est survenue lors de la lecture des utilisateurs Weasis";

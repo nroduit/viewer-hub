@@ -5,9 +5,12 @@ import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Image;
 import com.vaadin.flow.component.html.Span;
 
+import java.io.Serial;
+
 public class WeasisConfigBrand extends Composite<Div> {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = -4354338543637288856L;
 
 	private Div div;
 

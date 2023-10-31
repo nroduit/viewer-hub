@@ -15,6 +15,7 @@ import org.weasis.manager.back.util.SecurityUtil;
 import org.weasis.manager.front.components.Menu;
 import org.weasis.manager.front.help.HelpView;
 import org.weasis.manager.front.views.association.AssociationView;
+import org.weasis.manager.front.views.i18n.I18nView;
 import org.weasis.manager.front.views.override.OverrideView;
 import org.weasis.manager.front.views.preferences.application.ApplicationPreferencesView;
 import org.weasis.manager.front.views.preferences.launch.LaunchPreferencesView;
@@ -45,6 +46,7 @@ public class MainLayout extends FlexLayout implements RouterLayout {
 		addSecuredMenu(LaunchPreferencesView.class, LaunchPreferencesView.VIEW_NAME, new Icon(VaadinIcon.ROCKET));
 		addSecuredMenu(AssociationView.class, AssociationView.VIEW_NAME, new Icon(VaadinIcon.LINK));
 		addSecuredMenu(OverrideView.class, OverrideView.VIEW_NAME, new Icon(VaadinIcon.PACKAGE));
+		addSecuredMenu(I18nView.class, I18nView.VIEW_NAME, new Icon(VaadinIcon.GLOBE));
 		addSecuredMenu(HelpView.class, HelpView.VIEW_NAME, new Icon(VaadinIcon.INFO_CIRCLE));
 
 		// Add menu to the layout

@@ -35,6 +35,7 @@ import org.weasis.manager.back.model.*;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -44,7 +45,8 @@ import static java.text.MessageFormat.format;
 @Secured({ "ROLE_admin" })
 public class LaunchPreferencesView extends AbstractView implements AfterNavigationObserver {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = -4093198403690490884L;
 
 	public static final String ROUTE = "launchpref";
 

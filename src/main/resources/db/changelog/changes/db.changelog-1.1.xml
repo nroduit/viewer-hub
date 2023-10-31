@@ -182,4 +182,26 @@
         </insert>
     </changeSet>
 
+    <changeSet author="weasis-manager" id="1.1-12">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <tableExists tableName="i18n"/>
+            </not>
+        </preConditions>
+        <createTable tableName="i18n">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints nullable="false" primaryKey="true" primaryKeyName="i18n_pkey"/>
+            </column>
+            <column name="version_number" type="VARCHAR(255)">
+                <constraints nullable="false"/>
+            </column>
+            <column name="qualifier" type="VARCHAR(255)"/>
+            <column name="description" type="VARCHAR(255)"/>
+            <column name="created_date" type="TIMESTAMP"/>
+            <column name="last_update" type="TIMESTAMP"/>
+            <column name="created_by" type="VARCHAR(255)"/>
+            <column name="modified_by" type="VARCHAR(255)"/>
+        </createTable>
+    </changeSet>
+
 </databaseChangeLog>
