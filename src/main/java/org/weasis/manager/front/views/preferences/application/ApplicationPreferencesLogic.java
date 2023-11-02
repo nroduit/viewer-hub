@@ -4,11 +4,9 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.*;
-import org.weasis.manager.back.service.ApplicationPreferenceService;
-import org.weasis.manager.back.service.ApplicationPreferenceUserService;
-import org.weasis.manager.back.service.ModuleService;
-import org.weasis.manager.back.service.ProfileService;
+import org.weasis.manager.back.service.*;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -42,33 +40,31 @@ public class ApplicationPreferencesLogic implements Serializable {
 
 	private final ApplicationPreferenceService applicationPreferenceService;
 
+	private final TargetService targetService;
+
 	/**
 	 * Autowired constructor with parameters
 	 * @param applicationPreferenceService Application Preference Service
 	 * @param applicationPreferenceUserService User Service
 	 * @param moduleService Module Service
 	 * @param profileService Launch Profile Service
+	 * @param targetService Target service
 	 */
 	@Autowired
 	public ApplicationPreferencesLogic(ApplicationPreferenceService applicationPreferenceService,
 			ApplicationPreferenceUserService applicationPreferenceUserService, ModuleService moduleService,
-			ProfileService profileService) {
+			ProfileService profileService, TargetService targetService) {
 		this.applicationPreferenceUserService = applicationPreferenceUserService;
 		this.profileService = profileService;
 		this.moduleService = moduleService;
 		this.applicationPreferenceService = applicationPreferenceService;
+		this.targetService = targetService;
 		this.view = null;
 	}
 
 	public void viewOpened() {
-		try {
-			List<TargetEntity> users = applicationPreferenceUserService.readAllUsers();
-			view.displayUsersField(users);
-		}
-		catch (SQLException e) {
-			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_USERS);
-			view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
-		}
+		List<TargetEntity> users = targetService.retrieveTargetsByType(TargetType.USER);
+		view.displayUsersField(users);
 	}
 
 	public void userSelection(@Valid TargetEntity user) {
