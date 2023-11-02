@@ -53,8 +53,7 @@ public class ApplicationPreferencesLogic implements Serializable {
 	 */
 	@Autowired
 	public ApplicationPreferencesLogic(ApplicationPreferenceService applicationPreferenceService,
-			ModuleService moduleService,
-			ProfileService profileService, TargetService targetService) {
+			ModuleService moduleService, ProfileService profileService, TargetService targetService) {
 		this.profileService = profileService;
 		this.moduleService = moduleService;
 		this.applicationPreferenceService = applicationPreferenceService;
