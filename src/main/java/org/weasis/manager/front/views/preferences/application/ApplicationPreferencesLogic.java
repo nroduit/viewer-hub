@@ -6,7 +6,10 @@ import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.*;
-import org.weasis.manager.back.service.*;
+import org.weasis.manager.back.service.ApplicationPreferenceService;
+import org.weasis.manager.back.service.ModuleService;
+import org.weasis.manager.back.service.ProfileService;
+import org.weasis.manager.back.service.TargetService;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -32,7 +35,6 @@ public class ApplicationPreferencesLogic implements Serializable {
 	private ApplicationPreferencesView view;
 
 	// SERVICES
-	private final ApplicationPreferenceUserService applicationPreferenceUserService;
 
 	private final ProfileService profileService;
 
@@ -45,16 +47,14 @@ public class ApplicationPreferencesLogic implements Serializable {
 	/**
 	 * Autowired constructor with parameters
 	 * @param applicationPreferenceService Application Preference Service
-	 * @param applicationPreferenceUserService User Service
 	 * @param moduleService Module Service
 	 * @param profileService Launch Profile Service
 	 * @param targetService Target service
 	 */
 	@Autowired
 	public ApplicationPreferencesLogic(ApplicationPreferenceService applicationPreferenceService,
-			ApplicationPreferenceUserService applicationPreferenceUserService, ModuleService moduleService,
+			ModuleService moduleService,
 			ProfileService profileService, TargetService targetService) {
-		this.applicationPreferenceUserService = applicationPreferenceUserService;
 		this.profileService = profileService;
 		this.moduleService = moduleService;
 		this.applicationPreferenceService = applicationPreferenceService;
