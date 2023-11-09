@@ -28,21 +28,25 @@ import com.vaadin.flow.router.AfterNavigationEvent;
 import com.vaadin.flow.router.AfterNavigationObserver;
 import com.vaadin.flow.router.Route;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.annotation.Secured;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.*;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
 import static java.text.MessageFormat.format;
 
 @Route(value = LaunchPreferencesView.ROUTE, layout = MainLayout.class)
+@Secured({ "ROLE_admin" })
 public class LaunchPreferencesView extends AbstractView implements AfterNavigationObserver {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = -4093198403690490884L;
 
 	public static final String ROUTE = "launchpref";
 

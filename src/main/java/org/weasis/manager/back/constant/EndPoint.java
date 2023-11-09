@@ -42,4 +42,6 @@ public class EndPoint {
 	// Override package configuration
 	public static final String OVERRIDE_CONFIG_PATH = "/overrideConfig";
 
+	public static final String ALL_REMAINING_PATH = "/**";
+
 }

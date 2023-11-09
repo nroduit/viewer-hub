@@ -61,7 +61,7 @@ public class ManifestServiceImpl implements ManifestService {
 
 	@Override
 	public Manifest retrieveManifest(String key) {
-		log.info("Manifest with key:" + key + "have been retrieved");
+		log.info("Manifest with key:" + key + " has been retrieved");
 		return cacheService.getManifest(key);
 	}
 

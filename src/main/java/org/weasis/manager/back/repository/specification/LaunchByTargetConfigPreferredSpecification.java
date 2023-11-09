@@ -20,7 +20,7 @@ import java.util.stream.Collectors;
 public class LaunchByTargetConfigPreferredSpecification implements Specification<LaunchEntity> {
 
 	@Serial
-	private static final long serialVersionUID = -4108425249170166771L;
+	private static final long serialVersionUID = 5041615390952842560L;
 
 	private static final String LAUNCH_ENTITY_PK = "launchEntityPK";
 

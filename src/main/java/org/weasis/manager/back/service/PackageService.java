@@ -44,13 +44,6 @@ public interface PackageService {
 	void handlePackageVersionToUpload(InputStream fileData, String versionToUpload);
 
 	/**
-	 * Upload the zip file containing the i18n version to add
-	 * @param fileData InputStream corresponding to the zip file to extract
-	 * @param fileName File name ex: weasis-i18n-dist-3.0.0-SNAPSHOT.zip
-	 */
-	void handleI18nVersionToUpload(InputStream fileData, String fileName);
-
-	/**
 	 * Determine the version to upload: check if the weasis-native zip file to import has
 	 * the appropriate version format in the property weasis.version of the file
 	 * config.properties and if yes return the version filled otherwise null

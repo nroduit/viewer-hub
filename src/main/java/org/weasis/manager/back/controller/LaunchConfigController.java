@@ -7,7 +7,6 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -39,12 +38,6 @@ import java.util.stream.Collectors;
 @Validated
 @Slf4j
 public class LaunchConfigController {
-
-	@Value("${weasis.package.version.default.number}")
-	private String defaultPackageVersionNumber;
-
-	@Value("${weasis.package.version.default.qualifier}")
-	private String defaultPackageVersionQualifier;
 
 	public static final String PARAM_USER = "user";
 

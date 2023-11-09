@@ -4,12 +4,14 @@ import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.model.*;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
-import org.weasis.manager.back.service.ApplicationPreferenceUserService;
 import org.weasis.manager.back.service.ModuleService;
 import org.weasis.manager.back.service.ProfileService;
+import org.weasis.manager.back.service.TargetService;
 
+import java.io.Serial;
 import java.io.Serializable;
 import java.sql.SQLException;
 import java.util.List;
@@ -17,7 +19,8 @@ import java.util.List;
 @Service
 public class ApplicationPreferencesLogic implements Serializable {
 
-	private static final long serialVersionUID = 1L;
+	@Serial
+	private static final long serialVersionUID = -9186033345057468854L;
 
 	// INFO/ERROR MESSAGES
 	private static final String MSG_ERROR_READING_USERS = "Une erreur est survenue lors de la lecture des utilisateurs Weasis";
@@ -32,7 +35,6 @@ public class ApplicationPreferencesLogic implements Serializable {
 	private ApplicationPreferencesView view;
 
 	// SERVICES
-	private final ApplicationPreferenceUserService applicationPreferenceUserService;
 
 	private final ProfileService profileService;
 
@@ -40,33 +42,28 @@ public class ApplicationPreferencesLogic implements Serializable {
 
 	private final ApplicationPreferenceService applicationPreferenceService;
 
+	private final TargetService targetService;
+
 	/**
 	 * Autowired constructor with parameters
 	 * @param applicationPreferenceService Application Preference Service
-	 * @param applicationPreferenceUserService User Service
 	 * @param moduleService Module Service
 	 * @param profileService Launch Profile Service
+	 * @param targetService Target service
 	 */
 	@Autowired
 	public ApplicationPreferencesLogic(ApplicationPreferenceService applicationPreferenceService,
-			ApplicationPreferenceUserService applicationPreferenceUserService, ModuleService moduleService,
-			ProfileService profileService) {
-		this.applicationPreferenceUserService = applicationPreferenceUserService;
+			ModuleService moduleService, ProfileService profileService, TargetService targetService) {
 		this.profileService = profileService;
 		this.moduleService = moduleService;
 		this.applicationPreferenceService = applicationPreferenceService;
+		this.targetService = targetService;
 		this.view = null;
 	}
 
 	public void viewOpened() {
-		try {
-			List<TargetEntity> users = applicationPreferenceUserService.readAllUsers();
-			view.displayUsersField(users);
-		}
-		catch (SQLException e) {
-			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_USERS);
-			view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
-		}
+		List<TargetEntity> users = targetService.retrieveTargetsByType(TargetType.USER);
+		view.displayUsersField(users);
 	}
 
 	public void userSelection(@Valid TargetEntity user) {

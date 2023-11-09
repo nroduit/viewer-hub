@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Karnak Team and other contributors.
+ * Copyright (c) 2023 Weasis Team and other contributors.
  *
  * This program and the accompanying materials are made available under the terms of the Eclipse
  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -9,11 +9,15 @@
  */
 package org.weasis.manager.front.views.override.component;
 
+import lombok.Getter;
+import lombok.Setter;
 import org.apache.commons.lang3.StringUtils;
 
 /**
  * Filter for Override config
  */
+@Getter
+@Setter
 public class OverrideConfigFilter {
 
 	private String packageVersion;
@@ -26,30 +30,6 @@ public class OverrideConfigFilter {
 		this.packageVersion = "";
 		this.launchConfig = "";
 		this.group = "";
-	}
-
-	public String getPackageVersion() {
-		return packageVersion;
-	}
-
-	public void setPackageVersion(String packageVersion) {
-		this.packageVersion = packageVersion;
-	}
-
-	public String getLaunchConfig() {
-		return launchConfig;
-	}
-
-	public void setLaunchConfig(String launchConfig) {
-		this.launchConfig = launchConfig;
-	}
-
-	public String getGroup() {
-		return group;
-	}
-
-	public void setGroup(String group) {
-		this.group = group;
 	}
 
 	public boolean hasFilter() {

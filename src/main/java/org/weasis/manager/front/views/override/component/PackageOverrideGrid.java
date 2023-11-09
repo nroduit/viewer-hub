@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2022 Karnak Team and other contributors.
+ * Copyright (c) 2023 Weasis Team and other contributors.
  *
  * This program and the accompanying materials are made available under the terms of the Eclipse
  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -16,6 +16,8 @@ import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import lombok.Getter;
+import lombok.Setter;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.front.components.UIUtil;
 import org.weasis.manager.front.views.override.OverrideDataProvider;
@@ -25,7 +27,12 @@ import java.io.Serial;
 /**
  * Grid for the package override view
  */
+@Getter
+@Setter
 public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
+
+	@Serial
+	private static final long serialVersionUID = 846447925124975065L;
 
 	// Tooltips
 	public static final String TOOLTIP_FILTER_BY_PACKAGE_VERSION = "Filter by package version";
@@ -33,9 +40,6 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	public static final String TOOLTIP_FILTER_BY_LAUNCH_CONFIG = "Filter by launch config";
 
 	public static final String TOOLTIP_FILTER_BY_GROUP = "Filter by group";
-
-	@Serial
-	private static final long serialVersionUID = 846447925124975065L;
 
 	// Filter grid rows
 	private OverrideConfigFilter overrideConfigFilter;
@@ -61,11 +65,11 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 		addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Build columns
-		// Study uid
+		// Package version
 		Column<OverrideConfigEntity> packageVersionColumn = addColumnPackageVersion();
-		// Serie uid
+		// Launch Config
 		Column<OverrideConfigEntity> launchConfigColumn = addColumnLaunchConfig();
-		// Sop Instance uid
+		// Group
 		Column<OverrideConfigEntity> groupColumn = addColumnGroup();
 
 		// Item Details
@@ -196,26 +200,6 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 			.setWidth("20%")
 			.setSortable(false)
 			.setKey("groupColumn");
-	}
-
-	public OverrideConfigFilter getOverrideConfigFilter() {
-		return overrideConfigFilter;
-	}
-
-	public void setOverrideConfigFilter(OverrideConfigFilter overrideConfigFilter) {
-		this.overrideConfigFilter = overrideConfigFilter;
-	}
-
-	public OverrideDataProvider<OverrideConfigEntity> getOverrideDataProvider() {
-		return overrideDataProvider;
-	}
-
-	public OverrideConfigGridItemDetail getOverrideConfigGridItemDetail() {
-		return overrideConfigGridItemDetail;
-	}
-
-	public void setOverrideConfigGridItemDetail(OverrideConfigGridItemDetail overrideConfigGridItemDetail) {
-		this.overrideConfigGridItemDetail = overrideConfigGridItemDetail;
 	}
 
 }
