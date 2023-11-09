@@ -69,9 +69,14 @@ UPDATE preference pref SET target_id=(SELECT tar.id FROM target tar WHERE tar.na
 
 ALTER TABLE preference DROP COLUMN wea_pref_c_user;
 
+-- DELETE all duplicated prefs
+DELETE FROM PREFERENCE PREF WHERE ID IN (SELECT pref.id FROM PREFERENCE PREF INNER JOIN (SELECT id, RANK() OVER (PARTITION BY target_id,profile_id,module_id ORDER BY target_id, profile_id,module_id,update_date DESC NULLS LAST, id DESC) rank FROM PREFERENCE) PREF_RANK ON PREF.ID = PREF_RANK.ID WHERE rank > 1);
+
 CREATE INDEX preference_target_id_index ON preference USING btree(target_id);
 CREATE INDEX preference_module_id_index ON preference USING btree(module_id);
 CREATE INDEX preference_profile_id_index ON preference USING btree(profile_id);
+
+CREATE UNIQUE INDEX preference_uindex ON preference (target_id, profile_id, module_id);
 
 ALTER TABLE preference ADD CONSTRAINT preference_module_id_fkey FOREIGN KEY (module_id) REFERENCES module(id);
 ALTER TABLE preference ADD CONSTRAINT preference_profile_id_fkey FOREIGN KEY (profile_id) REFERENCES profile(id);
