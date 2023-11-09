@@ -334,4 +334,95 @@
     <createSequence cacheSize="1" cycle="false" incrementBy="1" maxValue="9223372036854775807" minValue="1" sequenceName="hibernate_sequence" startValue="1"/>
   </changeSet>
 
+  <changeSet author="weasis-manager" id="1.0-25">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="preference" indexName="preference_module_id_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="preference_module_id_index" tableName="preference">
+      <column name="module_id"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-26">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="preference" indexName="preference_profile_id_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="preference_profile_id_index" tableName="preference">
+      <column name="profile_id"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-27">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="preference" indexName="preference_uindex" />
+      </not>
+    </preConditions>
+    <createIndex indexName="preference_uindex" tableName="preference" unique="true">
+      <column name="target_id"/>
+      <column name="profile_id"/>
+      <column name="module_id"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-28">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="profile" indexName="profile_name_uindex" />
+      </not>
+    </preConditions>
+    <createIndex indexName="profile_name_uindex" tableName="profile" unique="true">
+      <column name="name"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-29">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="module" indexName="module_name_uindex" />
+      </not>
+    </preConditions>
+    <createIndex indexName="module_name_uindex" tableName="module" unique="true">
+      <column name="name"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-30">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="launch" indexName="launch_launch_preferred_id_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="launch_launch_preferred_id_index" tableName="launch" >
+      <column name="launch_preferred_id"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-31">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="launch" indexName="launch_target_id_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="launch_target_id_index" tableName="launch" >
+      <column name="target_id"/>
+    </createIndex>
+  </changeSet>
+
+  <changeSet author="weasis-manager" id="1.0-32">
+    <preConditions onFail="MARK_RAN">
+      <not>
+        <indexExists tableName="launch" indexName="launch_launch_config_id_index" />
+      </not>
+    </preConditions>
+    <createIndex indexName="launch_launch_config_id_index" tableName="launch" >
+      <column name="launch_config_id"/>
+    </createIndex>
+  </changeSet>
+
+
 </databaseChangeLog>
