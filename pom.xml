@@ -8,8 +8,7 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
-        <version>3.0.8-2022.0.2-1.0-SNAPSHOT</version>
-        <!--        <version>3.1.4-2022.0.4-1.0-SNAPSHOT</version>-->
+        <version>3.1.6-2022.0.4-1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -26,15 +25,16 @@
         <java.version>17</java.version>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
         <enforcer.maven-version>[3.3.0,)</enforcer.maven-version>
-        <liquibase.version>4.22.0</liquibase.version>
-        <jackson.version>2.14.1</jackson.version>
-        <h2.version>2.1.214</h2.version>
-        <vaadin.version>24.1.3</vaadin.version>
-        <weasis-dicom-tools.version>5.27.0.1</weasis-dicom-tools.version>
+        <liquibase.version>4.23.0</liquibase.version>
+        <jackson.version>2.15.3</jackson.version>
+        <h2.version>2.2.224</h2.version>
+        <vaadin.version>24.2.3</vaadin.version>
+        <weasis-dicom-tools.version>5.29.0.2</weasis-dicom-tools.version>
         <maven.artifact.version>3.8.6</maven.artifact.version>
         <node.version>v20.3.1</node.version>
-        <awssdk.version>2.20.90</awssdk.version>
+        <awssdk.version>2.21.29</awssdk.version>
         <springdoc-openapi-ui.version>1.7.0</springdoc-openapi-ui.version>
+        <io.awspring.cloud.version>3.0.3</io.awspring.cloud.version>
     </properties>
 
     <dependencyManagement>
@@ -53,7 +53,7 @@
             <dependency>
                 <groupId>io.awspring.cloud</groupId>
                 <artifactId>spring-cloud-aws-dependencies</artifactId>
-                <version>3.0.1</version>
+                <version>${io.awspring.cloud.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
@@ -150,7 +150,8 @@
         <dependency>
             <groupId>software.amazon.awssdk.crt</groupId>
             <artifactId>aws-crt</artifactId>
-            <version>0.22.2</version>
+<!--            <version>0.22.2</version>-->
+            <version>0.28.9</version>
         </dependency>
 
         <!-- =========== -->
@@ -202,7 +203,7 @@
         <dependency>
             <groupId>org.vaadin.klaudeta</groupId>
             <artifactId>grid-pagination</artifactId>
-            <version>3.0.0</version>
+            <version>4.0.0</version>
         </dependency>
 
         <!-- Vaadin - Data provider Spring Data -->
@@ -305,13 +306,13 @@
         <dependency>
             <groupId>io.awspring.cloud</groupId>
             <artifactId>spring-cloud-aws-test</artifactId>
-            <version>3.0.1</version>
+            <version>${io.awspring.cloud.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
             <artifactId>mockito-inline</artifactId>
-            <version>4.4.0</version>
+            <version>5.2.0</version>
             <scope>test</scope>
         </dependency>
 

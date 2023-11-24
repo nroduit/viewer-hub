@@ -65,20 +65,20 @@ public class SecurityConfiguration {
 			.authorizeHttpRequests(authorize -> authorize
 				// TODO: currently no security on these endpoints: find a way for Weasis
 				// (kiosque) + wait for secured client requests
-				.requestMatchers("/actuator/**",
+				.requestMatchers(AntPathRequestMatcher.antMatcher("/actuator/**"),
 						// Controllers
-						EndPoint.DISPLAY_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.GROUP_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.LAUNCH_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.MANIFEST_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.MODULES_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.OVERRIDE_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.STATISTIC_PATH + EndPoint.ALL_REMAINING_PATH,
-						EndPoint.TARGET_PATH + EndPoint.ALL_REMAINING_PATH,
+						AntPathRequestMatcher.antMatcher(EndPoint.DISPLAY_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.GROUP_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.LAUNCH_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.MANIFEST_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.MODULES_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.OVERRIDE_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.STATISTIC_PATH + EndPoint.ALL_REMAINING_PATH),
+						AntPathRequestMatcher.antMatcher(EndPoint.TARGET_PATH + EndPoint.ALL_REMAINING_PATH),
 						// Resources for weasis
-						EndPoint.WEASIS_PATH + EndPoint.ALL_REMAINING_PATH)
+						AntPathRequestMatcher.antMatcher(EndPoint.WEASIS_PATH + EndPoint.ALL_REMAINING_PATH))
 				.permitAll()
 				.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class))
 				.denyAll()
@@ -88,8 +88,7 @@ public class SecurityConfiguration {
 					// Extract roles from access token
 					userInfoEndpoint -> userInfoEndpoint.oidcUserService(oidcUserService())))
 			// Handle logout
-			.logout()
-			.addLogoutHandler(new OpenIdConnectLogoutHandler());
+			.logout(logout -> logout.addLogoutHandler(new OpenIdConnectLogoutHandler()));
 
 		return http.build();
 	}
