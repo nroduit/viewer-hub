@@ -6,13 +6,13 @@ import org.dcm4che3.data.Tag;
 import org.dcm4che3.data.VR;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.weasis.dicom.op.CFind;
+import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -28,7 +28,6 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
-@Disabled
 @ExtendWith(MockitoExtension.class)
 @Slf4j
 class DicomConnectorQueryServiceImplTest {
@@ -61,7 +60,7 @@ class DicomConnectorQueryServiceImplTest {
 		dicomState.getDicomRSP().add(attributes);
 		cFindMock
 			.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
-					Mockito.any()))
+					Mockito.any(DicomParam[].class)))
 			.thenReturn(dicomState);
 
 		// Create mocked service
