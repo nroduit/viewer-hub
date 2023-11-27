@@ -39,16 +39,12 @@ public class RedisConfiguration {
 	 */
 	@Bean(name = "manifestRedisTemplate")
 	public RedisTemplate<String, Manifest> manifestRedisTemplate(RedisConnectionFactory connectionFactory) {
-		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
-			.registerModule(new JavaTimeModule());
-
-		Jackson2JsonRedisSerializer<Manifest> serializer = new Jackson2JsonRedisSerializer<>(Manifest.class);
-		serializer.setObjectMapper(objectMapper);
 		RedisTemplate<String, Manifest> template = new RedisTemplate<>();
 		template.setConnectionFactory(connectionFactory);
 		template.setKeySerializer(new StringRedisSerializer());
-		template.setValueSerializer(serializer);
-
+		template.setValueSerializer(new Jackson2JsonRedisSerializer<>(
+				new ObjectMapper().registerModule(new Jdk8Module()).registerModule(new JavaTimeModule()),
+				Manifest.class));
 		return template;
 	}
 
@@ -60,17 +56,12 @@ public class RedisConfiguration {
 	@Bean(name = "packageVersionRedisTemplate")
 	public RedisTemplate<String, PackageVersionEntity> packageVersionRedisTemplate(
 			RedisConnectionFactory connectionFactory) {
-		ObjectMapper objectMapper = new ObjectMapper().registerModule(new Jdk8Module())
-			.registerModule(new JavaTimeModule());
-
-		Jackson2JsonRedisSerializer<PackageVersionEntity> serializer = new Jackson2JsonRedisSerializer<>(
-				PackageVersionEntity.class);
-		serializer.setObjectMapper(objectMapper);
-
 		RedisTemplate<String, PackageVersionEntity> template = new RedisTemplate<>();
 		template.setConnectionFactory(connectionFactory);
 		template.setKeySerializer(new StringRedisSerializer());
-		template.setValueSerializer(serializer);
+		template.setValueSerializer(new Jackson2JsonRedisSerializer<>(
+				new ObjectMapper().registerModule(new Jdk8Module()).registerModule(new JavaTimeModule()),
+				PackageVersionEntity.class));
 		return template;
 	}
 
