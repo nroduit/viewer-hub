@@ -82,14 +82,17 @@ public class OverrideConfigController {
 			List<WeasisPropertyEntity> weasisPropertyEntities = overrideConfigService
 				.retrieveProperties(packageVersionId, launchConfigId, groupId)
 				.getWeasisPropertyEntities();
-			toReturn = new ResponseEntity<>(
-					shouldUseJsonSerialization ? JacksonUtil.serializeIntoJson(OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build()).getBytes()
-							: weasisPropertyEntities.stream()
-								.map(p -> JacksonUtil.customPropertiesSerializer(p,
-										new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
-										WeasisPropertyEntity.class))
-								.collect(Collectors.joining())
-								.getBytes(),
+			toReturn = new ResponseEntity<>(shouldUseJsonSerialization
+					? JacksonUtil
+						.serializeIntoJson(
+								OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build())
+						.getBytes()
+					: weasisPropertyEntities.stream()
+						.map(p -> JacksonUtil.customPropertiesSerializer(p,
+								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
+								WeasisPropertyEntity.class))
+						.collect(Collectors.joining())
+						.getBytes(),
 					responseHeaders, HttpStatus.OK);
 		}
 		return toReturn;
