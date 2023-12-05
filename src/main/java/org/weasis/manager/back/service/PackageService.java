@@ -22,6 +22,14 @@ public interface PackageService {
 	void refreshAvailablePackageVersion() throws IOException, URISyntaxException;
 
 	/**
+	 * Check if we should use json parsing depending on the version number. Starting
+	 * version 4.2.0 of Weasis, configuration files are in json instead of properties.
+	 * @param packageVersionEntity Package version entity to evaluate
+	 * @return true if json parsing should be used
+	 */
+	boolean shouldUseJsonParsing(PackageVersionEntity packageVersionEntity);
+
+	/**
 	 * Retrieve in the cache the package version to use for a Weasis version requested
 	 * @param weasisVersionRequested Weasis version requested
 	 * @param qualifier Qualifier depending on groups of the user/host
@@ -52,5 +60,12 @@ public interface PackageService {
 	 * upload
 	 */
 	String checkWeasisNativeVersionToUpload(InputStream fileData);
+
+	/**
+	 * Retrieve package version
+	 * @param packageVersionId Id to retrieve
+	 * @return PackageVersionEntity found
+	 */
+	PackageVersionEntity retrievePackageVersion(Long packageVersionId);
 
 }

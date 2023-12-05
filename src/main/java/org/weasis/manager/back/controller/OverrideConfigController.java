@@ -16,11 +16,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.WeasisPropertyEntity;
 import org.weasis.manager.back.entity.serializer.WeasisPropertyEntitySerializer;
 import org.weasis.manager.back.service.OverrideConfigService;
+import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.JacksonUtil;
 
+import java.util.List;
 import java.util.stream.Collectors;
 
 /**
@@ -34,37 +38,64 @@ import java.util.stream.Collectors;
 @RefreshScope
 public class OverrideConfigController {
 
-	@Value("${weasis.config.filename:config.properties}")
-	private String weasisConfigFileName;
+	@Value("${weasis.config.filename.properties:config.properties}")
+	private String weasisConfigFileNameProperties;
+
+	@Value("${weasis.config.filename.json:base.json}")
+	private String weasisConfigFileNameJson;
 
 	// Services
 	private final OverrideConfigService overrideConfigService;
 
+	private final PackageService packageService;
+
 	/**
 	 * Autowired constructor
 	 * @param overrideConfigService Service managing override of Weasis configuration
+	 * @param packageService Service managing package versions
 	 */
 	@Autowired
-	public OverrideConfigController(final OverrideConfigService overrideConfigService) {
+	public OverrideConfigController(final OverrideConfigService overrideConfigService,
+			final PackageService packageService) {
 		this.overrideConfigService = overrideConfigService;
+		this.packageService = packageService;
 	}
 
-	@GetMapping(value = "/properties", produces = { MediaType.TEXT_PLAIN_VALUE })
+	@GetMapping(value = "/properties", produces = { MediaType.TEXT_PLAIN_VALUE, MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
-		// In order to produce a file
-		HttpHeaders responseHeaders = new HttpHeaders();
-		responseHeaders.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=%s".formatted(weasisConfigFileName));
+		ResponseEntity<byte[]> toReturn = null;
 
-		// Call service to retrieve the corresponding properties, build properties bytes
-		// and return the response with headers
-		return new ResponseEntity<>(overrideConfigService.retrieveProperties(packageVersionId, launchConfigId, groupId)
-			.getWeasisPropertyEntities()
-			.stream()
-			.map(p -> JacksonUtil.customPropertiesSerializer(p,
-					new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class), WeasisPropertyEntity.class))
-			.collect(Collectors.joining())
-			.getBytes(), responseHeaders, HttpStatus.OK);
+		// Retrieve the package version entity corresponding to the id in the request
+		PackageVersionEntity packageVersionEntity = packageService.retrievePackageVersion(packageVersionId);
+
+		if (packageVersionEntity != null) {
+			boolean shouldUseJsonSerialization = packageService.shouldUseJsonParsing(packageVersionEntity);
+
+			// In order to produce a file: add filename header
+			HttpHeaders responseHeaders = new HttpHeaders();
+			responseHeaders.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=%s"
+				.formatted(shouldUseJsonSerialization ? weasisConfigFileNameJson : weasisConfigFileNameProperties));
+
+			// Call service to retrieve the corresponding properties, build properties or
+			// json bytes and return the response with headers
+			List<WeasisPropertyEntity> weasisPropertyEntities = overrideConfigService
+				.retrieveProperties(packageVersionId, launchConfigId, groupId)
+				.getWeasisPropertyEntities();
+			toReturn = new ResponseEntity<>(shouldUseJsonSerialization
+					? JacksonUtil
+						.serializeIntoJson(
+								OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build())
+						.getBytes()
+					: weasisPropertyEntities.stream()
+						.map(p -> JacksonUtil.customPropertiesSerializer(p,
+								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
+								WeasisPropertyEntity.class))
+						.collect(Collectors.joining())
+						.getBytes(),
+					responseHeaders, HttpStatus.OK);
+		}
+		return toReturn;
 	}
 
 }

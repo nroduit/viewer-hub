@@ -1,6 +1,8 @@
 package org.weasis.manager.back.entity;
 
 import com.fasterxml.jackson.annotation.JsonBackReference;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.persistence.*;
 import lombok.*;
 import org.weasis.manager.back.enums.WeasisPropertyCategory;
@@ -25,6 +27,7 @@ public class WeasisPropertyEntity extends AuditEntity implements Serializable {
 	@Id
 	@Column(name = "id", nullable = false)
 	@GeneratedValue(strategy = GenerationType.AUTO)
+	@JsonIgnore
 	private Long id;
 
 	@Column(name = "property_code", nullable = false)
@@ -46,6 +49,7 @@ public class WeasisPropertyEntity extends AuditEntity implements Serializable {
 	private WeasisPropertyCategory category;
 
 	@Column(name = "java_type")
+	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private WeasisPropertyJavaType javaType;
 
 	@JsonBackReference

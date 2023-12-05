@@ -97,4 +97,6 @@ server:
 #  - Weasis
 weasis:
   config:
-    filename: config.properties
+    filename:
+      properties: config.properties
+      json: base.json
