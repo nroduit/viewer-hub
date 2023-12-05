@@ -192,9 +192,10 @@ public class PackageServiceImpl implements PackageService {
 	@Override
 	public PackageVersionEntity retrievePackageVersion(Long packageVersionId) {
 		PackageVersionEntity toReturn = null;
-		if (packageVersionId != null){
-			Optional<PackageVersionEntity> packageVersionEntityOptional = packageVersionRepository.findById(packageVersionId);
-			if (packageVersionEntityOptional.isPresent()){
+		if (packageVersionId != null) {
+			Optional<PackageVersionEntity> packageVersionEntityOptional = packageVersionRepository
+				.findById(packageVersionId);
+			if (packageVersionEntityOptional.isPresent()) {
 				toReturn = packageVersionEntityOptional.get();
 			}
 		}
