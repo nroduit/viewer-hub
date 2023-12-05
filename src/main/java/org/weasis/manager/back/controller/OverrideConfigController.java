@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.PackageVersionEntity;
 import org.weasis.manager.back.entity.WeasisPropertyEntity;
 import org.weasis.manager.back.entity.serializer.WeasisPropertyEntitySerializer;
@@ -82,7 +83,7 @@ public class OverrideConfigController {
 				.retrieveProperties(packageVersionId, launchConfigId, groupId)
 				.getWeasisPropertyEntities();
 			toReturn = new ResponseEntity<>(
-					shouldUseJsonSerialization ? JacksonUtil.serializeIntoJson(weasisPropertyEntities).getBytes()
+					shouldUseJsonSerialization ? JacksonUtil.serializeIntoJson(OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build()).getBytes()
 							: weasisPropertyEntities.stream()
 								.map(p -> JacksonUtil.customPropertiesSerializer(p,
 										new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
