@@ -158,6 +158,49 @@ public class PackageServiceImpl implements PackageService {
 		}
 	}
 
+	@Override
+	public String checkWeasisNativeVersionToUpload(InputStream fileData) {
+		// Check if we should use json or properties files parsing for the import
+		// depending on the presence of the base.json in the zip file
+		boolean useJsonParsing = shouldUseJsonParsing(fileData);
+
+		// Reset the input stream in order to start again the browsing of the zip file
+		// to import
+		resetInputStream(fileData);
+
+		// Retrieve and check the version to import
+		String versionToReturn = useJsonParsing ? checkWeasisNativeVersionToUploadJsonFile(fileData)
+				: checkWeasisNativeVersionToUploadPropertiesFile(fileData);
+
+		// Reset the input stream in order to start again the browsing of the zip file
+		// to import
+		resetInputStream(fileData);
+
+		return versionToReturn;
+	}
+
+	@Override
+	public boolean shouldUseJsonParsing(PackageVersionEntity packageVersionEntity) {
+		if (packageVersionEntity != null && packageVersionEntity.getVersionNumber() != null) {
+			ComparableVersion startingVersionToUseJson = new ComparableVersion(STARTING_VERSION_TO_USE_JSON_PARSING);
+			ComparableVersion versionToEvaluate = new ComparableVersion(packageVersionEntity.getVersionNumber());
+			return versionToEvaluate.compareTo(startingVersionToUseJson) >= 0;
+		}
+		return false;
+	}
+
+	@Override
+	public PackageVersionEntity retrievePackageVersion(Long packageVersionId) {
+		PackageVersionEntity toReturn = null;
+		if (packageVersionId != null){
+			Optional<PackageVersionEntity> packageVersionEntityOptional = packageVersionRepository.findById(packageVersionId);
+			if (packageVersionEntityOptional.isPresent()){
+				toReturn = packageVersionEntityOptional.get();
+			}
+		}
+		return toReturn;
+	}
+
 	/**
 	 * When all uploads have been done: - Handle replacement of file
 	 * mapping-minimal-version.json - Refresh cache and db
@@ -366,27 +409,6 @@ public class PackageServiceImpl implements PackageService {
 		}
 	}
 
-	@Override
-	public String checkWeasisNativeVersionToUpload(InputStream fileData) {
-		// Check if we should use json or properties files parsing for the import
-		// depending on the presence of the base.json in the zip file
-		boolean useJsonParsing = shouldUseJsonParsing(fileData);
-
-		// Reset the input stream in order to start again the browsing of the zip file
-		// to import
-		resetInputStream(fileData);
-
-		// Retrieve and check the version to import
-		String versionToReturn = useJsonParsing ? checkWeasisNativeVersionToUploadJsonFile(fileData)
-				: checkWeasisNativeVersionToUploadPropertiesFile(fileData);
-
-		// Reset the input stream in order to start again the browsing of the zip file
-		// to import
-		resetInputStream(fileData);
-
-		return versionToReturn;
-	}
-
 	@Nullable
 	private String checkWeasisNativeVersionToUploadJsonFile(InputStream fileData) {
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
@@ -470,21 +492,6 @@ public class PackageServiceImpl implements PackageService {
 		catch (IOException e) {
 			throw new TechnicalException("Issue when checking if json files should be used to import properties:%s"
 				.formatted(e.getMessage()));
-		}
-		return false;
-	}
-
-	/**
-	 * Check if we should use json parsing depending on the version number. Starting
-	 * version 4.2.0 of Weasis, configuration files are in json instead of properties.
-	 * @param packageVersionEntity Package version entity to evaluate
-	 * @return true if json parsing should be used
-	 */
-	private boolean shouldUseJsonParsing(PackageVersionEntity packageVersionEntity) {
-		if (packageVersionEntity != null && packageVersionEntity.getVersionNumber() != null) {
-			ComparableVersion startingVersionToUseJson = new ComparableVersion(STARTING_VERSION_TO_USE_JSON_PARSING);
-			ComparableVersion versionToEvaluate = new ComparableVersion(packageVersionEntity.getVersionNumber());
-			return versionToEvaluate.compareTo(startingVersionToUseJson) >= 0;
 		}
 		return false;
 	}
