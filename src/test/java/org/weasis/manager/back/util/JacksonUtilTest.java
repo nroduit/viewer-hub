@@ -6,6 +6,7 @@ import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.WeasisPropertyEntity;
 import org.weasis.manager.back.entity.serializer.WeasisPropertyEntitySerializer;
 import org.weasis.manager.back.enums.WeasisPropertyCategory;
+import org.weasis.manager.back.enums.WeasisPropertyJavaType;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -74,12 +75,13 @@ class JacksonUtilTest {
 			.value("value")
 			.defaultValue("defaultValue")
 			.category(WeasisPropertyCategory.WEASIS)
+				.javaType(WeasisPropertyJavaType.BOOLEAN)
 			.build();
 
 		String toTest = JacksonUtil.serializeIntoProperties(weasisPropertyEntity);
 
-		assertThat(toTest).isEqualTo("id=1\n" + "code=code\n" + "value=value\n" + "description=\n"
-				+ "defaultValue=defaultValue\n" + "type=\n" + "category=WEASIS\n" + "javaType=\n");
+		assertThat(toTest).isEqualTo("code=code\n" + "value=value\n" + "description=\n"
+				+ "defaultValue=defaultValue\n" + "type=\n" + "category=WEASIS\n" + "javaType="+WeasisPropertyJavaType.BOOLEAN.name()+"\n");
 
 	}
 
