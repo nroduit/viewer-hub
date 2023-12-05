@@ -75,13 +75,13 @@ class JacksonUtilTest {
 			.value("value")
 			.defaultValue("defaultValue")
 			.category(WeasisPropertyCategory.WEASIS)
-				.javaType(WeasisPropertyJavaType.BOOLEAN)
+			.javaType(WeasisPropertyJavaType.BOOLEAN)
 			.build();
 
 		String toTest = JacksonUtil.serializeIntoProperties(weasisPropertyEntity);
 
-		assertThat(toTest).isEqualTo("code=code\n" + "value=value\n" + "description=\n"
-				+ "defaultValue=defaultValue\n" + "type=\n" + "category=WEASIS\n" + "javaType="+WeasisPropertyJavaType.BOOLEAN.name()+"\n");
+		assertThat(toTest).isEqualTo("code=code\n" + "value=value\n" + "description=\n" + "defaultValue=defaultValue\n"
+				+ "type=\n" + "category=WEASIS\n" + "javaType=" + WeasisPropertyJavaType.BOOLEAN.name() + "\n");
 
 	}
 
