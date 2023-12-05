@@ -12,6 +12,7 @@ import org.mockito.MockedStatic;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.weasis.dicom.op.CFind;
+import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -57,9 +58,8 @@ class DicomConnectorQueryServiceImplTest {
 		attributes.setValue(Tag.PatientID, VR.LO, "patientId");
 		attributes.setValue(Tag.PatientSex, VR.CS, "O");
 		dicomState.getDicomRSP().add(attributes);
-		cFindMock
-			.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
-					Mockito.any()))
+		cFindMock.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
+				Mockito.any(DicomParam[].class)))
 			.thenReturn(dicomState);
 
 		// Create mocked service
