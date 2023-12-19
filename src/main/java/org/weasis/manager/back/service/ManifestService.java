@@ -11,8 +11,7 @@ public interface ManifestService {
 
 	/**
 	 * Build manifest and set it in the cache
-	 *
-	 * @param key            Cache key
+	 * @param key Cache key
 	 * @param searchCriteria Criteria to build the manifest
 	 * @param authentication Authentication
 	 */

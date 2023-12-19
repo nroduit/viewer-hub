@@ -10,7 +10,6 @@ public interface DisplayService {
 
 	/**
 	 * Retrieve url which will launch Weasis with the key of the manifest in the cache
-	 *
 	 * @param searchCriteria search criteria
 	 * @param authentication Authentication
 	 * @return url which will launch Weasis

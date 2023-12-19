@@ -52,7 +52,8 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchWeasisWithIHEParameters(Authentication authentication, @Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
+	public RedirectView launchWeasisWithIHEParameters(Authentication authentication,
+			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		// TODO: workaround=> currently not working with different name => conflict ? to
 		// do JacksonConfig
@@ -71,8 +72,10 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchAuthWeasisWithIHEParameters(@Parameter(hidden = true, required = true) @NotNull Authentication authentication, @Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
-													  @RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
+	public RedirectView launchAuthWeasisWithIHEParameters(
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
+			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		return launchWeasisWithIHEParameters(authentication, weasisIHESearchCriteria, extCfg);
 	}
 
@@ -85,7 +88,8 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.WEASIS_PATH)
-	public RedirectView launchWeasisWithoutIHEParameters(Authentication authentication, @Valid WeasisSearchCriteria weasisSearchCriteria,
+	public RedirectView launchWeasisWithoutIHEParameters(Authentication authentication,
+			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		// TODO: workaround=> currently not working with different name => conflict ? to
 		// do JacksonConfig
@@ -104,19 +108,22 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.AUTH_WEASIS_PATH)
-	public RedirectView launchAuthWeasisWithoutIHEParameters(@Parameter(hidden = true, required = true) @NotNull Authentication authentication, @Valid WeasisSearchCriteria weasisSearchCriteria,
-																											 @RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
+	public RedirectView launchAuthWeasisWithoutIHEParameters(
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@Valid WeasisSearchCriteria weasisSearchCriteria,
+			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		return launchWeasisWithoutIHEParameters(authentication, weasisSearchCriteria, extCfg);
 	}
 
-
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchWeasisWithIHEParameters(@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
+	public RedirectView launchWeasisWithIHEParameters(
+			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
 		return launchWeasisWithIHEParameters(null, weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
 	}
 
 	@PostMapping(EndPoint.WEASIS_PATH)
-	public RedirectView launchWeasisWithoutIHEParameters(@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
+	public RedirectView launchWeasisWithoutIHEParameters(
+			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
 		return launchWeasisWithoutIHEParameters(null, weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
 	}
 

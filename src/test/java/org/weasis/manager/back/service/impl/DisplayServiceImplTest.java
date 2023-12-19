@@ -58,7 +58,8 @@ class DisplayServiceImplTest {
 		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.never()).buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
+		Mockito.verify(manifestServiceMock, Mockito.never())
+			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -74,7 +75,8 @@ class DisplayServiceImplTest {
 		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.times(1)).buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
+		Mockito.verify(manifestServiceMock, Mockito.times(1))
+			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
 	}
 
 	@Test

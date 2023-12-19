@@ -69,7 +69,8 @@ public class SecurityConfiguration {
 				.requestMatchers(AntPathRequestMatcher.antMatcher("/actuator/**"),
 						// Controllers
 						AntPathRequestMatcher.antMatcher(EndPoint.DISPLAY_PATH + EndPoint.WEASIS_PATH),
-						AntPathRequestMatcher.antMatcher(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH),
+						AntPathRequestMatcher
+							.antMatcher(EndPoint.DISPLAY_PATH + EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH),
 						AntPathRequestMatcher.antMatcher(EndPoint.GROUP_PATH + EndPoint.ALL_REMAINING_PATH),
 						AntPathRequestMatcher.antMatcher(EndPoint.LAUNCH_CONFIG_PATH + EndPoint.ALL_REMAINING_PATH),
 						AntPathRequestMatcher.antMatcher(EndPoint.PREFERENCES_PATH + EndPoint.ALL_REMAINING_PATH),
@@ -112,7 +113,8 @@ public class SecurityConfiguration {
 			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = retrieveRolesFromAccessToken(jwt);
 
 			// Update the user with roles found
-			return new DefaultOidcUser(grantedAuthoritiesFromAccessToken, new OidcIdToken(jwt.getTokenValue(), jwt.getIssuedAt(), jwt.getExpiresAt(), jwt.getClaims()),
+			return new DefaultOidcUser(grantedAuthoritiesFromAccessToken,
+					new OidcIdToken(jwt.getTokenValue(), jwt.getIssuedAt(), jwt.getExpiresAt(), jwt.getClaims()),
 					oidcUser.getUserInfo());
 		};
 	}
