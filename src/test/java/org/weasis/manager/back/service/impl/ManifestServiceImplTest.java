@@ -41,7 +41,7 @@ class ManifestServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifest(Mockito.anyString(), Mockito.any());
@@ -56,7 +56,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -73,7 +73,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.SOP_INSTANCE_UID));
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -89,7 +89,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -106,7 +106,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.SERIE_INSTANCE_UID));
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -122,7 +122,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -139,7 +139,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER));
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -155,7 +155,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -172,7 +172,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.STUDY_INSTANCE_UID));
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -188,7 +188,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -205,7 +205,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.PATIENT_ID));
 
 		// Call service
-		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria);
+		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -219,7 +219,7 @@ class ManifestServiceImplTest {
 		WeasisIHESearchCriteria weasisIHESearchCriteria = new WeasisIHESearchCriteria();
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifest(Mockito.anyString(), Mockito.any());
@@ -235,7 +235,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -253,7 +253,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER));
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -270,7 +270,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -288,7 +288,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.STUDY_INSTANCE_UID));
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())
@@ -305,7 +305,7 @@ class ManifestServiceImplTest {
 		Mockito.when(searchCriteriaConfigurationProperties.getDeactivated()).thenReturn(Collections.emptySet());
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.atLeastOnce())
@@ -323,7 +323,7 @@ class ManifestServiceImplTest {
 			.thenReturn(Set.of(QueryLevelType.PATIENT_ID));
 
 		// Call service
-		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria);
+		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(connectorQueryService, Mockito.never())

@@ -37,7 +37,10 @@ public class EndPoint {
 
 	public static final String WEASIS_PATH = "/weasis";
 
+	public static final String AUTH_WEASIS_PATH = "/auth/weasis";
+
 	public static final String IHE_INVOKE_IMAGE_DISPLAY_PATH = "/IHEInvokeImageDisplay";
+	public static final String AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH = "/auth/IHEInvokeImageDisplay";
 
 	// Override package configuration
 	public static final String OVERRIDE_CONFIG_PATH = "/overrideConfig";

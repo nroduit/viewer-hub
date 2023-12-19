@@ -3,7 +3,11 @@ package org.weasis.manager.back.service.impl;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.core.OAuth2AccessToken;
+import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
 import org.weasis.manager.back.enums.IHERequestType;
@@ -11,6 +15,7 @@ import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
+import org.weasis.manager.back.model.manifest.HttpTag;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
@@ -48,11 +53,14 @@ public class ManifestServiceImpl implements ManifestService {
 
 	@Override
 	@Async
-	public void buildManifest(String key, @Valid SearchCriteria searchCriteria) {
+	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
 				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria)
 				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria);
+
+		// Add token for arc queries which don't use wado login/password
+		addAuthenticationTokenInManifestHttpTags(authentication, manifest);
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
@@ -110,6 +118,24 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// manifest built
 		return manifest;
+	}
+
+	/**
+	 * Add token authentication for arc queries which don't use wado login/password
+	 * @param authentication Authentication
+	 * @param manifest Manifest to update
+	 */
+	private static void addAuthenticationTokenInManifestHttpTags(Authentication authentication, Manifest manifest) {
+		if (authentication != null) {
+			manifest.getArcQueries()
+				// Set only to arc queries which do not use wado login/password
+				.stream()
+				.filter(a -> a.getWebLogin() == null || a.getWebLogin().isBlank())
+				.forEach(arcQuery -> arcQuery.getHttpTags()
+					.add(new HttpTag(HttpHeaders.AUTHORIZATION, "%s %s".formatted(
+							OAuth2AccessToken.TokenType.BEARER.getValue(),
+							((DefaultOidcUser) (authentication.getPrincipal())).getIdToken().getTokenValue()))));
+		}
 	}
 
 	/**

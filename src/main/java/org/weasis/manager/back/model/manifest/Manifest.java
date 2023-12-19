@@ -170,10 +170,12 @@ public class Manifest implements Serializable {
 		arcQuery.setArcId(connector.getId());
 		// Base url
 		arcQuery.setBaseUrl(connector.getWado().getUrl());
+
 		// Web login
 		String wadoLogin = connector.getWado().getLogin();
 		String wadoPassword = connector.getWado().getPassword();
 		if (wadoLogin != null && wadoPassword != null && !wadoLogin.isBlank() && !wadoPassword.isBlank()) {
+			// Case wado settings are sets
 			arcQuery.setWebLogin(Base64.getEncoder()
 				.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
 		}
@@ -184,6 +186,7 @@ public class Manifest implements Serializable {
 		arcQuery.setAdditionnalParameters(connector.getWado().getAdditionnalParameters());
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
+
 		// Http Tags
 		arcQuery.setHttpTags(connector.getWado()
 			.getHttpTags()

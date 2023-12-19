@@ -30,6 +30,10 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 
 	@Override
 	public boolean isValid(ConnectorProperty connector, ConstraintValidatorContext constraintValidatorContext) {
+		// Check wado url: use to retrieve the image from the viewer
+		if (connector.getWado().getUrl() == null || connector.getWado().getUrl().isBlank()){
+			return false;
+		}
 
 		// Case database configuration
 		if (Objects.equals(connector.getType(), ConnectorType.DB) && connector.getDbConnector() != null
