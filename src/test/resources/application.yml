@@ -32,6 +32,8 @@ connector:
   config:
     test:
       type: DICOM
+      search-criteria:
+        deactivated:
       # ----------   Wado -------------
       wado:
         #   WADO server base URL

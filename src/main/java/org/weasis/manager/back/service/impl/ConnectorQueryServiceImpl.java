@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.enums.ConnectorType;
+import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.model.property.ConnectorProperty;
@@ -42,12 +43,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, @Valid SearchCriteria searchCriteria) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
-			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector, searchCriteria);
-			}
-			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
-						searchCriteria);
+			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
+				if (Objects.equals(ConnectorType.DB, connector.getType())) {
+					dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector,
+							searchCriteria);
+				}
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+					dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
+							searchCriteria);
+				}
 			}
 		});
 	}
@@ -57,12 +61,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
-			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids, connector);
-			}
-			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
-						connector);
+			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+				if (Objects.equals(ConnectorType.DB, connector.getType())) {
+					dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids,
+							connector);
+				}
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+					dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
+							connector);
+				}
 			}
 		});
 	}
@@ -72,13 +79,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
-			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
-						connector);
-			}
-			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
-						connector);
+			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+				if (Objects.equals(ConnectorType.DB, connector.getType())) {
+					dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
+							connector);
+				}
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+					dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest,
+							studyAccessionNumbers, connector);
+				}
 			}
 		});
 	}
@@ -88,12 +97,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
-			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids, connector);
-			}
-			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
-						connector);
+			if(!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SERIE_INSTANCE_UID)) {
+				if (Objects.equals(ConnectorType.DB, connector.getType())) {
+					dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids,
+							connector);
+				}
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+					dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
+							connector);
+				}
 			}
 		});
 	}
@@ -103,11 +115,14 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
-			if (Objects.equals(ConnectorType.DB, connector.getType())) {
-				dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connector);
-			}
-			else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-				dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids, connector);
+			if(!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
+				if (Objects.equals(ConnectorType.DB, connector.getType())) {
+					dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connector);
+				}
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+					dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
+							connector);
+				}
 			}
 		});
 	}

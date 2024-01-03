@@ -9,9 +9,7 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Service;
-import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
 import org.weasis.manager.back.enums.IHERequestType;
-import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -30,9 +28,6 @@ import java.util.Set;
 @Slf4j
 public class ManifestServiceImpl implements ManifestService {
 
-	// Properties
-	final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties;
-
 	// Services
 	private final CacheService cacheService;
 
@@ -44,11 +39,9 @@ public class ManifestServiceImpl implements ManifestService {
 	 * @param connectorQueryService Connector query service
 	 */
 	@Autowired
-	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService,
-			final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties) {
+	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService) {
 		this.cacheService = cacheService;
 		this.connectorQueryService = connectorQueryService;
-		this.searchCriteriaConfigurationProperties = searchCriteriaConfigurationProperties;
 	}
 
 	@Override
@@ -87,32 +80,27 @@ public class ManifestServiceImpl implements ManifestService {
 		// TODO: doBuildQuery...
 
 		// Sop Instance Uid
-		if (!searchCriteria.getObjectUID().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
+		if (!searchCriteria.getObjectUID().isEmpty()) {
 			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
 					searchCriteria.getArchive());
 		}
 		// Series Instance Uid
-		if (!searchCriteria.getSeriesUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-			.contains(QueryLevelType.SERIE_INSTANCE_UID)) {
+		if (!searchCriteria.getSeriesUID().isEmpty()) {
 			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
 					searchCriteria.getArchive());
 		}
 		// Accession Number
-		if (!searchCriteria.getAccessionNumber().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-			.contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+		if (!searchCriteria.getAccessionNumber().isEmpty()) {
 			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 					searchCriteria.getArchive());
 		}
 		// Study Uid
-		if (!searchCriteria.getStudyUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-			.contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+		if (!searchCriteria.getStudyUID().isEmpty()) {
 			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 					searchCriteria.getArchive());
 		}
 		// Patient Id
-		if (!searchCriteria.getPatientID().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
+		if (!searchCriteria.getPatientID().isEmpty()) {
 			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
 		}
 
@@ -154,21 +142,17 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
-			if (!searchCriteria.getAccessionNumber().isEmpty()
-					&& !searchCriteriaConfigurationProperties.getDeactivated()
-						.contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+			if (!searchCriteria.getAccessionNumber().isEmpty()) {
 				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 						searchCriteria.getArchive());
 			}
-			else if (!searchCriteria.getStudyUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-				.contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+			else if (!searchCriteria.getStudyUID().isEmpty()) {
 				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 						searchCriteria.getArchive());
 			}
 		}
 		// Patient level
-		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
+		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
 			connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
 		}
 

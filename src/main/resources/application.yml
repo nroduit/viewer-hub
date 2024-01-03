@@ -12,7 +12,7 @@ spring:
     name: weasis-manager
     version: '@project.version@'
   profiles:
-    active: oidc, connectors, environment-override, package, cryptography, search-criteria
+    active: oidc, connectors, environment-override, package, cryptography
   cloud:
     aws:
       s3:

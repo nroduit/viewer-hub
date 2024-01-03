@@ -9,16 +9,14 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.enums.ConnectorType;
+import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.model.property.*;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
 
-import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedHashSet;
-import java.util.Set;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -55,14 +53,16 @@ class ConnectorQueryServiceImplTest {
 		DicomConnectorProperty dicomConnectorProperty = new DicomConnectorProperty("callingAet", "aet", "host", 1, null,
 				null, null);
 
-		ConnectorProperty connectorPropertyDbA = new ConnectorProperty("idDbA", ConnectorType.DB, wadoConnectorProperty,
+		 SearchCriteriaProperty searchCriteria = new SearchCriteriaProperty(new HashSet<>());
+
+		ConnectorProperty connectorPropertyDbA = new ConnectorProperty("idDbA", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty,
 				dbConnectorProperty, dicomConnectorProperty);
-		ConnectorProperty connectorPropertyDbb = new ConnectorProperty("idDbB", ConnectorType.DB, wadoConnectorProperty,
+		ConnectorProperty connectorPropertyDbb = new ConnectorProperty("idDbB", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty,
 				dbConnectorProperty, dicomConnectorProperty);
 		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
-				wadoConnectorProperty, dbConnectorProperty, dicomConnectorProperty);
+				new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty, dbConnectorProperty, dicomConnectorProperty);
 		ConnectorProperty connectorPropertyDicomB = new ConnectorProperty("idDicomB", ConnectorType.DICOM,
-				wadoConnectorProperty, dbConnectorProperty, dicomConnectorProperty);
+				new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty, dbConnectorProperty, dicomConnectorProperty);
 
 		config.put("idDbA", connectorPropertyDbA);
 		config.put("idDbB", connectorPropertyDbb);
@@ -154,6 +154,31 @@ class ConnectorQueryServiceImplTest {
 	}
 
 	@Test
+	void when_fillingManifestFromPatientIds_with_deactivatedPatientIdSearchCriteria_should_notCallConnectorService() {
+		// Init data
+		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		weasisSearchCriteria.getArchive().add("idDicomA");
+
+		// Mock behaviour
+		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
+		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
+				new SearchCriteriaProperty(Set.of(QueryLevelType.PATIENT_ID)),wadoConnectorProperty, null, null);
+		config.put("idDicomA", connectorPropertyDicomA);
+		Mockito.when(connectorConfigurationPropertiesMock.getConnectors()).thenReturn(config);
+
+		// Call service
+		connectorQueryService.buildFromPatientIds(new Manifest(), Set.of("uid"), weasisSearchCriteria);
+
+		// Test results
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromPatientIdsDbConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
+				.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
 	void when_fillingManifestFromStudyInstanceUids_with_dbArchive_should_callCorrectConnectorService() {
 		// Init data
 		LinkedHashSet<String> archives = new LinkedHashSet<>();
@@ -183,6 +208,31 @@ class ConnectorQueryServiceImplTest {
 			.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
 			.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
+	void when_fillingManifestFromStudyInstanceUids_with_deactivatedStudyInstanceUidSearchCriteria_should_notCallConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomA");
+
+		// Mock behaviour
+		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
+		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
+				new SearchCriteriaProperty(Set.of(QueryLevelType.STUDY_INSTANCE_UID)),wadoConnectorProperty, null, null);
+		config.put("idDicomA", connectorPropertyDicomA);
+		Mockito.when(connectorConfigurationPropertiesMock.getConnectors()).thenReturn(config);
+
+		// Call service
+		connectorQueryService.buildFromStudyInstanceUids(new Manifest(), Set.of("uid"), archives);
+
+		// Test results
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
+				.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -218,6 +268,31 @@ class ConnectorQueryServiceImplTest {
 	}
 
 	@Test
+	void when_fillingManifestFromAccessionNumbers_with_deactivatedAccessionNumberSearchCriteria_should_notCallConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomA");
+
+		// Mock behaviour
+		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
+		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
+				new SearchCriteriaProperty(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER)),wadoConnectorProperty, null, null);
+		config.put("idDicomA", connectorPropertyDicomA);
+		Mockito.when(connectorConfigurationPropertiesMock.getConnectors()).thenReturn(config);
+
+		// Call service
+		connectorQueryService.buildFromStudyAccessionNumbers(new Manifest(), Set.of("uid"), archives);
+
+		// Test results
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dicomConnectorQueryServiceMock,Mockito.never())
+				.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
 	void when_fillingManifestFromSeriesInstanceUids_with_dbArchive_should_callCorrectConnectorService() {
 		// Init data
 		LinkedHashSet<String> archives = new LinkedHashSet<>();
@@ -250,6 +325,31 @@ class ConnectorQueryServiceImplTest {
 	}
 
 	@Test
+	void when_fillingManifestFromSeriesInstanceUids_with_deactivatedSeriesInstanceUidSearchCriteria_should_notCallConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomA");
+
+		// Mock behaviour
+		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
+		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
+				new SearchCriteriaProperty(Set.of(QueryLevelType.SERIE_INSTANCE_UID)),wadoConnectorProperty, null, null);
+		config.put("idDicomA", connectorPropertyDicomA);
+		Mockito.when(connectorConfigurationPropertiesMock.getConnectors()).thenReturn(config);
+
+		// Call service
+		connectorQueryService.buildFromSeriesInstanceUids(new Manifest(), Set.of("uid"), archives);
+
+		// Test results
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
+				.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
 	void when_fillingManifestFromSopInstanceUids_with_dbArchive_should_callCorrectConnectorService() {
 		// Init data
 		LinkedHashSet<String> archives = new LinkedHashSet<>();
@@ -279,6 +379,31 @@ class ConnectorQueryServiceImplTest {
 			.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.times(1))
 			.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
+	void when_fillingManifestFromSopInstanceUids_with_deactivatedSopInstanceUidSearchCriteria_should_notCallConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomA");
+
+		// Mock behaviour
+		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
+		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
+				new SearchCriteriaProperty(Set.of(QueryLevelType.SOP_INSTANCE_UID)),wadoConnectorProperty, null, null);
+		config.put("idDicomA", connectorPropertyDicomA);
+		Mockito.when(connectorConfigurationPropertiesMock.getConnectors()).thenReturn(config);
+
+		// Call service
+		connectorQueryService.buildFromSopInstanceUids(new Manifest(), Set.of("uid"), archives);
+
+		// Test results
+		Mockito.verify(dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(dicomConnectorQueryServiceMock, Mockito.never())
+				.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 }

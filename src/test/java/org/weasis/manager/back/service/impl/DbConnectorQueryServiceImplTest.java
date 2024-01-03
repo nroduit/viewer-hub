@@ -15,10 +15,7 @@ import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.model.connector.DbConnectorResult;
 import org.weasis.manager.back.model.manifest.Manifest;
-import org.weasis.manager.back.model.property.ConnectorProperty;
-import org.weasis.manager.back.model.property.DbConnectorProperty;
-import org.weasis.manager.back.model.property.DbConnectorQueryProperty;
-import org.weasis.manager.back.model.property.WadoConnectorProperty;
+import org.weasis.manager.back.model.property.*;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 
 import java.time.LocalDate;
@@ -59,7 +56,7 @@ class DbConnectorQueryServiceImplTest {
 				dbConnectorQueryProperty);
 		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
-		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, wadoConnectorProperty, dbConnectorProperty,
+		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty, dbConnectorProperty,
 				null);
 
 		// Create mocked service
