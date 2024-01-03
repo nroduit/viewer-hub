@@ -50,8 +50,9 @@ class DicomConnectorQueryServiceImplTest {
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
 		DicomConnectorProperty dicomConnectorProperty = new DicomConnectorProperty("callingAet", "aet", "host", 1, null,
 				null, null);
-		connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM, new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty,
-				dbConnectorProperty, dicomConnectorProperty);
+		connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM,
+				new SearchCriteriaProperty(new HashSet<>()), wadoConnectorProperty, dbConnectorProperty,
+				dicomConnectorProperty);
 		cFindMock = Mockito.mockStatic(CFind.class);
 		DicomState dicomState = new DicomState();
 		Attributes attributes = new Attributes();

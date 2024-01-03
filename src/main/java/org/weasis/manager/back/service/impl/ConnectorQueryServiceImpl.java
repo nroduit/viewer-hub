@@ -97,7 +97,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
-			if(!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SERIE_INSTANCE_UID)) {
+			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SERIE_INSTANCE_UID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
 					dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids,
 							connector);
@@ -115,7 +115,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
-			if(!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
+			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
 					dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connector);
 				}

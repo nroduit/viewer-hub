@@ -17,7 +17,8 @@ import java.util.Set;
 @AllArgsConstructor
 public class SearchCriteriaProperty {
 
-    @NotNull
-    // Used to deactivate some search criteria levels
-    private Set<QueryLevelType> deactivated;
+	@NotNull
+	// Used to deactivate some search criteria levels
+	private Set<QueryLevelType> deactivated;
+
 }

@@ -56,8 +56,8 @@ class DbConnectorQueryServiceImplTest {
 				dbConnectorQueryProperty);
 		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
-		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),wadoConnectorProperty, dbConnectorProperty,
-				null);
+		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),
+				wadoConnectorProperty, dbConnectorProperty, null);
 
 		// Create mocked service
 		dbConnectorQueryService = new DbConnectorQueryServiceImpl(currentTenantMock, namedParameterJdbcTemplateMock);
