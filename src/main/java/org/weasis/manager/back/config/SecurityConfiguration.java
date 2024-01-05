@@ -56,11 +56,13 @@ public class SecurityConfiguration {
 	private String jwkSetUri;
 
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http, GenericFilterBean refreshTokenFilter) throws Exception {
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, GenericFilterBean refreshTokenFilter)
+			throws Exception {
 		http
-				// Reset the authentication if token expired
-				.addFilterBefore(refreshTokenFilter,  AnonymousAuthenticationFilter.class)
-			// Disables cross-site request forgery (CSRF) protection for main route and login
+			// Reset the authentication if token expired
+			.addFilterBefore(refreshTokenFilter, AnonymousAuthenticationFilter.class)
+			// Disables cross-site request forgery (CSRF) protection for main route and
+			// login
 			.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher(EndPoint.ALL_REMAINING_PATH),
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 			.authorizeHttpRequests(authorize -> authorize
