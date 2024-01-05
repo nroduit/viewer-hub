@@ -7,6 +7,7 @@ import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
@@ -55,12 +56,20 @@ public class DisplayController {
 	public RedirectView launchWeasisWithIHEParameters(Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		// TODO: workaround=> currently not working with different name => conflict ? to
-		// do JacksonConfig
-		weasisIHESearchCriteria.setExtCfg(extCfg);
-		// If encoding enabled decode values
-		cryptographyService.decode(weasisIHESearchCriteria);
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
+		try {
+			// TODO: workaround=> currently not working with different name => conflict ? to
+			// do JacksonConfig
+			weasisIHESearchCriteria.setExtCfg(extCfg);
+			// If encoding enabled decode values
+			cryptographyService.decode(weasisIHESearchCriteria);
+			return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
+		}
+		finally{
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
 	}
 
 	/**
@@ -91,12 +100,20 @@ public class DisplayController {
 	public RedirectView launchWeasisWithoutIHEParameters(Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		// TODO: workaround=> currently not working with different name => conflict ? to
-		// do JacksonConfig
-		weasisSearchCriteria.setExtCfg(extCfg);
-		// If encoding enabled decode values
-		cryptographyService.decode(weasisSearchCriteria);
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
+		try {
+			// TODO: workaround=> currently not working with different name => conflict ? to
+			// do JacksonConfig
+			weasisSearchCriteria.setExtCfg(extCfg);
+			// If encoding enabled decode values
+			cryptographyService.decode(weasisSearchCriteria);
+			return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
+		}
+		finally{
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
 	}
 
 	/**
