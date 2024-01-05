@@ -16,7 +16,6 @@
 
 package org.weasis.manager.back.config;
 
-import ch.hcuge.springcloud.security.oauth2.resource.keycloak.KeycloakJwtGrantedAuthoritiesConverter;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.actuate.autoconfigure.security.servlet.EndpointRequest;
 import org.springframework.boot.actuate.context.ShutdownEndpoint;
@@ -35,7 +34,9 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.AnonymousAuthenticationFilter;
 import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.web.filter.GenericFilterBean;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.Token;
 import org.weasis.manager.back.security.OpenIdConnectLogoutHandler;
@@ -55,12 +56,11 @@ public class SecurityConfiguration {
 	private String jwkSetUri;
 
 	@Bean
-	public SecurityFilterChain securityFilterChain(HttpSecurity http,
-			KeycloakJwtGrantedAuthoritiesConverter keycloakJwtGrantedAuthoritiesConverter) throws Exception {
-
+	public SecurityFilterChain securityFilterChain(HttpSecurity http, GenericFilterBean refreshTokenFilter) throws Exception {
 		http
-			// Disables cross-site request forgery (CSRF) protection for main route and
-			// login
+				// Reset the authentication if token expired
+				.addFilterBefore(refreshTokenFilter,  AnonymousAuthenticationFilter.class)
+			// Disables cross-site request forgery (CSRF) protection for main route and login
 			.csrf(csrf -> csrf.ignoringRequestMatchers(AntPathRequestMatcher.antMatcher(EndPoint.ALL_REMAINING_PATH),
 					AntPathRequestMatcher.antMatcher(LOGIN_URL)))
 			.authorizeHttpRequests(authorize -> authorize
