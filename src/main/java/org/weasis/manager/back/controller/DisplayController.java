@@ -57,14 +57,15 @@ public class DisplayController {
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
-			// TODO: workaround=> currently not working with different name => conflict ? to
+			// TODO: workaround=> currently not working with different name => conflict ?
+			// to
 			// do JacksonConfig
 			weasisIHESearchCriteria.setExtCfg(extCfg);
 			// If encoding enabled decode values
 			cryptographyService.decode(weasisIHESearchCriteria);
 			return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
 		}
-		finally{
+		finally {
 			// Reset the authentication in order to force OAuth2 to login
 			// again and get a new fresh access token when using oauth2Login in
 			// SecurityConfiguration
@@ -101,14 +102,15 @@ public class DisplayController {
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
-			// TODO: workaround=> currently not working with different name => conflict ? to
+			// TODO: workaround=> currently not working with different name => conflict ?
+			// to
 			// do JacksonConfig
 			weasisSearchCriteria.setExtCfg(extCfg);
 			// If encoding enabled decode values
 			cryptographyService.decode(weasisSearchCriteria);
 			return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
 		}
-		finally{
+		finally {
 			// Reset the authentication in order to force OAuth2 to login
 			// again and get a new fresh access token when using oauth2Login in
 			// SecurityConfiguration
