@@ -1,9 +1,10 @@
 package org.weasis.manager.back.service;
 
-import java.util.Set;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.model.property.ConnectorProperty;
+
+import java.util.Set;
 
 /**
  * Used to make requests to the different configured Dicom connectors
@@ -12,13 +13,14 @@ public interface DicomConnectorQueryService {
 
 	/**
 	 * Fill manifest from patients ids requests with dicom connector
-	 * @param manifest Manifest to fill
-	 * @param patientIds Patient ids to look for
-	 * @param connector Connector properties
+	 *
+	 * @param manifest       Manifest to fill
+	 * @param patientIds     Patient ids to look for
+	 * @param connector      Connector properties
 	 * @param searchCriteria Search criteria
 	 */
 	void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds, ConnectorProperty connector,
-			SearchCriteria searchCriteria);
+										   SearchCriteria searchCriteria);
 
 	/**
 	 * Fill manifest from study instance uids requests with dicom connector

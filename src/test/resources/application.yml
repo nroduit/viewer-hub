@@ -38,9 +38,10 @@ connector:
       wado:
         #   WADO server base URL
         url: test
-        #   If WADO server requires http authentication
-        login: test
-        password: test
+        basic-authentication:
+          url: test
+          login: test
+          password: test
       # --------   For dicom ----------
       dicom-connector:
         calling-aet: test

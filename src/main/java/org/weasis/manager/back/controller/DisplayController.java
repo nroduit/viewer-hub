@@ -56,21 +56,12 @@ public class DisplayController {
 	public RedirectView launchWeasisWithIHEParameters(Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		try {
-			// TODO: workaround=> currently not working with different name => conflict ?
-			// to
-			// do JacksonConfig
-			weasisIHESearchCriteria.setExtCfg(extCfg);
-			// If encoding enabled decode values
-			cryptographyService.decode(weasisIHESearchCriteria);
-			return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
-		}
-		finally {
-			// Reset the authentication in order to force OAuth2 to login
-			// again and get a new fresh access token when using oauth2Login in
-			// SecurityConfiguration
-			SecurityContextHolder.getContext().setAuthentication(null);
-		}
+		// TODO: workaround=> currently not working with different name => conflict ?
+		// to do JacksonConfig
+		weasisIHESearchCriteria.setExtCfg(extCfg);
+		// If encoding enabled decode values
+		cryptographyService.decode(weasisIHESearchCriteria);
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
 	}
 
 	/**
@@ -86,7 +77,15 @@ public class DisplayController {
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		return launchWeasisWithIHEParameters(authentication, weasisIHESearchCriteria, extCfg);
+		try {
+			return launchWeasisWithIHEParameters(authentication, weasisIHESearchCriteria, extCfg);
+		}
+		finally {
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
 	}
 
 	/**
@@ -101,21 +100,12 @@ public class DisplayController {
 	public RedirectView launchWeasisWithoutIHEParameters(Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		try {
-			// TODO: workaround=> currently not working with different name => conflict ?
-			// to
-			// do JacksonConfig
-			weasisSearchCriteria.setExtCfg(extCfg);
-			// If encoding enabled decode values
-			cryptographyService.decode(weasisSearchCriteria);
-			return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
-		}
-		finally {
-			// Reset the authentication in order to force OAuth2 to login
-			// again and get a new fresh access token when using oauth2Login in
-			// SecurityConfiguration
-			SecurityContextHolder.getContext().setAuthentication(null);
-		}
+		// TODO: workaround=> currently not working with different name => conflict ?
+		// to do JacksonConfig
+		weasisSearchCriteria.setExtCfg(extCfg);
+		// If encoding enabled decode values
+		cryptographyService.decode(weasisSearchCriteria);
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
 	}
 
 	/**
@@ -131,7 +121,15 @@ public class DisplayController {
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		return launchWeasisWithoutIHEParameters(authentication, weasisSearchCriteria, extCfg);
+		try {
+			return launchWeasisWithoutIHEParameters(authentication, weasisSearchCriteria, extCfg);
+		}
+		finally {
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
 	}
 
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)

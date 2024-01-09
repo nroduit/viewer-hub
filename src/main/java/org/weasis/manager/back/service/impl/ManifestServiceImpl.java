@@ -48,9 +48,10 @@ public class ManifestServiceImpl implements ManifestService {
 	@Async
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
+		boolean isRequestAuthenticated = authentication != null;
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
-				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria)
-				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria);
+				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, isRequestAuthenticated)
+				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, isRequestAuthenticated);
 
 		// Add token for arc queries which don't use wado login/password
 		addAuthenticationTokenInManifestHttpTags(authentication, manifest);
@@ -68,12 +69,14 @@ public class ManifestServiceImpl implements ManifestService {
 
 	/**
 	 * Build manifest with weasis search criteria
-	 * @param searchCriteria Search criteria
+	 *
+	 * @param searchCriteria         Search criteria
+	 * @param isRequestAuthenticated
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria) {
+	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria, boolean isRequestAuthenticated) {
 		log.debug("Building manifest without IHE search criteria");
-		Manifest manifest = new Manifest();
+		Manifest manifest = new Manifest(isRequestAuthenticated);
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
@@ -109,16 +112,14 @@ public class ManifestServiceImpl implements ManifestService {
 	}
 
 	/**
-	 * Add token authentication for arc queries which don't use wado login/password
-	 * @param authentication Authentication
+	 * Add token authentication to arc queries only for authenticated requests
+	 * @param authentication Authentication to evaluate
 	 * @param manifest Manifest to update
 	 */
 	private static void addAuthenticationTokenInManifestHttpTags(Authentication authentication, Manifest manifest) {
+		// If request is authenticated
 		if (authentication != null) {
 			manifest.getArcQueries()
-				// Set only to arc queries which do not use wado login/password
-				.stream()
-				.filter(a -> a.getWebLogin() == null || a.getWebLogin().isBlank())
 				.forEach(arcQuery -> arcQuery.getHttpTags()
 					.add(new HttpTag(HttpHeaders.AUTHORIZATION, "%s %s".formatted(
 							OAuth2AccessToken.TokenType.BEARER.getValue(),
@@ -128,17 +129,19 @@ public class ManifestServiceImpl implements ManifestService {
 
 	/**
 	 * Build manifest with IHE search criteria
+	 *
 	 * @param searchCriteria Search criteria
+	 * @param isRequestAuthenticated Flag to know if the request is authenticated
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria) {
+	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria, boolean isRequestAuthenticated) {
 		log.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
-		Manifest manifest = new Manifest();
+		Manifest manifest = new Manifest(isRequestAuthenticated);
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {

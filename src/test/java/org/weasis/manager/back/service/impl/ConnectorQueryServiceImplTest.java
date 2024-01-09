@@ -41,7 +41,7 @@ class ConnectorQueryServiceImplTest {
 		// Mock connectorConfigurationProperties
 		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
 
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
 
 		DbConnectorQueryProperty dbConnectorQueryProperty = new DbConnectorQueryProperty("select",
@@ -165,7 +165,7 @@ class ConnectorQueryServiceImplTest {
 
 		// Mock behaviour
 		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
 		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
 				new SearchCriteriaProperty(Set.of(QueryLevelType.PATIENT_ID)), wadoConnectorProperty, null, null);
@@ -222,7 +222,7 @@ class ConnectorQueryServiceImplTest {
 
 		// Mock behaviour
 		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
 		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
 				new SearchCriteriaProperty(Set.of(QueryLevelType.STUDY_INSTANCE_UID)), wadoConnectorProperty, null,
@@ -280,7 +280,7 @@ class ConnectorQueryServiceImplTest {
 
 		// Mock behaviour
 		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
 		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
 				new SearchCriteriaProperty(Set.of(QueryLevelType.STUDY_ACCESSION_NUMBER)), wadoConnectorProperty, null,
@@ -338,7 +338,7 @@ class ConnectorQueryServiceImplTest {
 
 		// Mock behaviour
 		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
 		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
 				new SearchCriteriaProperty(Set.of(QueryLevelType.SERIE_INSTANCE_UID)), wadoConnectorProperty, null,
@@ -396,7 +396,7 @@ class ConnectorQueryServiceImplTest {
 
 		// Mock behaviour
 		LinkedHashMap<String, ConnectorProperty> config = new LinkedHashMap<>();
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, null);
 		ConnectorProperty connectorPropertyDicomA = new ConnectorProperty("idDicomA", ConnectorType.DICOM,
 				new SearchCriteriaProperty(Set.of(QueryLevelType.SOP_INSTANCE_UID)), wadoConnectorProperty, null, null);

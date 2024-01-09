@@ -54,7 +54,7 @@ class DbConnectorQueryServiceImplTest {
 				"sopInstanceUidColumn");
 		DbConnectorProperty dbConnectorProperty = new DbConnectorProperty("user", "password", "uri", "driver",
 				dbConnectorQueryProperty);
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", "login", "password",
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
 		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),
 				wadoConnectorProperty, dbConnectorProperty, null);

@@ -50,15 +50,14 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
 					dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
-							searchCriteria);
-				}
+							searchCriteria);				}
 			}
 		});
 	}
 
 	@Override
 	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids,
-			LinkedHashSet<String> archives) {
+										   LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
@@ -76,7 +75,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 
 	@Override
 	public void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
-			LinkedHashSet<String> archives) {
+											   LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
 		retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {

@@ -1,5 +1,6 @@
 package org.weasis.manager.back.model.manifest;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -7,6 +8,8 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import jakarta.validation.Valid;
+import lombok.*;
+import org.apache.commons.lang3.StringUtils;
 import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.model.selection.Selections;
@@ -21,6 +24,11 @@ import java.util.stream.Collectors;
  * retrieve Corresponds to this validation file:
  * https://github.com/nroduit/Weasis/blob/master/weasis-dicom/weasis-dicom-explorer/src/main/resources/config/manifest.xsd
  */
+@Getter
+@Setter
+@NoArgsConstructor
+@EqualsAndHashCode
+@ToString
 @JacksonXmlRootElement(localName = "manifest")
 public class Manifest implements Serializable {
 
@@ -35,7 +43,7 @@ public class Manifest implements Serializable {
 
 	@JacksonXmlElementWrapper(useWrapping = false)
 	@JsonProperty("arcQuery")
-	private List<ArcQuery> arcQueries;
+	private List<ArcQuery> arcQueries = new ArrayList<>();
 
 	// TODO later: to validate with xml and implement
 	private List<Presentation> presentations;
@@ -46,60 +54,11 @@ public class Manifest implements Serializable {
 	@JsonInclude(Include.NON_EMPTY)
 	private String uid;
 
-	public Manifest() {
-		this.arcQueries = new ArrayList<>();
-	}
+	@JsonIgnore
+	private boolean isRequestAuthenticated;
 
-	public List<ArcQuery> getArcQueries() {
-		return arcQueries;
-	}
-
-	public void setArcQueries(List<ArcQuery> arcQueries) {
-		this.arcQueries = arcQueries;
-	}
-
-	public String getUid() {
-		return uid;
-	}
-
-	public void setUid(String uid) {
-		this.uid = uid;
-	}
-
-	public List<Presentation> getPresentations() {
-		return presentations;
-	}
-
-	public void setPresentations(List<Presentation> presentations) {
-		this.presentations = presentations;
-	}
-
-	public List<Selections> getSelections() {
-		return selections;
-	}
-
-	public void setSelections(List<Selections> selections) {
-		this.selections = selections;
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || getClass() != o.getClass()) {
-			return false;
-		}
-		Manifest manifest = (Manifest) o;
-		return Objects.equals(xmlns, manifest.xmlns) && Objects.equals(xmlnsXsi, manifest.xmlnsXsi)
-				&& Objects.equals(arcQueries, manifest.arcQueries)
-				&& Objects.equals(presentations, manifest.presentations)
-				&& Objects.equals(selections, manifest.selections) && Objects.equals(uid, manifest.uid);
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(xmlns, xmlnsXsi, arcQueries, presentations, selections, uid);
+	public Manifest(boolean isRequestAuthenticated) {
+		this.isRequestAuthenticated = isRequestAuthenticated;
 	}
 
 	/**
@@ -168,14 +127,15 @@ public class Manifest implements Serializable {
 		ArcQuery arcQuery = new ArcQuery();
 		// Arc id
 		arcQuery.setArcId(connector.getId());
-		// Base url
-		arcQuery.setBaseUrl(connector.getWado().getUrl());
+
+		// Base url (if request is authenticated use property wado/url otherwise use basic authentication url)
+		arcQuery.setBaseUrl(isRequestAuthenticated ? connector.getWado().getUrl() : connector.getWado().getBasicAuthentication().getUrl());
 
 		// Web login
-		String wadoLogin = connector.getWado().getLogin();
-		String wadoPassword = connector.getWado().getPassword();
-		if (wadoLogin != null && wadoPassword != null && !wadoLogin.isBlank() && !wadoPassword.isBlank()) {
-			// Case wado settings are sets
+		String wadoLogin = connector.getWado().getBasicAuthentication().getLogin();
+		String wadoPassword = connector.getWado().getBasicAuthentication().getPassword();
+		if (!isRequestAuthenticated && StringUtils.isNotBlank(wadoLogin) && StringUtils.isNotBlank(wadoPassword)) {
+			// Encode in base64 login:password
 			arcQuery.setWebLogin(Base64.getEncoder()
 				.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
 		}
@@ -196,13 +156,6 @@ public class Manifest implements Serializable {
 			.collect(Collectors.toSet()));
 
 		getArcQueries().add(arcQuery);
-	}
-
-	@Override
-	public String toString() {
-		return "Manifest{" + "\nxmlns='" + xmlns + '\'' + ", \nxmlnsXsi='" + xmlnsXsi + '\'' + ", \narcQueries="
-				+ arcQueries + ", \npresentations=" + presentations + ", \nselections=" + selections + ", \nuid='" + uid
-				+ '\'' + '}';
 	}
 
 }
