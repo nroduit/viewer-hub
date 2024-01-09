@@ -13,14 +13,13 @@ public interface DicomConnectorQueryService {
 
 	/**
 	 * Fill manifest from patients ids requests with dicom connector
-	 *
-	 * @param manifest       Manifest to fill
-	 * @param patientIds     Patient ids to look for
-	 * @param connector      Connector properties
+	 * @param manifest Manifest to fill
+	 * @param patientIds Patient ids to look for
+	 * @param connector Connector properties
 	 * @param searchCriteria Search criteria
 	 */
 	void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds, ConnectorProperty connector,
-										   SearchCriteria searchCriteria);
+			SearchCriteria searchCriteria);
 
 	/**
 	 * Fill manifest from study instance uids requests with dicom connector

@@ -21,13 +21,14 @@ import java.util.Set;
 @Validated
 public class WadoConnectorProperty {
 
-
-	// Wado url: if request is authenticated use this url to retrieve images by adding the access token of weasis-manager
+	// Wado url: if request is authenticated use this url to retrieve images by adding the
+	// access token of weasis-manager
 	// in the manifest => arc query / http tags
 	@NotBlank
 	private String url;
 
-	// If request is not authenticated use basic authentication to retrieve images with credentials from this property
+	// If request is not authenticated use basic authentication to retrieve images with
+	// credentials from this property
 	@NotNull
 	private BasicAuthenticationProperty basicAuthentication;
 

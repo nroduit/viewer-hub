@@ -128,8 +128,10 @@ public class Manifest implements Serializable {
 		// Arc id
 		arcQuery.setArcId(connector.getId());
 
-		// Base url (if request is authenticated use property wado/url otherwise use basic authentication url)
-		arcQuery.setBaseUrl(isRequestAuthenticated ? connector.getWado().getUrl() : connector.getWado().getBasicAuthentication().getUrl());
+		// Base url (if request is authenticated use property wado/url otherwise use basic
+		// authentication url)
+		arcQuery.setBaseUrl(isRequestAuthenticated ? connector.getWado().getUrl()
+				: connector.getWado().getBasicAuthentication().getUrl());
 
 		// Web login
 		String wadoLogin = connector.getWado().getBasicAuthentication().getLogin();

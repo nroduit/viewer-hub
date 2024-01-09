@@ -46,8 +46,9 @@ class DicomConnectorQueryServiceImplTest {
 				"sopInstanceUidColumn");
 		DbConnectorProperty dbConnectorProperty = new DbConnectorProperty("user", "password", "uri", "driver",
 				dbConnectorQueryProperty);
-		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url", new BasicAuthenticationProperty("url", "login", "password"),
-				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
+		WadoConnectorProperty wadoConnectorProperty = new WadoConnectorProperty("url",
+				new BasicAuthenticationProperty("url", "login", "password"), "transferSyntaxUid", 0, true,
+				"additionnalParameters", null, new HashMap<>());
 		DicomConnectorProperty dicomConnectorProperty = new DicomConnectorProperty("callingAet", "aet", "host", 1, null,
 				null, null);
 		connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM,

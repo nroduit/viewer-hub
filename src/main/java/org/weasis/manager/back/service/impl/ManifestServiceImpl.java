@@ -69,12 +69,12 @@ public class ManifestServiceImpl implements ManifestService {
 
 	/**
 	 * Build manifest with weasis search criteria
-	 *
-	 * @param searchCriteria         Search criteria
+	 * @param searchCriteria Search criteria
 	 * @param isRequestAuthenticated
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria, boolean isRequestAuthenticated) {
+	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
+			boolean isRequestAuthenticated) {
 		log.debug("Building manifest without IHE search criteria");
 		Manifest manifest = new Manifest(isRequestAuthenticated);
 
@@ -129,12 +129,12 @@ public class ManifestServiceImpl implements ManifestService {
 
 	/**
 	 * Build manifest with IHE search criteria
-	 *
 	 * @param searchCriteria Search criteria
 	 * @param isRequestAuthenticated Flag to know if the request is authenticated
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria, boolean isRequestAuthenticated) {
+	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,
+			boolean isRequestAuthenticated) {
 		log.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
