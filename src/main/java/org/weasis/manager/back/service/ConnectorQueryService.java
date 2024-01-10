@@ -1,9 +1,10 @@
 package org.weasis.manager.back.service;
 
-import java.util.LinkedHashSet;
-import java.util.Set;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
+
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 /**
  * Used to make requests to the different configured connectors

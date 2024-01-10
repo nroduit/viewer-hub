@@ -3,14 +3,17 @@ package org.weasis.manager.back.service.impl;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpHeaders;
 import org.springframework.scheduling.annotation.Async;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.core.OAuth2AccessToken;
+import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Service;
-import org.weasis.manager.back.config.properties.SearchCriteriaConfigurationProperties;
 import org.weasis.manager.back.enums.IHERequestType;
-import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
+import org.weasis.manager.back.model.manifest.HttpTag;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
@@ -25,9 +28,6 @@ import java.util.Set;
 @Slf4j
 public class ManifestServiceImpl implements ManifestService {
 
-	// Properties
-	final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties;
-
 	// Services
 	private final CacheService cacheService;
 
@@ -39,20 +39,22 @@ public class ManifestServiceImpl implements ManifestService {
 	 * @param connectorQueryService Connector query service
 	 */
 	@Autowired
-	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService,
-			final SearchCriteriaConfigurationProperties searchCriteriaConfigurationProperties) {
+	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService) {
 		this.cacheService = cacheService;
 		this.connectorQueryService = connectorQueryService;
-		this.searchCriteriaConfigurationProperties = searchCriteriaConfigurationProperties;
 	}
 
 	@Override
 	@Async
-	public void buildManifest(String key, @Valid SearchCriteria searchCriteria) {
+	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
+		boolean isRequestAuthenticated = authentication != null;
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
-				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria)
-				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria);
+				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, isRequestAuthenticated)
+				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, isRequestAuthenticated);
+
+		// Add token for arc queries which don't use wado login/password
+		addAuthenticationTokenInManifestHttpTags(authentication, manifest);
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
@@ -68,43 +70,40 @@ public class ManifestServiceImpl implements ManifestService {
 	/**
 	 * Build manifest with weasis search criteria
 	 * @param searchCriteria Search criteria
+	 * @param isRequestAuthenticated
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria) {
+	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
+			boolean isRequestAuthenticated) {
 		log.debug("Building manifest without IHE search criteria");
-		Manifest manifest = new Manifest();
+		Manifest manifest = new Manifest(isRequestAuthenticated);
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
 		// Sop Instance Uid
-		if (!searchCriteria.getObjectUID().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
+		if (!searchCriteria.getObjectUID().isEmpty()) {
 			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
 					searchCriteria.getArchive());
 		}
 		// Series Instance Uid
-		if (!searchCriteria.getSeriesUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-			.contains(QueryLevelType.SERIE_INSTANCE_UID)) {
+		if (!searchCriteria.getSeriesUID().isEmpty()) {
 			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
 					searchCriteria.getArchive());
 		}
 		// Accession Number
-		if (!searchCriteria.getAccessionNumber().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-			.contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+		if (!searchCriteria.getAccessionNumber().isEmpty()) {
 			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 					searchCriteria.getArchive());
 		}
 		// Study Uid
-		if (!searchCriteria.getStudyUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-			.contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+		if (!searchCriteria.getStudyUID().isEmpty()) {
 			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 					searchCriteria.getArchive());
 		}
 		// Patient Id
-		if (!searchCriteria.getPatientID().isEmpty()
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
+		if (!searchCriteria.getPatientID().isEmpty()) {
 			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
 		}
 
@@ -113,36 +112,50 @@ public class ManifestServiceImpl implements ManifestService {
 	}
 
 	/**
+	 * Add token authentication to arc queries only for authenticated requests
+	 * @param authentication Authentication to evaluate
+	 * @param manifest Manifest to update
+	 */
+	private static void addAuthenticationTokenInManifestHttpTags(Authentication authentication, Manifest manifest) {
+		// If request is authenticated
+		if (authentication != null) {
+			manifest.getArcQueries()
+				.forEach(arcQuery -> arcQuery.getHttpTags()
+					.add(new HttpTag(HttpHeaders.AUTHORIZATION, "%s %s".formatted(
+							OAuth2AccessToken.TokenType.BEARER.getValue(),
+							((DefaultOidcUser) (authentication.getPrincipal())).getIdToken().getTokenValue()))));
+		}
+	}
+
+	/**
 	 * Build manifest with IHE search criteria
 	 * @param searchCriteria Search criteria
+	 * @param isRequestAuthenticated Flag to know if the request is authenticated
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria) {
+	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,
+			boolean isRequestAuthenticated) {
 		log.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
-		Manifest manifest = new Manifest();
+		Manifest manifest = new Manifest(isRequestAuthenticated);
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
-			if (!searchCriteria.getAccessionNumber().isEmpty()
-					&& !searchCriteriaConfigurationProperties.getDeactivated()
-						.contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
+			if (!searchCriteria.getAccessionNumber().isEmpty()) {
 				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 						searchCriteria.getArchive());
 			}
-			else if (!searchCriteria.getStudyUID().isEmpty() && !searchCriteriaConfigurationProperties.getDeactivated()
-				.contains(QueryLevelType.STUDY_INSTANCE_UID)) {
+			else if (!searchCriteria.getStudyUID().isEmpty()) {
 				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 						searchCriteria.getArchive());
 			}
 		}
 		// Patient level
-		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT
-				&& !searchCriteriaConfigurationProperties.getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
+		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
 			connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
 		}
 

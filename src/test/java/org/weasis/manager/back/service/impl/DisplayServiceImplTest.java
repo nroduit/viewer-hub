@@ -38,7 +38,7 @@ class DisplayServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(cacheServiceMock, Mockito.times(1))
@@ -55,10 +55,11 @@ class DisplayServiceImplTest {
 			.thenReturn(null);
 
 		// Call service
-		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.never()).buildManifest(Mockito.anyString(), Mockito.any());
+		Mockito.verify(manifestServiceMock, Mockito.never())
+			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -71,10 +72,11 @@ class DisplayServiceImplTest {
 			.thenReturn("key");
 
 		// Call service
-		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.times(1)).buildManifest(Mockito.anyString(), Mockito.any());
+		Mockito.verify(manifestServiceMock, Mockito.times(1))
+			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -91,7 +93,7 @@ class DisplayServiceImplTest {
 			.thenReturn("key");
 
 		// Call service
-		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
 		assertEquals(
@@ -114,7 +116,7 @@ class DisplayServiceImplTest {
 			.thenReturn("key");
 
 		// Call service
-		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria);
+		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
 		assertEquals(

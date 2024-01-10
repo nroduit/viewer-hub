@@ -4,6 +4,7 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.springframework.web.util.UriComponentsBuilder;
 import org.weasis.manager.back.constant.CommandName;
@@ -34,14 +35,14 @@ public class DisplayServiceImpl implements DisplayService {
 	}
 
 	@Override
-	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria) {
+	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Hash parameters to build the key
 		String key = cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
 
 		// Check if key exists in the redis cache
 		if (cacheService.getManifest(key) == null) {
 			// If not existing build the manifest asynchronously
-			manifestService.buildManifest(key, searchCriteria);
+			manifestService.buildManifest(key, searchCriteria, authentication);
 		}
 
 		// Build the launch url

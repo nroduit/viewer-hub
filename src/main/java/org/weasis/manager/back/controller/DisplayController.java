@@ -1,9 +1,13 @@
 package org.weasis.manager.back.controller;
 
+import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
@@ -41,7 +45,7 @@ public class DisplayController {
 	}
 
 	/**
-	 * Launch Weasis depending on IHE search criteria
+	 * Launch Weasis depending on IHE search criteria: unsecured version
 	 * @param weasisIHESearchCriteria Weasis IHE Search Criteria
 	 * @param extCfg Ext config
 	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
@@ -49,18 +53,43 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchWeasisWithIHEParameters(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
+	public RedirectView launchWeasisWithIHEParameters(Authentication authentication,
+			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		// TODO: workaround=> currently not working with different name => conflict ? to
-		// do JacksonConfig
+		// TODO: workaround=> currently not working with different name => conflict ?
+		// to do JacksonConfig
 		weasisIHESearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisIHESearchCriteria);
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria));
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
 	}
 
 	/**
-	 * Launch Weasis depending on search criteria
+	 * Launch Weasis depending on IHE search criteria: secured version
+	 * @param weasisIHESearchCriteria Weasis IHE Search Criteria
+	 * @param extCfg Ext config
+	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * Build also the manifest corresponding to the search criteria if not present in the
+	 * cache.
+	 */
+	@GetMapping(EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH)
+	public RedirectView launchAuthWeasisWithIHEParameters(
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
+			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
+		try {
+			return launchWeasisWithIHEParameters(authentication, weasisIHESearchCriteria, extCfg);
+		}
+		finally {
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
+	}
+
+	/**
+	 * Launch Weasis depending on search criteria: unsecured version
 	 * @param weasisSearchCriteria Weasis Search Criteria
 	 * @param extCfg Ext config
 	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
@@ -68,26 +97,51 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.WEASIS_PATH)
-	public RedirectView launchWeasisWithoutIHEParameters(@Valid WeasisSearchCriteria weasisSearchCriteria,
+	public RedirectView launchWeasisWithoutIHEParameters(Authentication authentication,
+			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
-		// TODO: workaround=> currently not working with different name => conflict ? to
-		// do JacksonConfig
+		// TODO: workaround=> currently not working with different name => conflict ?
+		// to do JacksonConfig
 		weasisSearchCriteria.setExtCfg(extCfg);
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisSearchCriteria);
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria));
+		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
+	}
+
+	/**
+	 * Launch Weasis depending on search criteria: secured version
+	 * @param weasisSearchCriteria Weasis Search Criteria
+	 * @param extCfg Ext config
+	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * Build also the manifest corresponding to the search criteria if not present in the
+	 * cache.
+	 */
+	@GetMapping(EndPoint.AUTH_WEASIS_PATH)
+	public RedirectView launchAuthWeasisWithoutIHEParameters(
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@Valid WeasisSearchCriteria weasisSearchCriteria,
+			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
+		try {
+			return launchWeasisWithoutIHEParameters(authentication, weasisSearchCriteria, extCfg);
+		}
+		finally {
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
 	}
 
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-		return launchWeasisWithIHEParameters(weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
+		return launchWeasisWithIHEParameters(null, weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
 	}
 
 	@PostMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
-		return launchWeasisWithoutIHEParameters(weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
+		return launchWeasisWithoutIHEParameters(null, weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
 	}
 
 }

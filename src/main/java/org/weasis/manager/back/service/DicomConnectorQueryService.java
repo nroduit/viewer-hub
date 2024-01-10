@@ -1,9 +1,10 @@
 package org.weasis.manager.back.service;
 
-import java.util.Set;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.model.property.ConnectorProperty;
+
+import java.util.Set;
 
 /**
  * Used to make requests to the different configured Dicom connectors

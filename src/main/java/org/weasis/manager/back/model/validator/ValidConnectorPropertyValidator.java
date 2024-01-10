@@ -18,6 +18,7 @@ package org.weasis.manager.back.model.validator;
 
 import jakarta.validation.ConstraintValidator;
 import jakarta.validation.ConstraintValidatorContext;
+import org.apache.commons.lang3.StringUtils;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 
@@ -30,38 +31,35 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 
 	@Override
 	public boolean isValid(ConnectorProperty connector, ConstraintValidatorContext constraintValidatorContext) {
+		// Check wado: use to retrieve the image from the viewer
+		// Both basic and oauth2 authorization are currently mandatory
+		if (StringUtils.isBlank(connector.getWado().getUrl()) || connector.getWado().getBasicAuthentication() == null
+				|| StringUtils.isBlank(connector.getWado().getBasicAuthentication().getUrl())) {
+			return false;
+		}
 
 		// Case database configuration
 		if (Objects.equals(connector.getType(), ConnectorType.DB) && connector.getDbConnector() != null
-				&& connector.getDbConnector().getDriver() != null && !connector.getDbConnector().getDriver().isBlank()
-				&& connector.getDbConnector().getUri() != null && !connector.getDbConnector().getUri().isBlank()
-				&& connector.getDbConnector().getUser() != null && !connector.getDbConnector().getUser().isBlank()
-				&& connector.getDbConnector().getPassword() != null
-				&& !connector.getDbConnector().getPassword().isBlank() && connector.getDbConnector().getQuery() != null
-				&& connector.getDbConnector().getQuery().getSelect() != null
-				&& !connector.getDbConnector().getQuery().getSelect().isBlank()
-				&& connector.getDbConnector().getQuery().getAccessionNumberColumn() != null
-				&& !connector.getDbConnector().getQuery().getAccessionNumberColumn().isBlank()
-				&& connector.getDbConnector().getQuery().getPatientIdColumn() != null
-				&& !connector.getDbConnector().getQuery().getPatientIdColumn().isBlank()
-				&& connector.getDbConnector().getQuery().getStudyInstanceUidColumn() != null
-				&& !connector.getDbConnector().getQuery().getStudyInstanceUidColumn().isBlank()
-				&& connector.getDbConnector().getQuery().getSerieInstanceUidColumn() != null
-				&& !connector.getDbConnector().getQuery().getSerieInstanceUidColumn().isBlank()
-				&& connector.getDbConnector().getQuery().getSopInstanceUidColumn() != null
-				&& !connector.getDbConnector().getQuery().getSopInstanceUidColumn().isBlank()) {
+				&& StringUtils.isNotBlank(connector.getDbConnector().getDriver())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getUri())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getUser())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getPassword())
+				&& connector.getDbConnector().getQuery() != null
+				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getSelect())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getAccessionNumberColumn())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getPatientIdColumn())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getStudyInstanceUidColumn())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getSerieInstanceUidColumn())
+				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getSopInstanceUidColumn())) {
 			return true;
 		}
 		else {
 			// Case dicom configuration
 			return Objects.equals(connector.getType(), ConnectorType.DICOM) && connector.getDicomConnector() != null
-					&& connector.getDicomConnector().getAet() != null
-					&& !connector.getDicomConnector().getAet().isBlank()
-					&& connector.getDicomConnector().getHost() != null
-					&& !connector.getDicomConnector().getHost().isBlank()
+					&& StringUtils.isNotBlank(connector.getDicomConnector().getAet())
+					&& StringUtils.isNotBlank(connector.getDicomConnector().getHost())
 					&& connector.getDicomConnector().getPort() != 0
-					&& connector.getDicomConnector().getCallingAet() != null
-					&& !connector.getDicomConnector().getCallingAet().isBlank();
+					&& StringUtils.isNotBlank(connector.getDicomConnector().getCallingAet());
 		}
 	}
 
