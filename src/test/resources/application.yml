@@ -35,13 +35,22 @@ connector:
       search-criteria:
         deactivated:
       # ----------   Wado -------------
+      # Used to retrieve images from manifest
       wado:
-        #   WADO server base URL
-        url: test
-        basic-authentication:
-          url: test
-          login: test
-          password: test
+        authentication:
+          # Used to force usage of basic authentication parameters to retrieve images (even if request is authenticated)
+          force-basic: false
+          # If request is authenticated: retrieve the token from the authenticated request and inject it in the manifest for Weasis to get the images
+          oauth2:
+            # Url used to retrieve images by adding authenticated request token in manifest
+            url: test
+          # Retrieve the images by using this basic authentication parameters
+          basic:
+            # Url used to retrieve images by using basic authentication
+            url: test
+            # Basic credentials
+            login: test
+            password: test
       # --------   For dicom ----------
       dicom-connector:
         calling-aet: test
