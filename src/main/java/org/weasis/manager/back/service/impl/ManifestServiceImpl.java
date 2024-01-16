@@ -3,17 +3,13 @@ package org.weasis.manager.back.service.impl;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpHeaders;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.oauth2.core.OAuth2AccessToken;
-import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
-import org.weasis.manager.back.model.manifest.HttpTag;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
@@ -48,13 +44,9 @@ public class ManifestServiceImpl implements ManifestService {
 	@Async
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
-		boolean isRequestAuthenticated = authentication != null;
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
-				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, isRequestAuthenticated)
-				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, isRequestAuthenticated);
-
-		// Add token for arc queries which don't use wado login/password
-		addAuthenticationTokenInManifestHttpTags(authentication, manifest);
+				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication)
+				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication);
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
@@ -70,13 +62,14 @@ public class ManifestServiceImpl implements ManifestService {
 	/**
 	 * Build manifest with weasis search criteria
 	 * @param searchCriteria Search criteria
-	 * @param isRequestAuthenticated
+	 * @param authentication Authentication: used to know depending on the connector if
+	 * basic or oAuth2 wado parameters should be used
 	 * @return Manifest built
 	 */
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
-			boolean isRequestAuthenticated) {
+			Authentication authentication) {
 		log.debug("Building manifest without IHE search criteria");
-		Manifest manifest = new Manifest(isRequestAuthenticated);
+		Manifest manifest = new Manifest(authentication);
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
@@ -112,36 +105,21 @@ public class ManifestServiceImpl implements ManifestService {
 	}
 
 	/**
-	 * Add token authentication to arc queries only for authenticated requests
-	 * @param authentication Authentication to evaluate
-	 * @param manifest Manifest to update
-	 */
-	private static void addAuthenticationTokenInManifestHttpTags(Authentication authentication, Manifest manifest) {
-		// If request is authenticated
-		if (authentication != null) {
-			manifest.getArcQueries()
-				.forEach(arcQuery -> arcQuery.getHttpTags()
-					.add(new HttpTag(HttpHeaders.AUTHORIZATION, "%s %s".formatted(
-							OAuth2AccessToken.TokenType.BEARER.getValue(),
-							((DefaultOidcUser) (authentication.getPrincipal())).getIdToken().getTokenValue()))));
-		}
-	}
-
-	/**
 	 * Build manifest with IHE search criteria
 	 * @param searchCriteria Search criteria
-	 * @param isRequestAuthenticated Flag to know if the request is authenticated
+	 * @param authentication Authentication: used to know depending on the connector if
+	 * basic or oAuth2 wado parameters should be used
 	 * @return Manifest built
 	 */
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,
-			boolean isRequestAuthenticated) {
+			Authentication authentication) {
 		log.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
-		Manifest manifest = new Manifest(isRequestAuthenticated);
+		Manifest manifest = new Manifest(authentication);
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {

@@ -33,8 +33,8 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 	public boolean isValid(ConnectorProperty connector, ConstraintValidatorContext constraintValidatorContext) {
 		// Check wado: use to retrieve the image from the viewer
 		// Both basic and oauth2 authorization are currently mandatory
-		if (StringUtils.isBlank(connector.getWado().getUrl()) || connector.getWado().getBasicAuthentication() == null
-				|| StringUtils.isBlank(connector.getWado().getBasicAuthentication().getUrl())) {
+		if (StringUtils.isBlank(connector.getWado().getAuthentication().getOauth2().getUrl())
+				|| StringUtils.isBlank(connector.getWado().getAuthentication().getBasic().getUrl())) {
 			return false;
 		}
 

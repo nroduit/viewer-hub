@@ -10,6 +10,10 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import jakarta.validation.Valid;
 import lombok.*;
 import org.apache.commons.lang3.StringUtils;
+import org.springframework.http.HttpHeaders;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.core.OAuth2AccessToken;
+import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.model.selection.Selections;
@@ -55,10 +59,10 @@ public class Manifest implements Serializable {
 	private String uid;
 
 	@JsonIgnore
-	private boolean isRequestAuthenticated;
+	private Authentication authentication;
 
-	public Manifest(boolean isRequestAuthenticated) {
-		this.isRequestAuthenticated = isRequestAuthenticated;
+	public Manifest(Authentication authentication) {
+		this.authentication = authentication;
 	}
 
 	/**
@@ -127,20 +131,8 @@ public class Manifest implements Serializable {
 		ArcQuery arcQuery = new ArcQuery();
 		// Arc id
 		arcQuery.setArcId(connector.getId());
-
-		// Base url (if request is authenticated use property wado/url otherwise use basic
-		// authentication url)
-		arcQuery.setBaseUrl(isRequestAuthenticated ? connector.getWado().getUrl()
-				: connector.getWado().getBasicAuthentication().getUrl());
-
-		// Web login
-		String wadoLogin = connector.getWado().getBasicAuthentication().getLogin();
-		String wadoPassword = connector.getWado().getBasicAuthentication().getPassword();
-		if (!isRequestAuthenticated && StringUtils.isNotBlank(wadoLogin) && StringUtils.isNotBlank(wadoPassword)) {
-			// Encode in base64 login:password
-			arcQuery.setWebLogin(Base64.getEncoder()
-				.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
-		}
+		// Manage wado authentication in order for Weasis to retrieve the images
+		handleArcQueryWadoAuthentication(arcQuery, connector);
 		// Require Only SOP InstanceUID
 		arcQuery.setRequireOnlySOPInstanceUID(connector.getWado().getRequireOnlySOPInstanceUID() != null
 				&& connector.getWado().getRequireOnlySOPInstanceUID());
@@ -148,16 +140,56 @@ public class Manifest implements Serializable {
 		arcQuery.setAdditionnalParameters(connector.getWado().getAdditionnalParameters());
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
-
 		// Http Tags
-		arcQuery.setHttpTags(connector.getWado()
-			.getHttpTags()
-			.keySet()
-			.stream()
-			.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
-			.collect(Collectors.toSet()));
+		arcQuery.getHttpTags()
+			.addAll(connector.getWado()
+				.getHttpTags()
+				.keySet()
+				.stream()
+				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
+				.collect(Collectors.toSet()));
 
 		getArcQueries().add(arcQuery);
+	}
+
+	/**
+	 * Manage wado authentication in order for Weasis to retrieve the images. <br/>
+	 * Rules: <br/>
+	 * - if property force basic is set to true, use the basic authentication parameters
+	 * (even if the request is authenticated) <br/>
+	 * - if property force basic is set to false: <br/>
+	 * -- if request is authenticated: set the oauth2 access token of the request in
+	 * httpTags and use oauth2 url property <br/>
+	 * -- if request is not authenticated: use the basic authentication parameters
+	 * @param arcQuery arcQuery to fill
+	 * @param connector Connector properties
+	 */
+	private void handleArcQueryWadoAuthentication(ArcQuery arcQuery, ConnectorProperty connector) {
+		boolean isRequestAuthenticated = authentication != null;
+		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic() || !isRequestAuthenticated;
+
+		// Basic authentication: set basic authentication url + encode in base64
+		// "login:password" and set it in weblogin field
+		if (shouldUseBasic) {
+			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getBasic().getUrl());
+			// Web login
+			String wadoLogin = connector.getWado().getAuthentication().getBasic().getLogin();
+			String wadoPassword = connector.getWado().getAuthentication().getBasic().getPassword();
+			if (StringUtils.isNotBlank(wadoLogin) && StringUtils.isNotBlank(wadoPassword)) {
+				// Encode in base64 login:password
+				arcQuery.setWebLogin(Base64.getEncoder()
+					.encodeToString("%s:%s".formatted(wadoLogin.trim(), wadoPassword.trim()).getBytes()));
+			}
+		}
+		// Request authenticated and not force to use basic parameters: use oAuth2 access
+		// token of the authenticated request and set it in the httpTag field
+		else {
+			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getOauth2().getUrl());
+			arcQuery.getHttpTags()
+				.add(new HttpTag(HttpHeaders.AUTHORIZATION,
+						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(),
+								((DefaultOidcUser) (authentication.getPrincipal())).getIdToken().getTokenValue())));
+		}
 	}
 
 }

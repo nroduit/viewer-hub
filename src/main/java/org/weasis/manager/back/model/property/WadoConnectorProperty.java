@@ -1,6 +1,5 @@
 package org.weasis.manager.back.model.property;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
@@ -21,16 +20,8 @@ import java.util.Set;
 @Validated
 public class WadoConnectorProperty {
 
-	// Wado url: if request is authenticated use this url to retrieve images by adding the
-	// access token of weasis-manager
-	// in the manifest => arc query / http tags
-	@NotBlank
-	private String url;
-
-	// If request is not authenticated use basic authentication to retrieve images with
-	// credentials from this property
 	@NotNull
-	private BasicAuthenticationProperty basicAuthentication;
+	private AuthenticationProperty authentication;
 
 	private String transferSyntaxUid;
 
@@ -46,13 +37,12 @@ public class WadoConnectorProperty {
 
 	private Map<String, String> httpTags = new HashMap<>();
 
-	public WadoConnectorProperty(String url, BasicAuthenticationProperty basicAuthentication, String transferSyntaxUid,
+	public WadoConnectorProperty(AuthenticationProperty authentication, String transferSyntaxUid,
 			Integer compressionRate, Boolean requireOnlySOPInstanceUID, String additionnalParameters,
 			Set<@Pattern(
 					regexp = "0x[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]") String> overrideDicomTags,
 			Map<String, String> httpTags) {
-		this.url = url;
-		this.basicAuthentication = basicAuthentication;
+		this.authentication = authentication;
 		this.transferSyntaxUid = transferSyntaxUid;
 		this.compressionRate = compressionRate;
 		this.requireOnlySOPInstanceUID = requireOnlySOPInstanceUID;
