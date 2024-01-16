@@ -62,7 +62,8 @@ public class ManifestServiceImpl implements ManifestService {
 	/**
 	 * Build manifest with weasis search criteria
 	 * @param searchCriteria Search criteria
-	 * @param authentication Authentication: used to know depending on the connector if basic or oAuth2 wado parameters should be used
+	 * @param authentication Authentication: used to know depending on the connector if
+	 * basic or oAuth2 wado parameters should be used
 	 * @return Manifest built
 	 */
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
@@ -106,7 +107,8 @@ public class ManifestServiceImpl implements ManifestService {
 	/**
 	 * Build manifest with IHE search criteria
 	 * @param searchCriteria Search criteria
-	 * @param authentication Authentication: used to know depending on the connector if basic or oAuth2 wado parameters should be used
+	 * @param authentication Authentication: used to know depending on the connector if
+	 * basic or oAuth2 wado parameters should be used
 	 * @return Manifest built
 	 */
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,

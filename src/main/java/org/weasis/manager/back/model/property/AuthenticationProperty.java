@@ -17,7 +17,8 @@ import org.springframework.validation.annotation.Validated;
 @NoArgsConstructor
 public class AuthenticationProperty {
 
-	// Used to force usage of basic authentication parameters to retrieve images (even if request is authenticated)
+	// Used to force usage of basic authentication parameters to retrieve images (even if
+	// request is authenticated)
 	@NotNull
 	private Boolean forceBasic;
 

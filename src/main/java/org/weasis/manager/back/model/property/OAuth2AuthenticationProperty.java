@@ -14,8 +14,10 @@ import org.springframework.validation.annotation.Validated;
 @NoArgsConstructor
 public class OAuth2AuthenticationProperty {
 
-	// Wado url: if request is authenticated, use this url to retrieve images by adding the oauth2 authenticated
-	// request access token in the manifest in order for Weasis to retrieve the images => arc query / http tags
+	// Wado url: if request is authenticated, use this url to retrieve images by adding
+	// the oauth2 authenticated
+	// request access token in the manifest in order for Weasis to retrieve the images =>
+	// arc query / http tags
 	@NotBlank
 	private String url;
 
