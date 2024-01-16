@@ -141,12 +141,12 @@ public class Manifest implements Serializable {
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
 		// Http Tags
-		arcQuery.setHttpTags(connector.getWado()
-			.getHttpTags()
-			.keySet()
-			.stream()
-			.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
-			.collect(Collectors.toSet()));
+		arcQuery.getHttpTags().addAll(connector.getWado()
+				.getHttpTags()
+				.keySet()
+				.stream()
+				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
+				.collect(Collectors.toSet()));
 
 		getArcQueries().add(arcQuery);
 	}
