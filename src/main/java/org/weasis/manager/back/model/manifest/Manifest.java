@@ -141,7 +141,8 @@ public class Manifest implements Serializable {
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
 		// Http Tags
-		arcQuery.getHttpTags().addAll(connector.getWado()
+		arcQuery.getHttpTags()
+			.addAll(connector.getWado()
 				.getHttpTags()
 				.keySet()
 				.stream()
@@ -152,12 +153,14 @@ public class Manifest implements Serializable {
 	}
 
 	/**
-	 * Manage wado authentication in order for Weasis to retrieve the images. Rules: - if
-	 * property force basic is set to true, use the basic authentication parameters (even
-	 * if the request is authenticated) - if property force basic is set to false: -- if
-	 * request is authenticated: set the oauth2 access token of the request in httpTags
-	 * and use oauth2 url property -- if request is not authenticated: use the basic
-	 * authentication parameters
+	 * Manage wado authentication in order for Weasis to retrieve the images. <br/>
+	 * Rules: <br/>
+	 * - if property force basic is set to true, use the basic authentication parameters
+	 * (even if the request is authenticated) <br/>
+	 * - if property force basic is set to false: <br/>
+	 * -- if request is authenticated: set the oauth2 access token of the request in
+	 * httpTags and use oauth2 url property <br/>
+	 * -- if request is not authenticated: use the basic authentication parameters
 	 * @param arcQuery arcQuery to fill
 	 * @param connector Connector properties
 	 */
