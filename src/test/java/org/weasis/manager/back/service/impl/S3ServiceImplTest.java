@@ -172,30 +172,30 @@ class S3ServiceImplTest {
 
 	}
 
-    @Test
-    @DisplayName("uploadObjectInS3: case inputStream null")
-    void given_nullInputStream_when_uploadObjectInS3_then_shouldReturnNull() {
-        // When
-        CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(null, "existingKey");
+	@Test
+	@DisplayName("uploadObjectInS3: case inputStream null")
+	void given_nullInputStream_when_uploadObjectInS3_then_shouldReturnNull() {
+		// When
+		CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(null, "existingKey");
 
-        // Then
-        assertThat(toTest).isNull();
-    }
+		// Then
+		assertThat(toTest).isNull();
+	}
 
-    @Test
-    @DisplayName("uploadObjectInS3: case key blank")
-    void given_blankKey_when_uploadObjectInS3_then_shouldReturnNull() {
-        // Given
-        ByteArrayInputStream byteArrayInputStreamMock = mock(ByteArrayInputStream.class);
+	@Test
+	@DisplayName("uploadObjectInS3: case key blank")
+	void given_blankKey_when_uploadObjectInS3_then_shouldReturnNull() {
+		// Given
+		ByteArrayInputStream byteArrayInputStreamMock = mock(ByteArrayInputStream.class);
 
-        // When
-        CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(byteArrayInputStreamMock, "");
+		// When
+		CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(byteArrayInputStreamMock, "");
 
-        // Then
-        assertThat(toTest).isNull();
-    }
+		// Then
+		assertThat(toTest).isNull();
+	}
 
-    @Test
+	@Test
     @DisplayName("uploadObjectInS3: case valid criteria")
     void given_validCriteria_when_uploadObjectInS3_then_shouldReturnNotNullFuture() {
         // Given
@@ -210,27 +210,27 @@ class S3ServiceImplTest {
         assertThat(toTest).isNotNull();
     }
 
-    @Test
-    @DisplayName("copyS3ObjectFromTo: case source key blank")
-    void given_blankSourceKey_when_copyS3ObjectFromTo_then_shouldReturnNull() {
-        // When
-        CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("", "destinationKey");
+	@Test
+	@DisplayName("copyS3ObjectFromTo: case source key blank")
+	void given_blankSourceKey_when_copyS3ObjectFromTo_then_shouldReturnNull() {
+		// When
+		CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("", "destinationKey");
 
-        // Then
-        assertThat(toTest).isNull();
-    }
+		// Then
+		assertThat(toTest).isNull();
+	}
 
-    @Test
-    @DisplayName("copyS3ObjectFromTo: case destination key blank")
-    void given_blankDestinationKey_when_copyS3ObjectFromTo_then_shouldReturnNull() {
-        // When
-        CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("sourceKey", "");
+	@Test
+	@DisplayName("copyS3ObjectFromTo: case destination key blank")
+	void given_blankDestinationKey_when_copyS3ObjectFromTo_then_shouldReturnNull() {
+		// When
+		CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("sourceKey", "");
 
-        // Then
-        assertThat(toTest).isNull();
-    }
+		// Then
+		assertThat(toTest).isNull();
+	}
 
-    @Test
+	@Test
     @DisplayName("copyS3ObjectFromTo: case valid criteria")
     void given_validCriteria_when_copyS3ObjectFromTo_then_shouldReturnNotNullFuture() {
         // Given
@@ -244,15 +244,16 @@ class S3ServiceImplTest {
         assertThat(toTest).isNotNull();
     }
 
-    @Test
-    @DisplayName("deleteS3Objects: case prefix blank")
-    void given_blankPrefixKey_when_deleteS3Objects_then_shouldReturnNullCompletableFuture()
-            throws ExecutionException, InterruptedException {
-        // When
-        CompletableFuture<DeleteObjectsResponse> toTest = s3Service.deleteS3Objects("");
+	@Test
+	@DisplayName("deleteS3Objects: case prefix blank")
+	void given_blankPrefixKey_when_deleteS3Objects_then_shouldReturnNullCompletableFuture()
+			throws ExecutionException, InterruptedException {
+		// When
+		CompletableFuture<DeleteObjectsResponse> toTest = s3Service.deleteS3Objects("");
 
-        // Then
-        assertThat(toTest.get()).isNull();;
-    }
+		// Then
+		assertThat(toTest.get()).isNull();
+		;
+	}
 
 }
