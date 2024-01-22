@@ -1042,7 +1042,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @param key Key to retrieve
 	 * @return mapping minimal version from S3
 	 */
-	private List<MinimalReleaseVersion> retrieveS3MinimalReleaseVersions(String key) {
+	 List<MinimalReleaseVersion> retrieveS3MinimalReleaseVersions(String key) {
 		try (InputStream responseInputStream = s3Service.retrieveS3Object(key)) {
 			ObjectMapper objectMapper = new ObjectMapper()
 				.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
