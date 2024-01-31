@@ -15,18 +15,18 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.MDCConstants;
+import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.model.PerformanceModel;
 import org.weasis.manager.back.service.LaunchPreferenceService;
-import org.weasis.manager.back.util.InetUtil;
-import org.weasis.manager.back.util.MDCUtil;
-import org.weasis.manager.back.util.MultiValueMapUtil;
-import org.weasis.manager.back.util.PropertiesLoader;
+import org.weasis.manager.back.util.*;
 
 import java.time.Instant;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
 /**
@@ -59,6 +59,13 @@ public class LaunchConfigController {
 		.map(String::trim)
 		.filter(s -> !(s.isEmpty()))
 		.map(String::toLowerCase);
+
+	static final Pattern weasisVersionFromUserAgentPattern = Pattern
+		.compile("\\s*(?i)\\bweasis\\b(?-i)\\s*/.*?(\\d.*?)[\\s(]");
+
+	// REGEX to find {version} from Weasis User-Agent ignoring case and surrounding
+	// whitespace like :
+	// "Weasis/{version} (Linux;..." OR " WEASIS / {version}(windows;..."
 
 	//////////////////////////////////////////////////////////////////////////////
 
@@ -128,6 +135,7 @@ public class LaunchConfigController {
 		final String userParam = launchPropertiesMap.getFirst(PARAM_USER);
 		final String hostParam = launchPropertiesMap.getFirst(PARAM_HOST);
 		final String extendedConfigParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_EXT_CONFIG);
+		final String versionParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_VERSION);
 
 		// GET_USER from parameters
 		String user = optionalValidParam.apply(userParam).orElse(null);
@@ -139,9 +147,19 @@ public class LaunchConfigController {
 		// GET_CONFIG from parameter (if not given DEFAULT is used)
 		String extendedConfig = optionalValidParam.apply(extendedConfigParam).orElse(DEFAULT_PROFILE);
 
+		// GET_VERSION from USER-AGENT or parameter
+		String version = optionalValidParam.apply(versionParam).orElse(null);
+
+		String userAgent = request.getHeader("User-Agent");
+		if (userAgent != null) {
+			Matcher m = weasisVersionFromUserAgentPattern.matcher(userAgent);
+			if (m.find())
+				version = m.group(1);
+		}
+
 		// Build Launch Configuration
 		MultiValueMap<String, String> launchProperties = launchPreferenceService
-			.buildLaunchConfiguration(launchPropertiesMap, user, host, extendedConfig, request.getHeader("User-Agent"));
+			.buildLaunchConfiguration(launchPropertiesMap, user, host, extendedConfig, version);
 
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);

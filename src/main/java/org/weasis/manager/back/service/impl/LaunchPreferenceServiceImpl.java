@@ -203,7 +203,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
-			String user, String host, String config, String userAgent) {
+			String user, String host, String config, String version) {
+
 		// Retrieve Launches in DB and sort them by order of targets
 		List<LaunchEntity> launchesSorted = retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user,
 				config, null);
@@ -220,7 +221,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				launchesSortedAndFiltered);
 
 		// Determine weasis package version to use
-		PackageVersionEntity packageVersionToUse = determineWeasisPackageVersion(userAgent, launchProperties);
+		PackageVersionEntity packageVersionToUse = determineWeasisPackageVersion(version, launchProperties);
 
 		// Determine the url which will be used to retrieve the configuration properties
 		// for the package version/ launch config/group of the user/host requested
@@ -416,21 +417,13 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	/**
 	 * Determine version to use
-	 * @param userAgent User Agent
+	 * @param version Weasis version
 	 * @param launchPropertiesMap Launch Properties associated to the user/host
 	 */
-	private PackageVersionEntity determineWeasisPackageVersion(String userAgent,
+	private PackageVersionEntity determineWeasisPackageVersion(String version,
 			MultiValueMap<String, String> launchPropertiesMap) {
-		String version = null;
-		PackageVersionEntity packageVersionEntityToReturn;
 
-		// Retrieve version xx.xx.xx
-		if (userAgent != null && userAgent.contains(StringUtil.LEFT_PARENTHESIS)) {
-			String weasisVersion = userAgent.substring(0, userAgent.indexOf(StringUtil.LEFT_PARENTHESIS));
-			if (weasisVersion.contains(StringUtil.SLASH)) {
-				version = weasisVersion.substring(weasisVersion.indexOf(StringUtil.SLASH) + 1).trim();
-			}
-		}
+		PackageVersionEntity packageVersionEntityToReturn;
 
 		// Retrieve qualifier if defined in launch configuration
 		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null
