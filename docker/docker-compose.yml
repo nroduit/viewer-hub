@@ -6,8 +6,8 @@ services:
   weasis-manager-db:
     image: repo-docker.hcuge.ch:9082/postgres:14.4-alpine
     environment:
-      POSTGRES_DB: weasis-manager
-      POSTGRES_USER: weasis-manager
+      POSTGRES_DB: weasis
+      POSTGRES_USER: weasis
       POSTGRES_PASSWORD: weasis-manager
     ports:
       - "45101:5432"
