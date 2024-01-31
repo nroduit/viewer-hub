@@ -1,4 +1,4 @@
-<#ftl output_format="XML"> 
+<#ftl output_format="XML" auto_esc=true>
 <?xml version="1.0" encoding="UTF-8"?>
 <weasisConfig>
 	<javaOptions>
