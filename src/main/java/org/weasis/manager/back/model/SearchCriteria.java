@@ -118,7 +118,6 @@ public abstract class SearchCriteria implements Serializable {
 
 	public void setHost(String host) {
 
-
 		this.host = host;
 	}
 
