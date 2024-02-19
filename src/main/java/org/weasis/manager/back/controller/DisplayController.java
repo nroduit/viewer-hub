@@ -82,7 +82,7 @@ public class DisplayController {
 	 */
 	@GetMapping(EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchAuthWeasisWithIHEParameters(HttpServletRequest request,
-														  @Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
@@ -130,7 +130,7 @@ public class DisplayController {
 	 */
 	@GetMapping(EndPoint.AUTH_WEASIS_PATH)
 	public RedirectView launchAuthWeasisWithoutIHEParameters(HttpServletRequest request,
-															 @Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
@@ -146,13 +146,14 @@ public class DisplayController {
 
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(HttpServletRequest request,
-													  @RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-		return launchWeasisWithIHEParameters(request, null, weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
+			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
+		return launchWeasisWithIHEParameters(request, null, weasisIHESearchCriteria,
+				weasisIHESearchCriteria.getExtCfg());
 	}
 
 	@PostMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(HttpServletRequest request,
-														 @RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
+			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
 		return launchWeasisWithoutIHEParameters(request, null, weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
 	}
 
@@ -162,8 +163,9 @@ public class DisplayController {
 	 * @param searchCriteria Search Criteria
 	 */
 	private void resolveHostSearchCriteria(HttpServletRequest request, SearchCriteria searchCriteria) {
-		if (searchCriteria != null && StringUtils.isBlank(searchCriteria.getHost())){
+		if (searchCriteria != null && StringUtils.isBlank(searchCriteria.getHost())) {
 			searchCriteria.setHost(InetUtil.getClientHostFromRequest(request));
 		}
 	}
+
 }

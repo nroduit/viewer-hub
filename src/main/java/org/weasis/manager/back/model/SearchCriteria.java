@@ -113,7 +113,6 @@ public abstract class SearchCriteria {
 
 	public void setHost(String host) {
 
-
 		this.host = host;
 	}
 
