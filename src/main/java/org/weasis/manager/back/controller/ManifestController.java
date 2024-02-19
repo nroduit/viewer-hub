@@ -48,7 +48,7 @@ public class ManifestController {
 
 		Manifest manifest = manifestService.retrieveManifest(key);
 
-		if(manifest != null && manifest.getStartManifestRequest() != null){
+		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Test duration", kv(MDC.PROCESSING_TIME.getKey(), manifest.retrieveDurationFromStartRequest()));
 		}
 
