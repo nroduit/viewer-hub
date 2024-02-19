@@ -14,6 +14,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
 import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
+import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.model.selection.Selections;
@@ -63,13 +64,20 @@ public class Manifest implements Serializable {
 	@JsonIgnore
 	private Authentication authentication;
 
+	@JsonIgnore
 	private LocalDateTime startManifestRequest;
 
+	@JsonIgnore
 	private long buildDuration;
 
-	public Manifest(Authentication authentication) {
+	@JsonIgnore
+	private SearchCriteria searchCriteria;
+
+
+	public Manifest(Authentication authentication, SearchCriteria searchCriteria) {
 		this.authentication = authentication;
 		this.startManifestRequest = LocalDateTime.now();
+		this.searchCriteria = searchCriteria;
 	}
 
 	/**

@@ -73,7 +73,7 @@ public class ManifestServiceImpl implements ManifestService {
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
 			Authentication authentication) {
 		log.debug("Building manifest without IHE search criteria");
-		Manifest manifest = new Manifest(authentication);
+		Manifest manifest = new Manifest(authentication, searchCriteria);
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
@@ -123,7 +123,7 @@ public class ManifestServiceImpl implements ManifestService {
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
-		Manifest manifest = new Manifest(authentication);
+		Manifest manifest = new Manifest(authentication, searchCriteria);
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
