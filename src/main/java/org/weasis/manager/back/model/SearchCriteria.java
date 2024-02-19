@@ -6,6 +6,8 @@ import org.weasis.manager.back.model.manifest.Patient;
 import org.weasis.manager.back.model.validator.ExistingConnector;
 import org.weasis.manager.back.util.StringUtil;
 
+import java.io.Serial;
+import java.io.Serializable;
 import java.time.LocalDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -13,7 +15,10 @@ import java.util.stream.Collectors;
 import static org.weasis.core.util.StringUtil.deAccent;
 
 @ExistingConnector
-public abstract class SearchCriteria {
+public abstract class SearchCriteria implements Serializable {
+
+	@Serial
+	private static final long serialVersionUID = 3062479886665643364L;
 
 	private List<String> pro = new ArrayList<>();
 
