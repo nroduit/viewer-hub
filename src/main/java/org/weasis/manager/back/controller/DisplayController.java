@@ -65,7 +65,7 @@ public class DisplayController {
 		weasisIHESearchCriteria.setExtCfg(extCfg);
 
 		// Resolve the host of the request in case it is not defined
-//		resolveHostSearchCriteria(request, weasisIHESearchCriteria);
+		// resolveHostSearchCriteria(request, weasisIHESearchCriteria);
 
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisIHESearchCriteria);
@@ -113,7 +113,7 @@ public class DisplayController {
 		weasisSearchCriteria.setExtCfg(extCfg);
 
 		// Resolve the host of the request in case it is not defined
-//		resolveHostSearchCriteria(request, weasisSearchCriteria);
+		// resolveHostSearchCriteria(request, weasisSearchCriteria);
 
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisSearchCriteria);
