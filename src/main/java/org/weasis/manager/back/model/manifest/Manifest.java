@@ -206,7 +206,7 @@ public class Manifest implements Serializable {
 		setBuildDuration(retrieveDurationFromStartRequest());
 	}
 
-	public long retrieveDurationFromStartRequest(){
+	public long retrieveDurationFromStartRequest() {
 		return ChronoUnit.MILLIS.between(startManifestRequest, LocalDateTime.now());
 	}
 
