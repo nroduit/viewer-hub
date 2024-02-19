@@ -1,5 +1,6 @@
 package org.weasis.manager.back.controller;
 
+import ch.hcuge.springcloud.logging.MDC;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
@@ -12,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
+
+import static net.logstash.logback.argument.StructuredArguments.kv;
 
 /**
  * Controller managing the manifest
@@ -42,7 +45,12 @@ public class ManifestController {
 	 */
 	@GetMapping
 	public Manifest retrieveXmlManifest(@Valid @NotBlank String key) {
-		return manifestService.retrieveManifest(key);
+
+		Manifest manifest = manifestService.retrieveManifest(key);
+
+		log.info("Test duration", kv(MDC.PROCESSING_TIME.getKey(), manifest.retrieveDurationFromStartRequest()));
+
+		return manifest;
 	}
 
 }

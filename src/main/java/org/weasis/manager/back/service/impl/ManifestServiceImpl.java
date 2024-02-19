@@ -43,10 +43,14 @@ public class ManifestServiceImpl implements ManifestService {
 	@Override
 	@Async
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
+
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
 				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication)
 				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication);
+
+		// Update the build duration
+		manifest.updateBuildDuration();
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
