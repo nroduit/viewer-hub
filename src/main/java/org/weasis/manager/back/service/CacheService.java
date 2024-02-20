@@ -21,7 +21,15 @@ public interface CacheService {
 	String constructManifestKeyDependingOnSearchParameters(SearchCriteria searchCriteria);
 
 	/**
-	 * Add the key and manifest in the cache
+	 * Add the key and manifest in the cache if key is absent
+	 * @param key Key to retrieve the manifest
+	 * @param manifest Manifest to add in the cache
+	 * @return Manifest set in the cache
+	 */
+	Manifest putManifestIfAbsent(String key, Manifest manifest);
+
+	/**
+	 * Add the key and manifest in the cache. If already existing replace it.
 	 * @param key Key to retrieve the manifest
 	 * @param manifest Manifest to add in the cache
 	 * @return Manifest set in the cache

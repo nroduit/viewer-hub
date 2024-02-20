@@ -36,7 +36,7 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifest(Mockito.anyString(), Mockito.any());
+		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifestIfAbsent(Mockito.anyString(), Mockito.any());
 	}
 
 	@Test
@@ -124,7 +124,7 @@ class ManifestServiceImplTest {
 		manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
-		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifest(Mockito.anyString(), Mockito.any());
+		Mockito.verify(cacheServiceMock, Mockito.atLeastOnce()).putManifestIfAbsent(Mockito.anyString(), Mockito.any());
 	}
 
 	@Test

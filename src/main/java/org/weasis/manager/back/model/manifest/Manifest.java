@@ -72,6 +72,9 @@ public class Manifest implements Serializable {
 	@JsonIgnore
 	private SearchCriteria searchCriteria;
 
+	@JsonIgnore
+	private boolean buildInProgress;
+
 	public Manifest(Authentication authentication, SearchCriteria searchCriteria) {
 		this.authentication = authentication;
 		this.startManifestRequest = LocalDateTime.now();

@@ -17,6 +17,8 @@ import org.weasis.manager.back.service.ManifestService;
 import org.weasis.manager.back.util.DateTimeUtil;
 import org.weasis.manager.back.util.JacksonUtil;
 
+import java.time.LocalDateTime;
+
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
 /**
@@ -48,11 +50,15 @@ public class ManifestController {
 	 */
 	@GetMapping
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
+		LocalDateTime startTimeRetrieveManifestFromCache = LocalDateTime.now();
+
+		// Retrive manifest from cache
 		Manifest manifest = manifestService.retrieveManifest(key);
 
 		// StructuredArguments used for building dashboard
-		logManifestRetrieval(request, manifest, key);
+		logManifestRetrieval(request, manifest, key, startTimeRetrieveManifestFromCache);
 
+		// Manifest found
 		return manifest;
 	}
 
@@ -62,12 +68,12 @@ public class ManifestController {
 	 * @param request Request
 	 * @param manifest Manifest containing the info to display
 	 */
-	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key) {
+	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key, LocalDateTime startRetrieveManifest) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Manifest with key %s has been retrieved".formatted(key),
 					kv(MDC.PROCESSING_TIME.getKey(),
 							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
-					kv("build.time", manifest.getBuildDuration()),
+					kv("build.time", manifest.getBuildDuration() + DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user", manifest.getSearchCriteria().getUser()),
 					kv("request.component", request.getHeader("User-Agent")),
