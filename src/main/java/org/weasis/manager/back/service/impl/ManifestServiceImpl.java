@@ -14,6 +14,7 @@ import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
 import org.weasis.manager.back.service.ManifestService;
+import org.weasis.manager.back.util.DateTimeUtil;
 
 import java.util.Set;
 
@@ -50,7 +51,7 @@ public class ManifestServiceImpl implements ManifestService {
 				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication);
 
 		// Update the build duration
-		manifest.updateBuildDuration();
+		manifest.setBuildDuration(DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest()));
 
 		// Set the manifest in the cache
 		cacheService.putManifest(key, manifest);
@@ -59,7 +60,6 @@ public class ManifestServiceImpl implements ManifestService {
 
 	@Override
 	public Manifest retrieveManifest(String key) {
-		log.info("Manifest with key:" + key + " has been retrieved");
 		return cacheService.getManifest(key);
 	}
 

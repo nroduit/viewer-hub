@@ -22,7 +22,6 @@ import org.weasis.manager.back.model.selection.Selections;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -206,15 +205,6 @@ public class Manifest implements Serializable {
 		}
 	}
 
-	/**
-	 * Calculate the duration of the manifest build
-	 */
-	public void updateBuildDuration() {
-		setBuildDuration(retrieveDurationFromStartRequest());
-	}
 
-	public long retrieveDurationFromStartRequest() {
-		return ChronoUnit.MILLIS.between(startManifestRequest, LocalDateTime.now());
-	}
 
 }

@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
+import org.weasis.manager.back.util.DateTimeUtil;
 import org.weasis.manager.back.util.JacksonUtil;
 
 import static net.logstash.logback.argument.StructuredArguments.kv;
@@ -50,7 +51,7 @@ public class ManifestController {
 		Manifest manifest = manifestService.retrieveManifest(key);
 
 		// StructuredArguments used for building dashboard
-		logForDashBoard(request, manifest);
+		logManifestRetrieval(request, manifest, key);
 
 		return manifest;
 	}
@@ -60,14 +61,15 @@ public class ManifestController {
 	 * @param request Request
 	 * @param manifest Manifest containing the info to display
 	 */
-	private static void logForDashBoard(HttpServletRequest request, Manifest manifest) {
+	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
-			log.info("Consumed duration for manifest key",
-					kv(MDC.PROCESSING_TIME.getKey(), manifest.retrieveDurationFromStartRequest()),
-					kv("Client", manifest.getSearchCriteria().getHost()),
-					kv("User", manifest.getSearchCriteria().getUser()),
-					kv("Component", request.getHeader("User-Agent")),
-					kv("Config", manifest.getSearchCriteria().getExtCfg()),
+			log.info("Manifest with key %s has been retrieved".formatted(key),
+					kv(MDC.PROCESSING_TIME.getKey(), DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
+					kv("build.time", manifest.getBuildDuration()),
+					kv("request.host", manifest.getSearchCriteria().getHost()),
+					kv("request.user", manifest.getSearchCriteria().getUser()),
+					kv("request.component", request.getHeader("User-Agent")),
+					kv("request.config", manifest.getSearchCriteria().getExtCfg()),
 					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
 		}
 	}
