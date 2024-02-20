@@ -56,7 +56,8 @@ public class ManifestController {
 	}
 
 	/**
-	 * Log used to build dashboard in kibana in order to follow the time taken by the client to retrieve the manifest
+	 * Log used to build dashboard in kibana in order to follow the time taken by the
+	 * client to retrieve the manifest
 	 * @param request Request
 	 * @param manifest Manifest containing the info to display
 	 */
@@ -67,8 +68,8 @@ public class ManifestController {
 					kv("Client", manifest.getSearchCriteria().getHost()),
 					kv("User", manifest.getSearchCriteria().getUser()),
 					kv("Component", request.getHeader("User-Agent")),
-					kv("Config", manifest.getSearchCriteria().getExtCfg()),
-					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
+					kv("Config", manifest.getSearchCriteria().getExtCfg()), kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(),
+							JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
 		}
 	}
 
