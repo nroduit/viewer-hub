@@ -1,6 +1,8 @@
 package org.weasis.manager.back.controller;
 
+import ch.hcuge.springcloud.logging.MDC;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
@@ -12,6 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
+import org.weasis.manager.back.util.DateTimeUtil;
+import org.weasis.manager.back.util.JacksonUtil;
+
+import java.time.LocalDateTime;
+
+import static net.logstash.logback.argument.StructuredArguments.kv;
 
 /**
  * Controller managing the manifest
@@ -41,8 +49,41 @@ public class ManifestController {
 	 * @return Xml manifest found
 	 */
 	@GetMapping
-	public Manifest retrieveXmlManifest(@Valid @NotBlank String key) {
-		return manifestService.retrieveManifest(key);
+	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
+		LocalDateTime startTimeRetrieveManifestFromCache = LocalDateTime.now();
+
+		// Retrive manifest from cache
+		Manifest manifest = manifestService.retrieveManifest(key);
+
+		// StructuredArguments used for building dashboard
+		logManifestRetrieval(request, manifest, key, startTimeRetrieveManifestFromCache);
+
+		// Manifest found
+		return manifest;
+	}
+
+	/**
+	 * Log used to build dashboard in kibana in order to follow the time taken by the
+	 * client to retrieve the manifest
+	 * @param request Request
+	 * @param manifest Manifest containing the info to display
+	 */
+	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key,
+			LocalDateTime startRetrieveManifest) {
+		if (manifest != null && manifest.getStartManifestRequest() != null) {
+			log.info("Manifest with key %s has been retrieved".formatted(key),
+					kv(MDC.PROCESSING_TIME.getKey(),
+							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
+					kv("build.time",
+							manifest.getBuildDuration()
+									+ DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
+					kv("request.host", manifest.getSearchCriteria().getHost()),
+					kv("request.user", manifest.getSearchCriteria().getUser()),
+					kv("request.component", request.getHeader("User-Agent")),
+					kv("request.config", manifest.getSearchCriteria().getExtCfg()),
+					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(),
+							JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
+		}
 	}
 
 }

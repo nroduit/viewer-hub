@@ -14,6 +14,7 @@ import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.ConnectorQueryService;
 import org.weasis.manager.back.service.ManifestService;
+import org.weasis.manager.back.util.DateTimeUtil;
 
 import java.util.Set;
 
@@ -45,17 +46,20 @@ public class ManifestServiceImpl implements ManifestService {
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
-				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication)
-				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication);
+				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication, key)
+				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication, key);
 
-		// Set the manifest in the cache
+		// Update the build duration
+		manifest.setBuildDuration(DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest()));
+
+		// Construction of the manifest is over: set the manifest in the cache
+		manifest.setBuildInProgress(false);
 		cacheService.putManifest(key, manifest);
 		log.info("Manifest built for key:" + key + " and search criteria:" + searchCriteria);
 	}
 
 	@Override
 	public Manifest retrieveManifest(String key) {
-		log.info("Manifest with key:" + key + " has been retrieved");
 		return cacheService.getManifest(key);
 	}
 
@@ -67,9 +71,13 @@ public class ManifestServiceImpl implements ManifestService {
 	 * @return Manifest built
 	 */
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
-			Authentication authentication) {
+			Authentication authentication, String key) {
 		log.debug("Building manifest without IHE search criteria");
-		Manifest manifest = new Manifest(authentication);
+		Manifest manifest = new Manifest(authentication, searchCriteria);
+
+		// Set flag manifest under construction and set it in the cache
+		manifest.setBuildInProgress(true);
+		cacheService.putManifestIfAbsent(key, manifest);
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
@@ -112,14 +120,18 @@ public class ManifestServiceImpl implements ManifestService {
 	 * @return Manifest built
 	 */
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,
-			Authentication authentication) {
+			Authentication authentication, String key) {
 		log.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
-		Manifest manifest = new Manifest(authentication);
+		Manifest manifest = new Manifest(authentication, searchCriteria);
+
+		// Set flag manifest under construction and set it in the cache
+		manifest.setBuildInProgress(true);
+		cacheService.putManifestIfAbsent(key, manifest);
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {

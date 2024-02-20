@@ -2,9 +2,11 @@ package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -13,10 +15,12 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.ParamName;
+import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.service.CryptographyService;
 import org.weasis.manager.back.service.DisplayService;
+import org.weasis.manager.back.util.InetUtil;
 
 /**
  * Controller managing the display of weasis
@@ -53,12 +57,16 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchWeasisWithIHEParameters(Authentication authentication,
+	public RedirectView launchWeasisWithIHEParameters(HttpServletRequest request, Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		// TODO: workaround=> currently not working with different name => conflict ?
 		// to do JacksonConfig
 		weasisIHESearchCriteria.setExtCfg(extCfg);
+
+		// Resolve the host of the request in case it is not defined
+		// resolveHostSearchCriteria(request, weasisIHESearchCriteria);
+
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisIHESearchCriteria);
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
@@ -73,12 +81,12 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchAuthWeasisWithIHEParameters(
+	public RedirectView launchAuthWeasisWithIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
-			return launchWeasisWithIHEParameters(authentication, weasisIHESearchCriteria, extCfg);
+			return launchWeasisWithIHEParameters(request, authentication, weasisIHESearchCriteria, extCfg);
 		}
 		finally {
 			// Reset the authentication in order to force OAuth2 to login
@@ -97,12 +105,16 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.WEASIS_PATH)
-	public RedirectView launchWeasisWithoutIHEParameters(Authentication authentication,
+	public RedirectView launchWeasisWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		// TODO: workaround=> currently not working with different name => conflict ?
 		// to do JacksonConfig
 		weasisSearchCriteria.setExtCfg(extCfg);
+
+		// Resolve the host of the request in case it is not defined
+		// resolveHostSearchCriteria(request, weasisSearchCriteria);
+
 		// If encoding enabled decode values
 		cryptographyService.decode(weasisSearchCriteria);
 		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
@@ -117,12 +129,12 @@ public class DisplayController {
 	 * cache.
 	 */
 	@GetMapping(EndPoint.AUTH_WEASIS_PATH)
-	public RedirectView launchAuthWeasisWithoutIHEParameters(
+	public RedirectView launchAuthWeasisWithoutIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
-			return launchWeasisWithoutIHEParameters(authentication, weasisSearchCriteria, extCfg);
+			return launchWeasisWithoutIHEParameters(request, authentication, weasisSearchCriteria, extCfg);
 		}
 		finally {
 			// Reset the authentication in order to force OAuth2 to login
@@ -133,15 +145,27 @@ public class DisplayController {
 	}
 
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	public RedirectView launchWeasisWithIHEParameters(
+	public RedirectView launchWeasisWithIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-		return launchWeasisWithIHEParameters(null, weasisIHESearchCriteria, weasisIHESearchCriteria.getExtCfg());
+		return launchWeasisWithIHEParameters(request, null, weasisIHESearchCriteria,
+				weasisIHESearchCriteria.getExtCfg());
 	}
 
 	@PostMapping(EndPoint.WEASIS_PATH)
-	public RedirectView launchWeasisWithoutIHEParameters(
+	public RedirectView launchWeasisWithoutIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
-		return launchWeasisWithoutIHEParameters(null, weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
+		return launchWeasisWithoutIHEParameters(request, null, weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
+	}
+
+	/**
+	 * Resolve the host of the request in case it is not defined
+	 * @param request Request
+	 * @param searchCriteria Search Criteria
+	 */
+	private void resolveHostSearchCriteria(HttpServletRequest request, SearchCriteria searchCriteria) {
+		if (searchCriteria != null && StringUtils.isBlank(searchCriteria.getHost())) {
+			searchCriteria.setHost(InetUtil.getClientHostFromRequest(request));
+		}
 	}
 
 }
