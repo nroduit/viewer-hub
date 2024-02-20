@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
+import org.weasis.manager.back.util.JacksonUtil;
 
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
@@ -48,17 +49,27 @@ public class ManifestController {
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		Manifest manifest = manifestService.retrieveManifest(key);
 
+		// StructuredArguments used for building dashboard
+		logForDashBoard(request, manifest);
+
+		return manifest;
+	}
+
+	/**
+	 * Log used to build dashboard in kibana in order to follow the time taken by the client to retrieve the manifest
+	 * @param request Request
+	 * @param manifest Manifest containing the info to display
+	 */
+	private static void logForDashBoard(HttpServletRequest request, Manifest manifest) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Consumed duration for manifest key",
 					kv(MDC.PROCESSING_TIME.getKey(), manifest.retrieveDurationFromStartRequest()),
-					kv("Client", manifest.getSearchCriteria().getHost())/*,
+					kv("Client", manifest.getSearchCriteria().getHost()),
 					kv("User", manifest.getSearchCriteria().getUser()),
 					kv("Component", request.getHeader("User-Agent")),
 					kv("Config", manifest.getSearchCriteria().getExtCfg()),
-					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), manifest.getSearchCriteria())*/);
+					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
 		}
-
-		return manifest;
 	}
 
 }
