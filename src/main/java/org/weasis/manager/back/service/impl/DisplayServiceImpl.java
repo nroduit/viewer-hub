@@ -48,12 +48,13 @@ public class DisplayServiceImpl implements DisplayService {
 		boolean isBuildInProgress = manifest != null && manifest.isBuildInProgress();
 
 		// If no build of manifest in progress for this key
-		if(!isBuildInProgress){
+		if (!isBuildInProgress) {
 			// Case no manifest built yet: build the manifest asynchronously
 			if (manifest == null) {
 				manifestService.buildManifest(key, searchCriteria, authentication);
 			}
-			// Case manifest already built and in the cache: reset structured arguments for monitoring: processing.time + build.time
+			// Case manifest already built and in the cache: reset structured arguments
+			// for monitoring: processing.time + build.time
 			else {
 				manifest.setStartManifestRequest(LocalDateTime.now());
 				manifest.setBuildDuration(0);

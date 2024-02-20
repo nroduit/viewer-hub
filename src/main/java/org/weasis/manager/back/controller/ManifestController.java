@@ -68,12 +68,15 @@ public class ManifestController {
 	 * @param request Request
 	 * @param manifest Manifest containing the info to display
 	 */
-	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key, LocalDateTime startRetrieveManifest) {
+	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key,
+			LocalDateTime startRetrieveManifest) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Manifest with key %s has been retrieved".formatted(key),
 					kv(MDC.PROCESSING_TIME.getKey(),
 							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
-					kv("build.time", manifest.getBuildDuration() + DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
+					kv("build.time",
+							manifest.getBuildDuration()
+									+ DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user", manifest.getSearchCriteria().getUser()),
 					kv("request.component", request.getHeader("User-Agent")),
