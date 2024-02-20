@@ -51,11 +51,11 @@ public class ManifestController {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Consumed duration for manifest key",
 					kv(MDC.PROCESSING_TIME.getKey(), manifest.retrieveDurationFromStartRequest()),
-					kv("Client", manifest.getSearchCriteria().getHost()),
+					kv("Client", manifest.getSearchCriteria().getHost())/*,
 					kv("User", manifest.getSearchCriteria().getUser()),
 					kv("Component", request.getHeader("User-Agent")),
 					kv("Config", manifest.getSearchCriteria().getExtCfg()),
-					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), manifest.getSearchCriteria()));
+					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), manifest.getSearchCriteria())*/);
 		}
 
 		return manifest;
