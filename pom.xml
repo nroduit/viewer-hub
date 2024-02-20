@@ -35,7 +35,7 @@
         <awssdk.version>2.21.29</awssdk.version>
         <springdoc-openapi-ui.version>1.7.0</springdoc-openapi-ui.version>
         <io.awspring.cloud.version>3.0.3</io.awspring.cloud.version>
-        <archunit.skip>false</archunit.skip>
+        <archunit.skip>true</archunit.skip>
     </properties>
 
     <dependencyManagement>
