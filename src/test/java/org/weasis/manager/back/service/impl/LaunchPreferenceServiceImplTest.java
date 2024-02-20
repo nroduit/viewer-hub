@@ -314,7 +314,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call service
 		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-				"user", "host", "config", "Weasis/4.0.3 (Windows 10)");
+				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
 		assertEquals(7, map.size());
@@ -354,7 +354,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call service
 		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-				"user", "host", null, "Weasis/4.0.3 (Windows 10)");
+				"user", "host", null, "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
 		assertEquals("4.0.3-HUG", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
@@ -396,7 +396,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call service
 		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-				"user", "host", "config", "Weasis/4.0.3 (Windows 10)");
+				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
 		assertEquals("4.0.3-HUG", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
@@ -447,7 +447,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call service
 		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-				"user", "host", "config", "Weasis/4.0.3 (Windows 10)");
+				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
 		assertEquals("4.0.3-HUG", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));

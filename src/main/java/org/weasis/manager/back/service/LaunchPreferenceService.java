@@ -78,12 +78,12 @@ public interface LaunchPreferenceService {
 	 * @param user User
 	 * @param host Host
 	 * @param config Configuration selected
-	 * @param userAgent Weasis User agent
+	 * @param version Weasis version
 	 * @return MultiValueMap<String, String> corresponding to the map filled with DB
 	 * values(sorted and filtered)
 	 */
 	MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
-			String user, String host, String config, String userAgent);
+			String user, String host, String config, String version);
 
 	/**
 	 * Filter empty values for Prefered not argument nor property
