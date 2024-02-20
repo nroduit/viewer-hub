@@ -100,7 +100,7 @@ class CacheServiceImplTest {
 		when(manifestCacheMock.putIfAbsent(anyString(), any(Manifest.class))).thenReturn(manifestValueWrapper);
 
 		// When
-		Manifest manifestReturned = cacheService.putManifest("hash", manifest);
+		Manifest manifestReturned = cacheService.putManifestIfAbsent("hash", manifest);
 
 		// Then
 		assertThat(manifestReturned).isNotNull();

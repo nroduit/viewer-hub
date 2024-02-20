@@ -11,10 +11,13 @@ import org.weasis.manager.back.constant.CommandName;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.SearchCriteria;
+import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.CacheService;
 import org.weasis.manager.back.service.DisplayService;
 import org.weasis.manager.back.service.ManifestService;
 import org.weasis.manager.back.util.StringUtil;
+
+import java.time.LocalDateTime;
 
 @Service
 @Slf4j
@@ -39,10 +42,24 @@ public class DisplayServiceImpl implements DisplayService {
 		// Hash parameters to build the key
 		String key = cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
 
-		// Check if key exists in the redis cache
-		if (cacheService.getManifest(key) == null) {
-			// If not existing build the manifest asynchronously
-			manifestService.buildManifest(key, searchCriteria, authentication);
+		// Retrieve Manifest in cache if existing else null
+		Manifest manifest = cacheService.getManifest(key);
+		// Check if a build of the manifest is in progress for this key
+		boolean isBuildInProgress = manifest != null && manifest.isBuildInProgress();
+
+		// If no build of manifest in progress for this key
+		if (!isBuildInProgress) {
+			// Case no manifest built yet: build the manifest asynchronously
+			if (manifest == null) {
+				manifestService.buildManifest(key, searchCriteria, authentication);
+			}
+			// Case manifest already built and in the cache: reset structured arguments
+			// for monitoring: processing.time + build.time
+			else {
+				manifest.setStartManifestRequest(LocalDateTime.now());
+				manifest.setBuildDuration(0);
+				cacheService.putManifest(key, manifest);
+			}
 		}
 
 		// Build the launch url

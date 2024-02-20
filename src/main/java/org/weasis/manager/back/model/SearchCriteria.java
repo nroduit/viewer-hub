@@ -1,23 +1,24 @@
 package org.weasis.manager.back.model;
 
-import static org.weasis.core.util.StringUtil.deAccent;
-
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonSetter;
-import java.time.LocalDateTime;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.LinkedHashSet;
-import java.util.List;
-import java.util.Objects;
-import java.util.Set;
-import java.util.stream.Collectors;
 import org.weasis.manager.back.model.manifest.Patient;
 import org.weasis.manager.back.model.validator.ExistingConnector;
 import org.weasis.manager.back.util.StringUtil;
 
+import java.io.Serial;
+import java.io.Serializable;
+import java.time.LocalDateTime;
+import java.util.*;
+import java.util.stream.Collectors;
+
+import static org.weasis.core.util.StringUtil.deAccent;
+
 @ExistingConnector
-public abstract class SearchCriteria {
+public abstract class SearchCriteria implements Serializable {
+
+	@Serial
+	private static final long serialVersionUID = 3062479886665643364L;
 
 	private List<String> pro = new ArrayList<>();
 
@@ -116,6 +117,7 @@ public abstract class SearchCriteria {
 	}
 
 	public void setHost(String host) {
+
 		this.host = host;
 	}
 

@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.Date;
 
 /**
@@ -44,6 +45,14 @@ public class DateTimeUtil {
 	public static LocalDateTime toLocalDateTime(LocalDate localDate, LocalTime localTime) {
 		return localDate != null && localTime != null ? localTime.atDate(localDate)
 				: localDate != null ? localDate.atStartOfDay() : null;
+	}
+
+	/**
+	 * Calculate the time between the date/time in parameter and current time
+	 * @return time calculated in milliseconds
+	 */
+	public static long retrieveDurationFromDateTimeInMs(LocalDateTime localDateTime) {
+		return ChronoUnit.MILLIS.between(localDateTime, LocalDateTime.now());
 	}
 
 }

@@ -61,9 +61,15 @@ public class CacheServiceImpl implements CacheService {
 	}
 
 	@Override
-	public Manifest putManifest(String key, Manifest manifest) {
+	public Manifest putManifestIfAbsent(String key, Manifest manifest) {
 		ValueWrapper valueFromCache = manifestCache.putIfAbsent(key, manifest);
 		return valueFromCache != null ? (Manifest) valueFromCache.get() : null;
+	}
+
+	@Override
+	public Manifest putManifest(String key, Manifest manifest) {
+		manifestCache.put(key, manifest);
+		return getManifest(key);
 	}
 
 	@Override
