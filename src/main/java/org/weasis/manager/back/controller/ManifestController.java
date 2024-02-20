@@ -57,20 +57,23 @@ public class ManifestController {
 	}
 
 	/**
-	 * Log used to build dashboard in kibana in order to follow the time taken by the client to retrieve the manifest
+	 * Log used to build dashboard in kibana in order to follow the time taken by the
+	 * client to retrieve the manifest
 	 * @param request Request
 	 * @param manifest Manifest containing the info to display
 	 */
 	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Manifest with key %s has been retrieved".formatted(key),
-					kv(MDC.PROCESSING_TIME.getKey(), DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
+					kv(MDC.PROCESSING_TIME.getKey(),
+							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
 					kv("build.time", manifest.getBuildDuration()),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user", manifest.getSearchCriteria().getUser()),
 					kv("request.component", request.getHeader("User-Agent")),
 					kv("request.config", manifest.getSearchCriteria().getExtCfg()),
-					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(), JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
+					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(),
+							JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
 		}
 	}
 

@@ -205,6 +205,4 @@ public class Manifest implements Serializable {
 		}
 	}
 
-
-
 }
