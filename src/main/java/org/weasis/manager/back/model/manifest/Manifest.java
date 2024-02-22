@@ -11,9 +11,7 @@ import jakarta.validation.Valid;
 import lombok.*;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpHeaders;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
-import org.springframework.security.oauth2.core.oidc.user.DefaultOidcUser;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.presentation.Presentation;
 import org.weasis.manager.back.model.property.ConnectorProperty;
@@ -61,7 +59,7 @@ public class Manifest implements Serializable {
 	private String uid;
 
 	@JsonIgnore
-	private Authentication authentication;
+	private boolean isRequestAuthenticated;
 
 	@JsonIgnore
 	private LocalDateTime startManifestRequest;
@@ -75,8 +73,11 @@ public class Manifest implements Serializable {
 	@JsonIgnore
 	private boolean buildInProgress;
 
-	public Manifest(Authentication authentication, SearchCriteria searchCriteria) {
-		this.authentication = authentication;
+	@JsonIgnore
+	private String accessToken;
+
+	public Manifest(boolean isRequestAuthenticated, SearchCriteria searchCriteria) {
+		this.isRequestAuthenticated = isRequestAuthenticated;
 		this.startManifestRequest = LocalDateTime.now();
 		this.searchCriteria = searchCriteria;
 	}
@@ -181,7 +182,6 @@ public class Manifest implements Serializable {
 	 * @param connector Connector properties
 	 */
 	private void handleArcQueryWadoAuthentication(ArcQuery arcQuery, ConnectorProperty connector) {
-		boolean isRequestAuthenticated = authentication != null;
 		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic() || !isRequestAuthenticated;
 
 		// Basic authentication: set basic authentication url + encode in base64
@@ -203,8 +203,7 @@ public class Manifest implements Serializable {
 			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getOauth2().getUrl());
 			arcQuery.getHttpTags()
 				.add(new HttpTag(HttpHeaders.AUTHORIZATION,
-						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(),
-								((DefaultOidcUser) (authentication.getPrincipal())).getIdToken().getTokenValue())));
+						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(), accessToken)));
 		}
 	}
 

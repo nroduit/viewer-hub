@@ -73,7 +73,7 @@ public class RedisConfiguration {
 	public RedisCacheManagerBuilderCustomizer redisCacheManagerBuilderCustomizer() {
 		return (builder) -> builder
 			.withCacheConfiguration(CacheName.MANIFEST,
-					RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(2)))
+					RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ofMinutes(3)))
 			.withCacheConfiguration(CacheName.PACKAGE_VERSION,
 					RedisCacheConfiguration.defaultCacheConfig().entryTtl(Duration.ZERO));
 	}
