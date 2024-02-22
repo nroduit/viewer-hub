@@ -3,6 +3,7 @@ package org.weasis.manager.back.service.impl;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.WeasisIHESearchCriteria;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
@@ -19,11 +20,15 @@ class ManifestServiceImplTest {
 
 	private final ConnectorQueryService connectorQueryService = Mockito.mock(ConnectorQueryService.class);
 
+	private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService = Mockito
+		.mock(OAuth2AuthorizedClientService.class);
+
 	private ManifestService manifestService;
 
 	@BeforeEach
 	public void setUp() {
-		manifestService = new ManifestServiceImpl(cacheServiceMock, connectorQueryService);
+		manifestService = new ManifestServiceImpl(cacheServiceMock, connectorQueryService,
+				oAuth2AuthorizedClientService);
 	}
 
 	@Test

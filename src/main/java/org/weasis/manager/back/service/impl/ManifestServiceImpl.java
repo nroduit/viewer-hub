@@ -5,6 +5,8 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
+import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.SearchCriteria;
@@ -30,15 +32,19 @@ public class ManifestServiceImpl implements ManifestService {
 
 	private final ConnectorQueryService connectorQueryService;
 
+	private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
+
 	/**
 	 * Autowired constructor
 	 * @param cacheService Cache service
 	 * @param connectorQueryService Connector query service
 	 */
 	@Autowired
-	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService) {
+	public ManifestServiceImpl(final CacheService cacheService, final ConnectorQueryService connectorQueryService,
+			final OAuth2AuthorizedClientService oAuth2AuthorizedClientService) {
 		this.cacheService = cacheService;
 		this.connectorQueryService = connectorQueryService;
+		this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
 	}
 
 	@Override
@@ -73,11 +79,14 @@ public class ManifestServiceImpl implements ManifestService {
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
 			Authentication authentication, String key) {
 		log.debug("Building manifest without IHE search criteria");
-		Manifest manifest = new Manifest(authentication, searchCriteria);
+		Manifest manifest = new Manifest(authentication != null, searchCriteria);
 
 		// Set flag manifest under construction and set it in the cache
 		manifest.setBuildInProgress(true);
 		cacheService.putManifestIfAbsent(key, manifest);
+
+		// If authenticated: set access token to use it when building manifest
+		manifest.setAccessToken(retrieveAccessToken(authentication));
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
@@ -113,6 +122,22 @@ public class ManifestServiceImpl implements ManifestService {
 	}
 
 	/**
+	 * If authenticated: retrieve the access token to use it when building the manifest
+	 * @param authentication Authentication
+	 * @return access token found
+	 */
+	private String retrieveAccessToken(Authentication authentication) {
+		String accessTokenFound = null;
+		if (authentication != null) {
+			OAuth2AuthorizedClient authorizedClient = this.oAuth2AuthorizedClientService
+				.loadAuthorizedClient("keycloak", authentication.getName());
+			accessTokenFound = authorizedClient != null && authorizedClient.getAccessToken() != null
+					? authorizedClient.getAccessToken().getTokenValue() : null;
+		}
+		return accessTokenFound;
+	}
+
+	/**
 	 * Build manifest with IHE search criteria
 	 * @param searchCriteria Search criteria
 	 * @param authentication Authentication: used to know depending on the connector if
@@ -127,11 +152,14 @@ public class ManifestServiceImpl implements ManifestService {
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
 
-		Manifest manifest = new Manifest(authentication, searchCriteria);
+		Manifest manifest = new Manifest(authentication != null, searchCriteria);
 
 		// Set flag manifest under construction and set it in the cache
 		manifest.setBuildInProgress(true);
 		cacheService.putManifestIfAbsent(key, manifest);
+
+		// If authenticated: set access token to use it when building manifest
+		manifest.setAccessToken(retrieveAccessToken(authentication));
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
