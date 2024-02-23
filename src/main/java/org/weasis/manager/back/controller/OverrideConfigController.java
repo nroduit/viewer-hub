@@ -24,6 +24,7 @@ import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.JacksonUtil;
 
+import java.io.UnsupportedEncodingException;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -61,10 +62,11 @@ public class OverrideConfigController {
 		this.packageService = packageService;
 	}
 
-	@GetMapping(value = "/properties", produces = { /* MediaType.TEXT_PLAIN_VALUE */ "text/plain;charset=iso-8859-1",
+	@GetMapping(value = "/properties", produces = {  MediaType.TEXT_PLAIN_VALUE /* "text/plain;charset=iso-8859-1" */,
 			MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
-			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
+			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId)
+			throws UnsupportedEncodingException {
 		ResponseEntity<byte[]> toReturn = null;
 
 		// Retrieve the package version entity corresponding to the id in the request
@@ -93,7 +95,8 @@ public class OverrideConfigController {
 								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
 								WeasisPropertyEntity.class))
 						.collect(Collectors.joining())
-						.getBytes(),
+//						.getBytes(),
+					.getBytes("ISO-8859-1"),
 					responseHeaders, HttpStatus.OK);
 		}
 		return toReturn;
