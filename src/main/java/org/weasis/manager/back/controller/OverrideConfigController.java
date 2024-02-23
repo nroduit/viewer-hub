@@ -24,6 +24,7 @@ import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.JacksonUtil;
 
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -92,7 +93,9 @@ public class OverrideConfigController {
 								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
 								WeasisPropertyEntity.class))
 						.collect(Collectors.joining())
-						.getBytes(),
+						// modify String encoding to ISO-8859-1 for Weasis versions using
+						// properties file
+						.getBytes(StandardCharsets.ISO_8859_1),
 					responseHeaders, HttpStatus.OK);
 		}
 		return toReturn;
