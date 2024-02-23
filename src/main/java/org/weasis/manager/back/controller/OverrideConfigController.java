@@ -61,7 +61,7 @@ public class OverrideConfigController {
 		this.packageService = packageService;
 	}
 
-	@GetMapping(value = "/properties", produces = { MediaType.TEXT_PLAIN_VALUE, MediaType.APPLICATION_JSON_VALUE })
+	@GetMapping(value = "/properties", produces = { /*MediaType.TEXT_PLAIN_VALUE*/ "text/plain;charset=iso-8859-1", MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
 		ResponseEntity<byte[]> toReturn = null;
