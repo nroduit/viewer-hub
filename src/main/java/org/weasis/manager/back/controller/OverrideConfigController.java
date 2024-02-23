@@ -93,7 +93,8 @@ public class OverrideConfigController {
 								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
 								WeasisPropertyEntity.class))
 						.collect(Collectors.joining())
-					// modify String encoding to ISO-8859-1 for Weasis versions using properties file
+						// modify String encoding to ISO-8859-1 for Weasis versions using
+						// properties file
 						.getBytes(StandardCharsets.ISO_8859_1),
 					responseHeaders, HttpStatus.OK);
 		}
