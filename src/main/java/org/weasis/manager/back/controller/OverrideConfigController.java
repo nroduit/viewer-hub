@@ -62,8 +62,8 @@ public class OverrideConfigController {
 		this.packageService = packageService;
 	}
 
-	@GetMapping(value = "/properties", produces = {  MediaType.TEXT_PLAIN_VALUE /* "text/plain;charset=iso-8859-1" */,
-			MediaType.APPLICATION_JSON_VALUE })
+	@GetMapping(value = "/properties", produces = {
+			MediaType.TEXT_PLAIN_VALUE /* "text/plain;charset=iso-8859-1" */, MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId)
 			throws UnsupportedEncodingException {
@@ -95,8 +95,8 @@ public class OverrideConfigController {
 								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
 								WeasisPropertyEntity.class))
 						.collect(Collectors.joining())
-//						.getBytes(),
-					.getBytes("ISO-8859-1"),
+						// .getBytes(),
+						.getBytes("ISO-8859-1"),
 					responseHeaders, HttpStatus.OK);
 		}
 		return toReturn;
