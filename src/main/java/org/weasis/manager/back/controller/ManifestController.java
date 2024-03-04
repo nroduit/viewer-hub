@@ -53,11 +53,12 @@ public class ManifestController {
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		LocalDateTime startTimeRetrieveManifestFromCache = LocalDateTime.now();
 
-		// currently quick and dirty: TODO: with spring-retry on condition instead of exception if possible ?
+		// currently quick and dirty: TODO: with spring-retry on condition instead of
+		// exception if possible ?
 		Manifest manifest = Retryable.of(() -> manifestService.retrieveManifest(key))
-				// If build of manifest is not currently in progress
+			// If build of manifest is not currently in progress
 			.successIs(m -> m != null && !m.isBuildInProgress())
-				// Retry during 30 seconds: 300 x 100 ms
+			// Retry during 30 seconds: 300 x 100 ms
 			.retries(300)
 			.delay(100L)
 			.orElse(() -> null)
