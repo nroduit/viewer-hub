@@ -16,6 +16,7 @@ import org.weasis.manager.back.model.manifest.Manifest;
 import org.weasis.manager.back.service.ManifestService;
 import org.weasis.manager.back.util.DateTimeUtil;
 import org.weasis.manager.back.util.JacksonUtil;
+import org.weasis.manager.back.util.Retryable;
 
 import java.time.LocalDateTime;
 
@@ -52,8 +53,16 @@ public class ManifestController {
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		LocalDateTime startTimeRetrieveManifestFromCache = LocalDateTime.now();
 
-		// Retrive manifest from cache
-		Manifest manifest = manifestService.retrieveManifest(key);
+		// currently quick and dirty: TODO: with spring-retry on condition instead of
+		// exception if possible ?
+		Manifest manifest = Retryable.of(() -> manifestService.retrieveManifest(key))
+			// If build of manifest is not currently in progress
+			.successIs(m -> m != null && !m.isBuildInProgress())
+			// Retry during 30 seconds: 300 x 100 ms
+			.retries(300)
+			.delay(100L)
+			.orElse(() -> null)
+			.execute();
 
 		// StructuredArguments used for building dashboard
 		logManifestRetrieval(request, manifest, key, startTimeRetrieveManifestFromCache);
@@ -82,7 +91,8 @@ public class ManifestController {
 					kv("request.component", request.getHeader("User-Agent")),
 					kv("request.config", manifest.getSearchCriteria().getExtCfg()),
 					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(),
-							JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())));
+							JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())),
+					kv("manifest.size", manifest.toString().length()));
 		}
 	}
 
