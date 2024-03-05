@@ -83,7 +83,7 @@ public class ManifestController {
 			log.info("Manifest with key %s has been retrieved".formatted(key),
 					kv(MDC.PROCESSING_TIME.getKey(),
 							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
-					kv("build.time", manifest.getBuildDuration()),
+					kv("manifest.build.time", manifest.getBuildDuration()),
 					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user", manifest.getSearchCriteria().getUser()),
