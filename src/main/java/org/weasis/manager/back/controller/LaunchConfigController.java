@@ -169,11 +169,13 @@ public class LaunchConfigController {
 		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);
 
 		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchProperties;
-		log.info("[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet()
-			.stream()
-			.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
-			.collect(Collectors.joining(",\n")),
-				kv("launch-config.build.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startTimeRetrieveLaunchConfig)));
+		log.info(
+				"[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet()
+					.stream()
+					.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
+					.collect(Collectors.joining(",\n")),
+				kv("launch-config.build.time",
+						DateTimeUtil.retrieveDurationFromDateTimeInMs(startTimeRetrieveLaunchConfig)));
 
 		return "launchConfigTemplate";
 	}
