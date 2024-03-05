@@ -51,7 +51,7 @@ public class ManifestController {
 	 */
 	@GetMapping
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
-		LocalDateTime startTimeRetrieveManifestFromCache = LocalDateTime.now();
+		LocalDateTime startTimeRetrieveManifest = LocalDateTime.now();
 
 		// currently quick and dirty: TODO: with spring-retry on condition instead of
 		// exception if possible ?
@@ -65,7 +65,7 @@ public class ManifestController {
 			.execute();
 
 		// StructuredArguments used for building dashboard
-		logManifestRetrieval(request, manifest, key, startTimeRetrieveManifestFromCache);
+		logManifestRetrieval(request, manifest, key, startTimeRetrieveManifest);
 
 		// Manifest found
 		return manifest;
@@ -83,9 +83,8 @@ public class ManifestController {
 			log.info("Manifest with key %s has been retrieved".formatted(key),
 					kv(MDC.PROCESSING_TIME.getKey(),
 							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
-					kv("build.time",
-							manifest.getBuildDuration()
-									+ DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
+					kv("build.time", manifest.getBuildDuration()),
+					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user", manifest.getSearchCriteria().getUser()),
 					kv("request.component", request.getHeader("User-Agent")),

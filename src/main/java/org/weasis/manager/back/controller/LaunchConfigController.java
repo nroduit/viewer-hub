@@ -15,12 +15,12 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.MDCConstants;
-import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.model.PerformanceModel;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.util.*;
 
 import java.time.Instant;
+import java.time.LocalDateTime;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
@@ -28,6 +28,8 @@ import java.util.function.UnaryOperator;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+
+import static net.logstash.logback.argument.StructuredArguments.kv;
 
 /**
  * Resource class for Weasis Launch configuration manifest
@@ -116,6 +118,8 @@ public class LaunchConfigController {
 	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
 			HttpServletRequest request, Model model) {
+		LocalDateTime startTimeRetrieveLaunchConfig = LocalDateTime.now();
+
 		log.debug("retrieveLaunchConfigPreferences");
 
 		// HANDLE launchConfig.properties PARAMETERS
@@ -168,7 +172,8 @@ public class LaunchConfigController {
 		log.info("[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet()
 			.stream()
 			.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
-			.collect(Collectors.joining(",\n")));
+			.collect(Collectors.joining(",\n")),
+				kv("launch-config.build.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startTimeRetrieveLaunchConfig)));
 
 		return "launchConfigTemplate";
 	}
