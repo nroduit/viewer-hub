@@ -87,11 +87,11 @@ weasis-manager:
 
 server:
 # Enable response compression: currently not working
-#  compression:
-#    enabled: true
+  compression:
+    enabled: true
   # The comma-separated list of mime types that should be compressed
-#    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml
-#  use-forward-headers: true  TODO set currently in comment for tests, TODO to remove?
+    mime-types: application/xml #  text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json,application/xml
+#    min-response-size: 1000000 # => 1 Mo : currently not working as response is chunk encoded and no content-length is sent
   use-relative-redirects: true
 
 #  - Weasis

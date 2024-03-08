@@ -7,6 +7,7 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -49,7 +50,7 @@ public class ManifestController {
 	 * @param key Key of the manifest to retrieve
 	 * @return Xml manifest found
 	 */
-	@GetMapping
+	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		LocalDateTime startTimeRetrieveManifest = LocalDateTime.now();
 
