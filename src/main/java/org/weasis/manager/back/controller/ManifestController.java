@@ -1,6 +1,5 @@
 package org.weasis.manager.back.controller;
 
-import ch.hcuge.springcloud.logging.MDC;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -82,7 +81,7 @@ public class ManifestController {
 			LocalDateTime startRetrieveManifest) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			log.info("Manifest with key %s has been retrieved".formatted(key),
-					kv(MDC.PROCESSING_TIME.getKey(),
+					kv("weasis.manifest.launch.time",
 							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
 					kv("manifest.build.time", manifest.getBuildDuration()),
 					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
@@ -90,7 +89,7 @@ public class ManifestController {
 					kv("request.user", manifest.getSearchCriteria().getUser()),
 					kv("request.component", request.getHeader("User-Agent")),
 					kv("request.config", manifest.getSearchCriteria().getExtCfg()),
-					kv(MDC.HTTP_REQUEST_PARAMETERS.getKey(),
+					kv("request.parameters",
 							JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())),
 					kv("manifest.size", manifest.toString().length()));
 		}
