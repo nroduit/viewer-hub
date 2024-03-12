@@ -43,7 +43,7 @@ spring:
     hikari:
       pool-name: weasis-manager
       idle-timeout: 300000
-      max-lifetime: 600000 # 10 minutes
+      max-lifetime: 60000 # 1 minute
 #      TODO: configure hikari: set other values than default ?
   liquibase:
     enabled: true
