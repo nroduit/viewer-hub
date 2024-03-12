@@ -42,9 +42,10 @@ spring:
     driver-class-name: org.postgresql.Driver
     hikari:
       pool-name: weasis-manager
-      idle-timeout: 300000
-      max-lifetime: 600000 # 10 minutes
-#      TODO: configure hikari: set other values than default ?
+      minimum-idle: 5
+      maximum-pool-size: 10
+      idle-timeout: 20000
+      max-lifetime: 60000
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
