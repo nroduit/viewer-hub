@@ -54,7 +54,7 @@ public class DisplayServiceImpl implements DisplayService {
 				manifestService.buildManifest(key, searchCriteria, authentication);
 			}
 			// Case manifest already built and in the cache: reset structured arguments
-			// for monitoring: processing.time + build.time
+			// for monitoring
 			else {
 				manifest.setStartManifestRequest(LocalDateTime.now());
 				manifest.setBuildDuration(0);
