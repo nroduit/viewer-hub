@@ -142,9 +142,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		// ordered connectors config
 		// otherwise use default connectors defined
 		// - otherwise parse requested archives
-		return archives.isEmpty() ?
-				areDefaultConnectorsValid() ?
-						retrieveConnectorsFromIds(defaultConnectors)
+		return archives.isEmpty()
+				? areDefaultConnectorsValid() ? retrieveConnectorsFromIds(defaultConnectors)
 						: new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
 				: retrieveConnectorsFromIds(archives);
 	}
