@@ -3,6 +3,7 @@ package org.weasis.manager.back.service.impl;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.controller.exception.TechnicalException;
@@ -23,6 +24,9 @@ import java.util.stream.Collectors;
 @Service
 @Slf4j
 public class ConnectorQueryServiceImpl implements ConnectorQueryService {
+
+	@Value("${connector.default}")
+	private LinkedHashSet<String> defaultConnectors;
 
 	private final ConnectorConfigurationProperties connectorConfigurationProperties;
 
@@ -133,17 +137,45 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	 * @return List of connector properties
 	 */
 	LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives) {
-		// If archive list empty: parse defined default ordered connectors config
-		// otherwise parse requested archives
-		return archives.isEmpty() ? new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
-				: archives.stream()
-					.map(archive -> connectorConfigurationProperties.getConnectors()
+		// If archive list empty:
+		// - if no default (or invalid default connector defined) parse defined default
+		// ordered connectors config
+		// otherwise use default connectors defined
+		// - otherwise parse requested archives
+		return archives.isEmpty()
+				? areDefaultConnectorsValid() ? retrieveConnectorsFromIds(defaultConnectors)
+						: new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
+				: retrieveConnectorsFromIds(archives);
+	}
+
+	/**
+	 * Check if the default connector property is filled and valid
+	 * @return true if there are default connectors and they correspond to the connector
+	 * configured
+	 */
+	private boolean areDefaultConnectorsValid() {
+		return defaultConnectors != null && !defaultConnectors.isEmpty()
+				&& defaultConnectors.stream()
+					.allMatch(dc -> connectorConfigurationProperties.getConnectors()
 						.values()
 						.stream()
-						.filter(c -> Objects.equals(c.getId(), archive))
-						.findFirst()
-						.orElseThrow(() -> new TechnicalException("Connector id not existing:" + archive)))
-					.collect(Collectors.toCollection(LinkedHashSet::new));
+						.anyMatch(c -> Objects.equals(c.getId(), dc)));
+	}
+
+	/**
+	 * Retrieve the connectors from the connector ids in parameter
+	 * @param connectors Connectors
+	 * @return Connectors found
+	 */
+	private LinkedHashSet<ConnectorProperty> retrieveConnectorsFromIds(LinkedHashSet<String> connectors) {
+		return connectors.stream()
+			.map(connector -> connectorConfigurationProperties.getConnectors()
+				.values()
+				.stream()
+				.filter(c -> Objects.equals(c.getId(), connector))
+				.findFirst()
+				.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connector)))
+			.collect(Collectors.toCollection(LinkedHashSet::new));
 	}
 
 }
