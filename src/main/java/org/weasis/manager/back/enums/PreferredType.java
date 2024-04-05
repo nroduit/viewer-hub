@@ -6,6 +6,8 @@ public enum PreferredType {
 
 	// Extended Config
 	EXT_CFG("ext-cfg"),
+	// Config
+	CONFIG("config"),
 	// Properties
 	PROPERTY("pro"),
 	// User

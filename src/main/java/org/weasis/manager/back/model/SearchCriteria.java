@@ -28,6 +28,8 @@ public abstract class SearchCriteria implements Serializable {
 
 	private String extCfg;
 
+	private String config;
+
 	private List<String> arg = new ArrayList<>();
 
 	private LinkedHashSet<String> archive = new LinkedHashSet<>();
@@ -110,6 +112,14 @@ public abstract class SearchCriteria implements Serializable {
 	@JsonSetter("ext-cfg")
 	public void setExtCfg(String extCfg) {
 		this.extCfg = extCfg;
+	}
+
+	public String getConfig() {
+		return config;
+	}
+
+	public void setConfig(String config) {
+		this.config = config;
 	}
 
 	public String getHost() {
@@ -222,8 +232,9 @@ public abstract class SearchCriteria implements Serializable {
 		}
 		SearchCriteria that = (SearchCriteria) o;
 		return Objects.equals(pro, that.pro) && Objects.equals(user, that.user) && Objects.equals(host, that.host)
-				&& Objects.equals(extCfg, that.extCfg) && Objects.equals(arg, that.arg)
-				&& Objects.equals(archive, that.archive) && Objects.equals(lowerDateTime, that.lowerDateTime)
+				&& Objects.equals(extCfg, that.extCfg) && Objects.equals(config, that.config)
+				&& Objects.equals(arg, that.arg) && Objects.equals(archive, that.archive)
+				&& Objects.equals(lowerDateTime, that.lowerDateTime)
 				&& Objects.equals(upperDateTime, that.upperDateTime)
 				&& Objects.equals(mostRecentResults, that.mostRecentResults)
 				&& Objects.equals(modalitiesInStudy, that.modalitiesInStudy)
@@ -232,16 +243,17 @@ public abstract class SearchCriteria implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(pro, user, host, extCfg, arg, archive, lowerDateTime, upperDateTime, mostRecentResults,
-				modalitiesInStudy, containsInDescription);
+		return Objects.hash(pro, user, host, extCfg, config, arg, archive, lowerDateTime, upperDateTime,
+				mostRecentResults, modalitiesInStudy, containsInDescription);
 	}
 
 	@Override
 	public String toString() {
-		return "pro=" + pro + ",\nuser='" + user + '\'' + ",\nhost='" + host + '\'' + ",\nextCfg='" + extCfg + '\''
-				+ ",\narg=" + arg + ",\narchive=" + archive + ",\nlowerDateTime=" + lowerDateTime + ",\nupperDateTime="
-				+ upperDateTime + ",\nmostRecentResults=" + mostRecentResults + ",\nmodalitiesInStudy="
-				+ modalitiesInStudy + ",\ncontainsInDescription=" + containsInDescription;
+		return "SearchCriteria{" + "pro=" + pro + ", user='" + user + '\'' + ", host='" + host + '\'' + ", extCfg='"
+				+ extCfg + '\'' + ", config='" + config + '\'' + ", arg=" + arg + ", archive=" + archive
+				+ ", lowerDateTime=" + lowerDateTime + ", upperDateTime=" + upperDateTime + ", mostRecentResults="
+				+ mostRecentResults + ", modalitiesInStudy=" + modalitiesInStudy + ", containsInDescription="
+				+ containsInDescription + '}';
 	}
 
 }
