@@ -241,10 +241,9 @@ public abstract class SearchCriteria implements Serializable {
 		}
 		SearchCriteria that = (SearchCriteria) o;
 		return Objects.equals(pro, that.pro) && Objects.equals(user, that.user) && Objects.equals(host, that.host)
-				&& Objects.equals(client, that.client)
-				&& Objects.equals(extCfg, that.extCfg) && Objects.equals(config, that.config)
-				&& Objects.equals(arg, that.arg) && Objects.equals(archive, that.archive)
-				&& Objects.equals(lowerDateTime, that.lowerDateTime)
+				&& Objects.equals(client, that.client) && Objects.equals(extCfg, that.extCfg)
+				&& Objects.equals(config, that.config) && Objects.equals(arg, that.arg)
+				&& Objects.equals(archive, that.archive) && Objects.equals(lowerDateTime, that.lowerDateTime)
 				&& Objects.equals(upperDateTime, that.upperDateTime)
 				&& Objects.equals(mostRecentResults, that.mostRecentResults)
 				&& Objects.equals(modalitiesInStudy, that.modalitiesInStudy)
@@ -259,20 +258,11 @@ public abstract class SearchCriteria implements Serializable {
 
 	@Override
 	public String toString() {
-		return "SearchCriteria{" +
-				"pro=" + pro +
-				", user='" + user + '\'' +
-				", host='" + host + '\'' +
-				", client='" + client + '\'' +
-				", extCfg='" + extCfg + '\'' +
-				", config='" + config + '\'' +
-				", arg=" + arg +
-				", archive=" + archive +
-				", lowerDateTime=" + lowerDateTime +
-				", upperDateTime=" + upperDateTime +
-				", mostRecentResults=" + mostRecentResults +
-				", modalitiesInStudy=" + modalitiesInStudy +
-				", containsInDescription=" + containsInDescription +
-				'}';
+		return "SearchCriteria{" + "pro=" + pro + ", user='" + user + '\'' + ", host='" + host + '\'' + ", client='"
+				+ client + '\'' + ", extCfg='" + extCfg + '\'' + ", config='" + config + '\'' + ", arg=" + arg
+				+ ", archive=" + archive + ", lowerDateTime=" + lowerDateTime + ", upperDateTime=" + upperDateTime
+				+ ", mostRecentResults=" + mostRecentResults + ", modalitiesInStudy=" + modalitiesInStudy
+				+ ", containsInDescription=" + containsInDescription + '}';
 	}
+
 }
