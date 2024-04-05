@@ -21,6 +21,7 @@ import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurati
 public class WeasisManagerApplication {
 
 	public static void main(String[] args) {
+
 		SpringApplication.run(WeasisManagerApplication.class, args);
 	}
 
