@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.EnableScheduling;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.config.properties.EnvironmentOverrideProperties;
 import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurationProperties;
+import reactor.core.publisher.Hooks;
 
 @SpringBootApplication
 @EnableVaadin(value = "org.weasis.manager")
@@ -21,6 +22,10 @@ import org.weasis.manager.back.config.properties.WeasisPackageDefaultConfigurati
 public class WeasisManagerApplication {
 
 	public static void main(String[] args) {
+
+		// Use to propagate trace id and observability
+		Hooks.enableAutomaticContextPropagation();
+
 		SpringApplication.run(WeasisManagerApplication.class, args);
 	}
 
