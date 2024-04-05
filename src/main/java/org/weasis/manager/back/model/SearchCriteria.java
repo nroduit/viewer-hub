@@ -26,6 +26,8 @@ public abstract class SearchCriteria implements Serializable {
 
 	private String host;
 
+	private String client;
+
 	private String extCfg;
 
 	private String config;
@@ -127,7 +129,6 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public void setHost(String host) {
-
 		this.host = host;
 	}
 
@@ -137,6 +138,14 @@ public abstract class SearchCriteria implements Serializable {
 
 	public void setUser(String user) {
 		this.user = user;
+	}
+
+	public String getClient() {
+		return client;
+	}
+
+	public void setClient(String client) {
+		this.client = client;
 	}
 
 	public List<String> getPro() {
@@ -232,6 +241,7 @@ public abstract class SearchCriteria implements Serializable {
 		}
 		SearchCriteria that = (SearchCriteria) o;
 		return Objects.equals(pro, that.pro) && Objects.equals(user, that.user) && Objects.equals(host, that.host)
+				&& Objects.equals(client, that.client)
 				&& Objects.equals(extCfg, that.extCfg) && Objects.equals(config, that.config)
 				&& Objects.equals(arg, that.arg) && Objects.equals(archive, that.archive)
 				&& Objects.equals(lowerDateTime, that.lowerDateTime)
@@ -243,17 +253,26 @@ public abstract class SearchCriteria implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(pro, user, host, extCfg, config, arg, archive, lowerDateTime, upperDateTime,
+		return Objects.hash(pro, user, host, client, extCfg, config, arg, archive, lowerDateTime, upperDateTime,
 				mostRecentResults, modalitiesInStudy, containsInDescription);
 	}
 
 	@Override
 	public String toString() {
-		return "SearchCriteria{" + "pro=" + pro + ", user='" + user + '\'' + ", host='" + host + '\'' + ", extCfg='"
-				+ extCfg + '\'' + ", config='" + config + '\'' + ", arg=" + arg + ", archive=" + archive
-				+ ", lowerDateTime=" + lowerDateTime + ", upperDateTime=" + upperDateTime + ", mostRecentResults="
-				+ mostRecentResults + ", modalitiesInStudy=" + modalitiesInStudy + ", containsInDescription="
-				+ containsInDescription + '}';
+		return "SearchCriteria{" +
+				"pro=" + pro +
+				", user='" + user + '\'' +
+				", host='" + host + '\'' +
+				", client='" + client + '\'' +
+				", extCfg='" + extCfg + '\'' +
+				", config='" + config + '\'' +
+				", arg=" + arg +
+				", archive=" + archive +
+				", lowerDateTime=" + lowerDateTime +
+				", upperDateTime=" + upperDateTime +
+				", mostRecentResults=" + mostRecentResults +
+				", modalitiesInStudy=" + modalitiesInStudy +
+				", containsInDescription=" + containsInDescription +
+				'}';
 	}
-
 }

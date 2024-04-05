@@ -5,6 +5,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.validation.annotation.Validated;
@@ -88,9 +89,13 @@ public class ManifestController {
 					kv("manifest.build.time", manifest.getBuildDuration()),
 					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
-					kv("request.user", manifest.getSearchCriteria().getUser()),
+					kv("request.user",
+							manifest.getSearchCriteria().getUser() != null
+									? manifest.getSearchCriteria().getUser().toUpperCase() : null),
+					kv("request.client", manifest.getSearchCriteria().getClient()),
 					kv("request.component", request.getHeader("User-Agent")),
-					kv("request.config", manifest.getSearchCriteria().getExtCfg()),
+					kv("request.config", StringUtils.isNotBlank(manifest.getSearchCriteria().getConfig())
+							? manifest.getSearchCriteria().getConfig() : manifest.getSearchCriteria().getExtCfg()),
 					kv("request.parameters", JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())),
 					kv("manifest.size", manifest.toString().length()));
 		}
