@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -15,6 +16,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.MDCConstants;
+import org.weasis.manager.back.constant.ParamName;
 import org.weasis.manager.back.model.PerformanceModel;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.util.*;
@@ -40,12 +42,6 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 @Validated
 @Slf4j
 public class LaunchConfigController {
-
-	public static final String PARAM_USER = "user";
-
-	public static final String PARAM_HOST = "host";
-
-	public static final String PARAM_LAUNCH_EXT_CONFIG = "ext-cfg";
 
 	public static final String PARAM_LAUNCH_VERSION = "ver";
 
@@ -136,9 +132,10 @@ public class LaunchConfigController {
 		// --------------------------------------------------------------------------------------------------------------
 		// OVERLOADS PREFERENCES FOR USER/HOST
 
-		final String userParam = launchPropertiesMap.getFirst(PARAM_USER);
-		final String hostParam = launchPropertiesMap.getFirst(PARAM_HOST);
-		final String extendedConfigParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_EXT_CONFIG);
+		final String userParam = launchPropertiesMap.getFirst(ParamName.USER);
+		final String hostParam = launchPropertiesMap.getFirst(ParamName.HOST);
+		final String configParam = StringUtils.isNotBlank(launchPropertiesMap.getFirst(ParamName.CONFIG))
+				? launchPropertiesMap.getFirst(ParamName.CONFIG) : launchPropertiesMap.getFirst(ParamName.EXT_CFG);
 		final String versionParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_VERSION);
 
 		// GET_USER from parameters
@@ -149,7 +146,7 @@ public class LaunchConfigController {
 				HOST_PARAM_BYPASS_VALUE);
 
 		// GET_CONFIG from parameter (if not given DEFAULT is used)
-		String extendedConfig = optionalValidParam.apply(extendedConfigParam).orElse(DEFAULT_PROFILE);
+		String config = optionalValidParam.apply(configParam).orElse(DEFAULT_PROFILE);
 
 		// GET_VERSION from USER-AGENT or parameter
 		String version = optionalValidParam.apply(versionParam).orElse(null);
@@ -163,7 +160,7 @@ public class LaunchConfigController {
 
 		// Build Launch Configuration
 		MultiValueMap<String, String> launchProperties = launchPreferenceService
-			.buildLaunchConfiguration(launchPropertiesMap, user, host, extendedConfig, version);
+			.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version);
 
 		// Map to the freemarker model
 		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);

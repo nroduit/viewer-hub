@@ -154,6 +154,10 @@ public class DisplayServiceImpl implements DisplayService {
 		if (searchCriteria.getExtCfg() != null && !searchCriteria.getExtCfg().isBlank()) {
 			uriBuilderLaunchConfig.queryParam(ParamName.EXT_CFG, searchCriteria.getExtCfg());
 		}
+		// Config
+		if (searchCriteria.getConfig() != null && !searchCriteria.getConfig().isBlank()) {
+			uriBuilderLaunchConfig.queryParam(ParamName.CONFIG, searchCriteria.getConfig());
+		}
 
 		// Weasis config command
 		return "%s\"%s\"".formatted(CommandName.WEASIS_CONFIG_COMMAND, uriBuilderLaunchConfig.toUriString());
