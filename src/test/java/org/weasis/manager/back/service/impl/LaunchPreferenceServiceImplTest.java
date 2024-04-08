@@ -317,7 +317,7 @@ class LaunchPreferenceServiceImplTest {
 				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
-		assertEquals(7, map.size());
+		assertEquals(10, map.size());
 		assertEquals("weasis", map.get(PreferredType.EXT_CFG.getCode()).get(0));
 	}
 
