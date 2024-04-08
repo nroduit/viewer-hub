@@ -272,7 +272,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Package version never null otherwise should have thrown an exception before:
 		// set directly the package version
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID, packageVersion.getId().toString());
-		launchProperties.add(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME, packageVersion.getVersionNumber()+packageVersion.getQualifier());
+		launchProperties.add(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME,
+				packageVersion.getVersionNumber() + packageVersion.getQualifier());
 
 		// I18n
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_I18N_VERSION, packageVersion.getI18nVersion());
@@ -305,8 +306,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		if (defaultLaunchConfigEntity != null) {
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID,
 					defaultLaunchConfigEntity.getId().toString());
-			launchProperties.add(PackageUtil.PROPERTIES_LAUNCH_CONFIG_NAME,
-					defaultLaunchConfigEntity.getName());
+			launchProperties.add(PackageUtil.PROPERTIES_LAUNCH_CONFIG_NAME, defaultLaunchConfigEntity.getName());
 		}
 		else {
 			throw new TechnicalException("Default launch config not configured in database");
