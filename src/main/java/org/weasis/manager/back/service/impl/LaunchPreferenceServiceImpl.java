@@ -34,7 +34,10 @@ import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
-import org.weasis.manager.back.util.*;
+import org.weasis.manager.back.util.JacksonUtil;
+import org.weasis.manager.back.util.MultiValueMapUtil;
+import org.weasis.manager.back.util.PackageUtil;
+import org.weasis.manager.back.util.XmlUtil;
 
 import java.sql.SQLException;
 import java.util.*;
@@ -269,6 +272,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Package version never null otherwise should have thrown an exception before:
 		// set directly the package version
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID, packageVersion.getId().toString());
+		launchProperties.add(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME, packageVersion.getVersionNumber()+packageVersion.getQualifier());
 
 		// I18n
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_I18N_VERSION, packageVersion.getI18nVersion());
@@ -279,6 +283,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		}
 		else if (groups.isEmpty()) {
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID, launchConfig.getId().toString());
+			launchProperties.add(PackageUtil.PROPERTIES_LAUNCH_CONFIG_NAME, launchConfig.getName());
 			fillFreeMarkerPropertiesDefaultTarget(launchProperties);
 		}
 		else {
@@ -288,7 +293,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				.findFirst()
 				.orElse(retrieveDefaultTarget());
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID, launchConfig.getId().toString());
+			launchProperties.add(PackageUtil.PROPERTIES_LAUNCH_CONFIG_NAME, launchConfig.getName());
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID, groupToUse.getId().toString());
+			launchProperties.add(PackageUtil.PROPERTIES_GROUP_NAME, groupToUse.getName());
 		}
 	}
 
@@ -298,6 +305,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		if (defaultLaunchConfigEntity != null) {
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID,
 					defaultLaunchConfigEntity.getId().toString());
+			launchProperties.add(PackageUtil.PROPERTIES_LAUNCH_CONFIG_NAME,
+					defaultLaunchConfigEntity.getName());
 		}
 		else {
 			throw new TechnicalException("Default launch config not configured in database");
@@ -306,6 +315,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	private void fillFreeMarkerPropertiesDefaultTarget(MultiValueMap<String, String> launchProperties) {
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID, retrieveDefaultTarget().getId().toString());
+		launchProperties.add(PackageUtil.PROPERTIES_GROUP_NAME, retrieveDefaultTarget().getName());
 	}
 
 	private TargetEntity retrieveDefaultTarget() {

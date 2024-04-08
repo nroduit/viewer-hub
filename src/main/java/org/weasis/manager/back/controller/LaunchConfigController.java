@@ -172,7 +172,11 @@ public class LaunchConfigController {
 					.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
 					.collect(Collectors.joining(",\n")),
 				kv("launch-config.build.time",
-						DateTimeUtil.retrieveDurationFromDateTimeInMs(startTimeRetrieveLaunchConfig)));
+						DateTimeUtil.retrieveDurationFromDateTimeInMs(startTimeRetrieveLaunchConfig)),
+				kv("weasis.package.version", finalLaunchPropertiesFilledWithDBValues.get(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME)),
+				kv("weasis.package.config",finalLaunchPropertiesFilledWithDBValues.get(PackageUtil.PROPERTIES_LAUNCH_CONFIG_NAME)),
+				kv("weasis.package.group", finalLaunchPropertiesFilledWithDBValues.get(PackageUtil.PROPERTIES_GROUP_NAME))
+		);
 
 		return "launchConfigTemplate";
 	}
