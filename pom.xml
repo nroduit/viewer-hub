@@ -22,7 +22,8 @@
     <!-- Properties -->
     <properties>
 <!--        <revision>SNAPSHOT</revision>-->
-        <revision>BUILD</revision>
+<!--        <revision>BUILD</revision>-->
+        <revision>0.0.1</revision>
         <java.version>17</java.version>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
         <enforcer.maven-version>[3.3.0,)</enforcer.maven-version>
