@@ -8,7 +8,7 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
-        <version>3.1.7-2022.0.4-1.0</version>
+        <version>3.1.11-2022.0.4-1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -21,7 +21,7 @@
 
     <!-- Properties -->
     <properties>
-        <revision>SNAPSHOT</revision>
+        <revision>BUILD</revision>
         <java.version>17</java.version>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
         <enforcer.maven-version>[3.3.0,)</enforcer.maven-version>
