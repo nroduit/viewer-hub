@@ -5,7 +5,7 @@ import java.util.regex.Pattern;
 
 public class VersionUtil {
 
-	public static final String RETRIEVE_VERSION_QUALIFIER_REGEX = "(\\d+(\\.\\d+)+)(?=\\D|$)";
+	public static final String RETRIEVE_VERSION_QUALIFIER_REGEX = "(\\d+(\\.\\d+)++)(?=\\D|$)";
 
 	public static String retrieveVersionWithoutQualifier(String versionToEvaluate) {
 		Pattern pattern = Pattern.compile(RETRIEVE_VERSION_QUALIFIER_REGEX);
