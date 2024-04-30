@@ -55,7 +55,7 @@ public class Retryable<T> {
 				Thread.sleep(delay);
 			}
 			catch (InterruptedException e) {
-				// do nothing
+				Thread.currentThread().interrupt();
 			}
 		}
 		return fallback.get();

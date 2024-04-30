@@ -58,8 +58,7 @@ public class LaunchConfigController {
 		.filter(s -> !(s.isEmpty()))
 		.map(String::toLowerCase);
 
-	static final Pattern weasisVersionFromUserAgentPattern = Pattern
-		.compile("\\s*(?i)\\bweasis\\b(?-i)\\s*/.*?(\\d.*?)[\\s(]");
+	static final Pattern weasisVersionFromUserAgentPattern = Pattern.compile("(?i)weasis\\s*/\\s*(\\d+\\.\\d+\\.\\d+)");
 
 	// REGEX to find {version} from Weasis User-Agent ignoring case and surrounding
 	// whitespace like :
