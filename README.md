@@ -1,4 +1,18 @@
-﻿# Weasis-Manager
+﻿[![Maintainability Rating](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=sqale_rating&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Quality Gate Status](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=alert_status&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Reliability Rating](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=reliability_rating&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Security Rating](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=security_rating&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+
+[![Bugs](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=bugs&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Code Smells](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=code_smells&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Coverage](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=coverage&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Duplicated Lines (%)](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=duplicated_lines_density&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Lines of Code](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=ncloc&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Security Hotspots](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=security_hotspots&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Technical Debt](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=sqale_index&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+[![Vulnerabilities](https://sonarqube-prod.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=vulnerabilities&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube-prod.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
+
+# Weasis-Manager
 Weasis-Manager allow to manage Weasis viewers on a IT Infrastructure. 
 
 ## Architecture
