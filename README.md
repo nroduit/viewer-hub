@@ -1,5 +1,4 @@
-﻿
-# Weasis-Manager
+﻿# Weasis-Manager
 Weasis-Manager allow to manage Weasis viewers on a IT Infrastructure. 
 
 ## Architecture
