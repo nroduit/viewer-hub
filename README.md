@@ -3,7 +3,8 @@
 Weasis-Manager allow to manage Weasis viewers on a IT Infrastructure. 
 
 ## Architecture
-![architecture.png](src/main/resources/documentation/architecture.png)
+
+<img alt="architecture.png" src="src/main/resources/documentation/architecture.png" width="600"/>
 
 ## Documentation
 http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
@@ -37,17 +38,17 @@ http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
 
 - Minio console accessible at this address: http://localhost:9090/ with id "weasis-manager" and password "weasis-manager".
 
-![minio_login.png](src/main/resources/documentation/minio_login.png)
+<img alt="minio_login.png" src="src/main/resources/documentation/minio_login.png" width="600"/>
 
 - Once logged, go to Administrator -> Buckets and fill the bucket name with "weasis-manager-bucket", then create the bucket.
 
-![minio_bucket_creation.png](src/main/resources/documentation/minio_bucket_creation.png)
+<img alt="minio_bucket_creation.png" src="src/main/resources/documentation/minio_bucket_creation.png" width="600"/>
 
-![minio_bucket.png](src/main/resources/documentation/minio_bucket.png)
+<img alt="minio_bucket.png" src="src/main/resources/documentation/minio_bucket.png" width="600"/>
 
 - Then go to User -> Access Keys and create the access key "access-key" with the secret key "secret-key"
 
-![minio_access_key.png](src/main/resources/documentation/minio_access_key.png)
+<img alt="minio_access_key.png" src="src/main/resources/documentation/minio_access_key.png" width="600"/>
 
 ### Run configuration 
 
