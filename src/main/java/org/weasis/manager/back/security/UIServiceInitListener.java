@@ -32,8 +32,7 @@ public class UIServiceInitListener implements VaadinServiceInitListener {
 
 	// All view classes
 	private static final List<? extends Class<? extends com.vaadin.flow.component.Component>> viewClasses = Arrays
-		.asList(ApplicationPreferencesView.class, AssociationView.class,
-				OverrideView.class, HelpView.class);
+		.asList(ApplicationPreferencesView.class, AssociationView.class, OverrideView.class, HelpView.class);
 
 	@Serial
 	private static final long serialVersionUID = -1808906248435713207L;
