@@ -79,14 +79,14 @@ public class MDCUtil {
 	private static void log(boolean isSuccessful, String successMessage, String errorMessage, Throwable e,
 			boolean isFatal) {
 		if (isSuccessful) {
-			log.info(successMessage);
+			LOG.info(successMessage);
 		}
 		else {
 			if (isFatal) {
-				log.error(FATAL, errorMessage, e);
+				LOG.error(FATAL, errorMessage, e);
 			}
 			else {
-				log.error(errorMessage, e);
+				LOG.error(errorMessage, e);
 			}
 		}
 	}

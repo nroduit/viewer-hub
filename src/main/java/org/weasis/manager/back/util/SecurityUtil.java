@@ -104,7 +104,7 @@ public final class SecurityUtil {
 			VaadinServletService.getCurrentServletRequest().logout();
 		}
 		catch (ServletException e) {
-			log.error("Error during logout");
+			LOG.error("Error during logout");
 		}
 	}
 

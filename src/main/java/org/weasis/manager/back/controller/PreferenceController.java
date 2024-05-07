@@ -57,7 +57,7 @@ public class PreferenceController {
 	@GetMapping(produces = { "text/x-java-properties" })
 	public ResponseEntity<String> getWeasisPreferences(@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile) throws SQLException {
-		log.debug("getWeasisPreferences");
+		LOG.debug("getWeasisPreferences");
 		ResponseEntity<String> response;
 
 		// Check the validity of the request
@@ -69,7 +69,7 @@ public class PreferenceController {
 		response = preferences == null || preferences.isEmpty() ? ResponseEntity.noContent().build()
 				: ResponseEntity.ok(preferences);
 
-		log.info("Preferences for user %s, profile %s have been retrieved:\n%s".formatted(user, profile, preferences));
+		LOG.info("Preferences for user %s, profile %s have been retrieved:\n%s".formatted(user, profile, preferences));
 		return response;
 	}
 
@@ -90,7 +90,7 @@ public class PreferenceController {
 	public ResponseEntity<String> getWeasisPreferences(@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
 			@RequestParam(value = PARAM_MODULE, required = false) String module) throws SQLException {
-		log.debug("getWeasisPreferences");
+		LOG.debug("getWeasisPreferences");
 
 		// Check the validity of the request
 		boolean userIsEmpty = user == null || user.trim().isEmpty();
@@ -106,7 +106,7 @@ public class PreferenceController {
 				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
 
-		log.info("Preferences for user %s, profile %s, module %s have been retrieved:\n%s".formatted(user, profile,
+		LOG.info("Preferences for user %s, profile %s, module %s have been retrieved:\n%s".formatted(user, profile,
 				module, preferences));
 		return response;
 	}
@@ -128,7 +128,7 @@ public class PreferenceController {
 			@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
 			@RequestBody @NotBlank String preferences) throws SQLException {
-		log.debug("updateWeasisPreferences");
+		LOG.debug("updateWeasisPreferences");
 		ResponseEntity<String> response = null;
 
 		// Check the validity of the request
@@ -143,11 +143,11 @@ public class PreferenceController {
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
-			log.info("Preferences for user %s and profile %s have been created".formatted(user, profile));
+			LOG.info("Preferences for user %s and profile %s have been created".formatted(user, profile));
 		}
 		else if (operationType == OperationType.UPDATE) {
 			response = ResponseEntity.status(HttpStatus.NO_CONTENT).build();
-			log.info("Preferences for user %s and profile %s have been updated".formatted(user, profile));
+			LOG.info("Preferences for user %s and profile %s have been updated".formatted(user, profile));
 		}
 
 		return response;
@@ -172,7 +172,7 @@ public class PreferenceController {
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
 			@RequestParam(value = PARAM_MODULE, required = false) String module, @RequestBody String preferences)
 			throws SQLException {
-		log.debug("updateWeasisPreferences");
+		LOG.debug("updateWeasisPreferences");
 		ResponseEntity<String> response = null;
 
 		// Check the validity of the request
@@ -188,12 +188,12 @@ public class PreferenceController {
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
-			log.info("Preferences for user %s,profile %s and module %s have been created".formatted(user, profile,
+			LOG.info("Preferences for user %s,profile %s and module %s have been created".formatted(user, profile,
 					module));
 		}
 		else if (operationType == OperationType.UPDATE) {
 			response = ResponseEntity.noContent().build();
-			log.info("Preferences for user %s,profile %s and module %s have been updated".formatted(user, profile,
+			LOG.info("Preferences for user %s,profile %s and module %s have been updated".formatted(user, profile,
 					module));
 		}
 

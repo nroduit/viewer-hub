@@ -1,9 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.io.Serializable;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -13,6 +9,11 @@ import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.back.repository.PreferenceRepository;
 import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.service.ProfileService;
+
+import java.io.Serializable;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * CRUD (Create, Read, Update and Delete) methods for Weasis Profiles
@@ -37,7 +38,7 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 
 	@Override
 	public List<WeasisProfile> readProfiles(String user) throws SQLException {
-		log.debug("readProfiles");
+		LOG.debug("readProfiles");
 
 		// Get the list of all preferences with the user name in parameter
 		List<PreferenceEntity> preferenceEntities = preferenceRepository.findByTargetName(user);
@@ -52,7 +53,7 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 
 	@Override
 	public List<WeasisProfile> getAllProfiles() throws SQLException {
-		log.debug("getAllProfiles");
+		LOG.debug("getAllProfiles");
 		return profileRepository.findAll()
 			.stream()
 			.map(p -> new WeasisProfile(p.getId(), p.getName()))

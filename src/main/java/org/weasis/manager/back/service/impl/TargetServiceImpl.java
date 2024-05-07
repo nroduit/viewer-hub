@@ -40,35 +40,35 @@ public class TargetServiceImpl implements TargetService {
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByType(TargetType targetType) {
-		log.debug("retrieveTargetsByType");
+		LOG.debug("retrieveTargetsByType");
 		// Retrieve the different targets from DB
 		return targetRepository.findByType(targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByNameAndType(String targetName, TargetType targetType) {
-		log.debug("retrieveTargetByNameAndType");
+		LOG.debug("retrieveTargetByNameAndType");
 		// Retrieve the DB
 		return targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByName(String targetName) {
-		log.debug("retrieveTargetByName");
+		LOG.debug("retrieveTargetByName");
 		// Retrieve the target
 		return targetRepository.findByNameIgnoreCase(targetName);
 	}
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByIds(List<Long> targetIds) {
-		log.debug("retrieveTargetsByIds");
+		LOG.debug("retrieveTargetsByIds");
 		// Retrieve the target
 		return targetRepository.findAllById(targetIds);
 	}
 
 	@Override
 	public List<TargetEntity> createTargets(@Valid List<TargetEntity> targets) {
-		log.debug("createTargets");
+		LOG.debug("createTargets");
 		// Save the targets provided
 		return targetRepository.saveAll(targets);
 	}

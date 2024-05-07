@@ -178,7 +178,7 @@ public class LaunchPreferenceController {
 	 */
 	private ResponseEntity<Launches> retrieveLaunchesByUserHostConfigPreferedType(String preferedTypeParam,
 			String userParam, String hostParam, String configParam, HttpServletRequest request) {
-		log.debug("retrieveLaunchesByUserHostConfigPreferedType");
+		LOG.debug("retrieveLaunchesByUserHostConfigPreferedType");
 		ResponseEntity<Launches> responseEntity;
 
 		// Get params user / host / config (for config if not existing: we take default
@@ -206,7 +206,7 @@ public class LaunchPreferenceController {
 			List<LaunchEntity> launches = launchPreferenceService
 				.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user, launchConfig,
 						Objects.equals(REQUEST_ALL, preferedType) ? null : preferedType);
-			log.info("LaunchesByUserHostConfigPreferedType: launches have been retrieved");
+			LOG.info("LaunchesByUserHostConfigPreferedType: launches have been retrieved");
 			responseEntity = ResponseEntity.status(HttpStatus.OK).body(new Launches(launches));
 		}
 
@@ -231,7 +231,7 @@ public class LaunchPreferenceController {
 	public ResponseEntity<List<LaunchEntity>> retrieveGroupLaunches(
 			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank(message = "Group name missing") String groupNameParam,
 			@RequestParam(value = PARAM_CONFIG, required = false) String configParam) {
-		log.debug("retrieveGroupLaunches");
+		LOG.debug("retrieveGroupLaunches");
 		ResponseEntity<List<LaunchEntity>> responseEntity;
 
 		// Get param config
@@ -246,7 +246,7 @@ public class LaunchPreferenceController {
 		}
 		else {
 			// Retrieve the launches for the group
-			log.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
+			LOG.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
 					configParam));
 			responseEntity = ResponseEntity.status(HttpStatus.OK)
 				.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
@@ -266,7 +266,7 @@ public class LaunchPreferenceController {
 	 */
 	@GetMapping(value = { "/launch_prefered" }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPrefered() {
-		log.debug("retrieveLaunchPrefered");
+		LOG.debug("retrieveLaunchPrefered");
 		return ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(null));
 	}
 
@@ -289,7 +289,7 @@ public class LaunchPreferenceController {
 	@GetMapping(value = { "/launch_prefered/{preferedType}" }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPreferedByPreferedType(
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam) {
-		log.debug("retrieveLaunchPreferedByPreferedType");
+		LOG.debug("retrieveLaunchPreferedByPreferedType");
 		ResponseEntity<List<LaunchPreferredEntity>> responseEntity;
 		if (preferedTypeParam == null || Objects.equals(preferedTypeParam.trim(), "")
 				|| !launchPreferenceService.existLaunchPreferedPreferedType(preferedTypeParam)) {

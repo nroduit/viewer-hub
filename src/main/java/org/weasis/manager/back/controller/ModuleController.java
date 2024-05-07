@@ -53,7 +53,7 @@ public class ModuleController {
 	public ResponseEntity<WeasisModules> getWeasisModules(
 			@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile) throws SQLException {
-		log.debug("getWeasisModules");
+		LOG.debug("getWeasisModules");
 
 		// Check the validity of the request
 		boolean userIsEmpty = user == null || user.trim().isEmpty();
@@ -67,7 +67,7 @@ public class ModuleController {
 		ResponseEntity<WeasisModules> response = weasisModules.getWeasisModules().isEmpty()
 				? ResponseEntity.noContent().build() : ResponseEntity.ok(weasisModules);
 
-		log.info("Modules have been retrieved");
+		LOG.info("Modules have been retrieved");
 		return response;
 	}
 
