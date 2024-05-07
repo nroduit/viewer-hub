@@ -146,7 +146,7 @@ public class ManifestServiceImpl implements ManifestService {
 	 */
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,
 			Authentication authentication, String key) {
-		log.debug("Building manifest with IHE search criteria");
+		LOG.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
