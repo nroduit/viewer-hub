@@ -19,8 +19,7 @@ import org.weasis.manager.front.authentication.NotAuthorizedScreen;
 import org.weasis.manager.front.help.HelpView;
 import org.weasis.manager.front.views.association.AssociationView;
 import org.weasis.manager.front.views.override.OverrideView;
-import org.weasis.manager.front.views.preferences.application.ApplicationPreferencesView;
-import org.weasis.manager.front.views.preferences.launch.LaunchPreferencesView;
+import org.weasis.manager.front.views.preference.application.ApplicationPreferencesView;
 
 import java.io.Serial;
 import java.util.Arrays;
@@ -33,7 +32,7 @@ public class UIServiceInitListener implements VaadinServiceInitListener {
 
 	// All view classes
 	private static final List<? extends Class<? extends com.vaadin.flow.component.Component>> viewClasses = Arrays
-		.asList(ApplicationPreferencesView.class, LaunchPreferencesView.class, AssociationView.class,
+		.asList(ApplicationPreferencesView.class, AssociationView.class,
 				OverrideView.class, HelpView.class);
 
 	@Serial

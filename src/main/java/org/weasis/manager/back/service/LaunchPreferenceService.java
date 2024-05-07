@@ -1,66 +1,17 @@
 package org.weasis.manager.back.service;
 
-import java.sql.SQLException;
-import java.util.List;
-import java.util.function.Function;
-import java.util.function.Predicate;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.LaunchPreferredEntity;
 import org.weasis.manager.back.entity.TargetEntity;
-import org.weasis.manager.back.model.LaunchPreference;
-import org.weasis.manager.back.model.LaunchPreferencesData;
-import org.weasis.manager.back.model.WeasisConfig;
+
+import java.util.List;
+import java.util.function.Function;
+import java.util.function.Predicate;
 
 public interface LaunchPreferenceService {
-
-	/**
-	 * Save a new launch preference
-	 * @param targetEntity Target
-	 * @param weasisConfig Config
-	 * @param launchPreference Launch Preference
-	 */
-	void createLaunchPreference(TargetEntity targetEntity, WeasisConfig weasisConfig,
-			LaunchPreference launchPreference);
-
-	/**
-	 * Retrieve the id of a Launch Prefered
-	 * @param launchPreferedName Launch Prefered name to retrieve
-	 * @return Id of the launch prefered entity found
-	 */
-	Long getLaunchPreferedId(String launchPreferedName);
-
-	/**
-	 * Returns the list of all Launch Preferences found for a User/Host and a Weasis
-	 * Config (name)
-	 * @param target Target
-	 * @param selectedWeasisConfig Weasis Config
-	 * @return the list of all Launch Preferences found for a User/Host and a Weasis
-	 * Config (name)
-	 * @throws SQLException In case of issues with the repositories
-	 */
-	LaunchPreferencesData getLaunchPreferences(TargetEntity target, WeasisConfig selectedWeasisConfig)
-			throws SQLException;
-
-	/**
-	 * Update the launch preference in parameter
-	 * @param target Target
-	 * @param weasisConfig Config
-	 * @param launchPreference Launch Preference
-	 */
-	void updateLaunchPreference(TargetEntity target, WeasisConfig weasisConfig, LaunchPreference launchPreference)
-			throws SQLException;
-
-	/**
-	 * Delete a launch preference
-	 * @param target Target
-	 * @param weasisConfig Weasis Config
-	 * @param launchPreferenceId Launch Preference
-	 */
-	void deleteLaunchPreference(TargetEntity target, WeasisConfig weasisConfig, Long launchPreferenceId)
-			throws SQLException;
 
 	/**
 	 * Retrieve the launch value depending on target name, config name, prefered name
@@ -114,12 +65,6 @@ public interface LaunchPreferenceService {
 	 */
 	void fillAssociatedEntitiesLaunches(List<TargetEntity> targets, List<LaunchPreferredEntity> launchPrefered,
 			List<LaunchConfigEntity> launchConfigs, List<LaunchEntity> launches);
-
-	/**
-	 * Get all config from DB and convert them into WeasisConfig object
-	 * @return a List of WeasisConfig
-	 */
-	List<WeasisConfig> getAllWeasisConfig();
 
 	/**
 	 * Used to keep only one Object depending on the first distinct key in parameter of a

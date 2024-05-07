@@ -86,8 +86,10 @@ public class Menu extends FlexLayout {
 		Tab tab = new Tab();
 		RouterLink routerLink = new RouterLink(viewClass);
 		routerLink.setClassName("menu-link");
-		routerLink.add(icon);
-		routerLink.add(new Span(caption));
+		icon.getStyle()
+				.set("box-sizing", "border-box")
+				.set("margin-inline-end", "var(--lumo-space-s)");
+		routerLink.add(icon, new Span(caption));
 		tab.add(routerLink);
 		tabs.add(tab);
 	}

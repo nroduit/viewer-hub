@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.preferences.application;
+package org.weasis.manager.front.views.preference.application;
 
 import com.vaadin.flow.component.Component;
 import com.vaadin.flow.component.HasValue.ValueChangeEvent;
@@ -37,7 +37,7 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 
 	public static final String ROUTE = "apppref";
 
-	public static final String VIEW_NAME = "Application preferences";
+	public static final String VIEW_NAME = "Preference";
 
 	// CONTROLLER
 	private final ApplicationPreferencesLogic logic;
