@@ -59,48 +59,33 @@ public class HelpView extends VerticalLayout {
 		Anchor packageSpecificGroupLaunchFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628146",
 				"Weasis package management: specific group launch");
 		packageSpecificGroupLaunchFeature.setTarget("_blank");
-
-		/**
-		 *  Compatibility management between versions of Weasis installed on
-		 * clients and versions of resources uploaded in Weasis-Manager (storage on Minio
-		 * S3 + cache) Pacs connectors management récupération d'un token oauth2 pour
-		 * permettre à Weasis de s'authentifier sur les pacs dcm4chee Retrieve OAuth2
-		 * tokens on IDP to enable Weasis to authenticate on dcm4chee pacs Cryptography of
-		 * launch urls
-		 */
-
 		// Live changed of Weasis properties
 		Anchor packageLiveChangeWeasisPropertiesFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628157",
 				"Weasis package management: live changed of Weasis properties");
 		packageLiveChangeWeasisPropertiesFeature.setTarget("_blank");
-
 		// Versions management of i18n translations used by Weasis
 		Anchor i18nTranslationsFeature = new Anchor("http://wiki.hcuge.ch/display/APPPAT/Traductions+I18n",
 				" Versions management of i18n translations used by Weasis");
 		i18nTranslationsFeature.setTarget("_blank");
-
 		// Compatibility management between versions of Weasis installed on clients
 		// and versions of resources uploaded in Weasis-Manager (storage on Minio S3 + cache)
 		Anchor compatibilityFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628196",
 				"Compatibility management of Weasis versions");
 		compatibilityFeature.setTarget("_blank");
-
 		// Pacs connectors
 		Anchor pacsConnectorFeature = new Anchor("http://wiki.hcuge.ch/display/APPPAT/Connecteurs",
 				"Pacs connector management");
 		pacsConnectorFeature.setTarget("_blank");
-
 		// OAuth2 tokens for dcm4chee pacs
 		Anchor oAuth2TokenDcm4cheeFeature = new Anchor("http://wiki.hcuge.ch/display/APPPAT/Authentification+OAuth2+pacs+dcm4chee",
 				"OAuth2 tokens for dcm4chee pacs");
 		oAuth2TokenDcm4cheeFeature.setTarget("_blank");
-
 		// Cryptography of launch urls
 		Anchor launchUrlCryptographyFeature = new Anchor("http://wiki.hcuge.ch/display/APPPAT/Cryptographie",
 				"Cryptography of launch urls");
 		launchUrlCryptographyFeature.setTarget("_blank");
 
-
+		// Add links
 		VerticalLayout layout = new VerticalLayout();
 		layout.add(heading, genDocHead, generalDoc, featuresHead, weasisViewerLaunchFeature, associationFeature,
 				manifestFeature, manifestCacheFeature, packageS3Feature, packageSpecificGroupLaunchFeature,
