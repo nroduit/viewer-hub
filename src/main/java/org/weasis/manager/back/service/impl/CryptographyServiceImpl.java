@@ -55,7 +55,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 				decoded = encryptor.decrypt(toDecode);
 			}
 			catch (Exception e) {
-				log.info("Error when decrypting %s:%s".formatted(toDecode, e));
+				LOG.info("Error when decrypting %s:%s".formatted(toDecode, e));
 			}
 
 		}

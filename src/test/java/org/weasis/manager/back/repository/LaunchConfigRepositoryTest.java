@@ -29,20 +29,20 @@ public class LaunchConfigRepositoryTest {
 		entity.setName("Name");
 
 		// Save the entity
-		log.info("Saving entity with name [{}]", entity.getName());
+		LOG.info("Saving entity with name [{}]", entity.getName());
 		entity = repository.save(entity);
 
 		// Test Save
 		assertEquals("Name", entity.getName());
 		assertNotNull(entity.getId());
-		log.info("Entity with name [{}] and id [{}] saved", entity.getName(), entity.getId());
+		LOG.info("Entity with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
 		Optional<LaunchConfigEntity> foundByIdOpt = repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity found with name [{}] and id [{}]", foundByIdOpt.get().getName(), foundByIdOpt.get().getId());
+		LOG.info("Entity found with name [{}] and id [{}]", foundByIdOpt.get().getName(), foundByIdOpt.get().getId());
 		assertEquals(entity.getId(), foundByIdOpt.get().getId());
 	}
 
@@ -56,7 +56,7 @@ public class LaunchConfigRepositoryTest {
 		entity.setName("Name");
 
 		// Save the entity
-		log.info("Saving entity with name [{}]", entity.getName());
+		LOG.info("Saving entity with name [{}]", entity.getName());
 		entity = repository.saveAndFlush(entity);
 
 		// Find all
@@ -66,7 +66,7 @@ public class LaunchConfigRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		log.info("Number of entities found [{}]", all.size());
+		LOG.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -83,9 +83,9 @@ public class LaunchConfigRepositoryTest {
 		entity.setName(initialText);
 
 		// Save the entity
-		log.info("Saving entity with name [{}]", entity.getName());
+		LOG.info("Saving entity with name [{}]", entity.getName());
 		entity = repository.save(entity);
-		log.info("Id of the entity with name [{}]", entity.getId());
+		LOG.info("Id of the entity with name [{}]", entity.getId());
 
 		// Test Save
 		assertNotNull(entity);
@@ -93,14 +93,14 @@ public class LaunchConfigRepositoryTest {
 
 		// Modify the record
 		entity.setName(modifiedText);
-		log.info("Modify entity name [{}] to [{}]", initialText, modifiedText);
+		LOG.info("Modify entity name [{}] to [{}]", initialText, modifiedText);
 		LaunchConfigEntity entityModified = repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
 		assertEquals(entity.getId(), entityModified.getId());
 		assertEquals(modifiedText, entityModified.getName());
-		log.info("Name of the entity with id [{}]: [{}]", entityModified.getId(), entityModified.getName());
+		LOG.info("Name of the entity with id [{}]: [{}]", entityModified.getId(), entityModified.getName());
 	}
 
 	/**
@@ -113,7 +113,7 @@ public class LaunchConfigRepositoryTest {
 		entity.setName("Name");
 
 		// Save the entity
-		log.info("Saving entity with name [{}]", entity.getName());
+		LOG.info("Saving entity with name [{}]", entity.getName());
 		entity = repository.save(entity);
 
 		// Retrieve the entity
@@ -125,12 +125,12 @@ public class LaunchConfigRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
-		log.info("Deleting entity with id [{}]", id);
+		LOG.info("Deleting entity with id [{}]", id);
 		repository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = repository.findById(id);
-		log.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
+		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
@@ -143,7 +143,7 @@ public class LaunchConfigRepositoryTest {
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
 		launchConfigEntity.setName("Name");
 
-		log.info("Saving entity with name [{}]", launchConfigEntity.getName());
+		LOG.info("Saving entity with name [{}]", launchConfigEntity.getName());
 		launchConfigEntity = repository.saveAndFlush(launchConfigEntity);
 
 		// Retrieve entity
@@ -162,12 +162,12 @@ public class LaunchConfigRepositoryTest {
 		// Create entity
 		LaunchConfigEntity launchConfigEntityFirst = new LaunchConfigEntity();
 		launchConfigEntityFirst.setName("Name First");
-		log.info("Saving entity with name [{}]", launchConfigEntityFirst.getName());
+		LOG.info("Saving entity with name [{}]", launchConfigEntityFirst.getName());
 		launchConfigEntityFirst = repository.saveAndFlush(launchConfigEntityFirst);
 		// Create entity
 		LaunchConfigEntity launchConfigEntitySecond = new LaunchConfigEntity();
 		launchConfigEntitySecond.setName("Name Second");
-		log.info("Saving entity with name [{}]", launchConfigEntitySecond.getName());
+		LOG.info("Saving entity with name [{}]", launchConfigEntitySecond.getName());
 		launchConfigEntitySecond = repository.saveAndFlush(launchConfigEntitySecond);
 
 		// Retrieve entity

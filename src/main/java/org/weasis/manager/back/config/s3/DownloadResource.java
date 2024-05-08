@@ -74,7 +74,7 @@ public class DownloadResource {
 			return s3AsyncClient.listObjectsV2(listObjectsV2Request).get().contents();
 		}
 		catch (InterruptedException | ExecutionException e) {
-			log.error("Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
+			LOG.error("Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
 			Thread.currentThread().interrupt();
 			throw new TechnicalException(
 					"Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
@@ -95,7 +95,7 @@ public class DownloadResource {
 			return s3AsyncClient.getObject(getObjectRequest, AsyncResponseTransformer.toBlockingInputStream()).get();
 		}
 		catch (ExecutionException | InterruptedException e) {
-			log.error("Issue when retrieving S3 object from key %s:%s".formatted(key, e.getMessage()));
+			LOG.error("Issue when retrieving S3 object from key %s:%s".formatted(key, e.getMessage()));
 			Thread.currentThread().interrupt();
 			throw new TechnicalException(
 					"Issue when retrieving S3 object from key %s:%s".formatted(key, e.getMessage()));

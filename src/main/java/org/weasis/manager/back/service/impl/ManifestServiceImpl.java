@@ -61,7 +61,7 @@ public class ManifestServiceImpl implements ManifestService {
 		// Construction of the manifest is over: set the manifest in the cache
 		manifest.setBuildInProgress(false);
 		cacheService.putManifest(key, manifest);
-		log.info("Manifest built for key:" + key + " and search criteria:" + searchCriteria);
+		LOG.info("Manifest built for key:" + key + " and search criteria:" + searchCriteria);
 	}
 
 	@Override
@@ -78,7 +78,7 @@ public class ManifestServiceImpl implements ManifestService {
 	 */
 	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
 			Authentication authentication, String key) {
-		log.debug("Building manifest without IHE search criteria");
+		LOG.debug("Building manifest without IHE search criteria");
 		Manifest manifest = new Manifest(authentication != null, searchCriteria);
 
 		// Set flag manifest under construction and set it in the cache
@@ -146,7 +146,7 @@ public class ManifestServiceImpl implements ManifestService {
 	 */
 	private Manifest buildManifestWithIHESearchCriteria(WeasisIHESearchCriteria searchCriteria,
 			Authentication authentication, String key) {
-		log.debug("Building manifest with IHE search criteria");
+		LOG.debug("Building manifest with IHE search criteria");
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..

@@ -62,7 +62,7 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	@Override
 	public void createWeasisPreferences(String user, String profileName, String moduleName, String preferences)
 			throws SQLException {
-		log.debug("createWeasisPreferences");
+		LOG.debug("createWeasisPreferences");
 
 		// Check if we have a profile and module entities
 		if (moduleRepository.existsByName(moduleName) && profileRepository.existsByName(profileName)) {
@@ -77,7 +77,7 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName, boolean prettyPrint)
 			throws SQLException {
-		log.debug("readWeasisPreferences");
+		LOG.debug("readWeasisPreferences");
 
 		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
 
@@ -96,14 +96,14 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName) throws SQLException {
-		log.debug("readWeasisPreferences");
+		LOG.debug("readWeasisPreferences");
 		return readWeasisPreferences(user, profileName, moduleName, false);
 	}
 
 	@Override
 	public OperationType updateWeasisPreferences(String user, String profileName, String moduleName, String preferences)
 			throws SQLException {
-		log.debug("updateWeasisPreferences");
+		LOG.debug("updateWeasisPreferences");
 		OperationType operationType;
 		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
 

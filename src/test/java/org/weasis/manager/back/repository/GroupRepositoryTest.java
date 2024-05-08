@@ -69,7 +69,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		LOG.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 
@@ -78,7 +78,7 @@ public class GroupRepositoryTest {
 		assertEquals("MEMBER", targetRepository.findById(entity.getGroupEntityPK().getMemberId()).get().getName());
 		assertEquals(targetGroup.getId(), entity.getGroupEntityPK().getGroupId());
 		assertEquals(targetMember.getId(), entity.getGroupEntityPK().getMemberId());
-		log.info("Entity Target with  with Group ID [{}] and Member ID [{}] saved",
+		LOG.info("Entity Target with  with Group ID [{}] and Member ID [{}] saved",
 				entity.getGroupEntityPK().getGroupId(), entity.getGroupEntityPK().getMemberId());
 
 		// Find By Id
@@ -89,7 +89,7 @@ public class GroupRepositoryTest {
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity Target found with name [{}] and id [{}]", foundByIdOpt.get().getGroupEntityPK().getGroupId(),
+		LOG.info("Entity Target found with name [{}] and id [{}]", foundByIdOpt.get().getGroupEntityPK().getGroupId(),
 				foundByIdOpt.get().getGroupEntityPK().getMemberId());
 		assertEquals(entity.getGroupEntityPK().getGroupId(), foundByIdOpt.get().getGroupEntityPK().getGroupId());
 		assertEquals(entity.getGroupEntityPK().getMemberId(), foundByIdOpt.get().getGroupEntityPK().getMemberId());
@@ -109,7 +109,7 @@ public class GroupRepositoryTest {
 
 		// Save the entity
 		entity = groupRepository.saveAndFlush(entity);
-		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		LOG.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 
 		// Find all
@@ -119,7 +119,7 @@ public class GroupRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		log.info("Number of entities found [{}]", all.size());
+		LOG.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -135,7 +135,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		LOG.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 
@@ -151,12 +151,12 @@ public class GroupRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		GroupEntityPK id = entity.getGroupEntityPK();
-		log.info("Deleting entity with id [{}]", id);
+		LOG.info("Deleting entity with id [{}]", id);
 		groupRepository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = groupRepository.findById(id);
-		log.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
+		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
@@ -174,7 +174,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		LOG.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 
@@ -200,7 +200,7 @@ public class GroupRepositoryTest {
 		GroupEntity entity = buildGroup(targetGroup, targetMember);
 
 		// Save the entity
-		log.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
+		LOG.info("Saving entity Group with Group ID [{}] and Member ID [{}]", entity.getGroupEntityPK().getGroupId(),
 				entity.getGroupEntityPK().getMemberId());
 		entity = groupRepository.saveAndFlush(entity);
 

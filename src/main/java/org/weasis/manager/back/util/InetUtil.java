@@ -57,14 +57,14 @@ public class InetUtil {
 					clientIP = remoteAddr.nextElement(); // get the last element
 				}
 				if (!(isEmpty(clientIP))) {
-					log.debug("Client IP is read from Request Header {} with [{}]", header, clientIP);
+					LOG.debug("Client IP is read from Request Header {} with [{}]", header, clientIP);
 					break;
 				}
 			}
 		}
 		if (isEmpty(clientIP)) {
 			clientIP = request.getRemoteAddr();
-			log.debug("Client IP is read from HttpServlet Request [{}]", clientIP);
+			LOG.debug("Client IP is read from HttpServlet Request [{}]", clientIP);
 		}
 		return clientIP;
 	}
@@ -110,13 +110,13 @@ public class InetUtil {
 
 		}
 		catch (Exception e) {
-			log.warn("Can't get CanonicalHostName from IP [{}] : {} ", addr, e.getLocalizedMessage());
+			LOG.warn("Can't get CanonicalHostName from IP [{}] : {} ", addr, e.getLocalizedMessage());
 		}
 
 		if (!(isEmpty(clientHost))) {
 			String clientHostFQDN = clientHost;
 			clientHost = removeFQDN(clientHost);
-			log.debug("Client HOST is [{}] with orginal FQDN form [{}]", clientHost, clientHostFQDN);
+			LOG.debug("Client HOST is [{}] with orginal FQDN form [{}]", clientHost, clientHostFQDN);
 		}
 
 		return clientHost;
