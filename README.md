@@ -32,7 +32,6 @@ http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
 - Versions management of i18n translations used by Weasis
 - Compatibility management between versions of Weasis installed on clients and versions of resources uploaded in Weasis-Manager (storage on Minio S3 + cache)
 - Pacs connectors management
-- récupération d'un token oauth2 pour permettre à Weasis de s'authentifier sur les pacs dcm4chee
 - Retrieve OAuth2 tokens on IDP to enable Weasis to authenticate on dcm4chee pacs
 - Cryptography of launch urls
 
