@@ -36,8 +36,7 @@ public class HelpView extends VerticalLayout {
 		H2 featuresHead = new H2("Features");
 		// Weasis viewer launch
 		Anchor weasisViewerLaunchFeature = new Anchor(
-				"http://wiki.hcuge.ch/display/APPPAT/Lancement+de+la+visionneuse+Weasis",
-				"Weasis viewer launch");
+				"http://wiki.hcuge.ch/display/APPPAT/Lancement+de+la+visionneuse+Weasis", "Weasis viewer launch");
 		weasisViewerLaunchFeature.setTarget("_blank");
 		// Association
 		Anchor associationFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165627779",
@@ -48,7 +47,8 @@ public class HelpView extends VerticalLayout {
 				"Manifest construction");
 		manifestFeature.setTarget("_blank");
 		// Manifest storage in redis cache
-		Anchor manifestCacheFeature = new Anchor("http://wiki.hcuge.ch/display/APPPAT/Cache+redis%3A+stockage+des+manifestes",
+		Anchor manifestCacheFeature = new Anchor(
+				"http://wiki.hcuge.ch/display/APPPAT/Cache+redis%3A+stockage+des+manifestes",
 				"Manifest storage in redis cache");
 		manifestCacheFeature.setTarget("_blank");
 		// Package Minio/S3
@@ -56,11 +56,13 @@ public class HelpView extends VerticalLayout {
 				"Weasis package management: bundle storage on Minio/S3");
 		packageS3Feature.setTarget("_blank");
 		// Specific groups launch
-		Anchor packageSpecificGroupLaunchFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628146",
+		Anchor packageSpecificGroupLaunchFeature = new Anchor(
+				"http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628146",
 				"Weasis package management: specific group launch");
 		packageSpecificGroupLaunchFeature.setTarget("_blank");
 		// Live changed of Weasis properties
-		Anchor packageLiveChangeWeasisPropertiesFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628157",
+		Anchor packageLiveChangeWeasisPropertiesFeature = new Anchor(
+				"http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628157",
 				"Weasis package management: live changed of Weasis properties");
 		packageLiveChangeWeasisPropertiesFeature.setTarget("_blank");
 		// Versions management of i18n translations used by Weasis
@@ -68,7 +70,8 @@ public class HelpView extends VerticalLayout {
 				" Versions management of i18n translations used by Weasis");
 		i18nTranslationsFeature.setTarget("_blank");
 		// Compatibility management between versions of Weasis installed on clients
-		// and versions of resources uploaded in Weasis-Manager (storage on Minio S3 + cache)
+		// and versions of resources uploaded in Weasis-Manager (storage on Minio S3 +
+		// cache)
 		Anchor compatibilityFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628196",
 				"Compatibility management of Weasis versions");
 		compatibilityFeature.setTarget("_blank");
@@ -77,7 +80,8 @@ public class HelpView extends VerticalLayout {
 				"Pacs connector management");
 		pacsConnectorFeature.setTarget("_blank");
 		// OAuth2 tokens for dcm4chee pacs
-		Anchor oAuth2TokenDcm4cheeFeature = new Anchor("http://wiki.hcuge.ch/display/APPPAT/Authentification+OAuth2+pacs+dcm4chee",
+		Anchor oAuth2TokenDcm4cheeFeature = new Anchor(
+				"http://wiki.hcuge.ch/display/APPPAT/Authentification+OAuth2+pacs+dcm4chee",
 				"OAuth2 tokens for dcm4chee pacs");
 		oAuth2TokenDcm4cheeFeature.setTarget("_blank");
 		// Cryptography of launch urls
