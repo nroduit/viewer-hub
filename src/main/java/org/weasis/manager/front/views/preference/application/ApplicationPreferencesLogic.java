@@ -1,4 +1,4 @@
-package org.weasis.manager.front.views.preferences.application;
+package org.weasis.manager.front.views.preference.application;
 
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;

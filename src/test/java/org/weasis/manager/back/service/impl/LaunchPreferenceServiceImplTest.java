@@ -15,9 +15,6 @@ import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.*;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.LaunchPreference;
-import org.weasis.manager.back.model.LaunchPreferencesData;
-import org.weasis.manager.back.model.WeasisConfig;
 import org.weasis.manager.back.repository.*;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
@@ -25,7 +22,6 @@ import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.PackageUtil;
 
-import java.sql.SQLException;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -141,129 +137,6 @@ class LaunchPreferenceServiceImplTest {
 
 		// Test result
 		assertEquals("weasis", valueToTest);
-	}
-
-	/**
-	 * Should retrieve all weasis config Initial: call the mocked service to retrieve the
-	 * WeasisConfig data
-	 * <p>
-	 * Expected: retrieve the mocked value and findAll has been called once
-	 */
-	@Test
-	void shouldRetrieveAllWeasisConfig() {
-		// Call service
-		List<WeasisConfig> weasisConfigs = launchPreferenceService.getAllWeasisConfig();
-
-		// Test results
-		assertEquals(1, weasisConfigs.size());
-		assertEquals(Long.valueOf(1), weasisConfigs.get(0).getId());
-		assertEquals("LaunchConfigName", weasisConfigs.get(0).getName());
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).findAll();
-	}
-
-	/**
-	 * Should call save method to create a new launch
-	 */
-	@Test
-	void shouldCreateLaunchPreferenceTest() {
-		// Init data
-		TargetEntity targetEntity = new TargetEntity();
-		targetEntity.setName("TargetName");
-		targetEntity.setType(TargetType.USER);
-		WeasisConfig weasisConfig = new WeasisConfig();
-		weasisConfig.setId(1L);
-		weasisConfig.setName("LaunchConfigName");
-		LaunchPreference launchPreference = new LaunchPreference(1L, "LaunchPreferedEntity", "PreferenceValue");
-
-		// Call service
-		launchPreferenceService.createLaunchPreference(targetEntity, weasisConfig, launchPreference);
-
-		// Test results
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).save(any());
-	}
-
-	/**
-	 * Should call findByName method from launchPreferedRepository and retrieve the
-	 * correct id
-	 * <p>
-	 * Expected: id found: 1
-	 */
-	@Test
-	void shouldGetLaunchPreferedIdTest() {
-
-		// Call service
-		Long launchPreferedId = launchPreferenceService.getLaunchPreferedId("LaunchPreferedName");
-
-		// Test results
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findByName(any());
-		assertEquals(Long.valueOf(1), launchPreferedId);
-	}
-
-	/**
-	 * Test method getLaunchPreferences
-	 * <p>
-	 * Expected: - the different call to the repositories are made - the value "weasis"
-	 * has been retrieve in the launch preference value
-	 */
-	@Test
-	void shouldGetLaunchPreferencesTest() throws SQLException {
-		// Init data
-		TargetEntity targetEntity = new TargetEntity();
-		targetEntity.setName("User");
-		WeasisConfig weasisConfig = new WeasisConfig(1L, "WeasisConfig");
-
-		// Call service
-		LaunchPreferencesData launchPreferences = launchPreferenceService.getLaunchPreferences(targetEntity,
-				weasisConfig);
-
-		// Test results
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findAll();
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(anyString());
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).findById(Mockito.anyLong());
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).findAll(any(Specification.class));
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findById(Mockito.anyLong());
-		assertEquals("weasis", launchPreferences.getPreferenceLaunch().getValue());
-	}
-
-	/**
-	 * Test method updateLaunchPreference
-	 * <p>
-	 * Expected: - save has been called to update the launch repository
-	 */
-	@Test
-	void shouldUpdateLaunchPreferenceTest() throws SQLException {
-
-		// Init data
-		TargetEntity targetEntity = new TargetEntity();
-		targetEntity.setName("User");
-		WeasisConfig weasisConfig = new WeasisConfig(1L, "WeasisConfig");
-		LaunchPreference launchPreference = new LaunchPreference(1L, "launch", "weasis");
-
-		// Call service
-		launchPreferenceService.updateLaunchPreference(targetEntity, weasisConfig, launchPreference);
-
-		// Test results
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).save(any());
-	}
-
-	/**
-	 * Test method deleteLaunchPreference
-	 * <p>
-	 * Expected: - delete has been called to delete the selected launch entity
-	 */
-	@Test
-	void shouldDeleteLaunchPreference() throws SQLException {
-		// Init data
-		TargetEntity targetEntity = new TargetEntity();
-		targetEntity.setName("User");
-		WeasisConfig weasisConfig = new WeasisConfig(1L, "WeasisConfig");
-		LaunchPreference launchPreference = new LaunchPreference(1L, "launch", "weasis");
-
-		// Call service
-		launchPreferenceService.deleteLaunchPreference(targetEntity, weasisConfig, 1L);
-
-		// Test results
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).delete(any(LaunchEntity.class));
 	}
 
 	/**

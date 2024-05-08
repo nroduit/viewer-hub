@@ -17,8 +17,7 @@ import org.weasis.manager.front.help.HelpView;
 import org.weasis.manager.front.views.association.AssociationView;
 import org.weasis.manager.front.views.i18n.I18nView;
 import org.weasis.manager.front.views.override.OverrideView;
-import org.weasis.manager.front.views.preferences.application.ApplicationPreferencesView;
-import org.weasis.manager.front.views.preferences.launch.LaunchPreferencesView;
+import org.weasis.manager.front.views.preference.application.ApplicationPreferencesView;
 
 /** The main layout. Contains the navigation menu. */
 @NpmPackage(value = "@polymer/iron-icons", version = "3.0.1")
@@ -43,7 +42,6 @@ public class MainLayout extends FlexLayout implements RouterLayout {
 		// Add secured Menu
 		addSecuredMenu(ApplicationPreferencesView.class, ApplicationPreferencesView.VIEW_NAME,
 				new Icon(VaadinIcon.CHART_GRID));
-		addSecuredMenu(LaunchPreferencesView.class, LaunchPreferencesView.VIEW_NAME, new Icon(VaadinIcon.ROCKET));
 		addSecuredMenu(AssociationView.class, AssociationView.VIEW_NAME, new Icon(VaadinIcon.LINK));
 		addSecuredMenu(OverrideView.class, OverrideView.VIEW_NAME, new Icon(VaadinIcon.PACKAGE));
 		addSecuredMenu(I18nView.class, I18nView.VIEW_NAME, new Icon(VaadinIcon.GLOBE));

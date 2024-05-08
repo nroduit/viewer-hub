@@ -20,10 +20,6 @@ import org.weasis.manager.back.enums.LaunchConfigType;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.enums.WeasisLevelMessageType;
-import org.weasis.manager.back.model.LaunchPreference;
-import org.weasis.manager.back.model.LaunchPreferencesData;
-import org.weasis.manager.back.model.PreferenceLaunch;
-import org.weasis.manager.back.model.WeasisConfig;
 import org.weasis.manager.back.model.weasis.WeasisMessage;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.LaunchPreferredRepository;
@@ -39,7 +35,6 @@ import org.weasis.manager.back.util.MultiValueMapUtil;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.XmlUtil;
 
-import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
@@ -92,99 +87,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		this.groupService = groupService;
 		this.packageService = packageService;
 		this.overrideConfigService = overrideConfigService;
-	}
-
-	@Override
-	public void createLaunchPreference(@Valid TargetEntity targetEntity, WeasisConfig weasisConfig,
-			LaunchPreference launchPreference) {
-		LOG.debug("createLaunchPreference");
-
-		// Check if the target already exists
-		if (!targetRepository.existsByNameIgnoreCase(targetEntity.getName())) {
-			// If not existing: create the target (custom target in UI)
-			targetEntity = targetRepository.save(targetEntity);
-		}
-
-		// Save a new launch in DB
-		launchRepository.save(buildNewLaunch(targetEntity.getId(), weasisConfig.getId(), launchPreference.getId(),
-				launchPreference.getValue()));
-	}
-
-	@Override
-	public Long getLaunchPreferedId(String launchPreferedName) {
-		LOG.debug("getLaunchPreferedId");
-
-		// Retrieve launch prefered by name
-		LaunchPreferredEntity launchPreferredEntity = launchPreferredRepository.findByName(launchPreferedName);
-		return launchPreferredEntity.getId();
-	}
-
-	@Override
-	public LaunchPreferencesData getLaunchPreferences(@Valid TargetEntity target, WeasisConfig selectedWeasisConfig)
-			throws SQLException {
-		LOG.debug("getLaunchPreferences");
-
-		// Get the target corresponding to the name requested
-		TargetEntity targetEntity = targetRepository.findByNameIgnoreCase(target.getName());
-
-		if (targetEntity != null) {
-			// Get the launch prefered ids
-			List<LaunchPreferredEntity> launchPreferedEntities = launchPreferredRepository.findAll();
-
-			// Get the config corresponding to the name requested
-			LaunchConfigEntity launchConfigEntity = launchConfigRepository.findById(selectedWeasisConfig.getId())
-				.orElseThrow(SQLException::new);
-
-			// Create the specification to query the launch table
-			Specification<LaunchEntity> launchSpecification = new LaunchByTargetConfigPreferredSpecification(
-					Collections.singletonList(targetEntity), Collections.singletonList(launchConfigEntity),
-					launchPreferedEntities);
-
-			// Apply the specification to retrieve results
-			List<LaunchEntity> launchEntities = launchRepository.findAll(Specification.where(launchSpecification));
-
-			// Transform launch entities into Launch Preferences
-			List<LaunchPreference> launchPreferences = launchEntities.stream().map(p -> {
-				String launchPreferedEntityName = launchPreferredRepository
-					.findById(p.getLaunchEntityPK().getLaunchPreferredId())
-					.map(LaunchPreferredEntity::getName)
-					.orElse(null);
-				return new LaunchPreference(p.getLaunchEntityPK().getLaunchPreferredId(), launchPreferedEntityName,
-						p.getSelection());
-			}).collect(Collectors.toList());
-
-			return transform(target, selectedWeasisConfig, launchPreferences);
-		}
-		return new LaunchPreferencesData(target, selectedWeasisConfig);
-	}
-
-	@Override
-	public void updateLaunchPreference(@Valid TargetEntity target, WeasisConfig weasisConfig,
-			LaunchPreference launchPreference) throws SQLException {
-		LOG.debug("updateLaunchPreference");
-
-		// Apply the specification to retrieve results
-		List<LaunchEntity> launchEntities = retrieveLaunchesByTargetNameConfigPreferedIds(target.getName(),
-				weasisConfig.getId(), launchPreference.getId());
-
-		// Set the new values
-		launchEntities.forEach(l -> l.setSelection(launchPreference.getValue()));
-
-		// Save the entities
-		launchEntities.forEach(launchRepository::save);
-	}
-
-	@Override
-	public void deleteLaunchPreference(@Valid TargetEntity target, WeasisConfig weasisConfig, Long launchPreferenceId)
-			throws SQLException {
-		LOG.debug("deleteLaunchPreference");
-
-		// Apply the specification to retrieve results
-		List<LaunchEntity> launchEntities = retrieveLaunchesByTargetNameConfigPreferedIds(target.getName(),
-				weasisConfig.getId(), launchPreferenceId);
-
-		// Delete the entities
-		launchEntities.forEach(launchRepository::delete);
 	}
 
 	@Override
@@ -458,53 +360,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	}
 
 	/**
-	 * Create a new launch entity
-	 * @param targetId Target id
-	 * @param launchConfigId Config id
-	 * @param launchPreferedId Prefered id
-	 * @param launchPreferenceSelection Launch Preference selection
-	 * @return Launch entity to save
-	 */
-	private LaunchEntity buildNewLaunch(Long targetId, Long launchConfigId, Long launchPreferedId,
-			String launchPreferenceSelection) {
-		LaunchEntity launchEntity = new LaunchEntity();
-		LaunchEntityPK launchEntityPK = new LaunchEntityPK();
-		launchEntityPK.setTargetId(targetId);
-		launchEntityPK.setLaunchConfigId(launchConfigId);
-		launchEntityPK.setLaunchPreferredId(launchPreferedId);
-		launchEntity.setLaunchEntityPK(launchEntityPK);
-		launchEntity.setSelection(launchPreferenceSelection);
-		return launchEntity;
-	}
-
-	private LaunchPreferencesData transform(TargetEntity target, WeasisConfig weasisConfig,
-			List<LaunchPreference> launchPreferences) {
-		LaunchPreferencesData launchPreferencesData = new LaunchPreferencesData(target, weasisConfig);
-
-		for (LaunchPreference launchPreference : launchPreferences) {
-
-			if (launchPreference.getName().equals(LaunchPreference.LAUNCH_PREFERENCE_NAME_LAUNCH)) {
-				PreferenceLaunch preferenceLaunch = PreferenceLaunch.createFromValue(launchPreference.getValue());
-				launchPreferencesData.setPreferenceLaunch(preferenceLaunch);
-			}
-			if (launchPreference.getName().equals(LaunchPreference.LAUNCH_PREFERENCE_NAME_EXT_CONFIG)) {
-				String configName = launchPreference.getValue();
-				if (launchConfigRepository.existsByName(configName)) {
-					Long configId = launchConfigRepository.findByName(configName).getId();
-					WeasisConfig preferenceConfig = new WeasisConfig(configId, configName);
-					launchPreferencesData.setPreferenceConfig(preferenceConfig);
-				}
-			}
-			if (launchPreference.getName().equals(LaunchPreference.LAUNCH_PREFERENCE_NAME_VERSION)) {
-				String preferenceVersion = launchPreference.getValue();
-				launchPreferencesData.setPreferenceVersion(preferenceVersion);
-			}
-		}
-
-		return launchPreferencesData;
-	}
-
-	/**
 	 * Map in the initial launch properties map, the values sorted, filtered from DB
 	 * @param launchPropertiesMap Initial Launch Properties Map
 	 * @param launchesSortedAndFiltered Values from DB filtered and sorted
@@ -595,15 +450,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				targetsToLookFor.addAll(groupsTargets);
 			}
 		}
-	}
-
-	@Override
-	public List<WeasisConfig> getAllWeasisConfig() {
-		LOG.debug("getAllWeasisConfig");
-		return launchConfigRepository.findAll()
-			.stream()
-			.map(p -> new WeasisConfig(p.getId(), p.getName()))
-			.collect(Collectors.toList());
 	}
 
 	@Override
@@ -906,34 +752,6 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 		// Return the entity found
 		return oLaunch.orElse(null);
-	}
-
-	/**
-	 * Retrieve Launches By Target name and Config/Prefered ids
-	 * @param targetName Target Name
-	 * @param configId Config Id
-	 * @param preferedId Prefered Id
-	 * @return LaunchEntities found
-	 * @throws SQLException In case of issues with the repositories
-	 */
-	private List<LaunchEntity> retrieveLaunchesByTargetNameConfigPreferedIds(String targetName, Long configId,
-			Long preferedId) throws SQLException {
-		// Get the target corresponding to the name requested
-		TargetEntity targetEntity = targetRepository.findByNameIgnoreCase(targetName);
-		// Get the config corresponding to the name requested
-		LaunchConfigEntity launchConfigEntity = launchConfigRepository.findById(configId)
-			.orElseThrow(SQLException::new);
-		// Get the launch prefered ids
-		LaunchPreferredEntity launchPreferedEntity = launchPreferredRepository.findById(preferedId)
-			.orElseThrow(SQLException::new);
-
-		// Create the specification to query the launch table
-		Specification<LaunchEntity> launchSpecification = new LaunchByTargetConfigPreferredSpecification(
-				Collections.singletonList(targetEntity), Collections.singletonList(launchConfigEntity),
-				Collections.singletonList(launchPreferedEntity));
-
-		// Apply the specification to retrieve results
-		return launchRepository.findAll(Specification.where(launchSpecification));
 	}
 
 }
