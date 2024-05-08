@@ -123,7 +123,7 @@ public class GroupController {
 	 */
 	private ResponseEntity<List<GroupEntity>> associateTargetsToTargetGroup(String groupName,
 			List<TargetEntity> targets, TargetType targetType) {
-		log.debug("GroupController -> associateTargetsToTargetGroup");
+		LOG.debug("GroupController -> associateTargetsToTargetGroup");
 
 		// Check if there are errors in the inputs
 		targetService.checkParametersAssociation(groupName, targets, targetType, "created");
@@ -139,7 +139,7 @@ public class GroupController {
 		// save in database
 		List<GroupEntity> groupAssociations = groupService.createGroupAssociation(groupEntity, targetEntities);
 
-		log.info("Associations for group %s have been created".formatted(groupName));
+		LOG.info("Associations for group %s have been created".formatted(groupName));
 		return ResponseEntity.ok().body(groupAssociations);
 	}
 
@@ -200,7 +200,7 @@ public class GroupController {
 	 */
 	private ResponseEntity<String> deleteMembersFromGroup(String groupName, List<TargetEntity> members,
 			TargetType targetType) {
-		log.debug("GroupController -> deleteMembersFromGroup");
+		LOG.debug("GroupController -> deleteMembersFromGroup");
 
 		// Check if there are errors in the inputs
 		targetService.checkParametersAssociation(groupName, members, targetType, "deleted");
@@ -215,7 +215,7 @@ public class GroupController {
 			.collect(Collectors.toList());
 		// delete in database
 		groupService.deleteMembers(groupEntity, targetEntities);
-		log.info(RESULT_MEMBERS_DELETED);
+		LOG.info(RESULT_MEMBERS_DELETED);
 		return ResponseEntity.ok().body(RESULT_MEMBERS_DELETED);
 	}
 
@@ -255,9 +255,9 @@ public class GroupController {
 	 * @return the groups found
 	 */
 	private ResponseEntity<List<TargetEntity>> retrieveGroups(TargetType targetType) {
-		log.debug("GroupController -> retrieveGroups");
+		LOG.debug("GroupController -> retrieveGroups");
 		List<TargetEntity> targetEntities = targetService.retrieveTargetsByType(targetType);
-		log.info("Retrieved %s targets".formatted(targetType.getDescription()));
+		LOG.info("Retrieved %s targets".formatted(targetType.getDescription()));
 		return ResponseEntity.ok().body(targetService.retrieveTargetsByType(targetType));
 	}
 
@@ -312,7 +312,7 @@ public class GroupController {
 	 * @return the targets found for a group
 	 */
 	private ResponseEntity<List<TargetEntity>> retrieveTargetsFromGroups(String groupName, TargetType targetType) {
-		log.debug("GroupController -> retrieveTargetsFromGroups");
+		LOG.debug("GroupController -> retrieveTargetsFromGroups");
 		ResponseEntity<List<TargetEntity>> response;
 
 		// retrieve the group
@@ -329,7 +329,7 @@ public class GroupController {
 					.stream()
 					.map(g -> g.getGroupEntityPK().getMemberId())
 					.collect(Collectors.toList()));
-			log.info("Retrieved targets from group %s".formatted(groupName));
+			LOG.info("Retrieved targets from group %s".formatted(groupName));
 			response = ResponseEntity.ok().body(targetEntities);
 		}
 

@@ -101,7 +101,7 @@ public class TargetController {
 	 */
 	@PostMapping(consumes = { MediaType.APPLICATION_JSON_VALUE }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<@Valid TargetEntity> targets) {
-		log.debug("TargetController -> createTarget");
+		LOG.debug("TargetController -> createTarget");
 
 		ResponseEntity<List<TargetEntity>> response;
 		if (targets.isEmpty() || targets.stream().anyMatch(t -> t.getName() == null || t.getType() == null)) {
@@ -142,7 +142,7 @@ public class TargetController {
 	 */
 	@DeleteMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<String> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
-		log.debug("TargetController -> deleteTarget");
+		LOG.debug("TargetController -> deleteTarget");
 
 		// Check target name: exists and not associated to a launch entity
 		targetService.checkParametersDeleteTarget(targetName);
@@ -167,7 +167,7 @@ public class TargetController {
 		targetService.deleteTarget(target);
 		// Ok response
 		ResponseEntity<String> response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
-		log.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
+		LOG.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
 
 		return response;
 	}

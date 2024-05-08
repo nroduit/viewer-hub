@@ -57,7 +57,7 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 
 	@Override
 	public List<WeasisModule> readWeasisModules(String user, String profileName) throws SQLException {
-		log.debug("readWeasisModules");
+		LOG.debug("readWeasisModules");
 
 		// Get all the module ids
 		List<Long> modulesIds = moduleRepository.findAll()

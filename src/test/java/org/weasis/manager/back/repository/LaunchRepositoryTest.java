@@ -44,7 +44,7 @@ public class LaunchRepositoryTest {
 		assertNotNull(entity.getLaunchEntityPK().getTargetId());
 		assertNotNull(entity.getLaunchEntityPK().getLaunchConfigId());
 		assertNotNull(entity.getLaunchEntityPK().getLaunchPreferredId());
-		log.info("Entity with ids target/launchConfig/launchPrefered [{}] [{}] [{}] saved",
+		LOG.info("Entity with ids target/launchConfig/launchPrefered [{}] [{}] [{}] saved",
 				entity.getLaunchEntityPK().getTargetId(), entity.getLaunchEntityPK().getLaunchConfigId(),
 				entity.getLaunchEntityPK().getLaunchPreferredId());
 
@@ -57,7 +57,7 @@ public class LaunchRepositoryTest {
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity found with with ids target/launchConfig/launchPrefered [{}] [{}] [{}]",
+		LOG.info("Entity found with with ids target/launchConfig/launchPrefered [{}] [{}] [{}]",
 				foundByIdOpt.get().getLaunchEntityPK().getTargetId(),
 				foundByIdOpt.get().getLaunchEntityPK().getLaunchConfigId(),
 				foundByIdOpt.get().getLaunchEntityPK().getLaunchPreferredId());
@@ -83,7 +83,7 @@ public class LaunchRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		log.info("Number of entities found [{}]", all.size());
+		LOG.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -103,7 +103,7 @@ public class LaunchRepositoryTest {
 
 		// Modify the record
 		entity.setSelection("ModifiedText");
-		log.info("Modify entity value to ModifiedText");
+		LOG.info("Modify entity value to ModifiedText");
 		LaunchEntity entityModified = launchRepository.saveAndFlush(entity);
 
 		// Test Modify
@@ -114,7 +114,7 @@ public class LaunchRepositoryTest {
 		assertEquals(entity.getLaunchEntityPK().getLaunchPreferredId(),
 				entityModified.getLaunchEntityPK().getLaunchPreferredId());
 		assertEquals("ModifiedText", entityModified.getSelection());
-		log.info("Name of the entity with id [{}]: [{}]", launchEntityPK, entityModified.getSelection());
+		LOG.info("Name of the entity with id [{}]: [{}]", launchEntityPK, entityModified.getSelection());
 	}
 
 	/**
@@ -138,12 +138,12 @@ public class LaunchRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		// Long id = entity.getId();
-		log.info("Deleting entity with id [{}]", launchEntityPK);
+		LOG.info("Deleting entity with id [{}]", launchEntityPK);
 		launchRepository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = launchRepository.findById(launchEntityPK);
-		log.info("Is deleted entity with id [{}] present: [{}]", launchEntityPK, foundByIdOpt.isPresent());
+		LOG.info("Is deleted entity with id [{}] present: [{}]", launchEntityPK, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 

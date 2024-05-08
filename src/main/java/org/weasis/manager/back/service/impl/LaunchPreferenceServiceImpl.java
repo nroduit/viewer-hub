@@ -91,7 +91,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public String retrieveLaunchValue(String targetName, String configName, String preferedName, boolean prettyPrint) {
-		log.debug("retrieveLaunchValue");
+		LOG.debug("retrieveLaunchValue");
 
 		// Retrieve Launch Entity By Target/Config/Prefered names
 		LaunchEntity launch = retrieveLaunchByTargetConfigPreferedNames(targetName, configName, preferedName);
@@ -479,7 +479,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public List<LaunchConfigEntity> createLaunchConfigs(@Valid List<LaunchConfigEntity> configs) {
-		log.debug("createLaunchConfigs");
+		LOG.debug("createLaunchConfigs");
 
 		// Save the launch config provided
 		return launchConfigRepository.saveAll(configs);
@@ -487,7 +487,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public List<LaunchPreferredEntity> createLaunchPrefered(@Valid List<LaunchPreferredEntity> launchPrefered) {
-		log.debug("createLaunchPrefered");
+		LOG.debug("createLaunchPrefered");
 		// Save the launch prefered provided
 		return launchPreferredRepository.saveAll(launchPrefered);
 	}
@@ -520,7 +520,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public List<LaunchEntity> createLaunches(List<LaunchEntity> launches) {
-		log.debug("LaunchPreferenceService -> createLaunches");
+		LOG.debug("LaunchPreferenceService -> createLaunches");
 
 		// Retrieve the entities config/prefered/target
 		List<LaunchConfigEntity> launchConfigEntities = launchConfigRepository
@@ -566,7 +566,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public String deleteLaunches(List<LaunchEntity> launches) {
-		log.debug("deleteLaunches");
+		LOG.debug("deleteLaunches");
 
 		// Delete entities in database
 		launchRepository.deleteAll(launches);
@@ -616,7 +616,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public void deleteLaunchConfig(String launchConfigName) {
-		log.debug("deleteLaunchConfig");
+		LOG.debug("deleteLaunchConfig");
 
 		// Retrieve the launch config
 		LaunchConfigEntity launchConfig = launchConfigRepository.findByName(launchConfigName);
@@ -652,7 +652,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public void deleteLaunchPrefered(String launchPreferedName) {
-		log.debug("deleteLaunchPrefered");
+		LOG.debug("deleteLaunchPrefered");
 
 		// Retrieve the launch prefered
 		LaunchPreferredEntity launchPrefered = launchPreferredRepository.findByName(launchPreferedName);
@@ -692,7 +692,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public List<LaunchPreferredEntity> retrieveLaunchPrefered(String preferedType) {
-		log.debug("retrieveLaunchPrefered");
+		LOG.debug("retrieveLaunchPrefered");
 		// Retrieve all the launch prefered
 		return preferedType == null ? launchPreferredRepository.findAll()
 				: launchPreferredRepository.findByType(preferedType);
@@ -700,13 +700,13 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	@Override
 	public boolean existLaunchPreferedPreferedType(String preferedType) {
-		log.debug("existLaunchPreferedPreferedType");
+		LOG.debug("existLaunchPreferedPreferedType");
 		return launchPreferredRepository.existsByType(preferedType);
 	}
 
 	@Override
 	public List<LaunchConfigEntity> retrieveLaunchConfig() {
-		log.debug("retrieveLaunchConfig");
+		LOG.debug("retrieveLaunchConfig");
 		// Retrieve all the launch config
 		return launchConfigRepository.findAll();
 	}

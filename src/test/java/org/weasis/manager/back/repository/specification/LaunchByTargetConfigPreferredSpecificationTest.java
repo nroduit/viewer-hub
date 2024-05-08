@@ -41,18 +41,18 @@ class LaunchByTargetConfigPreferredSpecificationTest {
 	public void init() {
 		// Saving entities config / preferred / target
 		// Config
-		log.info("Saving entity config with name [{}]", "Config");
+		LOG.info("Saving entity config with name [{}]", "Config");
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
 		launchConfigEntity.setName("Config");
 		launchConfigRepository.saveAndFlush(launchConfigEntity);
 		// Preferred
-		log.info("Saving entity preferred with name [{}]", "Preferred");
+		LOG.info("Saving entity preferred with name [{}]", "Preferred");
 		LaunchPreferredEntity launchPreferredEntity = new LaunchPreferredEntity();
 		launchPreferredEntity.setName("Preferred");
 		launchPreferredEntity.setType(PreferredType.PROPERTY.getCode());
 		launchPreferredRepository.saveAndFlush(launchPreferredEntity);
 		// Target
-		log.info("Saving entity target with name [{}]", "Target");
+		LOG.info("Saving entity target with name [{}]", "Target");
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("Target");
 		targetEntity.setType(TargetType.USER);
@@ -84,7 +84,7 @@ class LaunchByTargetConfigPreferredSpecificationTest {
 		LaunchEntity entity = buildLaunch("Launch");
 
 		// Save the entity
-		log.info("Saving entity Launch with selection [{}]", entity.getSelection());
+		LOG.info("Saving entity Launch with selection [{}]", entity.getSelection());
 		entity = launchRepository.saveAndFlush(entity);
 
 		// Create the specification to query the launch table
@@ -94,7 +94,7 @@ class LaunchByTargetConfigPreferredSpecificationTest {
 				Collections.singletonList(launchPreferredRepository.findByName("Preferred")));
 
 		// Try to retrieve the preference with the specification
-		log.info("Retrieving entities thanks to the specification built");
+		LOG.info("Retrieving entities thanks to the specification built");
 		List<LaunchEntity> entitiesFound = launchRepository.findAll(where(launchSpecification));
 
 		// Test results

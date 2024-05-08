@@ -54,7 +54,7 @@ public class OpenIdConnectLogoutHandler extends SecurityContextLogoutHandler {
 
 		// Call IDP logout endpoint
 		ResponseEntity<String> logoutResponse = restTemplate.getForEntity(builder.toUriString(), String.class);
-		log.info(logoutResponse.getStatusCode().is2xxSuccessful() ? "Successful IDP logout"
+		LOG.info(logoutResponse.getStatusCode().is2xxSuccessful() ? "Successful IDP logout"
 				: "Could not propagate logout to IDP");
 	}
 

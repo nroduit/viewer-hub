@@ -28,20 +28,20 @@ class ProfileRepositoryTest {
 		entity.setName("ProfileName");
 
 		// Save the entity
-		log.info("Saving entity Profile with name [{}]", entity.getName());
+		LOG.info("Saving entity Profile with name [{}]", entity.getName());
 		entity = repository.save(entity);
 
 		// Test Save
 		assertEquals("ProfileName", entity.getName());
 		assertNotNull(entity.getId());
-		log.info("Entity Profile with name [{}] and id [{}] saved", entity.getName(), entity.getId());
+		LOG.info("Entity Profile with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
 		Optional<ProfileEntity> foundByIdOpt = repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity Profile found with name [{}] and id [{}]", foundByIdOpt.get().getName(),
+		LOG.info("Entity Profile found with name [{}] and id [{}]", foundByIdOpt.get().getName(),
 				foundByIdOpt.get().getId());
 		assertEquals(entity.getId(), foundByIdOpt.get().getId());
 	}
@@ -56,7 +56,7 @@ class ProfileRepositoryTest {
 		entity.setName("ProfileName");
 
 		// Save the entity
-		log.info("Saving entity Profile with name [{}]", entity.getName());
+		LOG.info("Saving entity Profile with name [{}]", entity.getName());
 		entity = repository.saveAndFlush(entity);
 
 		// Find all
@@ -66,7 +66,7 @@ class ProfileRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		log.info("Number of entities found [{}]", all.size());
+		LOG.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -83,9 +83,9 @@ class ProfileRepositoryTest {
 		entity.setName(initialText);
 
 		// Save the entity
-		log.info("Saving entity Profile with name [{}]", entity.getName());
+		LOG.info("Saving entity Profile with name [{}]", entity.getName());
 		entity = repository.save(entity);
-		log.info("Id of the entity Profile with name [{}]", entity.getId());
+		LOG.info("Id of the entity Profile with name [{}]", entity.getId());
 
 		// Test Save
 		assertNotNull(entity);
@@ -93,14 +93,14 @@ class ProfileRepositoryTest {
 
 		// Modify the record
 		entity.setName(modifiedText);
-		log.info("Modify entity Profile name [{}] to [{}]", initialText, modifiedText);
+		LOG.info("Modify entity Profile name [{}] to [{}]", initialText, modifiedText);
 		ProfileEntity entityModified = repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
 		assertEquals(entity.getId(), entityModified.getId());
 		assertEquals(modifiedText, entityModified.getName());
-		log.info("Name of the entity Profile with id [{}]: [{}]", entityModified.getId(), entityModified.getName());
+		LOG.info("Name of the entity Profile with id [{}]: [{}]", entityModified.getId(), entityModified.getName());
 	}
 
 	/**
@@ -114,7 +114,7 @@ class ProfileRepositoryTest {
 		entity.setName(profileName);
 
 		// Save the entity
-		log.info("Saving entity Profile with name [{}]", entity.getName());
+		LOG.info("Saving entity Profile with name [{}]", entity.getName());
 		entity = repository.save(entity);
 
 		// Retrieve the entity
@@ -126,12 +126,12 @@ class ProfileRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
-		log.info("Deleting entity with id [{}]", id);
+		LOG.info("Deleting entity with id [{}]", id);
 		repository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = repository.findById(id);
-		log.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
+		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
@@ -146,7 +146,7 @@ class ProfileRepositoryTest {
 		entity.setName("ProfileName");
 
 		// Save the entity
-		log.info("Saving entity Profile with name [{}]", entity.getName());
+		LOG.info("Saving entity Profile with name [{}]", entity.getName());
 		entity = repository.saveAndFlush(entity);
 
 		// Check if Profile exists

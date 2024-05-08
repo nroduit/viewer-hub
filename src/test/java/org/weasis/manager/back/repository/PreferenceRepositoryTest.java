@@ -35,17 +35,17 @@ class PreferenceRepositoryTest {
 	@BeforeEach
 	public void init() {
 		// Saving entities module and profile
-		log.info("Saving entity module with name [{}]", "Module");
+		LOG.info("Saving entity module with name [{}]", "Module");
 		ModuleEntity module = new ModuleEntity();
 		module.setName("Module");
 		moduleRepository.saveAndFlush(module);
 
-		log.info("Saving entity profile with name [{}]", "Profile");
+		LOG.info("Saving entity profile with name [{}]", "Profile");
 		ProfileEntity profile = new ProfileEntity();
 		profile.setName("Profile");
 		profileRepository.saveAndFlush(profile);
 
-		log.info("Saving entity target with name [{}]", "Target");
+		LOG.info("Saving entity target with name [{}]", "Target");
 		TargetEntity target = new TargetEntity();
 		target.setName("Target");
 		target.setType(TargetType.USER);
@@ -73,20 +73,20 @@ class PreferenceRepositoryTest {
 		PreferenceEntity entity = buildPreference();
 
 		// Save the entity
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		entity = preferenceRepository.save(entity);
 
 		// Test Save
 		assertEquals("TARGET", entity.getTarget().getName());
 		assertNotNull(entity.getId());
-		log.info("Entity Preference with user [{}] and id [{}] saved", entity.getTarget().getName(), entity.getId());
+		LOG.info("Entity Preference with user [{}] and id [{}] saved", entity.getTarget().getName(), entity.getId());
 
 		// Find By Id
 		Optional<PreferenceEntity> foundByIdOpt = preferenceRepository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity Preference found with user [{}] and id [{}]", foundByIdOpt.get().getTarget().getName(),
+		LOG.info("Entity Preference found with user [{}] and id [{}]", foundByIdOpt.get().getTarget().getName(),
 				foundByIdOpt.get().getId());
 		assertEquals(entity.getId(), foundByIdOpt.get().getId());
 	}
@@ -99,7 +99,7 @@ class PreferenceRepositoryTest {
 		// Create an entity to save
 		PreferenceEntity entity = buildPreference();
 
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		preferenceRepository.saveAndFlush(entity);
 
 		// Find all
@@ -109,7 +109,7 @@ class PreferenceRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		log.info("Number of entities found [{}]", all.size());
+		LOG.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -125,9 +125,9 @@ class PreferenceRepositoryTest {
 		PreferenceEntity entity = buildPreference();
 
 		// Save the entity
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		entity = preferenceRepository.save(entity);
-		log.info("Id of the entity Preference with user [{}]", entity.getId());
+		LOG.info("Id of the entity Preference with user [{}]", entity.getId());
 
 		// Test Save
 		assertNotNull(entity);
@@ -135,14 +135,14 @@ class PreferenceRepositoryTest {
 
 		// Modify the record
 		entity.getTarget().setName(modifiedText);
-		log.info("Modify entity Preference user [{}] to [{}]", initialText, modifiedText);
+		LOG.info("Modify entity Preference user [{}] to [{}]", initialText, modifiedText);
 		PreferenceEntity entityModified = preferenceRepository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
 		assertEquals(entity.getId(), entityModified.getId());
 		assertEquals("MODIFIEDTEXT", entityModified.getTarget().getName());
-		log.info("User of the entity Preference with id [{}]: [{}]", entityModified.getId(),
+		LOG.info("User of the entity Preference with id [{}]: [{}]", entityModified.getId(),
 				entityModified.getTarget().getName());
 	}
 
@@ -155,7 +155,7 @@ class PreferenceRepositoryTest {
 		PreferenceEntity entity = buildPreference();
 
 		// Save the entity
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		entity = preferenceRepository.save(entity);
 
 		// Retrieve the entity
@@ -167,12 +167,12 @@ class PreferenceRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
-		log.info("Deleting entity with id [{}]", id);
+		LOG.info("Deleting entity with id [{}]", id);
 		preferenceRepository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = preferenceRepository.findById(id);
-		log.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
+		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
@@ -186,7 +186,7 @@ class PreferenceRepositoryTest {
 		PreferenceEntity entity = buildPreference();
 
 		// Save the entity
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		entity = preferenceRepository.saveAndFlush(entity);
 
 		// Check if user exists
@@ -206,7 +206,7 @@ class PreferenceRepositoryTest {
 		PreferenceEntity entity = buildPreference();
 
 		// Save the entity
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		entity = preferenceRepository.saveAndFlush(entity);
 
 		// Check if user exists

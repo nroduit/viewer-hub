@@ -38,7 +38,7 @@ public class ExceptionControllerAdvice {
 	@ExceptionHandler({ NotFoundException.class })
 	@ResponseStatus(HttpStatus.NOT_FOUND)
 	public ResponseEntity<String> notFound(Throwable ex) {
-		log.error("Not found:{}", ex.getMessage());
+		LOG.error("Not found:{}", ex.getMessage());
 		return ResponseEntity.notFound().build();
 	}
 
@@ -46,21 +46,21 @@ public class ExceptionControllerAdvice {
 			MethodArgumentNotValidException.class })
 	@ResponseStatus(HttpStatus.BAD_REQUEST)
 	public ResponseEntity<String> badRequest(Throwable ex) {
-		log.error("Bad request:{}", ex.getMessage());
+		LOG.error("Bad request:{}", ex.getMessage());
 		return ResponseEntity.badRequest().build();
 	}
 
 	@ExceptionHandler({ NoContentException.class })
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public ResponseEntity<String> noContent(Throwable ex) {
-		log.error("No content:{}", ex.getMessage());
+		LOG.error("No content:{}", ex.getMessage());
 		return ResponseEntity.noContent().build();
 	}
 
 	@ExceptionHandler({ TechnicalException.class, SQLException.class, JsonProcessingException.class })
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public ResponseEntity<String> technicalIssue(Throwable ex) {
-		log.error("Technical issue:{}", ex.getMessage());
+		LOG.error("Technical issue:{}", ex.getMessage());
 		return ResponseEntity.internalServerError().build();
 	}
 
@@ -68,7 +68,7 @@ public class ExceptionControllerAdvice {
 	@ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
 	public ResponseEntity<String> weasisIssue(Throwable ex) {
 		String message = ex.getMessage();
-		log.error("Weasis issue:{}", message);
+		LOG.error("Weasis issue:{}", message);
 		return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(message);
 	}
 

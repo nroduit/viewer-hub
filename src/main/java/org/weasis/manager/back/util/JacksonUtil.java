@@ -35,7 +35,7 @@ public class JacksonUtil {
 			objectSerialized = new ObjectMapper().writeValueAsString(objectToSerialize);
 		}
 		catch (JsonProcessingException e) {
-			log.error("Issue when serializing:%s".formatted(e.getMessage()));
+			LOG.error("Issue when serializing:%s".formatted(e.getMessage()));
 		}
 		return objectSerialized;
 	}
@@ -51,7 +51,7 @@ public class JacksonUtil {
 			objectSerialized = new JavaPropsMapper().writeValueAsString(objectToSerialize);
 		}
 		catch (JsonProcessingException e) {
-			log.error("Issue when serializing:%s".formatted(e.getMessage()));
+			LOG.error("Issue when serializing:%s".formatted(e.getMessage()));
 		}
 		return objectSerialized;
 	}
@@ -72,7 +72,7 @@ public class JacksonUtil {
 			objectSerialized = javaPropsMapper.writeValueAsString(objectToSerialize);
 		}
 		catch (JsonProcessingException e) {
-			log.error("Issue when serializing:%s".formatted(e.getMessage()));
+			LOG.error("Issue when serializing:%s".formatted(e.getMessage()));
 		}
 		return objectSerialized;
 	}

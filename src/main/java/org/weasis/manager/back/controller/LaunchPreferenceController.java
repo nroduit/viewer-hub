@@ -178,7 +178,7 @@ public class LaunchPreferenceController {
 	 */
 	private ResponseEntity<Launches> retrieveLaunchesByUserHostConfigPreferedType(String preferedTypeParam,
 			String userParam, String hostParam, String configParam, HttpServletRequest request) {
-		log.debug("retrieveLaunchesByUserHostConfigPreferedType");
+		LOG.debug("retrieveLaunchesByUserHostConfigPreferedType");
 		ResponseEntity<Launches> responseEntity;
 
 		// Get params user / host / config (for config if not existing: we take default
@@ -206,7 +206,7 @@ public class LaunchPreferenceController {
 			List<LaunchEntity> launches = launchPreferenceService
 				.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user, launchConfig,
 						Objects.equals(REQUEST_ALL, preferedType) ? null : preferedType);
-			log.info("LaunchesByUserHostConfigPreferedType: launches have been retrieved");
+			LOG.info("LaunchesByUserHostConfigPreferedType: launches have been retrieved");
 			responseEntity = ResponseEntity.status(HttpStatus.OK).body(new Launches(launches));
 		}
 
@@ -231,7 +231,7 @@ public class LaunchPreferenceController {
 	public ResponseEntity<List<LaunchEntity>> retrieveGroupLaunches(
 			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank(message = "Group name missing") String groupNameParam,
 			@RequestParam(value = PARAM_CONFIG, required = false) String configParam) {
-		log.debug("retrieveGroupLaunches");
+		LOG.debug("retrieveGroupLaunches");
 		ResponseEntity<List<LaunchEntity>> responseEntity;
 
 		// Get param config
@@ -246,7 +246,7 @@ public class LaunchPreferenceController {
 		}
 		else {
 			// Retrieve the launches for the group
-			log.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
+			LOG.info("Group launches for group %s and config %s have been retrieved".formatted(groupNameParam,
 					configParam));
 			responseEntity = ResponseEntity.status(HttpStatus.OK)
 				.body(launchPreferenceService.retrieveGroupLaunches(group, launchConfigName));
@@ -266,7 +266,7 @@ public class LaunchPreferenceController {
 	 */
 	@GetMapping(value = { "/launch_prefered" }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPrefered() {
-		log.debug("retrieveLaunchPrefered");
+		LOG.debug("retrieveLaunchPrefered");
 		return ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(null));
 	}
 
@@ -289,7 +289,7 @@ public class LaunchPreferenceController {
 	@GetMapping(value = { "/launch_prefered/{preferedType}" }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPreferedByPreferedType(
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam) {
-		log.debug("retrieveLaunchPreferedByPreferedType");
+		LOG.debug("retrieveLaunchPreferedByPreferedType");
 		ResponseEntity<List<LaunchPreferredEntity>> responseEntity;
 		if (preferedTypeParam == null || Objects.equals(preferedTypeParam.trim(), "")
 				|| !launchPreferenceService.existLaunchPreferedPreferedType(preferedTypeParam)) {
@@ -297,7 +297,7 @@ public class LaunchPreferenceController {
 			throw new ParameterException("Prefered type not filled or not existing");
 		}
 		else {
-			log.info("Retrieved launch preferred with preferred type %s".formatted(preferedTypeParam));
+			LOG.info("Retrieved launch preferred with preferred type %s".formatted(preferedTypeParam));
 			responseEntity = ResponseEntity.ok(launchPreferenceService.retrieveLaunchPrefered(preferedTypeParam));
 		}
 		return responseEntity;
@@ -314,9 +314,9 @@ public class LaunchPreferenceController {
 	 */
 	@GetMapping(value = { "/launch_config" }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchConfigEntity>> retrieveLaunchConfigs() {
-		log.debug("retrieveLaunchConfigs");
+		LOG.debug("retrieveLaunchConfigs");
 		List<LaunchConfigEntity> launchConfigEntities = launchPreferenceService.retrieveLaunchConfig();
-		log.info("Launch configs have been retrieved");
+		LOG.info("Launch configs have been retrieved");
 		return ResponseEntity.ok(launchConfigEntities);
 	}
 
@@ -390,13 +390,13 @@ public class LaunchPreferenceController {
 	@PostMapping(value = "/launch", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchEntity>> createLaunchPreference(@RequestBody List<LaunchEntity> launches) {
-		log.debug("LaunchPreferenceController -> createLaunchPreference");
+		LOG.debug("LaunchPreferenceController -> createLaunchPreference");
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParametersLaunches(launches, "created");
 
 		// If no error in the inputs
 		List<LaunchEntity> launchEntities = launchPreferenceService.createLaunches(launches);
-		log.info("Launch preference(s) have been created");
+		LOG.info("Launch preference(s) have been created");
 		return ResponseEntity.ok().body(launchEntities);
 	}
 
@@ -434,7 +434,7 @@ public class LaunchPreferenceController {
 			produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchConfigEntity>> createLaunchConfig(
 			@RequestBody @NotNull @Valid List<LaunchConfigEntity> configs) {
-		log.debug("LaunchPreferenceController -> createLaunchConfig");
+		LOG.debug("LaunchPreferenceController -> createLaunchConfig");
 		ResponseEntity<List<LaunchConfigEntity>> response;
 		if (configs.isEmpty() || configs.stream().anyMatch(c -> c.getName() == null)) {
 			// case there is an error in the request body or empty list
@@ -444,7 +444,7 @@ public class LaunchPreferenceController {
 			try {
 				// save in database
 				response = ResponseEntity.ok().body(launchPreferenceService.createLaunchConfigs(configs));
-				log.info("Launch config(s) have been created");
+				LOG.info("Launch config(s) have been created");
 			}
 			catch (DataIntegrityViolationException e) {
 				// case one of the config is already saved in database
@@ -493,13 +493,13 @@ public class LaunchPreferenceController {
 			produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchPreferredEntity>> createLaunchPrefered(
 			@RequestBody @Valid List<LaunchPreferredEntity> prefered) {
-		log.debug("LaunchPreferenceController -> createLaunchPrefered");
+		LOG.debug("LaunchPreferenceController -> createLaunchPrefered");
 		ResponseEntity<List<LaunchPreferredEntity>> response;
 
 		try {
 			// save in database
 			response = ResponseEntity.ok().body(launchPreferenceService.createLaunchPrefered(prefered));
-			log.info("Launch preferred have been created");
+			LOG.info("Launch preferred have been created");
 		}
 		catch (DataIntegrityViolationException e) {
 			// case one of the prefered is already saved in database
@@ -536,7 +536,7 @@ public class LaunchPreferenceController {
 	@DeleteMapping(value = "/launch", consumes = { MediaType.APPLICATION_JSON_VALUE },
 			produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<String> deleteLaunches(@RequestBody List<LaunchEntity> launches) {
-		log.debug("LaunchPreferenceController -> deleteLaunches");
+		LOG.debug("LaunchPreferenceController -> deleteLaunches");
 
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParametersDeleteLaunches(launches);
@@ -544,7 +544,7 @@ public class LaunchPreferenceController {
 		// If no error in the inputs: delete launches in database
 		String body = launchPreferenceService.deleteLaunches(launches);
 
-		log.info("Launches have been deleted");
+		LOG.info("Launches have been deleted");
 		return ResponseEntity.ok().body(body);
 	}
 
@@ -567,7 +567,7 @@ public class LaunchPreferenceController {
 	@DeleteMapping(value = "/launch_config", produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<String> deleteLaunchConfig(
 			@RequestParam(value = PARAM_LAUNCH_CONFIG_NAME) String launchConfigName) {
-		log.debug("LaunchPreferenceController -> deleteLaunchConfig");
+		LOG.debug("LaunchPreferenceController -> deleteLaunchConfig");
 
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParameterDeleteLaunchConfig(launchConfigName);
@@ -575,7 +575,7 @@ public class LaunchPreferenceController {
 		// If no error in the inputs
 		// delete launch config in database
 		launchPreferenceService.deleteLaunchConfig(launchConfigName);
-		log.info(RESULT_DELETED);
+		LOG.info(RESULT_DELETED);
 		return ResponseEntity.ok().body(RESULT_DELETED);
 	}
 
@@ -598,7 +598,7 @@ public class LaunchPreferenceController {
 	@DeleteMapping(value = "/launch_prefered", produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<String> deleteLaunchPrefered(
 			@RequestParam(value = PARAM_LAUNCH_PREFERED_NAME) String launchPreferedName) {
-		log.debug("LaunchPreferenceController -> deleteLaunchPrefered");
+		LOG.debug("LaunchPreferenceController -> deleteLaunchPrefered");
 
 		// Check if there are errors in the inputs
 		launchPreferenceService.checkParameterDeleteLaunchPrefered(launchPreferedName);
@@ -606,7 +606,7 @@ public class LaunchPreferenceController {
 		// If no error in the inputs
 		// delete launch prefered in database
 		launchPreferenceService.deleteLaunchPrefered(launchPreferedName);
-		log.info(RESULT_DELETED);
+		LOG.info(RESULT_DELETED);
 		return ResponseEntity.ok().body(RESULT_DELETED);
 	}
 

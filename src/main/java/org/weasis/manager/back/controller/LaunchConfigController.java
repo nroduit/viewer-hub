@@ -116,7 +116,7 @@ public class LaunchConfigController {
 			HttpServletRequest request, Model model) {
 		LocalDateTime startTimeRetrieveLaunchConfig = LocalDateTime.now();
 
-		log.debug("retrieveLaunchConfigPreferences");
+		LOG.debug("retrieveLaunchConfigPreferences");
 
 		// HANDLE launchConfig.properties PARAMETERS
 		MultiValueMap<String, String> launchPropertiesMap = PropertiesLoader.getNewLaunchPropertyMap();
@@ -166,7 +166,7 @@ public class LaunchConfigController {
 		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);
 
 		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchProperties;
-		log.info(
+		LOG.info(
 				"[LAUNCH CONFIG PREFERENCES]\n" + launchProperties.keySet()
 					.stream()
 					.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))

@@ -16,7 +16,7 @@ public class PropertiesLoader {
 	private static LinkedMultiValueMap<String, String> launchPropertyMap = null;
 
 	public static void loadProperties() {
-		log.debug("Load properties");
+		LOG.debug("Load properties");
 
 		try (InputStream is = Thread.currentThread()
 			.getContextClassLoader()
@@ -35,7 +35,7 @@ public class PropertiesLoader {
 			});
 		}
 		catch (Exception e) {
-			log.error("Error when loading properties");
+			LOG.error("Error when loading properties");
 		}
 	}
 

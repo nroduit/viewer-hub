@@ -35,21 +35,21 @@ class TargetRepositoryTest {
 		entity.setType(TargetType.USER);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entity.getName());
+		LOG.info("Saving entity Target with name [{}]", entity.getName());
 		entity = repository.save(entity);
 
 		// Test Save
 		assertEquals("TARGETNAME", entity.getName());
 		assertEquals(TargetType.USER, entity.getType());
 		assertNotNull(entity.getId());
-		log.info("Entity Target with name [{}] and id [{}] saved", entity.getName(), entity.getId());
+		LOG.info("Entity Target with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
 		Optional<TargetEntity> foundByIdOpt = repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
-		log.info("Entity Target found with name [{}] and id [{}]", foundByIdOpt.get().getName(),
+		LOG.info("Entity Target found with name [{}] and id [{}]", foundByIdOpt.get().getName(),
 				foundByIdOpt.get().getId());
 		assertEquals(entity.getId(), foundByIdOpt.get().getId());
 	}
@@ -65,7 +65,7 @@ class TargetRepositoryTest {
 		entity.setType(TargetType.HOST);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entity.getName());
+		LOG.info("Saving entity Target with name [{}]", entity.getName());
 		repository.saveAndFlush(entity);
 
 		// Find all
@@ -75,7 +75,7 @@ class TargetRepositoryTest {
 		assertNotNull(all);
 		assertTrue(all.size() > 0);
 		assertEquals(1, all.size());
-		log.info("Number of entities found [{}]", all.size());
+		LOG.info("Number of entities found [{}]", all.size());
 	}
 
 	/**
@@ -93,9 +93,9 @@ class TargetRepositoryTest {
 		entity.setType(TargetType.USER_GROUP);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entity.getName());
+		LOG.info("Saving entity Target with name [{}]", entity.getName());
 		entity = repository.save(entity);
-		log.info("Id of the entity Target with name [{}]", entity.getId());
+		LOG.info("Id of the entity Target with name [{}]", entity.getId());
 
 		// Test Save
 		assertNotNull(entity);
@@ -103,14 +103,14 @@ class TargetRepositoryTest {
 
 		// Modify the record
 		entity.setName(modifiedText);
-		log.info("Modify entity Target name [{}] to [{}]", initialText, modifiedText);
+		LOG.info("Modify entity Target name [{}] to [{}]", initialText, modifiedText);
 		TargetEntity entityModified = repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
 		assertEquals(entity.getId(), entityModified.getId());
 		assertEquals(modifiedText.toUpperCase(), entityModified.getName());
-		log.info("Name of the entity Target with id [{}]: [{}]", entityModified.getId(), entityModified.getName());
+		LOG.info("Name of the entity Target with id [{}]: [{}]", entityModified.getId(), entityModified.getName());
 	}
 
 	/**
@@ -125,7 +125,7 @@ class TargetRepositoryTest {
 		entity.setType(TargetType.HOST_GROUP);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entity.getName());
+		LOG.info("Saving entity Target with name [{}]", entity.getName());
 		entity = repository.save(entity);
 
 		// Retrieve the entity
@@ -137,12 +137,12 @@ class TargetRepositoryTest {
 		// Delete the entity
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
-		log.info("Deleting entity with id [{}]", id);
+		LOG.info("Deleting entity with id [{}]", id);
 		repository.delete(entity);
 
 		// Test Delete
 		foundByIdOpt = repository.findById(id);
-		log.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
+		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
 
@@ -160,9 +160,9 @@ class TargetRepositoryTest {
 		entityHost.setType(TargetType.HOST);
 
 		// Save the entities
-		log.info("Saving entity Target with name [{}]", entityHostGroup.getName());
+		LOG.info("Saving entity Target with name [{}]", entityHostGroup.getName());
 		entityHostGroup = repository.saveAndFlush(entityHostGroup);
-		log.info("Saving entity Target with name [{}]", entityHost.getName());
+		LOG.info("Saving entity Target with name [{}]", entityHost.getName());
 		entityHost = repository.saveAndFlush(entityHost);
 
 		// Retrieve entities
@@ -187,7 +187,7 @@ class TargetRepositoryTest {
 		entityHost.setType(TargetType.HOST);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entityHost.getName());
+		LOG.info("Saving entity Target with name [{}]", entityHost.getName());
 		entityHost = repository.saveAndFlush(entityHost);
 
 		// Retrieve entity
@@ -210,7 +210,7 @@ class TargetRepositoryTest {
 		entity.setType(TargetType.USER);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entity.getName());
+		LOG.info("Saving entity Target with name [{}]", entity.getName());
 		repository.saveAndFlush(entity);
 
 		// Call service
@@ -231,7 +231,7 @@ class TargetRepositoryTest {
 		entity.setType(TargetType.USER);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entity.getName());
+		LOG.info("Saving entity Target with name [{}]", entity.getName());
 		repository.saveAndFlush(entity);
 
 		// Call service: case right parameters
@@ -264,7 +264,7 @@ class TargetRepositoryTest {
 		entityHost.setType(TargetType.HOST);
 
 		// Save the entity
-		log.info("Saving entity Target with name [{}]", entityHost.getName());
+		LOG.info("Saving entity Target with name [{}]", entityHost.getName());
 		entityHost = repository.saveAndFlush(entityHost);
 
 		// Retrieve entity: case right parameters
@@ -291,13 +291,13 @@ class TargetRepositoryTest {
 		TargetEntity targetEntityFirst = new TargetEntity();
 		targetEntityFirst.setName("Name First");
 		targetEntityFirst.setType(TargetType.HOST);
-		log.info("Saving entity with name [{}]", targetEntityFirst.getName());
+		LOG.info("Saving entity with name [{}]", targetEntityFirst.getName());
 		targetEntityFirst = repository.saveAndFlush(targetEntityFirst);
 		// Create entity
 		TargetEntity targetEntitySecond = new TargetEntity();
 		targetEntitySecond.setName("Name Second");
 		targetEntitySecond.setType(TargetType.HOST);
-		log.info("Saving entity with name [{}]", targetEntitySecond.getName());
+		LOG.info("Saving entity with name [{}]", targetEntitySecond.getName());
 		targetEntitySecond = repository.saveAndFlush(targetEntitySecond);
 
 		// Retrieve entity
@@ -320,7 +320,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.HOST);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 
 		// Retrieve entity
@@ -340,7 +340,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.HOST);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
@@ -361,7 +361,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
@@ -383,7 +383,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
@@ -404,7 +404,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
@@ -426,7 +426,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
@@ -448,7 +448,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 
 		// Test result
@@ -464,7 +464,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 
 		// Test result
@@ -480,7 +480,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 
 		// Test result
@@ -496,7 +496,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 
 		// Test result
@@ -513,7 +513,7 @@ class TargetRepositoryTest {
 		TargetEntity targetEntity = new TargetEntity();
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
-		log.info("Saving entity with name [{}]", targetEntity.getName());
+		LOG.info("Saving entity with name [{}]", targetEntity.getName());
 		targetEntity = repository.saveAndFlush(targetEntity);
 
 		// Test result

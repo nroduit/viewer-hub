@@ -42,17 +42,17 @@ class PreferenceByUserProfileModuleSpecificationTest {
 	@BeforeEach
 	public void init() {
 		// Saving entities module and profile
-		log.info("Saving entity module with name [{}]", "Module");
+		LOG.info("Saving entity module with name [{}]", "Module");
 		ModuleEntity module = new ModuleEntity();
 		module.setName("Module");
 		moduleRepository.saveAndFlush(module);
 
-		log.info("Saving entity profile with name [{}]", "Profile");
+		LOG.info("Saving entity profile with name [{}]", "Profile");
 		ProfileEntity profile = new ProfileEntity();
 		profile.setName("Profile");
 		profileRepository.saveAndFlush(profile);
 
-		log.info("Saving entity target with name [{}]", "Target");
+		LOG.info("Saving entity target with name [{}]", "Target");
 		TargetEntity target = new TargetEntity();
 		target.setName("Target");
 		target.setType(TargetType.USER);
@@ -80,18 +80,18 @@ class PreferenceByUserProfileModuleSpecificationTest {
 		PreferenceEntity entity = buildPreference();
 
 		// Save the entity
-		log.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
+		LOG.info("Saving entity Preference with user [{}]", entity.getTarget().getName());
 		entity = preferenceRepository.saveAndFlush(entity);
 
 		// Build the specification
-		log.info("Building specification");
+		LOG.info("Building specification");
 		Specification<PreferenceEntity> preferenceSpecification = new PreferenceByUserProfileModuleSpecification(
 				targetRepository.findByNameIgnoreCase("Target").getId(),
 				profileRepository.findByName("Profile").getId(),
 				Arrays.asList(moduleRepository.findByName("Module").getId(), 2L));
 
 		// Try to retrieve the preference with the specification
-		log.info("Retrieving entities thanks to the specification built");
+		LOG.info("Retrieving entities thanks to the specification built");
 		List<PreferenceEntity> entitiesFound = preferenceRepository.findAll(where(preferenceSpecification));
 		assertNotNull(entitiesFound);
 		assertEquals(1, entitiesFound.size());

@@ -33,14 +33,14 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public List<GroupEntity> retrieveGroupsByMember(@Valid TargetEntity member) {
-		log.debug("retrieveGroupsByMember");
+		LOG.debug("retrieveGroupsByMember");
 		// Retrieve the different groups from DB
 		return groupRepository.findByGroupEntityPKMemberId(Objects.nonNull(member) ? member.getId() : null);
 	}
 
 	@Override
 	public List<GroupEntity> retrieveGroupsByGroup(@Valid TargetEntity group) {
-		log.debug("retrieveGroupsByGroup");
+		LOG.debug("retrieveGroupsByGroup");
 		// Retrieve the different groups from DB
 		return groupRepository.findByGroupEntityPKGroupId(Objects.nonNull(group) ? group.getId() : null);
 	}
@@ -48,7 +48,7 @@ public class GroupServiceImpl implements GroupService {
 	@Override
 	public List<GroupEntity> createGroupAssociation(@Valid TargetEntity groupEntity,
 			@Valid List<TargetEntity> targetEntities) {
-		log.debug("createGroupAssociation");
+		LOG.debug("createGroupAssociation");
 
 		// Create the group association
 		List<GroupEntity> groups = targetEntities.stream()
@@ -71,7 +71,7 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public void deleteGroupAssociation(@Valid TargetEntity group) {
-		log.debug("deleteGroupAssociation");
+		LOG.debug("deleteGroupAssociation");
 
 		// Find associations to delete
 		List<GroupEntity> groupAssociationsToDelete = groupRepository.findByGroupEntityPKGroupId(group.getId());
@@ -82,7 +82,7 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public void deleteMemberAssociation(@Valid TargetEntity member) {
-		log.debug("deleteMemberAssociation");
+		LOG.debug("deleteMemberAssociation");
 
 		// Find associations to delete
 		List<GroupEntity> groupAssociationsToDelete = groupRepository.findByGroupEntityPKMemberId(member.getId());
@@ -93,7 +93,7 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public void deleteMembers(@Valid TargetEntity group, @Valid List<TargetEntity> members) {
-		log.debug("deleteMembers");
+		LOG.debug("deleteMembers");
 
 		// Create the group association
 		List<GroupEntity> groupEntities = members.stream().map(t -> createGroup(group, t)).collect(Collectors.toList());
@@ -104,7 +104,7 @@ public class GroupServiceImpl implements GroupService {
 
 	@Override
 	public void deleteGroups(@Valid TargetEntity member, @Valid List<TargetEntity> groups) {
-		log.debug("deleteGroups");
+		LOG.debug("deleteGroups");
 
 		// Create the group association
 		List<GroupEntity> groupEntities = groups.stream().map(g -> createGroup(g, member)).collect(Collectors.toList());
