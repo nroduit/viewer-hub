@@ -96,7 +96,9 @@ class DisplayServiceImplTest {
 		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		assertEquals("weasis://%24dicom%3Aget+-w+%22http%3A%2F%2Ftest.com%2Fmanifest%3Fkey%3Dkey%22+%24weasis%3Aconfig+wcfg%3D%22http%3A%2F%2Ftest.com%2Fweasisconfig%2Fws%2FlaunchConfig%3Fpro%3Dpro%26user%3Duser%26host%3Dhost%26ext-cfg%3DextCfg%22", launchUrl);
+		assertEquals(
+				"weasis://%24dicom%3Aget+-w+%22http%3A%2F%2Ftest.com%2Fmanifest%3Fkey%3Dkey%22+%24weasis%3Aconfig+wcfg%3D%22http%3A%2F%2Ftest.com%2Fweasisconfig%2Fws%2FlaunchConfig%3Fpro%3Dpro%26user%3Duser%26host%3Dhost%26ext-cfg%3DextCfg%22",
+				launchUrl);
 	}
 
 	@Test
@@ -117,7 +119,9 @@ class DisplayServiceImplTest {
 		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		assertEquals("weasis://%24acquire%3Apatient+-s+H4s+%24weasis%3Aconfig+wcfg%3D%22http%3A%2F%2Ftest.com%2Fweasisconfig%2Fws%2FlaunchConfig%3Fpro%3Dpro%26user%3Duser%26host%3Dhost%26ext-cfg%3DextCfg%22", launchUrl);
+		assertEquals(
+				"weasis://%24acquire%3Apatient+-s+H4s+%24weasis%3Aconfig+wcfg%3D%22http%3A%2F%2Ftest.com%2Fweasisconfig%2Fws%2FlaunchConfig%3Fpro%3Dpro%26user%3Duser%26host%3Dhost%26ext-cfg%3DextCfg%22",
+				launchUrl);
 	}
 
 }
