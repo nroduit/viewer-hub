@@ -17,6 +17,8 @@ import org.weasis.manager.back.service.DisplayService;
 import org.weasis.manager.back.service.ManifestService;
 import org.weasis.manager.back.util.StringUtil;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 
 @Service
@@ -73,10 +75,7 @@ public class DisplayServiceImpl implements DisplayService {
 	 * @return launch url built
 	 */
 	private String buildWeasisLaunchUrl(String key, SearchCriteria searchCriteria) {
-
-		// TODO: mettre les autres parametres ?..cf pacs connector invokeWeasis
-		// TODO: gzip
-		// TODO: authorization ?
+		// TODO: set other parameters ?..cf pacs connector invokeWeasis
 
 		// Retrieve weasis dicom get command: $dicom:get
 		String dicomGetManifestCommand = retrieveDicomGetManifestCommand(key);
@@ -90,11 +89,23 @@ public class DisplayServiceImpl implements DisplayService {
 
 		// Build launch url which will depend on argument command existence
 		String launchUrl = argumentCommands == null
-				? CommandName.LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(dicomGetManifestCommand, weasisConfigCommand)
-				: CommandName.LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(argumentCommands, weasisConfigCommand);
+				? buildWeasisProtocolCommand(dicomGetManifestCommand, weasisConfigCommand)
+				: buildWeasisProtocolCommand(argumentCommands, weasisConfigCommand);
 
 		LOG.info("[LAUNCH URL]\n " + launchUrl + " \n[SEARCH CRITERIA] " + searchCriteria);
 		return launchUrl;
+	}
+
+	/**
+	 * Build encoded weasis protocol url with dicomGet or arguments command + weasisConfig
+	 * command
+	 * @param dicomGetOrArgumentCommand dicomGet or arguments command
+	 * @param weasisConfigCommand Weasis Config command
+	 * @return weasis protocol encoded url built
+	 */
+	private String buildWeasisProtocolCommand(String dicomGetOrArgumentCommand, String weasisConfigCommand) {
+		return CommandName.LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(URLEncoder
+			.encode("%s %s".formatted(dicomGetOrArgumentCommand, weasisConfigCommand), StandardCharsets.UTF_8));
 	}
 
 	/**
