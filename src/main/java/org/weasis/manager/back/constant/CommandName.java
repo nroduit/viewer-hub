@@ -8,6 +8,7 @@ public final class CommandName {
 
 	// Protocol for launching weasis
 	public static final String LAUNCH_URL_WEASIS_COMMANDS_CONFIG2 = "weasis://%s %s";
+
 	public static final String LAUNCH_URL_WEASIS_COMMANDS_CONFIG = "weasis://%s";
 
 	private CommandName() {
