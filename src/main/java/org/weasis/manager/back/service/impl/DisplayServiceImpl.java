@@ -103,7 +103,7 @@ public class DisplayServiceImpl implements DisplayService {
 	 * @param weasisConfigCommand Weasis Config command
 	 * @return weasis protocol encoded url built
 	 */
-	private String buildWeasisProtocolCommand(String dicomGetOrArgumentCommand, String weasisConfigCommand) {
+	private static String buildWeasisProtocolCommand(String dicomGetOrArgumentCommand, String weasisConfigCommand) {
 		return CommandName.LAUNCH_URL_WEASIS_COMMANDS_CONFIG.formatted(URLEncoder
 			.encode("%s %s".formatted(dicomGetOrArgumentCommand, weasisConfigCommand), StandardCharsets.UTF_8));
 	}
