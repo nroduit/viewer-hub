@@ -69,7 +69,8 @@ public class ConnectionProvider implements MultiTenantConnectionProvider {
 	public <T> T unwrap(Class<T> unwrapType) {
 		if (MultiTenantConnectionProvider.class.isAssignableFrom(unwrapType)) {
 			return (T) this;
-		} else {
+		}
+		else {
 			throw new UnknownUnwrapTypeException(unwrapType);
 		}
 	}
