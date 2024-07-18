@@ -13,7 +13,7 @@ public class GraphicLabel implements Serializable {
 	private List<String> labels;
 
 	public List<String> getLabels() {
-		return labels;
+		return this.labels;
 	}
 
 	public void setLabels(List<String> labels) {
@@ -25,16 +25,16 @@ public class GraphicLabel implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		GraphicLabel that = (GraphicLabel) o;
-		return Objects.equals(labels, that.labels);
+		return Objects.equals(this.labels, that.labels);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(labels);
+		return Objects.hash(this.labels);
 	}
 
 }

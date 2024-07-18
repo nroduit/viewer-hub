@@ -85,26 +85,26 @@ public class WeasisPropertyEntity extends AuditEntity implements Serializable {
 	 */
 	public void replaceNullByDefault(WeasisPropertyEntity defaultWeasisProperty) {
 		if (defaultWeasisProperty != null) {
-			if (getValue() == null) {
-				setValue(defaultWeasisProperty.getValue());
+			if (this.getValue() == null) {
+				this.setValue(defaultWeasisProperty.getValue());
 			}
-			if (getDescription() == null) {
-				setDescription(defaultWeasisProperty.getDescription());
+			if (this.getDescription() == null) {
+				this.setDescription(defaultWeasisProperty.getDescription());
 			}
-			if (getDefaultValue() == null) {
-				setDefaultValue(defaultWeasisProperty.getDefaultValue());
+			if (this.getDefaultValue() == null) {
+				this.setDefaultValue(defaultWeasisProperty.getDefaultValue());
 			}
-			if (getType() == null) {
-				setType(defaultWeasisProperty.getType());
+			if (this.getType() == null) {
+				this.setType(defaultWeasisProperty.getType());
 			}
-			if (getCategory() == null) {
-				setCategory(defaultWeasisProperty.getCategory());
+			if (this.getCategory() == null) {
+				this.setCategory(defaultWeasisProperty.getCategory());
 			}
-			if (getJavaType() == null) {
-				setJavaType(defaultWeasisProperty.getJavaType());
+			if (this.getJavaType() == null) {
+				this.setJavaType(defaultWeasisProperty.getJavaType());
 			}
-			if (getOverrideConfigEntity() == null) {
-				setOverrideConfigEntity(defaultWeasisProperty.getOverrideConfigEntity());
+			if (this.getOverrideConfigEntity() == null) {
+				this.setOverrideConfigEntity(defaultWeasisProperty.getOverrideConfigEntity());
 			}
 		}
 	}

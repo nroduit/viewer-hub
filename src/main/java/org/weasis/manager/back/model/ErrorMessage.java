@@ -15,7 +15,7 @@ public class ErrorMessage {
 	}
 
 	public String getMessage() {
-		return message;
+		return this.message;
 	}
 
 	public void setMessage(String message) {
@@ -27,16 +27,16 @@ public class ErrorMessage {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		ErrorMessage that = (ErrorMessage) o;
-		return Objects.equals(message, that.message);
+		return Objects.equals(this.message, that.message);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(message);
+		return Objects.hash(this.message);
 	}
 
 }

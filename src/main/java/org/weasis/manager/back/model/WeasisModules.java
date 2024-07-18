@@ -18,7 +18,7 @@ public class WeasisModules {
 	}
 
 	public List<WeasisModule> getWeasisModules() {
-		return weasisModules;
+		return this.weasisModules;
 	}
 
 	public void setWeasisModules(List<WeasisModule> weasisModules) {
@@ -31,16 +31,16 @@ public class WeasisModules {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		WeasisModules that = (WeasisModules) o;
-		return Objects.equals(weasisModules, that.weasisModules);
+		return Objects.equals(this.weasisModules, that.weasisModules);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(weasisModules);
+		return Objects.hash(this.weasisModules);
 	}
 
 }

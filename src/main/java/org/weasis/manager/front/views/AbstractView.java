@@ -27,10 +27,10 @@ public abstract class AbstractView extends Div {
 	private MessageBox messageBox;
 
 	public void displayMessage(Message message, MessageType messageType) {
-		messageBox = new MessageBox(message, messageType);
+		this.messageBox = new MessageBox(message, messageType);
 
 		if (messageType == MessageType.NOTIFICATION_MESSAGE) {
-			Notification notification = new Notification(messageBox);
+			Notification notification = new Notification(this.messageBox);
 			notification.setPosition(Position.BOTTOM_END);
 
 			if (message.getLevel() == MessageLevel.INFO || message.getLevel() == MessageLevel.SUCCESS) {
@@ -46,14 +46,14 @@ public abstract class AbstractView extends Div {
 			notification.open();
 		}
 		else if (messageType == MessageType.EMBEDDED_MESSAGE) {
-			removeMessage();
-			mainLayout.addComponentAtIndex(1, messageBox);
+			this.removeMessage();
+			this.mainLayout.addComponentAtIndex(1, this.messageBox);
 		}
 	}
 
 	public void removeMessage() {
-		if (messageBox != null) {
-			mainLayout.remove(messageBox);
+		if (this.messageBox != null) {
+			this.mainLayout.remove(this.messageBox);
 		}
 	}
 

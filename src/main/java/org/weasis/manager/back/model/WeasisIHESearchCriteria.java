@@ -1,12 +1,13 @@
 package org.weasis.manager.back.model;
 
+import org.weasis.manager.back.enums.IHERequestType;
+import org.weasis.manager.back.model.validator.IHERequiredParameter;
+import org.weasis.manager.back.util.StringUtil;
+
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import org.weasis.manager.back.enums.IHERequestType;
-import org.weasis.manager.back.model.validator.IHERequiredParameter;
-import org.weasis.manager.back.util.StringUtil;
 
 /**
  * Model which represents the search criteria when launching Weasis with a IHE query
@@ -47,7 +48,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public IHERequestType getRequestType() {
-		return requestType;
+		return this.requestType;
 	}
 
 	public void setRequestType(IHERequestType requestType) {
@@ -55,7 +56,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public String getPatientID() {
-		return patientID;
+		return this.patientID;
 	}
 
 	public void setPatientID(String patientID) {
@@ -63,7 +64,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public String getPatientName() {
-		return patientName;
+		return this.patientName;
 	}
 
 	public void setPatientName(String patientName) {
@@ -71,7 +72,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public LocalDateTime getPatientBirthDate() {
-		return patientBirthDate;
+		return this.patientBirthDate;
 	}
 
 	public void setPatientBirthDate(LocalDateTime patientBirthDate) {
@@ -79,7 +80,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public String getViewerType() {
-		return viewerType;
+		return this.viewerType;
 	}
 
 	public void setViewerType(String viewerType) {
@@ -87,7 +88,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public Boolean getDiagnosticQuality() {
-		return diagnosticQuality;
+		return this.diagnosticQuality;
 	}
 
 	public void setDiagnosticQuality(Boolean diagnosticQuality) {
@@ -95,7 +96,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public Boolean getKeyImagesOnly() {
-		return keyImagesOnly;
+		return this.keyImagesOnly;
 	}
 
 	public void setKeyImagesOnly(Boolean keyImagesOnly) {
@@ -103,7 +104,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public Set<String> getStudyUID() {
-		return studyUID;
+		return this.studyUID;
 	}
 
 	public void setStudyUID(Set<String> studyUID) {
@@ -111,7 +112,7 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	}
 
 	public Set<String> getAccessionNumber() {
-		return accessionNumber;
+		return this.accessionNumber;
 	}
 
 	public void setAccessionNumber(Set<String> accessionNumber) {
@@ -123,35 +124,35 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		if (!super.equals(o)) {
 			return false;
 		}
 		WeasisIHESearchCriteria that = (WeasisIHESearchCriteria) o;
-		return requestType == that.requestType && Objects.equals(patientID, that.patientID)
-				&& Objects.equals(studyUID, that.studyUID) && Objects.equals(accessionNumber, that.accessionNumber)
-				&& Objects.equals(patientName, that.patientName)
-				&& Objects.equals(patientBirthDate, that.patientBirthDate)
-				&& Objects.equals(viewerType, that.viewerType)
-				&& Objects.equals(diagnosticQuality, that.diagnosticQuality)
-				&& Objects.equals(keyImagesOnly, that.keyImagesOnly);
+		return this.requestType == that.requestType && Objects.equals(this.patientID, that.patientID)
+				&& Objects.equals(this.studyUID, that.studyUID) && Objects.equals(this.accessionNumber, that.accessionNumber)
+				&& Objects.equals(this.patientName, that.patientName)
+				&& Objects.equals(this.patientBirthDate, that.patientBirthDate)
+				&& Objects.equals(this.viewerType, that.viewerType)
+				&& Objects.equals(this.diagnosticQuality, that.diagnosticQuality)
+				&& Objects.equals(this.keyImagesOnly, that.keyImagesOnly);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(super.hashCode(), requestType, patientID, studyUID, accessionNumber, patientName,
-				patientBirthDate, viewerType, diagnosticQuality, keyImagesOnly);
+		return Objects.hash(super.hashCode(), this.requestType, this.patientID, this.studyUID, this.accessionNumber, this.patientName,
+                this.patientBirthDate, this.viewerType, this.diagnosticQuality, this.keyImagesOnly);
 	}
 
 	@Override
 	public String toString() {
-		return "\nWeasisIHESearchCriteria{\n" + super.toString() + "\n" + "requestType=" + requestType
-				+ ",\npatientID='" + patientID + '\'' + ",\nstudyUID=" + studyUID + ",\naccessionNumber="
-				+ accessionNumber + ",\npatientName='" + patientName + '\'' + ",\npatientBirthDate=" + patientBirthDate
-				+ ",\nviewerType='" + viewerType + '\'' + ",\ndiagnosticQuality=" + diagnosticQuality
-				+ ",\nkeyImagesOnly=" + keyImagesOnly + '}';
+		return "\nWeasisIHESearchCriteria{\n" + super.toString() + "\n" + "requestType=" + this.requestType
+				+ ",\npatientID='" + this.patientID + '\'' + ",\nstudyUID=" + this.studyUID + ",\naccessionNumber="
+				+ this.accessionNumber + ",\npatientName='" + this.patientName + '\'' + ",\npatientBirthDate=" + this.patientBirthDate
+				+ ",\nviewerType='" + this.viewerType + '\'' + ",\ndiagnosticQuality=" + this.diagnosticQuality
+				+ ",\nkeyImagesOnly=" + this.keyImagesOnly + '}';
 	}
 
 }

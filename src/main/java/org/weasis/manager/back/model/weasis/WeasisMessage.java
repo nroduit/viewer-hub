@@ -19,7 +19,7 @@ public class WeasisMessage {
 	}
 
 	public String getMessage() {
-		return message;
+		return this.message;
 	}
 
 	public void setMessage(String message) {
@@ -27,7 +27,7 @@ public class WeasisMessage {
 	}
 
 	public String getTitle() {
-		return title;
+		return this.title;
 	}
 
 	public void setTitle(String title) {
@@ -35,7 +35,7 @@ public class WeasisMessage {
 	}
 
 	public WeasisLevelMessageType getLevel() {
-		return level;
+		return this.level;
 	}
 
 	public void setLevel(WeasisLevelMessageType level) {

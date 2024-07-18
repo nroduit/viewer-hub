@@ -36,7 +36,7 @@ public class OpenIdConnectLogoutHandler extends SecurityContextLogoutHandler {
 
 		if (authentication != null && authentication.getPrincipal() instanceof OidcUser) {
 			// Idp logout
-			propagateLogoutToIdp((OidcUser) authentication.getPrincipal());
+			this.propagateLogoutToIdp((OidcUser) authentication.getPrincipal());
 		}
 	}
 

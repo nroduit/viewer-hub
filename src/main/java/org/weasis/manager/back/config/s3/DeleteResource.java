@@ -42,12 +42,12 @@ public class DeleteResource {
 
 		// Build the delete objects request
 		DeleteObjectsRequest deleteObjectsRequest = DeleteObjectsRequest.builder()
-			.bucket(s3config.getBucket())
+			.bucket(this.s3config.getBucket())
 			.delete(d -> d.objects(objectIdentifiers))
 			.build();
 
 		// Delete objects
-		return s3AsyncClient.deleteObjects(deleteObjectsRequest);
+		return this.s3AsyncClient.deleteObjects(deleteObjectsRequest);
 	}
 
 }

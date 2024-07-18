@@ -67,7 +67,7 @@ public enum LaunchConfigType {
 	 */
 	@JsonValue
 	public String getCode() {
-		return code;
+		return this.code;
 	}
 
 	/**
@@ -75,12 +75,12 @@ public enum LaunchConfigType {
 	 * @return Description of the enum
 	 */
 	public String getDescription() {
-		return description;
+		return this.description;
 	}
 
 	@Override
 	public String toString() {
-		return description;
+		return this.description;
 	}
 
 }

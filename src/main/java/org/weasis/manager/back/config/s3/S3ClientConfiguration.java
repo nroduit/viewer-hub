@@ -47,7 +47,7 @@ public class S3ClientConfiguration {
 	public S3AsyncClient s3AsyncClient() {
 		SdkAsyncHttpClient httpClient = NettyNioAsyncHttpClient.builder()
 			.writeTimeout(Duration.ZERO)
-			.maxConcurrency(s3ClientConfigurationProperties.getMaxConcurrency())
+			.maxConcurrency(this.s3ClientConfigurationProperties.getMaxConcurrency())
 			.build();
 		S3Configuration serviceConfiguration = S3Configuration.builder()
 			.checksumValidationEnabled(false)
@@ -59,13 +59,13 @@ public class S3ClientConfiguration {
 		// S3AsyncClientBuilder clientBuilder = S3AsyncClient.crtBuilder()
 		S3AsyncClientBuilder clientBuilder = S3AsyncClient.builder()
 			.httpClient(httpClient)
-			.region(s3ClientConfigurationProperties.getRegion())
+			.region(this.s3ClientConfigurationProperties.getRegion())
 			.credentialsProvider(StaticCredentialsProvider
-				.create(AwsBasicCredentials.create(s3ClientConfigurationProperties.getAccessKeyId(),
-						s3ClientConfigurationProperties.getSecretAccessKey())))
+				.create(AwsBasicCredentials.create(this.s3ClientConfigurationProperties.getAccessKeyId(),
+						this.s3ClientConfigurationProperties.getSecretAccessKey())))
 			.serviceConfiguration(serviceConfiguration);
-		if (s3ClientConfigurationProperties.getEndpoint() != null) {
-			clientBuilder = clientBuilder.endpointOverride(s3ClientConfigurationProperties.getEndpoint());
+		if (this.s3ClientConfigurationProperties.getEndpoint() != null) {
+			clientBuilder = clientBuilder.endpointOverride(this.s3ClientConfigurationProperties.getEndpoint());
 		}
 		return clientBuilder.build();
 	}

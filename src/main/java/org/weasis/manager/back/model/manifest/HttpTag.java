@@ -22,7 +22,7 @@ public class HttpTag implements Serializable {
 	}
 
 	public String getKey() {
-		return key;
+		return this.key;
 	}
 
 	public void setKey(String key) {
@@ -30,7 +30,7 @@ public class HttpTag implements Serializable {
 	}
 
 	public String getValue() {
-		return value;
+		return this.value;
 	}
 
 	public void setValue(String value) {
@@ -42,21 +42,21 @@ public class HttpTag implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		HttpTag httpTag = (HttpTag) o;
-		return Objects.equals(key, httpTag.key) && Objects.equals(value, httpTag.value);
+		return Objects.equals(this.key, httpTag.key) && Objects.equals(this.value, httpTag.value);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(key, value);
+		return Objects.hash(this.key, this.value);
 	}
 
 	@Override
 	public String toString() {
-		return "HttpTag{" + "key='" + key + '\'' + ", value='" + value + '\'' + '}';
+		return "HttpTag{" + "key='" + this.key + '\'' + ", value='" + this.value + '\'' + '}';
 	}
 
 }

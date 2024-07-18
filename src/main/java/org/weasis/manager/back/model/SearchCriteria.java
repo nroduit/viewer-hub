@@ -48,7 +48,7 @@ public abstract class SearchCriteria implements Serializable {
 	private Set<String> containsInDescription = new HashSet<>();
 
 	public LocalDateTime getLowerDateTime() {
-		return lowerDateTime;
+		return this.lowerDateTime;
 	}
 
 	public void setLowerDateTime(LocalDateTime lowerDateTime) {
@@ -56,7 +56,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public LocalDateTime getUpperDateTime() {
-		return upperDateTime;
+		return this.upperDateTime;
 	}
 
 	public void setUpperDateTime(LocalDateTime upperDateTime) {
@@ -64,7 +64,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public Integer getMostRecentResults() {
-		return mostRecentResults;
+		return this.mostRecentResults;
 	}
 
 	public void setMostRecentResults(Integer mostRecentResults) {
@@ -72,7 +72,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public Set<String> getModalitiesInStudy() {
-		return modalitiesInStudy;
+		return this.modalitiesInStudy;
 	}
 
 	public void setModalitiesInStudy(Set<String> modalitiesInStudy) {
@@ -80,7 +80,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public Set<String> getContainsInDescription() {
-		return containsInDescription;
+		return this.containsInDescription;
 	}
 
 	public void setContainsInDescription(Set<String> containsInDescription) {
@@ -91,7 +91,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public LinkedHashSet<String> getArchive() {
-		return archive;
+		return this.archive;
 	}
 
 	public void setArchive(LinkedHashSet<String> archive) {
@@ -99,7 +99,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public List<String> getArg() {
-		return arg;
+		return this.arg;
 	}
 
 	public void setArg(List<String> arg) {
@@ -108,7 +108,7 @@ public abstract class SearchCriteria implements Serializable {
 
 	@JsonGetter("ext-cfg")
 	public String getExtCfg() {
-		return extCfg;
+		return this.extCfg;
 	}
 
 	@JsonSetter("ext-cfg")
@@ -117,7 +117,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public String getConfig() {
-		return config;
+		return this.config;
 	}
 
 	public void setConfig(String config) {
@@ -125,7 +125,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public String getHost() {
-		return host;
+		return this.host;
 	}
 
 	public void setHost(String host) {
@@ -133,7 +133,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public String getUser() {
-		return user;
+		return this.user;
 	}
 
 	public void setUser(String user) {
@@ -141,7 +141,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public String getClient() {
-		return client;
+		return this.client;
 	}
 
 	public void setClient(String client) {
@@ -149,7 +149,7 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	public List<String> getPro() {
-		return pro;
+		return this.pro;
 	}
 
 	public void setPro(List<String> pro) {
@@ -158,75 +158,75 @@ public abstract class SearchCriteria implements Serializable {
 
 	public Set<Patient> applyPatientRequestSearchCriteriaFilters(Set<Patient> patientsToFilter) {
 		// modalitiesInStudy
-		applyPatientRequestFilterModalitiesInStudy(patientsToFilter);
+		this.applyPatientRequestFilterModalitiesInStudy(patientsToFilter);
 
 		// containsInDescription
-		applyPatientRequestFilterContainsInDescription(patientsToFilter);
+		this.applyPatientRequestFilterContainsInDescription(patientsToFilter);
 
 		// lowerDateTime
-		applyPatientRequestFilterLowerDateTime(patientsToFilter);
+		this.applyPatientRequestFilterLowerDateTime(patientsToFilter);
 
 		// upperDateTime
-		applyPatientRequestFilterUpperDateTime(patientsToFilter);
+		this.applyPatientRequestFilterUpperDateTime(patientsToFilter);
 
 		// mostRecentResults
-		applyPatientRequestFilterMostRecentResults(patientsToFilter);
+		this.applyPatientRequestFilterMostRecentResults(patientsToFilter);
 
 		// clean patients without studies
 		return patientsToFilter.stream().filter(patient -> !patient.getStudies().isEmpty()).collect(Collectors.toSet());
 	}
 
 	private void applyPatientRequestFilterMostRecentResults(Set<Patient> patientsToFilter) {
-		if (mostRecentResults != null) {
+		if (this.mostRecentResults != null) {
 			patientsToFilter.stream()
-				.filter(patient -> patient.getStudies().size() > mostRecentResults)
+				.filter(patient -> patient.getStudies().size() > this.mostRecentResults)
 				.forEach(patient -> patient.setStudies(patient.getStudies()
 					.stream()
 					.filter(study -> study.getStudyDateTime() != null)
 					.sorted((s1, s2) -> s2.getStudyDateTime().compareTo(s1.getStudyDateTime()))
-					.limit(mostRecentResults)
+					.limit(this.mostRecentResults)
 					.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterUpperDateTime(Set<Patient> patientsToFilter) {
-		if (upperDateTime != null) {
+		if (this.upperDateTime != null) {
 			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
 				.stream()
 				.filter(study -> study.getStudyDateTime() != null)
-				.filter(study -> study.getStudyDateTime().isBefore(upperDateTime))
+				.filter(study -> study.getStudyDateTime().isBefore(this.upperDateTime))
 				.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterLowerDateTime(Set<Patient> patientsToFilter) {
-		if (lowerDateTime != null) {
+		if (this.lowerDateTime != null) {
 			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
 				.stream()
 				.filter(study -> study.getStudyDateTime() != null)
-				.filter(study -> study.getStudyDateTime().isAfter(lowerDateTime))
+				.filter(study -> study.getStudyDateTime().isAfter(this.lowerDateTime))
 				.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterContainsInDescription(Set<Patient> patientsToFilter) {
-		if (!containsInDescription.isEmpty()) {
+		if (!this.containsInDescription.isEmpty()) {
 			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
 				.stream()
 				.filter(study -> Objects.nonNull(study.getStudyDescription()) && !study.getStudyDescription().isBlank())
-				.filter(study -> containsInDescription.stream()
+				.filter(study -> this.containsInDescription.stream()
 					.anyMatch(description -> deAccent(study.getStudyDescription()).toLowerCase().contains(description)))
 				.collect(Collectors.toSet())));
 		}
 	}
 
 	private void applyPatientRequestFilterModalitiesInStudy(Set<Patient> patientsToFilter) {
-		if (!modalitiesInStudy.isEmpty()) {
+		if (!this.modalitiesInStudy.isEmpty()) {
 			patientsToFilter.forEach(patient -> patient.setStudies(patient.getStudies()
 				.stream()
 				.filter(study -> study.getSeries()
 					.stream()
-					.anyMatch(serie -> modalitiesInStudy.contains(serie.getModality())))
+					.anyMatch(serie -> this.modalitiesInStudy.contains(serie.getModality())))
 				.collect(Collectors.toSet())));
 		}
 	}
@@ -236,33 +236,33 @@ public abstract class SearchCriteria implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		SearchCriteria that = (SearchCriteria) o;
-		return Objects.equals(pro, that.pro) && Objects.equals(user, that.user) && Objects.equals(host, that.host)
-				&& Objects.equals(client, that.client) && Objects.equals(extCfg, that.extCfg)
-				&& Objects.equals(config, that.config) && Objects.equals(arg, that.arg)
-				&& Objects.equals(archive, that.archive) && Objects.equals(lowerDateTime, that.lowerDateTime)
-				&& Objects.equals(upperDateTime, that.upperDateTime)
-				&& Objects.equals(mostRecentResults, that.mostRecentResults)
-				&& Objects.equals(modalitiesInStudy, that.modalitiesInStudy)
-				&& Objects.equals(containsInDescription, that.containsInDescription);
+		return Objects.equals(this.pro, that.pro) && Objects.equals(this.user, that.user) && Objects.equals(this.host, that.host)
+				&& Objects.equals(this.client, that.client) && Objects.equals(this.extCfg, that.extCfg)
+				&& Objects.equals(this.config, that.config) && Objects.equals(this.arg, that.arg)
+				&& Objects.equals(this.archive, that.archive) && Objects.equals(this.lowerDateTime, that.lowerDateTime)
+				&& Objects.equals(this.upperDateTime, that.upperDateTime)
+				&& Objects.equals(this.mostRecentResults, that.mostRecentResults)
+				&& Objects.equals(this.modalitiesInStudy, that.modalitiesInStudy)
+				&& Objects.equals(this.containsInDescription, that.containsInDescription);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(pro, user, host, client, extCfg, config, arg, archive, lowerDateTime, upperDateTime,
-				mostRecentResults, modalitiesInStudy, containsInDescription);
+		return Objects.hash(this.pro, this.user, this.host, this.client, this.extCfg, this.config, this.arg, this.archive, this.lowerDateTime, this.upperDateTime,
+                this.mostRecentResults, this.modalitiesInStudy, this.containsInDescription);
 	}
 
 	@Override
 	public String toString() {
-		return "SearchCriteria{" + "pro=" + pro + ", user='" + user + '\'' + ", host='" + host + '\'' + ", client='"
-				+ client + '\'' + ", extCfg='" + extCfg + '\'' + ", config='" + config + '\'' + ", arg=" + arg
-				+ ", archive=" + archive + ", lowerDateTime=" + lowerDateTime + ", upperDateTime=" + upperDateTime
-				+ ", mostRecentResults=" + mostRecentResults + ", modalitiesInStudy=" + modalitiesInStudy
-				+ ", containsInDescription=" + containsInDescription + '}';
+		return "SearchCriteria{" + "pro=" + this.pro + ", user='" + this.user + '\'' + ", host='" + this.host + '\'' + ", client='"
+				+ this.client + '\'' + ", extCfg='" + this.extCfg + '\'' + ", config='" + this.config + '\'' + ", arg=" + this.arg
+				+ ", archive=" + this.archive + ", lowerDateTime=" + this.lowerDateTime + ", upperDateTime=" + this.upperDateTime
+				+ ", mostRecentResults=" + this.mostRecentResults + ", modalitiesInStudy=" + this.modalitiesInStudy
+				+ ", containsInDescription=" + this.containsInDescription + '}';
 	}
 
 }

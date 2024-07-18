@@ -57,22 +57,22 @@ public class LaunchByTargetConfigPreferredSpecification implements Specification
 		Path<Long> pPreferredId = root.get(LAUNCH_ENTITY_PK).get("launchPreferredId");
 
 		// Target
-		if (targets != null && !targets.isEmpty()) {
+		if (this.targets != null && !this.targets.isEmpty()) {
 			predicates.add(pTargetId
-				.in(targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
+				.in(this.targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
 		}
 
 		// Config
-		if (configs != null && !configs.isEmpty()) {
-			predicates.add(pConfigId.in(configs.stream()
+		if (this.configs != null && !this.configs.isEmpty()) {
+			predicates.add(pConfigId.in(this.configs.stream()
 				.filter(Objects::nonNull)
 				.map(LaunchConfigEntity::getId)
 				.collect(Collectors.toList())));
 		}
 
 		// Preferred
-		if (preferred != null && !preferred.isEmpty()) {
-			predicates.add(pPreferredId.in(preferred.stream()
+		if (this.preferred != null && !this.preferred.isEmpty()) {
+			predicates.add(pPreferredId.in(this.preferred.stream()
 				.filter(Objects::nonNull)
 				.map(LaunchPreferredEntity::getId)
 				.collect(Collectors.toList())));

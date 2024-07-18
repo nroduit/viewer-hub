@@ -11,7 +11,7 @@ public class DicomConnectorKeyStoreProperty {
 	private String keyStorePassword;
 
 	public String getUrl() {
-		return url;
+		return this.url;
 	}
 
 	public void setUrl(String url) {
@@ -19,11 +19,11 @@ public class DicomConnectorKeyStoreProperty {
 	}
 
 	public String getType() {
-		if (type == null) {
+		if (this.type == null) {
 			// Default value
-			type = "JKS";
+			this.type = "JKS";
 		}
-		return type;
+		return this.type;
 	}
 
 	public void setType(String type) {
@@ -31,7 +31,7 @@ public class DicomConnectorKeyStoreProperty {
 	}
 
 	public String getPassword() {
-		return password;
+		return this.password;
 	}
 
 	public void setPassword(String password) {
@@ -39,11 +39,11 @@ public class DicomConnectorKeyStoreProperty {
 	}
 
 	public String getKeyStorePassword() {
-		if (keyStorePassword == null) {
+		if (this.keyStorePassword == null) {
 			// Default value
-			keyStorePassword = password;
+			this.keyStorePassword = this.password;
 		}
-		return keyStorePassword;
+		return this.keyStorePassword;
 	}
 
 	public void setKeyStorePassword(String keyStorePassword) {

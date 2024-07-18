@@ -25,7 +25,7 @@ public class WeasisPackageDefaultConfigurationProperties {
 	private String qualifier;
 
 	public String getNumber() {
-		return number;
+		return this.number;
 	}
 
 	public void setNumber(String number) {
@@ -33,7 +33,7 @@ public class WeasisPackageDefaultConfigurationProperties {
 	}
 
 	public String getQualifier() {
-		return qualifier;
+		return this.qualifier;
 	}
 
 	public void setQualifier(String qualifier) {

@@ -39,16 +39,16 @@ public class I18nEntity extends AuditEntity implements Serializable {
 	public boolean equals(Object o) {
 		if (this == o)
 			return true;
-		if (o == null || getClass() != o.getClass())
+		if (o == null || this.getClass() != o.getClass())
 			return false;
 		I18nEntity that = (I18nEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(versionNumber, that.versionNumber)
-				&& Objects.equals(qualifier, that.qualifier) && Objects.equals(description, that.description);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.versionNumber, that.versionNumber)
+				&& Objects.equals(this.qualifier, that.qualifier) && Objects.equals(this.description, that.description);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, versionNumber, qualifier, description);
+		return Objects.hash(this.id, this.versionNumber, this.qualifier, this.description);
 	}
 
 }

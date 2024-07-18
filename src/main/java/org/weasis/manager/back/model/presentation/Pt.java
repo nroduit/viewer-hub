@@ -14,7 +14,7 @@ public class Pt implements Serializable {
 	private double y;
 
 	public double getX() {
-		return x;
+		return this.x;
 	}
 
 	public void setX(double x) {
@@ -22,7 +22,7 @@ public class Pt implements Serializable {
 	}
 
 	public double getY() {
-		return y;
+		return this.y;
 	}
 
 	public void setY(double y) {
@@ -34,16 +34,16 @@ public class Pt implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Pt pt = (Pt) o;
-		return Double.compare(pt.x, x) == 0 && Double.compare(pt.y, y) == 0;
+		return Double.compare(pt.x, this.x) == 0 && Double.compare(pt.y, this.y) == 0;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(x, y);
+		return Objects.hash(this.x, this.y);
 	}
 
 }

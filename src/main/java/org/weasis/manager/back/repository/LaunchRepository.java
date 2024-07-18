@@ -1,11 +1,12 @@
 package org.weasis.manager.back.repository;
 
-import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
 import org.springframework.stereotype.Repository;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.LaunchEntityPK;
+
+import java.util.List;
 
 /**
  * Repository for the entity Launch.

@@ -27,7 +27,7 @@ public class I18nFilter {
 	}
 
 	public boolean hasFilter() {
-		return StringUtils.isNotBlank(i18nVersion);
+		return StringUtils.isNotBlank(this.i18nVersion);
 	}
 
 }

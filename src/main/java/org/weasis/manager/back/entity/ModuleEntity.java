@@ -24,7 +24,7 @@ public class ModuleEntity implements Serializable {
 	@Column(name = "id", nullable = false, precision = 0)
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long id) {
@@ -34,7 +34,7 @@ public class ModuleEntity implements Serializable {
 	@Basic
 	@Column(name = "name", nullable = false, length = 100)
 	public String getName() {
-		return name;
+		return this.name;
 	}
 
 	public void setName(String name) {
@@ -46,16 +46,16 @@ public class ModuleEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		ModuleEntity that = (ModuleEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(name, that.name);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, name);
+		return Objects.hash(this.id, this.name);
 	}
 
 }

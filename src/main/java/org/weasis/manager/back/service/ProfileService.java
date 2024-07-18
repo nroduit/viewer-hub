@@ -1,8 +1,9 @@
 package org.weasis.manager.back.service;
 
+import org.weasis.manager.back.model.WeasisProfile;
+
 import java.sql.SQLException;
 import java.util.List;
-import org.weasis.manager.back.model.WeasisProfile;
 
 public interface ProfileService {
 

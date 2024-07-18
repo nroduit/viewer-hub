@@ -1,9 +1,10 @@
 package org.weasis.manager.back.repository;
 
-import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.weasis.manager.back.entity.ModuleEntity;
+
+import java.util.List;
 
 /**
  * Repository for the entity Module.

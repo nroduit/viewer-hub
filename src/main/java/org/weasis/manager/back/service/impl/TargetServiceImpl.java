@@ -35,61 +35,61 @@ public class TargetServiceImpl implements TargetService {
 
 	@Override
 	public List<TargetEntity> retrieveTargets() {
-		return targetRepository.findAll();
+		return this.targetRepository.findAll();
 	}
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByType(TargetType targetType) {
 		LOG.debug("retrieveTargetsByType");
 		// Retrieve the different targets from DB
-		return targetRepository.findByType(targetType);
+		return this.targetRepository.findByType(targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByNameAndType(String targetName, TargetType targetType) {
 		LOG.debug("retrieveTargetByNameAndType");
 		// Retrieve the DB
-		return targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
+		return this.targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
 	}
 
 	@Override
 	public TargetEntity retrieveTargetByName(String targetName) {
 		LOG.debug("retrieveTargetByName");
 		// Retrieve the target
-		return targetRepository.findByNameIgnoreCase(targetName);
+		return this.targetRepository.findByNameIgnoreCase(targetName);
 	}
 
 	@Override
 	public List<TargetEntity> retrieveTargetsByIds(List<Long> targetIds) {
 		LOG.debug("retrieveTargetsByIds");
 		// Retrieve the target
-		return targetRepository.findAllById(targetIds);
+		return this.targetRepository.findAllById(targetIds);
 	}
 
 	@Override
 	public List<TargetEntity> createTargets(@Valid List<TargetEntity> targets) {
 		LOG.debug("createTargets");
 		// Save the targets provided
-		return targetRepository.saveAll(targets);
+		return this.targetRepository.saveAll(targets);
 	}
 
 	@Override
 	public boolean targetExistsByNameAndType(String targetName, TargetType targetType) {
-		return targetRepository.existsByNameIgnoreCaseAndType(targetName, targetType);
+		return this.targetRepository.existsByNameIgnoreCaseAndType(targetName, targetType);
 	}
 
 	@Override
 	public boolean targetExistsByName(String targetName) {
-		return targetRepository.existsByNameIgnoreCase(targetName);
+		return this.targetRepository.existsByNameIgnoreCase(targetName);
 	}
 
 	@Override
 	public boolean containsAGroup(@Valid List<TargetEntity> targets) {
 		return targets.stream()
 			.anyMatch(t -> Objects.equals(TargetType.HOST_GROUP,
-					targetRepository.findByNameIgnoreCase(t.getName()).getType())
+					this.targetRepository.findByNameIgnoreCase(t.getName()).getType())
 					|| Objects.equals(TargetType.USER_GROUP,
-							targetRepository.findByNameIgnoreCase(t.getName()).getType()));
+							this.targetRepository.findByNameIgnoreCase(t.getName()).getType()));
 	}
 
 	@Override
@@ -106,17 +106,17 @@ public class TargetServiceImpl implements TargetService {
 			// / empty target list / wrong parameter in the targets
 			throw new ParameterException("Associations not %s: wrong parameters".formatted(messageType));
 		}
-		else if (!targetExistsByNameAndType(groupName, groupType)) {
+		else if (!this.targetExistsByNameAndType(groupName, groupType)) {
 			// case group name does not exist in database
 			throw new ParameterException("Associations not %s: group does not exist".formatted(messageType));
 		}
-		else if (targets.stream().anyMatch(t -> !targetExistsByNameAndType(t.getName(), targetType))) {
+		else if (targets.stream().anyMatch(t -> !this.targetExistsByNameAndType(t.getName(), targetType))) {
 			// case there is one of the target which does not exist
 			throw new ParameterException(
 					"Associations not %s: one of the member does not exist or does not have the correct target type:%s"
 						.formatted(messageType, targetType.getCode()));
 		}
-		else if (containsAGroup(targets)) {
+		else if (this.containsAGroup(targets)) {
 			// case there is one of the target which is a group
 			throw new ParameterException("Associations not %s: one of the member is a group".formatted(messageType));
 		}
@@ -129,7 +129,7 @@ public class TargetServiceImpl implements TargetService {
 			// case there is an error in the name of the target: empty or not filled
 			throw new ParameterException("Delete not done: wrong parameters");
 		}
-		else if (!targetRepository.existsByNameIgnoreCase(targetName)) {
+		else if (!this.targetRepository.existsByNameIgnoreCase(targetName)) {
 			// case target not existing
 			throw new ParameterException("Delete not done: target not existing");
 		}
@@ -138,7 +138,7 @@ public class TargetServiceImpl implements TargetService {
 	@Override
 	public void deleteTarget(@Valid TargetEntity target) {
 		// Delete target
-		targetRepository.delete(target);
+		this.targetRepository.delete(target);
 	}
 
 	@Override
@@ -155,26 +155,26 @@ public class TargetServiceImpl implements TargetService {
 		// Case no input in the filter BelongToMemberOf
 		if (idsFilterBelongToMemberOf.isEmpty() && !hasFilterInputBelongToMemberOf) {
 			if (checkFiltersTargetNameTypeEmpty) {
-				targetsFound = targetRepository.findAll(pageable);
+				targetsFound = this.targetRepository.findAll(pageable);
 			}
 			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
-				targetsFound = targetRepository.findByNameContainingIgnoreCase(targetName, pageable);
+				targetsFound = this.targetRepository.findByNameContainingIgnoreCase(targetName, pageable);
 			}
 			else {
-				targetsFound = targetRepository.findByNameContainingIgnoreCaseAndType(targetName, targetType, pageable);
+				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndType(targetName, targetType, pageable);
 			}
 		}
 		else {
 			// Case inputs in the filter BelongToMemberOf
 			if (checkFiltersTargetNameTypeEmpty) {
-				targetsFound = targetRepository.findByIdIn(idsFilterBelongToMemberOf, pageable);
+				targetsFound = this.targetRepository.findByIdIn(idsFilterBelongToMemberOf, pageable);
 			}
 			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
-				targetsFound = targetRepository.findByNameContainingIgnoreCaseAndIdIn(targetName,
+				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndIdIn(targetName,
 						idsFilterBelongToMemberOf, pageable);
 			}
 			else {
-				targetsFound = targetRepository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
+				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
 						idsFilterBelongToMemberOf, pageable);
 			}
 		}
@@ -196,25 +196,25 @@ public class TargetServiceImpl implements TargetService {
 		// Case no input in the filter BelongToMemberOf
 		if (idsFilterBelongToMemberOf.isEmpty() && !hasFilterInputBelongToMemberOf) {
 			if (checkFiltersTargetNameTypeEmpty) {
-				count = (int) targetRepository.count();
+				count = (int) this.targetRepository.count();
 			}
 			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
-				count = targetRepository.countByNameContainingIgnoreCase(targetName);
+				count = this.targetRepository.countByNameContainingIgnoreCase(targetName);
 			}
 			else {
-				count = targetRepository.countByNameContainingIgnoreCaseAndType(targetName, targetType);
+				count = this.targetRepository.countByNameContainingIgnoreCaseAndType(targetName, targetType);
 			}
 		}
 		else {
 			// Case inputs in the filter BelongToMemberOf
 			if (checkFiltersTargetNameTypeEmpty) {
-				count = targetRepository.countByIdIn(idsFilterBelongToMemberOf);
+				count = this.targetRepository.countByIdIn(idsFilterBelongToMemberOf);
 			}
 			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
-				count = targetRepository.countByNameContainingIgnoreCaseAndIdIn(targetName, idsFilterBelongToMemberOf);
+				count = this.targetRepository.countByNameContainingIgnoreCaseAndIdIn(targetName, idsFilterBelongToMemberOf);
 			}
 			else {
-				count = targetRepository.countByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
+				count = this.targetRepository.countByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
 						idsFilterBelongToMemberOf);
 			}
 		}
@@ -223,12 +223,12 @@ public class TargetServiceImpl implements TargetService {
 
 	@Override
 	public List<TargetEntity> retrieveTargetsContainingName(String name) {
-		return targetRepository.findByNameContainingIgnoreCase(name);
+		return this.targetRepository.findByNameContainingIgnoreCase(name);
 	}
 
 	@Override
 	public int countTargetsContainingName(String name) {
-		return targetRepository.countByNameContainingIgnoreCase(name);
+		return this.targetRepository.countByNameContainingIgnoreCase(name);
 	}
 
 }

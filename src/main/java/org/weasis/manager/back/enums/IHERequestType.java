@@ -14,7 +14,7 @@ public enum IHERequestType {
 	}
 
 	public String getCode() {
-		return code;
+		return this.code;
 	}
 
 	public static IHERequestType fromCode(String code) {

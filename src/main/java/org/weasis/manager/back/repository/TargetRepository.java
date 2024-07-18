@@ -1,14 +1,15 @@
 package org.weasis.manager.back.repository;
 
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
+
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 /**
  * Repository for the entity Target.

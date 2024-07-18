@@ -40,7 +40,7 @@ public class ExistingConnectorValidator implements ConstraintValidator<ExistingC
 	@Override
 	public boolean isValid(SearchCriteria searchCriteria, ConstraintValidatorContext constraintValidatorContext) {
 		return searchCriteria.getArchive() == null || searchCriteria.getArchive().isEmpty()
-				|| searchCriteria.getArchive().stream().allMatch(connectorConfigurationProperties::containsConnectorId);
+				|| searchCriteria.getArchive().stream().allMatch(this.connectorConfigurationProperties::containsConnectorId);
 	}
 
 }

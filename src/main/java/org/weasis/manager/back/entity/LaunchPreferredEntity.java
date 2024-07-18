@@ -33,7 +33,7 @@ public class LaunchPreferredEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Id")
 	@Schema(description = "Launch Preferred Id")
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long id) {
@@ -45,7 +45,7 @@ public class LaunchPreferredEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Name")
 	@Schema(description = "Launch Preferred Name")
 	public String getName() {
-		return name;
+		return this.name;
 	}
 
 	public void setName(String name) {
@@ -57,7 +57,7 @@ public class LaunchPreferredEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Type")
 	@Schema(description = "Launch Preferred Type")
 	public String getType() {
-		return type;
+		return this.type;
 	}
 
 	public void setType(String category) {
@@ -69,16 +69,16 @@ public class LaunchPreferredEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		LaunchPreferredEntity that = (LaunchPreferredEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(type, that.type) && Objects.equals(name, that.name);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.type, that.type) && Objects.equals(this.name, that.name);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, name, type);
+		return Objects.hash(this.id, this.name, this.type);
 	}
 
 }

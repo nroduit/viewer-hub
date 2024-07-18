@@ -34,21 +34,21 @@ public class MainLayout extends FlexLayout implements RouterLayout {
 	private final Menu menu;
 
 	public MainLayout() {
-		setSizeFull();
-		setClassName("main-layout");
+		this.setSizeFull();
+		this.setClassName("main-layout");
 
-		menu = new Menu();
+		this.menu = new Menu();
 
 		// Add secured Menu
-		addSecuredMenu(ApplicationPreferencesView.class, ApplicationPreferencesView.VIEW_NAME,
+		this.addSecuredMenu(ApplicationPreferencesView.class, ApplicationPreferencesView.VIEW_NAME,
 				new Icon(VaadinIcon.CHART_GRID));
-		addSecuredMenu(AssociationView.class, AssociationView.VIEW_NAME, new Icon(VaadinIcon.LINK));
-		addSecuredMenu(OverrideView.class, OverrideView.VIEW_NAME, new Icon(VaadinIcon.PACKAGE));
-		addSecuredMenu(I18nView.class, I18nView.VIEW_NAME, new Icon(VaadinIcon.GLOBE));
-		addSecuredMenu(HelpView.class, HelpView.VIEW_NAME, new Icon(VaadinIcon.INFO_CIRCLE));
+		this.addSecuredMenu(AssociationView.class, AssociationView.VIEW_NAME, new Icon(VaadinIcon.LINK));
+		this.addSecuredMenu(OverrideView.class, OverrideView.VIEW_NAME, new Icon(VaadinIcon.PACKAGE));
+		this.addSecuredMenu(I18nView.class, I18nView.VIEW_NAME, new Icon(VaadinIcon.GLOBE));
+		this.addSecuredMenu(HelpView.class, HelpView.VIEW_NAME, new Icon(VaadinIcon.INFO_CIRCLE));
 
 		// Add menu to the layout
-		add(menu);
+		this.add(this.menu);
 	}
 
 	/**
@@ -59,7 +59,7 @@ public class MainLayout extends FlexLayout implements RouterLayout {
 	 */
 	private void addSecuredMenu(Class<? extends Component> securedClass, String viewName, Icon icon) {
 		if (SecurityUtil.isAccessGranted(securedClass)) {
-			menu.addView(securedClass, viewName, icon);
+			this.menu.addView(securedClass, viewName, icon);
 		}
 	}
 

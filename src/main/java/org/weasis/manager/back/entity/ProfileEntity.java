@@ -24,7 +24,7 @@ public class ProfileEntity implements Serializable {
 	@Column(name = "id", nullable = false)
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long weaProfileNId) {
@@ -34,7 +34,7 @@ public class ProfileEntity implements Serializable {
 	@Basic
 	@Column(name = "name", nullable = false, length = 100)
 	public String getName() {
-		return name;
+		return this.name;
 	}
 
 	public void setName(String weaProfileCName) {
@@ -46,16 +46,16 @@ public class ProfileEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		ProfileEntity that = (ProfileEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(name, that.name);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, name);
+		return Objects.hash(this.id, this.name);
 	}
 
 }

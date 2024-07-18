@@ -1,8 +1,9 @@
 package org.weasis.manager.back.service;
 
-import java.util.List;
 import org.weasis.manager.back.entity.GroupEntity;
 import org.weasis.manager.back.entity.TargetEntity;
+
+import java.util.List;
 
 public interface GroupService {
 

@@ -8,8 +8,6 @@ import org.springframework.http.MediaType;
 import org.springframework.web.servlet.view.freemarker.FreeMarkerConfigurer;
 import org.springframework.web.servlet.view.freemarker.FreeMarkerViewResolver;
 
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -23,7 +21,7 @@ public class FreemarkerConfiguration implements BeanPostProcessor {
 	public Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
 		if (bean instanceof FreeMarkerConfigurer configurer) {
 			Map<String, Object> sharedVariables = new HashMap<>();
-			sharedVariables.put("weasisManagerServerUrl", weasisManagerServerUrl);
+			sharedVariables.put("weasisManagerServerUrl", this.weasisManagerServerUrl);
 			configurer.setFreemarkerVariables(sharedVariables);
 		}
 		else if (bean instanceof FreeMarkerViewResolver resolver) {

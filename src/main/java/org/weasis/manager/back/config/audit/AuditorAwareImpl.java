@@ -1,13 +1,14 @@
 package org.weasis.manager.back.config.audit;
 
 import ch.hcuge.springcloud.security.oauth2.service.JWTSecurityService;
-import java.util.Optional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.AuditorAware;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Component;
+
+import java.util.Optional;
 
 @Component
 public class AuditorAwareImpl implements AuditorAware<String> {

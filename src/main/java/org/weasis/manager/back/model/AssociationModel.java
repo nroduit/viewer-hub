@@ -27,7 +27,7 @@ public class AssociationModel {
 	}
 
 	public TargetEntity getTarget() {
-		return target;
+		return this.target;
 	}
 
 	public void setTarget(@Valid TargetEntity target) {
@@ -35,7 +35,7 @@ public class AssociationModel {
 	}
 
 	public List<TargetEntity> getBelongToMemberOf() {
-		return belongToMemberOf;
+		return this.belongToMemberOf;
 	}
 
 	public void setBelongToMemberOf(@Valid List<TargetEntity> belongToMemberOf) {
@@ -47,16 +47,16 @@ public class AssociationModel {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		AssociationModel that = (AssociationModel) o;
-		return Objects.equals(target, that.target) && Objects.equals(belongToMemberOf, that.belongToMemberOf);
+		return Objects.equals(this.target, that.target) && Objects.equals(this.belongToMemberOf, that.belongToMemberOf);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(target, belongToMemberOf);
+		return Objects.hash(this.target, this.belongToMemberOf);
 	}
 
 }

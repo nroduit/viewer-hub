@@ -1,9 +1,10 @@
 package org.weasis.manager.back.entity.comparator;
 
+import org.weasis.manager.back.entity.TargetEntity;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.Comparator;
-import org.weasis.manager.back.entity.TargetEntity;
 
 /**
  * Comparator used to order target by targets types Order define in the enum TargetType

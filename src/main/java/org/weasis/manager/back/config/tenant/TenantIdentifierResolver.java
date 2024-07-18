@@ -18,16 +18,16 @@ public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver
 	}
 
 	public void setCurrentTenant(String tenantId) {
-		currentTenant.set(tenantId);
+		this.currentTenant.set(tenantId);
 	}
 
 	@Override
 	public String resolveCurrentTenantIdentifier() {
-		return currentTenant.get();
+		return this.currentTenant.get();
 	}
 
 	public void clear() {
-		currentTenant.remove();
+		this.currentTenant.remove();
 	}
 
 	@Override

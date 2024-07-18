@@ -1,8 +1,9 @@
 package org.weasis.manager.back.service;
 
+import org.weasis.manager.back.model.WeasisModule;
+
 import java.sql.SQLException;
 import java.util.List;
-import org.weasis.manager.back.model.WeasisModule;
 
 public interface ModuleService {
 

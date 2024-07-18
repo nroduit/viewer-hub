@@ -54,14 +54,14 @@ public class OverrideConfigSpecification implements Specification<OverrideConfig
 		Path<String> pTargetName = root.get("target").get("name");
 
 		// Build criteria
-		if (overrideConfigFilter != null) {
+		if (this.overrideConfigFilter != null) {
 			// Package version
-			buildCriteriaPackageVersion(criteriaBuilder, predicates, pPackageVersionVersionNumber,
+			this.buildCriteriaPackageVersion(criteriaBuilder, predicates, pPackageVersionVersionNumber,
 					pPackageVersionQualifier);
 			// Launch config
-			buildCriteriaLaunchConfig(criteriaBuilder, predicates, pLaunchConfigName);
+			this.buildCriteriaLaunchConfig(criteriaBuilder, predicates, pLaunchConfigName);
 			// Target
-			buildCriteriaTarget(criteriaBuilder, predicates, pTargetName);
+			this.buildCriteriaTarget(criteriaBuilder, predicates, pTargetName);
 		}
 
 		return criteriaBuilder.and(predicates.toArray(new Predicate[] {}));
@@ -76,13 +76,13 @@ public class OverrideConfigSpecification implements Specification<OverrideConfig
 	 */
 	private void buildCriteriaPackageVersion(CriteriaBuilder criteriaBuilder, List<Predicate> predicates,
 			Path<String> pPackageVersionVersionNumber, Path<String> pPackageVersionQualifier) {
-		if (overrideConfigFilter.getPackageVersion() != null
-				&& StringUtils.isNotBlank(overrideConfigFilter.getPackageVersion())) {
+		if (this.overrideConfigFilter.getPackageVersion() != null
+				&& StringUtils.isNotBlank(this.overrideConfigFilter.getPackageVersion())) {
 			predicates.add(criteriaBuilder.or(
 					criteriaBuilder.like(criteriaBuilder.upper(pPackageVersionVersionNumber),
-							LIKE + overrideConfigFilter.getPackageVersion().trim().toUpperCase() + LIKE),
+							LIKE + this.overrideConfigFilter.getPackageVersion().trim().toUpperCase() + LIKE),
 					criteriaBuilder.like(criteriaBuilder.upper(pPackageVersionQualifier),
-							LIKE + overrideConfigFilter.getPackageVersion().trim().toUpperCase() + LIKE)));
+							LIKE + this.overrideConfigFilter.getPackageVersion().trim().toUpperCase() + LIKE)));
 		}
 	}
 
@@ -94,10 +94,10 @@ public class OverrideConfigSpecification implements Specification<OverrideConfig
 	 */
 	private void buildCriteriaLaunchConfig(CriteriaBuilder criteriaBuilder, List<Predicate> predicates,
 			Path<String> pLaunchConfigName) {
-		if (overrideConfigFilter.getLaunchConfig() != null
-				&& StringUtils.isNotBlank(overrideConfigFilter.getLaunchConfig())) {
+		if (this.overrideConfigFilter.getLaunchConfig() != null
+				&& StringUtils.isNotBlank(this.overrideConfigFilter.getLaunchConfig())) {
 			predicates.add(criteriaBuilder.or(criteriaBuilder.like(criteriaBuilder.upper(pLaunchConfigName),
-					LIKE + overrideConfigFilter.getLaunchConfig().trim().toUpperCase() + LIKE)));
+					LIKE + this.overrideConfigFilter.getLaunchConfig().trim().toUpperCase() + LIKE)));
 		}
 	}
 
@@ -109,9 +109,9 @@ public class OverrideConfigSpecification implements Specification<OverrideConfig
 	 */
 	private void buildCriteriaTarget(CriteriaBuilder criteriaBuilder, List<Predicate> predicates,
 			Path<String> pTargetName) {
-		if (overrideConfigFilter.getGroup() != null && StringUtils.isNotBlank(overrideConfigFilter.getGroup())) {
+		if (this.overrideConfigFilter.getGroup() != null && StringUtils.isNotBlank(this.overrideConfigFilter.getGroup())) {
 			predicates.add(criteriaBuilder.or(criteriaBuilder.like(criteriaBuilder.upper(pTargetName),
-					LIKE + overrideConfigFilter.getGroup().trim().toUpperCase() + LIKE)));
+					LIKE + this.overrideConfigFilter.getGroup().trim().toUpperCase() + LIKE)));
 		}
 	}
 

@@ -68,10 +68,10 @@ public class AssociationView extends AbstractView {
 		this.associationLogic.setAssociationView(this);
 
 		// Build components
-		buildComponents();
+		this.buildComponents();
 
 		// Add components in the view
-		addComponentsView();
+		this.addComponentsView();
 	}
 
 	/**
@@ -79,17 +79,17 @@ public class AssociationView extends AbstractView {
 	 */
 	private void buildComponents() {
 		// Grid + data provider
-		associationGrid = new AssociationGrid(associationDataProvider,
-				createMultiSelectComboBoxBelongToMemberOfValueProvider());
-		associationDataProvider.setFilter(associationGrid.getAssociationModelFilter());
-		associationGrid.setDataProvider(associationDataProvider);
+		this.associationGrid = new AssociationGrid(this.associationDataProvider,
+				this.createMultiSelectComboBoxBelongToMemberOfValueProvider());
+		this.associationDataProvider.setFilter(this.associationGrid.getAssociationModelFilter());
+		this.associationGrid.setDataProvider(this.associationDataProvider);
 
 		// Preferences
 		// Selected
-		selectedLaunchGrid = new LaunchGrid();
+		this.selectedLaunchGrid = new LaunchGrid();
 		// BelongTo/MemberOf Launches
-		belongToMemberOfAccordion = new Accordion();
-		belongToMemberOfAccordion.setVisible(true);
+		this.belongToMemberOfAccordion = new Accordion();
+		this.belongToMemberOfAccordion.setVisible(true);
 	}
 
 	/**
@@ -104,31 +104,31 @@ public class AssociationView extends AbstractView {
 		// Grid layout association
 		VerticalLayout gridLayout = new VerticalLayout();
 		Button buttonAddTarget = new Button("Add Target", new Icon(VaadinIcon.PLUS));
-		buttonAddTarget.addClickListener(event -> addTargetButtonListener());
+		buttonAddTarget.addClickListener(event -> this.addTargetButtonListener());
 		buttonAddTarget.setWidthFull();
-		associationGrid.asSingleSelect().addValueChangeListener(this::selectedRowAssociationGridListener);
-		gridLayout.add(buttonAddTarget, associationGrid);
+		this.associationGrid.asSingleSelect().addValueChangeListener(this::selectedRowAssociationGridListener);
+		gridLayout.add(buttonAddTarget, this.associationGrid);
 		gridLayout.setSizeFull();
 
 		// Launch Layout
-		launchLayout = new SplitLayout();
-		launchLayout.setSplitterPosition(50);
+		this.launchLayout = new SplitLayout();
+		this.launchLayout.setSplitterPosition(50);
 
 		// Selected target preferences
-		launchLayout.addToPrimary(new Label("Select row to see preferences..."));
+		this.launchLayout.addToPrimary(new Label("Select row to see preferences..."));
 		// Inherited preferences
-		launchLayout.addToSecondary(belongToMemberOfAccordion);
-		launchLayout.setPrimaryStyle("min-width", "50%");
-		launchLayout.setSecondaryStyle("min-width", "50%");
-		launchLayout.setSizeFull();
+		this.launchLayout.addToSecondary(this.belongToMemberOfAccordion);
+		this.launchLayout.setPrimaryStyle("min-width", "50%");
+		this.launchLayout.setSecondaryStyle("min-width", "50%");
+		this.launchLayout.setSizeFull();
 
 		// Add in split layout
 		layout.addToPrimary(gridLayout);
 		layout.setPrimaryStyle("min-height", "750px");
-		layout.addToSecondary(launchLayout);
+		layout.addToSecondary(this.launchLayout);
 		layout.setSecondaryStyle("min-height", "350px");
-		setWidth("100%");
-		add(layout);
+		this.setWidth("100%");
+		this.add(layout);
 	}
 
 	/**
@@ -138,7 +138,7 @@ public class AssociationView extends AbstractView {
 	private ValueProvider<AssociationModel, MultiSelectComboBox<TargetEntity>> createMultiSelectComboBoxBelongToMemberOfValueProvider() {
 
 		// Retrieve all targets
-		List<TargetEntity> belongToMemberOfTargets = associationLogic.retrieveAllTargets();
+		List<TargetEntity> belongToMemberOfTargets = this.associationLogic.retrieveAllTargets();
 
 		return associationModel -> {
 			MultiSelectComboBox<TargetEntity> multiselectComboBox = new MultiSelectComboBox<>();
@@ -147,7 +147,7 @@ public class AssociationView extends AbstractView {
 
 			// Set filter on each column in order to display the corresponding list of
 			// targets depending on the target type
-			ItemFilter<TargetEntity> itemFilter = belongToMemberOfItemFilter(associationModel);
+			ItemFilter<TargetEntity> itemFilter = this.belongToMemberOfItemFilter(associationModel);
 
 			// Set filter and values
 			multiselectComboBox.setItems(itemFilter, belongToMemberOfTargets);
@@ -158,7 +158,7 @@ public class AssociationView extends AbstractView {
 			// Change listener => refresh model + update in backend
 			multiselectComboBox.addValueChangeListener(event -> {
 				associationModel.setBelongToMemberOf(new ArrayList<>(event.getValue()));
-				associationLogic.updateAssociationModel(associationModel);
+				this.associationLogic.updateAssociationModel(associationModel);
 			});
 
 			return multiselectComboBox;
@@ -203,20 +203,20 @@ public class AssociationView extends AbstractView {
 				TargetEntity targetToCreate = associationAddUserDialog.getBinder().getBean();
 
 				// Create target
-				boolean hasBeenCreated = associationLogic.addTarget(targetToCreate);
+				boolean hasBeenCreated = this.associationLogic.addTarget(targetToCreate);
 
 				if (hasBeenCreated) {
 					// Target has been created
-					displayMessage(
+					this.displayMessage(
 							new Message(MessageLevel.INFO, MessageFormat.TEXT,
 									String.format("Target %s has been created", targetToCreate)),
 							MessageType.NOTIFICATION_MESSAGE);
-					associationGrid.getOriginalDataProvider().refreshAll();
+					this.associationGrid.getOriginalDataProvider().refreshAll();
 					associationAddUserDialog.close();
 				}
 				else {
 					// Target has not been created because name already existing
-					displayMessage(
+					this.displayMessage(
 							new Message(MessageLevel.WARN, MessageFormat.TEXT,
 									String.format("Target name %s already existing!", targetToCreate.getName())),
 							MessageType.NOTIFICATION_MESSAGE);
@@ -235,29 +235,29 @@ public class AssociationView extends AbstractView {
 		AssociationModel associationModelSelected = event.getValue();
 
 		// Remove previous components
-		belongToMemberOfAccordion.getChildren().forEach(c -> belongToMemberOfAccordion.remove(c));
+		this.belongToMemberOfAccordion.getChildren().forEach(c -> this.belongToMemberOfAccordion.remove(c));
 
 		// Retrieve the preferences of the target selected
 		List<LaunchEntity> launchesSelected = new ArrayList<>();
 		if (associationModelSelected != null && associationModelSelected.getTarget() != null) {
-			launchLayout.addToPrimary(selectedLaunchGrid);
-			launchesSelected = associationLogic.retrieveLaunches(associationModelSelected.getTarget());
-			selectedLaunchGrid.setItems(launchesSelected);
+			this.launchLayout.addToPrimary(this.selectedLaunchGrid);
+			launchesSelected = this.associationLogic.retrieveLaunches(associationModelSelected.getTarget());
+			this.selectedLaunchGrid.setItems(launchesSelected);
 		}
 		else {
-			launchLayout.addToPrimary(new Label("Select row to see preferences..."));
-			launchLayout.setPrimaryStyle("min-width", "50%");
+			this.launchLayout.addToPrimary(new Label("Select row to see preferences..."));
+			this.launchLayout.setPrimaryStyle("min-width", "50%");
 		}
 
 		// Retrieve the BelongToMemberOf preferences
-		Set<LaunchEntity> launchDuplicates = buildLaunchesBelongToMemberOfAccordion(associationModelSelected,
+		Set<LaunchEntity> launchDuplicates = this.buildLaunchesBelongToMemberOfAccordion(associationModelSelected,
 				launchesSelected);
 
 		// Apply row style to the selected preferences depending on duplicates found
-		selectedLaunchGrid.applyDuplicateRowStyle(launchDuplicates);
+		this.selectedLaunchGrid.applyDuplicateRowStyle(launchDuplicates);
 
 		// close by default the accordion
-		belongToMemberOfAccordion.close();
+		this.belongToMemberOfAccordion.close();
 	}
 
 	/**
@@ -277,10 +277,10 @@ public class AssociationView extends AbstractView {
 			// accordion
 			for (TargetEntity belongToMemberOfTarget : associationModelSelected.getBelongToMemberOf()) {
 				// Retrieve launches corresponding to the target BelongToMemberOf
-				List<LaunchEntity> launchesBelongToMemberOf = associationLogic.retrieveLaunches(belongToMemberOfTarget);
+				List<LaunchEntity> launchesBelongToMemberOf = this.associationLogic.retrieveLaunches(belongToMemberOfTarget);
 
 				// Find duplicates between launches selected and belongTo/memberOf target
-				List<LaunchEntity> launchesDuplicates = associationLogic.retrieveLaunchesDuplicates(launchesSelected,
+				List<LaunchEntity> launchesDuplicates = this.associationLogic.retrieveLaunchesDuplicates(launchesSelected,
 						launchesBelongToMemberOf);
 				globalLaunchDuplicates.addAll(launchesDuplicates);
 
@@ -299,11 +299,11 @@ public class AssociationView extends AbstractView {
 						label.getElement().getStyle().set("color", "coral");
 					}
 					// Add accordion panel built to the accordion
-					belongToMemberOfAccordion.add(new AccordionPanel(label, launchGrid))
+					this.belongToMemberOfAccordion.add(new AccordionPanel(label, launchGrid))
 						.addThemeVariants(DetailsVariant.FILLED);
 				}
 				else {
-					belongToMemberOfAccordion
+					this.belongToMemberOfAccordion
 						.add(String.format("%s [%d]", belongToMemberOfTarget.getName(), 0), new Label("No preferences"))
 						.addThemeVariants(DetailsVariant.FILLED);
 				}

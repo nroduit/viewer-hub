@@ -40,7 +40,7 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	@Override
 	protected Page<T> fetchFromBackEnd(Query<T, OverrideConfigFilter> query, Pageable pageable) {
 		OverrideConfigFilter filter = query.getFilter().orElse(new OverrideConfigFilter());
-		return (Page<T>) overrideLogic.retrieveOverrideConfigs(filter, pageable);
+		return (Page<T>) this.overrideLogic.retrieveOverrideConfigs(filter, pageable);
 	}
 
 	@Override
@@ -56,11 +56,11 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	@Override
 	protected int sizeInBackEnd(Query<T, OverrideConfigFilter> query) {
 		OverrideConfigFilter filter = query.getFilter().orElse(new OverrideConfigFilter());
-		return overrideLogic.countOverrideConfigs(filter);
+		return this.overrideLogic.countOverrideConfigs(filter);
 	}
 
 	public OverrideLogic getOverrideLogic() {
-		return overrideLogic;
+		return this.overrideLogic;
 	}
 
 }

@@ -23,7 +23,7 @@ public class HelpView extends VerticalLayout {
 	public static final String ROUTE = "help";
 
 	public HelpView() {
-		setSizeFull();
+		this.setSizeFull();
 		H1 heading = new H1("Help");
 
 		H2 genDocHead = new H2("General Documentation");

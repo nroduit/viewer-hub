@@ -52,21 +52,21 @@ public class ManifestServiceImpl implements ManifestService {
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
-				? buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication, key)
-				: buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication, key);
+				? this.buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication, key)
+				: this.buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication, key);
 
 		// Update the build duration
 		manifest.setBuildDuration(DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest()));
 
 		// Construction of the manifest is over: set the manifest in the cache
 		manifest.setBuildInProgress(false);
-		cacheService.putManifest(key, manifest);
+		this.cacheService.putManifest(key, manifest);
 		LOG.info("Manifest built for key:" + key + " and search criteria:" + searchCriteria);
 	}
 
 	@Override
 	public Manifest retrieveManifest(String key) {
-		return cacheService.getManifest(key);
+		return this.cacheService.getManifest(key);
 	}
 
 	/**
@@ -83,10 +83,10 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Set flag manifest under construction and set it in the cache
 		manifest.setBuildInProgress(true);
-		cacheService.putManifestIfAbsent(key, manifest);
+		this.cacheService.putManifestIfAbsent(key, manifest);
 
 		// If authenticated: set access token to use it when building manifest
-		manifest.setAccessToken(retrieveAccessToken(authentication));
+		manifest.setAccessToken(this.retrieveAccessToken(authentication));
 
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
@@ -94,27 +94,27 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Sop Instance Uid
 		if (!searchCriteria.getObjectUID().isEmpty()) {
-			connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
+			this.connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
 					searchCriteria.getArchive());
 		}
 		// Series Instance Uid
 		if (!searchCriteria.getSeriesUID().isEmpty()) {
-			connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
+			this.connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
 					searchCriteria.getArchive());
 		}
 		// Accession Number
 		if (!searchCriteria.getAccessionNumber().isEmpty()) {
-			connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
+			this.connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 					searchCriteria.getArchive());
 		}
 		// Study Uid
 		if (!searchCriteria.getStudyUID().isEmpty()) {
-			connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
+			this.connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 					searchCriteria.getArchive());
 		}
 		// Patient Id
 		if (!searchCriteria.getPatientID().isEmpty()) {
-			connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
+			this.connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
 		}
 
 		// manifest built
@@ -156,25 +156,25 @@ public class ManifestServiceImpl implements ManifestService {
 
 		// Set flag manifest under construction and set it in the cache
 		manifest.setBuildInProgress(true);
-		cacheService.putManifestIfAbsent(key, manifest);
+		this.cacheService.putManifestIfAbsent(key, manifest);
 
 		// If authenticated: set access token to use it when building manifest
-		manifest.setAccessToken(retrieveAccessToken(authentication));
+		manifest.setAccessToken(this.retrieveAccessToken(authentication));
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
 			if (!searchCriteria.getAccessionNumber().isEmpty()) {
-				connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
+				this.connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
 						searchCriteria.getArchive());
 			}
 			else if (!searchCriteria.getStudyUID().isEmpty()) {
-				connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
+				this.connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
 						searchCriteria.getArchive());
 			}
 		}
 		// Patient level
 		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
-			connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
+			this.connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()), searchCriteria);
 		}
 
 		// Manifest built

@@ -18,7 +18,7 @@ public class GraphicParam implements Serializable {
 	private Pts pts;
 
 	public Paint getPaint() {
-		return paint;
+		return this.paint;
 	}
 
 	public void setPaint(Paint paint) {
@@ -26,7 +26,7 @@ public class GraphicParam implements Serializable {
 	}
 
 	public GraphicLabel getGraphicLabel() {
-		return graphicLabel;
+		return this.graphicLabel;
 	}
 
 	public void setGraphicLabel(GraphicLabel graphicLabel) {
@@ -34,7 +34,7 @@ public class GraphicParam implements Serializable {
 	}
 
 	public Layer getLayer() {
-		return layer;
+		return this.layer;
 	}
 
 	public void setLayer(Layer layer) {
@@ -42,7 +42,7 @@ public class GraphicParam implements Serializable {
 	}
 
 	public Pts getPts() {
-		return pts;
+		return this.pts;
 	}
 
 	public void setPts(Pts pts) {
@@ -54,17 +54,17 @@ public class GraphicParam implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		GraphicParam that = (GraphicParam) o;
-		return Objects.equals(paint, that.paint) && Objects.equals(graphicLabel, that.graphicLabel)
-				&& Objects.equals(layer, that.layer) && Objects.equals(pts, that.pts);
+		return Objects.equals(this.paint, that.paint) && Objects.equals(this.graphicLabel, that.graphicLabel)
+				&& Objects.equals(this.layer, that.layer) && Objects.equals(this.pts, that.pts);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(paint, graphicLabel, layer, pts);
+		return Objects.hash(this.paint, this.graphicLabel, this.layer, this.pts);
 	}
 
 }

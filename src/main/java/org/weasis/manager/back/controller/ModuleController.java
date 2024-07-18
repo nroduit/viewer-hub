@@ -2,7 +2,6 @@ package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.sql.SQLException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -16,6 +15,8 @@ import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.model.WeasisModules;
 import org.weasis.manager.back.service.ModuleService;
+
+import java.sql.SQLException;
 
 /**
  * Resource class for Weasis Modules
@@ -63,7 +64,7 @@ public class ModuleController {
 			throw new ParameterException("User and profile empty");
 		}
 
-		WeasisModules weasisModules = new WeasisModules(moduleService.readWeasisModules(user, profile));
+		WeasisModules weasisModules = new WeasisModules(this.moduleService.readWeasisModules(user, profile));
 		ResponseEntity<WeasisModules> response = weasisModules.getWeasisModules().isEmpty()
 				? ResponseEntity.noContent().build() : ResponseEntity.ok(weasisModules);
 

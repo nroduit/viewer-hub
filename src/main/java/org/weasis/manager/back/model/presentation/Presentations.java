@@ -13,7 +13,7 @@ public class Presentations implements Serializable {
 	private List<Presentation> presentations;
 
 	public List<Presentation> getPresentations() {
-		return presentations;
+		return this.presentations;
 	}
 
 	public void setPresentations(List<Presentation> presentations) {
@@ -25,16 +25,16 @@ public class Presentations implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Presentations that = (Presentations) o;
-		return Objects.equals(presentations, that.presentations);
+		return Objects.equals(this.presentations, that.presentations);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(presentations);
+		return Objects.hash(this.presentations);
 	}
 
 }

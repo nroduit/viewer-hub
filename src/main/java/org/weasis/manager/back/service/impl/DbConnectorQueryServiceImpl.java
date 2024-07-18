@@ -38,7 +38,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromStudyAccessionNumbersDbConnector(Manifest manifest, Set<String> studyAccessionNumbers,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_ACCESSION_NUMBERS,
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_ACCESSION_NUMBERS,
 				studyAccessionNumbers, connector.getDbConnector().getQuery().getAccessionNumberColumn(),
 				DbQueryConstant.IN_ACCESSION_NUMBER);
 
@@ -49,7 +49,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromPatientIdsDbConnector(Manifest manifest, Set<String> patientIds,
 			@Valid ConnectorProperty connector, @Valid SearchCriteria searchCriteria) {
-		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
 				patientIds, connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
 
 		// Apply patient request filters
@@ -62,7 +62,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromStudyInstanceUidsDbConnector(Manifest manifest, Set<String> studyInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_STUDY_INSTANCE_UIDS,
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_STUDY_INSTANCE_UIDS,
 				studyInstanceUids, connector.getDbConnector().getQuery().getStudyInstanceUidColumn(),
 				DbQueryConstant.IN_STUDY_INSTANCE_UID);
 
@@ -73,7 +73,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromSeriesInstanceUidsDbConnector(Manifest manifest, Set<String> seriesInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SERIE_INSTANCE_UIDS,
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SERIE_INSTANCE_UIDS,
 				seriesInstanceUids, connector.getDbConnector().getQuery().getSerieInstanceUidColumn(),
 				DbQueryConstant.IN_SERIE_INSTANCE_UID);
 
@@ -84,7 +84,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromSopInstanceUidsDbConnector(Manifest manifest, Set<String> sopInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SOP_INSTANCE_UIDS,
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SOP_INSTANCE_UIDS,
 				sopInstanceUids, connector.getDbConnector().getQuery().getSopInstanceUidColumn(),
 				DbQueryConstant.IN_SOP_INSTANCE_UID);
 
@@ -104,24 +104,23 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	private Set<Patient> retrieveDbConnectorResults(ConnectorProperty connector, String paramName,
 			Set<String> searchValues, String searchColumnName, String inParamName) {
 		// Route to the connector db
-		currentTenant.setCurrentTenant(connector.getId());
+		this.currentTenant.setCurrentTenant(connector.getId());
 
 		// Request connector db with requested parameters
 		SqlParameterSource parameters = new MapSqlParameterSource(paramName, searchValues);
 
 		// Execute query
-		List<DbConnectorResult> dbConnectorResults = namedParameterJdbcTemplate
-			.query(new StringBuilder().append(connector.getDbConnector().getQuery().getSelect())
-				.append(DbQueryConstant.AND)
-				.append(searchColumnName)
-				.append(inParamName)
-				.toString(), parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
+		List<DbConnectorResult> dbConnectorResults = this.namedParameterJdbcTemplate
+			.query(connector.getDbConnector().getQuery().getSelect() +
+                    DbQueryConstant.AND +
+                    searchColumnName +
+                    inParamName, parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
 
 		// Route to weasis-manager default db
-		currentTenant.clear();
+		this.currentTenant.clear();
 
 		// Transform results found to patients
-		return transformDBConnectorResultsToPatients(dbConnectorResults, connector);
+		return this.transformDBConnectorResultsToPatients(dbConnectorResults, connector);
 	}
 
 	/**

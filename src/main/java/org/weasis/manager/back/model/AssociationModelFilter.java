@@ -14,7 +14,7 @@ public class AssociationModelFilter {
 	private String belongToMemberOf = "";
 
 	public String getTargetName() {
-		return targetName;
+		return this.targetName;
 	}
 
 	public void setTargetName(String targetName) {
@@ -22,7 +22,7 @@ public class AssociationModelFilter {
 	}
 
 	public TargetType getTargetType() {
-		return targetType;
+		return this.targetType;
 	}
 
 	public void setTargetType(TargetType targetType) {
@@ -30,7 +30,7 @@ public class AssociationModelFilter {
 	}
 
 	public String getBelongToMemberOf() {
-		return belongToMemberOf;
+		return this.belongToMemberOf;
 	}
 
 	public void setBelongToMemberOf(String belongToMemberOf) {

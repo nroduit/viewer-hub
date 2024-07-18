@@ -40,7 +40,7 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public boolean doesS3KeyExists(String key) {
 		if (StringUtils.isNotBlank(key)) {
-			return downloadResource.checkS3KeyExists(StringUtil.pathWithS3Separator(key));
+			return this.downloadResource.checkS3KeyExists(StringUtil.pathWithS3Separator(key));
 		}
 		return false;
 	}
@@ -48,7 +48,7 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public Set<String> retrieveS3KeysFromPrefix(String prefix) {
 		if (StringUtils.isNotBlank(prefix)) {
-			return downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefix));
+			return this.downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefix));
 		}
 		return Collections.emptySet();
 	}
@@ -56,7 +56,7 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public InputStream retrieveS3Object(String key) {
 		if (StringUtils.isNotBlank(key)) {
-			return downloadResource.retrieveS3ObjectInputStream(StringUtil.pathWithS3Separator(key));
+			return this.downloadResource.retrieveS3ObjectInputStream(StringUtil.pathWithS3Separator(key));
 		}
 		return null;
 	}
@@ -64,7 +64,7 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public CompletableFuture<PutObjectResponse> uploadObjectInS3(ByteArrayInputStream inputStream, String key) {
 		if (inputStream != null && StringUtils.isNotBlank(key)) {
-			return uploadResource.uploadObject(inputStream, StringUtil.pathWithS3Separator(key));
+			return this.uploadResource.uploadObject(inputStream, StringUtil.pathWithS3Separator(key));
 		}
 		return null;
 	}
@@ -72,7 +72,7 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public CompletableFuture<CompletedCopy> copyS3ObjectFromTo(String sourceKey, String destinationKey) {
 		if (StringUtils.isNotBlank(sourceKey) && StringUtils.isNotBlank(destinationKey)) {
-			return uploadResource.copyObjectFromTo(StringUtil.pathWithS3Separator(sourceKey),
+			return this.uploadResource.copyObjectFromTo(StringUtil.pathWithS3Separator(sourceKey),
 					StringUtil.pathWithS3Separator(destinationKey));
 		}
 		return null;
@@ -81,8 +81,8 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public CompletableFuture<DeleteObjectsResponse> deleteS3Objects(String prefixKey) {
 		if (StringUtils.isNotBlank(prefixKey)) {
-			return deleteResource
-				.deleteObjects(downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefixKey)));
+			return this.deleteResource
+				.deleteObjects(this.downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefixKey)));
 		}
 		return CompletableFuture.completedFuture(null);
 	}

@@ -3,9 +3,10 @@ package org.weasis.manager.back.model;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+import org.weasis.manager.back.entity.LaunchEntity;
+
 import java.util.List;
 import java.util.Objects;
-import org.weasis.manager.back.entity.LaunchEntity;
 
 @JacksonXmlRootElement(localName = "Launches")
 public class Launches {

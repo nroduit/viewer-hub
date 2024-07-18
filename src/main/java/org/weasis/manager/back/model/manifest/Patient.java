@@ -67,7 +67,7 @@ public class Patient implements Serializable {
 	}
 
 	public Set<Study> getStudies() {
-		return studies;
+		return this.studies;
 	}
 
 	public void setStudies(Set<Study> studies) {
@@ -75,7 +75,7 @@ public class Patient implements Serializable {
 	}
 
 	public String getPatientID() {
-		return patientID;
+		return this.patientID;
 	}
 
 	public void setPatientID(String patientID) {
@@ -83,7 +83,7 @@ public class Patient implements Serializable {
 	}
 
 	public String getPatientName() {
-		return patientName;
+		return this.patientName;
 	}
 
 	public void setPatientName(String patientName) {
@@ -91,7 +91,7 @@ public class Patient implements Serializable {
 	}
 
 	public String getIssuerOfPatientID() {
-		return issuerOfPatientID;
+		return this.issuerOfPatientID;
 	}
 
 	public void setIssuerOfPatientID(String issuerOfPatientID) {
@@ -99,7 +99,7 @@ public class Patient implements Serializable {
 	}
 
 	public LocalDate getPatientBirthDate() {
-		return patientBirthDate;
+		return this.patientBirthDate;
 	}
 
 	public void setPatientBirthDate(LocalDate patientBirthDate) {
@@ -107,7 +107,7 @@ public class Patient implements Serializable {
 	}
 
 	public LocalTime getPatientBirthTime() {
-		return patientBirthTime;
+		return this.patientBirthTime;
 	}
 
 	public void setPatientBirthTime(LocalTime patientBirthTime) {
@@ -115,7 +115,7 @@ public class Patient implements Serializable {
 	}
 
 	public DicomPatientSex getPatientSex() {
-		return patientSex;
+		return this.patientSex;
 	}
 
 	public void setPatientSex(DicomPatientSex patientSex) {
@@ -127,21 +127,21 @@ public class Patient implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Patient patient = (Patient) o;
-		return Objects.equals(studies, patient.studies) && Objects.equals(patientID, patient.patientID)
-				&& Objects.equals(patientName, patient.patientName)
-				&& Objects.equals(issuerOfPatientID, patient.issuerOfPatientID)
-				&& Objects.equals(patientBirthDate, patient.patientBirthDate)
-				&& Objects.equals(patientBirthTime, patient.patientBirthTime) && patientSex == patient.patientSex;
+		return Objects.equals(this.studies, patient.studies) && Objects.equals(this.patientID, patient.patientID)
+				&& Objects.equals(this.patientName, patient.patientName)
+				&& Objects.equals(this.issuerOfPatientID, patient.issuerOfPatientID)
+				&& Objects.equals(this.patientBirthDate, patient.patientBirthDate)
+				&& Objects.equals(this.patientBirthTime, patient.patientBirthTime) && this.patientSex == patient.patientSex;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(studies, patientID, patientName, issuerOfPatientID, patientBirthDate, patientBirthTime,
-				patientSex);
+		return Objects.hash(this.studies, this.patientID, this.patientName, this.issuerOfPatientID, this.patientBirthDate, this.patientBirthTime,
+                this.patientSex);
 	}
 
 	/**
@@ -152,23 +152,23 @@ public class Patient implements Serializable {
 		// Retrieve studies to merge that are already in the current patient
 		Set<Study> studiesAlreadyInPatient = patientToMerge.getStudies()
 			.stream()
-			.filter(s -> studies.stream()
+			.filter(s -> this.studies.stream()
 				.anyMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
 			.collect(Collectors.toSet());
 		// Retrieve studies to merge that are not already in the current patient
 		Set<Study> studiesNotAlreadyInPatient = patientToMerge.getStudies()
 			.stream()
-			.filter(s -> studies.stream()
+			.filter(s -> this.studies.stream()
 				.noneMatch(study -> Objects.equals(s.getStudyInstanceUID(), study.getStudyInstanceUID())))
 			.collect(Collectors.toSet());
 
 		// Studies not in current patient: add directly the studies
-		studies.addAll(studiesNotAlreadyInPatient);
+		this.studies.addAll(studiesNotAlreadyInPatient);
 
 		// Studies in current patient: retrieve the studies of the current patient
 		// and merge them with the studies to merge
 		studiesAlreadyInPatient.forEach(studyAlreadyInPatient -> {
-			Optional<Study> optionalStudy = studies.stream()
+			Optional<Study> optionalStudy = this.studies.stream()
 				.filter(s -> Objects.equals(s.getStudyInstanceUID(), studyAlreadyInPatient.getStudyInstanceUID()))
 				.findFirst();
 			if (optionalStudy.isPresent()) {
@@ -180,9 +180,9 @@ public class Patient implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Patient{" + "studies=" + studies + ", patientID='" + patientID + '\'' + ", patientName='" + patientName
-				+ '\'' + ", issuerOfPatientID='" + issuerOfPatientID + '\'' + ", patientBirthDate=" + patientBirthDate
-				+ ", patientBirthTime=" + patientBirthTime + ", patientSex=" + patientSex + '}';
+		return "Patient{" + "studies=" + this.studies + ", patientID='" + this.patientID + '\'' + ", patientName='" + this.patientName
+				+ '\'' + ", issuerOfPatientID='" + this.issuerOfPatientID + '\'' + ", patientBirthDate=" + this.patientBirthDate
+				+ ", patientBirthTime=" + this.patientBirthTime + ", patientSex=" + this.patientSex + '}';
 	}
 
 }

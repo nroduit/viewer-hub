@@ -111,7 +111,7 @@ public class TargetController {
 		else {
 			try {
 				// save in database
-				response = ResponseEntity.ok().body(targetService.createTargets(targets));
+				response = ResponseEntity.ok().body(this.targetService.createTargets(targets));
 			}
 			catch (DataIntegrityViolationException e) {
 				// case one of the target is already saved in database
@@ -141,30 +141,30 @@ public class TargetController {
 	 * @return RESULT_GROUP_ASSOCIATION_TARGET_DELETED if ok or error message otherwise
 	 */
 	@DeleteMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<String> deleteTarget(@RequestParam(value = PARAM_TARGET_NAME) String targetName) {
+	public ResponseEntity<String> deleteTarget(@RequestParam(value = this.PARAM_TARGET_NAME) String targetName) {
 		LOG.debug("TargetController -> deleteTarget");
 
 		// Check target name: exists and not associated to a launch entity
-		targetService.checkParametersDeleteTarget(targetName);
+		this.targetService.checkParametersDeleteTarget(targetName);
 
 		// Check target not associated to a launch entity
-		if (launchPreferenceService.hasLaunchWithTargetName(targetName)) {
+		if (this.launchPreferenceService.hasLaunchWithTargetName(targetName)) {
 			throw new ParameterException(RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED);
 		}
 
 		// If no error in the input
 		// Retrieve the target to delete
-		TargetEntity target = targetService.retrieveTargetByName(targetName);
+		TargetEntity target = this.targetService.retrieveTargetByName(targetName);
 		// Delete group associations
 		if (Objects.equals(TargetType.USER_GROUP, target.getType())
 				|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {
-			groupService.deleteGroupAssociation(target);
+			this.groupService.deleteGroupAssociation(target);
 		}
 		else {
-			groupService.deleteMemberAssociation(target);
+			this.groupService.deleteMemberAssociation(target);
 		}
 		// Delete target
-		targetService.deleteTarget(target);
+		this.targetService.deleteTarget(target);
 		// Ok response
 		ResponseEntity<String> response = ResponseEntity.ok().body(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);
 		LOG.info(RESULT_GROUP_ASSOCIATION_TARGET_DELETED);

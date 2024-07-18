@@ -1,9 +1,5 @@
 package org.weasis.manager.back.service.impl;
 
-import java.io.Serializable;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
@@ -20,6 +16,11 @@ import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.PreferenceByUserProfileModuleSpecification;
 import org.weasis.manager.back.service.ModuleService;
+
+import java.io.Serializable;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * CRUD (Create, Read, Update and Delete) methods for Weasis Modules

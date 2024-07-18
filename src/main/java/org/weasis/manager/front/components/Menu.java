@@ -35,45 +35,45 @@ public class Menu extends FlexLayout {
 	private Icon swaggerIcon;
 
 	public Menu() {
-		setClassName("menu-bar");
+		this.setClassName("menu-bar");
 
 		// Button for toggling the menu visibility on small screens
 		final Button showMenu = new Button("Menu", event -> {
-			if (tabs.getClassNames().contains(SHOW_TABS)) {
-				tabs.removeClassName(SHOW_TABS);
+			if (this.tabs.getClassNames().contains(SHOW_TABS)) {
+				this.tabs.removeClassName(SHOW_TABS);
 			}
 			else {
-				tabs.addClassName(SHOW_TABS);
+				this.tabs.addClassName(SHOW_TABS);
 			}
 		});
 		showMenu.setClassName("menu-button");
 		showMenu.addThemeVariants(ButtonVariant.LUMO_SMALL);
 		showMenu.setIcon(new Icon(VaadinIcon.MENU));
-		add(showMenu);
+		this.add(showMenu);
 
 		// Swagger
-		createIconSwagger();
+		this.createIconSwagger();
 
 		// container for the navigation buttons, which are added by addView()
-		tabs = new Tabs();
-		tabs.setOrientation(Tabs.Orientation.VERTICAL);
-		setFlexGrow(1, tabs);
-		add(tabs);
+		this.tabs = new Tabs();
+		this.tabs.setOrientation(Tabs.Orientation.VERTICAL);
+		this.setFlexGrow(1, this.tabs);
+		this.add(this.tabs);
 
 		// theme
-		toggleButtonTheme = new ToggleButtonTheme();
-		VerticalLayout themeLayout = new VerticalLayout(toggleButtonTheme, swaggerIcon);
+		this.toggleButtonTheme = new ToggleButtonTheme();
+		VerticalLayout themeLayout = new VerticalLayout(this.toggleButtonTheme, this.swaggerIcon);
 		themeLayout.getElement().getStyle().set("align-items", "center");
-		add(themeLayout);
+		this.add(themeLayout);
 
 		// logout menu item
 		Button logoutButton = new Button("Logout", VaadinIcon.SIGN_OUT.create());
 		logoutButton.addClickListener(event -> SecurityUtil.signOut());
 
 		logoutButton.addThemeVariants(ButtonVariant.LUMO_ERROR);
-		add(logoutButton);
+		this.add(logoutButton);
 
-		setFlexDirection(FlexDirection.COLUMN);
+		this.setFlexDirection(FlexDirection.COLUMN);
 	}
 
 	/**
@@ -89,18 +89,18 @@ public class Menu extends FlexLayout {
 		icon.getStyle().set("box-sizing", "border-box").set("margin-inline-end", "var(--lumo-space-s)");
 		routerLink.add(icon, new Span(caption));
 		tab.add(routerLink);
-		tabs.add(tab);
+		this.tabs.add(tab);
 	}
 
 	/**
 	 * Create the swagger icon and link to the correct url
 	 */
 	private void createIconSwagger() {
-		swaggerIcon = new Icon(VaadinIcon.COMPILE);
-		swaggerIcon.getStyle().set("margin-right", "20px");
+		this.swaggerIcon = new Icon(VaadinIcon.COMPILE);
+		this.swaggerIcon.getStyle().set("margin-right", "20px");
 
 		// Redirect to spring doc/swagger
-		swaggerIcon.getElement().addEventListener("click", e -> {
+		this.swaggerIcon.getElement().addEventListener("click", e -> {
 			ServletUriComponentsBuilder.fromCurrentContextPath().build().toUriString();
 			UI.getCurrent()
 				.getPage()

@@ -1,13 +1,14 @@
 package org.weasis.manager.back.util;
 
-import java.time.Duration;
-import java.time.Instant;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.slf4j.Marker;
 import org.slf4j.MarkerFactory;
 import org.weasis.manager.back.constant.MDCConstants;
 import org.weasis.manager.back.constant.MDCMessages;
+
+import java.time.Duration;
+import java.time.Instant;
 
 @Slf4j
 public class MDCUtil {

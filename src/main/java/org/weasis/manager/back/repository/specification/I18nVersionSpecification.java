@@ -48,9 +48,9 @@ public class I18nVersionSpecification implements Specification<I18nEntity> {
 		Path<String> pQualifier = root.get("qualifier");
 
 		// Build criteria
-		if (i18nFilter != null) {
+		if (this.i18nFilter != null) {
 			// I18n version
-			buildCriteriaI18nVersion(criteriaBuilder, predicates, pVersionNumber, pQualifier);
+			this.buildCriteriaI18nVersion(criteriaBuilder, predicates, pVersionNumber, pQualifier);
 		}
 
 		return criteriaBuilder.and(predicates.toArray(new Predicate[] {}));
@@ -65,12 +65,12 @@ public class I18nVersionSpecification implements Specification<I18nEntity> {
 	 */
 	private void buildCriteriaI18nVersion(CriteriaBuilder criteriaBuilder, List<Predicate> predicates,
 			Path<String> pVersionNumber, Path<String> pQualifier) {
-		if (i18nFilter.getI18nVersion() != null && StringUtils.isNotBlank(i18nFilter.getI18nVersion())) {
+		if (this.i18nFilter.getI18nVersion() != null && StringUtils.isNotBlank(this.i18nFilter.getI18nVersion())) {
 			predicates.add(criteriaBuilder.or(
 					criteriaBuilder.like(criteriaBuilder.upper(pVersionNumber),
-							LIKE + i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE),
+							LIKE + this.i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE),
 					criteriaBuilder.like(criteriaBuilder.upper(pQualifier),
-							LIKE + i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE)));
+							LIKE + this.i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE)));
 		}
 	}
 

@@ -13,7 +13,7 @@ public class Layers implements Serializable {
 	private List<Layer> layers;
 
 	public List<Layer> getLayers() {
-		return layers;
+		return this.layers;
 	}
 
 	public void setLayers(List<Layer> layers) {
@@ -25,16 +25,16 @@ public class Layers implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Layers layers1 = (Layers) o;
-		return Objects.equals(layers, layers1.layers);
+		return Objects.equals(this.layers, layers1.layers);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(layers);
+		return Objects.hash(this.layers);
 	}
 
 }

@@ -9,6 +9,6 @@ public enum QueryLevelType {
 	// Study
 	STUDY_INSTANCE_UID, STUDY_ACCESSION_NUMBER,
 	// Patient
-	PATIENT_ID;
+	PATIENT_ID
 
 }

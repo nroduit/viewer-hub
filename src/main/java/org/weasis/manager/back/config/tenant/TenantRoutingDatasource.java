@@ -2,9 +2,6 @@ package org.weasis.manager.back.config.tenant;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import java.util.HashMap;
-import java.util.Objects;
-import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.datasource.lookup.AbstractRoutingDataSource;
@@ -12,6 +9,10 @@ import org.springframework.stereotype.Component;
 import org.weasis.manager.back.config.properties.ConnectorConfigurationProperties;
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.property.ConnectorProperty;
+
+import javax.sql.DataSource;
+import java.util.HashMap;
+import java.util.Objects;
 
 /**
  * Configuration of the routing for tenants

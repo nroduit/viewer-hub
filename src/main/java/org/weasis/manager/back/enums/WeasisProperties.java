@@ -278,7 +278,7 @@ public enum WeasisProperties {
 
 	@Override
 	public String toString() {
-		return description;
+		return this.description;
 	}
 
 }

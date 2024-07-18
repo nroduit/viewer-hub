@@ -41,7 +41,7 @@ public class I18nLogic {
 	 * @return Page of I18n versions
 	 */
 	public Page<I18nEntity> retrieveI18nVersions(I18nFilter filter, Pageable pageable) {
-		return i18nService.retrieveI18nVersionsPageable(filter, pageable);
+		return this.i18nService.retrieveI18nVersionsPageable(filter, pageable);
 	}
 
 	/**
@@ -50,7 +50,7 @@ public class I18nLogic {
 	 * @return number of Override Configs
 	 */
 	public int countI18nVersions(I18nFilter filter) {
-		return i18nService.countI18nVersions(filter);
+		return this.i18nService.countI18nVersions(filter);
 	}
 
 	/**
@@ -59,7 +59,7 @@ public class I18nLogic {
 	 */
 	public void deleteVersion(I18nEntity i18nEntity) {
 		// Delete resource in s3
-		i18nService.deleteResourceI18nVersion(i18nEntity);
+		this.i18nService.deleteResourceI18nVersion(i18nEntity);
 	}
 
 	/**
@@ -68,7 +68,7 @@ public class I18nLogic {
 	 * @param fileName File name
 	 */
 	public void handleUploadI18n(InputStream fileData, String fileName) {
-		i18nService.handleI18nVersionToUpload(fileData, fileName);
+		this.i18nService.handleI18nVersionToUpload(fileData, fileName);
 	}
 
 }

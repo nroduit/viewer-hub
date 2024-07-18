@@ -65,7 +65,7 @@ public class PreferenceController {
 			throw new ParameterException("User and profile empty");
 		}
 
-		String preferences = applicationPreferenceService.readWeasisPreferences(user, profile, null, false);
+		String preferences = this.applicationPreferenceService.readWeasisPreferences(user, profile, null, false);
 		response = preferences == null || preferences.isEmpty() ? ResponseEntity.noContent().build()
 				: ResponseEntity.ok(preferences);
 
@@ -101,7 +101,7 @@ public class PreferenceController {
 			throw new ParameterException("User, profile and module are empty");
 		}
 
-		String preferences = applicationPreferenceService.readWeasisPreferences(user, profile, module, true);
+		String preferences = this.applicationPreferenceService.readWeasisPreferences(user, profile, module, true);
 		ResponseEntity<String> response = preferences == null || preferences.isEmpty()
 				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
@@ -139,7 +139,7 @@ public class PreferenceController {
 			throw new ParameterException("User and profile empty");
 		}
 
-		OperationType operationType = applicationPreferenceService.updateWeasisPreferences(user, profile, null,
+		OperationType operationType = this.applicationPreferenceService.updateWeasisPreferences(user, profile, null,
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
@@ -184,7 +184,7 @@ public class PreferenceController {
 			throw new ParameterException("User, profile and module are empty");
 		}
 
-		OperationType operationType = applicationPreferenceService.updateWeasisPreferences(user, profile, module,
+		OperationType operationType = this.applicationPreferenceService.updateWeasisPreferences(user, profile, module,
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();

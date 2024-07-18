@@ -1,12 +1,13 @@
 package org.weasis.manager.back.service;
 
-import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.model.AssociationModel;
 import org.weasis.manager.back.model.AssociationModelFilter;
+
+import java.util.List;
 
 public interface AssociationService {
 

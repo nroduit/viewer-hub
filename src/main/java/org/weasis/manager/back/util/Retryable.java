@@ -45,20 +45,20 @@ public class Retryable<T> {
 	}
 
 	public T execute() {
-		for (int i = 0; i < numberOfTries; i++) {
-			T t = action.get();
-			if (successCondition.test(t)) {
+		for (int i = 0; i < this.numberOfTries; i++) {
+			T t = this.action.get();
+			if (this.successCondition.test(t)) {
 				return t;
 			}
 
 			try {
-				Thread.sleep(delay);
+				Thread.sleep(this.delay);
 			}
 			catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
 			}
 		}
-		return fallback.get();
+		return this.fallback.get();
 	}
 
 }

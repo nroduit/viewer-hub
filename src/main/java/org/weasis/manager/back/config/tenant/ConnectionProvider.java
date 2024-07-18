@@ -1,12 +1,13 @@
 package org.weasis.manager.back.config.tenant;
 
-import java.io.Serial;
-import java.sql.Connection;
-import java.sql.SQLException;
-import javax.sql.DataSource;
 import org.hibernate.engine.jdbc.connections.spi.MultiTenantConnectionProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
+
+import javax.sql.DataSource;
+import java.io.Serial;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 @Component
 public class ConnectionProvider implements MultiTenantConnectionProvider {
@@ -23,7 +24,7 @@ public class ConnectionProvider implements MultiTenantConnectionProvider {
 
 	@Override
 	public Connection getAnyConnection() throws SQLException {
-		return dataSource.getConnection();
+		return this.dataSource.getConnection();
 	}
 
 	@Override
@@ -33,7 +34,7 @@ public class ConnectionProvider implements MultiTenantConnectionProvider {
 
 	@Override
 	public Connection getConnection(String schema) throws SQLException {
-		return dataSource.getConnection();
+		return this.dataSource.getConnection();
 	}
 
 	@Override

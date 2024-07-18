@@ -33,8 +33,8 @@ public class OverrideConfigFilter {
 	}
 
 	public boolean hasFilter() {
-		return StringUtils.isNotBlank(packageVersion) || StringUtils.isNotBlank(launchConfig)
-				|| StringUtils.isNotBlank(group);
+		return StringUtils.isNotBlank(this.packageVersion) || StringUtils.isNotBlank(this.launchConfig)
+				|| StringUtils.isNotBlank(this.group);
 	}
 
 }

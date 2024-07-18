@@ -24,7 +24,7 @@ public class WeasisModule implements Serializable {
 
 	@JacksonXmlProperty(localName = "id")
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long id) {
@@ -33,7 +33,7 @@ public class WeasisModule implements Serializable {
 
 	@JacksonXmlProperty(localName = "name")
 	public String getName() {
-		return name;
+		return this.name;
 	}
 
 	public void setName(String name) {

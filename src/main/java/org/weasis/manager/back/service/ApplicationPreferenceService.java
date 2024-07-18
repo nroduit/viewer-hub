@@ -1,7 +1,8 @@
 package org.weasis.manager.back.service;
 
-import java.sql.SQLException;
 import org.weasis.manager.back.enums.OperationType;
+
+import java.sql.SQLException;
 
 public interface ApplicationPreferenceService {
 

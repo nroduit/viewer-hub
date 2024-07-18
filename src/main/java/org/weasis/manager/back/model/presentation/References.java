@@ -13,7 +13,7 @@ public class References implements Serializable {
 	private List<Series> series;
 
 	public List<Series> getSeries() {
-		return series;
+		return this.series;
 	}
 
 	public void setSeries(List<Series> series) {
@@ -25,16 +25,16 @@ public class References implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		References that = (References) o;
-		return Objects.equals(series, that.series);
+		return Objects.equals(this.series, that.series);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(series);
+		return Objects.hash(this.series);
 	}
 
 }

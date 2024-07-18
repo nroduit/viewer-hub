@@ -49,8 +49,8 @@ public class CacheServiceImpl implements CacheService {
 		this.packageVersionRedisTemplate = packageVersionRedisTemplate;
 		this.prefixKeySearchManifestCache = "%s%s".formatted(CacheName.MANIFEST, KEY_SEPARATOR);
 		this.prefixKeySearchPackageVersionCache = "%s%s".formatted(CacheName.PACKAGE_VERSION, KEY_SEPARATOR);
-		this.patternSearchAllKeysManifestCache = "%s*".formatted(prefixKeySearchManifestCache);
-		this.patternSearchAllKeysPackageVersionCache = "%s*".formatted(prefixKeySearchPackageVersionCache);
+		this.patternSearchAllKeysManifestCache = "%s*".formatted(this.prefixKeySearchManifestCache);
+		this.patternSearchAllKeysPackageVersionCache = "%s*".formatted(this.prefixKeySearchPackageVersionCache);
 	}
 
 	// ================= Manifest ====================
@@ -62,35 +62,35 @@ public class CacheServiceImpl implements CacheService {
 
 	@Override
 	public Manifest putManifestIfAbsent(String key, Manifest manifest) {
-		ValueWrapper valueFromCache = manifestCache.putIfAbsent(key, manifest);
+		ValueWrapper valueFromCache = this.manifestCache.putIfAbsent(key, manifest);
 		return valueFromCache != null ? (Manifest) valueFromCache.get() : null;
 	}
 
 	@Override
 	public Manifest putManifest(String key, Manifest manifest) {
-		manifestCache.put(key, manifest);
-		return getManifest(key);
+		this.manifestCache.put(key, manifest);
+		return this.getManifest(key);
 	}
 
 	@Override
 	public Manifest getManifest(String key) {
-		ValueWrapper valueFromCache = manifestCache.get(key);
+		ValueWrapper valueFromCache = this.manifestCache.get(key);
 		return valueFromCache != null ? (Manifest) valueFromCache.get() : null;
 	}
 
 	@Override
 	public void removeManifest(String key) {
-		manifestCache.evictIfPresent(key);
+		this.manifestCache.evictIfPresent(key);
 	}
 
 	@Override
 	public Collection<Manifest> getAllManifest() {
-		return Objects.requireNonNull(manifestRedisTemplate.keys(patternSearchAllKeysManifestCache))
+		return Objects.requireNonNull(this.manifestRedisTemplate.keys(this.patternSearchAllKeysManifestCache))
 			.stream()
 			.filter(Objects::nonNull)
-			.filter(c -> c.length() > prefixKeySearchManifestCache.length())
+			.filter(c -> c.length() > this.prefixKeySearchManifestCache.length())
 			.map(k -> {
-				ValueWrapper keyValue = manifestCache.get(k.substring(prefixKeySearchManifestCache.length()));
+				ValueWrapper keyValue = this.manifestCache.get(k.substring(this.prefixKeySearchManifestCache.length()));
 				return keyValue != null ? (Manifest) keyValue.get() : null;
 			})
 			.toList();
@@ -98,41 +98,41 @@ public class CacheServiceImpl implements CacheService {
 
 	@Override
 	public void removeAllManifest() {
-		Objects.requireNonNull(manifestRedisTemplate.keys(patternSearchAllKeysManifestCache))
+		Objects.requireNonNull(this.manifestRedisTemplate.keys(this.patternSearchAllKeysManifestCache))
 			.stream()
 			.filter(Objects::nonNull)
-			.filter(c -> c.length() > prefixKeySearchManifestCache.length())
-			.forEach(k -> removeManifest(k.substring(prefixKeySearchManifestCache.length())));
+			.filter(c -> c.length() > this.prefixKeySearchManifestCache.length())
+			.forEach(k -> this.removeManifest(k.substring(this.prefixKeySearchManifestCache.length())));
 	}
 
 	// ================= Package Version ====================
 
 	@Override
 	public PackageVersionEntity putPackageVersion(String versionRequested, PackageVersionEntity versionToUse) {
-		ValueWrapper valueFromCache = packageVersionCache.putIfAbsent(versionRequested, versionToUse);
+		ValueWrapper valueFromCache = this.packageVersionCache.putIfAbsent(versionRequested, versionToUse);
 		return valueFromCache != null ? (PackageVersionEntity) valueFromCache.get() : null;
 	}
 
 	@Override
 	public PackageVersionEntity getPackageVersion(String versionRequested) {
-		ValueWrapper valueFromCache = packageVersionCache.get(versionRequested);
+		ValueWrapper valueFromCache = this.packageVersionCache.get(versionRequested);
 		return valueFromCache != null ? (PackageVersionEntity) valueFromCache.get() : null;
 	}
 
 	@Override
 	public void removePackageVersion(String versionRequested) {
-		packageVersionCache.evictIfPresent(versionRequested);
+		this.packageVersionCache.evictIfPresent(versionRequested);
 	}
 
 	@Override
 	public Collection<PackageVersionEntity> getAllPackageVersion() {
-		return Objects.requireNonNull(packageVersionRedisTemplate.keys(patternSearchAllKeysPackageVersionCache))
+		return Objects.requireNonNull(this.packageVersionRedisTemplate.keys(this.patternSearchAllKeysPackageVersionCache))
 			.stream()
 			.filter(Objects::nonNull)
-			.filter(c -> c.length() > prefixKeySearchPackageVersionCache.length())
+			.filter(c -> c.length() > this.prefixKeySearchPackageVersionCache.length())
 			.map(k -> {
-				ValueWrapper keyValue = packageVersionCache
-					.get(k.substring(prefixKeySearchPackageVersionCache.length()));
+				ValueWrapper keyValue = this.packageVersionCache
+					.get(k.substring(this.prefixKeySearchPackageVersionCache.length()));
 				return keyValue != null ? (PackageVersionEntity) keyValue.get() : null;
 			})
 			.toList();
@@ -140,11 +140,11 @@ public class CacheServiceImpl implements CacheService {
 
 	@Override
 	public void removeAllPackageVersion() {
-		Objects.requireNonNull(packageVersionRedisTemplate.keys(patternSearchAllKeysPackageVersionCache))
+		Objects.requireNonNull(this.packageVersionRedisTemplate.keys(this.patternSearchAllKeysPackageVersionCache))
 			.stream()
 			.filter(Objects::nonNull)
-			.filter(c -> c.length() > prefixKeySearchPackageVersionCache.length())
-			.forEach(k -> removePackageVersion(k.substring(prefixKeySearchPackageVersionCache.length())));
+			.filter(c -> c.length() > this.prefixKeySearchPackageVersionCache.length())
+			.forEach(k -> this.removePackageVersion(k.substring(this.prefixKeySearchPackageVersionCache.length())));
 	}
 
 }

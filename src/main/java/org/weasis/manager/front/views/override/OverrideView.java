@@ -72,13 +72,13 @@ public class OverrideView extends AbstractView {
 		this.overrideLogic.setOverrideView(this);
 
 		// Build components
-		buildComponents();
+		this.buildComponents();
 
 		// Add components in the view
-		addComponentsView();
+		this.addComponentsView();
 
 		// Add events listeners
-		addEventListeners();
+		this.addEventListeners();
 	}
 
 	/**
@@ -88,18 +88,18 @@ public class OverrideView extends AbstractView {
 	 */
 	private void addEventListeners() {
 		// Upload package version
-		uploadPackageVersionListener();
+		this.uploadPackageVersionListener();
 	}
 
 	/**
 	 * Handle upload of weasis-native package version
 	 */
 	private void uploadPackageVersionListener() {
-		PackageVersionFileUpload packageVersionFileUpload = packageVersionUpload.getPackageVersionFileUpload();
+		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
 			if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
-				overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
+				this.overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
 			}
 		});
 	}
@@ -110,7 +110,7 @@ public class OverrideView extends AbstractView {
 	 */
 	public void textFieldsPackageOverrideGridEventsListener() {
 		// Retrieve the map containing all textFields
-		Map<WeasisPropertyCategory, List<TextField>> allTextFieldsByCategory = packageOverrideGrid
+		Map<WeasisPropertyCategory, List<TextField>> allTextFieldsByCategory = this.packageOverrideGrid
 			.getOverrideConfigGridItemDetail()
 			.getAllTextFieldsByCategory();
 
@@ -132,7 +132,7 @@ public class OverrideView extends AbstractView {
 				if (overrideConfigGridItemDetail != null && overrideConfigGridItemDetail.getBinder() != null
 						&& overrideConfigGridItemDetail.getBinder().getBean() != null) {
 					// Update in DB the override config
-					overrideLogic.updateOverrideConfig(overrideConfigGridItemDetail.getBinder().getBean());
+					this.overrideLogic.updateOverrideConfig(overrideConfigGridItemDetail.getBinder().getBean());
 				}
 
 				// Set back the textfield in read only
@@ -145,32 +145,32 @@ public class OverrideView extends AbstractView {
 	 */
 	private void buildComponents() {
 		// Upload component
-		packageVersionUpload = new PackageVersionUpload();
+		this.packageVersionUpload = new PackageVersionUpload();
 
 		// Grid + data provider + right click context menu
-		packageOverrideGrid = new PackageOverrideGrid(overrideDataProvider);
-		overrideDataProvider.setFilter(packageOverrideGrid.getOverrideConfigFilter());
-		packageOverrideGrid.setDataProvider(overrideDataProvider);
-		createPackageOverrideGridContextMenu();
+		this.packageOverrideGrid = new PackageOverrideGrid(this.overrideDataProvider);
+		this.overrideDataProvider.setFilter(this.packageOverrideGrid.getOverrideConfigFilter());
+		this.packageOverrideGrid.setDataProvider(this.overrideDataProvider);
+		this.createPackageOverrideGridContextMenu();
 
 		// Refresh button
-		refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
-		refreshGridButton.addClickListener(buttonClickEvent -> overrideDataProvider.refreshAll());
-		refreshGridButton.setMinWidth("47%");
+		this.refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
+		this.refreshGridButton.addClickListener(buttonClickEvent -> this.overrideDataProvider.refreshAll());
+		this.refreshGridButton.setMinWidth("47%");
 
 		// Create new group config
-		createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
-		createNewGroupConfigButton.addClickListener(buttonClickEvent -> addNewGroupConfigListener());
-		createNewGroupConfigButton.setMinWidth("47%");
+		this.createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
+		this.createNewGroupConfigButton.addClickListener(buttonClickEvent -> this.addNewGroupConfigListener());
+		this.createNewGroupConfigButton.setMinWidth("47%");
 	}
 
 	/**
 	 * Handle right click event on the grid
 	 */
 	private void createPackageOverrideGridContextMenu() {
-		GridContextMenu<OverrideConfigEntity> ctxMenu = packageOverrideGrid.addContextMenu();
-		packageOverrideGrid.getElement()
-			.addEventListener("vaadin-context-menu-before-open", packageOverrideGridContextMenuEventListener(ctxMenu));
+		GridContextMenu<OverrideConfigEntity> ctxMenu = this.packageOverrideGrid.addContextMenu();
+		this.packageOverrideGrid.getElement()
+			.addEventListener("vaadin-context-menu-before-open", this.packageOverrideGridContextMenuEventListener(ctxMenu));
 	}
 
 	/**
@@ -182,14 +182,14 @@ public class OverrideView extends AbstractView {
 	private DomEventListener packageOverrideGridContextMenuEventListener(
 			GridContextMenu<OverrideConfigEntity> ctxMenu) {
 		return e -> {
-			Set<OverrideConfigEntity> items = packageOverrideGrid.getSelectedItems();
+			Set<OverrideConfigEntity> items = this.packageOverrideGrid.getSelectedItems();
 			ctxMenu.removeAll();
 			if (items.isEmpty()) {
 				ctxMenu.addItem("Please select a version in the grid");
 			}
 			else {
 				// Dynamically populate the ctx menu
-				buildDeleteItemContextMenu(ctxMenu, items);
+				this.buildDeleteItemContextMenu(ctxMenu, items);
 			}
 		};
 	}
@@ -211,16 +211,16 @@ public class OverrideView extends AbstractView {
 			deleteContextMenuItem.addMenuItemClickListener(ev -> ev.getItem().ifPresent(ov -> {
 				try {
 					// Delete version in volume
-					overrideLogic.deleteVersion(ov);
+					this.overrideLogic.deleteVersion(ov);
 					// Refresh grid
-					overrideDataProvider.refreshAll();
+					this.overrideDataProvider.refreshAll();
 					// Display message
-					displayMessage(
+					this.displayMessage(
 							new Message(MessageLevel.INFO, MessageFormat.TEXT, "%s deleted".formatted(itemSelected)),
 							MessageType.NOTIFICATION_MESSAGE);
 				}
 				catch (Exception e) {
-					displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+					this.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
 							"%s not deleted".formatted(itemSelected)), MessageType.NOTIFICATION_MESSAGE);
 				}
 			}));
@@ -233,8 +233,8 @@ public class OverrideView extends AbstractView {
 	private void addNewGroupConfigListener() {
 		// Create and open dialog
 		AddGroupConfigDialog addGroupConfigDialog = new AddGroupConfigDialog();
-		addGroupConfigDialog.getPackageVersionComboBox().setItems(overrideLogic.retrievePackageVersions());
-		addGroupConfigDialog.getGroupComboBox().setItems(overrideLogic.retrieveGroups());
+		addGroupConfigDialog.getPackageVersionComboBox().setItems(this.overrideLogic.retrievePackageVersions());
+		addGroupConfigDialog.getGroupComboBox().setItems(this.overrideLogic.retrieveGroups());
 
 		// Open the popup
 		addGroupConfigDialog.open();
@@ -243,7 +243,7 @@ public class OverrideView extends AbstractView {
 		// to the package version selected
 		addGroupConfigDialog.getPackageVersionComboBox()
 			.addValueChangeListener(event -> addGroupConfigDialog.getLaunchConfigComboBox()
-				.setItems(overrideLogic.retrieveLaunchConfigsByPackageVersion(event.getValue())));
+				.setItems(this.overrideLogic.retrieveLaunchConfigsByPackageVersion(event.getValue())));
 
 		// Listener on create button
 		addGroupConfigDialog.getCreateButton().addClickListener(buttonClickEvent -> {
@@ -256,24 +256,24 @@ public class OverrideView extends AbstractView {
 
 				// Retrieve the values of the launch config from the default group and
 				// copy them in the entity to create
-				overrideLogic.copyAllValuesFromDefaultGroupExceptId(overrideConfigToCreate);
+				this.overrideLogic.copyAllValuesFromDefaultGroupExceptId(overrideConfigToCreate);
 
 				// Create target
-				OverrideConfigEntity overrideConfigCreated = overrideLogic.doesOverrideConfigAlreadyExists(
-						overrideConfigToCreate) ? null : overrideLogic.updateOverrideConfig(overrideConfigToCreate);
+				OverrideConfigEntity overrideConfigCreated = this.overrideLogic.doesOverrideConfigAlreadyExists(
+						overrideConfigToCreate) ? null : this.overrideLogic.updateOverrideConfig(overrideConfigToCreate);
 
 				if (overrideConfigCreated != null) {
 					// OverrideConfig has been created
-					displayMessage(
+					this.displayMessage(
 							new Message(MessageLevel.INFO, MessageFormat.TEXT,
 									String.format("Override config %s has been created", overrideConfigCreated)),
 							MessageType.NOTIFICATION_MESSAGE);
-					packageOverrideGrid.getOverrideDataProvider().refreshAll();
+					this.packageOverrideGrid.getOverrideDataProvider().refreshAll();
 					addGroupConfigDialog.close();
 				}
 				else {
 					// Override config has not been created because already existing
-					displayMessage(
+					this.displayMessage(
 							new Message(MessageLevel.WARN, MessageFormat.TEXT, String
 								.format("Override config %s already existing!", overrideConfigToCreate.toString())),
 							MessageType.NOTIFICATION_MESSAGE);
@@ -287,16 +287,16 @@ public class OverrideView extends AbstractView {
 	 */
 	private void addComponentsView() {
 		// Upload
-		add(packageVersionUpload);
+		this.add(this.packageVersionUpload);
 		// Grid
-		add(packageOverrideGrid);
+		this.add(this.packageOverrideGrid);
 		// Buttons
-		HorizontalLayout buttonLayout = new HorizontalLayout(refreshGridButton, createNewGroupConfigButton);
+		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton, this.createNewGroupConfigButton);
 		buttonLayout.setWidthFull();
 
-		add(buttonLayout);
-		setSizeFull();
-		setWidthFull();
+		this.add(buttonLayout);
+		this.setSizeFull();
+		this.setWidthFull();
 	}
 
 	// @Override
@@ -310,10 +310,10 @@ public class OverrideView extends AbstractView {
 		// ui.access(() -> {
 		// TODO refresh and clear list not working if user doesn't click on refresh button
 		// or click to remove uploaded file:
-		packageVersionUpload.getPackageVersionFileUpload().clearFileList();
+		this.packageVersionUpload.getPackageVersionFileUpload().clearFileList();
 		// packageVersionUpload.getPackageVersionToUploadTextField().clear();
 		// http://jira.hcuge.ch/projects/WEASISMGR/issues/WEASISMGR-35
-		packageOverrideGrid.getOverrideDataProvider().refreshAll();
+		this.packageOverrideGrid.getOverrideDataProvider().refreshAll();
 		// ui.getPage().reload();
 		//// ui.navigate(OverrideView.class);
 		// });

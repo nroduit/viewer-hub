@@ -1,10 +1,11 @@
 package org.weasis.manager.back.util;
 
-import java.io.InputStream;
-import java.util.Properties;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
+
+import java.io.InputStream;
+import java.util.Properties;
 
 @Slf4j
 public class PropertiesLoader {

@@ -10,16 +10,16 @@ public class PackageVersionUpload extends HorizontalLayout {
 
 	public PackageVersionUpload() {
 		// File upload
-		packageVersionFileUpload = new PackageVersionFileUpload();
-		packageVersionFileUpload.setWidth("100%");
+		this.packageVersionFileUpload = new PackageVersionFileUpload();
+		this.packageVersionFileUpload.setWidth("100%");
 
 		// Add components
-		setAlignItems(FlexComponent.Alignment.CENTER);
-		add(packageVersionFileUpload);
+		this.setAlignItems(FlexComponent.Alignment.CENTER);
+		this.add(this.packageVersionFileUpload);
 	}
 
 	public PackageVersionFileUpload getPackageVersionFileUpload() {
-		return packageVersionFileUpload;
+		return this.packageVersionFileUpload;
 	}
 
 	public void setPackageVersionFileUpload(PackageVersionFileUpload packageVersionFileUpload) {

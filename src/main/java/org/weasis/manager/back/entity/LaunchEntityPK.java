@@ -24,7 +24,7 @@ public class LaunchEntityPK implements Serializable {
 
 	@JacksonXmlProperty(localName = "TargetId")
 	public Long getTargetId() {
-		return targetId;
+		return this.targetId;
 	}
 
 	public void setTargetId(Long targetId) {
@@ -33,7 +33,7 @@ public class LaunchEntityPK implements Serializable {
 
 	@JacksonXmlProperty(localName = "LaunchConfigId")
 	public Long getLaunchConfigId() {
-		return launchConfigId;
+		return this.launchConfigId;
 	}
 
 	public void setLaunchConfigId(Long launchConfigId) {
@@ -42,7 +42,7 @@ public class LaunchEntityPK implements Serializable {
 
 	@JacksonXmlProperty(localName = "LaunchPreferredId")
 	public Long getLaunchPreferredId() {
-		return launchPreferredId;
+		return this.launchPreferredId;
 	}
 
 	public void setLaunchPreferredId(Long launchPreferredId) {
@@ -54,23 +54,23 @@ public class LaunchEntityPK implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		LaunchEntityPK that = (LaunchEntityPK) o;
-		return Objects.equals(targetId, that.targetId) && Objects.equals(launchConfigId, that.launchConfigId)
-				&& Objects.equals(launchPreferredId, that.launchPreferredId);
+		return Objects.equals(this.targetId, that.targetId) && Objects.equals(this.launchConfigId, that.launchConfigId)
+				&& Objects.equals(this.launchPreferredId, that.launchPreferredId);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(targetId, launchConfigId, launchPreferredId);
+		return Objects.hash(this.targetId, this.launchConfigId, this.launchPreferredId);
 	}
 
 	@Override
 	public String toString() {
-		return "LaunchEntityPK{" + "targetId=" + targetId + ", launchConfigId=" + launchConfigId
-				+ ", launchPreferredId=" + launchPreferredId + '}';
+		return "LaunchEntityPK{" + "targetId=" + this.targetId + ", launchConfigId=" + this.launchConfigId
+				+ ", launchPreferredId=" + this.launchPreferredId + '}';
 	}
 
 }

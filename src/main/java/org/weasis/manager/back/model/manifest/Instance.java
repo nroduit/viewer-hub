@@ -26,7 +26,7 @@ public class Instance implements Serializable {
 	}
 
 	public String getSopInstanceUID() {
-		return sopInstanceUID;
+		return this.sopInstanceUID;
 	}
 
 	public void setSopInstanceUID(String sopInstanceUID) {
@@ -34,7 +34,7 @@ public class Instance implements Serializable {
 	}
 
 	public Integer getInstanceNumber() {
-		return instanceNumber;
+		return this.instanceNumber;
 	}
 
 	public void setInstanceNumber(Integer instanceNumber) {
@@ -42,7 +42,7 @@ public class Instance implements Serializable {
 	}
 
 	public String getDirectDownloadFile() {
-		return directDownloadFile;
+		return this.directDownloadFile;
 	}
 
 	public void setDirectDownloadFile(String directDownloadFile) {
@@ -54,23 +54,23 @@ public class Instance implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Instance instance = (Instance) o;
-		return instanceNumber == instance.instanceNumber && Objects.equals(sopInstanceUID, instance.sopInstanceUID)
-				&& Objects.equals(directDownloadFile, instance.directDownloadFile);
+		return this.instanceNumber == instance.instanceNumber && Objects.equals(this.sopInstanceUID, instance.sopInstanceUID)
+				&& Objects.equals(this.directDownloadFile, instance.directDownloadFile);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(sopInstanceUID, instanceNumber, directDownloadFile);
+		return Objects.hash(this.sopInstanceUID, this.instanceNumber, this.directDownloadFile);
 	}
 
 	@Override
 	public String toString() {
-		return "Instance{" + "sopInstanceUID='" + sopInstanceUID + '\'' + ", instanceNumber=" + instanceNumber
-				+ ", directDownloadFile='" + directDownloadFile + '\'' + '}';
+		return "Instance{" + "sopInstanceUID='" + this.sopInstanceUID + '\'' + ", instanceNumber=" + this.instanceNumber
+				+ ", directDownloadFile='" + this.directDownloadFile + '\'' + '}';
 	}
 
 }

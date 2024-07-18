@@ -159,11 +159,11 @@ public class LaunchConfigController {
 		}
 
 		// Build Launch Configuration
-		MultiValueMap<String, String> launchProperties = launchPreferenceService
+		MultiValueMap<String, String> launchProperties = this.launchPreferenceService
 			.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version);
 
 		// Map to the freemarker model
-		launchPreferenceService.freeMarkerModelMapping(model, launchProperties);
+		this.launchPreferenceService.freeMarkerModelMapping(model, launchProperties);
 
 		MultiValueMap<String, String> finalLaunchPropertiesFilledWithDBValues = launchProperties;
 		LOG.info(

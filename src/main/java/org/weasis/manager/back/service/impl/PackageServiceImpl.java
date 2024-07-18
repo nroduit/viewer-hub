@@ -111,24 +111,24 @@ public class PackageServiceImpl implements PackageService {
 	@Scheduled(fixedRate = 24 * 60 * 60 * 1000)
 	public void refreshAvailablePackageVersion() {
 		// Check if json file containing the mapping of minimal versions is present
-		if (doesMappingMinimalVersionFileExists()) {
+		if (this.doesMappingMinimalVersionFileExists()) {
 
 			// Retrieve list of available weasis-manager package versions
-			Set<String> availableWeasisManagerPackageVersions = retrieveS3AvailableWeasisManagerPackageVersions();
+			Set<String> availableWeasisManagerPackageVersions = this.retrieveS3AvailableWeasisManagerPackageVersions();
 
 			// Read mapping minimal version from existing releases
-			List<MinimalReleaseVersion> minimalReleaseVersions = retrieveS3MinimalReleaseVersions(
-					weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+			List<MinimalReleaseVersion> minimalReleaseVersions = this.retrieveS3MinimalReleaseVersions(
+                    this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 
 			// Check if a package version is missing in DB and add it if necessary
-			refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
+			this.refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
 
 			// Refresh cache
-			refreshPackageVersionCache(determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions,
+			this.refreshPackageVersionCache(this.determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions,
 					minimalReleaseVersions));
 
 			// Load configurations properties in db if not already present
-			loadS3ConfigurationPropertiesInDb(availableWeasisManagerPackageVersions);
+			this.loadS3ConfigurationPropertiesInDb(availableWeasisManagerPackageVersions);
 		}
 	}
 
@@ -137,20 +137,20 @@ public class PackageServiceImpl implements PackageService {
 		try (fileData) {
 			if (versionToUpload != null && !versionToUpload.isBlank()) {
 				// Determine the output directory key where the zip file will be uploaded
-				Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisPackagePath).resolve(versionToUpload);
+				Path outDir = Paths.get(this.weasisManagerResourcesPackagesWeasisPackagePath).resolve(versionToUpload);
 
 				// Upload version package in S3,zip resource folder, check if the
 				// mapping-minimal-version.json file should be updated with a more
 				// recent version and refresh cache and db
 
 				// Upload version package in S3
-				List<CompletableFuture<PutObjectResponse>> completableFutures = uploadVersionInS3(fileData, outDir);
+				List<CompletableFuture<PutObjectResponse>> completableFutures = this.uploadVersionInS3(fileData, outDir);
 
 				// Manage zip of the resources folder when all future are terminated
-				handleZipResourceFolder(fileData, completableFutures, outDir);
+				this.handleZipResourceFolder(fileData, completableFutures, outDir);
 
 				// When all uploads have been done
-				handleReplacementOfMappingMinimalVersionAndRefresh(completableFutures, outDir);
+				this.handleReplacementOfMappingMinimalVersionAndRefresh(completableFutures, outDir);
 			}
 		}
 		catch (IOException e) {
@@ -162,14 +162,14 @@ public class PackageServiceImpl implements PackageService {
 	public String checkWeasisNativeVersionToUpload(InputStream fileData) {
 		// Check if we should use json or properties files parsing for the import
 		// depending on the presence of the base.json in the zip file
-		boolean useJsonParsing = shouldUseJsonParsing(fileData);
+		boolean useJsonParsing = this.shouldUseJsonParsing(fileData);
 
 		// Reset the input stream in order to start again the browsing of the zip file
 		// to import
 		resetInputStream(fileData);
 
 		// Retrieve and check the version to import
-		String versionToReturn = useJsonParsing ? checkWeasisNativeVersionToUploadJsonFile(fileData)
+		String versionToReturn = useJsonParsing ? this.checkWeasisNativeVersionToUploadJsonFile(fileData)
 				: checkWeasisNativeVersionToUploadPropertiesFile(fileData);
 
 		// Reset the input stream in order to start again the browsing of the zip file
@@ -193,7 +193,7 @@ public class PackageServiceImpl implements PackageService {
 	public PackageVersionEntity retrievePackageVersion(Long packageVersionId) {
 		PackageVersionEntity toReturn = null;
 		if (packageVersionId != null) {
-			Optional<PackageVersionEntity> packageVersionEntityOptional = packageVersionRepository
+			Optional<PackageVersionEntity> packageVersionEntityOptional = this.packageVersionRepository
 				.findById(packageVersionId);
 			if (packageVersionEntityOptional.isPresent()) {
 				toReturn = packageVersionEntityOptional.get();
@@ -216,15 +216,15 @@ public class PackageServiceImpl implements PackageService {
 					// Check if mapping-minimal-version.json should be overridden:
 					// if yes replace it with the new version at the root level of
 					// the package to import
-					compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
+					this.compareReplaceMappingMinimalVersion(outDir).whenComplete((resultMin, comparaisonThrowable) -> {
 						// If no issue when processing comparison
 						if (comparaisonThrowable == null) {
 							// Update db and cache based on new files added in
 							// package
-							refreshAvailablePackageVersion();
+							this.refreshAvailablePackageVersion();
 							// Send event to the front in order to refresh the
 							// grid
-							applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
+							this.applicationEventPublisher.publishEvent(new RefreshPackageGridEvent());
 						}
 					});
 				}
@@ -252,7 +252,7 @@ public class PackageServiceImpl implements PackageService {
 
 					// Zip resources folder and set the zipped file at the root
 					// level of the package folder
-					completableFutures.add(zipResourcesFolderToRootPackageFolder(fileData, outDir));
+					completableFutures.add(this.zipResourcesFolderToRootPackageFolder(fileData, outDir));
 				}
 				else {
 					throw new TechnicalException(
@@ -267,13 +267,13 @@ public class PackageServiceImpl implements PackageService {
 	 * @return Set of versions available
 	 */
 	private Set<String> retrieveS3AvailableWeasisManagerPackageVersions() {
-		return s3Service.retrieveS3KeysFromPrefix(weasisManagerResourcesPackagesWeasisPackagePath)
+		return this.s3Service.retrieveS3KeysFromPrefix(this.weasisManagerResourcesPackagesWeasisPackagePath)
 			.stream()
 			.filter(Objects::nonNull)
 			.map(key -> {
 				// Transform resources/packages/weasis/package/4.1.0-QUALIFIER/... en
 				// 4.1.0-QUALIFIER/....
-				String versionFolderKeys = key.substring(weasisManagerResourcesPackagesWeasisPackagePath.length());
+				String versionFolderKeys = key.substring(this.weasisManagerResourcesPackagesWeasisPackagePath.length());
 				// Transform 4.1.0-QUALIFIER/... en 4.1.0-QUALIFIER
 				return versionFolderKeys.substring(0, versionFolderKeys.indexOf("/"));
 			})
@@ -291,27 +291,27 @@ public class PackageServiceImpl implements PackageService {
 		String toImportFilePath = outDir.resolve(CONF_FOLDER_NAME).resolve(VERSION_COMPATIBILITY_FILE_NAME).toString();
 
 		// Check if file mapping-minimal-version.json already exists
-		if (doesMappingMinimalVersionFileExists()) {
+		if (this.doesMappingMinimalVersionFileExists()) {
 			// If yes compare the existing file with the file to import
 			// Read mapping minimal version from file to import and get max release
 			// version
-			ComparableVersion maxVersionToImport = retrieveMaxReleaseVersion(toImportFilePath);
+			ComparableVersion maxVersionToImport = this.retrieveMaxReleaseVersion(toImportFilePath);
 			// Read mapping minimal version from existing file and get max release version
-			ComparableVersion maxVersionExisting = retrieveMaxReleaseVersion(
-					weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+			ComparableVersion maxVersionExisting = this.retrieveMaxReleaseVersion(
+                    this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 
 			// If max release version is the file to import: replace the previous file
 			if (maxVersionToImport != null && maxVersionExisting != null
 					&& maxVersionToImport.compareTo(maxVersionExisting) > 0) {
 				// Replace file
-				return s3Service.copyS3ObjectFromTo(toImportFilePath,
-						weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+				return this.s3Service.copyS3ObjectFromTo(toImportFilePath,
+                        this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 			}
 		}
 		else {
 			// Copy directly the file in the resources package folder
-			return s3Service.copyS3ObjectFromTo(toImportFilePath,
-					weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+			return this.s3Service.copyS3ObjectFromTo(toImportFilePath,
+                    this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 		}
 		return CompletableFuture.completedFuture(null);
 	}
@@ -323,7 +323,7 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	@Nullable
 	private ComparableVersion retrieveMaxReleaseVersion(String mappingMinimalVersionFilePath) {
-		return retrieveS3MinimalReleaseVersions(mappingMinimalVersionFilePath).stream()
+		return this.retrieveS3MinimalReleaseVersions(mappingMinimalVersionFilePath).stream()
 			.map(MinimalReleaseVersion::getReleaseVersion)
 			.map(ComparableVersion::new)
 			.max(Comparator.naturalOrder())
@@ -355,7 +355,7 @@ public class PackageServiceImpl implements PackageService {
 		}
 		// Upload the zip created in S3
 		if (zipFile.length != 0) {
-			return s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
+			return this.s3Service.uploadObjectInS3(new ByteArrayInputStream(zipFile), zipFileOutPath.toString());
 		}
 		return CompletableFuture.completedFuture(null);
 	}
@@ -544,7 +544,7 @@ public class PackageServiceImpl implements PackageService {
 					Path filePath = outDir.resolve(ze.getName().substring(BIN_DIST_WEASIS_PATH.length()));
 					if (!ze.isDirectory()) {
 						// Copy file from zip to s3
-						CompletableFuture<PutObjectResponse> completableFuture = extractZippedFileToS3(zis, filePath);
+						CompletableFuture<PutObjectResponse> completableFuture = this.extractZippedFileToS3(zis, filePath);
 						if (completableFuture != null) {
 							// add in list to wait all the futures to be processed
 							futures.add(completableFuture);
@@ -571,7 +571,7 @@ public class PackageServiceImpl implements PackageService {
 			zis.transferTo(baos);
 
 			// Upload object in S3
-			return s3Service.uploadObjectInS3(new ByteArrayInputStream(baos.toByteArray()), path.toString());
+			return this.s3Service.uploadObjectInS3(new ByteArrayInputStream(baos.toByteArray()), path.toString());
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when extracting zip file:%s".formatted(e.getMessage()));
@@ -583,30 +583,30 @@ public class PackageServiceImpl implements PackageService {
 	 * @return true if the file is present
 	 */
 	private boolean doesMappingMinimalVersionFileExists() {
-		return s3Service.doesS3KeyExists(weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+		return this.s3Service.doesS3KeyExists(this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 	}
 
 	@Override
 	public PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier) {
 		PackageVersionEntity availablePackageVersionToUse;
 		// Retrieve default qualifier (handle no qualifier case)
-		String defaultQualifierToUse = defaultPackageVersionQualifier == null
-				|| defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER : defaultPackageVersionQualifier;
+		String defaultQualifierToUse = this.defaultPackageVersionQualifier == null
+				|| this.defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER : this.defaultPackageVersionQualifier;
 
 		if (qualifier == null && weasisVersionRequested == null) {
-			availablePackageVersionToUse = cacheService
-				.getPackageVersion("%s%s".formatted(defaultPackageVersionNumber, defaultQualifierToUse));
+			availablePackageVersionToUse = this.cacheService
+				.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, defaultQualifierToUse));
 		}
 		else if (qualifier == null && weasisVersionRequested != null) {
-			availablePackageVersionToUse = cacheService
+			availablePackageVersionToUse = this.cacheService
 				.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
 		}
 		else if (qualifier != null && weasisVersionRequested == null) {
-			availablePackageVersionToUse = cacheService
-				.getPackageVersion("%s%s".formatted(defaultPackageVersionNumber, qualifier));
+			availablePackageVersionToUse = this.cacheService
+				.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, qualifier));
 		}
 		else {
-			availablePackageVersionToUse = cacheService
+			availablePackageVersionToUse = this.cacheService
 				.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
 		}
 		return availablePackageVersionToUse;
@@ -617,16 +617,16 @@ public class PackageServiceImpl implements PackageService {
 		if (overrideConfigEntity != null && overrideConfigEntity.getPackageVersion() != null
 				&& overrideConfigEntity.getLaunchConfig() != null && overrideConfigEntity.getTarget() != null) {
 			// Update OverrideConfig table
-			deleteResourceInDbOverrideConfig(overrideConfigEntity);
+			this.deleteResourceInDbOverrideConfig(overrideConfigEntity);
 
 			// Update PackageVersion table
-			deleteResourceInDbPackageVersion(overrideConfigEntity);
+			this.deleteResourceInDbPackageVersion(overrideConfigEntity);
 
 			// S3
-			deleteResourcePackageVersionInS3(overrideConfigEntity).whenComplete((result, throwable) -> {
+			this.deleteResourcePackageVersionInS3(overrideConfigEntity).whenComplete((result, throwable) -> {
 				if (throwable == null) {
 					// Refresh available package versions
-					refreshAvailablePackageVersion();
+					this.refreshAvailablePackageVersion();
 				}
 				else {
 					throw new TechnicalException(
@@ -644,7 +644,7 @@ public class PackageServiceImpl implements PackageService {
 	private void deleteResourceInDbPackageVersion(OverrideConfigEntity overrideConfigEntity) {
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			packageVersionRepository.delete(overrideConfigEntity.getPackageVersion());
+			this.packageVersionRepository.delete(overrideConfigEntity.getPackageVersion());
 		}
 	}
 
@@ -662,18 +662,18 @@ public class PackageServiceImpl implements PackageService {
 		// 4.1.0-SNAPSHOT) if launch config default and group is default
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			overrideConfigService
+			this.overrideConfigService
 				.deleteAllOverrideConfigEntitiesByPackageVersion(overrideConfigEntity.getPackageVersion());
 		}
 		else if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
 			// Case delete all the OverrideConfigs corresponding to this package version
 			// and to the launch config (ex 3d..) of this overrideConfig for all targets
-			overrideConfigService.deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(
+			this.overrideConfigService.deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(
 					overrideConfigEntity.getPackageVersion(), overrideConfigEntity.getLaunchConfig());
 		}
 		else {
 			// Delete only the OverrideConfig selected
-			overrideConfigService.deleteOverrideConfigEntity(overrideConfigEntity);
+			this.overrideConfigService.deleteOverrideConfigEntity(overrideConfigEntity);
 		}
 	}
 
@@ -688,7 +688,7 @@ public class PackageServiceImpl implements PackageService {
 		// group is default
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			return s3Service.deleteS3Objects("%s/%s%s".formatted(weasisManagerResourcesPackagesWeasisPackagePath,
+			return this.s3Service.deleteS3Objects("%s/%s%s".formatted(this.weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier()));
@@ -696,8 +696,8 @@ public class PackageServiceImpl implements PackageService {
 		// Case delete only the config version selected (properties file) only if the
 		// group is default
 		else if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			return s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(
-					weasisManagerResourcesPackagesWeasisPackagePath,
+			return this.s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(
+                    this.weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier(),
@@ -715,7 +715,7 @@ public class PackageServiceImpl implements PackageService {
 	private void refreshPackageVersionInDb(Set<String> availableWeasisManagerPackageVersions,
 			List<MinimalReleaseVersion> minimalReleaseVersions) {
 		// Retrieve all package versions in db
-		List<PackageVersionEntity> existingVersionsInDb = packageVersionRepository.findAll();
+		List<PackageVersionEntity> existingVersionsInDb = this.packageVersionRepository.findAll();
 
 		// Format the versions in xx.xx.xx-QUALIFIER
 		List<String> formattedExistingVersionsInDb = existingVersionsInDb.stream()
@@ -734,7 +734,7 @@ public class PackageServiceImpl implements PackageService {
 			.map(v -> {
 				PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
 				packageVersionEntity.setVersionNumber(v);
-				packageVersionEntity.setI18nVersion(retrieveI18nFromVersionNumber(v, minimalReleaseVersions));
+				packageVersionEntity.setI18nVersion(this.retrieveI18nFromVersionNumber(v, minimalReleaseVersions));
 				packageVersionEntity.setDescription("Version %s".formatted(v));
 				return packageVersionEntity;
 			})
@@ -746,13 +746,13 @@ public class PackageServiceImpl implements PackageService {
 			String versionNumber = v.substring(0, v.indexOf(StringUtil.HYPHEN));
 			packageVersionEntity.setVersionNumber(versionNumber);
 			packageVersionEntity.setQualifier(v.substring(v.indexOf(StringUtil.HYPHEN)));
-			packageVersionEntity.setI18nVersion(retrieveI18nFromVersionNumber(versionNumber, minimalReleaseVersions));
+			packageVersionEntity.setI18nVersion(this.retrieveI18nFromVersionNumber(versionNumber, minimalReleaseVersions));
 			packageVersionEntity.setDescription("Version %s".formatted(v));
 			return packageVersionEntity;
 		}).collect(Collectors.toSet()));
 
 		// Save in the db the missing versions
-		packageVersionRepository.saveAll(versionsToAddInDb);
+		this.packageVersionRepository.saveAll(versionsToAddInDb);
 	}
 
 	/**
@@ -794,24 +794,24 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private void loadS3ConfigurationPropertiesInDb(Set<String> availableWeasisManagerPackageVersions) {
 		// Retrieve default launch_config and target
-		LaunchConfigEntity defaultLaunchConfig = launchConfigRepository
+		LaunchConfigEntity defaultLaunchConfig = this.launchConfigRepository
 			.findByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode());
-		TargetEntity defaultTarget = targetService.retrieveTargetByName(TargetType.DEFAULT.getCode());
+		TargetEntity defaultTarget = this.targetService.retrieveTargetByName(TargetType.DEFAULT.getCode());
 		// Loop on folder paths
 		availableWeasisManagerPackageVersions.forEach(availableVersion -> {
 			Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
-			PackageVersionEntity packageVersionEntity = retrievePackageVersionEntity(availableVersion);
+			PackageVersionEntity packageVersionEntity = this.retrievePackageVersionEntity(availableVersion);
 
 			// Flag to know if we should use json parsing or properties parsing of
 			// configuration files
-			boolean useJsonParsing = shouldUseJsonParsing(packageVersionEntity);
+			boolean useJsonParsing = this.shouldUseJsonParsing(packageVersionEntity);
 
 			// Needed to be effectively final
 			final OverrideConfigEntity[] defaultOverrideConfig = { null };
 			// Config folder key for this version
 			String configFolderKey = StringUtil.pathWithS3Separator(
 					Paths
-						.get(weasisManagerResourcesPackagesWeasisPackagePath, availableVersion,
+						.get(this.weasisManagerResourcesPackagesWeasisPackagePath, availableVersion,
 								PropertiesFileName.PATH_CONF_FOLDER)
 						.toString());
 
@@ -824,26 +824,26 @@ public class PackageServiceImpl implements PackageService {
 						.toString());
 
 			// Check config folder exist and default config exists
-			if (s3Service.doesS3KeyExists(configFolderKey)
-					&& s3Service.doesS3KeyExists(defaultConfigPropertiesFileKey)) {
+			if (this.s3Service.doesS3KeyExists(configFolderKey)
+					&& this.s3Service.doesS3KeyExists(defaultConfigPropertiesFileKey)) {
 				// Find the default config file for the version to evaluate, extract
 				// properties and build overrideConfigEntity to persist
-				determineDefaultConfigurationFromS3ToPersist(defaultConfigPropertiesFileKey, packageVersionEntity,
+				this.determineDefaultConfigurationFromS3ToPersist(defaultConfigPropertiesFileKey, packageVersionEntity,
 						defaultLaunchConfig, defaultTarget, defaultOverrideConfig, overrideConfigEntities,
 						useJsonParsing);
 
 				// Browse content of folder in order to find other configs (with default
 				// found above)
-				s3Service.retrieveS3KeysFromPrefix(configFolderKey)
-					.forEach(key -> determineNotDefaultConfigurationFromS3ToPersist(key, packageVersionEntity,
+				this.s3Service.retrieveS3KeysFromPrefix(configFolderKey)
+					.forEach(key -> this.determineNotDefaultConfigurationFromS3ToPersist(key, packageVersionEntity,
 							defaultTarget, defaultOverrideConfig, overrideConfigEntities, useJsonParsing));
 			}
 
 			// Modify the properties to take into account the environment properties
-			adaptPropertiesByEnvironment(overrideConfigEntities);
+			this.adaptPropertiesByEnvironment(overrideConfigEntities);
 
 			// Save configuration built in db
-			overrideConfigService.saveAll(overrideConfigEntities);
+			this.overrideConfigService.saveAll(overrideConfigEntities);
 		});
 	}
 
@@ -853,15 +853,15 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private void adaptPropertiesByEnvironment(Set<OverrideConfigEntity> overrideConfigEntities) {
 		overrideConfigEntities.forEach(p -> {
-			if (environmentOverrideProperties.getOverride().containsKey(p.getLaunchConfig().getName())) {
-				environmentOverrideProperties.getOverride().get(p.getLaunchConfig().getName()).keySet().forEach(epc -> {
+			if (this.environmentOverrideProperties.getOverride().containsKey(p.getLaunchConfig().getName())) {
+				this.environmentOverrideProperties.getOverride().get(p.getLaunchConfig().getName()).keySet().forEach(epc -> {
 					if (p.getWeasisPropertyEntities().stream().anyMatch(wpe -> Objects.equals(wpe.getCode(), epc))) {
 						p.getWeasisPropertyEntities()
 							.stream()
 							.filter(wpe -> Objects.equals(wpe.getCode(), epc))
 							.findFirst()
 							.ifPresent(weasisPropertyEntityToModify -> {
-								String envOverrideValue = environmentOverrideProperties.getOverride()
+								String envOverrideValue = this.environmentOverrideProperties.getOverride()
 									.get(p.getLaunchConfig().getName())
 									.get(epc);
 								// Environment override: value + default value
@@ -892,12 +892,12 @@ public class PackageServiceImpl implements PackageService {
 			OverrideConfigEntity[] defaultOverrideConfig, Set<OverrideConfigEntity> overrideConfigEntities,
 			boolean useJsonParsing) {
 		try {
-			if (!overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
+			if (!this.overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity,
 					defaultLaunchConfig, defaultTarget)) {
 				// Read the properties file and fill the entity to save
 				// Keep the default config in order to fill the other config (3d,
 				// dicomizer, etc..) with default values
-				defaultOverrideConfig[0] = extractS3PropertiesAndBuildConfigToPersist(key, defaultLaunchConfig,
+				defaultOverrideConfig[0] = this.extractS3PropertiesAndBuildConfigToPersist(key, defaultLaunchConfig,
 						packageVersionEntity, defaultTarget, null, useJsonParsing);
 				overrideConfigEntities.add(defaultOverrideConfig[0]);
 			}
@@ -927,12 +927,12 @@ public class PackageServiceImpl implements PackageService {
 		String fileName = Paths.get(key).getFileName().toString();
 		try {
 			// Retrieve the launch config based on the file name
-			LaunchConfigEntity launchConfigFound = retrieveLaunchConfigAssociatedToFileName(useJsonParsing, fileName);
+			LaunchConfigEntity launchConfigFound = this.retrieveLaunchConfigAssociatedToFileName(useJsonParsing, fileName);
 
-			if (launchConfigFound != null && !overrideConfigService
+			if (launchConfigFound != null && !this.overrideConfigService
 				.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigFound, defaultTarget)) {
 				// Read the properties file and fill the entity to save
-				overrideConfigEntities.add(extractS3PropertiesAndBuildConfigToPersist(key, launchConfigFound,
+				overrideConfigEntities.add(this.extractS3PropertiesAndBuildConfigToPersist(key, launchConfigFound,
 						packageVersionEntity, defaultTarget, defaultOverrideConfig[0], useJsonParsing));
 			}
 		}
@@ -968,7 +968,7 @@ public class PackageServiceImpl implements PackageService {
 
 		// Retrieve the launch config associated to the parsing of the file name
 		if (launchConfigName != null) {
-			launchConfigFound = launchConfigRepository.findByNameIgnoreCase(launchConfigName);
+			launchConfigFound = this.launchConfigRepository.findByNameIgnoreCase(launchConfigName);
 		}
 		return launchConfigFound;
 	}
@@ -990,7 +990,7 @@ public class PackageServiceImpl implements PackageService {
 		OverrideConfigEntity overrideConfigEntity;
 
 		// Read properties from file
-		try (InputStream inputStream = s3Service.retrieveS3Object(key)) {
+		try (InputStream inputStream = this.s3Service.retrieveS3Object(key)) {
 			overrideConfigEntity = useJsonParsing ? JacksonUtil.deserializeJsonOverrideConfigEntity(inputStream)
 					: JacksonUtil.deserializePropertiesOverrideConfigEntity(inputStream);
 
@@ -998,7 +998,7 @@ public class PackageServiceImpl implements PackageService {
 			// missing attributes.
 			// To remove when not supporting anymore properties config files
 			if (!useJsonParsing) {
-				fillMissingPropertiesViaEnum(overrideConfigEntity);
+				this.fillMissingPropertiesViaEnum(overrideConfigEntity);
 			}
 		}
 		catch (IOException e) {
@@ -1043,7 +1043,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @return mapping minimal version from S3
 	 */
 	List<MinimalReleaseVersion> retrieveS3MinimalReleaseVersions(String key) {
-		try (InputStream responseInputStream = s3Service.retrieveS3Object(key)) {
+		try (InputStream responseInputStream = this.s3Service.retrieveS3Object(key)) {
 			ObjectMapper objectMapper = new ObjectMapper()
 				.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
 
@@ -1076,7 +1076,7 @@ public class PackageServiceImpl implements PackageService {
 			List<MinimalReleaseVersion> minimalReleaseVersions) {
 
 		// Retrieve the different qualifiers
-		Set<String> qualifiers = retrieveDistinctQualifiers(availableWeasisManagerPackageVersions);
+		Set<String> qualifiers = this.retrieveDistinctQualifiers(availableWeasisManagerPackageVersions);
 
 		// Retrieve a map by qualifiers containing a reverse order list of available
 		// package installed in weasis-manager
@@ -1270,7 +1270,7 @@ public class PackageServiceImpl implements PackageService {
 			.collect(Collectors.toSet());
 
 		// No qualifiers
-		if (doesExistAvailablePackageWithoutQualifierAndDefaultQualifierNotFilled(
+		if (this.doesExistAvailablePackageWithoutQualifierAndDefaultQualifierNotFilled(
 				availableWeasisManagerPackageVersions)) {
 			qualifiers.add(PackageUtil.NO_QUALIFIER);
 		}
@@ -1291,7 +1291,7 @@ public class PackageServiceImpl implements PackageService {
 		return !availableWeasisManagerPackageVersions.stream()
 			.filter(av -> !av.contains(StringUtil.HYPHEN))
 			.collect(Collectors.toSet())
-			.isEmpty() && (defaultPackageVersionQualifier == null || defaultPackageVersionQualifier.isBlank());
+			.isEmpty() && (this.defaultPackageVersionQualifier == null || this.defaultPackageVersionQualifier.isBlank());
 	}
 
 	/**
@@ -1300,14 +1300,14 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	private void refreshPackageVersionCache(Map<String, String> availablePackageVersionMapping) {
 		// Remove all the values from package version cache
-		cacheService.removeAllPackageVersion();
+		this.cacheService.removeAllPackageVersion();
 
 		availablePackageVersionMapping.keySet().forEach(key -> {
 			String value = availablePackageVersionMapping.get(key);
 			if (key != null && value != null) {
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
-				cacheService.putPackageVersion(key, retrievePackageVersionEntity(value));
+				this.cacheService.putPackageVersion(key, this.retrievePackageVersionEntity(value));
 			}
 		});
 	}
@@ -1323,7 +1323,7 @@ public class PackageServiceImpl implements PackageService {
 				: null;
 		String versionNumber = version.contains(StringUtil.HYPHEN)
 				? version.substring(0, version.indexOf(StringUtil.HYPHEN)) : version;
-		return packageVersionRepository.findByVersionNumberAndQualifier(versionNumber, qualifier);
+		return this.packageVersionRepository.findByVersionNumberAndQualifier(versionNumber, qualifier);
 	}
 
 }

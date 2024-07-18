@@ -16,7 +16,7 @@ public class PresentationParam implements Serializable {
 	private Graphics graphics;
 
 	public References getReferences() {
-		return references;
+		return this.references;
 	}
 
 	public void setReferences(References references) {
@@ -24,7 +24,7 @@ public class PresentationParam implements Serializable {
 	}
 
 	public Layers getLayers() {
-		return layers;
+		return this.layers;
 	}
 
 	public void setLayers(Layers layers) {
@@ -32,7 +32,7 @@ public class PresentationParam implements Serializable {
 	}
 
 	public Graphics getGraphics() {
-		return graphics;
+		return this.graphics;
 	}
 
 	public void setGraphics(Graphics graphics) {
@@ -44,17 +44,17 @@ public class PresentationParam implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		PresentationParam that = (PresentationParam) o;
-		return Objects.equals(references, that.references) && Objects.equals(layers, that.layers)
-				&& Objects.equals(graphics, that.graphics);
+		return Objects.equals(this.references, that.references) && Objects.equals(this.layers, that.layers)
+				&& Objects.equals(this.graphics, that.graphics);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(references, layers, graphics);
+		return Objects.hash(this.references, this.layers, this.graphics);
 	}
 
 }

@@ -30,7 +30,7 @@ public class LaunchConfigEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Id")
 	@Schema(description = "Launch Config Id")
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long id) {
@@ -43,7 +43,7 @@ public class LaunchConfigEntity implements Serializable {
 	@Schema(description = "Launch Config Name")
 
 	public String getName() {
-		return name;
+		return this.name;
 	}
 
 	public void setName(String name) {
@@ -55,21 +55,21 @@ public class LaunchConfigEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		LaunchConfigEntity that = (LaunchConfigEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(name, that.name);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.name, that.name);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, name);
+		return Objects.hash(this.id, this.name);
 	}
 
 	@Override
 	public String toString() {
-		return "LaunchConfigEntity{" + "id=" + id + ", name='" + name + '\'' + '}';
+		return "LaunchConfigEntity{" + "id=" + this.id + ", name='" + this.name + '\'' + '}';
 	}
 
 }

@@ -14,7 +14,7 @@ public class Image implements Serializable {
 	private String frames;
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -22,7 +22,7 @@ public class Image implements Serializable {
 	}
 
 	public String getFrames() {
-		return frames;
+		return this.frames;
 	}
 
 	public void setFrames(String frames) {
@@ -34,16 +34,16 @@ public class Image implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Image image = (Image) o;
-		return Objects.equals(uuid, image.uuid) && Objects.equals(frames, image.frames);
+		return Objects.equals(this.uuid, image.uuid) && Objects.equals(this.frames, image.frames);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(uuid, frames);
+		return Objects.hash(this.uuid, this.frames);
 	}
 
 }

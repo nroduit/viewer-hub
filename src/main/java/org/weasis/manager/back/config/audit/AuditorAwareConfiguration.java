@@ -19,7 +19,7 @@ public class AuditorAwareConfiguration {
 
 	@Bean
 	AuditorAware<String> auditorProvider() {
-		return auditorAware;
+		return this.auditorAware;
 	}
 
 }

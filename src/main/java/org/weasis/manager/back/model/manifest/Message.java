@@ -16,7 +16,7 @@ public class Message implements Serializable {
 	private ErrorSeverity errorSeverity;
 
 	public String getTitle() {
-		return title;
+		return this.title;
 	}
 
 	public void setTitle(String title) {
@@ -24,7 +24,7 @@ public class Message implements Serializable {
 	}
 
 	public String getDescription() {
-		return description;
+		return this.description;
 	}
 
 	public void setDescription(String description) {
@@ -32,7 +32,7 @@ public class Message implements Serializable {
 	}
 
 	public ErrorSeverity getErrorSeverity() {
-		return errorSeverity;
+		return this.errorSeverity;
 	}
 
 	public void setErrorSeverity(ErrorSeverity errorSeverity) {
@@ -44,23 +44,23 @@ public class Message implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Message message = (Message) o;
-		return Objects.equals(title, message.title) && Objects.equals(description, message.description)
-				&& errorSeverity == message.errorSeverity;
+		return Objects.equals(this.title, message.title) && Objects.equals(this.description, message.description)
+				&& this.errorSeverity == message.errorSeverity;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(title, description, errorSeverity);
+		return Objects.hash(this.title, this.description, this.errorSeverity);
 	}
 
 	@Override
 	public String toString() {
-		return "Message{" + "title='" + title + '\'' + ", description='" + description + '\'' + ", errorSeverity="
-				+ errorSeverity + '}';
+		return "Message{" + "title='" + this.title + '\'' + ", description='" + this.description + '\'' + ", errorSeverity="
+				+ this.errorSeverity + '}';
 	}
 
 }
