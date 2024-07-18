@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
@@ -9,7 +21,12 @@ import org.weasis.manager.back.util.StringUtil;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.weasis.core.util.StringUtil.deAccent;
@@ -240,10 +257,11 @@ public abstract class SearchCriteria implements Serializable {
 			return false;
 		}
 		SearchCriteria that = (SearchCriteria) o;
-		return Objects.equals(this.pro, that.pro) && Objects.equals(this.user, that.user) && Objects.equals(this.host, that.host)
-				&& Objects.equals(this.client, that.client) && Objects.equals(this.extCfg, that.extCfg)
-				&& Objects.equals(this.config, that.config) && Objects.equals(this.arg, that.arg)
-				&& Objects.equals(this.archive, that.archive) && Objects.equals(this.lowerDateTime, that.lowerDateTime)
+		return Objects.equals(this.pro, that.pro) && Objects.equals(this.user, that.user)
+				&& Objects.equals(this.host, that.host) && Objects.equals(this.client, that.client)
+				&& Objects.equals(this.extCfg, that.extCfg) && Objects.equals(this.config, that.config)
+				&& Objects.equals(this.arg, that.arg) && Objects.equals(this.archive, that.archive)
+				&& Objects.equals(this.lowerDateTime, that.lowerDateTime)
 				&& Objects.equals(this.upperDateTime, that.upperDateTime)
 				&& Objects.equals(this.mostRecentResults, that.mostRecentResults)
 				&& Objects.equals(this.modalitiesInStudy, that.modalitiesInStudy)
@@ -252,17 +270,19 @@ public abstract class SearchCriteria implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.pro, this.user, this.host, this.client, this.extCfg, this.config, this.arg, this.archive, this.lowerDateTime, this.upperDateTime,
-                this.mostRecentResults, this.modalitiesInStudy, this.containsInDescription);
+		return Objects.hash(this.pro, this.user, this.host, this.client, this.extCfg, this.config, this.arg,
+				this.archive, this.lowerDateTime, this.upperDateTime, this.mostRecentResults, this.modalitiesInStudy,
+				this.containsInDescription);
 	}
 
 	@Override
 	public String toString() {
-		return "SearchCriteria{" + "pro=" + this.pro + ", user='" + this.user + '\'' + ", host='" + this.host + '\'' + ", client='"
-				+ this.client + '\'' + ", extCfg='" + this.extCfg + '\'' + ", config='" + this.config + '\'' + ", arg=" + this.arg
-				+ ", archive=" + this.archive + ", lowerDateTime=" + this.lowerDateTime + ", upperDateTime=" + this.upperDateTime
-				+ ", mostRecentResults=" + this.mostRecentResults + ", modalitiesInStudy=" + this.modalitiesInStudy
-				+ ", containsInDescription=" + this.containsInDescription + '}';
+		return "SearchCriteria{" + "pro=" + this.pro + ", user='" + this.user + '\'' + ", host='" + this.host + '\''
+				+ ", client='" + this.client + '\'' + ", extCfg='" + this.extCfg + '\'' + ", config='" + this.config
+				+ '\'' + ", arg=" + this.arg + ", archive=" + this.archive + ", lowerDateTime=" + this.lowerDateTime
+				+ ", upperDateTime=" + this.upperDateTime + ", mostRecentResults=" + this.mostRecentResults
+				+ ", modalitiesInStudy=" + this.modalitiesInStudy + ", containsInDescription="
+				+ this.containsInDescription + '}';
 	}
 
 }

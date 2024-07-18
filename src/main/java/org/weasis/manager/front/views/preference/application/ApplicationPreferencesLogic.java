@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.preference.application;
 
 import jakarta.validation.Valid;
@@ -5,7 +17,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.*;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
+import org.weasis.manager.back.model.WeasisModule;
+import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
 import org.weasis.manager.back.service.ModuleService;
 import org.weasis.manager.back.service.ProfileService;
@@ -79,7 +96,8 @@ public class ApplicationPreferencesLogic implements Serializable {
 
 	public void weasisProfileSelection(@Valid TargetEntity user, WeasisProfile weasisProfile) {
 		try {
-			List<WeasisModule> weasisModules = this.moduleService.readWeasisModules(user.getName(), weasisProfile.getName());
+			List<WeasisModule> weasisModules = this.moduleService.readWeasisModules(user.getName(),
+					weasisProfile.getName());
 			this.view.displayWeasisModulesField(weasisModules);
 		}
 		catch (SQLException e) {

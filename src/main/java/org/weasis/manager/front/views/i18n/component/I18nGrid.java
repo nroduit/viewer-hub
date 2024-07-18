@@ -1,11 +1,13 @@
 /*
- * Copyright (c) 2023 WeasisTeam and other contributors.
  *
- * This program and the accompanying materials are made available under the terms of the Eclipse
- * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
- * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  *
- * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  */
 package org.weasis.manager.front.views.i18n.component;
 
@@ -72,8 +74,9 @@ public class I18nGrid extends Grid<I18nEntity> {
 	 * @return column built
 	 */
 	private Column<I18nEntity> addColumnI18n() {
-		return this.addColumn(i18nEntity -> i18nEntity.getQualifier() == null ? i18nEntity.getVersionNumber()
-				: i18nEntity.getVersionNumber() + i18nEntity.getQualifier())
+		return this
+			.addColumn(i18nEntity -> i18nEntity.getQualifier() == null ? i18nEntity.getVersionNumber()
+					: i18nEntity.getVersionNumber() + i18nEntity.getQualifier())
 			.setHeader("I18n version")
 			.setWidth("80%")
 			.setSortable(false)

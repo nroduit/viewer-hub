@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import jakarta.validation.constraints.NotBlank;
@@ -163,16 +175,17 @@ public class PerformanceModel {
 			return false;
 		}
 		PerformanceModel that = (PerformanceModel) o;
-		return Objects.equals(this.userId, that.userId) && Objects.equals(this.host, that.host) && Objects.equals(this.type, that.type)
-				&& Objects.equals(this.seriesUID, that.seriesUID) && Objects.equals(this.modality, that.modality)
-				&& Objects.equals(this.nbImages, that.nbImages) && Objects.equals(this.size, that.size)
-				&& Objects.equals(this.time, that.time) && Objects.equals(this.rate, that.rate)
-				&& Objects.equals(this.errors, that.errors);
+		return Objects.equals(this.userId, that.userId) && Objects.equals(this.host, that.host)
+				&& Objects.equals(this.type, that.type) && Objects.equals(this.seriesUID, that.seriesUID)
+				&& Objects.equals(this.modality, that.modality) && Objects.equals(this.nbImages, that.nbImages)
+				&& Objects.equals(this.size, that.size) && Objects.equals(this.time, that.time)
+				&& Objects.equals(this.rate, that.rate) && Objects.equals(this.errors, that.errors);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.userId, this.host, this.type, this.seriesUID, this.modality, this.nbImages, this.size, this.time, this.rate, this.errors);
+		return Objects.hash(this.userId, this.host, this.type, this.seriesUID, this.modality, this.nbImages, this.size,
+				this.time, this.rate, this.errors);
 	}
 
 }

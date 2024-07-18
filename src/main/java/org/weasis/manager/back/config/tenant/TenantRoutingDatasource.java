@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.config.tenant;
 
 import com.zaxxer.hikari.HikariConfig;
@@ -92,8 +104,9 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 			.forEach(kdb -> {
 				ConnectorProperty connector = connectorConfigurationProperties.getConnectors().get(kdb);
 				targetDataSources.put(kdb,
-						this.createDataSource(connector.getDbConnector().getDriver(), connector.getDbConnector().getUri(),
-								connector.getDbConnector().getUser(), connector.getDbConnector().getPassword(), kdb));
+						this.createDataSource(connector.getDbConnector().getDriver(),
+								connector.getDbConnector().getUri(), connector.getDbConnector().getUser(),
+								connector.getDbConnector().getPassword(), kdb));
 			});
 		this.setTargetDataSources(targetDataSources);
 	}
@@ -128,9 +141,10 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	 * @return Datasource created
 	 */
 	private DataSource createWeasisManagerDataSource() {
-		HikariDataSource dataSource = (HikariDataSource) this.createDataSource(this.weasisManagerDataSourceDriverClassName,
-                this.weasisManagerDataSourceUrl, this.weasisManagerDataSourceUserName, this.weasisManagerDataSourcePassword,
-                this.weasisManagerDataSourceHikariPoolName);
+		HikariDataSource dataSource = (HikariDataSource) this.createDataSource(
+				this.weasisManagerDataSourceDriverClassName, this.weasisManagerDataSourceUrl,
+				this.weasisManagerDataSourceUserName, this.weasisManagerDataSourcePassword,
+				this.weasisManagerDataSourceHikariPoolName);
 		dataSource.setIdleTimeout(this.weasisManagerDataSourceHikariIdleTimeout);
 		return dataSource;
 	}

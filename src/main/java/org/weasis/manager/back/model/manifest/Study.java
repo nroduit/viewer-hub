@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -152,25 +164,27 @@ public class Study implements Serializable {
 			return false;
 		}
 		Study study = (Study) o;
-		return Objects.equals(this.series, study.series) && Objects.equals(this.studyInstanceUID, study.studyInstanceUID)
+		return Objects.equals(this.series, study.series)
+				&& Objects.equals(this.studyInstanceUID, study.studyInstanceUID)
 				&& Objects.equals(this.studyDescription, study.studyDescription)
 				&& Objects.equals(this.studyDate, study.studyDate) && Objects.equals(this.studyTime, study.studyTime)
-				&& Objects.equals(this.accessionNumber, study.accessionNumber) && Objects.equals(this.studyID, study.studyID)
+				&& Objects.equals(this.accessionNumber, study.accessionNumber)
+				&& Objects.equals(this.studyID, study.studyID)
 				&& Objects.equals(this.referringPhysicianName, study.referringPhysicianName);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.series, this.studyInstanceUID, this.studyDescription, this.studyDate, this.studyTime, this.accessionNumber, this.studyID,
-                this.referringPhysicianName);
+		return Objects.hash(this.series, this.studyInstanceUID, this.studyDescription, this.studyDate, this.studyTime,
+				this.accessionNumber, this.studyID, this.referringPhysicianName);
 	}
 
 	@Override
 	public String toString() {
-		return "Study{" + "series=" + this.series + ", studyInstanceUID='" + this.studyInstanceUID + '\'' + ", studyDescription='"
-				+ this.studyDescription + '\'' + ", studyDate=" + this.studyDate + ", studyTime=" + this.studyTime
-				+ ", accessionNumber='" + this.accessionNumber + '\'' + ", studyID='" + this.studyID + '\''
-				+ ", referringPhysicianName='" + this.referringPhysicianName + '\'' + '}';
+		return "Study{" + "series=" + this.series + ", studyInstanceUID='" + this.studyInstanceUID + '\''
+				+ ", studyDescription='" + this.studyDescription + '\'' + ", studyDate=" + this.studyDate
+				+ ", studyTime=" + this.studyTime + ", accessionNumber='" + this.accessionNumber + '\'' + ", studyID='"
+				+ this.studyID + '\'' + ", referringPhysicianName='" + this.referringPhysicianName + '\'' + '}';
 	}
 
 	/**

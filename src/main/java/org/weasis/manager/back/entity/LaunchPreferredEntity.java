@@ -1,8 +1,26 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.entity;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.persistence.*;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
 
 import java.io.Serial;
@@ -73,7 +91,8 @@ public class LaunchPreferredEntity implements Serializable {
 			return false;
 		}
 		LaunchPreferredEntity that = (LaunchPreferredEntity) o;
-		return Objects.equals(this.id, that.id) && Objects.equals(this.type, that.type) && Objects.equals(this.name, that.name);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.type, that.type)
+				&& Objects.equals(this.name, that.name);
 	}
 
 	@Override

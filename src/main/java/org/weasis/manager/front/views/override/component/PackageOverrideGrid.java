@@ -1,11 +1,13 @@
 /*
- * Copyright (c) 2023 Weasis Team and other contributors.
  *
- * This program and the accompanying materials are made available under the terms of the Eclipse
- * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
- * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  *
- * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  */
 package org.weasis.manager.front.views.override.component;
 
@@ -169,10 +171,11 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnPackageVersion() {
-		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getPackageVersion().getQualifier() == null
-				? overrideConfigEntity.getPackageVersion().getVersionNumber()
-				: overrideConfigEntity.getPackageVersion().getVersionNumber()
-						+ overrideConfigEntity.getPackageVersion().getQualifier())
+		return this
+			.addColumn(overrideConfigEntity -> overrideConfigEntity.getPackageVersion().getQualifier() == null
+					? overrideConfigEntity.getPackageVersion().getVersionNumber()
+					: overrideConfigEntity.getPackageVersion().getVersionNumber()
+							+ overrideConfigEntity.getPackageVersion().getQualifier())
 			.setHeader("Package version")
 			.setWidth("20%")
 			.setSortable(false)
@@ -196,7 +199,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnGroup() {
-		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getTarget().getName()).setHeader("Group")
+		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getTarget().getName())
+			.setHeader("Group")
 			.setWidth("20%")
 			.setSortable(false)
 			.setKey("groupColumn");

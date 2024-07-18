@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -12,11 +24,23 @@ import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.enums.QueryLevelType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.model.manifest.Manifest;
-import org.weasis.manager.back.model.property.*;
+import org.weasis.manager.back.model.property.AuthenticationProperty;
+import org.weasis.manager.back.model.property.BasicAuthenticationProperty;
+import org.weasis.manager.back.model.property.ConnectorProperty;
+import org.weasis.manager.back.model.property.DbConnectorProperty;
+import org.weasis.manager.back.model.property.DbConnectorQueryProperty;
+import org.weasis.manager.back.model.property.DicomConnectorProperty;
+import org.weasis.manager.back.model.property.OAuth2AuthenticationProperty;
+import org.weasis.manager.back.model.property.SearchCriteriaProperty;
+import org.weasis.manager.back.model.property.WadoConnectorProperty;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -79,7 +103,7 @@ class ConnectorQueryServiceImplTest {
 
 		// Create mocked service
 		this.connectorQueryService = new ConnectorQueryServiceImpl(this.connectorConfigurationPropertiesMock,
-                this.dbConnectorQueryServiceMock, this.dicomConnectorQueryServiceMock);
+				this.dbConnectorQueryServiceMock, this.dicomConnectorQueryServiceMock);
 	}
 
 	@Test

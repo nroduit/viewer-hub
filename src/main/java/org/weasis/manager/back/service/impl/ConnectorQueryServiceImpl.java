@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -71,8 +83,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 							connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
-							connector);
+					this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest,
+							studyInstanceUids, connector);
 				}
 			}
 		});
@@ -85,8 +97,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					this.dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
-							connector);
+					this.dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest,
+							studyAccessionNumbers, connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest,
@@ -107,8 +119,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 							connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
-							connector);
+					this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest,
+							seriesInstanceUids, connector);
 				}
 			}
 		});
@@ -121,7 +133,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					this.dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connector);
+					this.dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids,
+							connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,

@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -81,7 +93,9 @@ class GroupControllerTest {
 		// Mock service
 		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.USER_GROUP)))
 			.thenReturn(group);
 		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
 			.thenReturn(targetA);
@@ -135,7 +149,9 @@ class GroupControllerTest {
 		// Mock service
 		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.HOST_GROUP)))
 			.thenReturn(group);
 		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(targetA);
@@ -260,7 +276,9 @@ class GroupControllerTest {
 		// Mock service
 		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.USER_GROUP)))
 			.thenReturn(group);
 		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
 			.thenReturn(targetA);
@@ -309,7 +327,9 @@ class GroupControllerTest {
 		// Mock service
 		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.HOST_GROUP)))
 			.thenReturn(group);
 		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(targetA);
@@ -537,7 +557,8 @@ class GroupControllerTest {
 		TargetEntity userB = GroupRepositoryTest.buildTarget(true, 999L, "userB", TargetType.USER);
 
 		// Mock service
-		Mockito.when(this.targetService.retrieveTargetsByIds(Mockito.anyList())).thenReturn(Arrays.asList(userA, userB));
+		Mockito.when(this.targetService.retrieveTargetsByIds(Mockito.anyList()))
+			.thenReturn(Arrays.asList(userA, userB));
 		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
 			.thenReturn(group);
 
@@ -572,7 +593,8 @@ class GroupControllerTest {
 		TargetEntity hostB = GroupRepositoryTest.buildTarget(true, 999L, "hostB", TargetType.HOST);
 
 		// Mock service
-		Mockito.when(this.targetService.retrieveTargetsByIds(Mockito.anyList())).thenReturn(Arrays.asList(hostA, hostB));
+		Mockito.when(this.targetService.retrieveTargetsByIds(Mockito.anyList()))
+			.thenReturn(Arrays.asList(hostA, hostB));
 		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
 			.thenReturn(group);
 

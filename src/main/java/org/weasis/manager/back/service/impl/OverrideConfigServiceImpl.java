@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -6,7 +18,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntityPK;
+import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
 import org.weasis.manager.back.repository.TargetRepository;
@@ -68,8 +84,8 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	@Override
 	public boolean existOverrideConfigWithVersionConfigTarget(PackageVersionEntity packageVersion,
 			LaunchConfigEntity launchConfig, TargetEntity target) {
-		return this.overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersion.getId(),
-				launchConfig.getId(), target.getId());
+		return this.overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(
+				packageVersion.getId(), launchConfig.getId(), target.getId());
 	}
 
 	@Override

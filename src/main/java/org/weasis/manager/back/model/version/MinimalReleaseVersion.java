@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.version;
 
 import org.weasis.manager.back.util.VersionUtil;
@@ -67,7 +79,8 @@ public class MinimalReleaseVersion {
 		}
 		MinimalReleaseVersion that = (MinimalReleaseVersion) o;
 		return Objects.equals(this.releaseVersion, that.releaseVersion)
-				&& Objects.equals(this.minimalVersion, that.minimalVersion) && Objects.equals(this.i18nVersion, that.i18nVersion);
+				&& Objects.equals(this.minimalVersion, that.minimalVersion)
+				&& Objects.equals(this.i18nVersion, that.i18nVersion);
 	}
 
 	@Override
@@ -78,11 +91,13 @@ public class MinimalReleaseVersion {
 	public void cleaningQualifierForReleaseAndMinimalVersion() {
 		// Release version
 		String releaseVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(this.releaseVersion);
-		this.releaseVersion = releaseVersionWithoutQualifier != null ? releaseVersionWithoutQualifier : this.releaseVersion;
+		this.releaseVersion = releaseVersionWithoutQualifier != null ? releaseVersionWithoutQualifier
+				: this.releaseVersion;
 
 		// Minimal version
 		String minimalVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(this.minimalVersion);
-		this.minimalVersion = minimalVersionWithoutQualifier != null ? minimalVersionWithoutQualifier : this.minimalVersion;
+		this.minimalVersion = minimalVersionWithoutQualifier != null ? minimalVersionWithoutQualifier
+				: this.minimalVersion;
 	}
 
 }

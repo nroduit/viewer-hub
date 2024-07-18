@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -77,7 +89,8 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 				target.getId(), profile.getId(), modulesIds);
 
 		// Apply the specification to retrieve results
-		List<PreferenceEntity> preferences = this.preferenceRepository.findAll(Specification.where(preferenceSpecification));
+		List<PreferenceEntity> preferences = this.preferenceRepository
+			.findAll(Specification.where(preferenceSpecification));
 
 		// Transform preference entities into WeasisModule
 		return preferences.stream()

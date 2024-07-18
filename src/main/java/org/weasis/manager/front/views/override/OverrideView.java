@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.override;
 
 import com.vaadin.flow.component.button.Button;
@@ -22,7 +34,11 @@ import org.weasis.manager.back.model.MessageLevel;
 import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
-import org.weasis.manager.front.views.override.component.*;
+import org.weasis.manager.front.views.override.component.AddGroupConfigDialog;
+import org.weasis.manager.front.views.override.component.OverrideConfigGridItemDetail;
+import org.weasis.manager.front.views.override.component.PackageOverrideGrid;
+import org.weasis.manager.front.views.override.component.PackageVersionFileUpload;
+import org.weasis.manager.front.views.override.component.PackageVersionUpload;
 
 import java.io.Serial;
 import java.util.List;
@@ -170,7 +186,8 @@ public class OverrideView extends AbstractView {
 	private void createPackageOverrideGridContextMenu() {
 		GridContextMenu<OverrideConfigEntity> ctxMenu = this.packageOverrideGrid.addContextMenu();
 		this.packageOverrideGrid.getElement()
-			.addEventListener("vaadin-context-menu-before-open", this.packageOverrideGridContextMenuEventListener(ctxMenu));
+			.addEventListener("vaadin-context-menu-before-open",
+					this.packageOverrideGridContextMenuEventListener(ctxMenu));
 	}
 
 	/**
@@ -208,7 +225,7 @@ public class OverrideView extends AbstractView {
 			GridMenuItem<OverrideConfigEntity> deleteContextMenuItem = ctxMenu
 				.addItem("Delete %s ?".formatted(itemSelected));
 			deleteContextMenuItem.addComponentAsFirst(VaadinIcon.TRASH.create());
-			deleteContextMenuItem.addMenuItemClickListener(ev -> ev.getItem().ifPresent(ov -> {
+			deleteContextMenuItem.addMenuItemClickListener((ev) -> ev.getItem().ifPresent((ov) -> {
 				try {
 					// Delete version in volume
 					this.overrideLogic.deleteVersion(ov);
@@ -259,8 +276,9 @@ public class OverrideView extends AbstractView {
 				this.overrideLogic.copyAllValuesFromDefaultGroupExceptId(overrideConfigToCreate);
 
 				// Create target
-				OverrideConfigEntity overrideConfigCreated = this.overrideLogic.doesOverrideConfigAlreadyExists(
-						overrideConfigToCreate) ? null : this.overrideLogic.updateOverrideConfig(overrideConfigToCreate);
+				OverrideConfigEntity overrideConfigCreated = this.overrideLogic
+					.doesOverrideConfigAlreadyExists(overrideConfigToCreate) ? null
+							: this.overrideLogic.updateOverrideConfig(overrideConfigToCreate);
 
 				if (overrideConfigCreated != null) {
 					// OverrideConfig has been created

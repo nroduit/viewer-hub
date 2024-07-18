@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -11,7 +23,12 @@ import org.weasis.manager.back.config.tenant.TenantIdentifierResolver;
 import org.weasis.manager.back.constant.DbQueryConstant;
 import org.weasis.manager.back.model.SearchCriteria;
 import org.weasis.manager.back.model.connector.DbConnectorResult;
-import org.weasis.manager.back.model.manifest.*;
+import org.weasis.manager.back.model.manifest.DicomPatientSex;
+import org.weasis.manager.back.model.manifest.Instance;
+import org.weasis.manager.back.model.manifest.Manifest;
+import org.weasis.manager.back.model.manifest.Patient;
+import org.weasis.manager.back.model.manifest.Serie;
+import org.weasis.manager.back.model.manifest.Study;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.DbConnectorQueryService;
 
@@ -62,8 +79,9 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromStudyInstanceUidsDbConnector(Manifest manifest, Set<String> studyInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_STUDY_INSTANCE_UIDS,
-				studyInstanceUids, connector.getDbConnector().getQuery().getStudyInstanceUidColumn(),
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector,
+				DbQueryConstant.PARAM_STUDY_INSTANCE_UIDS, studyInstanceUids,
+				connector.getDbConnector().getQuery().getStudyInstanceUidColumn(),
 				DbQueryConstant.IN_STUDY_INSTANCE_UID);
 
 		// Update manifest with patients found
@@ -73,8 +91,9 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public void buildFromSeriesInstanceUidsDbConnector(Manifest manifest, Set<String> seriesInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_SERIE_INSTANCE_UIDS,
-				seriesInstanceUids, connector.getDbConnector().getQuery().getSerieInstanceUidColumn(),
+		Set<Patient> patientsFound = this.retrieveDbConnectorResults(connector,
+				DbQueryConstant.PARAM_SERIE_INSTANCE_UIDS, seriesInstanceUids,
+				connector.getDbConnector().getQuery().getSerieInstanceUidColumn(),
 				DbQueryConstant.IN_SERIE_INSTANCE_UID);
 
 		// Update manifest with patients found
@@ -111,10 +130,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 
 		// Execute query
 		List<DbConnectorResult> dbConnectorResults = this.namedParameterJdbcTemplate
-			.query(connector.getDbConnector().getQuery().getSelect() +
-                    DbQueryConstant.AND +
-                    searchColumnName +
-                    inParamName, parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
+			.query(connector.getDbConnector().getQuery().getSelect() + DbQueryConstant.AND + searchColumnName
+					+ inParamName, parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
 
 		// Route to weasis-manager default db
 		this.currentTenant.clear();

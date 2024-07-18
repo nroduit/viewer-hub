@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.repository.specification;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -5,7 +17,11 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntityPK;
+import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
@@ -16,7 +32,9 @@ import org.weasis.manager.front.views.override.component.OverrideConfigFilter;
 import java.util.Arrays;
 import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 
 @DataJpaTest
 class OverrideConfigSpecificationTest {
@@ -88,7 +106,8 @@ class OverrideConfigSpecificationTest {
 		secondOverrideConfig.setTarget(secondGroup);
 
 		// Save in DB
-		Arrays.asList(firstOverrideConfig, secondOverrideConfig).forEach(o -> this.overrideConfigRepository.saveAndFlush(o));
+		Arrays.asList(firstOverrideConfig, secondOverrideConfig)
+			.forEach(o -> this.overrideConfigRepository.saveAndFlush(o));
 	}
 
 	@Test

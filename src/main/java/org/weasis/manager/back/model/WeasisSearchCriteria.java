@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import jakarta.validation.constraints.NotNull;
@@ -88,20 +100,21 @@ public class WeasisSearchCriteria extends SearchCriteria {
 		}
 		WeasisSearchCriteria that = (WeasisSearchCriteria) o;
 		return Objects.equals(this.patientID, that.patientID) && Objects.equals(this.studyUID, that.studyUID)
-				&& Objects.equals(this.accessionNumber, that.accessionNumber) && Objects.equals(this.seriesUID, that.seriesUID)
-				&& Objects.equals(this.objectUID, that.objectUID);
+				&& Objects.equals(this.accessionNumber, that.accessionNumber)
+				&& Objects.equals(this.seriesUID, that.seriesUID) && Objects.equals(this.objectUID, that.objectUID);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(super.hashCode(), this.patientID, this.studyUID, this.accessionNumber, this.seriesUID, this.objectUID);
+		return Objects.hash(super.hashCode(), this.patientID, this.studyUID, this.accessionNumber, this.seriesUID,
+				this.objectUID);
 	}
 
 	@Override
 	public String toString() {
 		return "\nWeasisSearchCriteria{\n" + super.toString() + "\n" + "patientID=" + this.patientID + ",\nstudyUID="
-				+ this.studyUID + ",\naccessionNumber=" + this.accessionNumber + ",\nseriesUID=" + this.seriesUID + ",\nobjectUID="
-				+ this.objectUID + '}';
+				+ this.studyUID + ",\naccessionNumber=" + this.accessionNumber + ",\nseriesUID=" + this.seriesUID
+				+ ",\nobjectUID=" + this.objectUID + '}';
 	}
 
 }

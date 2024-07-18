@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.override.component;
 
 import com.vaadin.flow.component.Key;
@@ -59,9 +71,10 @@ public class AddGroupConfigDialog extends Dialog {
 		// Package version
 		this.packageVersionComboBox = new ComboBox<>();
 		this.packageVersionComboBox.setLabel("Package version");
-		this.packageVersionComboBox.setItemLabelGenerator(packageVersionEntity -> packageVersionEntity.getQualifier() == null
-				? packageVersionEntity.getVersionNumber()
-				: packageVersionEntity.getVersionNumber() + packageVersionEntity.getQualifier());
+		this.packageVersionComboBox
+			.setItemLabelGenerator((packageVersionEntity) -> (packageVersionEntity.getQualifier() == null)
+					? packageVersionEntity.getVersionNumber()
+					: packageVersionEntity.getVersionNumber() + packageVersionEntity.getQualifier());
 		this.packageVersionComboBox.setPlaceholder("Select package version");
 		this.binder.forField(this.packageVersionComboBox)
 			.withValidator(Objects::nonNull, "Package version is mandatory")
@@ -97,10 +110,10 @@ public class AddGroupConfigDialog extends Dialog {
 		this.createButton = new Button("Create");
 
 		// Cancel button
-		Button cancelButton = new Button("Cancel", event -> this.close());
+		Button cancelButton = new Button("Cancel", (event) -> this.close());
 
 		// Cancel action on ESC press
-		Shortcuts.addShortcutListener(this, event -> this.close(), Key.ESCAPE);
+		Shortcuts.addShortcutListener(this, (event) -> this.close(), Key.ESCAPE);
 
 		// Layout Button
 		HorizontalLayout buttonLayout = new HorizontalLayout();

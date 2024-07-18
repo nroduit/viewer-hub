@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -81,8 +93,8 @@ public class S3ServiceImpl implements S3Service {
 	@Override
 	public CompletableFuture<DeleteObjectsResponse> deleteS3Objects(String prefixKey) {
 		if (StringUtils.isNotBlank(prefixKey)) {
-			return this.deleteResource
-				.deleteObjects(this.downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefixKey)));
+			return this.deleteResource.deleteObjects(
+					this.downloadResource.retrieveS3KeysFromPrefix(StringUtil.pathWithS3Separator(prefixKey)));
 		}
 		return CompletableFuture.completedFuture(null);
 	}

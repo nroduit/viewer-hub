@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.association.component;
 
 import com.vaadin.flow.component.dependency.CssImport;
@@ -35,7 +47,8 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnConfigName() {
-		return this.addColumn(launch -> launch.getAssociatedConfig().getName()).setHeader("Config Name")
+		return this.addColumn(launch -> launch.getAssociatedConfig().getName())
+			.setHeader("Config Name")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("configNameColumn");
@@ -46,7 +59,8 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnPreferedName() {
-		return this.addColumn(launch -> launch.getAssociatedPreferred().getName()).setHeader("Prefered Name")
+		return this.addColumn(launch -> launch.getAssociatedPreferred().getName())
+			.setHeader("Prefered Name")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("preferedNameColumn");
@@ -57,7 +71,8 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnPreferedType() {
-		return this.addColumn(launch -> launch.getAssociatedPreferred().getType()).setHeader("Prefered Type")
+		return this.addColumn(launch -> launch.getAssociatedPreferred().getType())
+			.setHeader("Prefered Type")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("preferedTypeColumn");
@@ -68,7 +83,8 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnValue() {
-		return this.addColumn(LaunchEntity::getSelection).setHeader("Value")
+		return this.addColumn(LaunchEntity::getSelection)
+			.setHeader("Value")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("valueColumn");

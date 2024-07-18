@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -19,7 +31,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.controller.exception.NoContentException;
 import org.weasis.manager.back.controller.exception.ParameterException;
@@ -70,7 +89,7 @@ public class LaunchPreferenceController {
 																// host
 	static final String DEFAULT_CONFIG = "default";
 
-	private final String PARAM_PREFERED_TYPE = "preferedType";
+	private static final String PARAM_PREFERED_TYPE = "preferedType";
 
 	private final String REQUEST_ALL = "all";
 
@@ -126,7 +145,8 @@ public class LaunchPreferenceController {
 			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
 			@RequestParam(value = PARAM_CONFIG, required = false) String configParam, HttpServletRequest request) {
-		return this.retrieveLaunchesByUserHostConfigPreferedType(this.REQUEST_ALL, userParam, hostParam, configParam, request);
+		return this.retrieveLaunchesByUserHostConfigPreferedType(this.REQUEST_ALL, userParam, hostParam, configParam,
+				request);
 	}
 
 	@Operation(summary = "Retrieve the Launches depending on user/host/config/preferedType",
@@ -155,7 +175,7 @@ public class LaunchPreferenceController {
 	@GetMapping(value = { "/launch/{preferedType}" },
 			produces = { MediaType.APPLICATION_XML_VALUE, MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<Launches> retrieveLaunchesByRequestedPrefered(
-			@PathVariable(value = this.PARAM_PREFERED_TYPE) String preferedTypeParam,
+			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam,
 			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
 			@RequestParam(value = PARAM_CONFIG, required = false) String configParam, HttpServletRequest request) {
@@ -288,7 +308,7 @@ public class LaunchPreferenceController {
 	 */
 	@GetMapping(value = { "/launch_prefered/{preferedType}" }, produces = { MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPreferedByPreferedType(
-			@PathVariable(value = this.PARAM_PREFERED_TYPE) String preferedTypeParam) {
+			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam) {
 		LOG.debug("retrieveLaunchPreferedByPreferedType");
 		ResponseEntity<List<LaunchPreferredEntity>> responseEntity;
 		if (preferedTypeParam == null || Objects.equals(preferedTypeParam.trim(), "")
@@ -332,7 +352,8 @@ public class LaunchPreferenceController {
 				|| (host != null && this.targetService.retrieveTargetByNameAndType(host, TargetType.HOST) == null
 						&& user == null)
 				|| (user != null && this.targetService.retrieveTargetByNameAndType(user, TargetType.USER) == null
-						&& host != null && this.targetService.retrieveTargetByNameAndType(host, TargetType.HOST) == null);
+						&& host != null
+						&& this.targetService.retrieveTargetByNameAndType(host, TargetType.HOST) == null);
 	}
 
 	@Operation(summary = "Create launches", description = SpringDocUtil.descriptionCreateLaunch,

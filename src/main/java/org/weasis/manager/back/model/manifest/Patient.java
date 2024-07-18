@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -135,13 +147,14 @@ public class Patient implements Serializable {
 				&& Objects.equals(this.patientName, patient.patientName)
 				&& Objects.equals(this.issuerOfPatientID, patient.issuerOfPatientID)
 				&& Objects.equals(this.patientBirthDate, patient.patientBirthDate)
-				&& Objects.equals(this.patientBirthTime, patient.patientBirthTime) && this.patientSex == patient.patientSex;
+				&& Objects.equals(this.patientBirthTime, patient.patientBirthTime)
+				&& this.patientSex == patient.patientSex;
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.studies, this.patientID, this.patientName, this.issuerOfPatientID, this.patientBirthDate, this.patientBirthTime,
-                this.patientSex);
+		return Objects.hash(this.studies, this.patientID, this.patientName, this.issuerOfPatientID,
+				this.patientBirthDate, this.patientBirthTime, this.patientSex);
 	}
 
 	/**
@@ -180,9 +193,10 @@ public class Patient implements Serializable {
 
 	@Override
 	public String toString() {
-		return "Patient{" + "studies=" + this.studies + ", patientID='" + this.patientID + '\'' + ", patientName='" + this.patientName
-				+ '\'' + ", issuerOfPatientID='" + this.issuerOfPatientID + '\'' + ", patientBirthDate=" + this.patientBirthDate
-				+ ", patientBirthTime=" + this.patientBirthTime + ", patientSex=" + this.patientSex + '}';
+		return "Patient{" + "studies=" + this.studies + ", patientID='" + this.patientID + '\'' + ", patientName='"
+				+ this.patientName + '\'' + ", issuerOfPatientID='" + this.issuerOfPatientID + '\''
+				+ ", patientBirthDate=" + this.patientBirthDate + ", patientBirthTime=" + this.patientBirthTime
+				+ ", patientSex=" + this.patientSex + '}';
 	}
 
 }

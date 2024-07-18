@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
@@ -15,7 +27,11 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DataJpaTest
 @Slf4j
@@ -366,8 +382,8 @@ class TargetRepositoryTest {
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndType("name", TargetType.USER_GROUP,
-				pageable);
+		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndType("name",
+				TargetType.USER_GROUP, pageable);
 
 		// Test result
 		assertEquals(1, entities.getNumberOfElements());
@@ -431,8 +447,8 @@ class TargetRepositoryTest {
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetEntity.getName(),
-				TargetType.USER_GROUP, Collections.singleton(targetEntity.getId()), pageable);
+		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndTypeAndIdIn(
+				targetEntity.getName(), TargetType.USER_GROUP, Collections.singleton(targetEntity.getId()), pageable);
 
 		// Test result
 		assertEquals(1, entities.getNumberOfElements());
@@ -500,8 +516,8 @@ class TargetRepositoryTest {
 		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Test result
-		assertEquals(1,
-				this.repository.countByNameContainingIgnoreCaseAndIdIn("name", Collections.singleton(targetEntity.getId())));
+		assertEquals(1, this.repository.countByNameContainingIgnoreCaseAndIdIn("name",
+				Collections.singleton(targetEntity.getId())));
 	}
 
 	/**

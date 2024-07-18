@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -12,13 +24,23 @@ import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
 import org.weasis.manager.back.enums.SearchCriteriaType;
 import org.weasis.manager.back.model.SearchCriteria;
-import org.weasis.manager.back.model.manifest.*;
+import org.weasis.manager.back.model.manifest.DicomPatientSex;
+import org.weasis.manager.back.model.manifest.Instance;
+import org.weasis.manager.back.model.manifest.Manifest;
+import org.weasis.manager.back.model.manifest.Patient;
+import org.weasis.manager.back.model.manifest.Serie;
+import org.weasis.manager.back.model.manifest.Study;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
 import org.weasis.manager.back.util.ConnectorUtil;
 import org.weasis.manager.back.util.DateTimeUtil;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -181,7 +203,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		Set<Patient> patients = new HashSet<>();
 		serieInstanceUids.stream()
 			// Retrieve serie, study and patient
-			.map(serieInstanceUid -> this.retrieveDicomPatientStudySerieFromSerieInstanceUid(serieInstanceUid, connector))
+			.map(serieInstanceUid -> this.retrieveDicomPatientStudySerieFromSerieInstanceUid(serieInstanceUid,
+					connector))
 			.filter(Objects::nonNull)
 			// Retrieve sop instances
 			.forEach(patient -> this.retrieveDicomSopInstancesAndUpdatePatients(connector, patients, patient));
@@ -250,7 +273,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies, serie from serie instance uid and
 		// process dicom query
-		List<Attributes> patientStudySerieAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.SERIES,
+		List<Attributes> patientStudySerieAttributes = this.retrieveDicomQueryResults(connector,
+				QueryRetrieveLevel.SERIES,
 				this.definePatientStudySerieDicomParamsFromSerieInstanceUid(serieInstanceUid), true);
 
 		return this.createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
@@ -533,9 +557,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		patient.getStudies().forEach(study -> study.getSeries().forEach(serie -> {
 			// Define and process dicom query to retrieve sop instances from serie
 			// instance uid and study instance uid
-			List<Attributes> sopInstancesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.IMAGE,
-					this.defineSopInstanceDicomParamsFromStudySerieInstanceUids(study.getStudyInstanceUID(),
-							serie.getSeriesInstanceUID()),
+			List<Attributes> sopInstancesAttributes = this.retrieveDicomQueryResults(connector,
+					QueryRetrieveLevel.IMAGE, this.defineSopInstanceDicomParamsFromStudySerieInstanceUids(
+							study.getStudyInstanceUID(), serie.getSeriesInstanceUID()),
 					false);
 
 			// Retrieve instances from attributes and update serie

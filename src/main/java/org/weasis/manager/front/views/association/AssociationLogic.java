@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.association;
 
 import jakarta.validation.Valid;
@@ -7,7 +19,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
-import org.weasis.manager.back.model.*;
+import org.weasis.manager.back.model.AssociationModel;
+import org.weasis.manager.back.model.AssociationModelFilter;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.back.service.AssociationService;
 
 import java.util.List;
@@ -71,7 +88,8 @@ public class AssociationLogic {
 	public void updateAssociationModel(AssociationModel associationModel) {
 
 		// Update BelongToMemberOf association
-		this.associationService.updateBelongToMemberOf(associationModel.getTarget(), associationModel.getBelongToMemberOf());
+		this.associationService.updateBelongToMemberOf(associationModel.getTarget(),
+				associationModel.getBelongToMemberOf());
 	}
 
 	/**

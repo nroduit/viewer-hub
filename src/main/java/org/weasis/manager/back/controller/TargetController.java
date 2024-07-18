@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,7 +27,12 @@ import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.entity.TargetEntity;
@@ -40,7 +57,7 @@ import java.util.Objects;
 public class TargetController {
 
 	// Params
-	private final String PARAM_TARGET_NAME = "targetName";
+	private static final String PARAM_TARGET_NAME = "targetName";
 
 	// Result
 	private static final String RESULT_GROUP_ASSOCIATION_TARGET_DELETED = "Group associations and target deleted";
@@ -104,7 +121,7 @@ public class TargetController {
 		LOG.debug("TargetController -> createTarget");
 
 		ResponseEntity<List<TargetEntity>> response;
-		if (targets.isEmpty() || targets.stream().anyMatch(t -> t.getName() == null || t.getType() == null)) {
+		if (targets.isEmpty() || targets.stream().anyMatch((t) -> t.getName() == null || t.getType() == null)) {
 			// case there is an error in the request body or empty list
 			throw new ParameterException("Targets not created: wrong parameters");
 		}
@@ -141,7 +158,7 @@ public class TargetController {
 	 * @return RESULT_GROUP_ASSOCIATION_TARGET_DELETED if ok or error message otherwise
 	 */
 	@DeleteMapping(produces = { MediaType.APPLICATION_JSON_VALUE })
-	public ResponseEntity<String> deleteTarget(@RequestParam(value = this.PARAM_TARGET_NAME) String targetName) {
+	public ResponseEntity<String> deleteTarget(@RequestParam(PARAM_TARGET_NAME) String targetName) {
 		LOG.debug("TargetController -> deleteTarget");
 
 		// Check target name: exists and not associated to a launch entity

@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -67,11 +79,12 @@ class WeasisModuleServiceImplTest {
 		Mockito.when(this.preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
 			.thenReturn(Collections.singletonList(preferenceEntity));
 		// Target
-		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.any(String.class))).thenReturn(targetEntity);
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.any(String.class)))
+			.thenReturn(targetEntity);
 
 		// Create service
-		this.moduleService = new ModuleServiceImpl(this.preferenceRepositoryMock, this.moduleRepositoryMock, this.profileRepositoryMock,
-                this.targetRepositoryMock);
+		this.moduleService = new ModuleServiceImpl(this.preferenceRepositoryMock, this.moduleRepositoryMock,
+				this.profileRepositoryMock, this.targetRepositoryMock);
 	}
 
 	/**

@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -13,7 +25,13 @@ import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.controller.exception.TechnicalException;
 import org.weasis.manager.back.controller.exception.WeasisException;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.GroupEntity;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.LaunchEntity;
+import org.weasis.manager.back.entity.LaunchEntityPK;
+import org.weasis.manager.back.entity.LaunchPreferredEntity;
+import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.entity.comparator.LaunchByTargetOrderComparator;
 import org.weasis.manager.back.entity.comparator.TargetOrderComparator;
 import org.weasis.manager.back.enums.LaunchConfigType;
@@ -35,7 +53,12 @@ import org.weasis.manager.back.util.MultiValueMapUtil;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.XmlUtil;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
@@ -150,7 +173,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findByNameIgnoreCase(config);
 
 		// Retrieve the groups of the host/user and sort them by priority
-		List<TargetEntity> targetsToLookFor = new ArrayList<>(this.retrieveTargetsToLookFor(host, user).stream()
+		List<TargetEntity> targetsToLookFor = new ArrayList<>(this.retrieveTargetsToLookFor(host, user)
+			.stream()
 			.filter(g -> Objects.equals(g.getType(), TargetType.USER_GROUP)
 					|| Objects.equals(g.getType(), TargetType.HOST_GROUP))
 			.toList());
@@ -216,7 +240,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	}
 
 	private void fillFreeMarkerPropertiesDefaultTarget(MultiValueMap<String, String> launchProperties) {
-		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID, this.retrieveDefaultTarget().getId().toString());
+		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID,
+				this.retrieveDefaultTarget().getId().toString());
 		launchProperties.add(PackageUtil.PROPERTIES_GROUP_NAME, this.retrieveDefaultTarget().getName());
 	}
 
@@ -680,8 +705,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		List<LaunchEntity> launches = this.launchRepository.findAll(Specification.where(launchSpecification));
 
 		// Fill the launches' associated entities
-		this.fillAssociatedEntitiesLaunches(Collections.singletonList(group), launchPreferedEntities, launchConfigEntities,
-				launches);
+		this.fillAssociatedEntitiesLaunches(Collections.singletonList(group), launchPreferedEntities,
+				launchConfigEntities, launches);
 
 		// Sort launches by targets' order
 		launches.sort(new LaunchByTargetOrderComparator());

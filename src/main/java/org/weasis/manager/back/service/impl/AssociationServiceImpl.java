@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -18,7 +30,11 @@ import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.TargetService;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -54,8 +70,8 @@ public class AssociationServiceImpl implements AssociationService {
 			Pageable pageable) {
 		return this.targetService
 			.retrieveTargets(this.hasFilterInputBelongToMemberOf(associationModelFilter),
-					this.retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
-					associationModelFilter.getTargetType(), pageable)
+					this.retrieveIdsFilterBelongToMemberOf(associationModelFilter),
+					associationModelFilter.getTargetName(), associationModelFilter.getTargetType(), pageable)
 			.map(targetEntity -> {
 				AssociationModel associationModel = new AssociationModel();
 				associationModel.setTarget(targetEntity);
@@ -150,8 +166,8 @@ public class AssociationServiceImpl implements AssociationService {
 				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchPreferredId()).collect(Collectors.toList()));
 
 		// Fill the associated entities
-		this.launchService.fillAssociatedEntitiesLaunches(Collections.singletonList(targetEntity), launchPreferedEntities,
-				launchConfigEntities, launches);
+		this.launchService.fillAssociatedEntitiesLaunches(Collections.singletonList(targetEntity),
+				launchPreferedEntities, launchConfigEntities, launches);
 
 		return launches;
 	}

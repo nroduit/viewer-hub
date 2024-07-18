@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -130,9 +142,11 @@ public class Serie implements Serializable {
 			return false;
 		}
 		Serie serie = (Serie) o;
-		return Objects.equals(this.instances, serie.instances) && Objects.equals(this.seriesInstanceUID, serie.seriesInstanceUID)
+		return Objects.equals(this.instances, serie.instances)
+				&& Objects.equals(this.seriesInstanceUID, serie.seriesInstanceUID)
 				&& Objects.equals(this.seriesDescription, serie.seriesDescription)
-				&& Objects.equals(this.seriesNumber, serie.seriesNumber) && Objects.equals(this.modality, serie.modality)
+				&& Objects.equals(this.seriesNumber, serie.seriesNumber)
+				&& Objects.equals(this.modality, serie.modality)
 				&& Objects.equals(this.wadoTransferSyntaxUID, serie.wadoTransferSyntaxUID)
 				&& Objects.equals(this.wadoCompressionRate, serie.wadoCompressionRate)
 				&& Objects.equals(this.directDownloadThumbnail, serie.directDownloadThumbnail);
@@ -140,16 +154,16 @@ public class Serie implements Serializable {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(this.instances, this.seriesInstanceUID, this.seriesDescription, this.seriesNumber, this.modality,
-                this.wadoTransferSyntaxUID, this.wadoCompressionRate, this.directDownloadThumbnail);
+		return Objects.hash(this.instances, this.seriesInstanceUID, this.seriesDescription, this.seriesNumber,
+				this.modality, this.wadoTransferSyntaxUID, this.wadoCompressionRate, this.directDownloadThumbnail);
 	}
 
 	@Override
 	public String toString() {
 		return "Serie{" + "instances=" + this.instances + ", seriesInstanceUID='" + this.seriesInstanceUID + '\''
-				+ ", seriesDescription='" + this.seriesDescription + '\'' + ", seriesNumber=" + this.seriesNumber + ", modality='"
-				+ this.modality + '\'' + ", wadoTransferSyntaxUID='" + this.wadoTransferSyntaxUID + '\''
-				+ ", wadoCompressionRate=" + this.wadoCompressionRate + ", directDownloadThumbnail='"
+				+ ", seriesDescription='" + this.seriesDescription + '\'' + ", seriesNumber=" + this.seriesNumber
+				+ ", modality='" + this.modality + '\'' + ", wadoTransferSyntaxUID='" + this.wadoTransferSyntaxUID
+				+ '\'' + ", wadoCompressionRate=" + this.wadoCompressionRate + ", directDownloadThumbnail='"
 				+ this.directDownloadThumbnail + '\'' + '}';
 	}
 

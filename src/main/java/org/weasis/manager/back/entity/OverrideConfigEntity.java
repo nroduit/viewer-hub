@@ -1,11 +1,35 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.entity;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.CascadeType;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ManyToOne;
+import jakarta.persistence.MapsId;
+import jakarta.persistence.OneToMany;
+import jakarta.persistence.OneToOne;
+import jakarta.persistence.Table;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.NoArgsConstructor;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -51,6 +75,7 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	// =====================================
 	// ========== Properties ===============
 	// =====================================
+	@Builder.Default
 	@JsonProperty("weasisPreferences")
 	@JsonManagedReference
 	@OneToMany(mappedBy = "overrideConfigEntity", cascade = CascadeType.ALL, orphanRemoval = true,
@@ -59,7 +84,7 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 
 	/**
 	 * Copy default properties
-	 * @param defaultOverrideConfig Default OverrideConfigEntity
+	 * @param defaultOverrideConfig default OverrideConfigEntity
 	 */
 	public void replaceNullOrNotExistingPropertiesByDefault(OverrideConfigEntity defaultOverrideConfig) {
 		if (defaultOverrideConfig != null) {
@@ -67,7 +92,7 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 			this.weasisPropertyEntities.forEach(p -> {
 				WeasisPropertyEntity defaultWeasisPropertyFound = defaultOverrideConfig.getWeasisPropertyEntities()
 					.stream()
-					.filter(dp -> Objects.equals(p.getCode(), dp.getCode()))
+					.filter((dp) -> Objects.equals(p.getCode(), dp.getCode()))
 					.findFirst()
 					.orElse(null);
 				p.replaceNullByDefault(defaultWeasisPropertyFound);
@@ -81,12 +106,12 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 			List<String> missingCodes = defaultOverrideConfig.getWeasisPropertyEntities()
 				.stream()
 				.map(WeasisPropertyEntity::getCode)
-				.filter(element -> !codesOfPropertiesToEvaluate.contains(element))
+				.filter((element) -> !codesOfPropertiesToEvaluate.contains(element))
 				.toList();
 
 			List<WeasisPropertyEntity> propertiesToAdd = defaultOverrideConfig.getWeasisPropertyEntities()
 				.stream()
-				.filter(p -> missingCodes.contains(p.getCode()))
+				.filter((p) -> missingCodes.contains(p.getCode()))
 				.toList();
 
 			ArrayList<WeasisPropertyEntity> modifiableList = new ArrayList<>(this.weasisPropertyEntities);

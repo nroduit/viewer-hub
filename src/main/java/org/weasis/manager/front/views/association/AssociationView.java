@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.association;
 
 import com.vaadin.flow.component.AbstractField;
@@ -22,14 +34,22 @@ import org.springframework.security.access.annotation.Secured;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.*;
+import org.weasis.manager.back.model.AssociationModel;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.front.layouts.MainLayout;
 import org.weasis.manager.front.views.AbstractView;
 import org.weasis.manager.front.views.association.component.AssociationAddUserDialog;
 import org.weasis.manager.front.views.association.component.AssociationGrid;
 import org.weasis.manager.front.views.association.component.LaunchGrid;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 
 /**
  * View managing associations
@@ -277,11 +297,12 @@ public class AssociationView extends AbstractView {
 			// accordion
 			for (TargetEntity belongToMemberOfTarget : associationModelSelected.getBelongToMemberOf()) {
 				// Retrieve launches corresponding to the target BelongToMemberOf
-				List<LaunchEntity> launchesBelongToMemberOf = this.associationLogic.retrieveLaunches(belongToMemberOfTarget);
+				List<LaunchEntity> launchesBelongToMemberOf = this.associationLogic
+					.retrieveLaunches(belongToMemberOfTarget);
 
 				// Find duplicates between launches selected and belongTo/memberOf target
-				List<LaunchEntity> launchesDuplicates = this.associationLogic.retrieveLaunchesDuplicates(launchesSelected,
-						launchesBelongToMemberOf);
+				List<LaunchEntity> launchesDuplicates = this.associationLogic
+					.retrieveLaunchesDuplicates(launchesSelected, launchesBelongToMemberOf);
 				globalLaunchDuplicates.addAll(launchesDuplicates);
 
 				if (launchesBelongToMemberOf != null && !launchesBelongToMemberOf.isEmpty()) {

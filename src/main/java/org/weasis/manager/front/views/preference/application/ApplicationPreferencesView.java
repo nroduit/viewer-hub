@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.preference.application;
 
 import com.vaadin.flow.component.Component;
@@ -225,8 +237,10 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 					ApplicationPreferencesView.this.logic.userSelection(ApplicationPreferencesView.this.selectedUser);
 				}
 				else {
-					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.weasisProfileSelector);
-					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.weasisModuleSelector);
+					ApplicationPreferencesView.this
+						.clearAndDisable(ApplicationPreferencesView.this.weasisProfileSelector);
+					ApplicationPreferencesView.this
+						.clearAndDisable(ApplicationPreferencesView.this.weasisModuleSelector);
 					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.preferencesFld);
 
 					ApplicationPreferencesView.this.userSelector.focus();
@@ -253,10 +267,13 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 			public void valueChanged(ValueChangeEvent<WeasisProfile> event) {
 				if (event.getValue() != null) {
 					ApplicationPreferencesView.this.selectedWeasisProfile = event.getValue();
-					ApplicationPreferencesView.this.logic.weasisProfileSelection(ApplicationPreferencesView.this.selectedUser, ApplicationPreferencesView.this.selectedWeasisProfile);
+					ApplicationPreferencesView.this.logic.weasisProfileSelection(
+							ApplicationPreferencesView.this.selectedUser,
+							ApplicationPreferencesView.this.selectedWeasisProfile);
 				}
 				else {
-					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.weasisModuleSelector);
+					ApplicationPreferencesView.this
+						.clearAndDisable(ApplicationPreferencesView.this.weasisModuleSelector);
 					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.preferencesFld);
 
 					ApplicationPreferencesView.this.weasisProfileSelector.focus();
@@ -284,7 +301,10 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 			public void valueChanged(ValueChangeEvent<WeasisModule> event) {
 				if (event.getValue() != null) {
 					ApplicationPreferencesView.this.selectedWeasisModule = event.getValue();
-					ApplicationPreferencesView.this.logic.weasisModuleSelection(ApplicationPreferencesView.this.selectedUser, ApplicationPreferencesView.this.selectedWeasisProfile, ApplicationPreferencesView.this.selectedWeasisModule);
+					ApplicationPreferencesView.this.logic.weasisModuleSelection(
+							ApplicationPreferencesView.this.selectedUser,
+							ApplicationPreferencesView.this.selectedWeasisProfile,
+							ApplicationPreferencesView.this.selectedWeasisModule);
 				}
 				else {
 					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.preferencesFld);

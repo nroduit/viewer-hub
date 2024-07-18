@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -82,7 +94,7 @@ class ApplicationPreferenceServiceImplTest {
 
 		// Build the mocked target service
 		this.applicationPreferenceService = new ApplicationPreferenceServiceImpl(this.preferenceRepositoryMock,
-                this.profileRepositoryMock, this.moduleRepositoryMock, this.targetRepositoryMock);
+				this.profileRepositoryMock, this.moduleRepositoryMock, this.targetRepositoryMock);
 	}
 
 	/**
@@ -112,7 +124,8 @@ class ApplicationPreferenceServiceImplTest {
 	@Test
 	void readWeasisPreferencesTest() throws SQLException {
 		// Call service
-		String toTest = this.applicationPreferenceService.readWeasisPreferences("user", "profileName", "moduleName", true);
+		String toTest = this.applicationPreferenceService.readWeasisPreferences("user", "profileName", "moduleName",
+				true);
 
 		// Test results
 		assertEquals("Content", toTest);
@@ -126,8 +139,8 @@ class ApplicationPreferenceServiceImplTest {
 	@Test
 	void updateWeasisPreferencesTest() throws SQLException {
 		// Call service
-		OperationType toTest = this.applicationPreferenceService.updateWeasisPreferences("user", "profileName", "moduleName",
-				"preferences");
+		OperationType toTest = this.applicationPreferenceService.updateWeasisPreferences("user", "profileName",
+				"moduleName", "preferences");
 
 		// Test results
 		assertEquals(OperationType.UPDATE, toTest);

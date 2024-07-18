@@ -1,7 +1,24 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
-import jakarta.persistence.*;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
 
 import java.io.Serial;
 import java.io.Serializable;
@@ -90,9 +107,9 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 
 	@Override
 	public String toString() {
-		return "PackageVersionEntity{" + "id=" + this.id + ", versionNumber='" + this.versionNumber + '\'' + ", qualifier='"
-				+ this.qualifier + '\'' + ", i18nVersion='" + this.i18nVersion + '\'' + ", description='" + this.description + '\''
-				+ '}';
+		return "PackageVersionEntity{" + "id=" + this.id + ", versionNumber='" + this.versionNumber + '\''
+				+ ", qualifier='" + this.qualifier + '\'' + ", i18nVersion='" + this.i18nVersion + '\''
+				+ ", description='" + this.description + '\'' + '}';
 	}
 
 }

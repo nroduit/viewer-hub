@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -126,7 +138,8 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 		}
 		else {
 			// Retrieve Preference By User/Module/Profile names
-			PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
+			PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName,
+					profileName);
 			Long preferencesId = preference != null ? preference.getId() : null;
 
 			if (preferencesId == null) {
@@ -156,7 +169,8 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	private PreferenceEntity buildNewApplicationPreference(String user, Long profileId, Long moduleId,
 			String preference) throws SQLException {
 		PreferenceEntity preferenceEntity = new PreferenceEntity();
-		preferenceEntity.setTarget(this.targetRepository.findOptionalByNameIgnoreCase(user).orElseThrow(SQLException::new));
+		preferenceEntity
+			.setTarget(this.targetRepository.findOptionalByNameIgnoreCase(user).orElseThrow(SQLException::new));
 		preferenceEntity.setProfile(this.profileRepository.findById(profileId).orElseThrow(SQLException::new));
 		preferenceEntity.setModule(this.moduleRepository.findById(moduleId).orElseThrow(SQLException::new));
 		preferenceEntity.setContent(preference);

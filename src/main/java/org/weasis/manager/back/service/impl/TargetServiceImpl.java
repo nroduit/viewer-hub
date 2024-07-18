@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -161,7 +173,8 @@ public class TargetServiceImpl implements TargetService {
 				targetsFound = this.targetRepository.findByNameContainingIgnoreCase(targetName, pageable);
 			}
 			else {
-				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndType(targetName, targetType, pageable);
+				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndType(targetName, targetType,
+						pageable);
 			}
 		}
 		else {
@@ -174,8 +187,8 @@ public class TargetServiceImpl implements TargetService {
 						idsFilterBelongToMemberOf, pageable);
 			}
 			else {
-				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,
-						idsFilterBelongToMemberOf, pageable);
+				targetsFound = this.targetRepository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetName,
+						targetType, idsFilterBelongToMemberOf, pageable);
 			}
 		}
 
@@ -211,7 +224,8 @@ public class TargetServiceImpl implements TargetService {
 				count = this.targetRepository.countByIdIn(idsFilterBelongToMemberOf);
 			}
 			else if (checkFiltersTargetNameNotEmptyAndTypeEmpty) {
-				count = this.targetRepository.countByNameContainingIgnoreCaseAndIdIn(targetName, idsFilterBelongToMemberOf);
+				count = this.targetRepository.countByNameContainingIgnoreCaseAndIdIn(targetName,
+						idsFilterBelongToMemberOf);
 			}
 			else {
 				count = this.targetRepository.countByNameContainingIgnoreCaseAndTypeAndIdIn(targetName, targetType,

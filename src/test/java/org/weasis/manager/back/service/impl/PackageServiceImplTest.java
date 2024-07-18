@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.jetbrains.annotations.NotNull;
@@ -27,7 +39,11 @@ import java.io.IOException;
 import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Paths;
-import java.util.*;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.mockito.ArgumentMatchers.any;
@@ -152,7 +168,8 @@ class PackageServiceImplTest {
 			.thenReturn(new FileInputStream(ResourceUtils.getFile("classpath:weasis/mapping-minimal-version.json")));
 
 		// Call method
-		List<MinimalReleaseVersion> minimalReleaseVersions = this.packageService.retrieveS3MinimalReleaseVersions("key");
+		List<MinimalReleaseVersion> minimalReleaseVersions = this.packageService
+			.retrieveS3MinimalReleaseVersions("key");
 
 		// Test results
 		MinimalReleaseVersion minimalReleaseVersionExample = new MinimalReleaseVersion();
@@ -188,7 +205,8 @@ class PackageServiceImplTest {
 		Mockito.when(this.s3Service.doesS3KeyExists(any())).thenReturn(true);
 		ReflectionTestUtils.setField(this.packageService, "weasisManagerResourcesPackagesWeasisPackagePath",
 				"/resources/packages/weasis/package");
-		ReflectionTestUtils.setField(this.packageService, "weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath",
+		ReflectionTestUtils.setField(this.packageService,
+				"weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath",
 				"/resources/packages/weasis/mapping-minimal-version.json");
 		Mockito.when(this.s3Service.retrieveS3KeysFromPrefix(any()))
 			.thenReturn(Set.of("resources/packages/weasis/package/4.1.0-QUALIFIER/test"));
@@ -216,12 +234,14 @@ class PackageServiceImplTest {
 		packageVersionEntity402HUG.setVersionNumber("4.0.2");
 		packageVersionEntity402HUG.setQualifier("-HUG");
 
-		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.3-HUG"))).thenReturn(packageVersionEntity402HUG);
+		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.3-HUG")))
+			.thenReturn(packageVersionEntity402HUG);
 		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.2" + PackageUtil.NO_QUALIFIER)))
 			.thenReturn(packageVersionEntity401);
 		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.3" + PackageUtil.NO_QUALIFIER)))
 			.thenReturn(packageVersionEntity401);
-		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.2-HUG"))).thenReturn(packageVersionEntity402HUG);
+		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.2-HUG")))
+			.thenReturn(packageVersionEntity402HUG);
 		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionNumber", "4.0.2");
 
 		// Call and test method

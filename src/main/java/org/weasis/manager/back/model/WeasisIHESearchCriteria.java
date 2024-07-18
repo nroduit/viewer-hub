@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import org.weasis.manager.back.enums.IHERequestType;
@@ -132,7 +144,8 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 		}
 		WeasisIHESearchCriteria that = (WeasisIHESearchCriteria) o;
 		return this.requestType == that.requestType && Objects.equals(this.patientID, that.patientID)
-				&& Objects.equals(this.studyUID, that.studyUID) && Objects.equals(this.accessionNumber, that.accessionNumber)
+				&& Objects.equals(this.studyUID, that.studyUID)
+				&& Objects.equals(this.accessionNumber, that.accessionNumber)
 				&& Objects.equals(this.patientName, that.patientName)
 				&& Objects.equals(this.patientBirthDate, that.patientBirthDate)
 				&& Objects.equals(this.viewerType, that.viewerType)
@@ -142,17 +155,17 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(super.hashCode(), this.requestType, this.patientID, this.studyUID, this.accessionNumber, this.patientName,
-                this.patientBirthDate, this.viewerType, this.diagnosticQuality, this.keyImagesOnly);
+		return Objects.hash(super.hashCode(), this.requestType, this.patientID, this.studyUID, this.accessionNumber,
+				this.patientName, this.patientBirthDate, this.viewerType, this.diagnosticQuality, this.keyImagesOnly);
 	}
 
 	@Override
 	public String toString() {
 		return "\nWeasisIHESearchCriteria{\n" + super.toString() + "\n" + "requestType=" + this.requestType
 				+ ",\npatientID='" + this.patientID + '\'' + ",\nstudyUID=" + this.studyUID + ",\naccessionNumber="
-				+ this.accessionNumber + ",\npatientName='" + this.patientName + '\'' + ",\npatientBirthDate=" + this.patientBirthDate
-				+ ",\nviewerType='" + this.viewerType + '\'' + ",\ndiagnosticQuality=" + this.diagnosticQuality
-				+ ",\nkeyImagesOnly=" + this.keyImagesOnly + '}';
+				+ this.accessionNumber + ",\npatientName='" + this.patientName + '\'' + ",\npatientBirthDate="
+				+ this.patientBirthDate + ",\nviewerType='" + this.viewerType + '\'' + ",\ndiagnosticQuality="
+				+ this.diagnosticQuality + ",\nkeyImagesOnly=" + this.keyImagesOnly + '}';
 	}
 
 }

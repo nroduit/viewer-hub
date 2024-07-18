@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -16,14 +28,23 @@ import org.springframework.stereotype.Service;
 import org.weasis.manager.back.config.properties.EnvironmentOverrideProperties;
 import org.weasis.manager.back.constant.PropertiesFileName;
 import org.weasis.manager.back.controller.exception.TechnicalException;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntityPK;
+import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
+import org.weasis.manager.back.entity.WeasisPropertyEntity;
 import org.weasis.manager.back.enums.LaunchConfigType;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.enums.WeasisProperties;
 import org.weasis.manager.back.model.version.MinimalReleaseVersion;
 import org.weasis.manager.back.repository.LaunchConfigRepository;
 import org.weasis.manager.back.repository.PackageVersionRepository;
-import org.weasis.manager.back.service.*;
+import org.weasis.manager.back.service.CacheService;
+import org.weasis.manager.back.service.OverrideConfigService;
+import org.weasis.manager.back.service.PackageService;
+import org.weasis.manager.back.service.S3Service;
+import org.weasis.manager.back.service.TargetService;
 import org.weasis.manager.back.util.JacksonUtil;
 import org.weasis.manager.back.util.PackageUtil;
 import org.weasis.manager.back.util.StringUtil;
@@ -39,7 +60,16 @@ import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -47,7 +77,12 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 import java.util.zip.ZipOutputStream;
 
-import static org.weasis.manager.back.constant.PropertiesFileName.*;
+import static org.weasis.manager.back.constant.PropertiesFileName.BIN_DIST_WEASIS_PATH;
+import static org.weasis.manager.back.constant.PropertiesFileName.BIN_DIST_WEASIS_RESOURCES_PATH;
+import static org.weasis.manager.back.constant.PropertiesFileName.CONF_FOLDER_NAME;
+import static org.weasis.manager.back.constant.PropertiesFileName.EXT_CONFIG_PROPERTIES_FILENAME;
+import static org.weasis.manager.back.constant.PropertiesFileName.RESOURCES_ZIP_FILE_NAME;
+import static org.weasis.manager.back.constant.PropertiesFileName.VERSION_COMPATIBILITY_FILE_NAME;
 
 @Service
 @Slf4j
@@ -117,15 +152,15 @@ public class PackageServiceImpl implements PackageService {
 			Set<String> availableWeasisManagerPackageVersions = this.retrieveS3AvailableWeasisManagerPackageVersions();
 
 			// Read mapping minimal version from existing releases
-			List<MinimalReleaseVersion> minimalReleaseVersions = this.retrieveS3MinimalReleaseVersions(
-                    this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+			List<MinimalReleaseVersion> minimalReleaseVersions = this
+				.retrieveS3MinimalReleaseVersions(this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 
 			// Check if a package version is missing in DB and add it if necessary
 			this.refreshPackageVersionInDb(availableWeasisManagerPackageVersions, minimalReleaseVersions);
 
 			// Refresh cache
-			this.refreshPackageVersionCache(this.determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions,
-					minimalReleaseVersions));
+			this.refreshPackageVersionCache(this.determineAvailablePackageVersionMapping(
+					availableWeasisManagerPackageVersions, minimalReleaseVersions));
 
 			// Load configurations properties in db if not already present
 			this.loadS3ConfigurationPropertiesInDb(availableWeasisManagerPackageVersions);
@@ -144,7 +179,8 @@ public class PackageServiceImpl implements PackageService {
 				// recent version and refresh cache and db
 
 				// Upload version package in S3
-				List<CompletableFuture<PutObjectResponse>> completableFutures = this.uploadVersionInS3(fileData, outDir);
+				List<CompletableFuture<PutObjectResponse>> completableFutures = this.uploadVersionInS3(fileData,
+						outDir);
 
 				// Manage zip of the resources folder when all future are terminated
 				this.handleZipResourceFolder(fileData, completableFutures, outDir);
@@ -297,21 +333,21 @@ public class PackageServiceImpl implements PackageService {
 			// version
 			ComparableVersion maxVersionToImport = this.retrieveMaxReleaseVersion(toImportFilePath);
 			// Read mapping minimal version from existing file and get max release version
-			ComparableVersion maxVersionExisting = this.retrieveMaxReleaseVersion(
-                    this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+			ComparableVersion maxVersionExisting = this
+				.retrieveMaxReleaseVersion(this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 
 			// If max release version is the file to import: replace the previous file
 			if (maxVersionToImport != null && maxVersionExisting != null
 					&& maxVersionToImport.compareTo(maxVersionExisting) > 0) {
 				// Replace file
 				return this.s3Service.copyS3ObjectFromTo(toImportFilePath,
-                        this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+						this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 			}
 		}
 		else {
 			// Copy directly the file in the resources package folder
 			return this.s3Service.copyS3ObjectFromTo(toImportFilePath,
-                    this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
+					this.weasisManagerResourcesPackagesWeasisMappingMinimalVersionPath);
 		}
 		return CompletableFuture.completedFuture(null);
 	}
@@ -323,7 +359,8 @@ public class PackageServiceImpl implements PackageService {
 	 */
 	@Nullable
 	private ComparableVersion retrieveMaxReleaseVersion(String mappingMinimalVersionFilePath) {
-		return this.retrieveS3MinimalReleaseVersions(mappingMinimalVersionFilePath).stream()
+		return this.retrieveS3MinimalReleaseVersions(mappingMinimalVersionFilePath)
+			.stream()
 			.map(MinimalReleaseVersion::getReleaseVersion)
 			.map(ComparableVersion::new)
 			.max(Comparator.naturalOrder())
@@ -544,7 +581,8 @@ public class PackageServiceImpl implements PackageService {
 					Path filePath = outDir.resolve(ze.getName().substring(BIN_DIST_WEASIS_PATH.length()));
 					if (!ze.isDirectory()) {
 						// Copy file from zip to s3
-						CompletableFuture<PutObjectResponse> completableFuture = this.extractZippedFileToS3(zis, filePath);
+						CompletableFuture<PutObjectResponse> completableFuture = this.extractZippedFileToS3(zis,
+								filePath);
 						if (completableFuture != null) {
 							// add in list to wait all the futures to be processed
 							futures.add(completableFuture);
@@ -591,7 +629,8 @@ public class PackageServiceImpl implements PackageService {
 		PackageVersionEntity availablePackageVersionToUse;
 		// Retrieve default qualifier (handle no qualifier case)
 		String defaultQualifierToUse = this.defaultPackageVersionQualifier == null
-				|| this.defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER : this.defaultPackageVersionQualifier;
+				|| this.defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER
+						: this.defaultPackageVersionQualifier;
 
 		if (qualifier == null && weasisVersionRequested == null) {
 			availablePackageVersionToUse = this.cacheService
@@ -688,16 +727,17 @@ public class PackageServiceImpl implements PackageService {
 		// group is default
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			return this.s3Service.deleteS3Objects("%s/%s%s".formatted(this.weasisManagerResourcesPackagesWeasisPackagePath,
-					overrideConfigEntity.getPackageVersion().getVersionNumber(),
-					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
-							: overrideConfigEntity.getPackageVersion().getQualifier()));
+			return this.s3Service
+				.deleteS3Objects("%s/%s%s".formatted(this.weasisManagerResourcesPackagesWeasisPackagePath,
+						overrideConfigEntity.getPackageVersion().getVersionNumber(),
+						overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
+								: overrideConfigEntity.getPackageVersion().getQualifier()));
 		}
 		// Case delete only the config version selected (properties file) only if the
 		// group is default
 		else if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
 			return this.s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(
-                    this.weasisManagerResourcesPackagesWeasisPackagePath,
+					this.weasisManagerResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier(),
@@ -746,7 +786,8 @@ public class PackageServiceImpl implements PackageService {
 			String versionNumber = v.substring(0, v.indexOf(StringUtil.HYPHEN));
 			packageVersionEntity.setVersionNumber(versionNumber);
 			packageVersionEntity.setQualifier(v.substring(v.indexOf(StringUtil.HYPHEN)));
-			packageVersionEntity.setI18nVersion(this.retrieveI18nFromVersionNumber(versionNumber, minimalReleaseVersions));
+			packageVersionEntity
+				.setI18nVersion(this.retrieveI18nFromVersionNumber(versionNumber, minimalReleaseVersions));
 			packageVersionEntity.setDescription("Version %s".formatted(v));
 			return packageVersionEntity;
 		}).collect(Collectors.toSet()));
@@ -854,22 +895,27 @@ public class PackageServiceImpl implements PackageService {
 	private void adaptPropertiesByEnvironment(Set<OverrideConfigEntity> overrideConfigEntities) {
 		overrideConfigEntities.forEach(p -> {
 			if (this.environmentOverrideProperties.getOverride().containsKey(p.getLaunchConfig().getName())) {
-				this.environmentOverrideProperties.getOverride().get(p.getLaunchConfig().getName()).keySet().forEach(epc -> {
-					if (p.getWeasisPropertyEntities().stream().anyMatch(wpe -> Objects.equals(wpe.getCode(), epc))) {
-						p.getWeasisPropertyEntities()
+				this.environmentOverrideProperties.getOverride()
+					.get(p.getLaunchConfig().getName())
+					.keySet()
+					.forEach(epc -> {
+						if (p.getWeasisPropertyEntities()
 							.stream()
-							.filter(wpe -> Objects.equals(wpe.getCode(), epc))
-							.findFirst()
-							.ifPresent(weasisPropertyEntityToModify -> {
-								String envOverrideValue = this.environmentOverrideProperties.getOverride()
-									.get(p.getLaunchConfig().getName())
-									.get(epc);
-								// Environment override: value + default value
-								weasisPropertyEntityToModify.setValue(envOverrideValue);
-								weasisPropertyEntityToModify.setDefaultValue(envOverrideValue);
-							});
-					}
-				});
+							.anyMatch(wpe -> Objects.equals(wpe.getCode(), epc))) {
+							p.getWeasisPropertyEntities()
+								.stream()
+								.filter(wpe -> Objects.equals(wpe.getCode(), epc))
+								.findFirst()
+								.ifPresent(weasisPropertyEntityToModify -> {
+									String envOverrideValue = this.environmentOverrideProperties.getOverride()
+										.get(p.getLaunchConfig().getName())
+										.get(epc);
+									// Environment override: value + default value
+									weasisPropertyEntityToModify.setValue(envOverrideValue);
+									weasisPropertyEntityToModify.setDefaultValue(envOverrideValue);
+								});
+						}
+					});
 			}
 		});
 	}
@@ -927,7 +973,8 @@ public class PackageServiceImpl implements PackageService {
 		String fileName = Paths.get(key).getFileName().toString();
 		try {
 			// Retrieve the launch config based on the file name
-			LaunchConfigEntity launchConfigFound = this.retrieveLaunchConfigAssociatedToFileName(useJsonParsing, fileName);
+			LaunchConfigEntity launchConfigFound = this.retrieveLaunchConfigAssociatedToFileName(useJsonParsing,
+					fileName);
 
 			if (launchConfigFound != null && !this.overrideConfigService
 				.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigFound, defaultTarget)) {
@@ -1291,7 +1338,8 @@ public class PackageServiceImpl implements PackageService {
 		return !availableWeasisManagerPackageVersions.stream()
 			.filter(av -> !av.contains(StringUtil.HYPHEN))
 			.collect(Collectors.toSet())
-			.isEmpty() && (this.defaultPackageVersionQualifier == null || this.defaultPackageVersionQualifier.isBlank());
+			.isEmpty()
+				&& (this.defaultPackageVersionQualifier == null || this.defaultPackageVersionQualifier.isBlank());
 	}
 
 	/**
