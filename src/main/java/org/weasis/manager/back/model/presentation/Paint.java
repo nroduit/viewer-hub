@@ -12,7 +12,7 @@ public class Paint implements Serializable {
 	private String rgb;
 
 	public String getRgb() {
-		return rgb;
+		return this.rgb;
 	}
 
 	public void setRgb(String rgb) {
@@ -24,16 +24,16 @@ public class Paint implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Paint paint = (Paint) o;
-		return Objects.equals(rgb, paint.rgb);
+		return Objects.equals(this.rgb, paint.rgb);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(rgb);
+		return Objects.hash(this.rgb);
 	}
 
 }

@@ -58,25 +58,25 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 		this.overrideDataProvider = overrideDataProvider;
 
 		// Set size for the grid
-		setWidthFull();
-		setHeight(86, Unit.PERCENTAGE);
+		this.setWidthFull();
+		this.setHeight(86, Unit.PERCENTAGE);
 
 		// Themes of the grid
-		addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
+		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Build columns
 		// Package version
-		Column<OverrideConfigEntity> packageVersionColumn = addColumnPackageVersion();
+		Column<OverrideConfigEntity> packageVersionColumn = this.addColumnPackageVersion();
 		// Launch Config
-		Column<OverrideConfigEntity> launchConfigColumn = addColumnLaunchConfig();
+		Column<OverrideConfigEntity> launchConfigColumn = this.addColumnLaunchConfig();
 		// Group
-		Column<OverrideConfigEntity> groupColumn = addColumnGroup();
+		Column<OverrideConfigEntity> groupColumn = this.addColumnGroup();
 
 		// Item Details
-		setItemDetailsRenderer(createOverrideConfigDetails());
+		this.setItemDetailsRenderer(this.createOverrideConfigDetails());
 
 		// Create filters on rows
-		createFiltersOnRows(packageVersionColumn, launchConfigColumn, groupColumn);
+		this.createFiltersOnRows(packageVersionColumn, launchConfigColumn, groupColumn);
 	}
 
 	/**
@@ -84,9 +84,9 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return the renderer created
 	 */
 	private ComponentRenderer<OverrideConfigGridItemDetail, OverrideConfigEntity> createOverrideConfigDetails() {
-		overrideConfigGridItemDetail = new OverrideConfigGridItemDetail(
-				overrideDataProvider.getOverrideLogic().getOverrideView());
-		return new ComponentRenderer<>(() -> overrideConfigGridItemDetail,
+		this.overrideConfigGridItemDetail = new OverrideConfigGridItemDetail(
+				this.overrideDataProvider.getOverrideLogic().getOverrideView());
+		return new ComponentRenderer<>(() -> this.overrideConfigGridItemDetail,
 				OverrideConfigGridItemDetail::buildDetailsToDisplay);
 	}
 
@@ -99,15 +99,15 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	private void createFiltersOnRows(Column<OverrideConfigEntity> packageVersionColumn,
 			Column<OverrideConfigEntity> launchConfigColumn, Column<OverrideConfigEntity> groupColumn) {
 		// Filters
-		HeaderRow filterRow = appendHeaderRow();
-		overrideConfigFilter = new OverrideConfigFilter();
+		HeaderRow filterRow = this.appendHeaderRow();
+		this.overrideConfigFilter = new OverrideConfigFilter();
 
 		// Package version filter
-		createPackageVersionFilter(packageVersionColumn, filterRow);
+		this.createPackageVersionFilter(packageVersionColumn, filterRow);
 		// Launch config filter
-		createLaunchConfigFilter(launchConfigColumn, filterRow);
+		this.createLaunchConfigFilter(launchConfigColumn, filterRow);
 		// Group filter
-		createGroupFilter(groupColumn, filterRow);
+		this.createGroupFilter(groupColumn, filterRow);
 	}
 
 	/**
@@ -118,8 +118,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	private void createPackageVersionFilter(Column<OverrideConfigEntity> packageVersionColumn, HeaderRow filterRow) {
 		TextField packageVersionField = new TextField();
 		packageVersionField.addValueChangeListener(event -> {
-			overrideConfigFilter.setPackageVersion(event.getValue());
-			overrideDataProvider.refreshAll();
+			this.overrideConfigFilter.setPackageVersion(event.getValue());
+			this.overrideDataProvider.refreshAll();
 		});
 		packageVersionField.setValueChangeMode(ValueChangeMode.EAGER);
 		filterRow.getCell(packageVersionColumn).setComponent(packageVersionField);
@@ -136,8 +136,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	private void createLaunchConfigFilter(Column<OverrideConfigEntity> launchConfigColumn, HeaderRow filterRow) {
 		TextField launchConfigField = new TextField();
 		launchConfigField.addValueChangeListener(event -> {
-			overrideConfigFilter.setLaunchConfig(event.getValue());
-			overrideDataProvider.refreshAll();
+			this.overrideConfigFilter.setLaunchConfig(event.getValue());
+			this.overrideDataProvider.refreshAll();
 		});
 		launchConfigField.setValueChangeMode(ValueChangeMode.EAGER);
 		filterRow.getCell(launchConfigColumn).setComponent(launchConfigField);
@@ -154,8 +154,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	private void createGroupFilter(Column<OverrideConfigEntity> groupColumn, HeaderRow filterRow) {
 		TextField groupField = new TextField();
 		groupField.addValueChangeListener(event -> {
-			overrideConfigFilter.setGroup(event.getValue());
-			overrideDataProvider.refreshAll();
+			this.overrideConfigFilter.setGroup(event.getValue());
+			this.overrideDataProvider.refreshAll();
 		});
 		groupField.setValueChangeMode(ValueChangeMode.EAGER);
 		filterRow.getCell(groupColumn).setComponent(groupField);
@@ -169,7 +169,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnPackageVersion() {
-		return addColumn(overrideConfigEntity -> overrideConfigEntity.getPackageVersion().getQualifier() == null
+		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getPackageVersion().getQualifier() == null
 				? overrideConfigEntity.getPackageVersion().getVersionNumber()
 				: overrideConfigEntity.getPackageVersion().getVersionNumber()
 						+ overrideConfigEntity.getPackageVersion().getQualifier())
@@ -184,7 +184,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnLaunchConfig() {
-		return addColumn(overrideConfigEntity -> overrideConfigEntity.getLaunchConfig().getName())
+		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getLaunchConfig().getName())
 			.setHeader("Launch config")
 			.setWidth("20%")
 			.setSortable(false)
@@ -196,7 +196,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnGroup() {
-		return addColumn(overrideConfigEntity -> overrideConfigEntity.getTarget().getName()).setHeader("Group")
+		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getTarget().getName()).setHeader("Group")
 			.setWidth("20%")
 			.setSortable(false)
 			.setKey("groupColumn");

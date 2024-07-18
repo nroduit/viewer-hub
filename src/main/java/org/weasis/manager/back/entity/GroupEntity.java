@@ -22,7 +22,7 @@ public class GroupEntity implements Serializable {
 	@EmbeddedId
 	@JsonGetter("association")
 	public GroupEntityPK getGroupEntityPK() {
-		return groupEntityPK;
+		return this.groupEntityPK;
 	}
 
 	public void setGroupEntityPK(GroupEntityPK groupEntityPK) {
@@ -34,16 +34,16 @@ public class GroupEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		GroupEntity that = (GroupEntity) o;
-		return Objects.equals(groupEntityPK, that.groupEntityPK);
+		return Objects.equals(this.groupEntityPK, that.groupEntityPK);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(groupEntityPK);
+		return Objects.hash(this.groupEntityPK);
 	}
 
 }

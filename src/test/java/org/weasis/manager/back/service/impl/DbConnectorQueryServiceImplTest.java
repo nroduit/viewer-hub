@@ -45,7 +45,7 @@ class DbConnectorQueryServiceImplTest {
 		dbConnectorResults.add(dbConnectorResult);
 
 		Mockito
-			.when(namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+			.when(this.namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(RowMapper.class)))
 			.thenReturn(dbConnectorResults);
 
@@ -58,11 +58,11 @@ class DbConnectorQueryServiceImplTest {
 				new AuthenticationProperty(false, new OAuth2AuthenticationProperty("url"),
 						new BasicAuthenticationProperty("url", "login", "password")),
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
-		connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),
+		this.connectorProperty = new ConnectorProperty("idDb", ConnectorType.DB, new SearchCriteriaProperty(new HashSet<>()),
 				wadoConnectorProperty, dbConnectorProperty, null);
 
 		// Create mocked service
-		dbConnectorQueryService = new DbConnectorQueryServiceImpl(currentTenantMock, namedParameterJdbcTemplateMock);
+		this.dbConnectorQueryService = new DbConnectorQueryServiceImpl(this.currentTenantMock, this.namedParameterJdbcTemplateMock);
 	}
 
 	@Test
@@ -73,15 +73,15 @@ class DbConnectorQueryServiceImplTest {
 		studyAccessionNumbers.add("studyAccessionNumber");
 
 		// Call service
-		dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
-				connectorProperty);
+		this.dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
+                this.connectorProperty);
 
 		// Test results
-		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
+		Mockito.verify(this.namedParameterJdbcTemplateMock, Mockito.times(1))
 			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(BeanPropertyRowMapper.class));
-		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).clear();
 	}
 
 	@Test
@@ -93,15 +93,15 @@ class DbConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connectorProperty,
+		this.dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, this.connectorProperty,
 				weasisSearchCriteria);
 
 		// Test results
-		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
+		Mockito.verify(this.namedParameterJdbcTemplateMock, Mockito.times(1))
 			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(BeanPropertyRowMapper.class));
-		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).clear();
 	}
 
 	@Test
@@ -112,14 +112,14 @@ class DbConnectorQueryServiceImplTest {
 		studyInstanceUids.add("studyInstanceUids");
 
 		// Call service
-		dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids, connectorProperty);
+		this.dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids, this.connectorProperty);
 
 		// Test results
-		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
+		Mockito.verify(this.namedParameterJdbcTemplateMock, Mockito.times(1))
 			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(BeanPropertyRowMapper.class));
-		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).clear();
 	}
 
 	@Test
@@ -130,14 +130,14 @@ class DbConnectorQueryServiceImplTest {
 		seriesInstanceUids.add("seriesInstanceUids");
 
 		// Call service
-		dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids, connectorProperty);
+		this.dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids, this.connectorProperty);
 
 		// Test results
-		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
+		Mockito.verify(this.namedParameterJdbcTemplateMock, Mockito.times(1))
 			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(BeanPropertyRowMapper.class));
-		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).clear();
 	}
 
 	@Test
@@ -148,14 +148,14 @@ class DbConnectorQueryServiceImplTest {
 		sopInstanceUids.add("sopInstanceUids");
 
 		// Call service
-		dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connectorProperty);
+		this.dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, this.connectorProperty);
 
 		// Test results
-		Mockito.verify(currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
-		Mockito.verify(namedParameterJdbcTemplateMock, Mockito.times(1))
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());
+		Mockito.verify(this.namedParameterJdbcTemplateMock, Mockito.times(1))
 			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(BeanPropertyRowMapper.class));
-		Mockito.verify(currentTenantMock, Mockito.times(1)).clear();
+		Mockito.verify(this.currentTenantMock, Mockito.times(1)).clear();
 	}
 
 }

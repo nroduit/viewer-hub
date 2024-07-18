@@ -32,7 +32,7 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	@Schema(description = "Id of the package version")
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long id) {
@@ -40,7 +40,7 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	}
 
 	public String getVersionNumber() {
-		return versionNumber;
+		return this.versionNumber;
 	}
 
 	public void setVersionNumber(String versionNumber) {
@@ -48,7 +48,7 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	}
 
 	public String getQualifier() {
-		return qualifier;
+		return this.qualifier;
 	}
 
 	public void setQualifier(String qualifier) {
@@ -56,7 +56,7 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	}
 
 	public String getI18nVersion() {
-		return i18nVersion;
+		return this.i18nVersion;
 	}
 
 	public void setI18nVersion(String i18nVersion) {
@@ -64,7 +64,7 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	}
 
 	public String getDescription() {
-		return description;
+		return this.description;
 	}
 
 	public void setDescription(String description) {
@@ -75,23 +75,23 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	public boolean equals(Object o) {
 		if (this == o)
 			return true;
-		if (o == null || getClass() != o.getClass())
+		if (o == null || this.getClass() != o.getClass())
 			return false;
 		PackageVersionEntity that = (PackageVersionEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(versionNumber, that.versionNumber)
-				&& Objects.equals(qualifier, that.qualifier) && Objects.equals(i18nVersion, that.i18nVersion)
-				&& Objects.equals(description, that.description);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.versionNumber, that.versionNumber)
+				&& Objects.equals(this.qualifier, that.qualifier) && Objects.equals(this.i18nVersion, that.i18nVersion)
+				&& Objects.equals(this.description, that.description);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, versionNumber, qualifier, i18nVersion, description);
+		return Objects.hash(this.id, this.versionNumber, this.qualifier, this.i18nVersion, this.description);
 	}
 
 	@Override
 	public String toString() {
-		return "PackageVersionEntity{" + "id=" + id + ", versionNumber='" + versionNumber + '\'' + ", qualifier='"
-				+ qualifier + '\'' + ", i18nVersion='" + i18nVersion + '\'' + ", description='" + description + '\''
+		return "PackageVersionEntity{" + "id=" + this.id + ", versionNumber='" + this.versionNumber + '\'' + ", qualifier='"
+				+ this.qualifier + '\'' + ", i18nVersion='" + this.i18nVersion + '\'' + ", description='" + this.description + '\''
 				+ '}';
 	}
 

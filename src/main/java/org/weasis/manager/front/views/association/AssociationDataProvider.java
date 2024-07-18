@@ -40,18 +40,18 @@ public class AssociationDataProvider<T> extends FilterablePageableDataProvider<T
 	@Override
 	protected Page<T> fetchFromBackEnd(Query<T, AssociationModelFilter> query, Pageable pageable) {
 		AssociationModelFilter filter = query.getFilter().orElse(new AssociationModelFilter());
-		return (Page<T>) associationLogic.retrieveAssociationModels(filter, pageable);
+		return (Page<T>) this.associationLogic.retrieveAssociationModels(filter, pageable);
 	}
 
 	@Override
 	protected List<QuerySortOrder> getDefaultSortOrders() {
-		return defaultSortOrders;
+		return this.defaultSortOrders;
 	}
 
 	@Override
 	protected int sizeInBackEnd(Query<T, AssociationModelFilter> query) {
 		AssociationModelFilter filter = query.getFilter().orElse(new AssociationModelFilter());
-		return associationLogic.countAssociationModels(filter);
+		return this.associationLogic.countAssociationModels(filter);
 	}
 
 }

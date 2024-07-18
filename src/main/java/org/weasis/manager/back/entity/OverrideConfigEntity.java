@@ -64,7 +64,7 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 	public void replaceNullOrNotExistingPropertiesByDefault(OverrideConfigEntity defaultOverrideConfig) {
 		if (defaultOverrideConfig != null) {
 			// Handle existing property with value null
-			weasisPropertyEntities.forEach(p -> {
+			this.weasisPropertyEntities.forEach(p -> {
 				WeasisPropertyEntity defaultWeasisPropertyFound = defaultOverrideConfig.getWeasisPropertyEntities()
 					.stream()
 					.filter(dp -> Objects.equals(p.getCode(), dp.getCode()))
@@ -74,7 +74,7 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 			});
 
 			// Handle missing property whereas it is existing in default
-			List<String> codesOfPropertiesToEvaluate = weasisPropertyEntities.stream()
+			List<String> codesOfPropertiesToEvaluate = this.weasisPropertyEntities.stream()
 				.map(WeasisPropertyEntity::getCode)
 				.toList();
 
@@ -89,16 +89,16 @@ public class OverrideConfigEntity extends AuditEntity implements Serializable {
 				.filter(p -> missingCodes.contains(p.getCode()))
 				.toList();
 
-			ArrayList<WeasisPropertyEntity> modifiableList = new ArrayList<>(weasisPropertyEntities);
+			ArrayList<WeasisPropertyEntity> modifiableList = new ArrayList<>(this.weasisPropertyEntities);
 			modifiableList.addAll(propertiesToAdd.stream().map(WeasisPropertyEntity::copy).toList());
-			setWeasisPropertyEntities(modifiableList);
+			this.setWeasisPropertyEntities(modifiableList);
 		}
 	}
 
 	@Override
 	public String toString() {
-		return "OverrideConfigEntity{" + "packageVersion=" + packageVersion + ", launchConfig=" + launchConfig
-				+ ", target=" + target + '}';
+		return "OverrideConfigEntity{" + "packageVersion=" + this.packageVersion + ", launchConfig=" + this.launchConfig
+				+ ", target=" + this.target + '}';
 	}
 
 }

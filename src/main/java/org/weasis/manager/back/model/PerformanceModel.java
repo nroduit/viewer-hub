@@ -75,7 +75,7 @@ public class PerformanceModel {
 	}
 
 	public String getUserId() {
-		return userId;
+		return this.userId;
 	}
 
 	public void setUserId(String userId) {
@@ -83,7 +83,7 @@ public class PerformanceModel {
 	}
 
 	public String getType() {
-		return type;
+		return this.type;
 	}
 
 	public void setType(String type) {
@@ -91,7 +91,7 @@ public class PerformanceModel {
 	}
 
 	public String getSeriesUID() {
-		return seriesUID;
+		return this.seriesUID;
 	}
 
 	public void setSeriesUID(String seriesUID) {
@@ -99,7 +99,7 @@ public class PerformanceModel {
 	}
 
 	public String getModality() {
-		return modality;
+		return this.modality;
 	}
 
 	public void setModality(String modality) {
@@ -107,7 +107,7 @@ public class PerformanceModel {
 	}
 
 	public Integer getNbImages() {
-		return nbImages;
+		return this.nbImages;
 	}
 
 	public void setNbImages(Integer nbImages) {
@@ -115,7 +115,7 @@ public class PerformanceModel {
 	}
 
 	public Long getSize() {
-		return size;
+		return this.size;
 	}
 
 	public void setSize(Long size) {
@@ -123,7 +123,7 @@ public class PerformanceModel {
 	}
 
 	public Long getTime() {
-		return time;
+		return this.time;
 	}
 
 	public void setTime(Long time) {
@@ -131,7 +131,7 @@ public class PerformanceModel {
 	}
 
 	public String getRate() {
-		return rate;
+		return this.rate;
 	}
 
 	public void setRate(String rate) {
@@ -139,7 +139,7 @@ public class PerformanceModel {
 	}
 
 	public String getHost() {
-		return host;
+		return this.host;
 	}
 
 	public void setHost(String host) {
@@ -147,7 +147,7 @@ public class PerformanceModel {
 	}
 
 	public Integer getErrors() {
-		return errors;
+		return this.errors;
 	}
 
 	public void setErrors(Integer errors) {
@@ -159,20 +159,20 @@ public class PerformanceModel {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		PerformanceModel that = (PerformanceModel) o;
-		return Objects.equals(userId, that.userId) && Objects.equals(host, that.host) && Objects.equals(type, that.type)
-				&& Objects.equals(seriesUID, that.seriesUID) && Objects.equals(modality, that.modality)
-				&& Objects.equals(nbImages, that.nbImages) && Objects.equals(size, that.size)
-				&& Objects.equals(time, that.time) && Objects.equals(rate, that.rate)
-				&& Objects.equals(errors, that.errors);
+		return Objects.equals(this.userId, that.userId) && Objects.equals(this.host, that.host) && Objects.equals(this.type, that.type)
+				&& Objects.equals(this.seriesUID, that.seriesUID) && Objects.equals(this.modality, that.modality)
+				&& Objects.equals(this.nbImages, that.nbImages) && Objects.equals(this.size, that.size)
+				&& Objects.equals(this.time, that.time) && Objects.equals(this.rate, that.rate)
+				&& Objects.equals(this.errors, that.errors);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(userId, host, type, seriesUID, modality, nbImages, size, time, rate, errors);
+		return Objects.hash(this.userId, this.host, this.type, this.seriesUID, this.modality, this.nbImages, this.size, this.time, this.rate, this.errors);
 	}
 
 }

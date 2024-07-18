@@ -45,18 +45,18 @@ public class PreferenceByUserProfileModuleSpecification implements Specification
 		Path<Long> pTargetId = root.get("target").get("id");
 
 		// Target id
-		if (targetId != null) {
-			predicates.add(cb.equal(pTargetId, targetId));
+		if (this.targetId != null) {
+			predicates.add(cb.equal(pTargetId, this.targetId));
 		}
 
 		// Profile Id
-		if (profileId != null) {
-			predicates.add(cb.equal(pProfileId, profileId));
+		if (this.profileId != null) {
+			predicates.add(cb.equal(pProfileId, this.profileId));
 		}
 
 		// Module ids
-		if (moduleIds != null && !moduleIds.isEmpty()) {
-			predicates.add(pModuleId.in(moduleIds));
+		if (this.moduleIds != null && !this.moduleIds.isEmpty()) {
+			predicates.add(pModuleId.in(this.moduleIds));
 		}
 
 		return cb.and(predicates.toArray(new Predicate[] {}));

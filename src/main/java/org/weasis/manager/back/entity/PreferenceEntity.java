@@ -37,7 +37,7 @@ public class PreferenceEntity implements Serializable {
 	@Column(name = "id", nullable = false)
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	public Long getId() {
-		return id;
+		return this.id;
 	}
 
 	public void setId(Long weaPrefNId) {
@@ -47,7 +47,7 @@ public class PreferenceEntity implements Serializable {
 	@ManyToOne
 	@JoinColumn(name = "target_id")
 	public TargetEntity getTarget() {
-		return target;
+		return this.target;
 	}
 
 	public void setTarget(@Valid TargetEntity target) {
@@ -57,7 +57,7 @@ public class PreferenceEntity implements Serializable {
 	@Basic
 	@Column(name = "content")
 	public String getContent() {
-		return content;
+		return this.content;
 	}
 
 	public void setContent(String content) {
@@ -67,7 +67,7 @@ public class PreferenceEntity implements Serializable {
 	@Basic
 	@Column(name = "creation_date")
 	public LocalDateTime getCreationDate() {
-		return creationDate;
+		return this.creationDate;
 	}
 
 	public void setCreationDate(LocalDateTime creationDate) {
@@ -77,7 +77,7 @@ public class PreferenceEntity implements Serializable {
 	@Basic
 	@Column(name = "update_date")
 	public LocalDateTime getUpdateDate() {
-		return updateDate;
+		return this.updateDate;
 	}
 
 	public void setUpdateDate(LocalDateTime updateDate) {
@@ -87,7 +87,7 @@ public class PreferenceEntity implements Serializable {
 	@ManyToOne
 	@JoinColumn(name = "module_id")
 	public ModuleEntity getModule() {
-		return module;
+		return this.module;
 	}
 
 	public void setModule(ModuleEntity module) {
@@ -97,7 +97,7 @@ public class PreferenceEntity implements Serializable {
 	@ManyToOne
 	@JoinColumn(name = "profile_id")
 	public ProfileEntity getProfile() {
-		return profile;
+		return this.profile;
 	}
 
 	public void setProfile(ProfileEntity profile) {
@@ -109,19 +109,19 @@ public class PreferenceEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		PreferenceEntity that = (PreferenceEntity) o;
-		return Objects.equals(id, that.id) && Objects.equals(module, that.module)
-				&& Objects.equals(profile, that.profile) && Objects.equals(target, that.target)
-				&& Objects.equals(content, that.content) && Objects.equals(creationDate, that.creationDate)
-				&& Objects.equals(updateDate, that.updateDate);
+		return Objects.equals(this.id, that.id) && Objects.equals(this.module, that.module)
+				&& Objects.equals(this.profile, that.profile) && Objects.equals(this.target, that.target)
+				&& Objects.equals(this.content, that.content) && Objects.equals(this.creationDate, that.creationDate)
+				&& Objects.equals(this.updateDate, that.updateDate);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(id, target, module, content, profile, creationDate, updateDate);
+		return Objects.hash(this.id, this.target, this.module, this.content, this.profile, this.creationDate, this.updateDate);
 	}
 
 }

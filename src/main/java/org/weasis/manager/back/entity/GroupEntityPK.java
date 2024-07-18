@@ -23,7 +23,7 @@ public class GroupEntityPK implements Serializable {
 	private Long memberId;
 
 	public Long getGroupId() {
-		return groupId;
+		return this.groupId;
 	}
 
 	public void setGroupId(Long groupId) {
@@ -31,7 +31,7 @@ public class GroupEntityPK implements Serializable {
 	}
 
 	public Long getMemberId() {
-		return memberId;
+		return this.memberId;
 	}
 
 	public void setMemberId(Long memberId) {
@@ -43,16 +43,16 @@ public class GroupEntityPK implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		GroupEntityPK that = (GroupEntityPK) o;
-		return Objects.equals(groupId, that.groupId) && Objects.equals(memberId, that.memberId);
+		return Objects.equals(this.groupId, that.groupId) && Objects.equals(this.memberId, that.memberId);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(groupId, memberId);
+		return Objects.hash(this.groupId, this.memberId);
 	}
 
 }

@@ -15,7 +15,7 @@ public class Series implements Serializable {
 	private String uuid;
 
 	public List<Image> getImages() {
-		return images;
+		return this.images;
 	}
 
 	public void setImages(List<Image> images) {
@@ -23,7 +23,7 @@ public class Series implements Serializable {
 	}
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -35,16 +35,16 @@ public class Series implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Series series = (Series) o;
-		return Objects.equals(images, series.images) && Objects.equals(uuid, series.uuid);
+		return Objects.equals(this.images, series.images) && Objects.equals(this.uuid, series.uuid);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(images, uuid);
+		return Objects.hash(this.images, this.uuid);
 	}
 
 }

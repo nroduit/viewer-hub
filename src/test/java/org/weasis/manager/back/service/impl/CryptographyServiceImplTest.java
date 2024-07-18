@@ -17,18 +17,18 @@ class CryptographyServiceImplTest {
 	@BeforeEach
 	void init() {
 		// Init service
-		cryptographyService = new CryptographyServiceImpl(true, "password", "5c0744940b5c369b");
+		this.cryptographyService = new CryptographyServiceImpl(true, "password", "5c0744940b5c369b");
 	}
 
 	@Test
 	@DisplayName("Simple String: When encoding/decoding should retrieve original value")
 	void when_encodingDecodingText_should_retrieveOriginalValue() {
 		// Encode
-		String toTestEncoded = cryptographyService.encode("test");
+		String toTestEncoded = this.cryptographyService.encode("test");
 		assertThat(toTestEncoded).isNotEqualTo("test");
 
 		// Decode
-		String toTestDecoded = cryptographyService.decode(toTestEncoded);
+		String toTestDecoded = this.cryptographyService.decode(toTestEncoded);
 		assertThat(toTestDecoded).isEqualTo("test");
 	}
 
@@ -44,7 +44,7 @@ class CryptographyServiceImplTest {
 		weasisSearchCriteria.setObjectUID(Set.of("objectUID"));
 
 		// When
-		cryptographyService.encode(weasisSearchCriteria);
+		this.cryptographyService.encode(weasisSearchCriteria);
 
 		// Then
 		assertThat(weasisSearchCriteria.getPatientID()).hasSize(1);
@@ -63,7 +63,7 @@ class CryptographyServiceImplTest {
 			.isNotEqualTo("objectUID");
 
 		// When
-		cryptographyService.decode(weasisSearchCriteria);
+		this.cryptographyService.decode(weasisSearchCriteria);
 
 		// Then
 		assertThat(weasisSearchCriteria.getPatientID()).hasSize(1);
@@ -89,7 +89,7 @@ class CryptographyServiceImplTest {
 		weasisIHESearchCriteria.setStudyUID(Set.of("studyUID"));
 
 		// When
-		cryptographyService.encode(weasisIHESearchCriteria);
+		this.cryptographyService.encode(weasisIHESearchCriteria);
 
 		// Then
 		assertThat(weasisIHESearchCriteria.getPatientID()).isNotBlank();
@@ -102,7 +102,7 @@ class CryptographyServiceImplTest {
 			.isNotEqualTo("studyUID");
 
 		// When
-		cryptographyService.decode(weasisIHESearchCriteria);
+		this.cryptographyService.decode(weasisIHESearchCriteria);
 
 		// Then
 		assertThat(weasisIHESearchCriteria.getPatientID()).isNotBlank();

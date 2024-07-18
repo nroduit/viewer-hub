@@ -44,18 +44,18 @@ public class AssociationGrid extends Grid<AssociationModel> {
 		this.multiSelectComboBoxBelongToMemberOfValueProvider = multiSelectComboBoxBelongToMemberOfValueProvider;
 
 		// Set size for the grid
-		setWidthFull();
+		this.setWidthFull();
 
 		// Build columns
 		// Target name
-		Column<AssociationModel> targetNameColumn = addColumnTargetName();
+		Column<AssociationModel> targetNameColumn = this.addColumnTargetName();
 		// Target Type
-		Column<AssociationModel> targetTypeColumn = addColumnTargetType();
+		Column<AssociationModel> targetTypeColumn = this.addColumnTargetType();
 		// Belongs to/Member of
-		Column<AssociationModel> belongToMemberOfColumn = addColumnBelongToMemberOf();
+		Column<AssociationModel> belongToMemberOfColumn = this.addColumnBelongToMemberOf();
 
 		// Create filters on rows
-		createFiltersOnRows(targetNameColumn, targetTypeColumn, belongToMemberOfColumn);
+		this.createFiltersOnRows(targetNameColumn, targetTypeColumn, belongToMemberOfColumn);
 	}
 
 	/**
@@ -63,7 +63,7 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	 * @return column built
 	 */
 	private Column<AssociationModel> addColumnTargetName() {
-		return addColumn(associationModel -> associationModel.getTarget().getName()).setHeader("Target Name")
+		return this.addColumn(associationModel -> associationModel.getTarget().getName()).setHeader("Target Name")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("name");
@@ -74,7 +74,7 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	 * @return column built
 	 */
 	private Column<AssociationModel> addColumnBelongToMemberOf() {
-		return addComponentColumn(multiSelectComboBoxBelongToMemberOfValueProvider).setHeader("Belongs to / Member of")
+		return this.addComponentColumn(this.multiSelectComboBoxBelongToMemberOfValueProvider).setHeader("Belongs to / Member of")
 			.setWidth("60%")
 			.setSortable(false); // If sortable, define a comparator
 	}
@@ -84,7 +84,7 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	 * @return column built
 	 */
 	private Column<AssociationModel> addColumnTargetType() {
-		return addColumn(associationModel -> associationModel.getTarget().getType().getDescription())
+		return this.addColumn(associationModel -> associationModel.getTarget().getType().getDescription())
 			.setHeader("Target Type")
 			.setWidth("8%")
 			.setTextAlign(ColumnTextAlign.CENTER)
@@ -101,18 +101,18 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	private void createFiltersOnRows(Column<AssociationModel> targetNameColumn,
 			Column<AssociationModel> targetTypeColumn, Column<AssociationModel> belongToMemberOfColumn) {
 		// Filters
-		HeaderRow filterRow = appendHeaderRow();
-		associationModelFilter = new AssociationModelFilter();
+		HeaderRow filterRow = this.appendHeaderRow();
+		this.associationModelFilter = new AssociationModelFilter();
 
 		// Filters
 		// Target filter
-		createTargetNameFilter(targetNameColumn, filterRow);
+		this.createTargetNameFilter(targetNameColumn, filterRow);
 
 		// Target Type
-		createTargetTypeFilter(targetTypeColumn, filterRow);
+		this.createTargetTypeFilter(targetTypeColumn, filterRow);
 
 		// Belong To / Member Of
-		createBelongToMemberOfFilter(belongToMemberOfColumn, filterRow);
+		this.createBelongToMemberOfFilter(belongToMemberOfColumn, filterRow);
 	}
 
 	/**
@@ -123,8 +123,8 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	private void createBelongToMemberOfFilter(Column<AssociationModel> belongToMemberOfColumn, HeaderRow filterRow) {
 		TextField belongToMemberOfField = new TextField();
 		belongToMemberOfField.addValueChangeListener(event -> {
-			associationModelFilter.setBelongToMemberOf(event.getValue());
-			originalDataProvider.refreshAll();
+			this.associationModelFilter.setBelongToMemberOf(event.getValue());
+			this.originalDataProvider.refreshAll();
 		});
 
 		belongToMemberOfField.setValueChangeMode(ValueChangeMode.EAGER);
@@ -145,8 +145,8 @@ public class AssociationGrid extends Grid<AssociationModel> {
 		targetTypeCombo.setClearButtonVisible(true);
 		targetTypeCombo.setItems(TargetType.values());
 		targetTypeCombo.addValueChangeListener(event -> {
-			associationModelFilter.setTargetType(targetTypeCombo.getValue());
-			originalDataProvider.refreshAll();
+			this.associationModelFilter.setTargetType(targetTypeCombo.getValue());
+			this.originalDataProvider.refreshAll();
 		});
 		filterRow.getCell(targetTypeColumn).setComponent(targetTypeCombo);
 		targetTypeCombo.setSizeFull();
@@ -160,8 +160,8 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	private void createTargetNameFilter(Column<AssociationModel> targetNameColumn, HeaderRow filterRow) {
 		TextField targetNameField = new TextField();
 		targetNameField.addValueChangeListener(event -> {
-			associationModelFilter.setTargetName(event.getValue());
-			originalDataProvider.refreshAll();
+			this.associationModelFilter.setTargetName(event.getValue());
+			this.originalDataProvider.refreshAll();
 		});
 
 		targetNameField.setValueChangeMode(ValueChangeMode.EAGER);
@@ -172,7 +172,7 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	}
 
 	public AssociationModelFilter getAssociationModelFilter() {
-		return associationModelFilter;
+		return this.associationModelFilter;
 	}
 
 	public void setAssociationModelFilter(AssociationModelFilter associationModelFilter) {
@@ -180,7 +180,7 @@ public class AssociationGrid extends Grid<AssociationModel> {
 	}
 
 	public AssociationDataProvider<AssociationModel> getOriginalDataProvider() {
-		return originalDataProvider;
+		return this.originalDataProvider;
 	}
 
 	public void setOriginalDataProvider(AssociationDataProvider<AssociationModel> originalDataProvider) {

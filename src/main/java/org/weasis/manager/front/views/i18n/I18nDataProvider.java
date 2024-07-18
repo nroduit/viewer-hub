@@ -42,7 +42,7 @@ public class I18nDataProvider<T> extends FilterablePageableDataProvider<T, I18nF
 	@Override
 	protected Page<T> fetchFromBackEnd(Query<T, I18nFilter> query, Pageable pageable) {
 		I18nFilter filter = query.getFilter().orElse(new I18nFilter());
-		return (Page<T>) i18nLogic.retrieveI18nVersions(filter, pageable);
+		return (Page<T>) this.i18nLogic.retrieveI18nVersions(filter, pageable);
 	}
 
 	@Override
@@ -55,7 +55,7 @@ public class I18nDataProvider<T> extends FilterablePageableDataProvider<T, I18nF
 	@Override
 	protected int sizeInBackEnd(Query<T, I18nFilter> query) {
 		I18nFilter filter = query.getFilter().orElse(new I18nFilter());
-		return i18nLogic.countI18nVersions(filter);
+		return this.i18nLogic.countI18nVersions(filter);
 	}
 
 }

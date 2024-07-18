@@ -85,7 +85,7 @@ public class SecurityConfiguration {
 				.authenticated())
 			.oauth2Login(oauth2Login -> oauth2Login.userInfoEndpoint(
 					// Extract roles from access token
-					userInfoEndpoint -> userInfoEndpoint.oidcUserService(oidcUserService())))
+					userInfoEndpoint -> userInfoEndpoint.oidcUserService(this.oidcUserService())))
 			// Handle logout
 			.logout(logout -> logout.addLogoutHandler(new OpenIdConnectLogoutHandler()));
 
@@ -103,10 +103,10 @@ public class SecurityConfiguration {
 			OidcUser oidcUser = oidcUserService.loadUser(userRequest);
 
 			// Decode access token
-			Jwt jwt = decodeAccessToken(userRequest.getAccessToken());
+			Jwt jwt = this.decodeAccessToken(userRequest.getAccessToken());
 
 			// Retrieve roles from access token
-			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = retrieveRolesFromAccessToken(jwt);
+			Set<SimpleGrantedAuthority> grantedAuthoritiesFromAccessToken = this.retrieveRolesFromAccessToken(jwt);
 
 			// Update the user with roles found
 			return new DefaultOidcUser(grantedAuthoritiesFromAccessToken, oidcUser.getIdToken(),
@@ -120,7 +120,7 @@ public class SecurityConfiguration {
 	 * @return access token decoded
 	 */
 	private Jwt decodeAccessToken(OAuth2AccessToken accessToken) {
-		return NimbusJwtDecoder.withJwkSetUri(jwkSetUri).build().decode(accessToken.getTokenValue());
+		return NimbusJwtDecoder.withJwkSetUri(this.jwkSetUri).build().decode(accessToken.getTokenValue());
 	}
 
 	/**

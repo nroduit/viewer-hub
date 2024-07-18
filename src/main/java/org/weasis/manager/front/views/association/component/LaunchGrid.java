@@ -21,13 +21,13 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	public LaunchGrid() {
 		// Build columns
 		// Config name
-		addColumnConfigName();
+		this.addColumnConfigName();
 		// Prefered name
-		addColumnPreferedName();
+		this.addColumnPreferedName();
 		// Prefered type
-		addColumnPreferedType();
+		this.addColumnPreferedType();
 		// Value
-		addColumnValue();
+		this.addColumnValue();
 	}
 
 	/**
@@ -35,7 +35,7 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnConfigName() {
-		return addColumn(launch -> launch.getAssociatedConfig().getName()).setHeader("Config Name")
+		return this.addColumn(launch -> launch.getAssociatedConfig().getName()).setHeader("Config Name")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("configNameColumn");
@@ -46,7 +46,7 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnPreferedName() {
-		return addColumn(launch -> launch.getAssociatedPreferred().getName()).setHeader("Prefered Name")
+		return this.addColumn(launch -> launch.getAssociatedPreferred().getName()).setHeader("Prefered Name")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("preferedNameColumn");
@@ -57,7 +57,7 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnPreferedType() {
-		return addColumn(launch -> launch.getAssociatedPreferred().getType()).setHeader("Prefered Type")
+		return this.addColumn(launch -> launch.getAssociatedPreferred().getType()).setHeader("Prefered Type")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("preferedTypeColumn");
@@ -68,7 +68,7 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @return column built
 	 */
 	private Column<LaunchEntity> addColumnValue() {
-		return addColumn(LaunchEntity::getSelection).setHeader("Value")
+		return this.addColumn(LaunchEntity::getSelection).setHeader("Value")
 			.setWidth("22%")
 			.setSortable(true)
 			.setKey("valueColumn");
@@ -79,7 +79,7 @@ public class LaunchGrid extends Grid<LaunchEntity> {
 	 * @param launchesDuplicate Duplicate launches to compare
 	 */
 	public void applyDuplicateRowStyle(Collection<LaunchEntity> launchesDuplicate) {
-		setClassNameGenerator(launchEntity -> {
+		this.setClassNameGenerator(launchEntity -> {
 			if (launchesDuplicate.stream()
 				.anyMatch(l -> Objects.equals(l.getAssociatedConfig(), launchEntity.getAssociatedConfig())
 						&& Objects.equals(l.getAssociatedPreferred(), launchEntity.getAssociatedPreferred()))) {

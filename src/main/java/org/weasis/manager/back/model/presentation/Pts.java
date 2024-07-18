@@ -13,7 +13,7 @@ public class Pts implements Serializable {
 	private List<Pt> pts;
 
 	public List<Pt> getPts() {
-		return pts;
+		return this.pts;
 	}
 
 	public void setPts(List<Pt> pts) {
@@ -25,16 +25,16 @@ public class Pts implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Pts pts1 = (Pts) o;
-		return Objects.equals(pts, pts1.pts);
+		return Objects.equals(this.pts, pts1.pts);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(pts);
+		return Objects.hash(this.pts);
 	}
 
 }

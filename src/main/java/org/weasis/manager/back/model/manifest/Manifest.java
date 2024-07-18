@@ -115,12 +115,12 @@ public class Manifest implements Serializable {
 	 */
 	public void update(Set<Patient> patients, @Valid ConnectorProperty connector) {
 		if (!patients.isEmpty()) {
-			if (getArcQueries().isEmpty()
-					|| getArcQueries().stream().noneMatch(aq -> Objects.equals(aq.getArcId(), connector.getId()))) {
-				createAndAddNewArcQuery(connector);
+			if (this.getArcQueries().isEmpty()
+					|| this.getArcQueries().stream().noneMatch(aq -> Objects.equals(aq.getArcId(), connector.getId()))) {
+				this.createAndAddNewArcQuery(connector);
 			}
 
-			getArcQueries().stream()
+			this.getArcQueries().stream()
 				.filter(aq -> Objects.equals(aq.getArcId(), connector.getId()))
 				.findFirst()
 				.ifPresent(arcQuery -> patients.forEach(patient -> {
@@ -149,7 +149,7 @@ public class Manifest implements Serializable {
 		// Arc id
 		arcQuery.setArcId(connector.getId());
 		// Manage wado authentication in order for Weasis to retrieve the images
-		handleArcQueryWadoAuthentication(arcQuery, connector);
+		this.handleArcQueryWadoAuthentication(arcQuery, connector);
 		// Require Only SOP InstanceUID
 		arcQuery.setRequireOnlySOPInstanceUID(connector.getWado().getRequireOnlySOPInstanceUID() != null
 				&& connector.getWado().getRequireOnlySOPInstanceUID());
@@ -166,7 +166,7 @@ public class Manifest implements Serializable {
 				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
 				.collect(Collectors.toSet()));
 
-		getArcQueries().add(arcQuery);
+		this.getArcQueries().add(arcQuery);
 	}
 
 	/**
@@ -182,7 +182,7 @@ public class Manifest implements Serializable {
 	 * @param connector Connector properties
 	 */
 	private void handleArcQueryWadoAuthentication(ArcQuery arcQuery, ConnectorProperty connector) {
-		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic() || !isRequestAuthenticated;
+		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic() || !this.isRequestAuthenticated;
 
 		// Basic authentication: set basic authentication url + encode in base64
 		// "login:password" and set it in weblogin field
@@ -203,7 +203,7 @@ public class Manifest implements Serializable {
 			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getOauth2().getUrl());
 			arcQuery.getHttpTags()
 				.add(new HttpTag(HttpHeaders.AUTHORIZATION,
-						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(), accessToken)));
+						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(), this.accessToken)));
 		}
 	}
 

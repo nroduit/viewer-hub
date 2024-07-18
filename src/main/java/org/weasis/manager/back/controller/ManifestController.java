@@ -56,7 +56,7 @@ public class ManifestController {
 
 		// currently quick and dirty: TODO: with spring-retry on condition instead of
 		// exception if possible ?
-		Manifest manifest = Retryable.of(() -> manifestService.retrieveManifest(key))
+		Manifest manifest = Retryable.of(() -> this.manifestService.retrieveManifest(key))
 			// => Retry occurs when build of manifest is currently in progress
 			// => Retry should not be launch when the manifest has been evicted from cache
 			// after ttl (= manifest is null)

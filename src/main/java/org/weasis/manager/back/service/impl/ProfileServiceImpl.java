@@ -41,7 +41,7 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 		LOG.debug("readProfiles");
 
 		// Get the list of all preferences with the user name in parameter
-		List<PreferenceEntity> preferenceEntities = preferenceRepository.findByTargetName(user);
+		List<PreferenceEntity> preferenceEntities = this.preferenceRepository.findByTargetName(user);
 
 		// Get the distinct list of all profiles from the selected preferences
 		return preferenceEntities.stream()
@@ -54,7 +54,7 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 	@Override
 	public List<WeasisProfile> getAllProfiles() throws SQLException {
 		LOG.debug("getAllProfiles");
-		return profileRepository.findAll()
+		return this.profileRepository.findAll()
 			.stream()
 			.map(p -> new WeasisProfile(p.getId(), p.getName()))
 			.collect(Collectors.toList());

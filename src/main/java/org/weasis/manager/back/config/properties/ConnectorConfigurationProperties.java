@@ -34,7 +34,7 @@ public class ConnectorConfigurationProperties {
 	 * @return mapping between connector id and connector properties
 	 */
 	public LinkedHashMap<String, ConnectorProperty> getConnectors() {
-		return config;
+		return this.config;
 	}
 
 	/**
@@ -43,7 +43,7 @@ public class ConnectorConfigurationProperties {
 	 * @return true if the connector id exists
 	 */
 	public boolean containsConnectorId(String connectorId) {
-		return config.containsKey(connectorId);
+		return this.config.containsKey(connectorId);
 	}
 
 }

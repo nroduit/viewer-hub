@@ -42,9 +42,9 @@ public class AssociationLogic {
 			Pageable pageable) {
 
 		// Check match target names for column BelongToMemberOf
-		if (associationService.hasFilterInputBelongToMemberOf(associationModelFilter) && !associationService
+		if (this.associationService.hasFilterInputBelongToMemberOf(associationModelFilter) && !this.associationService
 			.hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(associationModelFilter.getBelongToMemberOf())) {
-			associationView
+			this.associationView
 				.displayMessage(
 						new Message(MessageLevel.INFO, MessageFormat.TEXT,
 								String.format(
@@ -53,7 +53,7 @@ public class AssociationLogic {
 						MessageType.NOTIFICATION_MESSAGE);
 		}
 
-		return associationService.retrieveAssociationModels(associationModelFilter, pageable);
+		return this.associationService.retrieveAssociationModels(associationModelFilter, pageable);
 	}
 
 	/**
@@ -61,7 +61,7 @@ public class AssociationLogic {
 	 * @return all targets
 	 */
 	public List<TargetEntity> retrieveAllTargets() {
-		return associationService.retrieveTargets();
+		return this.associationService.retrieveTargets();
 	}
 
 	/**
@@ -71,7 +71,7 @@ public class AssociationLogic {
 	public void updateAssociationModel(AssociationModel associationModel) {
 
 		// Update BelongToMemberOf association
-		associationService.updateBelongToMemberOf(associationModel.getTarget(), associationModel.getBelongToMemberOf());
+		this.associationService.updateBelongToMemberOf(associationModel.getTarget(), associationModel.getBelongToMemberOf());
 	}
 
 	/**
@@ -80,7 +80,7 @@ public class AssociationLogic {
 	 * @return count association models
 	 */
 	public int countAssociationModels(AssociationModelFilter associationModelFilter) {
-		return associationService.countAssociationModels(associationModelFilter);
+		return this.associationService.countAssociationModels(associationModelFilter);
 	}
 
 	/**
@@ -89,7 +89,7 @@ public class AssociationLogic {
 	 * @return true if target has been created
 	 */
 	public boolean addTarget(@Valid TargetEntity targetToAdd) {
-		return associationService.createTarget(targetToAdd);
+		return this.associationService.createTarget(targetToAdd);
 	}
 
 	/**
@@ -98,7 +98,7 @@ public class AssociationLogic {
 	 * @return launch found
 	 */
 	public List<LaunchEntity> retrieveLaunches(@Valid TargetEntity target) {
-		return associationService.retrieveLaunches(target);
+		return this.associationService.retrieveLaunches(target);
 	}
 
 	/**
@@ -117,7 +117,7 @@ public class AssociationLogic {
 	}
 
 	public AssociationView getAssociationView() {
-		return associationView;
+		return this.associationView;
 	}
 
 	public void setAssociationView(AssociationView associationView) {

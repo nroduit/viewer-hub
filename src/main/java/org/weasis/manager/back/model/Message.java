@@ -21,7 +21,7 @@ public class Message implements Serializable {
 	}
 
 	public MessageLevel getLevel() {
-		return level;
+		return this.level;
 	}
 
 	public void setLevel(MessageLevel level) {
@@ -29,7 +29,7 @@ public class Message implements Serializable {
 	}
 
 	public MessageFormat getFormat() {
-		return format;
+		return this.format;
 	}
 
 	public void setFormat(MessageFormat format) {
@@ -37,7 +37,7 @@ public class Message implements Serializable {
 	}
 
 	public String getText() {
-		return text;
+		return this.text;
 	}
 
 	public void setText(String text) {

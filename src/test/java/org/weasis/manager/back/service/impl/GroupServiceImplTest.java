@@ -43,16 +43,16 @@ class GroupServiceImplTest {
 		groupAssociation.setGroupEntityPK(groupAssociationPK);
 
 		// GroupRepository behaviour
-		Mockito.when(groupRepositoryMock.findByGroupEntityPKMemberId(Mockito.anyLong()))
+		Mockito.when(this.groupRepositoryMock.findByGroupEntityPKMemberId(Mockito.anyLong()))
 			.thenReturn(Collections.singletonList(groupUser));
-		Mockito.when(groupRepositoryMock.findByGroupEntityPKGroupId(Mockito.anyLong()))
+		Mockito.when(this.groupRepositoryMock.findByGroupEntityPKGroupId(Mockito.anyLong()))
 			.thenReturn(Collections.singletonList(groupUser));
-		Mockito.when(groupRepositoryMock.saveAll(Mockito.any()))
+		Mockito.when(this.groupRepositoryMock.saveAll(Mockito.any()))
 			.thenReturn(Collections.singletonList(groupAssociation));
-		Mockito.doNothing().when(groupRepositoryMock).deleteAll(Mockito.anyList());
+		Mockito.doNothing().when(this.groupRepositoryMock).deleteAll(Mockito.anyList());
 
 		// Build the mocked target service
-		groupService = new GroupServiceImpl(groupRepositoryMock);
+		this.groupService = new GroupServiceImpl(this.groupRepositoryMock);
 	}
 
 	/**
@@ -67,11 +67,11 @@ class GroupServiceImplTest {
 		targetUser.setId(2L);
 
 		// Call service
-		List<GroupEntity> groups = groupService.retrieveGroupsByMember(targetUser);
+		List<GroupEntity> groups = this.groupService.retrieveGroupsByMember(targetUser);
 
 		// Test results
 		assertEquals(1, groups.size());
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKMemberId(Mockito.any());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKMemberId(Mockito.any());
 		assertEquals(Long.valueOf(1), groups.get(0).getGroupEntityPK().getGroupId());
 		assertEquals(Long.valueOf(2), groups.get(0).getGroupEntityPK().getMemberId());
 	}
@@ -88,11 +88,11 @@ class GroupServiceImplTest {
 		targetUserGroup.setId(2L);
 
 		// Call service
-		List<GroupEntity> groups = groupService.retrieveGroupsByGroup(targetUserGroup);
+		List<GroupEntity> groups = this.groupService.retrieveGroupsByGroup(targetUserGroup);
 
 		// Test results
 		assertEquals(1, groups.size());
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKGroupId(Mockito.any());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKGroupId(Mockito.any());
 		assertEquals(Long.valueOf(1), groups.get(0).getGroupEntityPK().getGroupId());
 		assertEquals(Long.valueOf(2), groups.get(0).getGroupEntityPK().getMemberId());
 	}
@@ -109,10 +109,10 @@ class GroupServiceImplTest {
 		targets.add(target);
 
 		// Call service
-		List<GroupEntity> groupAssociation = groupService.createGroupAssociation(group, targets);
+		List<GroupEntity> groupAssociation = this.groupService.createGroupAssociation(group, targets);
 
 		// Test results
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).saveAll(Mockito.any());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).saveAll(Mockito.any());
 		assertEquals(Long.valueOf(88), groupAssociation.get(0).getGroupEntityPK().getGroupId());
 		assertEquals(Long.valueOf(99), groupAssociation.get(0).getGroupEntityPK().getMemberId());
 	}
@@ -126,11 +126,11 @@ class GroupServiceImplTest {
 		TargetEntity targetEntity = GroupRepositoryTest.buildTarget(true, 1L, "Target Host", TargetType.HOST);
 
 		// Call service
-		groupService.deleteGroupAssociation(targetEntity);
+		this.groupService.deleteGroupAssociation(targetEntity);
 
 		// Test results
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKGroupId(Mockito.anyLong());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKGroupId(Mockito.anyLong());
 	}
 
 	/**
@@ -142,11 +142,11 @@ class GroupServiceImplTest {
 		TargetEntity targetEntity = GroupRepositoryTest.buildTarget(true, 1L, "Target Host", TargetType.HOST);
 
 		// Call service
-		groupService.deleteMemberAssociation(targetEntity);
+		this.groupService.deleteMemberAssociation(targetEntity);
 
 		// Test results
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKMemberId(Mockito.anyLong());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).findByGroupEntityPKMemberId(Mockito.anyLong());
 	}
 
 	/**
@@ -159,10 +159,10 @@ class GroupServiceImplTest {
 		TargetEntity group = GroupRepositoryTest.buildTarget(true, 1L, "Target Host Group", TargetType.HOST_GROUP);
 
 		// Call service
-		groupService.deleteMembers(group, Collections.singletonList(target));
+		this.groupService.deleteMembers(group, Collections.singletonList(target));
 
 		// Test results
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
 	}
 
 	/**
@@ -175,10 +175,10 @@ class GroupServiceImplTest {
 		TargetEntity group = GroupRepositoryTest.buildTarget(true, 1L, "Target Host Group", TargetType.HOST_GROUP);
 
 		// Call service
-		groupService.deleteGroups(target, Collections.singletonList(group));
+		this.groupService.deleteGroups(target, Collections.singletonList(group));
 
 		// Test results
-		Mockito.verify(groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
+		Mockito.verify(this.groupRepositoryMock, Mockito.times(1)).deleteAll(Mockito.anyList());
 	}
 
 }

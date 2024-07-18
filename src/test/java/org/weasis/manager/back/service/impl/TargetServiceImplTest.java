@@ -44,27 +44,27 @@ class TargetServiceImplTest {
 		targetHostGroup.setType(TargetType.HOST_GROUP);
 
 		// TargetRepository behaviour
-		Mockito.when(targetRepositoryMock.findByType(Mockito.eq(TargetType.USER)))
+		Mockito.when(this.targetRepositoryMock.findByType(Mockito.eq(TargetType.USER)))
 			.thenReturn(Collections.singletonList(targetUser));
-		Mockito.when(targetRepositoryMock.findByType(Mockito.eq(TargetType.HOST)))
+		Mockito.when(this.targetRepositoryMock.findByType(Mockito.eq(TargetType.HOST)))
 			.thenReturn(Collections.singletonList(targetHost));
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetHostGroup);
-		Mockito.when(targetRepositoryMock.saveAll(Mockito.anyCollection()))
-			.thenReturn(Arrays.asList(GroupRepositoryTest.buildTarget(true, 1L, "Test target", TargetType.HOST)));
-		Mockito.when(targetRepositoryMock.findAllById(Mockito.anyList()))
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetHostGroup);
+		Mockito.when(this.targetRepositoryMock.saveAll(Mockito.anyCollection()))
+			.thenReturn(List.of(GroupRepositoryTest.buildTarget(true, 1L, "Test target", TargetType.HOST)));
+		Mockito.when(this.targetRepositoryMock.findAllById(Mockito.anyList()))
 			.thenReturn(Collections.singletonList(targetUser));
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
 			.thenReturn(targetUser);
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(targetHost);
-		Mockito.when(targetRepositoryMock.findAll()).thenReturn(Collections.singletonList(targetHost));
-		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
-		Mockito.when(targetRepositoryMock.findByNameContainingIgnoreCase(Mockito.anyString()))
+		Mockito.when(this.targetRepositoryMock.findAll()).thenReturn(Collections.singletonList(targetHost));
+		Mockito.when(this.targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.targetRepositoryMock.findByNameContainingIgnoreCase(Mockito.anyString()))
 			.thenReturn(Collections.singletonList(targetHost));
-		Mockito.when(targetRepositoryMock.countByNameContainingIgnoreCase(Mockito.anyString())).thenReturn(1);
+		Mockito.when(this.targetRepositoryMock.countByNameContainingIgnoreCase(Mockito.anyString())).thenReturn(1);
 
 		// Build the mocked target service
-		targetService = new TargetServiceImpl(targetRepositoryMock);
+		this.targetService = new TargetServiceImpl(this.targetRepositoryMock);
 	}
 
 	/**
@@ -73,11 +73,11 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetsByTypeUserTest() {
 		// Call service
-		List<TargetEntity> users = targetService.retrieveTargetsByType(TargetType.USER);
+		List<TargetEntity> users = this.targetService.retrieveTargetsByType(TargetType.USER);
 
 		// Test results
 		assertEquals(1, users.size());
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByType(Mockito.any());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findByType(Mockito.any());
 		assertEquals("TARGETUSER", users.get(0).getName());
 	}
 
@@ -87,11 +87,11 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetsByTypeHostTest() {
 		// Call service
-		List<TargetEntity> hosts = targetService.retrieveTargetsByType(TargetType.HOST);
+		List<TargetEntity> hosts = this.targetService.retrieveTargetsByType(TargetType.HOST);
 
 		// Test results
 		assertEquals(1, hosts.size());
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByType(Mockito.any());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findByType(Mockito.any());
 		assertEquals("TARGETHOST", hosts.get(0).getName());
 	}
 
@@ -101,11 +101,11 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetByNameAndTypeUserTest() {
 		// Call service
-		TargetEntity user = targetService.retrieveTargetByNameAndType("name", TargetType.USER);
+		TargetEntity user = this.targetService.retrieveTargetByNameAndType("name", TargetType.USER);
 
 		// Test results
 		assertNotNull(user);
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.any(TargetType.class));
 		assertEquals("TARGETUSER", user.getName());
 	}
@@ -116,11 +116,11 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetByNameAndTypeHostTest() {
 		// Call service
-		TargetEntity host = targetService.retrieveTargetByNameAndType("name", TargetType.HOST);
+		TargetEntity host = this.targetService.retrieveTargetByNameAndType("name", TargetType.HOST);
 
 		// Test results
 		assertNotNull(host);
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.any(TargetType.class));
 		assertEquals("TARGETHOST", host.getName());
 	}
@@ -131,11 +131,11 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetByNameTest() {
 		// Call service
-		TargetEntity host = targetService.retrieveTargetByName("TargetHostgroup");
+		TargetEntity host = this.targetService.retrieveTargetByName("TargetHostgroup");
 
 		// Test results
 		assertNotNull(host);
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(Mockito.anyString());
 		assertEquals("TARGETHOSTGROUP", host.getName());
 	}
 
@@ -150,7 +150,7 @@ class TargetServiceImplTest {
 		targetsTosave.add(targetEntity);
 
 		// Call service
-		List<TargetEntity> targets = targetService.createTargets(targetsTosave);
+		List<TargetEntity> targets = this.targetService.createTargets(targetsTosave);
 
 		// Test results
 		assertEquals(1, targets.size());
@@ -167,10 +167,10 @@ class TargetServiceImplTest {
 	@Test
 	void targetExistsByNameAndType() {
 		// Call service
-		targetService.targetExistsByNameAndType("targetName", TargetType.HOST);
+		this.targetService.targetExistsByNameAndType("targetName", TargetType.HOST);
 
 		// Test call
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.any(TargetType.class));
 	}
 
@@ -188,10 +188,10 @@ class TargetServiceImplTest {
 		targetHostGroup.setType(TargetType.HOST_GROUP);
 
 		// Call service
-		boolean toTest = targetService.containsAGroup(Collections.singletonList(targetHostGroup));
+		boolean toTest = this.targetService.containsAGroup(Collections.singletonList(targetHostGroup));
 
 		// Test call
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(Mockito.anyString());
 		assertTrue(toTest);
 	}
 
@@ -213,7 +213,7 @@ class TargetServiceImplTest {
 		targets.add(targetHost);
 
 		// Call service and Test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+		assertThrows(ParameterException.class, () -> this.targetService.checkParametersAssociation("createAssociation",
 				targets, TargetType.HOST, "created"));
 	}
 
@@ -226,7 +226,7 @@ class TargetServiceImplTest {
 	void checkParametersCreateAssociationCaseGroupNameDoesNotExistInDb() {
 		// Mock data
 		Mockito
-			.when(targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
+			.when(this.targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
 					Mockito.any(TargetType.class)))
 			.thenReturn(false);
 
@@ -239,7 +239,7 @@ class TargetServiceImplTest {
 		targets.add(targetHost);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+		assertThrows(ParameterException.class, () -> this.targetService.checkParametersAssociation("createAssociation",
 				targets, TargetType.HOST, "created"));
 	}
 
@@ -252,7 +252,7 @@ class TargetServiceImplTest {
 	void checkParametersCreateAssociationCaseTargetsContainGroup() {
 		// Mock data
 		Mockito
-			.when(targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
+			.when(this.targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
 					Mockito.any(TargetType.class)))
 			.thenReturn(true);
 
@@ -265,7 +265,7 @@ class TargetServiceImplTest {
 		targets.add(targetHost);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+		assertThrows(ParameterException.class, () -> this.targetService.checkParametersAssociation("createAssociation",
 				targets, TargetType.HOST, "created"));
 	}
 
@@ -287,16 +287,16 @@ class TargetServiceImplTest {
 
 		// Mock data
 		Mockito
-			.when(targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
+			.when(this.targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
 					Mockito.eq(TargetType.HOST_GROUP)))
 			.thenReturn(true);
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetHost);
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetHost);
 		Mockito
-			.when(targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
+			.when(this.targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersAssociation("createAssociation",
+		assertThrows(ParameterException.class, () -> this.targetService.checkParametersAssociation("createAssociation",
 				targets, TargetType.HOST, "created"));
 	}
 
@@ -318,16 +318,16 @@ class TargetServiceImplTest {
 
 		// Mock data
 		Mockito
-			.when(targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
+			.when(this.targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(),
 					Mockito.eq(TargetType.HOST_GROUP)))
 			.thenReturn(true);
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetHost);
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetHost);
 		Mockito
-			.when(targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
+			.when(this.targetRepositoryMock.existsByNameIgnoreCaseAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(true);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> targetService.checkParametersAssociation("createAssociation", targets, TargetType.HOST,
+		assertDoesNotThrow(() -> this.targetService.checkParametersAssociation("createAssociation", targets, TargetType.HOST,
 				"created"));
 	}
 
@@ -339,7 +339,7 @@ class TargetServiceImplTest {
 	@Test
 	void checkParametersDeleteTargetCaseWrongParametersTest() {
 		// Call service
-		assertThrows(ParameterException.class, () -> targetService.checkParametersDeleteTarget(""));
+		assertThrows(ParameterException.class, () -> this.targetService.checkParametersDeleteTarget(""));
 	}
 
 	/**
@@ -353,10 +353,10 @@ class TargetServiceImplTest {
 		Instant tStart = Instant.now();
 
 		// Mock data
-		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(false);
+		Mockito.when(this.targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> targetService.checkParametersDeleteTarget("launchPrefered"));
+		assertThrows(ParameterException.class, () -> this.targetService.checkParametersDeleteTarget("launchPrefered"));
 	}
 
 	/**
@@ -368,10 +368,10 @@ class TargetServiceImplTest {
 	void checkParameterDeleteTargetCaseNoErrorTest() {
 
 		// Mock data
-		Mockito.when(targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.targetRepositoryMock.existsByNameIgnoreCase(Mockito.anyString())).thenReturn(true);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> targetService.checkParametersDeleteTarget("launchPreferedName"));
+		assertDoesNotThrow(() -> this.targetService.checkParametersDeleteTarget("launchPreferedName"));
 	}
 
 	/**
@@ -383,10 +383,10 @@ class TargetServiceImplTest {
 	void deleteTargetTest() {
 
 		// call service
-		targetService.deleteTarget(new TargetEntity());
+		this.targetService.deleteTarget(new TargetEntity());
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).delete(Mockito.any());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).delete(Mockito.any());
 	}
 
 	/**
@@ -397,10 +397,10 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetsByIdsTest() {
 		// call service
-		List<TargetEntity> targetEntities = targetService.retrieveTargetsByIds(Arrays.asList(1L, 2L));
+		List<TargetEntity> targetEntities = this.targetService.retrieveTargetsByIds(Arrays.asList(1L, 2L));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findAllById(Mockito.any());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findAllById(Mockito.any());
 		assertEquals(1, targetEntities.size());
 	}
 
@@ -412,10 +412,10 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetsTest() {
 		// call service
-		List<TargetEntity> targetEntities = targetService.retrieveTargets();
+		List<TargetEntity> targetEntities = this.targetService.retrieveTargets();
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findAll();
 		assertEquals(1, targetEntities.size());
 	}
 
@@ -427,10 +427,10 @@ class TargetServiceImplTest {
 	@Test
 	void targetExistsByNameTest() {
 		// call service
-		boolean exists = targetService.targetExistsByName("Test");
+		boolean exists = this.targetService.targetExistsByName("Test");
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).existsByNameIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).existsByNameIgnoreCase(Mockito.anyString());
 		assertTrue(exists);
 	}
 
@@ -442,10 +442,10 @@ class TargetServiceImplTest {
 	@Test
 	void retrieveTargetsContainingNameTest() {
 		// call service
-		List<TargetEntity> targetEntities = targetService.retrieveTargetsContainingName("Test");
+		List<TargetEntity> targetEntities = this.targetService.retrieveTargetsContainingName("Test");
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByNameContainingIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findByNameContainingIgnoreCase(Mockito.anyString());
 		assertEquals(1, targetEntities.size());
 	}
 
@@ -457,10 +457,10 @@ class TargetServiceImplTest {
 	@Test
 	void countTargetsContainingNameTest() {
 		// call service
-		int count = targetService.countTargetsContainingName("Test");
+		int count = this.targetService.countTargetsContainingName("Test");
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).countByNameContainingIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).countByNameContainingIgnoreCase(Mockito.anyString());
 		assertEquals(1, count);
 	}
 
@@ -474,10 +474,10 @@ class TargetServiceImplTest {
 	void retrieveTargetsTestCaseFindAll() {
 
 		// call service
-		targetService.retrieveTargets(false, new HashSet<>(), null, null, PageRequest.of(0, 3));
+		this.targetService.retrieveTargets(false, new HashSet<>(), null, null, PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findAll(Mockito.any(Pageable.class));
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findAll(Mockito.any(Pageable.class));
 	}
 
 	/**
@@ -489,10 +489,10 @@ class TargetServiceImplTest {
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCase() {
 
 		// call service
-		targetService.retrieveTargets(false, new HashSet<>(), "Test", null, PageRequest.of(0, 3));
+		this.targetService.retrieveTargets(false, new HashSet<>(), "Test", null, PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByNameContainingIgnoreCase(Mockito.anyString(), Mockito.any(Pageable.class));
 	}
 
@@ -505,10 +505,10 @@ class TargetServiceImplTest {
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCaseAndType() {
 
 		// call service
-		targetService.retrieveTargets(false, new HashSet<>(), "Test", TargetType.USER, PageRequest.of(0, 3));
+		this.targetService.retrieveTargets(false, new HashSet<>(), "Test", TargetType.USER, PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByNameContainingIgnoreCaseAndType(Mockito.anyString(), Mockito.any(TargetType.class),
 					Mockito.any(Pageable.class));
 	}
@@ -522,11 +522,11 @@ class TargetServiceImplTest {
 	void retrieveTargetsTestCaseFindByIdIn() {
 
 		// call service
-		targetService.retrieveTargets(true, new HashSet<>(Collections.singletonList(1L)), null, null,
+		this.targetService.retrieveTargets(true, new HashSet<>(Collections.singletonList(1L)), null, null,
 				PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByIdIn(Mockito.anySet(), Mockito.any(Pageable.class));
 	}
 
@@ -539,11 +539,11 @@ class TargetServiceImplTest {
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCaseAndIdIn() {
 
 		// call service
-		targetService.retrieveTargets(true, new HashSet<>(Collections.singletonList(1L)), "Test", null,
+		this.targetService.retrieveTargets(true, new HashSet<>(Collections.singletonList(1L)), "Test", null,
 				PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByNameContainingIgnoreCaseAndIdIn(Mockito.anyString(), Mockito.anySet(), Mockito.any(Pageable.class));
 	}
 
@@ -556,11 +556,11 @@ class TargetServiceImplTest {
 	void retrieveTargetsTestCaseFindByNameContainingIgnoreCaseAndTypeAndIdIn() {
 
 		// call service
-		targetService.retrieveTargets(true, new HashSet<>(Collections.singletonList(1L)), "Test", TargetType.USER,
+		this.targetService.retrieveTargets(true, new HashSet<>(Collections.singletonList(1L)), "Test", TargetType.USER,
 				PageRequest.of(0, 3));
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.findByNameContainingIgnoreCaseAndTypeAndIdIn(Mockito.anyString(), Mockito.any(TargetType.class),
 					Mockito.anySet(), Mockito.any(Pageable.class));
 	}
@@ -575,10 +575,10 @@ class TargetServiceImplTest {
 	void countTargetEntitiesTestCaseCount() {
 
 		// call service
-		targetService.countTargetEntities(false, new HashSet<>(), null, null);
+		this.targetService.countTargetEntities(false, new HashSet<>(), null, null);
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).count();
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).count();
 	}
 
 	/**
@@ -590,10 +590,10 @@ class TargetServiceImplTest {
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCase() {
 
 		// call service
-		targetService.countTargetEntities(false, new HashSet<>(), "Test", null);
+		this.targetService.countTargetEntities(false, new HashSet<>(), "Test", null);
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).countByNameContainingIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).countByNameContainingIgnoreCase(Mockito.anyString());
 	}
 
 	/**
@@ -605,10 +605,10 @@ class TargetServiceImplTest {
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCaseAndType() {
 
 		// call service
-		targetService.countTargetEntities(false, new HashSet<>(), "Test", TargetType.USER);
+		this.targetService.countTargetEntities(false, new HashSet<>(), "Test", TargetType.USER);
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.countByNameContainingIgnoreCaseAndType(Mockito.anyString(), Mockito.any(TargetType.class));
 	}
 
@@ -621,10 +621,10 @@ class TargetServiceImplTest {
 	void countTargetEntitiesTestCaseFindByIdIn() {
 
 		// call service
-		targetService.countTargetEntities(true, new HashSet<>(Collections.singletonList(1L)), null, null);
+		this.targetService.countTargetEntities(true, new HashSet<>(Collections.singletonList(1L)), null, null);
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).countByIdIn(Mockito.anySet());
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).countByIdIn(Mockito.anySet());
 	}
 
 	/**
@@ -636,10 +636,10 @@ class TargetServiceImplTest {
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCaseAndIdIn() {
 
 		// call service
-		targetService.countTargetEntities(true, new HashSet<>(Collections.singletonList(1L)), "Test", null);
+		this.targetService.countTargetEntities(true, new HashSet<>(Collections.singletonList(1L)), "Test", null);
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.countByNameContainingIgnoreCaseAndIdIn(Mockito.anyString(), Mockito.anySet());
 	}
 
@@ -652,10 +652,10 @@ class TargetServiceImplTest {
 	void countTargetEntitiesTestCaseCountByNameContainingIgnoreCaseAndTypeAndIdIn() {
 
 		// call service
-		targetService.countTargetEntities(true, new HashSet<>(Collections.singletonList(1L)), "Test", TargetType.USER);
+		this.targetService.countTargetEntities(true, new HashSet<>(Collections.singletonList(1L)), "Test", TargetType.USER);
 
 		// Test result
-		Mockito.verify(targetRepositoryMock, Mockito.times(1))
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1))
 			.countByNameContainingIgnoreCaseAndTypeAndIdIn(Mockito.anyString(), Mockito.any(TargetType.class),
 					Mockito.anySet());
 	}

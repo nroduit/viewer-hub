@@ -60,18 +60,18 @@ class WeasisModuleServiceImplTest {
 
 		// Mock repositories
 		// Module
-		Mockito.when(moduleRepositoryMock.findAll()).thenReturn(Collections.singletonList(moduleEntity));
+		Mockito.when(this.moduleRepositoryMock.findAll()).thenReturn(Collections.singletonList(moduleEntity));
 		// Profile
-		Mockito.when(profileRepositoryMock.findByName(Mockito.anyString())).thenReturn(profile);
+		Mockito.when(this.profileRepositoryMock.findByName(Mockito.anyString())).thenReturn(profile);
 		// Preference
-		Mockito.when(preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
+		Mockito.when(this.preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
 			.thenReturn(Collections.singletonList(preferenceEntity));
 		// Target
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.any(String.class))).thenReturn(targetEntity);
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.any(String.class))).thenReturn(targetEntity);
 
 		// Create service
-		moduleService = new ModuleServiceImpl(preferenceRepositoryMock, moduleRepositoryMock, profileRepositoryMock,
-				targetRepositoryMock);
+		this.moduleService = new ModuleServiceImpl(this.preferenceRepositoryMock, this.moduleRepositoryMock, this.profileRepositoryMock,
+                this.targetRepositoryMock);
 	}
 
 	/**
@@ -80,14 +80,14 @@ class WeasisModuleServiceImplTest {
 	@Test
 	void readWeasisModulesTest() throws SQLException {
 		// Call service
-		List<WeasisModule> weasisModules = moduleService.readWeasisModules("user", "profileName");
+		List<WeasisModule> weasisModules = this.moduleService.readWeasisModules("user", "profileName");
 
 		// Test results
 		assertEquals(1, weasisModules.size());
-		Mockito.verify(preferenceRepositoryMock, Mockito.times(1)).findAll(Mockito.any(Specification.class));
-		Mockito.verify(profileRepositoryMock, Mockito.times(1)).findByName(Mockito.anyString());
-		Mockito.verify(moduleRepositoryMock, Mockito.times(1)).findAll();
-		Mockito.verify(targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(Mockito.anyString());
+		Mockito.verify(this.preferenceRepositoryMock, Mockito.times(1)).findAll(Mockito.any(Specification.class));
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).findByName(Mockito.anyString());
+		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findByNameIgnoreCase(Mockito.anyString());
 		assertEquals(Long.valueOf(1), weasisModules.get(0).getId());
 		assertEquals("ModuleEntity Name", weasisModules.get(0).getName());
 	}

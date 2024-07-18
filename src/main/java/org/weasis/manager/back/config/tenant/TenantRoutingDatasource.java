@@ -20,21 +20,21 @@ import java.util.Objects;
 @Component
 public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 
-	private String weasisManagerDataSourceUrl;
+	private final String weasisManagerDataSourceUrl;
 
-	private String weasisManagerDataSourceUserName;
+	private final String weasisManagerDataSourceUserName;
 
-	private String weasisManagerDataSourcePassword;
+	private final String weasisManagerDataSourcePassword;
 
-	private String weasisManagerDataSourceDriverClassName;
+	private final String weasisManagerDataSourceDriverClassName;
 
-	private String weasisManagerDataSourceHikariPoolName;
+	private final String weasisManagerDataSourceHikariPoolName;
 
-	private long weasisManagerDataSourceHikariIdleTimeout;
+	private final long weasisManagerDataSourceHikariIdleTimeout;
 
-	private TenantIdentifierResolver tenantIdentifierResolver;
+	private final TenantIdentifierResolver tenantIdentifierResolver;
 
-	private ConnectorConfigurationProperties connectorConfigurationProperties;
+	private final ConnectorConfigurationProperties connectorConfigurationProperties;
 
 	/**
 	 * Constructor.
@@ -71,10 +71,10 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 		this.weasisManagerDataSourceHikariIdleTimeout = weasisManagerDataSourceHikariIdleTimeout;
 
 		// Set the weasis-manager application database
-		setDefaultTargetDataSource(createWeasisManagerDataSource());
+		this.setDefaultTargetDataSource(this.createWeasisManagerDataSource());
 
 		// Set the different db connectors to the tenants routing
-		fillTargetDataSourcesFromProperties(connectorConfigurationProperties);
+		this.fillTargetDataSourcesFromProperties(connectorConfigurationProperties);
 	}
 
 	/**
@@ -92,15 +92,15 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 			.forEach(kdb -> {
 				ConnectorProperty connector = connectorConfigurationProperties.getConnectors().get(kdb);
 				targetDataSources.put(kdb,
-						createDataSource(connector.getDbConnector().getDriver(), connector.getDbConnector().getUri(),
+						this.createDataSource(connector.getDbConnector().getDriver(), connector.getDbConnector().getUri(),
 								connector.getDbConnector().getUser(), connector.getDbConnector().getPassword(), kdb));
 			});
-		setTargetDataSources(targetDataSources);
+		this.setTargetDataSources(targetDataSources);
 	}
 
 	@Override
 	protected String determineCurrentLookupKey() {
-		return tenantIdentifierResolver.resolveCurrentTenantIdentifier();
+		return this.tenantIdentifierResolver.resolveCurrentTenantIdentifier();
 	}
 
 	/**
@@ -128,10 +128,10 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	 * @return Datasource created
 	 */
 	private DataSource createWeasisManagerDataSource() {
-		HikariDataSource dataSource = (HikariDataSource) createDataSource(weasisManagerDataSourceDriverClassName,
-				weasisManagerDataSourceUrl, weasisManagerDataSourceUserName, weasisManagerDataSourcePassword,
-				weasisManagerDataSourceHikariPoolName);
-		dataSource.setIdleTimeout(weasisManagerDataSourceHikariIdleTimeout);
+		HikariDataSource dataSource = (HikariDataSource) this.createDataSource(this.weasisManagerDataSourceDriverClassName,
+                this.weasisManagerDataSourceUrl, this.weasisManagerDataSourceUserName, this.weasisManagerDataSourcePassword,
+                this.weasisManagerDataSourceHikariPoolName);
+		dataSource.setIdleTimeout(this.weasisManagerDataSourceHikariIdleTimeout);
 		return dataSource;
 	}
 

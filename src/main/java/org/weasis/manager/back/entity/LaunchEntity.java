@@ -41,7 +41,7 @@ public class LaunchEntity implements Serializable {
 	// @JacksonXmlProperty(localName = "LaunchKey")
 	@JsonIgnore
 	public LaunchEntityPK getLaunchEntityPK() {
-		return launchEntityPK;
+		return this.launchEntityPK;
 	}
 
 	public void setLaunchEntityPK(LaunchEntityPK launchEntityPK) {
@@ -52,7 +52,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Config")
 	@JsonGetter("config")
 	public LaunchConfigEntity getAssociatedConfig() {
-		return associatedConfig;
+		return this.associatedConfig;
 	}
 
 	@JsonSetter("config")
@@ -64,7 +64,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Preferred")
 	@JsonGetter("preferred")
 	public LaunchPreferredEntity getAssociatedPreferred() {
-		return associatedPreferred;
+		return this.associatedPreferred;
 	}
 
 	@JsonSetter("preferred")
@@ -76,7 +76,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Target")
 	@JsonGetter("target")
 	public TargetEntity getAssociatedTarget() {
-		return associatedTarget;
+		return this.associatedTarget;
 	}
 
 	@JsonSetter("target")
@@ -89,7 +89,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Value")
 	@JsonGetter("selection")
 	public String getSelection() {
-		return selection;
+		return this.selection;
 	}
 
 	@JsonSetter("selection")
@@ -102,23 +102,23 @@ public class LaunchEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		LaunchEntity that = (LaunchEntity) o;
-		return Objects.equals(launchEntityPK, that.launchEntityPK) && Objects.equals(selection, that.selection);
+		return Objects.equals(this.launchEntityPK, that.launchEntityPK) && Objects.equals(this.selection, that.selection);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(launchEntityPK, selection);
+		return Objects.hash(this.launchEntityPK, this.selection);
 	}
 
 	@Override
 	public String toString() {
-		return "LaunchEntity{" + "launchEntityPK=" + launchEntityPK + ", associatedConfig=" + associatedConfig
-				+ ", associatedPreferred=" + associatedPreferred + ", associatedTarget=" + associatedTarget
-				+ ", selection='" + selection + '\'' + '}';
+		return "LaunchEntity{" + "launchEntityPK=" + this.launchEntityPK + ", associatedConfig=" + this.associatedConfig
+				+ ", associatedPreferred=" + this.associatedPreferred + ", associatedTarget=" + this.associatedTarget
+				+ ", selection='" + this.selection + '\'' + '}';
 	}
 
 }

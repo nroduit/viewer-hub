@@ -59,10 +59,10 @@ class DisplayControllerTest {
 		weasisSearchCriteria.setUser("test");
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
 
 		// Get and test results
-		launchWeasisWithoutIHEParametersGetRequestShouldBeRedirection(weasisSearchCriteria, "extCfg");
+		this.launchWeasisWithoutIHEParametersGetRequestShouldBeRedirection(weasisSearchCriteria, "extCfg");
 	}
 
 	@Test
@@ -74,10 +74,10 @@ class DisplayControllerTest {
 		weasisIHESearchCriteria.setPatientID("patientId");
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
 
 		// Get and test results
-		launchWeasisWithIHEParametersGetRequestShouldBeRedirection(weasisIHESearchCriteria, "extCfg");
+		this.launchWeasisWithIHEParametersGetRequestShouldBeRedirection(weasisIHESearchCriteria, "extCfg");
 	}
 
 	@Test
@@ -88,11 +88,11 @@ class DisplayControllerTest {
 		weasisSearchCriteria.setArchive(new LinkedHashSet<>(List.of("archiveNotExisting")));
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
-		Mockito.when(connectorConfigurationProperties.containsConnectorId(Mockito.any())).thenReturn(false);
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.connectorConfigurationProperties.containsConnectorId(Mockito.any())).thenReturn(false);
 
 		// Get and test results
-		launchWeasisWithoutIHEParametersGetRequestInvalidDataShouldBeBadRequest(weasisSearchCriteria, "extCfg");
+		this.launchWeasisWithoutIHEParametersGetRequestInvalidDataShouldBeBadRequest(weasisSearchCriteria, "extCfg");
 	}
 
 	@Test
@@ -104,11 +104,11 @@ class DisplayControllerTest {
 		weasisIHESearchCriteria.setPatientID(null);
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
-		Mockito.when(connectorConfigurationProperties.containsConnectorId(Mockito.any())).thenReturn(false);
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.connectorConfigurationProperties.containsConnectorId(Mockito.any())).thenReturn(false);
 
 		// Get and test results
-		launchWeasisWithIHEParametersGetRequestInvalidDataShouldBeBadRequest(weasisIHESearchCriteria, "extCfg");
+		this.launchWeasisWithIHEParametersGetRequestInvalidDataShouldBeBadRequest(weasisIHESearchCriteria, "extCfg");
 	}
 
 	@Test
@@ -119,10 +119,10 @@ class DisplayControllerTest {
 		weasisSearchCriteria.setExtCfg("extCfg");
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
 
 		// Post and test results
-		launchWeasisWithoutIHEParametersPostRequestShouldBeRedirection(weasisSearchCriteria);
+		this.launchWeasisWithoutIHEParametersPostRequestShouldBeRedirection(weasisSearchCriteria);
 	}
 
 	@Test
@@ -134,10 +134,10 @@ class DisplayControllerTest {
 		weasisIHESearchCriteria.setPatientID("patientId");
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
 
 		// Post and test results
-		launchWeasisWithIHEParametersPostRequestShouldBeRedirection(weasisIHESearchCriteria);
+		this.launchWeasisWithIHEParametersPostRequestShouldBeRedirection(weasisIHESearchCriteria);
 	}
 
 	@Test
@@ -147,11 +147,11 @@ class DisplayControllerTest {
 		weasisSearchCriteria.setArchive(new LinkedHashSet<>(List.of("archiveNotExisting")));
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
-		Mockito.when(connectorConfigurationProperties.containsConnectorId(Mockito.any())).thenReturn(false);
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.connectorConfigurationProperties.containsConnectorId(Mockito.any())).thenReturn(false);
 
 		// Post and test results
-		launchWeasisWithoutIHEParametersPostRequestInvalidDataShouldBeBadRequest(weasisSearchCriteria);
+		this.launchWeasisWithoutIHEParametersPostRequestInvalidDataShouldBeBadRequest(weasisSearchCriteria);
 	}
 
 	@Test
@@ -163,10 +163,10 @@ class DisplayControllerTest {
 		weasisIHESearchCriteria.setPatientID(null);
 
 		// Mock service
-		Mockito.when(displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
+		Mockito.when(this.displayService.retrieveWeasisLaunchUrl(Mockito.any(), Mockito.any())).thenReturn("launchUrl");
 
 		// Post and test results
-		launchWeasisWithIHEParametersPostRequestInvalidDataShouldBeBadRequest(weasisIHESearchCriteria);
+		this.launchWeasisWithIHEParametersPostRequestInvalidDataShouldBeBadRequest(weasisIHESearchCriteria);
 	}
 
 	private void launchWeasisWithoutIHEParametersPostRequestInvalidDataShouldBeBadRequest(

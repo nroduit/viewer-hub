@@ -13,7 +13,7 @@ public class Graphics implements Serializable {
 	private List<Graphic> anyOfGraphicTypes;
 
 	public List<Graphic> getAnyOfGraphicTypes() {
-		return anyOfGraphicTypes;
+		return this.anyOfGraphicTypes;
 	}
 
 	public void setAnyOfGraphicTypes(List<Graphic> anyOfGraphicTypes) {
@@ -25,16 +25,16 @@ public class Graphics implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Graphics graphics = (Graphics) o;
-		return Objects.equals(anyOfGraphicTypes, graphics.anyOfGraphicTypes);
+		return Objects.equals(this.anyOfGraphicTypes, graphics.anyOfGraphicTypes);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(anyOfGraphicTypes);
+		return Objects.hash(this.anyOfGraphicTypes);
 	}
 
 }

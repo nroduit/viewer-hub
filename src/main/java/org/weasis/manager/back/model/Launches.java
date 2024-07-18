@@ -20,7 +20,7 @@ public class Launches {
 	@JacksonXmlProperty(localName = "Launch")
 	@JacksonXmlElementWrapper(useWrapping = false)
 	public List<LaunchEntity> getLaunchEntities() {
-		return launchEntities;
+		return this.launchEntities;
 	}
 
 	public void setLaunchEntities(List<LaunchEntity> launchEntities) {
@@ -32,16 +32,16 @@ public class Launches {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Launches launches = (Launches) o;
-		return Objects.equals(launchEntities, launches.launchEntities);
+		return Objects.equals(this.launchEntities, launches.launchEntities);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(launchEntities);
+		return Objects.hash(this.launchEntities);
 	}
 
 }

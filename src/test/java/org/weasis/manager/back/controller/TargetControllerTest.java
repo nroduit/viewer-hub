@@ -85,7 +85,7 @@ class TargetControllerTest {
 		targets.add(targetUser);
 
 		// Mock service to return targets
-		Mockito.when(targetService.createTargets(Mockito.any())).thenReturn(targets);
+		Mockito.when(this.targetService.createTargets(Mockito.any())).thenReturn(targets);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -160,7 +160,7 @@ class TargetControllerTest {
 		targets.add(targetUser);
 
 		// Mock service to return targets
-		Mockito.when(targetService.createTargets(Mockito.any())).thenReturn(targets);
+		Mockito.when(this.targetService.createTargets(Mockito.any())).thenReturn(targets);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -197,7 +197,7 @@ class TargetControllerTest {
 	void shouldNotCreateTargetsTargetAlreadyPresentInDb() throws Exception {
 
 		// Mock service to return targets
-		Mockito.when(targetService.createTargets(Mockito.any()))
+		Mockito.when(this.targetService.createTargets(Mockito.any()))
 			.thenThrow(new DataIntegrityViolationException("Unique"));
 
 		// Call service and test results
@@ -255,12 +255,12 @@ class TargetControllerTest {
 				TargetType.HOST_GROUP);
 
 		// Mock service to return targets
-		doNothing().when(targetService)
+		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(launchPreferenceService.hasLaunchWithTargetName(Mockito.anyString())).thenReturn(false);
-		Mockito.when(targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(targetHostGroup);
-		doNothing().when(groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
-		doNothing().when(targetService).deleteTarget(Mockito.any(TargetEntity.class));
+		Mockito.when(this.launchPreferenceService.hasLaunchWithTargetName(Mockito.anyString())).thenReturn(false);
+		Mockito.when(this.targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(targetHostGroup);
+		doNothing().when(this.groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
+		doNothing().when(this.targetService).deleteTarget(Mockito.any(TargetEntity.class));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -285,7 +285,7 @@ class TargetControllerTest {
 	@Test
 	void shouldDeleteTargetsCaseEmptyName() throws Exception {
 		// Mock service
-		Mockito.doCallRealMethod().when(targetService).checkParametersDeleteTarget(Mockito.any());
+		Mockito.doCallRealMethod().when(this.targetService).checkParametersDeleteTarget(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -313,12 +313,12 @@ class TargetControllerTest {
 		TargetEntity targetUser = GroupRepositoryTest.buildTarget(true, 2L, "Target User", TargetType.USER);
 
 		// Mock service to return targets
-		doNothing().when(targetService)
+		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(launchPreferenceService.hasLaunchWithTargetName(Mockito.anyString())).thenReturn(true);
-		Mockito.when(targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(targetUser);
-		doNothing().when(groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
-		doNothing().when(targetService).deleteTarget(Mockito.any(TargetEntity.class));
+		Mockito.when(this.launchPreferenceService.hasLaunchWithTargetName(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(targetUser);
+		doNothing().when(this.groupService).deleteGroupAssociation(Mockito.any(TargetEntity.class));
+		doNothing().when(this.targetService).deleteTarget(Mockito.any(TargetEntity.class));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())

@@ -29,7 +29,7 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Test Save
 		assertEquals("ModuleName", entity.getName());
@@ -37,7 +37,7 @@ class ModuleRepositoryTest {
 		LOG.info("Entity Module with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
-		Optional<ModuleEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<ModuleEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -57,10 +57,10 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.saveAndFlush(entity);
+		entity = this.repository.saveAndFlush(entity);
 
 		// Find all
-		List<ModuleEntity> all = repository.findAll();
+		List<ModuleEntity> all = this.repository.findAll();
 
 		// Test find all
 		assertNotNull(all);
@@ -84,7 +84,7 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 		LOG.info("Id of the entity Module with name [{}]", entity.getId());
 
 		// Test Save
@@ -94,7 +94,7 @@ class ModuleRepositoryTest {
 		// Modify the record
 		entity.setName(modifiedText);
 		LOG.info("Modify entity module name [{}] to [{}]", initialText, modifiedText);
-		ModuleEntity entityModified = repository.save(entity);
+		ModuleEntity entityModified = this.repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
@@ -114,10 +114,10 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Retrieve the entity
-		Optional<ModuleEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<ModuleEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -126,10 +126,10 @@ class ModuleRepositoryTest {
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
 		LOG.info("Deleting entity with id [{}]", id);
-		repository.delete(entity);
+		this.repository.delete(entity);
 
 		// Test Delete
-		foundByIdOpt = repository.findById(id);
+		foundByIdOpt = this.repository.findById(id);
 		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
@@ -145,9 +145,9 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.saveAndFlush(entity);
+		entity = this.repository.saveAndFlush(entity);
 
-		List<ModuleEntity> modulesFound = repository.findByNameStartsWith("prefered.");
+		List<ModuleEntity> modulesFound = this.repository.findByNameStartsWith("prefered.");
 
 		// Test results
 		assertTrue(modulesFound.stream().allMatch(m -> m.getName().startsWith("prefered.")));
@@ -165,9 +165,9 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.saveAndFlush(entity);
+		entity = this.repository.saveAndFlush(entity);
 
-		List<ModuleEntity> modulesFound = repository.findByNameNotLike("prefered.%");
+		List<ModuleEntity> modulesFound = this.repository.findByNameNotLike("prefered.%");
 
 		// Test results
 		assertTrue(modulesFound.stream().noneMatch(m -> m.getName().startsWith("prefered.")));
@@ -186,17 +186,17 @@ class ModuleRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Module with name [{}]", entity.getName());
-		entity = repository.saveAndFlush(entity);
+		entity = this.repository.saveAndFlush(entity);
 
 		// Check if module exists
-		assertTrue(repository.existsByName("ModuleName"));
+		assertTrue(this.repository.existsByName("ModuleName"));
 
 		// Delete the module
-		repository.delete(entity);
-		repository.flush();
+		this.repository.delete(entity);
+		this.repository.flush();
 
 		// Check if module exists
-		assertFalse(repository.existsByName("ModuleName"));
+		assertFalse(this.repository.existsByName("ModuleName"));
 	}
 
 }

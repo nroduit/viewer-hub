@@ -50,12 +50,12 @@ public enum PreferredType {
 	 * @return Code of the enum
 	 */
 	public String getCode() {
-		return code;
+		return this.code;
 	}
 
 	@Override
 	public String toString() {
-		return "PreferredType{" + "code='" + code + '\'' + '}';
+		return "PreferredType{" + "code='" + this.code + '\'' + '}';
 	}
 
 }

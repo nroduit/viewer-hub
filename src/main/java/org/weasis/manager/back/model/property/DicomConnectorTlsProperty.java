@@ -7,7 +7,7 @@ public class DicomConnectorTlsProperty {
 	private boolean needClientAuthentication;
 
 	public boolean getMode() {
-		return mode;
+		return this.mode;
 	}
 
 	public void setMode(boolean mode) {
@@ -15,7 +15,7 @@ public class DicomConnectorTlsProperty {
 	}
 
 	public boolean isNeedClientAuthentication() {
-		return needClientAuthentication;
+		return this.needClientAuthentication;
 	}
 
 	public void setNeedClientAuthentication(boolean needClientAuthentication) {

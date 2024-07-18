@@ -28,8 +28,8 @@ class DisplayServiceImplTest {
 
 	@BeforeEach
 	public void setUp() {
-		displayService = new DisplayServiceImpl(cacheServiceMock, manifestServiceMock);
-		ReflectionTestUtils.setField(displayService, "weasisManagerServerUrl", "http://test.com");
+		this.displayService = new DisplayServiceImpl(this.cacheServiceMock, this.manifestServiceMock);
+		ReflectionTestUtils.setField(this.displayService, "weasisManagerServerUrl", "http://test.com");
 	}
 
 	@Test
@@ -38,10 +38,10 @@ class DisplayServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
+		this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(cacheServiceMock, Mockito.times(1))
+		Mockito.verify(this.cacheServiceMock, Mockito.times(1))
 			.constructManifestKeyDependingOnSearchParameters(Mockito.any());
 	}
 
@@ -51,14 +51,14 @@ class DisplayServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Mock
-		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
+		Mockito.when(this.cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
 			.thenReturn(null);
 
 		// Call service
-		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
+		this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.never())
+		Mockito.verify(this.manifestServiceMock, Mockito.never())
 			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
 	}
 
@@ -68,14 +68,14 @@ class DisplayServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Mock
-		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
+		Mockito.when(this.cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
 			.thenReturn("key");
 
 		// Call service
-		displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
+		this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
-		Mockito.verify(manifestServiceMock, Mockito.times(1))
+		Mockito.verify(this.manifestServiceMock, Mockito.times(1))
 			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any());
 	}
 
@@ -89,11 +89,11 @@ class DisplayServiceImplTest {
 		weasisSearchCriteria.setExtCfg("extCfg");
 
 		// Mock
-		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
+		Mockito.when(this.cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
 			.thenReturn("key");
 
 		// Call service
-		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
+		String launchUrl = this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
 		assertEquals(
@@ -112,11 +112,11 @@ class DisplayServiceImplTest {
 		weasisSearchCriteria.setArg(List.of("$acquire:patient -s H4s"));
 
 		// Mock
-		Mockito.when(cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
+		Mockito.when(this.cacheServiceMock.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria))
 			.thenReturn("key");
 
 		// Call service
-		String launchUrl = displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
+		String launchUrl = this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null);
 
 		// Test results
 		assertEquals(

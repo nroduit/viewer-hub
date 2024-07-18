@@ -52,28 +52,28 @@ class DicomConnectorQueryServiceImplTest {
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
 		DicomConnectorProperty dicomConnectorProperty = new DicomConnectorProperty("callingAet", "aet", "host", 1, null,
 				null, null);
-		connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM,
+		this.connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM,
 				new SearchCriteriaProperty(new HashSet<>()), wadoConnectorProperty, dbConnectorProperty,
 				dicomConnectorProperty);
-		cFindMock = Mockito.mockStatic(CFind.class);
+		this.cFindMock = Mockito.mockStatic(CFind.class);
 		DicomState dicomState = new DicomState();
 		Attributes attributes = new Attributes();
 		attributes.setValue(Tag.PatientID, VR.LO, "patientId");
 		attributes.setValue(Tag.PatientSex, VR.CS, "O");
 		dicomState.getDicomRSP().add(attributes);
-		cFindMock.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
+		this.cFindMock.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
 				Mockito.any(DicomParam[].class)))
 			.thenReturn(dicomState);
 
 		// Create mocked service
-		dicomConnectorQueryService = new DicomConnectorQueryServiceImpl();
+		this.dicomConnectorQueryService = new DicomConnectorQueryServiceImpl();
 	}
 
 	@AfterEach
 	void tearDown() {
 		// Close static mock
-		if (cFindMock != null) {
-			cFindMock.close();
+		if (this.cFindMock != null) {
+			this.cFindMock.close();
 		}
 	}
 
@@ -85,8 +85,8 @@ class DicomConnectorQueryServiceImplTest {
 		studyAccessionNumbers.add("studyAccessionNumber");
 
 		// Call service
-		dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
-				connectorProperty);
+		this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
+                this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -104,7 +104,7 @@ class DicomConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connectorProperty,
+		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, this.connectorProperty,
 				weasisSearchCriteria);
 
 		// Test results
@@ -122,8 +122,8 @@ class DicomConnectorQueryServiceImplTest {
 		studyInstanceUids.add("studyInstanceUid");
 
 		// Call service
-		dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
-				connectorProperty);
+		this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
+                this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -140,8 +140,8 @@ class DicomConnectorQueryServiceImplTest {
 		seriesInstanceUids.add("seriesInstanceUid");
 
 		// Call service
-		dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
-				connectorProperty);
+		this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
+                this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -158,7 +158,7 @@ class DicomConnectorQueryServiceImplTest {
 		sopInstanceUids.add("sopInstanceUid");
 
 		// Call service
-		dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids, connectorProperty);
+		this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids, this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());

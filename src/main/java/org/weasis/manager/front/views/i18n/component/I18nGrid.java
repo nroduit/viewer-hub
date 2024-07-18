@@ -51,20 +51,20 @@ public class I18nGrid extends Grid<I18nEntity> {
 		this.i18nDataProvider = i18nDataProvider;
 
 		// Set size for the grid
-		setWidthFull();
-		setHeight(86, Unit.PERCENTAGE);
+		this.setWidthFull();
+		this.setHeight(86, Unit.PERCENTAGE);
 
 		// Themes of the grid
-		addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
+		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Build columns
 		// I18n
-		Column<I18nEntity> i18nColumn = addColumnI18n();
+		Column<I18nEntity> i18nColumn = this.addColumnI18n();
 
 		// Create filters on rows
-		createFiltersOnRows(i18nColumn);
+		this.createFiltersOnRows(i18nColumn);
 
-		setMaxWidth("50%");
+		this.setMaxWidth("50%");
 	}
 
 	/**
@@ -72,7 +72,7 @@ public class I18nGrid extends Grid<I18nEntity> {
 	 * @return column built
 	 */
 	private Column<I18nEntity> addColumnI18n() {
-		return addColumn(i18nEntity -> i18nEntity.getQualifier() == null ? i18nEntity.getVersionNumber()
+		return this.addColumn(i18nEntity -> i18nEntity.getQualifier() == null ? i18nEntity.getVersionNumber()
 				: i18nEntity.getVersionNumber() + i18nEntity.getQualifier())
 			.setHeader("I18n version")
 			.setWidth("80%")
@@ -86,11 +86,11 @@ public class I18nGrid extends Grid<I18nEntity> {
 	 */
 	private void createFiltersOnRows(Column<I18nEntity> i18nColumn) {
 		// Filters
-		HeaderRow filterRow = appendHeaderRow();
-		i18nFilter = new I18nFilter();
+		HeaderRow filterRow = this.appendHeaderRow();
+		this.i18nFilter = new I18nFilter();
 
 		// I18n version filter
-		createI18nVersionFilter(i18nColumn, filterRow);
+		this.createI18nVersionFilter(i18nColumn, filterRow);
 	}
 
 	/**
@@ -101,8 +101,8 @@ public class I18nGrid extends Grid<I18nEntity> {
 	private void createI18nVersionFilter(Column<I18nEntity> i18nColumn, HeaderRow filterRow) {
 		TextField i18nVersionField = new TextField();
 		i18nVersionField.addValueChangeListener(event -> {
-			i18nFilter.setI18nVersion(event.getValue());
-			i18nDataProvider.refreshAll();
+			this.i18nFilter.setI18nVersion(event.getValue());
+			this.i18nDataProvider.refreshAll();
 		});
 		i18nVersionField.setValueChangeMode(ValueChangeMode.EAGER);
 		filterRow.getCell(i18nColumn).setComponent(i18nVersionField);

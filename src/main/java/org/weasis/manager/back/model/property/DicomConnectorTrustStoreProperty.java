@@ -9,7 +9,7 @@ public class DicomConnectorTrustStoreProperty {
 	private String password;
 
 	public String getUrl() {
-		return url;
+		return this.url;
 	}
 
 	public void setUrl(String url) {
@@ -17,11 +17,11 @@ public class DicomConnectorTrustStoreProperty {
 	}
 
 	public String getType() {
-		if (type == null) {
+		if (this.type == null) {
 			// Default value
-			type = "JKS";
+			this.type = "JKS";
 		}
-		return type;
+		return this.type;
 	}
 
 	public void setType(String type) {
@@ -29,7 +29,7 @@ public class DicomConnectorTrustStoreProperty {
 	}
 
 	public String getPassword() {
-		return password;
+		return this.password;
 	}
 
 	public void setPassword(String password) {

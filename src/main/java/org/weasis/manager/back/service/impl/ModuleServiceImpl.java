@@ -61,23 +61,23 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		LOG.debug("readWeasisModules");
 
 		// Get all the module ids
-		List<Long> modulesIds = moduleRepository.findAll()
+		List<Long> modulesIds = this.moduleRepository.findAll()
 			.stream()
 			.map(ModuleEntity::getId)
 			.collect(Collectors.toList());
 
 		// Get the profile corresponding to the name requested
-		ProfileEntity profile = profileRepository.findByName(profileName);
+		ProfileEntity profile = this.profileRepository.findByName(profileName);
 
 		// Get the target corresponding to the name requested
-		TargetEntity target = targetRepository.findByNameIgnoreCase(user);
+		TargetEntity target = this.targetRepository.findByNameIgnoreCase(user);
 
 		// Create the specification to query the preference table
 		Specification<PreferenceEntity> preferenceSpecification = new PreferenceByUserProfileModuleSpecification(
 				target.getId(), profile.getId(), modulesIds);
 
 		// Apply the specification to retrieve results
-		List<PreferenceEntity> preferences = preferenceRepository.findAll(Specification.where(preferenceSpecification));
+		List<PreferenceEntity> preferences = this.preferenceRepository.findAll(Specification.where(preferenceSpecification));
 
 		// Transform preference entities into WeasisModule
 		return preferences.stream()

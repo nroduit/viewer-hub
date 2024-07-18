@@ -13,12 +13,12 @@ public class I18nUpload extends HorizontalLayout {
 
 	public I18nUpload() {
 		// File upload
-		i18nFileUpload = new I18nFileUpload();
-		i18nFileUpload.setWidth("50%");
+		this.i18nFileUpload = new I18nFileUpload();
+		this.i18nFileUpload.setWidth("50%");
 
 		// Add components
-		setAlignItems(Alignment.CENTER);
-		add(i18nFileUpload);
+		this.setAlignItems(Alignment.CENTER);
+		this.add(this.i18nFileUpload);
 	}
 
 }

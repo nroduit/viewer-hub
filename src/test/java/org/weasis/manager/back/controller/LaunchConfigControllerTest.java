@@ -81,14 +81,14 @@ class LaunchConfigControllerTest {
 
 		// Mock service to return launch value
 		Mockito
-			.when(launchPreferenceService.buildLaunchConfiguration(Mockito.any(), Mockito.eq(null), Mockito.anyString(),
+			.when(this.launchPreferenceService.buildLaunchConfiguration(Mockito.any(), Mockito.eq(null), Mockito.anyString(),
 					Mockito.anyString(), Mockito.anyString()))
 			.thenReturn(propertiesMap);
 		Mockito.doCallRealMethod()
-			.when(launchPreferenceService)
+			.when(this.launchPreferenceService)
 			.freeMarkerModelMapping(Mockito.any(Model.class), Mockito.any(MultiValueMap.class));
 
-		Mockito.when(packageService.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any()))
+		Mockito.when(this.packageService.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any()))
 			.thenReturn(packageVersionEntityMocked);
 
 		// Call service and test results

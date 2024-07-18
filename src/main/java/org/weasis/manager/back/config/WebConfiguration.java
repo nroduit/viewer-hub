@@ -48,7 +48,7 @@ public class WebConfiguration implements WebMvcConfigurer {
 
 	@Override
 	public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
-		converters.add(mappingJackson2XmlHttpMessageConverter(new Jackson2ObjectMapperBuilder()));
+		converters.add(this.mappingJackson2XmlHttpMessageConverter(new Jackson2ObjectMapperBuilder()));
 		converters.add(new StringHttpMessageConverter());
 		converters.add(new ByteArrayHttpMessageConverter());
 		converters.add(new MappingJackson2HttpMessageConverter());
@@ -75,9 +75,9 @@ public class WebConfiguration implements WebMvcConfigurer {
 		registry.addResourceHandler("/icons/**").addResourceLocations("classpath:META-INF/resources/icons/");
 		registry.addResourceHandler("/logo/**").addResourceLocations("classpath:META-INF/resources/logo/");
 		registry.addResourceHandler("/weasis/**")
-			.addResourceLocations("s3://%s/".formatted(s3config.getBucket()))
+			.addResourceLocations("s3://%s/".formatted(this.s3config.getBucket()))
 			.resourceChain(true)
-			.addResolver(s3WeasisResourceResolver());
+			.addResolver(this.s3WeasisResourceResolver());
 	}
 
 	/**
@@ -91,8 +91,8 @@ public class WebConfiguration implements WebMvcConfigurer {
 			protected Resource getResource(@NotNull String resourcePath, @NotNull Resource location)
 					throws IOException {
 				// Retrieve the s3 resource
-				Resource s3Resource = resourceLoader.getResource("s3://%s%s/%s".formatted(s3config.getBucket(),
-						weasisManagerResourcesPackagesWeasisPath, resourcePath));
+				Resource s3Resource = WebConfiguration.this.resourceLoader.getResource("s3://%s%s/%s".formatted(WebConfiguration.this.s3config.getBucket(),
+                        WebConfiguration.this.weasisManagerResourcesPackagesWeasisPath, resourcePath));
 				if (s3Resource.exists() && s3Resource.isReadable()) {
 					return s3Resource;
 				}

@@ -68,19 +68,19 @@ public class OverrideConfigController {
 		ResponseEntity<byte[]> toReturn = null;
 
 		// Retrieve the package version entity corresponding to the id in the request
-		PackageVersionEntity packageVersionEntity = packageService.retrievePackageVersion(packageVersionId);
+		PackageVersionEntity packageVersionEntity = this.packageService.retrievePackageVersion(packageVersionId);
 
 		if (packageVersionEntity != null) {
-			boolean shouldUseJsonSerialization = packageService.shouldUseJsonParsing(packageVersionEntity);
+			boolean shouldUseJsonSerialization = this.packageService.shouldUseJsonParsing(packageVersionEntity);
 
 			// In order to produce a file: add filename header
 			HttpHeaders responseHeaders = new HttpHeaders();
 			responseHeaders.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=%s"
-				.formatted(shouldUseJsonSerialization ? weasisConfigFileNameJson : weasisConfigFileNameProperties));
+				.formatted(shouldUseJsonSerialization ? this.weasisConfigFileNameJson : this.weasisConfigFileNameProperties));
 
 			// Call service to retrieve the corresponding properties, build properties or
 			// json bytes and return the response with headers
-			List<WeasisPropertyEntity> weasisPropertyEntities = overrideConfigService
+			List<WeasisPropertyEntity> weasisPropertyEntities = this.overrideConfigService
 				.retrieveProperties(packageVersionId, launchConfigId, groupId)
 				.getWeasisPropertyEntities();
 			toReturn = new ResponseEntity<>(shouldUseJsonSerialization

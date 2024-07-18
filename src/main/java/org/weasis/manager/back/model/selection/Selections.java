@@ -13,7 +13,7 @@ public class Selections implements Serializable {
 	private List<Selection> selections;
 
 	public List<Selection> getSelections() {
-		return selections;
+		return this.selections;
 	}
 
 	public void setSelections(List<Selection> selections) {
@@ -25,16 +25,16 @@ public class Selections implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Selections that = (Selections) o;
-		return Objects.equals(selections, that.selections);
+		return Objects.equals(this.selections, that.selections);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(selections);
+		return Objects.hash(this.selections);
 	}
 
 }

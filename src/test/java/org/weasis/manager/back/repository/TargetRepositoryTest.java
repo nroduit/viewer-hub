@@ -36,7 +36,7 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Test Save
 		assertEquals("TARGETNAME", entity.getName());
@@ -45,7 +45,7 @@ class TargetRepositoryTest {
 		LOG.info("Entity Target with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
-		Optional<TargetEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<TargetEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -66,10 +66,10 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entity.getName());
-		repository.saveAndFlush(entity);
+		this.repository.saveAndFlush(entity);
 
 		// Find all
-		List<TargetEntity> all = repository.findAll();
+		List<TargetEntity> all = this.repository.findAll();
 
 		// Test find all
 		assertNotNull(all);
@@ -94,7 +94,7 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 		LOG.info("Id of the entity Target with name [{}]", entity.getId());
 
 		// Test Save
@@ -104,7 +104,7 @@ class TargetRepositoryTest {
 		// Modify the record
 		entity.setName(modifiedText);
 		LOG.info("Modify entity Target name [{}] to [{}]", initialText, modifiedText);
-		TargetEntity entityModified = repository.save(entity);
+		TargetEntity entityModified = this.repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
@@ -126,10 +126,10 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Retrieve the entity
-		Optional<TargetEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<TargetEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -138,10 +138,10 @@ class TargetRepositoryTest {
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
 		LOG.info("Deleting entity with id [{}]", id);
-		repository.delete(entity);
+		this.repository.delete(entity);
 
 		// Test Delete
-		foundByIdOpt = repository.findById(id);
+		foundByIdOpt = this.repository.findById(id);
 		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
@@ -161,13 +161,13 @@ class TargetRepositoryTest {
 
 		// Save the entities
 		LOG.info("Saving entity Target with name [{}]", entityHostGroup.getName());
-		entityHostGroup = repository.saveAndFlush(entityHostGroup);
+		entityHostGroup = this.repository.saveAndFlush(entityHostGroup);
 		LOG.info("Saving entity Target with name [{}]", entityHost.getName());
-		entityHost = repository.saveAndFlush(entityHost);
+		entityHost = this.repository.saveAndFlush(entityHost);
 
 		// Retrieve entities
-		List<TargetEntity> byTypeHost = repository.findByType(TargetType.HOST);
-		List<TargetEntity> byTypeHostGroup = repository.findByType(TargetType.HOST_GROUP);
+		List<TargetEntity> byTypeHost = this.repository.findByType(TargetType.HOST);
+		List<TargetEntity> byTypeHostGroup = this.repository.findByType(TargetType.HOST_GROUP);
 
 		// Test results
 		assertEquals(1, byTypeHost.size());
@@ -188,10 +188,10 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entityHost.getName());
-		entityHost = repository.saveAndFlush(entityHost);
+		entityHost = this.repository.saveAndFlush(entityHost);
 
 		// Retrieve entity
-		TargetEntity entity = repository.findByNameIgnoreCase("HOST");
+		TargetEntity entity = this.repository.findByNameIgnoreCase("HOST");
 
 		// Test result
 		assertEquals(entityHost.getId(), entity.getId());
@@ -211,10 +211,10 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entity.getName());
-		repository.saveAndFlush(entity);
+		this.repository.saveAndFlush(entity);
 
 		// Call service
-		boolean exist = repository.existsByNameIgnoreCase(entity.getName());
+		boolean exist = this.repository.existsByNameIgnoreCase(entity.getName());
 
 		// Test results
 		assertTrue(exist);
@@ -232,22 +232,22 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entity.getName());
-		repository.saveAndFlush(entity);
+		this.repository.saveAndFlush(entity);
 
 		// Call service: case right parameters
-		boolean exist = repository.existsByNameIgnoreCaseAndType(entity.getName(), TargetType.USER);
+		boolean exist = this.repository.existsByNameIgnoreCaseAndType(entity.getName(), TargetType.USER);
 
 		// Test results
 		assertTrue(exist);
 
 		// Call service: case wrong name
-		exist = repository.existsByNameIgnoreCaseAndType("XXX", TargetType.USER);
+		exist = this.repository.existsByNameIgnoreCaseAndType("XXX", TargetType.USER);
 
 		// Test results
 		assertFalse(exist);
 
 		// Call service: case wrong target type
-		exist = repository.existsByNameIgnoreCaseAndType("Test", TargetType.HOST);
+		exist = this.repository.existsByNameIgnoreCaseAndType("Test", TargetType.HOST);
 
 		// Test results
 		assertFalse(exist);
@@ -265,10 +265,10 @@ class TargetRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity Target with name [{}]", entityHost.getName());
-		entityHost = repository.saveAndFlush(entityHost);
+		entityHost = this.repository.saveAndFlush(entityHost);
 
 		// Retrieve entity: case right parameters
-		TargetEntity entity = repository.findByNameIgnoreCaseAndType("HOST", TargetType.HOST);
+		TargetEntity entity = this.repository.findByNameIgnoreCaseAndType("HOST", TargetType.HOST);
 
 		// Test result
 		assertEquals(entityHost.getId(), entity.getId());
@@ -276,7 +276,7 @@ class TargetRepositoryTest {
 		assertEquals(entityHost.getType(), entity.getType());
 
 		// Retrieve entity: case wrong parameters: wrong type
-		entity = repository.findByNameIgnoreCaseAndType("HOST", TargetType.USER);
+		entity = this.repository.findByNameIgnoreCaseAndType("HOST", TargetType.USER);
 
 		// Test result
 		assertNull(entity);
@@ -292,16 +292,16 @@ class TargetRepositoryTest {
 		targetEntityFirst.setName("Name First");
 		targetEntityFirst.setType(TargetType.HOST);
 		LOG.info("Saving entity with name [{}]", targetEntityFirst.getName());
-		targetEntityFirst = repository.saveAndFlush(targetEntityFirst);
+		targetEntityFirst = this.repository.saveAndFlush(targetEntityFirst);
 		// Create entity
 		TargetEntity targetEntitySecond = new TargetEntity();
 		targetEntitySecond.setName("Name Second");
 		targetEntitySecond.setType(TargetType.HOST);
 		LOG.info("Saving entity with name [{}]", targetEntitySecond.getName());
-		targetEntitySecond = repository.saveAndFlush(targetEntitySecond);
+		targetEntitySecond = this.repository.saveAndFlush(targetEntitySecond);
 
 		// Retrieve entity
-		List<TargetEntity> entities = repository
+		List<TargetEntity> entities = this.repository
 			.findByNameIn(Arrays.asList(targetEntityFirst.getName(), targetEntitySecond.getName()));
 
 		// Test result
@@ -321,10 +321,10 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.HOST);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Retrieve entity
-		List<TargetEntity> entities = repository.findByNameContainingIgnoreCase("name");
+		List<TargetEntity> entities = this.repository.findByNameContainingIgnoreCase("name");
 
 		// Test result
 		assertEquals(1, entities.size());
@@ -341,11 +341,11 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.HOST);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = repository.findByNameContainingIgnoreCase("name", pageable);
+		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCase("name", pageable);
 
 		// Test result
 		assertEquals(1, entities.getNumberOfElements());
@@ -362,11 +362,11 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = repository.findByNameContainingIgnoreCaseAndType("name", TargetType.USER_GROUP,
+		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndType("name", TargetType.USER_GROUP,
 				pageable);
 
 		// Test result
@@ -384,11 +384,11 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = repository.findByIdIn(Collections.singleton(targetEntity.getId()), pageable);
+		Page<TargetEntity> entities = this.repository.findByIdIn(Collections.singleton(targetEntity.getId()), pageable);
 
 		// Test result
 		assertEquals(1, entities.getNumberOfElements());
@@ -405,11 +405,11 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = repository.findByNameContainingIgnoreCaseAndIdIn(targetEntity.getName(),
+		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndIdIn(targetEntity.getName(),
 				Collections.singleton(targetEntity.getId()), pageable);
 
 		// Test result
@@ -427,11 +427,11 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 		Pageable pageable = PageRequest.of(0, 3);
 
 		// Retrieve entity
-		Page<TargetEntity> entities = repository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetEntity.getName(),
+		Page<TargetEntity> entities = this.repository.findByNameContainingIgnoreCaseAndTypeAndIdIn(targetEntity.getName(),
 				TargetType.USER_GROUP, Collections.singleton(targetEntity.getId()), pageable);
 
 		// Test result
@@ -449,10 +449,10 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Test result
-		assertEquals(1, repository.countByNameContainingIgnoreCase("name"));
+		assertEquals(1, this.repository.countByNameContainingIgnoreCase("name"));
 	}
 
 	/**
@@ -465,10 +465,10 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Test result
-		assertEquals(1, repository.countByNameContainingIgnoreCaseAndType("name", TargetType.USER_GROUP));
+		assertEquals(1, this.repository.countByNameContainingIgnoreCaseAndType("name", TargetType.USER_GROUP));
 	}
 
 	/**
@@ -481,10 +481,10 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Test result
-		assertEquals(1, repository.countByIdIn(Collections.singleton(targetEntity.getId())));
+		assertEquals(1, this.repository.countByIdIn(Collections.singleton(targetEntity.getId())));
 	}
 
 	/**
@@ -497,11 +497,11 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Test result
 		assertEquals(1,
-				repository.countByNameContainingIgnoreCaseAndIdIn("name", Collections.singleton(targetEntity.getId())));
+				this.repository.countByNameContainingIgnoreCaseAndIdIn("name", Collections.singleton(targetEntity.getId())));
 	}
 
 	/**
@@ -514,10 +514,10 @@ class TargetRepositoryTest {
 		targetEntity.setName("NAME");
 		targetEntity.setType(TargetType.USER_GROUP);
 		LOG.info("Saving entity with name [{}]", targetEntity.getName());
-		targetEntity = repository.saveAndFlush(targetEntity);
+		targetEntity = this.repository.saveAndFlush(targetEntity);
 
 		// Test result
-		assertEquals(1, repository.countByNameContainingIgnoreCaseAndTypeAndIdIn("name", TargetType.USER_GROUP,
+		assertEquals(1, this.repository.countByNameContainingIgnoreCaseAndTypeAndIdIn("name", TargetType.USER_GROUP,
 				Collections.singleton(targetEntity.getId())));
 	}
 

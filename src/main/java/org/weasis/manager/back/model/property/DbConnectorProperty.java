@@ -24,7 +24,7 @@ public class DbConnectorProperty {
 	}
 
 	public String getUser() {
-		return user;
+		return this.user;
 	}
 
 	public void setUser(String user) {
@@ -32,7 +32,7 @@ public class DbConnectorProperty {
 	}
 
 	public String getPassword() {
-		return password;
+		return this.password;
 	}
 
 	public void setPassword(String password) {
@@ -40,7 +40,7 @@ public class DbConnectorProperty {
 	}
 
 	public String getUri() {
-		return uri;
+		return this.uri;
 	}
 
 	public void setUri(String uri) {
@@ -48,7 +48,7 @@ public class DbConnectorProperty {
 	}
 
 	public String getDriver() {
-		return driver;
+		return this.driver;
 	}
 
 	public void setDriver(String driver) {
@@ -56,7 +56,7 @@ public class DbConnectorProperty {
 	}
 
 	public DbConnectorQueryProperty getQuery() {
-		return query;
+		return this.query;
 	}
 
 	public void setQuery(DbConnectorQueryProperty query) {
@@ -68,18 +68,18 @@ public class DbConnectorProperty {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		DbConnectorProperty that = (DbConnectorProperty) o;
-		return Objects.equals(user, that.user) && Objects.equals(password, that.password)
-				&& Objects.equals(uri, that.uri) && Objects.equals(driver, that.driver)
-				&& Objects.equals(query, that.query);
+		return Objects.equals(this.user, that.user) && Objects.equals(this.password, that.password)
+				&& Objects.equals(this.uri, that.uri) && Objects.equals(this.driver, that.driver)
+				&& Objects.equals(this.query, that.query);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(user, password, uri, driver, query);
+		return Objects.hash(this.user, this.password, this.uri, this.driver, this.query);
 	}
 
 }

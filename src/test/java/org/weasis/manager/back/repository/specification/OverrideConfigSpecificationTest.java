@@ -57,14 +57,14 @@ class OverrideConfigSpecificationTest {
 		secondGroup.setName("secondGroup");
 
 		// Save in DB
-		firstPackageVersionEntity = packageVersionRepository.saveAndFlush(firstPackageVersionEntity);
-		secondPackageVersionEntity = packageVersionRepository.saveAndFlush(secondPackageVersionEntity);
+		firstPackageVersionEntity = this.packageVersionRepository.saveAndFlush(firstPackageVersionEntity);
+		secondPackageVersionEntity = this.packageVersionRepository.saveAndFlush(secondPackageVersionEntity);
 
-		firstLaunchConfigEntity = launchConfigRepository.saveAndFlush(firstLaunchConfigEntity);
-		secondLaunchConfigEntity = launchConfigRepository.saveAndFlush(secondLaunchConfigEntity);
+		firstLaunchConfigEntity = this.launchConfigRepository.saveAndFlush(firstLaunchConfigEntity);
+		secondLaunchConfigEntity = this.launchConfigRepository.saveAndFlush(secondLaunchConfigEntity);
 
-		firstGroup = targetRepository.saveAndFlush(firstGroup);
-		secondGroup = targetRepository.saveAndFlush(secondGroup);
+		firstGroup = this.targetRepository.saveAndFlush(firstGroup);
+		secondGroup = this.targetRepository.saveAndFlush(secondGroup);
 
 		// OverrideConfigEntities
 		OverrideConfigEntity firstOverrideConfig = new OverrideConfigEntity();
@@ -88,7 +88,7 @@ class OverrideConfigSpecificationTest {
 		secondOverrideConfig.setTarget(secondGroup);
 
 		// Save in DB
-		Arrays.asList(firstOverrideConfig, secondOverrideConfig).forEach(o -> overrideConfigRepository.saveAndFlush(o));
+		Arrays.asList(firstOverrideConfig, secondOverrideConfig).forEach(o -> this.overrideConfigRepository.saveAndFlush(o));
 	}
 
 	@Test
@@ -101,7 +101,7 @@ class OverrideConfigSpecificationTest {
 				packageVersionFilter);
 
 		// Call service
-		List<OverrideConfigEntity> overrideConfigEntities = overrideConfigRepository
+		List<OverrideConfigEntity> overrideConfigEntities = this.overrideConfigRepository
 			.findAll(overrideConfigEntitySpecification);
 
 		// Test results
@@ -116,7 +116,7 @@ class OverrideConfigSpecificationTest {
 		overrideConfigEntitySpecification = new OverrideConfigSpecification(packageVersionFilter);
 
 		// Call service
-		overrideConfigEntities = overrideConfigRepository.findAll(overrideConfigEntitySpecification);
+		overrideConfigEntities = this.overrideConfigRepository.findAll(overrideConfigEntitySpecification);
 
 		// Test results
 		assertNotNull(overrideConfigEntities);
@@ -134,7 +134,7 @@ class OverrideConfigSpecificationTest {
 				launchConfigFilter);
 
 		// Call service
-		List<OverrideConfigEntity> overrideConfigEntities = overrideConfigRepository
+		List<OverrideConfigEntity> overrideConfigEntities = this.overrideConfigRepository
 			.findAll(overrideConfigEntitySpecification);
 
 		// Test results
@@ -153,7 +153,7 @@ class OverrideConfigSpecificationTest {
 				groupFilter);
 
 		// Call service
-		List<OverrideConfigEntity> overrideConfigEntities = overrideConfigRepository
+		List<OverrideConfigEntity> overrideConfigEntities = this.overrideConfigRepository
 			.findAll(overrideConfigEntitySpecification);
 
 		// Test results

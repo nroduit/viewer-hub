@@ -30,7 +30,7 @@ public class DbConnectorQueryProperty {
 	}
 
 	public String getSelect() {
-		return select;
+		return this.select;
 	}
 
 	public void setSelect(String select) {
@@ -38,7 +38,7 @@ public class DbConnectorQueryProperty {
 	}
 
 	public String getAccessionNumberColumn() {
-		return accessionNumberColumn;
+		return this.accessionNumberColumn;
 	}
 
 	public void setAccessionNumberColumn(String accessionNumberColumn) {
@@ -46,7 +46,7 @@ public class DbConnectorQueryProperty {
 	}
 
 	public String getPatientIdColumn() {
-		return patientIdColumn;
+		return this.patientIdColumn;
 	}
 
 	public void setPatientIdColumn(String patientIdColumn) {
@@ -54,7 +54,7 @@ public class DbConnectorQueryProperty {
 	}
 
 	public String getStudyInstanceUidColumn() {
-		return studyInstanceUidColumn;
+		return this.studyInstanceUidColumn;
 	}
 
 	public void setStudyInstanceUidColumn(String studyInstanceUidColumn) {
@@ -62,7 +62,7 @@ public class DbConnectorQueryProperty {
 	}
 
 	public String getSerieInstanceUidColumn() {
-		return serieInstanceUidColumn;
+		return this.serieInstanceUidColumn;
 	}
 
 	public void setSerieInstanceUidColumn(String serieInstanceUidColumn) {
@@ -70,7 +70,7 @@ public class DbConnectorQueryProperty {
 	}
 
 	public String getSopInstanceUidColumn() {
-		return sopInstanceUidColumn;
+		return this.sopInstanceUidColumn;
 	}
 
 	public void setSopInstanceUidColumn(String sopInstanceUidColumn) {
@@ -82,21 +82,21 @@ public class DbConnectorQueryProperty {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		DbConnectorQueryProperty that = (DbConnectorQueryProperty) o;
-		return Objects.equals(select, that.select) && Objects.equals(accessionNumberColumn, that.accessionNumberColumn)
-				&& Objects.equals(patientIdColumn, that.patientIdColumn)
-				&& Objects.equals(studyInstanceUidColumn, that.studyInstanceUidColumn)
-				&& Objects.equals(serieInstanceUidColumn, that.serieInstanceUidColumn)
-				&& Objects.equals(sopInstanceUidColumn, that.sopInstanceUidColumn);
+		return Objects.equals(this.select, that.select) && Objects.equals(this.accessionNumberColumn, that.accessionNumberColumn)
+				&& Objects.equals(this.patientIdColumn, that.patientIdColumn)
+				&& Objects.equals(this.studyInstanceUidColumn, that.studyInstanceUidColumn)
+				&& Objects.equals(this.serieInstanceUidColumn, that.serieInstanceUidColumn)
+				&& Objects.equals(this.sopInstanceUidColumn, that.sopInstanceUidColumn);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(select, accessionNumberColumn, patientIdColumn, studyInstanceUidColumn,
-				serieInstanceUidColumn, sopInstanceUidColumn);
+		return Objects.hash(this.select, this.accessionNumberColumn, this.patientIdColumn, this.studyInstanceUidColumn,
+                this.serieInstanceUidColumn, this.sopInstanceUidColumn);
 	}
 
 }

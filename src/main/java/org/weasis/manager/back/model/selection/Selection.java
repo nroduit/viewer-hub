@@ -15,7 +15,7 @@ public class Selection implements Serializable {
 	private String uuid;
 
 	public List<Series> getSeries() {
-		return series;
+		return this.series;
 	}
 
 	public void setSeries(List<Series> series) {
@@ -23,7 +23,7 @@ public class Selection implements Serializable {
 	}
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -35,16 +35,16 @@ public class Selection implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Selection selection = (Selection) o;
-		return Objects.equals(series, selection.series) && Objects.equals(uuid, selection.uuid);
+		return Objects.equals(this.series, selection.series) && Objects.equals(this.uuid, selection.uuid);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(series, uuid);
+		return Objects.hash(this.series, this.uuid);
 	}
 
 }
