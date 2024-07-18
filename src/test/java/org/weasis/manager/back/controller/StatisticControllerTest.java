@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -41,99 +53,99 @@ class StatisticControllerTest {
 	void when_perfModel_with_validData_should_beOk() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
-				2l, 3l, "rate", 4);
+				2L, 3L, "rate", 4);
 		// Post and test results
-		perfModelShouldBeOk(performanceModel);
+		this.perfModelShouldBeOk(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_userIdMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
-		PerformanceModel performanceModel = new PerformanceModel("", "host", "type", "seriesUID", "modality", 1, 2l, 3l,
+		PerformanceModel performanceModel = new PerformanceModel("", "host", "type", "seriesUID", "modality", 1, 2L, 3L,
 				"rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_hostMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
-		PerformanceModel performanceModel = new PerformanceModel("userId", "", "type", "seriesUID", "modality", 1, 2l,
-				3l, "rate", 4);
+		PerformanceModel performanceModel = new PerformanceModel("userId", "", "type", "seriesUID", "modality", 1, 2L,
+				3L, "rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_typeMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
-		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "", "seriesUID", "modality", 1, 2l,
-				3l, "rate", 4);
+		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "", "seriesUID", "modality", 1, 2L,
+				3L, "rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_seriesUIDMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
-		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "", "modality", 1, 2l, 3l,
+		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "", "modality", 1, 2L, 3L,
 				"rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_modalityMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
-		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "", 1, 2l, 3l,
+		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "", 1, 2L, 3L,
 				"rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_nbImagesMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality",
-				null, 2l, 3l, "rate", 4);
+				null, 2L, 3L, "rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_sizeMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
-				null, 3l, "rate", 4);
+				null, 3L, "rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_timeMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
-				2l, null, "rate", 4);
+				2L, null, "rate", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_rateMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
-				2l, 3l, "", 4);
+				2L, 3L, "", 4);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	@Test
 	void when_perfModel_with_errorsMissing_should_beBadRequest() throws Exception {
 		// PerformanceModel to send
 		PerformanceModel performanceModel = new PerformanceModel("userId", "host", "type", "seriesUID", "modality", 1,
-				2l, 3l, "", null);
+				2L, 3L, "", null);
 		// Post and test results
-		perfModelShouldBeBadRequest(performanceModel);
+		this.perfModelShouldBeBadRequest(performanceModel);
 	}
 
 	/**

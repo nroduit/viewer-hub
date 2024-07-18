@@ -1,6 +1,21 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.repository.specification;
 
-import jakarta.persistence.criteria.*;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.springframework.data.jpa.domain.Specification;
 import org.weasis.manager.back.entity.PreferenceEntity;
 
@@ -45,18 +60,18 @@ public class PreferenceByUserProfileModuleSpecification implements Specification
 		Path<Long> pTargetId = root.get("target").get("id");
 
 		// Target id
-		if (targetId != null) {
-			predicates.add(cb.equal(pTargetId, targetId));
+		if (this.targetId != null) {
+			predicates.add(cb.equal(pTargetId, this.targetId));
 		}
 
 		// Profile Id
-		if (profileId != null) {
-			predicates.add(cb.equal(pProfileId, profileId));
+		if (this.profileId != null) {
+			predicates.add(cb.equal(pProfileId, this.profileId));
 		}
 
 		// Module ids
-		if (moduleIds != null && !moduleIds.isEmpty()) {
-			predicates.add(pModuleId.in(moduleIds));
+		if (this.moduleIds != null && !this.moduleIds.isEmpty()) {
+			predicates.add(pModuleId.in(this.moduleIds));
 		}
 
 		return cb.and(predicates.toArray(new Predicate[] {}));

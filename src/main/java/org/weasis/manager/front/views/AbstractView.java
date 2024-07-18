@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views;
 
 import com.vaadin.flow.component.dependency.CssImport;
@@ -27,10 +38,10 @@ public abstract class AbstractView extends Div {
 	private MessageBox messageBox;
 
 	public void displayMessage(Message message, MessageType messageType) {
-		messageBox = new MessageBox(message, messageType);
+		this.messageBox = new MessageBox(message, messageType);
 
 		if (messageType == MessageType.NOTIFICATION_MESSAGE) {
-			Notification notification = new Notification(messageBox);
+			Notification notification = new Notification(this.messageBox);
 			notification.setPosition(Position.BOTTOM_END);
 
 			if (message.getLevel() == MessageLevel.INFO || message.getLevel() == MessageLevel.SUCCESS) {
@@ -46,14 +57,14 @@ public abstract class AbstractView extends Div {
 			notification.open();
 		}
 		else if (messageType == MessageType.EMBEDDED_MESSAGE) {
-			removeMessage();
-			mainLayout.addComponentAtIndex(1, messageBox);
+			this.removeMessage();
+			this.mainLayout.addComponentAtIndex(1, this.messageBox);
 		}
 	}
 
 	public void removeMessage() {
-		if (messageBox != null) {
-			mainLayout.remove(messageBox);
+		if (this.messageBox != null) {
+			this.mainLayout.remove(this.messageBox);
 		}
 	}
 

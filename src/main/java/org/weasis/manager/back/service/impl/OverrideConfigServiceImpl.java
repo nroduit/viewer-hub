@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -6,7 +17,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntity;
+import org.weasis.manager.back.entity.OverrideConfigEntityPK;
+import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
 import org.weasis.manager.back.repository.OverrideConfigRepository;
 import org.weasis.manager.back.repository.TargetRepository;
@@ -36,7 +51,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 
 	@Override
 	public OverrideConfigEntity create(OverrideConfigEntity overrideConfig) {
-		return overrideConfigRepository.save(overrideConfig);
+		return this.overrideConfigRepository.save(overrideConfig);
 	}
 
 	@Override
@@ -50,26 +65,26 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		// Fill the link between the property and the overrideConfig parent before saving
 		overrideConfig.getWeasisPropertyEntities().forEach(p -> p.setOverrideConfigEntity(overrideConfig));
 
-		return overrideConfigRepository.save(overrideConfig);
+		return this.overrideConfigRepository.save(overrideConfig);
 	}
 
 	@Override
 	public OverrideConfigEntity retrieveProperties(Long packageVersionId, Long launchConfigId, Long groupId) {
-		return overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersionId,
+		return this.overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersionId,
 				launchConfigId, groupId);
 	}
 
 	@Override
 	public OverrideConfigEntity retrieveDefaultGroupProperties(Long packageVersionId, Long launchConfigId) {
-		return overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetName(packageVersionId,
+		return this.overrideConfigRepository.findByPackageVersionIdAndLaunchConfigIdAndTargetName(packageVersionId,
 				launchConfigId, TargetType.DEFAULT.getCode());
 	}
 
 	@Override
 	public boolean existOverrideConfigWithVersionConfigTarget(PackageVersionEntity packageVersion,
 			LaunchConfigEntity launchConfig, TargetEntity target) {
-		return overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(packageVersion.getId(),
-				launchConfig.getId(), target.getId());
+		return this.overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(
+				packageVersion.getId(), launchConfig.getId(), target.getId());
 	}
 
 	@Override
@@ -78,12 +93,12 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		overrideConfigEntities.forEach(o -> o.getWeasisPropertyEntities().forEach(p -> p.setOverrideConfigEntity(o)));
 
 		// Save
-		overrideConfigRepository.saveAll(overrideConfigEntities);
+		this.overrideConfigRepository.saveAll(overrideConfigEntities);
 	}
 
 	@Override
 	public Set<PackageVersionEntity> retrieveDistinctPackageVersionEntities() {
-		return overrideConfigRepository.findAll()
+		return this.overrideConfigRepository.findAll()
 			.stream()
 			.map(OverrideConfigEntity::getPackageVersion)
 			.collect(Collectors.toSet());
@@ -91,7 +106,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 
 	@Override
 	public Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntities() {
-		return overrideConfigRepository.findAll()
+		return this.overrideConfigRepository.findAll()
 			.stream()
 			.map(OverrideConfigEntity::getLaunchConfig)
 			.collect(Collectors.toSet());
@@ -101,7 +116,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	public Set<LaunchConfigEntity> retrieveDistinctLaunchConfigEntitiesByPackageVersion(
 			PackageVersionEntity packageVersionEntity) {
 		if (packageVersionEntity != null) {
-			return overrideConfigRepository.findByPackageVersionId(packageVersionEntity.getId())
+			return this.overrideConfigRepository.findByPackageVersionId(packageVersionEntity.getId())
 				.stream()
 				.map(OverrideConfigEntity::getLaunchConfig)
 				.collect(Collectors.toSet());
@@ -111,7 +126,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 
 	@Override
 	public Set<TargetEntity> retrieveDistinctGroupEntities() {
-		return targetRepository.findAll()
+		return this.targetRepository.findAll()
 			.stream()
 			.filter(t -> Objects.equals(t.getType(), TargetType.HOST_GROUP)
 					|| Objects.equals(t.getType(), TargetType.USER_GROUP)
@@ -124,12 +139,12 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		Page<OverrideConfigEntity> overrideConfigsFound;
 		if (!filter.hasFilter()) {
 			// No filter
-			overrideConfigsFound = overrideConfigRepository.findAll(pageable);
+			overrideConfigsFound = this.overrideConfigRepository.findAll(pageable);
 		}
 		else {
 			// Create the specification and query the override_config table
 			Specification<OverrideConfigEntity> overrideConfigSpecification = new OverrideConfigSpecification(filter);
-			overrideConfigsFound = overrideConfigRepository.findAll(overrideConfigSpecification, pageable);
+			overrideConfigsFound = this.overrideConfigRepository.findAll(overrideConfigSpecification, pageable);
 		}
 		return overrideConfigsFound;
 	}
@@ -140,12 +155,12 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 
 		if (!filter.hasFilter()) {
 			// No filter
-			countOverrideConfigs = (int) overrideConfigRepository.count();
+			countOverrideConfigs = (int) this.overrideConfigRepository.count();
 		}
 		else {
 			// Create the specification and query the override config table
 			Specification<OverrideConfigEntity> overrideConfigSpecification = new OverrideConfigSpecification(filter);
-			countOverrideConfigs = (int) overrideConfigRepository.count(overrideConfigSpecification);
+			countOverrideConfigs = (int) this.overrideConfigRepository.count(overrideConfigSpecification);
 		}
 		return countOverrideConfigs;
 	}
@@ -154,7 +169,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	public boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity) {
 		if (overrideConfigEntity != null && overrideConfigEntity.getPackageVersion() != null
 				&& overrideConfigEntity.getLaunchConfig() != null && overrideConfigEntity.getTarget() != null) {
-			return overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(
+			return this.overrideConfigRepository.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(
 					overrideConfigEntity.getPackageVersion().getId(), overrideConfigEntity.getLaunchConfig().getId(),
 					overrideConfigEntity.getTarget().getId());
 		}
@@ -164,20 +179,20 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	@Override
 	@Transactional
 	public void deleteAllOverrideConfigEntitiesByPackageVersion(PackageVersionEntity packageVersion) {
-		overrideConfigRepository.deleteByPackageVersion(packageVersion);
+		this.overrideConfigRepository.deleteByPackageVersion(packageVersion);
 	}
 
 	@Override
 	@Transactional
 	public void deleteAllOverrideConfigEntitiesByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion,
 			LaunchConfigEntity launchConfig) {
-		overrideConfigRepository.deleteByPackageVersionAndLaunchConfig(packageVersion, launchConfig);
+		this.overrideConfigRepository.deleteByPackageVersionAndLaunchConfig(packageVersion, launchConfig);
 	}
 
 	@Override
 	@Transactional
 	public void deleteOverrideConfigEntity(OverrideConfigEntity overrideConfigEntity) {
-		overrideConfigRepository.delete(overrideConfigEntity);
+		this.overrideConfigRepository.delete(overrideConfigEntity);
 	}
 
 }

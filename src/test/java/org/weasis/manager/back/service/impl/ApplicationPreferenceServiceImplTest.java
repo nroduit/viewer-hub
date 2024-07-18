@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -61,28 +73,28 @@ class ApplicationPreferenceServiceImplTest {
 
 		// Mock repositories
 		// Module
-		Mockito.when(moduleRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-		Mockito.when(moduleRepositoryMock.findByName(Mockito.anyString())).thenReturn(moduleEntity);
-		Mockito.when(moduleRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(moduleEntity));
+		Mockito.when(this.moduleRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.moduleRepositoryMock.findByName(Mockito.anyString())).thenReturn(moduleEntity);
+		Mockito.when(this.moduleRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(moduleEntity));
 		// Profile
-		Mockito.when(profileRepositoryMock.findByName(Mockito.anyString())).thenReturn(profile);
-		Mockito.when(profileRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-		Mockito.when(profileRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(profile));
+		Mockito.when(this.profileRepositoryMock.findByName(Mockito.anyString())).thenReturn(profile);
+		Mockito.when(this.profileRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.profileRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(profile));
 		// Preference
-		Mockito.when(preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
+		Mockito.when(this.preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
 			.thenReturn(Collections.singletonList(preferenceEntity));
-		Mockito.when(preferenceRepositoryMock.save(Mockito.any())).thenReturn(null);
-		Mockito.when(preferenceRepositoryMock.findOne(Mockito.any(Specification.class)))
+		Mockito.when(this.preferenceRepositoryMock.save(Mockito.any())).thenReturn(null);
+		Mockito.when(this.preferenceRepositoryMock.findOne(Mockito.any(Specification.class)))
 			.thenReturn(Optional.of(preferenceEntity));
-		Mockito.when(preferenceRepositoryMock.existsByTargetName(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.preferenceRepositoryMock.existsByTargetName(Mockito.anyString())).thenReturn(true);
 		// Target
-		Mockito.when(targetRepositoryMock.findOptionalByNameIgnoreCase(Mockito.anyString()))
+		Mockito.when(this.targetRepositoryMock.findOptionalByNameIgnoreCase(Mockito.anyString()))
 			.thenReturn(Optional.of(targetEntity));
-		Mockito.when(targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetEntity);
+		Mockito.when(this.targetRepositoryMock.findByNameIgnoreCase(Mockito.anyString())).thenReturn(targetEntity);
 
 		// Build the mocked target service
-		applicationPreferenceService = new ApplicationPreferenceServiceImpl(preferenceRepositoryMock,
-				profileRepositoryMock, moduleRepositoryMock, targetRepositoryMock);
+		this.applicationPreferenceService = new ApplicationPreferenceServiceImpl(this.preferenceRepositoryMock,
+				this.profileRepositoryMock, this.moduleRepositoryMock, this.targetRepositoryMock);
 	}
 
 	/**
@@ -94,14 +106,14 @@ class ApplicationPreferenceServiceImplTest {
 	void createWeasisPreferencesTest() throws SQLException {
 
 		// Call service
-		applicationPreferenceService.createWeasisPreferences("user", "profileName", "moduleName", "preferences");
+		this.applicationPreferenceService.createWeasisPreferences("user", "profileName", "moduleName", "preferences");
 
 		// Test results
-		Mockito.verify(moduleRepositoryMock, Mockito.times(1)).existsByName(Mockito.anyString());
-		Mockito.verify(profileRepositoryMock, Mockito.times(1)).existsByName(Mockito.anyString());
-		Mockito.verify(profileRepositoryMock, Mockito.times(1)).findByName(Mockito.anyString());
-		Mockito.verify(moduleRepositoryMock, Mockito.times(1)).findByName(Mockito.anyString());
-		Mockito.verify(preferenceRepositoryMock, Mockito.times(1)).save(Mockito.any());
+		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).existsByName(Mockito.anyString());
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).existsByName(Mockito.anyString());
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).findByName(Mockito.anyString());
+		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).findByName(Mockito.anyString());
+		Mockito.verify(this.preferenceRepositoryMock, Mockito.times(1)).save(Mockito.any());
 	}
 
 	/**
@@ -112,7 +124,8 @@ class ApplicationPreferenceServiceImplTest {
 	@Test
 	void readWeasisPreferencesTest() throws SQLException {
 		// Call service
-		String toTest = applicationPreferenceService.readWeasisPreferences("user", "profileName", "moduleName", true);
+		String toTest = this.applicationPreferenceService.readWeasisPreferences("user", "profileName", "moduleName",
+				true);
 
 		// Test results
 		assertEquals("Content", toTest);
@@ -126,8 +139,8 @@ class ApplicationPreferenceServiceImplTest {
 	@Test
 	void updateWeasisPreferencesTest() throws SQLException {
 		// Call service
-		OperationType toTest = applicationPreferenceService.updateWeasisPreferences("user", "profileName", "moduleName",
-				"preferences");
+		OperationType toTest = this.applicationPreferenceService.updateWeasisPreferences("user", "profileName",
+				"moduleName", "preferences");
 
 		// Test results
 		assertEquals(OperationType.UPDATE, toTest);

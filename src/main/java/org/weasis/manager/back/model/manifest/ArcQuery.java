@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -5,13 +16,14 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
+import org.springframework.validation.annotation.Validated;
+import org.weasis.manager.back.util.StringUtil;
+
 import java.io.Serial;
 import java.io.Serializable;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
-import org.springframework.validation.annotation.Validated;
-import org.weasis.manager.back.util.StringUtil;
 
 @Validated
 @JsonPropertyOrder({ "httpTags", "patients" })
@@ -59,7 +71,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public String getArcId() {
-		return arcId;
+		return this.arcId;
 	}
 
 	public void setArcId(String arcId) {
@@ -67,7 +79,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public String getBaseUrl() {
-		return baseUrl;
+		return this.baseUrl;
 	}
 
 	public void setBaseUrl(String baseUrl) {
@@ -75,7 +87,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public String getWebLogin() {
-		return webLogin;
+		return this.webLogin;
 	}
 
 	public void setWebLogin(String webLogin) {
@@ -83,7 +95,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public boolean isRequireOnlySOPInstanceUID() {
-		return requireOnlySOPInstanceUID;
+		return this.requireOnlySOPInstanceUID;
 	}
 
 	public void setRequireOnlySOPInstanceUID(boolean requireOnlySOPInstanceUID) {
@@ -91,7 +103,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public String getAdditionnalParameters() {
-		return additionnalParameters;
+		return this.additionnalParameters;
 	}
 
 	public void setAdditionnalParameters(String additionnalParameters) {
@@ -99,7 +111,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public Set<Patient> getPatients() {
-		return patients;
+		return this.patients;
 	}
 
 	public void setPatients(Set<Patient> patients) {
@@ -107,7 +119,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public Set<HttpTag> getHttpTags() {
-		return httpTags;
+		return this.httpTags;
 	}
 
 	public void setHttpTags(Set<HttpTag> httpTags) {
@@ -115,7 +127,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public Set<Message> getMessages() {
-		return messages;
+		return this.messages;
 	}
 
 	public void setMessages(Set<Message> messages) {
@@ -123,8 +135,8 @@ public class ArcQuery implements Serializable {
 	}
 
 	public String getOverrideDicomTagsList() {
-		return overrideDicomTags != null && !overrideDicomTags.isEmpty()
-				? String.join(StringUtil.COMMA, overrideDicomTags) : null;
+		return this.overrideDicomTags != null && !this.overrideDicomTags.isEmpty()
+				? String.join(StringUtil.COMMA, this.overrideDicomTags) : null;
 	}
 
 	public void setOverrideDicomTagsList(String overrideDicomTagsList) {
@@ -132,7 +144,7 @@ public class ArcQuery implements Serializable {
 	}
 
 	public Set<String> getOverrideDicomTags() {
-		return overrideDicomTags;
+		return this.overrideDicomTags;
 	}
 
 	public void setOverrideDicomTags(Set<String> overrideDicomTags) {
@@ -144,22 +156,22 @@ public class ArcQuery implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		ArcQuery arcQuery = (ArcQuery) o;
-		return requireOnlySOPInstanceUID == arcQuery.requireOnlySOPInstanceUID
-				&& Objects.equals(patients, arcQuery.patients) && Objects.equals(httpTags, arcQuery.httpTags)
-				&& Objects.equals(messages, arcQuery.messages) && Objects.equals(arcId, arcQuery.arcId)
-				&& Objects.equals(baseUrl, arcQuery.baseUrl) && Objects.equals(webLogin, arcQuery.webLogin)
-				&& Objects.equals(additionnalParameters, arcQuery.additionnalParameters)
-				&& Objects.equals(overrideDicomTagsList, arcQuery.overrideDicomTagsList);
+		return this.requireOnlySOPInstanceUID == arcQuery.requireOnlySOPInstanceUID
+				&& Objects.equals(this.patients, arcQuery.patients) && Objects.equals(this.httpTags, arcQuery.httpTags)
+				&& Objects.equals(this.messages, arcQuery.messages) && Objects.equals(this.arcId, arcQuery.arcId)
+				&& Objects.equals(this.baseUrl, arcQuery.baseUrl) && Objects.equals(this.webLogin, arcQuery.webLogin)
+				&& Objects.equals(this.additionnalParameters, arcQuery.additionnalParameters)
+				&& Objects.equals(this.overrideDicomTagsList, arcQuery.overrideDicomTagsList);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(patients, httpTags, messages, arcId, baseUrl, webLogin, requireOnlySOPInstanceUID,
-				additionnalParameters, overrideDicomTagsList);
+		return Objects.hash(this.patients, this.httpTags, this.messages, this.arcId, this.baseUrl, this.webLogin,
+				this.requireOnlySOPInstanceUID, this.additionnalParameters, this.overrideDicomTagsList);
 	}
 
 	/**
@@ -168,7 +180,7 @@ public class ArcQuery implements Serializable {
 	 * @return true if the arc query contains the patient id
 	 */
 	public boolean containsPatient(String patientId) {
-		return patients.stream()
+		return this.patients.stream()
 			.anyMatch(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId));
 	}
 
@@ -178,7 +190,7 @@ public class ArcQuery implements Serializable {
 	 * @return Patient found
 	 */
 	public Patient retrievePatientFromPatientId(String patientId) {
-		return patients.stream()
+		return this.patients.stream()
 			.filter(patient -> patient != null && Objects.equals(patient.getPatientID(), patientId))
 			.findFirst()
 			.orElse(null);
@@ -186,11 +198,11 @@ public class ArcQuery implements Serializable {
 
 	@Override
 	public String toString() {
-		return "ArcQuery{" + "patients=" + patients + ", httpTags=" + httpTags + ", messages=" + messages + ", arcId='"
-				+ arcId + '\'' + ", baseUrl='" + baseUrl + '\'' + ", webLogin='" + webLogin + '\''
-				+ ", requireOnlySOPInstanceUID=" + requireOnlySOPInstanceUID + ", additionnalParameters='"
-				+ additionnalParameters + '\'' + ", overrideDicomTagsList='" + overrideDicomTagsList + '\''
-				+ ", overrideDicomTags=" + overrideDicomTags + '}';
+		return "ArcQuery{" + "patients=" + this.patients + ", httpTags=" + this.httpTags + ", messages=" + this.messages
+				+ ", arcId='" + this.arcId + '\'' + ", baseUrl='" + this.baseUrl + '\'' + ", webLogin='" + this.webLogin
+				+ '\'' + ", requireOnlySOPInstanceUID=" + this.requireOnlySOPInstanceUID + ", additionnalParameters='"
+				+ this.additionnalParameters + '\'' + ", overrideDicomTagsList='" + this.overrideDicomTagsList + '\''
+				+ ", overrideDicomTags=" + this.overrideDicomTags + '}';
 	}
 
 }

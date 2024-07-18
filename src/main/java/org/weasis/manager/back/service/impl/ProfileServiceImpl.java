@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -41,7 +52,7 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 		LOG.debug("readProfiles");
 
 		// Get the list of all preferences with the user name in parameter
-		List<PreferenceEntity> preferenceEntities = preferenceRepository.findByTargetName(user);
+		List<PreferenceEntity> preferenceEntities = this.preferenceRepository.findByTargetName(user);
 
 		// Get the distinct list of all profiles from the selected preferences
 		return preferenceEntities.stream()
@@ -54,7 +65,7 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 	@Override
 	public List<WeasisProfile> getAllProfiles() throws SQLException {
 		LOG.debug("getAllProfiles");
-		return profileRepository.findAll()
+		return this.profileRepository.findAll()
 			.stream()
 			.map(p -> new WeasisProfile(p.getId(), p.getName()))
 			.collect(Collectors.toList());

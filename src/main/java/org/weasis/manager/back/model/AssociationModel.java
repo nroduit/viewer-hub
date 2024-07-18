@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import jakarta.validation.Valid;
@@ -27,7 +38,7 @@ public class AssociationModel {
 	}
 
 	public TargetEntity getTarget() {
-		return target;
+		return this.target;
 	}
 
 	public void setTarget(@Valid TargetEntity target) {
@@ -35,7 +46,7 @@ public class AssociationModel {
 	}
 
 	public List<TargetEntity> getBelongToMemberOf() {
-		return belongToMemberOf;
+		return this.belongToMemberOf;
 	}
 
 	public void setBelongToMemberOf(@Valid List<TargetEntity> belongToMemberOf) {
@@ -47,16 +58,16 @@ public class AssociationModel {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		AssociationModel that = (AssociationModel) o;
-		return Objects.equals(target, that.target) && Objects.equals(belongToMemberOf, that.belongToMemberOf);
+		return Objects.equals(this.target, that.target) && Objects.equals(this.belongToMemberOf, that.belongToMemberOf);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(target, belongToMemberOf);
+		return Objects.hash(this.target, this.belongToMemberOf);
 	}
 
 }

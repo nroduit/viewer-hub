@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.presentation;
 
 import java.io.Serial;
@@ -15,7 +26,7 @@ public class Presentation implements Serializable {
 	private String uuid;
 
 	public List<PresentationParam> getPresentationParams() {
-		return presentationParams;
+		return this.presentationParams;
 	}
 
 	public void setPresentationParams(List<PresentationParam> presentationParams) {
@@ -23,7 +34,7 @@ public class Presentation implements Serializable {
 	}
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -35,16 +46,16 @@ public class Presentation implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Presentation that = (Presentation) o;
-		return Objects.equals(presentationParams, that.presentationParams) && Objects.equals(uuid, that.uuid);
+		return Objects.equals(this.presentationParams, that.presentationParams) && Objects.equals(this.uuid, that.uuid);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(presentationParams, uuid);
+		return Objects.hash(this.presentationParams, this.uuid);
 	}
 
 }

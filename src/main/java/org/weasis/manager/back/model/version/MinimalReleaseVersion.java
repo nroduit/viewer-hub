@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.version;
 
 import org.weasis.manager.back.util.VersionUtil;
@@ -34,7 +45,7 @@ public class MinimalReleaseVersion {
 	}
 
 	public String getReleaseVersion() {
-		return releaseVersion;
+		return this.releaseVersion;
 	}
 
 	public void setReleaseVersion(String releaseVersion) {
@@ -42,7 +53,7 @@ public class MinimalReleaseVersion {
 	}
 
 	public String getMinimalVersion() {
-		return minimalVersion;
+		return this.minimalVersion;
 	}
 
 	public void setMinimalVersion(String minimalVersion) {
@@ -50,7 +61,7 @@ public class MinimalReleaseVersion {
 	}
 
 	public String getI18nVersion() {
-		return i18nVersion;
+		return this.i18nVersion;
 	}
 
 	public void setI18nVersion(String i18nVersion) {
@@ -62,27 +73,30 @@ public class MinimalReleaseVersion {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		MinimalReleaseVersion that = (MinimalReleaseVersion) o;
-		return Objects.equals(releaseVersion, that.releaseVersion)
-				&& Objects.equals(minimalVersion, that.minimalVersion) && Objects.equals(i18nVersion, that.i18nVersion);
+		return Objects.equals(this.releaseVersion, that.releaseVersion)
+				&& Objects.equals(this.minimalVersion, that.minimalVersion)
+				&& Objects.equals(this.i18nVersion, that.i18nVersion);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(releaseVersion, minimalVersion, i18nVersion);
+		return Objects.hash(this.releaseVersion, this.minimalVersion, this.i18nVersion);
 	}
 
 	public void cleaningQualifierForReleaseAndMinimalVersion() {
 		// Release version
-		String releaseVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(releaseVersion);
-		releaseVersion = releaseVersionWithoutQualifier != null ? releaseVersionWithoutQualifier : releaseVersion;
+		String releaseVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(this.releaseVersion);
+		this.releaseVersion = releaseVersionWithoutQualifier != null ? releaseVersionWithoutQualifier
+				: this.releaseVersion;
 
 		// Minimal version
-		String minimalVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(minimalVersion);
-		minimalVersion = minimalVersionWithoutQualifier != null ? minimalVersionWithoutQualifier : minimalVersion;
+		String minimalVersionWithoutQualifier = VersionUtil.retrieveVersionWithoutQualifier(this.minimalVersion);
+		this.minimalVersion = minimalVersionWithoutQualifier != null ? minimalVersionWithoutQualifier
+				: this.minimalVersion;
 	}
 
 }

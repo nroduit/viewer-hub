@@ -1,11 +1,23 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
+import org.weasis.manager.back.entity.LaunchEntity;
+
 import java.util.List;
 import java.util.Objects;
-import org.weasis.manager.back.entity.LaunchEntity;
 
 @JacksonXmlRootElement(localName = "Launches")
 public class Launches {
@@ -19,7 +31,7 @@ public class Launches {
 	@JacksonXmlProperty(localName = "Launch")
 	@JacksonXmlElementWrapper(useWrapping = false)
 	public List<LaunchEntity> getLaunchEntities() {
-		return launchEntities;
+		return this.launchEntities;
 	}
 
 	public void setLaunchEntities(List<LaunchEntity> launchEntities) {
@@ -31,16 +43,16 @@ public class Launches {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Launches launches = (Launches) o;
-		return Objects.equals(launchEntities, launches.launchEntities);
+		return Objects.equals(this.launchEntities, launches.launchEntities);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(launchEntities);
+		return Objects.hash(this.launchEntities);
 	}
 
 }

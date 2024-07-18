@@ -1,17 +1,36 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.repository;
 
 import lombok.extern.slf4j.Slf4j;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.LaunchEntity;
+import org.weasis.manager.back.entity.LaunchEntityPK;
+import org.weasis.manager.back.entity.LaunchPreferredEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
 
 import java.util.List;
 import java.util.Optional;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 @DataJpaTest
 @Slf4j
@@ -36,11 +55,11 @@ public class LaunchRepositoryTest {
 	void shouldSaveAndFindARecord() {
 
 		// Save the entity
-		LaunchEntity entity = buildAndSaveGenericLaunchEntity();
+		LaunchEntity entity = this.buildAndSaveGenericLaunchEntity();
 
 		// Test Save
 		assertEquals("LaunchConfigName",
-				launchConfigRepository.findById(entity.getLaunchEntityPK().getLaunchConfigId()).get().getName());
+				this.launchConfigRepository.findById(entity.getLaunchEntityPK().getLaunchConfigId()).get().getName());
 		assertNotNull(entity.getLaunchEntityPK().getTargetId());
 		assertNotNull(entity.getLaunchEntityPK().getLaunchConfigId());
 		assertNotNull(entity.getLaunchEntityPK().getLaunchPreferredId());
@@ -53,7 +72,7 @@ public class LaunchRepositoryTest {
 		launchEntityPK.setTargetId(entity.getLaunchEntityPK().getTargetId());
 		launchEntityPK.setLaunchConfigId(entity.getLaunchEntityPK().getLaunchConfigId());
 		launchEntityPK.setLaunchPreferredId(entity.getLaunchEntityPK().getLaunchPreferredId());
-		Optional<LaunchEntity> foundByIdOpt = launchRepository.findById(launchEntityPK);
+		Optional<LaunchEntity> foundByIdOpt = this.launchRepository.findById(launchEntityPK);
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -74,10 +93,10 @@ public class LaunchRepositoryTest {
 	@Test
 	void shouldFindAllRecords() {
 		// Save the entity
-		buildAndSaveGenericLaunchEntity();
+		this.buildAndSaveGenericLaunchEntity();
 
 		// Find all
-		List<LaunchEntity> all = launchRepository.findAll();
+		List<LaunchEntity> all = this.launchRepository.findAll();
 
 		// Test find all
 		assertNotNull(all);
@@ -93,7 +112,7 @@ public class LaunchRepositoryTest {
 	void shouldModifyRecord() {
 
 		// Save the entity
-		LaunchEntity entity = buildAndSaveGenericLaunchEntity();
+		LaunchEntity entity = this.buildAndSaveGenericLaunchEntity();
 
 		// Keep the primary key
 		LaunchEntityPK launchEntityPK = new LaunchEntityPK();
@@ -104,7 +123,7 @@ public class LaunchRepositoryTest {
 		// Modify the record
 		entity.setSelection("ModifiedText");
 		LOG.info("Modify entity value to ModifiedText");
-		LaunchEntity entityModified = launchRepository.saveAndFlush(entity);
+		LaunchEntity entityModified = this.launchRepository.saveAndFlush(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
@@ -123,14 +142,14 @@ public class LaunchRepositoryTest {
 	@Test
 	void shouldDeleteRecord() {
 		// Save the entity
-		LaunchEntity entity = buildAndSaveGenericLaunchEntity();
+		LaunchEntity entity = this.buildAndSaveGenericLaunchEntity();
 
 		// Retrieve the entity
 		LaunchEntityPK launchEntityPK = new LaunchEntityPK();
 		launchEntityPK.setTargetId(entity.getLaunchEntityPK().getTargetId());
 		launchEntityPK.setLaunchConfigId(entity.getLaunchEntityPK().getLaunchConfigId());
 		launchEntityPK.setLaunchPreferredId(entity.getLaunchEntityPK().getLaunchPreferredId());
-		Optional<LaunchEntity> foundByIdOpt = launchRepository.findById(launchEntityPK);
+		Optional<LaunchEntity> foundByIdOpt = this.launchRepository.findById(launchEntityPK);
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -139,10 +158,10 @@ public class LaunchRepositoryTest {
 		entity = foundByIdOpt.get();
 		// Long id = entity.getId();
 		LOG.info("Deleting entity with id [{}]", launchEntityPK);
-		launchRepository.delete(entity);
+		this.launchRepository.delete(entity);
 
 		// Test Delete
-		foundByIdOpt = launchRepository.findById(launchEntityPK);
+		foundByIdOpt = this.launchRepository.findById(launchEntityPK);
 		LOG.info("Is deleted entity with id [{}] present: [{}]", launchEntityPK, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
@@ -182,9 +201,9 @@ public class LaunchRepositoryTest {
 			LaunchPreferredEntity launchPreferedEntity, String selection) {
 
 		// Save entities
-		targetEntity = targetRepository.saveAndFlush(targetEntity);
-		launchConfigEntity = launchConfigRepository.saveAndFlush(launchConfigEntity);
-		launchPreferedEntity = launchPreferredRepository.saveAndFlush(launchPreferedEntity);
+		targetEntity = this.targetRepository.saveAndFlush(targetEntity);
+		launchConfigEntity = this.launchConfigRepository.saveAndFlush(launchConfigEntity);
+		launchPreferedEntity = this.launchPreferredRepository.saveAndFlush(launchPreferedEntity);
 
 		// Build primary key
 		LaunchEntityPK launchEntityPK = new LaunchEntityPK();
@@ -198,7 +217,7 @@ public class LaunchRepositoryTest {
 		launchEntity.setSelection(selection);
 
 		// Save Launch Entity
-		return launchRepository.saveAndFlush(launchEntity);
+		return this.launchRepository.saveAndFlush(launchEntity);
 	}
 
 	/**
@@ -245,7 +264,7 @@ public class LaunchRepositoryTest {
 		launchPreferredEntity.setName("LaunchPreferredName");
 		launchPreferredEntity.setType(PreferredType.PROPERTY.getCode());
 
-		return buildAndSaveLaunchEntity(targetEntity, launchConfigEntity, launchPreferredEntity, "selection");
+		return this.buildAndSaveLaunchEntity(targetEntity, launchConfigEntity, launchPreferredEntity, "selection");
 	}
 
 	/**
@@ -258,10 +277,10 @@ public class LaunchRepositoryTest {
 				"LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchSelection");
 
 		// Save launch
-		launchRepository.saveAndFlush(launch);
+		this.launchRepository.saveAndFlush(launch);
 
 		// Check result
-		assertTrue(launchRepository.existsByLaunchEntityPKTargetId(launch.getLaunchEntityPK().getTargetId()));
+		assertTrue(this.launchRepository.existsByLaunchEntityPKTargetId(launch.getLaunchEntityPK().getTargetId()));
 	}
 
 	/**
@@ -274,11 +293,11 @@ public class LaunchRepositoryTest {
 				"LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchSelection");
 
 		// Save launch
-		launchRepository.saveAndFlush(launch);
+		this.launchRepository.saveAndFlush(launch);
 
 		// Check result
-		assertTrue(
-				launchRepository.existsByLaunchEntityPKLaunchConfigId(launch.getLaunchEntityPK().getLaunchConfigId()));
+		assertTrue(this.launchRepository
+			.existsByLaunchEntityPKLaunchConfigId(launch.getLaunchEntityPK().getLaunchConfigId()));
 	}
 
 	/**
@@ -291,10 +310,10 @@ public class LaunchRepositoryTest {
 				"LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchSelection");
 
 		// Save launch
-		launchRepository.saveAndFlush(launch);
+		this.launchRepository.saveAndFlush(launch);
 
 		// Check result
-		assertTrue(launchRepository
+		assertTrue(this.launchRepository
 			.existsByLaunchEntityPKLaunchPreferredId(launch.getLaunchEntityPK().getLaunchPreferredId()));
 	}
 
@@ -308,10 +327,10 @@ public class LaunchRepositoryTest {
 				"LaunchConfigName", 1L, "PreferedName", PreferredType.EXT_CFG, "LaunchSelection");
 
 		// Save launch
-		launchRepository.saveAndFlush(launch);
+		this.launchRepository.saveAndFlush(launch);
 
 		// Call method
-		List<LaunchEntity> launchesFound = launchRepository
+		List<LaunchEntity> launchesFound = this.launchRepository
 			.findByLaunchEntityPKTargetId(launch.getLaunchEntityPK().getTargetId());
 
 		// Check result

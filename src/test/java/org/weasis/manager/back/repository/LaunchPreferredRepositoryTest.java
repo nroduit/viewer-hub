@@ -32,7 +32,7 @@ class LaunchPreferredRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Test Save
 		assertEquals("Name", entity.getName());
@@ -40,7 +40,7 @@ class LaunchPreferredRepositoryTest {
 		LOG.info("Entity with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
-		Optional<LaunchPreferredEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<LaunchPreferredEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -60,10 +60,10 @@ class LaunchPreferredRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.saveAndFlush(entity);
+		entity = this.repository.saveAndFlush(entity);
 
 		// Find all
-		List<LaunchPreferredEntity> all = repository.findAll();
+		List<LaunchPreferredEntity> all = this.repository.findAll();
 
 		// Test find all
 		assertNotNull(all);
@@ -88,7 +88,7 @@ class LaunchPreferredRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 		LOG.info("Id of the entity with name [{}]", entity.getId());
 
 		// Test Save
@@ -98,7 +98,7 @@ class LaunchPreferredRepositoryTest {
 		// Modify the record
 		entity.setName(modifiedText);
 		LOG.info("Modify entity name [{}] to [{}]", initialText, modifiedText);
-		LaunchPreferredEntity entityModified = repository.save(entity);
+		LaunchPreferredEntity entityModified = this.repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
@@ -120,10 +120,10 @@ class LaunchPreferredRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Retrieve the entity
-		Optional<LaunchPreferredEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<LaunchPreferredEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -132,10 +132,10 @@ class LaunchPreferredRepositoryTest {
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
 		LOG.info("Deleting entity with id [{}]", id);
-		repository.delete(entity);
+		this.repository.delete(entity);
 
 		// Test Delete
-		foundByIdOpt = repository.findById(id);
+		foundByIdOpt = this.repository.findById(id);
 		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
@@ -151,10 +151,10 @@ class LaunchPreferredRepositoryTest {
 		launchPreferedEntity.setType(PreferredType.PROPERTY.getCode());
 
 		LOG.info("Saving entity with name [{}]", launchPreferedEntity.getName());
-		launchPreferedEntity = repository.saveAndFlush(launchPreferedEntity);
+		launchPreferedEntity = this.repository.saveAndFlush(launchPreferedEntity);
 
 		// Retrieve entity
-		LaunchPreferredEntity entity = repository.findByName("Name");
+		LaunchPreferredEntity entity = this.repository.findByName("Name");
 
 		// Test result
 		assertEquals(launchPreferedEntity.getId(), entity.getId());
@@ -172,7 +172,7 @@ class LaunchPreferredRepositoryTest {
 		launchPreferedEntityFirst.setType(PreferredType.PROPERTY.getCode());
 
 		LOG.info("Saving entity with name [{}]", launchPreferedEntityFirst.getName());
-		launchPreferedEntityFirst = repository.saveAndFlush(launchPreferedEntityFirst);
+		launchPreferedEntityFirst = this.repository.saveAndFlush(launchPreferedEntityFirst);
 
 		// Create entity
 		LaunchPreferredEntity launchPreferedEntitySecond = new LaunchPreferredEntity();
@@ -180,10 +180,10 @@ class LaunchPreferredRepositoryTest {
 		launchPreferedEntitySecond.setType(PreferredType.PROPERTY.getCode());
 
 		LOG.info("Saving entity with name [{}]", launchPreferedEntitySecond.getName());
-		launchPreferedEntitySecond = repository.saveAndFlush(launchPreferedEntitySecond);
+		launchPreferedEntitySecond = this.repository.saveAndFlush(launchPreferedEntitySecond);
 
 		// Retrieve entity
-		List<LaunchPreferredEntity> entities = repository.findByType(PreferredType.PROPERTY.getCode());
+		List<LaunchPreferredEntity> entities = this.repository.findByType(PreferredType.PROPERTY.getCode());
 
 		// Test result
 		assertEquals(2, entities.size());
@@ -201,10 +201,10 @@ class LaunchPreferredRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		repository.saveAndFlush(entity);
+		this.repository.saveAndFlush(entity);
 
 		// Call service
-		boolean exist = repository.existsByName("Test");
+		boolean exist = this.repository.existsByName("Test");
 
 		// Test results
 		assertTrue(exist);
@@ -220,16 +220,16 @@ class LaunchPreferredRepositoryTest {
 		launchPreferedEntityFirst.setName("Name First");
 		launchPreferedEntityFirst.setType("Type");
 		LOG.info("Saving entity with name [{}]", launchPreferedEntityFirst.getName());
-		launchPreferedEntityFirst = repository.saveAndFlush(launchPreferedEntityFirst);
+		launchPreferedEntityFirst = this.repository.saveAndFlush(launchPreferedEntityFirst);
 		// Create entity
 		LaunchPreferredEntity launchPreferedEntitySecond = new LaunchPreferredEntity();
 		launchPreferedEntitySecond.setName("Name Second");
 		launchPreferedEntitySecond.setType("Type");
 		LOG.info("Saving entity with name [{}]", launchPreferedEntitySecond.getName());
-		launchPreferedEntitySecond = repository.saveAndFlush(launchPreferedEntitySecond);
+		launchPreferedEntitySecond = this.repository.saveAndFlush(launchPreferedEntitySecond);
 
 		// Retrieve entity
-		List<LaunchPreferredEntity> entities = repository
+		List<LaunchPreferredEntity> entities = this.repository
 			.findByNameIn(Arrays.asList(launchPreferedEntityFirst.getName(), launchPreferedEntitySecond.getName()));
 
 		// Test result
@@ -248,11 +248,11 @@ class LaunchPreferredRepositoryTest {
 		launchPreferedEntity.setName("Name First");
 		launchPreferedEntity.setType("Type");
 		LOG.info("Saving entity with name [{}]", launchPreferedEntity.getName());
-		launchPreferedEntity = repository.saveAndFlush(launchPreferedEntity);
+		launchPreferedEntity = this.repository.saveAndFlush(launchPreferedEntity);
 
 		// Call repository
-		assertTrue(repository.existsByType("Type"));
-		assertFalse(repository.existsByType("NotExisting"));
+		assertTrue(this.repository.existsByType("Type"));
+		assertFalse(this.repository.existsByType("NotExisting"));
 	}
 
 }

@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -21,10 +33,14 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyLong;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 class OverrideConfigServiceImplTest {
@@ -38,7 +54,8 @@ class OverrideConfigServiceImplTest {
 	@BeforeEach
 	public void setUp() {
 		// Build the mocked override config service
-		overrideConfigService = new OverrideConfigServiceImpl(overrideConfigRepositoryMock, targetRepositoryMock);
+		this.overrideConfigService = new OverrideConfigServiceImpl(this.overrideConfigRepositoryMock,
+				this.targetRepositoryMock);
 	}
 
 	// @Test
@@ -85,20 +102,20 @@ class OverrideConfigServiceImplTest {
 	@Test
 	void when_retrievingProperties_should_callRepositoryToFind() {
 		// Call service
-		overrideConfigService.retrieveProperties(1L, 1L, 1L);
+		this.overrideConfigService.retrieveProperties(1L, 1L, 1L);
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1))
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1))
 			.findByPackageVersionIdAndLaunchConfigIdAndTargetId(anyLong(), anyLong(), anyLong());
 	}
 
 	@Test
 	void when_retrievingDefaultGroupProperties_should_callRepositoryToFind() {
 		// Call service
-		overrideConfigService.retrieveDefaultGroupProperties(1L, 1L);
+		this.overrideConfigService.retrieveDefaultGroupProperties(1L, 1L);
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1))
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1))
 			.findByPackageVersionIdAndLaunchConfigIdAndTargetName(anyLong(), anyLong(),
 					Mockito.eq(TargetType.DEFAULT.getCode()));
 	}
@@ -114,11 +131,11 @@ class OverrideConfigServiceImplTest {
 		targetEntity.setId(1L);
 
 		// Call service
-		overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigEntity,
+		this.overrideConfigService.existOverrideConfigWithVersionConfigTarget(packageVersionEntity, launchConfigEntity,
 				targetEntity);
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1))
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1))
 			.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(anyLong(), anyLong(), anyLong());
 	}
 
@@ -128,10 +145,10 @@ class OverrideConfigServiceImplTest {
 		Set<OverrideConfigEntity> overrideConfigEntities = new HashSet<>();
 
 		// Call service
-		overrideConfigService.saveAll(overrideConfigEntities);
+		this.overrideConfigService.saveAll(overrideConfigEntities);
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).saveAll(any());
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).saveAll(any());
 	}
 
 	@Test
@@ -145,14 +162,14 @@ class OverrideConfigServiceImplTest {
 		overrideConfigEntity.setPackageVersion(packageVersionEntity);
 
 		// Mock
-		when(overrideConfigRepositoryMock.findAll()).thenReturn(List.of(overrideConfigEntity));
+		when(this.overrideConfigRepositoryMock.findAll()).thenReturn(List.of(overrideConfigEntity));
 
 		// Call service
-		Set<PackageVersionEntity> packageVersionEntities = overrideConfigService
+		Set<PackageVersionEntity> packageVersionEntities = this.overrideConfigService
 			.retrieveDistinctPackageVersionEntities();
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).findAll();
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).findAll();
 		assertEquals(1, packageVersionEntities.size());
 		assertEquals(1L, packageVersionEntities.stream().findFirst().get().getId());
 	}
@@ -168,13 +185,14 @@ class OverrideConfigServiceImplTest {
 		overrideConfigEntity.setLaunchConfig(launchConfigEntity);
 
 		// Mock
-		when(overrideConfigRepositoryMock.findAll()).thenReturn(List.of(overrideConfigEntity));
+		when(this.overrideConfigRepositoryMock.findAll()).thenReturn(List.of(overrideConfigEntity));
 
 		// Call service
-		Set<LaunchConfigEntity> launchConfigEntities = overrideConfigService.retrieveDistinctLaunchConfigEntities();
+		Set<LaunchConfigEntity> launchConfigEntities = this.overrideConfigService
+			.retrieveDistinctLaunchConfigEntities();
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).findAll();
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).findAll();
 		assertEquals(1, launchConfigEntities.size());
 		assertEquals(1L, launchConfigEntities.stream().findFirst().get().getId());
 	}
@@ -191,13 +209,13 @@ class OverrideConfigServiceImplTest {
 		targetDefault.setType(TargetType.DEFAULT);
 
 		// Mock
-		when(targetRepositoryMock.findAll()).thenReturn(List.of(targetUserGroup, targetHostGroup, targetDefault));
+		when(this.targetRepositoryMock.findAll()).thenReturn(List.of(targetUserGroup, targetHostGroup, targetDefault));
 
 		// Call service
-		Set<TargetEntity> groupEntities = overrideConfigService.retrieveDistinctGroupEntities();
+		Set<TargetEntity> groupEntities = this.overrideConfigService.retrieveDistinctGroupEntities();
 
 		// Tests results
-		Mockito.verify(targetRepositoryMock, times(1)).findAll();
+		Mockito.verify(this.targetRepositoryMock, times(1)).findAll();
 		assertEquals(3, groupEntities.size());
 	}
 
@@ -206,10 +224,10 @@ class OverrideConfigServiceImplTest {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 
 		// Call service
-		overrideConfigService.retrieveOverrideConfigsPageable(overrideConfigFilter, mock(Pageable.class));
+		this.overrideConfigService.retrieveOverrideConfigsPageable(overrideConfigFilter, mock(Pageable.class));
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).findAll(any(Pageable.class));
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).findAll(any(Pageable.class));
 	}
 
 	@Test
@@ -218,10 +236,11 @@ class OverrideConfigServiceImplTest {
 		overrideConfigFilter.setLaunchConfig("launchConfig");
 
 		// Call service
-		overrideConfigService.retrieveOverrideConfigsPageable(overrideConfigFilter, mock(Pageable.class));
+		this.overrideConfigService.retrieveOverrideConfigsPageable(overrideConfigFilter, mock(Pageable.class));
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).findAll(any(Specification.class), any(Pageable.class));
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1))
+			.findAll(any(Specification.class), any(Pageable.class));
 	}
 
 	@Test
@@ -229,10 +248,10 @@ class OverrideConfigServiceImplTest {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 
 		// Call service
-		overrideConfigService.countOverrideConfigs(overrideConfigFilter);
+		this.overrideConfigService.countOverrideConfigs(overrideConfigFilter);
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).count();
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).count();
 	}
 
 	@Test
@@ -241,16 +260,16 @@ class OverrideConfigServiceImplTest {
 		overrideConfigFilter.setLaunchConfig("launchConfig");
 
 		// Call service
-		overrideConfigService.countOverrideConfigs(overrideConfigFilter);
+		this.overrideConfigService.countOverrideConfigs(overrideConfigFilter);
 
 		// Tests results
-		Mockito.verify(overrideConfigRepositoryMock, times(1)).count(any(Specification.class));
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).count(any(Specification.class));
 	}
 
 	@Test
 	void when_checkingOverrideConfigAlreadyExists_withParameterNull_should_returnFalse() {
 		// Call service
-		boolean toTest = overrideConfigService.doesOverrideConfigAlreadyExists(new OverrideConfigEntity());
+		boolean toTest = this.overrideConfigService.doesOverrideConfigAlreadyExists(new OverrideConfigEntity());
 
 		// Tests results
 		assertFalse(toTest);
@@ -276,12 +295,12 @@ class OverrideConfigServiceImplTest {
 		overrideConfig.setTarget(group);
 
 		// Mock
-		when(overrideConfigRepositoryMock.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(anyLong(), anyLong(),
-				anyLong()))
+		when(this.overrideConfigRepositoryMock.existsByPackageVersionIdAndLaunchConfigIdAndTargetId(anyLong(),
+				anyLong(), anyLong()))
 			.thenReturn(true);
 
 		// Call service
-		boolean toTest = overrideConfigService.doesOverrideConfigAlreadyExists(overrideConfig);
+		boolean toTest = this.overrideConfigService.doesOverrideConfigAlreadyExists(overrideConfig);
 
 		// Tests results
 		assertTrue(toTest);

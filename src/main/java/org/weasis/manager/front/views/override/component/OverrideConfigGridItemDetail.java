@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2023 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
  *
- * This program and the accompanying materials are made available under the terms of the Eclipse
- * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
- * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
  *
- * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
  */
 package org.weasis.manager.front.views.override.component;
 
@@ -22,7 +23,12 @@ import org.weasis.manager.front.components.UIUtil;
 import org.weasis.manager.front.views.override.OverrideView;
 
 import java.io.Serial;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Getter
@@ -50,18 +56,18 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	 */
 	public OverrideConfigGridItemDetail(OverrideView overrideView) {
 		this.overrideView = overrideView;
-		allTextFieldsByCategory = new HashMap<>();
-		tabSheet = new TabSheet();
-		add(tabSheet);
-		binder = new Binder<>(OverrideConfigEntity.class);
+		this.allTextFieldsByCategory = new HashMap<>();
+		this.tabSheet = new TabSheet();
+		this.add(this.tabSheet);
+		this.binder = new Binder<>(OverrideConfigEntity.class);
 	}
 
 	/**
 	 * Build TextFields
 	 */
 	private void initTextFields() {
-		allTextFieldsByCategory = new HashMap<>();
-		binder.getBean().getWeasisPropertyEntities().forEach(p -> {
+		this.allTextFieldsByCategory = new HashMap<>();
+		this.binder.getBean().getWeasisPropertyEntities().forEach(p -> {
 			TextField propertyField = new TextField(p.getCode());
 			Binder<WeasisPropertyEntity> binderWeasisProperty = new Binder<>();
 			binderWeasisProperty.bind(propertyField, WeasisPropertyEntity::getValue, WeasisPropertyEntity::setValue);
@@ -71,12 +77,12 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 				UIUtil.setTooltip(propertyField, p.getDescription());
 			}
 
-			allTextFieldsByCategory.computeIfAbsent(p.getCategory(), k -> new ArrayList<>());
-			allTextFieldsByCategory.get(p.getCategory()).add(propertyField);
+			this.allTextFieldsByCategory.computeIfAbsent(p.getCategory(), k -> new ArrayList<>());
+			this.allTextFieldsByCategory.get(p.getCategory()).add(propertyField);
 		});
 
 		// Event on textfields
-		allTextFieldsByCategory.keySet().forEach(k -> allTextFieldsByCategory.get(k).forEach(field -> {
+		this.allTextFieldsByCategory.keySet().forEach(k -> this.allTextFieldsByCategory.get(k).forEach(field -> {
 			// Set read only by default
 			field.setReadOnly(true);
 			// Handle event double-click on textfields: set them editable
@@ -89,13 +95,13 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	 */
 	private void determineTextFieldsDisplay() {
 		// Handle tabSheet
-		setResponsiveSteps(new ResponsiveStep("0", 1));
-		remove(tabSheet);
-		tabSheet = new TabSheet();
-		tabSheet.setWidthFull();
+		this.setResponsiveSteps(new ResponsiveStep("0", 1));
+		this.remove(this.tabSheet);
+		this.tabSheet = new TabSheet();
+		this.tabSheet.setWidthFull();
 
 		// Retrieve the different categories of the properties of the overrideConfig
-		Set<WeasisPropertyCategory> weasisPropertyCategories = binder.getBean()
+		Set<WeasisPropertyCategory> weasisPropertyCategories = this.binder.getBean()
 			.getWeasisPropertyEntities()
 			.stream()
 			.map(WeasisPropertyEntity::getCategory)
@@ -103,8 +109,8 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 			.collect(Collectors.toSet());
 
 		// Add layouts in tab-sheet and add tab-sheet in current formLayout
-		weasisPropertyCategories.forEach(c -> tabSheet.add(c.getLabel(), buildCategoryFormLayout(c)));
-		add(tabSheet);
+		weasisPropertyCategories.forEach(c -> this.tabSheet.add(c.getLabel(), this.buildCategoryFormLayout(c)));
+		this.add(this.tabSheet);
 	}
 
 	/**
@@ -114,7 +120,7 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	 */
 	private FormLayout buildCategoryFormLayout(WeasisPropertyCategory weasisPropertyCategory) {
 		FormLayout categoryFormLayout = new FormLayout();
-		allTextFieldsByCategory.get(weasisPropertyCategory).forEach(categoryFormLayout::add);
+		this.allTextFieldsByCategory.get(weasisPropertyCategory).forEach(categoryFormLayout::add);
 		categoryFormLayout.setResponsiveSteps(new ResponsiveStep("0", 4));
 		categoryFormLayout.setWidthFull();
 		return categoryFormLayout;
@@ -125,13 +131,13 @@ public class OverrideConfigGridItemDetail extends FormLayout {
 	 * @param overrideConfigEntity values to evaluate
 	 */
 	public void buildDetailsToDisplay(OverrideConfigEntity overrideConfigEntity) {
-		binder.setBean(overrideConfigEntity);
+		this.binder.setBean(overrideConfigEntity);
 		// Build textFields
-		initTextFields();
+		this.initTextFields();
 		// Build layout to display them
-		determineTextFieldsDisplay();
+		this.determineTextFieldsDisplay();
 		// Events on textFields
-		overrideView.textFieldsPackageOverrideGridEventsListener();
+		this.overrideView.textFieldsPackageOverrideGridEventsListener();
 	}
 
 }

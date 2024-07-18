@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -42,10 +53,10 @@ public class DisplayServiceImpl implements DisplayService {
 	@Override
 	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Hash parameters to build the key
-		String key = cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
+		String key = this.cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
 
 		// Retrieve Manifest in cache if existing else null
-		Manifest manifest = cacheService.getManifest(key);
+		Manifest manifest = this.cacheService.getManifest(key);
 		// Check if a build of the manifest is in progress for this key
 		boolean isBuildInProgress = manifest != null && manifest.isBuildInProgress();
 
@@ -53,19 +64,19 @@ public class DisplayServiceImpl implements DisplayService {
 		if (!isBuildInProgress) {
 			// Case no manifest built yet: build the manifest asynchronously
 			if (manifest == null) {
-				manifestService.buildManifest(key, searchCriteria, authentication);
+				this.manifestService.buildManifest(key, searchCriteria, authentication);
 			}
 			// Case manifest already built and in the cache: reset structured arguments
 			// for monitoring
 			else {
 				manifest.setStartManifestRequest(LocalDateTime.now());
 				manifest.setBuildDuration(0);
-				cacheService.putManifest(key, manifest);
+				this.cacheService.putManifest(key, manifest);
 			}
 		}
 
 		// Build the launch url
-		return buildWeasisLaunchUrl(key, searchCriteria);
+		return this.buildWeasisLaunchUrl(key, searchCriteria);
 	}
 
 	/**
@@ -78,14 +89,14 @@ public class DisplayServiceImpl implements DisplayService {
 		// TODO: set other parameters ?..cf pacs connector invokeWeasis
 
 		// Retrieve weasis dicom get command: $dicom:get
-		String dicomGetManifestCommand = retrieveDicomGetManifestCommand(key);
+		String dicomGetManifestCommand = this.retrieveDicomGetManifestCommand(key);
 
 		// Retrieve weasis argument commands if existing: {{argumentCommand}}
 		// {{argumentCommand}}..
-		String argumentCommands = retrieveArgumentCommands(searchCriteria);
+		String argumentCommands = this.retrieveArgumentCommands(searchCriteria);
 
 		// Retrieve weasis config command: $weasis:config
-		String weasisConfigCommand = retrieveWeasisConfigCommand(searchCriteria);
+		String weasisConfigCommand = this.retrieveWeasisConfigCommand(searchCriteria);
 
 		// Build launch url which will depend on argument command existence
 		String launchUrl = argumentCommands == null
@@ -127,7 +138,7 @@ public class DisplayServiceImpl implements DisplayService {
 	private String retrieveDicomGetManifestCommand(String key) {
 		// Url to retrieve the manifest corresponding to the key
 		UriComponentsBuilder uriBuilderRetrieveManifest = UriComponentsBuilder
-			.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.MANIFEST_PATH))
+			.fromHttpUrl("%s%s".formatted(this.weasisManagerServerUrl, EndPoint.MANIFEST_PATH))
 			// Manifest key
 			.queryParam(ParamName.KEY, key);
 
@@ -142,7 +153,7 @@ public class DisplayServiceImpl implements DisplayService {
 	 */
 	private String retrieveWeasisConfigCommand(SearchCriteria searchCriteria) {
 		UriComponentsBuilder uriBuilderLaunchConfig = UriComponentsBuilder
-			.fromHttpUrl("%s%s".formatted(weasisManagerServerUrl, EndPoint.LAUNCH_CONFIG_PATH));
+			.fromHttpUrl("%s%s".formatted(this.weasisManagerServerUrl, EndPoint.LAUNCH_CONFIG_PATH));
 		// Preference Url
 		// TODO: pas nécessaire? déja géré dans endpoint launch config?
 		// .queryParam("pro", "weasis.pref.url+" + weasisManagerServerUrl +

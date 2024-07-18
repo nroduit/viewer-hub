@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -23,7 +34,7 @@ public class GroupEntityPK implements Serializable {
 	private Long memberId;
 
 	public Long getGroupId() {
-		return groupId;
+		return this.groupId;
 	}
 
 	public void setGroupId(Long groupId) {
@@ -31,7 +42,7 @@ public class GroupEntityPK implements Serializable {
 	}
 
 	public Long getMemberId() {
-		return memberId;
+		return this.memberId;
 	}
 
 	public void setMemberId(Long memberId) {
@@ -43,16 +54,16 @@ public class GroupEntityPK implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		GroupEntityPK that = (GroupEntityPK) o;
-		return Objects.equals(groupId, that.groupId) && Objects.equals(memberId, that.memberId);
+		return Objects.equals(this.groupId, that.groupId) && Objects.equals(this.memberId, that.memberId);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(groupId, memberId);
+		return Objects.hash(this.groupId, this.memberId);
 	}
 
 }

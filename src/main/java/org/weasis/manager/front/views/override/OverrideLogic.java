@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.override;
 
 import lombok.Getter;
@@ -51,7 +62,7 @@ public class OverrideLogic {
 	@Async
 	@EventListener
 	public void onRefreshPackageGridEvent(RefreshPackageGridEvent refreshPackageGridEvent) {
-		overrideView.clearUploadedFileAndRefresh();
+		this.overrideView.clearUploadedFileAndRefresh();
 	}
 
 	public void setOverrideView(OverrideView overrideView) {
@@ -59,15 +70,15 @@ public class OverrideLogic {
 	}
 
 	public Set<PackageVersionEntity> retrievePackageVersions() {
-		return overrideConfigService.retrieveDistinctPackageVersionEntities();
+		return this.overrideConfigService.retrieveDistinctPackageVersionEntities();
 	}
 
 	public Set<LaunchConfigEntity> retrieveLaunchConfigsByPackageVersion(PackageVersionEntity packageVersionEntity) {
-		return overrideConfigService.retrieveDistinctLaunchConfigEntitiesByPackageVersion(packageVersionEntity);
+		return this.overrideConfigService.retrieveDistinctLaunchConfigEntitiesByPackageVersion(packageVersionEntity);
 	}
 
 	public Set<TargetEntity> retrieveGroups() {
-		return overrideConfigService.retrieveDistinctGroupEntities();
+		return this.overrideConfigService.retrieveDistinctGroupEntities();
 	}
 
 	/**
@@ -77,7 +88,7 @@ public class OverrideLogic {
 	 * @return Page of Override Configs
 	 */
 	public Page<OverrideConfigEntity> retrieveOverrideConfigs(OverrideConfigFilter filter, Pageable pageable) {
-		return overrideConfigService.retrieveOverrideConfigsPageable(filter, pageable);
+		return this.overrideConfigService.retrieveOverrideConfigsPageable(filter, pageable);
 	}
 
 	/**
@@ -86,7 +97,7 @@ public class OverrideLogic {
 	 * @return number of Override Configs
 	 */
 	public int countOverrideConfigs(OverrideConfigFilter filter) {
-		return overrideConfigService.countOverrideConfigs(filter);
+		return this.overrideConfigService.countOverrideConfigs(filter);
 	}
 
 	/**
@@ -95,7 +106,7 @@ public class OverrideLogic {
 	 * @return updated OverrideConfigEntity
 	 */
 	public OverrideConfigEntity updateOverrideConfig(OverrideConfigEntity overrideConfigEntity) {
-		return overrideConfigService.update(overrideConfigEntity);
+		return this.overrideConfigService.update(overrideConfigEntity);
 	}
 
 	/**
@@ -104,7 +115,7 @@ public class OverrideLogic {
 	 * @return true if the OverrideConfigEntity already exists
 	 */
 	public boolean doesOverrideConfigAlreadyExists(OverrideConfigEntity overrideConfigEntity) {
-		return overrideConfigService.doesOverrideConfigAlreadyExists(overrideConfigEntity);
+		return this.overrideConfigService.doesOverrideConfigAlreadyExists(overrideConfigEntity);
 	}
 
 	/**
@@ -116,9 +127,9 @@ public class OverrideLogic {
 		if (overrideConfig != null && overrideConfig.getPackageVersion() != null
 				&& overrideConfig.getPackageVersion().getId() != null && overrideConfig.getLaunchConfig() != null
 				&& overrideConfig.getLaunchConfig().getId() != null) {
-			overrideConfig.replaceNullOrNotExistingPropertiesByDefault(
-					overrideConfigService.retrieveDefaultGroupProperties(overrideConfig.getPackageVersion().getId(),
-							overrideConfig.getLaunchConfig().getId()));
+			overrideConfig
+				.replaceNullOrNotExistingPropertiesByDefault(this.overrideConfigService.retrieveDefaultGroupProperties(
+						overrideConfig.getPackageVersion().getId(), overrideConfig.getLaunchConfig().getId()));
 		}
 	}
 
@@ -128,7 +139,7 @@ public class OverrideLogic {
 	 */
 	public void deleteVersion(OverrideConfigEntity overrideConfigEntity) {
 		// Delete resource in volume
-		packageService.deleteResourcePackageVersion(overrideConfigEntity);
+		this.packageService.deleteResourcePackageVersion(overrideConfigEntity);
 	}
 
 	/**
@@ -137,7 +148,7 @@ public class OverrideLogic {
 	 * @param versionToUpload Version to upload
 	 */
 	public void handlePackageVersionToUpload(InputStream fileData, String versionToUpload) {
-		packageService.handlePackageVersionToUpload(fileData, versionToUpload);
+		this.packageService.handlePackageVersionToUpload(fileData, versionToUpload);
 	}
 
 	/**
@@ -147,14 +158,14 @@ public class OverrideLogic {
 		try (InputStream fileDataInputStream = packageVersionFileUpload.getMemoryBuffer().getInputStream()) {
 
 			// Determine the version to upload, if incorrect format return null
-			String versionToUpload = checkVersionToUpload(fileDataInputStream);
+			String versionToUpload = this.checkVersionToUpload(fileDataInputStream);
 
 			if (versionToUpload != null) {
-				handlePackageVersionToUpload(fileDataInputStream, versionToUpload);
+				this.handlePackageVersionToUpload(fileDataInputStream, versionToUpload);
 			}
 			else {
-				overrideView.getPackageVersionUpload().getPackageVersionFileUpload().clearFileList();
-				overrideView.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+				this.overrideView.getPackageVersionUpload().getPackageVersionFileUpload().clearFileList();
+				this.overrideView.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
 						"Issue when importing: rebuild before importing your weasis-native zip file with appropriate version in the property weasis.version of the file config.properties "),
 						MessageType.NOTIFICATION_MESSAGE);
 			}
@@ -172,7 +183,7 @@ public class OverrideLogic {
 	 * upload
 	 */
 	public String checkVersionToUpload(InputStream fileData) {
-		return packageService.checkWeasisNativeVersionToUpload(fileData);
+		return this.packageService.checkWeasisNativeVersionToUpload(fileData);
 	}
 
 }

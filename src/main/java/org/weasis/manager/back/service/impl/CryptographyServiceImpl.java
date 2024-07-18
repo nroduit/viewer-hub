@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -39,8 +50,9 @@ public class CryptographyServiceImpl implements CryptographyService {
 	@Override
 	public String encode(String toEncode) {
 		String encoded = null;
-		if (StringUtils.isNotBlank(toEncode) && StringUtils.isNotBlank(password) && StringUtils.isNotBlank(salt)) {
-			TextEncryptor encryptor = Encryptors.text(password, salt);
+		if (StringUtils.isNotBlank(toEncode) && StringUtils.isNotBlank(this.password)
+				&& StringUtils.isNotBlank(this.salt)) {
+			TextEncryptor encryptor = Encryptors.text(this.password, this.salt);
 			encoded = encryptor.encrypt(toEncode);
 		}
 		return encoded;
@@ -49,9 +61,10 @@ public class CryptographyServiceImpl implements CryptographyService {
 	@Override
 	public String decode(String toDecode) {
 		String decoded = toDecode;
-		if (StringUtils.isNotBlank(toDecode) && StringUtils.isNotBlank(password) && StringUtils.isNotBlank(salt)) {
+		if (StringUtils.isNotBlank(toDecode) && StringUtils.isNotBlank(this.password)
+				&& StringUtils.isNotBlank(this.salt)) {
 			try {
-				TextEncryptor encryptor = Encryptors.text(password, salt);
+				TextEncryptor encryptor = Encryptors.text(this.password, this.salt);
 				decoded = encryptor.decrypt(toDecode);
 			}
 			catch (Exception e) {
@@ -64,7 +77,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 
 	@Override
 	public void encode(@Valid WeasisSearchCriteria weasisSearchCriteria) {
-		if (enabled) {
+		if (this.enabled) {
 			// Patient Ids
 			weasisSearchCriteria.setPatientID(weasisSearchCriteria.getPatientID()
 				.stream()
@@ -100,7 +113,7 @@ public class CryptographyServiceImpl implements CryptographyService {
 
 	@Override
 	public void decode(@Valid WeasisSearchCriteria weasisSearchCriteria) {
-		if (enabled) {
+		if (this.enabled) {
 			// Patient Ids
 			weasisSearchCriteria.setPatientID(weasisSearchCriteria.getPatientID()
 				.stream()
@@ -136,10 +149,10 @@ public class CryptographyServiceImpl implements CryptographyService {
 
 	@Override
 	public void encode(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-		if (enabled) {
+		if (this.enabled) {
 			// Patient Id
 			if (StringUtils.isNotBlank(weasisIHESearchCriteria.getPatientID())) {
-				weasisIHESearchCriteria.setPatientID(encode(weasisIHESearchCriteria.getPatientID()));
+				weasisIHESearchCriteria.setPatientID(this.encode(weasisIHESearchCriteria.getPatientID()));
 			}
 			// Accession numbers
 			weasisIHESearchCriteria.setAccessionNumber(weasisIHESearchCriteria.getAccessionNumber()
@@ -158,10 +171,10 @@ public class CryptographyServiceImpl implements CryptographyService {
 
 	@Override
 	public void decode(@Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-		if (enabled) {
+		if (this.enabled) {
 			// Patient Id
 			if (StringUtils.isNotBlank(weasisIHESearchCriteria.getPatientID())) {
-				weasisIHESearchCriteria.setPatientID(decode(weasisIHESearchCriteria.getPatientID()));
+				weasisIHESearchCriteria.setPatientID(this.decode(weasisIHESearchCriteria.getPatientID()));
 			}
 			// Accession numbers
 			weasisIHESearchCriteria.setAccessionNumber(weasisIHESearchCriteria.getAccessionNumber()

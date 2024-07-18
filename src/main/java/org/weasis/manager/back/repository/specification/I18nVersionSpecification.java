@@ -1,15 +1,20 @@
 /*
- * Copyright (c) 2023 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
  *
- * This program and the accompanying materials are made available under the terms of the Eclipse
- * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
- * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
  *
- * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
  */
 package org.weasis.manager.back.repository.specification;
 
-import jakarta.persistence.criteria.*;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.data.jpa.domain.Specification;
 import org.weasis.manager.back.entity.I18nEntity;
@@ -48,9 +53,9 @@ public class I18nVersionSpecification implements Specification<I18nEntity> {
 		Path<String> pQualifier = root.get("qualifier");
 
 		// Build criteria
-		if (i18nFilter != null) {
+		if (this.i18nFilter != null) {
 			// I18n version
-			buildCriteriaI18nVersion(criteriaBuilder, predicates, pVersionNumber, pQualifier);
+			this.buildCriteriaI18nVersion(criteriaBuilder, predicates, pVersionNumber, pQualifier);
 		}
 
 		return criteriaBuilder.and(predicates.toArray(new Predicate[] {}));
@@ -65,12 +70,12 @@ public class I18nVersionSpecification implements Specification<I18nEntity> {
 	 */
 	private void buildCriteriaI18nVersion(CriteriaBuilder criteriaBuilder, List<Predicate> predicates,
 			Path<String> pVersionNumber, Path<String> pQualifier) {
-		if (i18nFilter.getI18nVersion() != null && StringUtils.isNotBlank(i18nFilter.getI18nVersion())) {
+		if (this.i18nFilter.getI18nVersion() != null && StringUtils.isNotBlank(this.i18nFilter.getI18nVersion())) {
 			predicates.add(criteriaBuilder.or(
 					criteriaBuilder.like(criteriaBuilder.upper(pVersionNumber),
-							LIKE + i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE),
+							LIKE + this.i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE),
 					criteriaBuilder.like(criteriaBuilder.upper(pQualifier),
-							LIKE + i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE)));
+							LIKE + this.i18nFilter.getI18nVersion().trim().toUpperCase() + LIKE)));
 		}
 	}
 

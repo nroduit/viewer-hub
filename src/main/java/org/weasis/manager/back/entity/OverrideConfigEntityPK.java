@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.entity;
 
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -36,7 +47,7 @@ public class OverrideConfigEntityPK implements Serializable {
 	private Long targetId;
 
 	public Long getLaunchConfigId() {
-		return launchConfigId;
+		return this.launchConfigId;
 	}
 
 	public void setLaunchConfigId(Long launchConfigId) {
@@ -44,7 +55,7 @@ public class OverrideConfigEntityPK implements Serializable {
 	}
 
 	public Long getTargetId() {
-		return targetId;
+		return this.targetId;
 	}
 
 	public void setTargetId(Long targetId) {
@@ -52,7 +63,7 @@ public class OverrideConfigEntityPK implements Serializable {
 	}
 
 	public Long getPackageVersionId() {
-		return packageVersionId;
+		return this.packageVersionId;
 	}
 
 	public void setPackageVersionId(Long packageVersionId) {
@@ -64,17 +75,18 @@ public class OverrideConfigEntityPK implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		OverrideConfigEntityPK that = (OverrideConfigEntityPK) o;
-		return Objects.equals(packageVersionId, that.packageVersionId)
-				&& Objects.equals(launchConfigId, that.launchConfigId) && Objects.equals(targetId, that.targetId);
+		return Objects.equals(this.packageVersionId, that.packageVersionId)
+				&& Objects.equals(this.launchConfigId, that.launchConfigId)
+				&& Objects.equals(this.targetId, that.targetId);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(packageVersionId, launchConfigId, targetId);
+		return Objects.hash(this.packageVersionId, this.launchConfigId, this.targetId);
 	}
 
 }

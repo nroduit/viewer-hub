@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -77,7 +89,7 @@ class LaunchPreferenceControllerTest {
 	void shouldReturnNoContentFoundBecauseNoLaunchPreference() throws Exception {
 		// Mock service to return launch value
 		Mockito
-			.when(launchPreferenceService.retrieveLaunchValue(Mockito.anyString(), Mockito.anyString(),
+			.when(this.launchPreferenceService.retrieveLaunchValue(Mockito.anyString(), Mockito.anyString(),
 					Mockito.anyString(), Mockito.anyBoolean()))
 			.thenReturn(null);
 
@@ -115,9 +127,9 @@ class LaunchPreferenceControllerTest {
 		launches.add(launchHostGroup);
 
 		// Mock
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
 			.thenReturn(new TargetEntity());
-		Mockito.when(launchPreferenceService.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(
+		Mockito.when(this.launchPreferenceService.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(
 				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any()))
 			.thenReturn(launches);
 
@@ -156,9 +168,9 @@ class LaunchPreferenceControllerTest {
 		launches.add(launchHost);
 
 		// Mock
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
 			.thenReturn(new TargetEntity());
-		Mockito.when(launchPreferenceService.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(
+		Mockito.when(this.launchPreferenceService.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(
 				Mockito.anyString(), Mockito.eq(null), Mockito.anyString(), Mockito.any()))
 			.thenReturn(launches);
 
@@ -188,7 +200,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldHaveNoContentCaseUserNotFoundInDb() throws Exception {
 		// Mock
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any())).thenReturn(null);
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
+			.thenReturn(null);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -209,7 +222,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldHaveNoContentCaseHostNotFoundInDb() throws Exception {
 		// Mock
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any())).thenReturn(null);
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any()))
+			.thenReturn(null);
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -240,7 +254,7 @@ class LaunchPreferenceControllerTest {
 		LaunchConfigEntity launchConfigEntitySecond = new LaunchConfigEntity();
 		launchConfigEntitySecond.setId(2L);
 		launchConfigEntitySecond.setName("LaunchConfigName Second");
-		Mockito.when(launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
+		Mockito.when(this.launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
 			.thenReturn(Arrays.asList(launchConfigEntityFirst, launchConfigEntitySecond));
 
 		// Call service and test results
@@ -284,7 +298,7 @@ class LaunchPreferenceControllerTest {
 	void shouldNotCreateLaunchConfigsAlreadyPresentInDb() throws Exception {
 
 		// Mock service to return configs
-		Mockito.when(launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
+		Mockito.when(this.launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
 			.thenThrow(new DataIntegrityViolationException("Unique"));
 
 		// Call service and test results
@@ -329,7 +343,7 @@ class LaunchPreferenceControllerTest {
 		LaunchConfigEntity launchConfigEntitySecond = new LaunchConfigEntity();
 		launchConfigEntitySecond.setId(2L);
 		launchConfigEntitySecond.setName("LaunchConfigName Second");
-		Mockito.when(launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
+		Mockito.when(this.launchPreferenceService.createLaunchConfigs(Mockito.anyList()))
 			.thenReturn(Arrays.asList(launchConfigEntityFirst, launchConfigEntitySecond));
 
 		// Call service and test results
@@ -374,7 +388,7 @@ class LaunchPreferenceControllerTest {
 		launchPreferedEntitySecond.setId(2L);
 		launchPreferedEntitySecond.setName("LaunchPreferedName Second");
 		launchPreferedEntitySecond.setType("LaunchPreferedType");
-		Mockito.when(launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
+		Mockito.when(this.launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
 			.thenReturn(Arrays.asList(launchPreferedEntityFirst, launchPreferedEntitySecond));
 
 		// Call service and test results
@@ -422,7 +436,7 @@ class LaunchPreferenceControllerTest {
 	void shouldNotCreateLaunchPreferedAlreadyPresentInDb() throws Exception {
 
 		// Mock service to return prefered
-		Mockito.when(launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
+		Mockito.when(this.launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
 			.thenThrow(new DataIntegrityViolationException("Unique"));
 
 		// Call service and test results
@@ -473,7 +487,7 @@ class LaunchPreferenceControllerTest {
 		launchPreferedEntitySecond.setId(2L);
 		launchPreferedEntitySecond.setName("LaunchPreferedName Second");
 		launchPreferedEntitySecond.setType("LaunchPreferedType");
-		Mockito.when(launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
+		Mockito.when(this.launchPreferenceService.createLaunchPrefered(Mockito.anyList()))
 			.thenReturn(Arrays.asList(launchPreferedEntityFirst, launchPreferedEntitySecond));
 
 		// Call service and test results
@@ -523,8 +537,8 @@ class LaunchPreferenceControllerTest {
 				"LaunchValueSecond");
 
 		// Mock service
-		doNothing().when(launchPreferenceService).checkParametersLaunches(Mockito.anyList(), Mockito.anyString());
-		Mockito.when(launchPreferenceService.createLaunches(Mockito.anyList()))
+		doNothing().when(this.launchPreferenceService).checkParametersLaunches(Mockito.anyList(), Mockito.anyString());
+		Mockito.when(this.launchPreferenceService.createLaunches(Mockito.anyList()))
 			.thenReturn(Arrays.asList(launchEntityFirst, launchEntitySecond));
 
 		// Call service and test results
@@ -590,7 +604,7 @@ class LaunchPreferenceControllerTest {
 	void shouldCreateLaunchPreferenceCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(launchPreferenceService)
+		doThrow(ParameterException.class).when(this.launchPreferenceService)
 			.checkParametersLaunches(Mockito.anyList(), Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -648,7 +662,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteLaunchCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class).when(launchPreferenceService)
+		doThrow(ParameterException.class).when(this.launchPreferenceService)
 			.checkParametersDeleteLaunches(Mockito.anyList());
 
 		// Call service and test results
@@ -679,7 +693,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteLaunchCaseNoError() throws Exception {
 		// Mock service
-		doNothing().when(launchPreferenceService).checkParametersDeleteLaunches(Mockito.any());
+		doNothing().when(this.launchPreferenceService).checkParametersDeleteLaunches(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -736,7 +750,8 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteConfigCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class).when(launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
+		doThrow(ParameterException.class).when(this.launchPreferenceService)
+			.checkParameterDeleteLaunchConfig(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -762,7 +777,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeleteConfigCaseNoError() throws Exception {
 		// Mock service
-		doNothing().when(launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
+		doNothing().when(this.launchPreferenceService).checkParameterDeleteLaunchConfig(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -788,7 +803,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeletePreferedCaseWrongInput() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class).when(launchPreferenceService)
+		doThrow(ParameterException.class).when(this.launchPreferenceService)
 			.checkParameterDeleteLaunchPrefered(Mockito.any());
 
 		// Call service and test results
@@ -815,7 +830,7 @@ class LaunchPreferenceControllerTest {
 	@Test
 	void shouldDeletePreferedCaseNoError() throws Exception {
 		// Mock service
-		doNothing().when(launchPreferenceService).checkParameterDeleteLaunchPrefered(Mockito.any());
+		doNothing().when(this.launchPreferenceService).checkParameterDeleteLaunchPrefered(Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -869,8 +884,9 @@ class LaunchPreferenceControllerTest {
 				"LaunchConfigName", 2L, "Property", PreferredType.PROPERTY, "property");
 
 		// Mock data
-		Mockito.when(targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(group);
-		Mockito.when(launchPreferenceService.retrieveGroupLaunches(Mockito.any(TargetEntity.class), Mockito.eq(null)))
+		Mockito.when(this.targetService.retrieveTargetByName(Mockito.anyString())).thenReturn(group);
+		Mockito
+			.when(this.launchPreferenceService.retrieveGroupLaunches(Mockito.any(TargetEntity.class), Mockito.eq(null)))
 			.thenReturn(Collections.singletonList(launchHost));
 
 		// Call service and test results
@@ -903,7 +919,7 @@ class LaunchPreferenceControllerTest {
 		launchPreferedEntity.setType("launchPreferedType");
 
 		// Mock
-		Mockito.when(launchPreferenceService.retrieveLaunchPrefered(Mockito.eq(null)))
+		Mockito.when(this.launchPreferenceService.retrieveLaunchPrefered(Mockito.eq(null)))
 			.thenReturn(Collections.singletonList(launchPreferedEntity));
 
 		// Call service and test results
@@ -955,8 +971,9 @@ class LaunchPreferenceControllerTest {
 		launchPreferedEntity.setType("launchPreferedType");
 
 		// Mock
-		Mockito.when(launchPreferenceService.existLaunchPreferedPreferedType(Mockito.anyString())).thenReturn(true);
-		Mockito.when(launchPreferenceService.retrieveLaunchPrefered(Mockito.anyString()))
+		Mockito.when(this.launchPreferenceService.existLaunchPreferedPreferedType(Mockito.anyString()))
+			.thenReturn(true);
+		Mockito.when(this.launchPreferenceService.retrieveLaunchPrefered(Mockito.anyString()))
 			.thenReturn(Collections.singletonList(launchPreferedEntity));
 
 		// Call service and test results
@@ -987,7 +1004,7 @@ class LaunchPreferenceControllerTest {
 		launchConfigEntity.setName("launchConfigName");
 
 		// Mock
-		Mockito.when(launchPreferenceService.retrieveLaunchConfig())
+		Mockito.when(this.launchPreferenceService.retrieveLaunchConfig())
 			.thenReturn(Collections.singletonList(launchConfigEntity));
 
 		// Call service and test results

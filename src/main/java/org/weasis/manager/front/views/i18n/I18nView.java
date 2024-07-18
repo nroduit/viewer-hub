@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.i18n;
 
 import com.vaadin.flow.component.button.Button;
@@ -64,13 +75,13 @@ public class I18nView extends AbstractView {
 		this.i18nLogic.setI18nView(this);
 
 		// Build components
-		buildComponents();
+		this.buildComponents();
 
 		// Add components in the view
-		addComponentsView();
+		this.addComponentsView();
 
 		// Add events listeners
-		addEventListeners();
+		this.addEventListeners();
 	}
 
 	/**
@@ -78,18 +89,18 @@ public class I18nView extends AbstractView {
 	 */
 	private void addEventListeners() {
 		// Upload i18n
-		uploadI18nVersionListener();
+		this.uploadI18nVersionListener();
 	}
 
 	/**
 	 * Handle upload of translation i18n
 	 */
 	private void uploadI18nVersionListener() {
-		I18nFileUpload i18nFileUpload = i18nUpload.getI18nFileUpload();
+		I18nFileUpload i18nFileUpload = this.i18nUpload.getI18nFileUpload();
 		// Manage the upload of the i18n version to add
 		i18nFileUpload.addSucceededListener(event -> {
 			if (event.getFileName() != null && event.getFileName().contains(I18N_PATTERN_NAME)) {
-				i18nLogic.handleUploadI18n(i18nFileUpload.getMemoryBuffer().getInputStream(), event.getFileName());
+				this.i18nLogic.handleUploadI18n(i18nFileUpload.getMemoryBuffer().getInputStream(), event.getFileName());
 			}
 
 		});
@@ -100,27 +111,27 @@ public class I18nView extends AbstractView {
 	 */
 	private void buildComponents() {
 		// Upload component
-		i18nUpload = new I18nUpload();
+		this.i18nUpload = new I18nUpload();
 
 		// Grid + data provider + right click context menu
-		i18nGrid = new I18nGrid(i18nDataProvider);
-		i18nDataProvider.setFilter(i18nGrid.getI18nFilter());
-		i18nGrid.setDataProvider(i18nDataProvider);
-		createI18nGridContextMenu();
+		this.i18nGrid = new I18nGrid(this.i18nDataProvider);
+		this.i18nDataProvider.setFilter(this.i18nGrid.getI18nFilter());
+		this.i18nGrid.setDataProvider(this.i18nDataProvider);
+		this.createI18nGridContextMenu();
 
 		// Refresh button
-		refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
-		refreshGridButton.addClickListener(buttonClickEvent -> i18nDataProvider.refreshAll());
-		refreshGridButton.setMinWidth("50%");
+		this.refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
+		this.refreshGridButton.addClickListener(buttonClickEvent -> this.i18nDataProvider.refreshAll());
+		this.refreshGridButton.setMinWidth("50%");
 	}
 
 	/**
 	 * Handle right click event on the grid
 	 */
 	private void createI18nGridContextMenu() {
-		GridContextMenu<I18nEntity> ctxMenu = i18nGrid.addContextMenu();
-		i18nGrid.getElement()
-			.addEventListener("vaadin-context-menu-before-open", i18nGridContextMenuEventListener(ctxMenu));
+		GridContextMenu<I18nEntity> ctxMenu = this.i18nGrid.addContextMenu();
+		this.i18nGrid.getElement()
+			.addEventListener("vaadin-context-menu-before-open", this.i18nGridContextMenuEventListener(ctxMenu));
 	}
 
 	/**
@@ -131,14 +142,14 @@ public class I18nView extends AbstractView {
 	@NotNull
 	private DomEventListener i18nGridContextMenuEventListener(GridContextMenu<I18nEntity> ctxMenu) {
 		return e -> {
-			Set<I18nEntity> items = i18nGrid.getSelectedItems();
+			Set<I18nEntity> items = this.i18nGrid.getSelectedItems();
 			ctxMenu.removeAll();
 			if (items.isEmpty()) {
 				ctxMenu.addItem("Please select a version in the grid");
 			}
 			else {
 				// Dynamically populate the ctx menu
-				buildDeleteItemContextMenu(ctxMenu, items);
+				this.buildDeleteItemContextMenu(ctxMenu, items);
 			}
 		};
 	}
@@ -157,16 +168,16 @@ public class I18nView extends AbstractView {
 			deleteContextMenuItem.addMenuItemClickListener(ev -> ev.getItem().ifPresent(ov -> {
 				try {
 					// Delete version in volume
-					i18nLogic.deleteVersion(ov);
+					this.i18nLogic.deleteVersion(ov);
 					// Refresh grid
-					i18nDataProvider.refreshAll();
+					this.i18nDataProvider.refreshAll();
 					// Display message
-					displayMessage(
+					this.displayMessage(
 							new Message(MessageLevel.INFO, MessageFormat.TEXT, "%s deleted".formatted(itemSelected)),
 							MessageType.NOTIFICATION_MESSAGE);
 				}
 				catch (Exception e) {
-					displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+					this.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
 							"%s not deleted".formatted(itemSelected)), MessageType.NOTIFICATION_MESSAGE);
 				}
 			}));
@@ -178,16 +189,16 @@ public class I18nView extends AbstractView {
 	 */
 	private void addComponentsView() {
 		// Upload
-		add(i18nUpload);
+		this.add(this.i18nUpload);
 		// Grid
-		add(i18nGrid);
+		this.add(this.i18nGrid);
 		// Buttons
-		HorizontalLayout buttonLayout = new HorizontalLayout(refreshGridButton);
+		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton);
 		buttonLayout.setWidthFull();
 
-		add(buttonLayout);
-		setSizeFull();
-		setWidthFull();
+		this.add(buttonLayout);
+		this.setSizeFull();
+		this.setWidthFull();
 	}
 
 }

@@ -1,10 +1,16 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
-import java.io.Serializable;
-import java.sql.SQLException;
-import java.time.LocalDateTime;
-import java.util.Collections;
-import java.util.Optional;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
@@ -22,6 +28,12 @@ import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.PreferenceByUserProfileModuleSpecification;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
 import org.weasis.manager.back.util.XmlUtil;
+
+import java.io.Serializable;
+import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.Optional;
 
 /**
  * CRUD (Create, Read, Update and Delete) methods for Weasis Application Preferences
@@ -65,12 +77,12 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 		LOG.debug("createWeasisPreferences");
 
 		// Check if we have a profile and module entities
-		if (moduleRepository.existsByName(moduleName) && profileRepository.existsByName(profileName)) {
-			Long profileId = profileRepository.findByName(profileName).getId();
-			Long moduleId = moduleRepository.findByName(moduleName).getId();
+		if (this.moduleRepository.existsByName(moduleName) && this.profileRepository.existsByName(profileName)) {
+			Long profileId = this.profileRepository.findByName(profileName).getId();
+			Long moduleId = this.moduleRepository.findByName(moduleName).getId();
 
 			// Save a new preference in DB
-			preferenceRepository.save(buildNewApplicationPreference(user, profileId, moduleId, preferences));
+			this.preferenceRepository.save(this.buildNewApplicationPreference(user, profileId, moduleId, preferences));
 		}
 	}
 
@@ -82,7 +94,7 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
 
 		// Retrieve Preference By User/Module/Profile names
-		PreferenceEntity preference = retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
+		PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
 
 		// Get the preference content
 		String preferenceContent = preference != null ? preference.getContent() : null;
@@ -97,7 +109,7 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName) throws SQLException {
 		LOG.debug("readWeasisPreferences");
-		return readWeasisPreferences(user, profileName, moduleName, false);
+		return this.readWeasisPreferences(user, profileName, moduleName, false);
 	}
 
 	@Override
@@ -107,35 +119,36 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 		OperationType operationType;
 		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
 
-		if (!moduleRepository.existsByName(moduleName)) {
+		if (!this.moduleRepository.existsByName(moduleName)) {
 			ModuleEntity entity = new ModuleEntity();
 			entity.setName(moduleName);
-			moduleRepository.save(entity);
+			this.moduleRepository.save(entity);
 		}
 
-		if (!profileRepository.existsByName(profileName)) {
+		if (!this.profileRepository.existsByName(profileName)) {
 			ProfileEntity profileEntity = new ProfileEntity();
 			profileEntity.setName(profileName);
-			profileRepository.save(profileEntity);
+			this.profileRepository.save(profileEntity);
 		}
 
-		if (!preferenceRepository.existsByTargetName(user)) {
-			createWeasisPreferences(user, profileName, moduleName, preferences);
+		if (!this.preferenceRepository.existsByTargetName(user)) {
+			this.createWeasisPreferences(user, profileName, moduleName, preferences);
 			operationType = OperationType.CREATION;
 		}
 		else {
 			// Retrieve Preference By User/Module/Profile names
-			PreferenceEntity preference = retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
+			PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName,
+					profileName);
 			Long preferencesId = preference != null ? preference.getId() : null;
 
 			if (preferencesId == null) {
-				createWeasisPreferences(user, profileName, moduleName, preferences);
+				this.createWeasisPreferences(user, profileName, moduleName, preferences);
 				operationType = OperationType.CREATION;
 			}
 			else {
 				preference.setContent(preferences);
 				preference.setUpdateDate(LocalDateTime.now());
-				preferenceRepository.save(preference);
+				this.preferenceRepository.save(preference);
 				operationType = OperationType.UPDATE;
 			}
 		}
@@ -155,9 +168,10 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	private PreferenceEntity buildNewApplicationPreference(String user, Long profileId, Long moduleId,
 			String preference) throws SQLException {
 		PreferenceEntity preferenceEntity = new PreferenceEntity();
-		preferenceEntity.setTarget(targetRepository.findOptionalByNameIgnoreCase(user).orElseThrow(SQLException::new));
-		preferenceEntity.setProfile(profileRepository.findById(profileId).orElseThrow(SQLException::new));
-		preferenceEntity.setModule(moduleRepository.findById(moduleId).orElseThrow(SQLException::new));
+		preferenceEntity
+			.setTarget(this.targetRepository.findOptionalByNameIgnoreCase(user).orElseThrow(SQLException::new));
+		preferenceEntity.setProfile(this.profileRepository.findById(profileId).orElseThrow(SQLException::new));
+		preferenceEntity.setModule(this.moduleRepository.findById(moduleId).orElseThrow(SQLException::new));
 		preferenceEntity.setContent(preference);
 		preferenceEntity.setCreationDate(LocalDateTime.now());
 		preferenceEntity.setUpdateDate(LocalDateTime.now());
@@ -174,11 +188,11 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	private PreferenceEntity retrievePreferenceByUserModuleProfileNames(String user, String moduleName,
 			String profileName) {
 		// Get the module corresponding to the name requested
-		ModuleEntity module = moduleRepository.findByName(moduleName);
+		ModuleEntity module = this.moduleRepository.findByName(moduleName);
 		// Get the profile corresponding to the name requested
-		ProfileEntity profile = profileRepository.findByName(profileName);
+		ProfileEntity profile = this.profileRepository.findByName(profileName);
 		// Get the target corresponding to the name requested
-		TargetEntity target = targetRepository.findByNameIgnoreCase(user);
+		TargetEntity target = this.targetRepository.findByNameIgnoreCase(user);
 
 		Optional<PreferenceEntity> oPreference = Optional.empty();
 
@@ -189,7 +203,7 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 					target.getId(), profile.getId(), Collections.singletonList(module.getId()));
 
 			// Apply the specification to retrieve results
-			oPreference = preferenceRepository.findOne(Specification.where(preferenceSpecification));
+			oPreference = this.preferenceRepository.findOne(Specification.where(preferenceSpecification));
 		}
 
 		// Return the entity found

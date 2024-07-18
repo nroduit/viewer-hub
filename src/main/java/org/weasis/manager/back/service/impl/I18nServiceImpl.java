@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -66,25 +77,25 @@ public class I18nServiceImpl implements I18nService {
 	public void refreshAvailableI18nVersion() {
 		// Retrieve list of available weasis-manager i18n versions and check if a i18n
 		// version is missing in DB: add it if necessary
-		refreshI18nVersionsInDb(retrieveS3AvailableWeasisManagerI18nPackageVersions());
+		this.refreshI18nVersionsInDb(this.retrieveS3AvailableWeasisManagerI18nPackageVersions());
 	}
 
 	@Override
 	public void handleI18nVersionToUpload(InputStream fileData, String fileName) {
 		try (fileData) {
 			// Create output directory where the zip file will be uploaded
-			Path outDir = Paths.get(weasisManagerResourcesPackagesWeasisI18nPath)
+			Path outDir = Paths.get(this.weasisManagerResourcesPackagesWeasisI18nPath)
 				.resolve(fileName.substring(I18N_PATTERN_NAME.length(), fileName.indexOf(ZIP_EXTENSION)));
 
 			// Upload files in S3
-			List<CompletableFuture<PutObjectResponse>> completableFutures = extractI18nFilesToUploadInS3(fileData,
+			List<CompletableFuture<PutObjectResponse>> completableFutures = this.extractI18nFilesToUploadInS3(fileData,
 					outDir);
 
 			CompletableFuture.allOf(completableFutures.toArray(new CompletableFuture[completableFutures.size()]))
 				.whenComplete((result, throwable) -> {
 					if (throwable == null) {
 						// Refresh the DB
-						refreshAvailableI18nVersion();
+						this.refreshAvailableI18nVersion();
 					}
 					else {
 						throw new TechnicalException(
@@ -104,12 +115,12 @@ public class I18nServiceImpl implements I18nService {
 		Page<I18nEntity> i18nVersionsFound;
 		if (!filter.hasFilter()) {
 			// No filter
-			i18nVersionsFound = i18nRepository.findAll(pageable);
+			i18nVersionsFound = this.i18nRepository.findAll(pageable);
 		}
 		else {
 			// Create the specification and query the i18n table
 			Specification<I18nEntity> i18nSpecification = new I18nVersionSpecification(filter);
-			i18nVersionsFound = i18nRepository.findAll(i18nSpecification, pageable);
+			i18nVersionsFound = this.i18nRepository.findAll(i18nSpecification, pageable);
 		}
 		return i18nVersionsFound;
 	}
@@ -120,12 +131,12 @@ public class I18nServiceImpl implements I18nService {
 
 		if (!filter.hasFilter()) {
 			// No filter
-			countI18nVersions = (int) i18nRepository.count();
+			countI18nVersions = (int) this.i18nRepository.count();
 		}
 		else {
 			// Create the specification and query the i18n table
 			Specification<I18nEntity> i18nSpecification = new I18nVersionSpecification(filter);
-			countI18nVersions = (int) i18nRepository.count(i18nSpecification);
+			countI18nVersions = (int) this.i18nRepository.count(i18nSpecification);
 		}
 		return countI18nVersions;
 	}
@@ -134,13 +145,13 @@ public class I18nServiceImpl implements I18nService {
 	public void deleteResourceI18nVersion(I18nEntity i18nEntity) {
 		if (i18nEntity != null) {
 			// Update I18n table
-			deleteResourceI18nInDb(i18nEntity);
+			this.deleteResourceI18nInDb(i18nEntity);
 
 			// S3
-			deleteResourceI18nVersionInS3(i18nEntity).whenComplete((result, throwable) -> {
+			this.deleteResourceI18nVersionInS3(i18nEntity).whenComplete((result, throwable) -> {
 				if (throwable == null) {
 					// Refresh available i18n versions
-					refreshAvailableI18nVersion();
+					this.refreshAvailableI18nVersion();
 				}
 				else {
 					throw new TechnicalException(
@@ -156,13 +167,13 @@ public class I18nServiceImpl implements I18nService {
 	 * @return Set of versions available
 	 */
 	private Set<String> retrieveS3AvailableWeasisManagerI18nPackageVersions() {
-		return s3Service.retrieveS3KeysFromPrefix(weasisManagerResourcesPackagesWeasisI18nPath)
+		return this.s3Service.retrieveS3KeysFromPrefix(this.weasisManagerResourcesPackagesWeasisI18nPath)
 			.stream()
 			.filter(Objects::nonNull)
 			.map(key -> {
 				// Transform resources/packages/weasis/i18n/4.0.0-QUALIFIER/... en
 				// 4.0.0-QUALIFIER/....
-				String versionFolderKeys = key.substring(weasisManagerResourcesPackagesWeasisI18nPath.length());
+				String versionFolderKeys = key.substring(this.weasisManagerResourcesPackagesWeasisI18nPath.length());
 				// Transform 4.1.0-QUALIFIER/... en 4.1.0-QUALIFIER
 				return versionFolderKeys.substring(0, versionFolderKeys.indexOf("/"));
 			})
@@ -182,7 +193,7 @@ public class I18nServiceImpl implements I18nService {
 				Path filePath = outDir.resolve(ze.getName());
 				if (!ze.isDirectory()) {
 					// Copy file from zip to S3
-					CompletableFuture<PutObjectResponse> completableFuture = extractZippedFileToS3(zis, filePath);
+					CompletableFuture<PutObjectResponse> completableFuture = this.extractZippedFileToS3(zis, filePath);
 					if (completableFuture != null) {
 						// add in list to wait all the futures to be processed
 						futures.add(completableFuture);
@@ -208,7 +219,7 @@ public class I18nServiceImpl implements I18nService {
 			zis.transferTo(baos);
 
 			// Upload object in S3
-			return s3Service.uploadObjectInS3(new ByteArrayInputStream(baos.toByteArray()), path.toString());
+			return this.s3Service.uploadObjectInS3(new ByteArrayInputStream(baos.toByteArray()), path.toString());
 		}
 		catch (IOException e) {
 			throw new TechnicalException("Issue when extracting zip file:%s".formatted(e.getMessage()));
@@ -220,7 +231,7 @@ public class I18nServiceImpl implements I18nService {
 	 * @param i18nEntity I18nEntity to evaluate
 	 */
 	private void deleteResourceI18nInDb(I18nEntity i18nEntity) {
-		i18nRepository.delete(i18nEntity);
+		this.i18nRepository.delete(i18nEntity);
 	}
 
 	/**
@@ -230,8 +241,8 @@ public class I18nServiceImpl implements I18nService {
 	 */
 	private CompletableFuture<DeleteObjectsResponse> deleteResourceI18nVersionInS3(I18nEntity i18nEntity) {
 		// Delete the entire i18n version folder
-		return s3Service.deleteS3Objects(
-				"%s/%s%s".formatted(weasisManagerResourcesPackagesWeasisI18nPath, i18nEntity.getVersionNumber(),
+		return this.s3Service.deleteS3Objects(
+				"%s/%s%s".formatted(this.weasisManagerResourcesPackagesWeasisI18nPath, i18nEntity.getVersionNumber(),
 						i18nEntity.getQualifier() == null ? StringUtil.EMPTY_STRING : i18nEntity.getQualifier()));
 	}
 
@@ -241,7 +252,7 @@ public class I18nServiceImpl implements I18nService {
 	 */
 	private void refreshI18nVersionsInDb(Set<String> availableWeasisManagerI18nVersions) {
 		// Retrieve all i18n versions in db
-		List<I18nEntity> existingVersionsInDb = i18nRepository.findAll();
+		List<I18nEntity> existingVersionsInDb = this.i18nRepository.findAll();
 
 		// Format the versions in xx.xx.xx-QUALIFIER
 		List<String> formattedExistingVersionsInDb = existingVersionsInDb.stream()
@@ -276,7 +287,7 @@ public class I18nServiceImpl implements I18nService {
 		}).collect(Collectors.toSet()));
 
 		// Save in the db the missing versions
-		i18nRepository.saveAll(versionsToAddInDb);
+		this.i18nRepository.saveAll(versionsToAddInDb);
 	}
 
 }

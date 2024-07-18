@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.override.component;
 
 import com.vaadin.flow.component.Key;
@@ -46,71 +57,72 @@ public class AddGroupConfigDialog extends Dialog {
 	 */
 	public AddGroupConfigDialog() {
 
-		setWidth("30%");
-		setHeight("15%");
-		setCloseOnEsc(false);
-		setCloseOnOutsideClick(false);
-		setModal(true);
+		this.setWidth("30%");
+		this.setHeight("15%");
+		this.setCloseOnEsc(false);
+		this.setCloseOnOutsideClick(false);
+		this.setModal(true);
 
 		// --- Inputs ---
-		binder = new Binder<>(OverrideConfigEntity.class);
-		binder.setBean(new OverrideConfigEntity());
+		this.binder = new Binder<>(OverrideConfigEntity.class);
+		this.binder.setBean(new OverrideConfigEntity());
 
 		// Package version
-		packageVersionComboBox = new ComboBox<>();
-		packageVersionComboBox.setLabel("Package version");
-		packageVersionComboBox.setItemLabelGenerator(packageVersionEntity -> packageVersionEntity.getQualifier() == null
-				? packageVersionEntity.getVersionNumber()
-				: packageVersionEntity.getVersionNumber() + packageVersionEntity.getQualifier());
-		packageVersionComboBox.setPlaceholder("Select package version");
-		binder.forField(packageVersionComboBox)
+		this.packageVersionComboBox = new ComboBox<>();
+		this.packageVersionComboBox.setLabel("Package version");
+		this.packageVersionComboBox
+			.setItemLabelGenerator((packageVersionEntity) -> (packageVersionEntity.getQualifier() == null)
+					? packageVersionEntity.getVersionNumber()
+					: packageVersionEntity.getVersionNumber() + packageVersionEntity.getQualifier());
+		this.packageVersionComboBox.setPlaceholder("Select package version");
+		this.binder.forField(this.packageVersionComboBox)
 			.withValidator(Objects::nonNull, "Package version is mandatory")
 			.bind(OverrideConfigEntity::getPackageVersion, OverrideConfigEntity::setPackageVersion);
 
 		// Launch config
-		launchConfigComboBox = new ComboBox<>();
-		launchConfigComboBox.setLabel("Launch config");
-		launchConfigComboBox.setItemLabelGenerator(LaunchConfigEntity::getName);
-		launchConfigComboBox.setPlaceholder("Select launch config");
-		binder.forField(launchConfigComboBox)
+		this.launchConfigComboBox = new ComboBox<>();
+		this.launchConfigComboBox.setLabel("Launch config");
+		this.launchConfigComboBox.setItemLabelGenerator(LaunchConfigEntity::getName);
+		this.launchConfigComboBox.setPlaceholder("Select launch config");
+		this.binder.forField(this.launchConfigComboBox)
 			.withValidator(Objects::nonNull, "Launch config is mandatory")
 			.bind(OverrideConfigEntity::getLaunchConfig, OverrideConfigEntity::setLaunchConfig);
 
 		// Group
-		groupComboBox = new ComboBox<>();
-		groupComboBox.setLabel("Group");
-		groupComboBox.setItemLabelGenerator(TargetEntity::getName);
-		groupComboBox.setPlaceholder("Select group");
-		binder.forField(groupComboBox)
+		this.groupComboBox = new ComboBox<>();
+		this.groupComboBox.setLabel("Group");
+		this.groupComboBox.setItemLabelGenerator(TargetEntity::getName);
+		this.groupComboBox.setPlaceholder("Select group");
+		this.binder.forField(this.groupComboBox)
 			.withValidator(Objects::nonNull, "Group is mandatory")
 			.bind(OverrideConfigEntity::getTarget, OverrideConfigEntity::setTarget);
 
 		// Layout
 		HorizontalLayout inputLayout = new HorizontalLayout();
-		inputLayout.addAndExpand(packageVersionComboBox, launchConfigComboBox, groupComboBox);
+		inputLayout.addAndExpand(this.packageVersionComboBox, this.launchConfigComboBox, this.groupComboBox);
 		inputLayout.setWidthFull();
 		inputLayout.setSpacing(true);
 		inputLayout.setAlignItems(FlexComponent.Alignment.CENTER);
 
 		// --- Buttons ---
 		// Create button
-		createButton = new Button("Create");
+		this.createButton = new Button("Create");
 
 		// Cancel button
-		Button cancelButton = new Button("Cancel", event -> close());
+		Button cancelButton = new Button("Cancel", (event) -> this.close());
 
 		// Cancel action on ESC press
-		Shortcuts.addShortcutListener(this, event -> close(), Key.ESCAPE);
+		Shortcuts.addShortcutListener(this, (event) -> this.close(), Key.ESCAPE);
 
 		// Layout Button
 		HorizontalLayout buttonLayout = new HorizontalLayout();
-		buttonLayout.addAndExpand(createButton, cancelButton);
+		buttonLayout.addAndExpand(this.createButton, cancelButton);
 		buttonLayout.setWidthFull();
 		buttonLayout.setSpacing(true);
 		buttonLayout.setAlignItems(FlexComponent.Alignment.CENTER);
 
 		// -- Add components ---
-		add(inputLayout, buttonLayout);
+		this.add(inputLayout, buttonLayout);
 	}
 
 }

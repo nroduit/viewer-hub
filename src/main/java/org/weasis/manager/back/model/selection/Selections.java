@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.selection;
 
 import java.io.Serial;
@@ -13,7 +24,7 @@ public class Selections implements Serializable {
 	private List<Selection> selections;
 
 	public List<Selection> getSelections() {
-		return selections;
+		return this.selections;
 	}
 
 	public void setSelections(List<Selection> selections) {
@@ -25,16 +36,16 @@ public class Selections implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Selections that = (Selections) o;
-		return Objects.equals(selections, that.selections);
+		return Objects.equals(this.selections, that.selections);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(selections);
+		return Objects.hash(this.selections);
 	}
 
 }

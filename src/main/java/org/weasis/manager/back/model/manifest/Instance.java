@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
@@ -26,7 +37,7 @@ public class Instance implements Serializable {
 	}
 
 	public String getSopInstanceUID() {
-		return sopInstanceUID;
+		return this.sopInstanceUID;
 	}
 
 	public void setSopInstanceUID(String sopInstanceUID) {
@@ -34,7 +45,7 @@ public class Instance implements Serializable {
 	}
 
 	public Integer getInstanceNumber() {
-		return instanceNumber;
+		return this.instanceNumber;
 	}
 
 	public void setInstanceNumber(Integer instanceNumber) {
@@ -42,7 +53,7 @@ public class Instance implements Serializable {
 	}
 
 	public String getDirectDownloadFile() {
-		return directDownloadFile;
+		return this.directDownloadFile;
 	}
 
 	public void setDirectDownloadFile(String directDownloadFile) {
@@ -54,23 +65,24 @@ public class Instance implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Instance instance = (Instance) o;
-		return instanceNumber == instance.instanceNumber && Objects.equals(sopInstanceUID, instance.sopInstanceUID)
-				&& Objects.equals(directDownloadFile, instance.directDownloadFile);
+		return this.instanceNumber == instance.instanceNumber
+				&& Objects.equals(this.sopInstanceUID, instance.sopInstanceUID)
+				&& Objects.equals(this.directDownloadFile, instance.directDownloadFile);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(sopInstanceUID, instanceNumber, directDownloadFile);
+		return Objects.hash(this.sopInstanceUID, this.instanceNumber, this.directDownloadFile);
 	}
 
 	@Override
 	public String toString() {
-		return "Instance{" + "sopInstanceUID='" + sopInstanceUID + '\'' + ", instanceNumber=" + instanceNumber
-				+ ", directDownloadFile='" + directDownloadFile + '\'' + '}';
+		return "Instance{" + "sopInstanceUID='" + this.sopInstanceUID + '\'' + ", instanceNumber=" + this.instanceNumber
+				+ ", directDownloadFile='" + this.directDownloadFile + '\'' + '}';
 	}
 
 }

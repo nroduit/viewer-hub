@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -12,21 +24,45 @@ import org.springframework.util.LinkedMultiValueMap;
 import org.springframework.util.MultiValueMap;
 import org.weasis.manager.back.controller.exception.ConstraintException;
 import org.weasis.manager.back.controller.exception.ParameterException;
-import org.weasis.manager.back.entity.*;
+import org.weasis.manager.back.entity.GroupEntity;
+import org.weasis.manager.back.entity.GroupEntityPK;
+import org.weasis.manager.back.entity.LaunchConfigEntity;
+import org.weasis.manager.back.entity.LaunchEntity;
+import org.weasis.manager.back.entity.LaunchEntityPK;
+import org.weasis.manager.back.entity.LaunchPreferredEntity;
+import org.weasis.manager.back.entity.PackageVersionEntity;
+import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.PreferredType;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.repository.*;
+import org.weasis.manager.back.repository.GroupRepositoryTest;
+import org.weasis.manager.back.repository.LaunchConfigRepository;
+import org.weasis.manager.back.repository.LaunchPreferredRepository;
+import org.weasis.manager.back.repository.LaunchRepository;
+import org.weasis.manager.back.repository.LaunchRepositoryTest;
+import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.OverrideConfigService;
 import org.weasis.manager.back.service.PackageService;
 import org.weasis.manager.back.util.PackageUtil;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
-import static org.junit.jupiter.api.Assertions.*;
-import static org.mockito.ArgumentMatchers.*;
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -77,29 +113,30 @@ class LaunchPreferenceServiceImplTest {
 		// Define the behaviour of the mocks
 
 		// TargetRepository
-		when(targetRepositoryMock.findByNameIgnoreCase(anyString())).thenReturn(targetEntity);
-		when(targetRepositoryMock.findByNameIgnoreCaseAndType(anyString(), any(TargetType.class)))
+		when(this.targetRepositoryMock.findByNameIgnoreCase(anyString())).thenReturn(targetEntity);
+		when(this.targetRepositoryMock.findByNameIgnoreCaseAndType(anyString(), any(TargetType.class)))
 			.thenReturn(targetEntity);
-		when(targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(false);
-		when(targetRepositoryMock.save(any(TargetEntity.class))).thenReturn(targetEntity);
-		when(targetRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(targetEntity));
+		when(this.targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(false);
+		when(this.targetRepositoryMock.save(any(TargetEntity.class))).thenReturn(targetEntity);
+		when(this.targetRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(targetEntity));
 
 		// LaunchConfigRepository
-		when(launchConfigRepositoryMock.findByName(anyString())).thenReturn(launchConfigEntity);
-		when(launchConfigRepositoryMock.findAll()).thenReturn(Collections.singletonList(launchConfigEntity));
-		when(launchConfigRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(launchConfigEntity));
-		when(launchConfigRepositoryMock.saveAll(Mockito.anyCollection()))
+		when(this.launchConfigRepositoryMock.findByName(anyString())).thenReturn(launchConfigEntity);
+		when(this.launchConfigRepositoryMock.findAll()).thenReturn(Collections.singletonList(launchConfigEntity));
+		when(this.launchConfigRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(launchConfigEntity));
+		when(this.launchConfigRepositoryMock.saveAll(Mockito.anyCollection()))
 			.thenReturn(Collections.singletonList(launchConfigEntity));
 
 		// LaunchPreferedRepository
-		when(launchPreferedRepositoryMock.findByName(anyString())).thenReturn(launchPreferedEntity);
-		when(launchPreferedRepositoryMock.findAll()).thenReturn(Collections.singletonList(launchPreferedEntity));
-		when(launchPreferedRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(launchPreferedEntity));
-		when(launchPreferedRepositoryMock.findByType(anyString()))
+		when(this.launchPreferedRepositoryMock.findByName(anyString())).thenReturn(launchPreferedEntity);
+		when(this.launchPreferedRepositoryMock.findAll()).thenReturn(Collections.singletonList(launchPreferedEntity));
+		when(this.launchPreferedRepositoryMock.findById(Mockito.anyLong()))
+			.thenReturn(Optional.of(launchPreferedEntity));
+		when(this.launchPreferedRepositoryMock.findByType(anyString()))
 			.thenReturn(Collections.singletonList(launchPreferedEntity));
 
 		// Group Service
-		when(groupServiceMock.retrieveGroupsByMember(any(TargetEntity.class)))
+		when(this.groupServiceMock.retrieveGroupsByMember(any(TargetEntity.class)))
 			.thenReturn(Collections.singletonList(groupEntity));
 
 		// LaunchRepository
@@ -111,16 +148,16 @@ class LaunchPreferenceServiceImplTest {
 		launchEntityPK.setTargetId(1L);
 		launchEntity.setLaunchEntityPK(launchEntityPK);
 		Optional<LaunchEntity> oLaunchEntity = Optional.of(launchEntity);
-		when(launchRepositoryMock.findOne(any(Specification.class))).thenReturn(oLaunchEntity);
-		when(launchRepositoryMock.save(any())).thenReturn(null);
-		when(launchRepositoryMock.findAll(any(Specification.class)))
-			.thenReturn(new ArrayList(Arrays.asList(launchEntity)));
-		Mockito.doNothing().when(launchRepositoryMock).deleteAll(any());
+		when(this.launchRepositoryMock.findOne(any(Specification.class))).thenReturn(oLaunchEntity);
+		when(this.launchRepositoryMock.save(any())).thenReturn(null);
+		when(this.launchRepositoryMock.findAll(any(Specification.class)))
+			.thenReturn(new ArrayList(List.of(launchEntity)));
+		Mockito.doNothing().when(this.launchRepositoryMock).deleteAll(any());
 
 		// Build the mocked launch preference service
-		launchPreferenceService = new LaunchPreferenceServiceImpl(launchRepositoryMock, launchConfigRepositoryMock,
-				launchPreferedRepositoryMock, targetRepositoryMock, groupServiceMock, packageServiceMock,
-				overrideConfigServiceMock);
+		this.launchPreferenceService = new LaunchPreferenceServiceImpl(this.launchRepositoryMock,
+				this.launchConfigRepositoryMock, this.launchPreferedRepositoryMock, this.targetRepositoryMock,
+				this.groupServiceMock, this.packageServiceMock, this.overrideConfigServiceMock);
 	}
 
 	/**
@@ -132,8 +169,8 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void shouldRetrieveLaunchValueRequested() {
 		// Call service
-		String valueToTest = launchPreferenceService.retrieveLaunchValue("TargetName", "ConfigName", "PreferedName",
-				false);
+		String valueToTest = this.launchPreferenceService.retrieveLaunchValue("TargetName", "ConfigName",
+				"PreferedName", false);
 
 		// Test result
 		assertEquals("weasis", valueToTest);
@@ -147,7 +184,7 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void shouldRetrieveLaunchesByHostUserConfigOrderByTargets() {
 		// Call service
-		List<LaunchEntity> launchEntities = launchPreferenceService
+		List<LaunchEntity> launchEntities = this.launchPreferenceService
 			.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets("pc-13850", "jdcs", "default", null);
 
 		// Test results
@@ -181,12 +218,12 @@ class LaunchPreferenceServiceImplTest {
 		launchConfigEntity.setId(1L);
 
 		// Mock
-		when(packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
+		when(this.packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
 			.thenReturn(packageVersionEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(anyString())).thenReturn(launchConfigEntity);
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(anyString())).thenReturn(launchConfigEntity);
 
 		// Call service
-		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
+		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
 				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
@@ -219,14 +256,14 @@ class LaunchPreferenceServiceImplTest {
 		defaultTargetEntity.setName("default");
 
 		// Mock
-		when(packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
+		when(this.packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
 			.thenReturn(packageVersionEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultLaunchConfigEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(eq("config"))).thenReturn(launchConfigEntity);
-		when(targetRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultTargetEntity);
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultLaunchConfigEntity);
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(eq("config"))).thenReturn(launchConfigEntity);
+		when(this.targetRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultTargetEntity);
 
 		// Call service
-		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
+		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
 				"user", "host", null, "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
@@ -261,14 +298,14 @@ class LaunchPreferenceServiceImplTest {
 		defaultTargetEntity.setName("default");
 
 		// Mock
-		when(packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
+		when(this.packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
 			.thenReturn(packageVersionEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultLaunchConfigEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(eq("config"))).thenReturn(launchConfigEntity);
-		when(targetRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultTargetEntity);
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultLaunchConfigEntity);
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(eq("config"))).thenReturn(launchConfigEntity);
+		when(this.targetRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultTargetEntity);
 
 		// Call service
-		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
+		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
 				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
@@ -308,18 +345,18 @@ class LaunchPreferenceServiceImplTest {
 		targetEntity.setType(TargetType.USER_GROUP);
 
 		// Mock
-		when(packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
+		when(this.packageServiceMock.retrieveAvailablePackageVersionToUse(anyString(), anyString()))
 			.thenReturn(packageVersionEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultLaunchConfigEntity);
-		when(launchConfigRepositoryMock.findByNameIgnoreCase(eq("config"))).thenReturn(launchConfigEntity);
-		when(targetRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultTargetEntity);
-		when(targetRepositoryMock.findByNameIgnoreCaseAndType(eq("user"), eq(TargetType.USER)))
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultLaunchConfigEntity);
+		when(this.launchConfigRepositoryMock.findByNameIgnoreCase(eq("config"))).thenReturn(launchConfigEntity);
+		when(this.targetRepositoryMock.findByNameIgnoreCase(eq("default"))).thenReturn(defaultTargetEntity);
+		when(this.targetRepositoryMock.findByNameIgnoreCaseAndType(eq("user"), eq(TargetType.USER)))
 			.thenReturn(targetEntity);
-		when(overrideConfigServiceMock.existOverrideConfigWithVersionConfigTarget(any(), any(), any()))
+		when(this.overrideConfigServiceMock.existOverrideConfigWithVersionConfigTarget(any(), any(), any()))
 			.thenReturn(true);
 
 		// Call service
-		MultiValueMap<String, String> map = launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
+		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
 				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
@@ -365,7 +402,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call filter
 		List<LaunchEntity> toTest = launches.stream()
-			.filter(launchPreferenceService.distinctByKey(l -> l.getAssociatedPreferred().getName().toLowerCase()))
+			.filter(this.launchPreferenceService.distinctByKey(l -> l.getAssociatedPreferred().getName().toLowerCase()))
 			.collect(Collectors.toList());
 
 		// Test filter
@@ -397,7 +434,7 @@ class LaunchPreferenceServiceImplTest {
 		launchPropertiesMap.add(PreferredType.EXT_CFG.getCode(), "jjj");
 
 		// Call service
-		launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesMap);
+		this.launchPreferenceService.freeMarkerModelMapping(model, launchPropertiesMap);
 
 		// Test model
 		assertTrue(model.containsAttribute(PreferredType.PROPERTY.getCode()));
@@ -431,20 +468,20 @@ class LaunchPreferenceServiceImplTest {
 		// Test: LaunchEntity Property Empty Values Expected: should return true
 		LaunchEntity launchEntity = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
 				"LaunchConfigName", 1L, "ext-config", PreferredType.PROPERTY, " ");
-		assertTrue(launchPreferenceService.checkOnEmptyValues(launchEntity));
+		assertTrue(this.launchPreferenceService.checkOnEmptyValues(launchEntity));
 
 		// Test: LaunchEntity Property No Empty Values Expected: should return true
 		launchEntity.setSelection("Test");
-		assertTrue(launchPreferenceService.checkOnEmptyValues(launchEntity));
+		assertTrue(this.launchPreferenceService.checkOnEmptyValues(launchEntity));
 
 		// Test: LaunchEntity Other Empty Values Expected: should return false
 		launchEntity.setSelection(" ");
 		launchEntity.getAssociatedPreferred().setType(PreferredType.EXT_CFG.getCode());
-		assertFalse(launchPreferenceService.checkOnEmptyValues(launchEntity));
+		assertFalse(this.launchPreferenceService.checkOnEmptyValues(launchEntity));
 
 		// Test: LaunchEntity Other No Empty Values Expected: should return true
 		launchEntity.setSelection("Test");
-		assertTrue(launchPreferenceService.checkOnEmptyValues(launchEntity));
+		assertTrue(this.launchPreferenceService.checkOnEmptyValues(launchEntity));
 	}
 
 	/**
@@ -461,10 +498,10 @@ class LaunchPreferenceServiceImplTest {
 		launchConfigEntity.setName("LaunchConfigName");
 
 		// Call service
-		launchPreferenceService.createLaunchConfigs(Collections.singletonList(launchConfigEntity));
+		this.launchPreferenceService.createLaunchConfigs(Collections.singletonList(launchConfigEntity));
 
 		// Test results
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).saveAll(any());
+		Mockito.verify(this.launchConfigRepositoryMock, Mockito.times(1)).saveAll(any());
 	}
 
 	/**
@@ -481,10 +518,10 @@ class LaunchPreferenceServiceImplTest {
 		launchPreferedEntity.setType("Type");
 
 		// Call service
-		launchPreferenceService.createLaunchPrefered(Collections.singletonList(launchPreferedEntity));
+		this.launchPreferenceService.createLaunchPrefered(Collections.singletonList(launchPreferedEntity));
 
 		// Test results
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).saveAll(any());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).saveAll(any());
 	}
 
 	/**
@@ -500,7 +537,7 @@ class LaunchPreferenceServiceImplTest {
 
 		// Call service and test results
 		assertThrows(ParameterException.class,
-				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+				() -> this.launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -518,11 +555,11 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// Mock repository
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(false);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(false);
 
 		// Call service and test results
 		assertThrows(ParameterException.class,
-				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+				() -> this.launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -540,12 +577,12 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// Mock repository
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(false);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(false);
 
 		// Call service and test results
 		assertThrows(ParameterException.class,
-				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+				() -> this.launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -562,13 +599,13 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// Mock repository
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(false);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(false);
 
 		// Call service and test results
 		assertThrows(ParameterException.class,
-				() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+				() -> this.launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -585,12 +622,12 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// Mock repository
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(true);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(true);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> launchPreferenceService.checkParametersLaunches(launches, "created"));
+		assertDoesNotThrow(() -> this.launchPreferenceService.checkParametersLaunches(launches, "created"));
 	}
 
 	/**
@@ -607,12 +644,13 @@ class LaunchPreferenceServiceImplTest {
 		LaunchPreferredEntity launchPreferedEntity = launch.getAssociatedPreferred();
 		LaunchConfigEntity launchConfigEntity = launch.getAssociatedConfig();
 		TargetEntity targetEntity = launch.getAssociatedTarget();
-		when(launchPreferedRepositoryMock.findByNameIn(Mockito.anyList()))
+		when(this.launchPreferedRepositoryMock.findByNameIn(Mockito.anyList()))
 			.thenReturn(Collections.singletonList(launchPreferedEntity));
-		when(launchConfigRepositoryMock.findByNameIn(Mockito.anyList()))
+		when(this.launchConfigRepositoryMock.findByNameIn(Mockito.anyList()))
 			.thenReturn(Collections.singletonList(launchConfigEntity));
-		when(targetRepositoryMock.findByNameIn(Mockito.anyList())).thenReturn(Collections.singletonList(targetEntity));
-		when(launchRepositoryMock.saveAll(any())).thenReturn(new ArrayList(List.of(launch)));
+		when(this.targetRepositoryMock.findByNameIn(Mockito.anyList()))
+			.thenReturn(Collections.singletonList(targetEntity));
+		when(this.launchRepositoryMock.saveAll(any())).thenReturn(new ArrayList(List.of(launch)));
 
 		// Call service
 		List<LaunchEntity> launchesToTest = new ArrayList<>();
@@ -629,10 +667,10 @@ class LaunchPreferenceServiceImplTest {
 		launchEntityToTest.setAssociatedPreferred(launchPreferedEntityToTest);
 		launchEntityToTest.setAssociatedTarget(targetEntityToTest);
 
-		List<LaunchEntity> launches = launchPreferenceService.createLaunches(launchesToTest);
+		List<LaunchEntity> launches = this.launchPreferenceService.createLaunches(launchesToTest);
 
 		// Test result
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).saveAll(any());
+		Mockito.verify(this.launchRepositoryMock, Mockito.times(1)).saveAll(any());
 		assertEquals(1, launches.size());
 		assertEquals(Long.valueOf(1), launches.get(0).getLaunchEntityPK().getLaunchConfigId());
 		assertEquals(Long.valueOf(1), launches.get(0).getLaunchEntityPK().getLaunchPreferredId());
@@ -658,13 +696,13 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// Mock repository
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(true);
-		when(launchRepositoryMock.existsById(any())).thenReturn(true);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(true);
+		when(this.launchRepositoryMock.existsById(any())).thenReturn(true);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> launchPreferenceService.checkParametersDeleteLaunches(launches));
+		assertDoesNotThrow(() -> this.launchPreferenceService.checkParametersDeleteLaunches(launches));
 	}
 
 	/**
@@ -681,13 +719,14 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// Mock repository
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(true);
-		when(launchRepositoryMock.existsById(any())).thenReturn(false);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.targetRepositoryMock.existsByNameIgnoreCase(anyString())).thenReturn(true);
+		when(this.launchRepositoryMock.existsById(any())).thenReturn(false);
 
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParametersDeleteLaunches(launches));
+		assertThrows(ParameterException.class,
+				() -> this.launchPreferenceService.checkParametersDeleteLaunches(launches));
 	}
 
 	/**
@@ -705,10 +744,10 @@ class LaunchPreferenceServiceImplTest {
 		launches.add(launchUser);
 
 		// call service
-		launchPreferenceService.deleteLaunches(launches);
+		this.launchPreferenceService.deleteLaunches(launches);
 
 		// Test result
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).deleteAll(any());
+		Mockito.verify(this.launchRepositoryMock, Mockito.times(1)).deleteAll(any());
 	}
 
 	/**
@@ -720,10 +759,10 @@ class LaunchPreferenceServiceImplTest {
 	void hasLaunchWithTargetNameCaseLaunchFoundTest() {
 
 		// Mock data
-		when(launchRepositoryMock.existsByLaunchEntityPKTargetId(Mockito.anyLong())).thenReturn(true);
+		when(this.launchRepositoryMock.existsByLaunchEntityPKTargetId(Mockito.anyLong())).thenReturn(true);
 
 		// call service and test result
-		assertTrue(launchPreferenceService.hasLaunchWithTargetName("targetName"));
+		assertTrue(this.launchPreferenceService.hasLaunchWithTargetName("targetName"));
 	}
 
 	/**
@@ -735,10 +774,10 @@ class LaunchPreferenceServiceImplTest {
 	void hasLaunchWithTargetNameCaseLaunchNotFoundTest() {
 
 		// Mock data
-		when(launchRepositoryMock.existsByLaunchEntityPKTargetId(Mockito.anyLong())).thenReturn(false);
+		when(this.launchRepositoryMock.existsByLaunchEntityPKTargetId(Mockito.anyLong())).thenReturn(false);
 
 		// call service and test result
-		assertFalse(launchPreferenceService.hasLaunchWithTargetName("targetName"));
+		assertFalse(this.launchPreferenceService.hasLaunchWithTargetName("targetName"));
 	}
 
 	/**
@@ -749,7 +788,7 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchConfigCaseWrongParametersTest() {
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParameterDeleteLaunchConfig(""));
+		assertThrows(ParameterException.class, () -> this.launchPreferenceService.checkParameterDeleteLaunchConfig(""));
 	}
 
 	/**
@@ -760,11 +799,11 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchConfigCaseLaunchConfigNotExistingTest() {
 		// Mock data
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(false);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(false);
 
 		// Call service and test results
 		assertThrows(ParameterException.class,
-				() -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
+				() -> this.launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
 	}
 
 	/**
@@ -776,12 +815,12 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchConfigCaseLaunchAssociatedTest() {
 		// Mock data
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchRepositoryMock.existsByLaunchEntityPKLaunchConfigId(Mockito.anyLong())).thenReturn(true);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchRepositoryMock.existsByLaunchEntityPKLaunchConfigId(Mockito.anyLong())).thenReturn(true);
 
 		// Call service and test results
 		assertThrows(ConstraintException.class,
-				() -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
+				() -> this.launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
 	}
 
 	/**
@@ -792,11 +831,11 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchConfigCaseNoErrorTest() {
 		// Mock data
-		when(launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchRepositoryMock.existsByLaunchEntityPKLaunchConfigId(Mockito.anyLong())).thenReturn(false);
+		when(this.launchConfigRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchRepositoryMock.existsByLaunchEntityPKLaunchConfigId(Mockito.anyLong())).thenReturn(false);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
+		assertDoesNotThrow(() -> this.launchPreferenceService.checkParameterDeleteLaunchConfig("launchConfigName"));
 	}
 
 	/**
@@ -808,10 +847,10 @@ class LaunchPreferenceServiceImplTest {
 	void deleteLaunchConfigTest() {
 
 		// call service
-		launchPreferenceService.deleteLaunchConfig("launchConfigName");
+		this.launchPreferenceService.deleteLaunchConfig("launchConfigName");
 
 		// Test result
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).delete(any());
+		Mockito.verify(this.launchConfigRepositoryMock, Mockito.times(1)).delete(any());
 	}
 
 	/**
@@ -822,7 +861,8 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchPreferedCaseWrongParametersTest() {
 		// Call service and test results
-		assertThrows(ParameterException.class, () -> launchPreferenceService.checkParameterDeleteLaunchPrefered(""));
+		assertThrows(ParameterException.class,
+				() -> this.launchPreferenceService.checkParameterDeleteLaunchPrefered(""));
 	}
 
 	/**
@@ -834,11 +874,11 @@ class LaunchPreferenceServiceImplTest {
 	void checkParameterDeleteLaunchPreferedCaseLaunchPreferedNotExistingTest() {
 
 		// Mock data
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(false);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(false);
 
 		// Call service and test results
 		assertThrows(ParameterException.class,
-				() -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPrefered"));
+				() -> this.launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPrefered"));
 	}
 
 	/**
@@ -850,12 +890,12 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchPreferedCaseLaunchAssociatedTest() {
 		// Mock data
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchRepositoryMock.existsByLaunchEntityPKLaunchPreferredId(Mockito.anyLong())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchRepositoryMock.existsByLaunchEntityPKLaunchPreferredId(Mockito.anyLong())).thenReturn(true);
 
 		// Call service and test results
 		assertThrows(ConstraintException.class,
-				() -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPreferedName"));
+				() -> this.launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPreferedName"));
 	}
 
 	/**
@@ -866,11 +906,11 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void checkParameterDeleteLaunchPreferedCaseNoErrorTest() {
 		// Mock data
-		when(launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
-		when(launchRepositoryMock.existsByLaunchEntityPKLaunchPreferredId(Mockito.anyLong())).thenReturn(false);
+		when(this.launchPreferedRepositoryMock.existsByName(anyString())).thenReturn(true);
+		when(this.launchRepositoryMock.existsByLaunchEntityPKLaunchPreferredId(Mockito.anyLong())).thenReturn(false);
 
 		// Call service and test results
-		assertDoesNotThrow(() -> launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPreferedName"));
+		assertDoesNotThrow(() -> this.launchPreferenceService.checkParameterDeleteLaunchPrefered("launchPreferedName"));
 	}
 
 	/**
@@ -882,10 +922,10 @@ class LaunchPreferenceServiceImplTest {
 	void deleteLaunchPreferedTest() {
 
 		// call service
-		launchPreferenceService.deleteLaunchPrefered("launchConfigName");
+		this.launchPreferenceService.deleteLaunchPrefered("launchConfigName");
 
 		// Test result
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).delete(any());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).delete(any());
 	}
 
 	/**
@@ -900,14 +940,14 @@ class LaunchPreferenceServiceImplTest {
 		TargetEntity group = GroupRepositoryTest.buildTarget(true, 1L, "groupName", TargetType.HOST_GROUP);
 
 		// call service
-		List<LaunchEntity> launchEntities = launchPreferenceService.retrieveGroupLaunches(group, null);
+		List<LaunchEntity> launchEntities = this.launchPreferenceService.retrieveGroupLaunches(group, null);
 
 		// Test result
 		assertNotNull(launchEntities);
 		assertEquals(1, launchEntities.size());
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).findAll();
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findAll();
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).findAll(any(Specification.class));
+		Mockito.verify(this.launchConfigRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.launchRepositoryMock, Mockito.times(1)).findAll(any(Specification.class));
 	}
 
 	/**
@@ -923,14 +963,15 @@ class LaunchPreferenceServiceImplTest {
 		TargetEntity group = GroupRepositoryTest.buildTarget(true, 1L, "groupName", TargetType.HOST_GROUP);
 
 		// call service
-		List<LaunchEntity> launchEntities = launchPreferenceService.retrieveGroupLaunches(group, "launchConfigName");
+		List<LaunchEntity> launchEntities = this.launchPreferenceService.retrieveGroupLaunches(group,
+				"launchConfigName");
 
 		// Test result
 		assertNotNull(launchEntities);
 		assertEquals(1, launchEntities.size());
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).findByName(anyString());
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findAll();
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).findAll(any(Specification.class));
+		Mockito.verify(this.launchConfigRepositoryMock, Mockito.times(1)).findByName(anyString());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.launchRepositoryMock, Mockito.times(1)).findAll(any(Specification.class));
 	}
 
 	/**
@@ -942,12 +983,12 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void retrieveLaunchPreferedCasePreferedTypeNullTest() {
 		// call service
-		List<LaunchPreferredEntity> launchPreferedEntities = launchPreferenceService.retrieveLaunchPrefered(null);
+		List<LaunchPreferredEntity> launchPreferedEntities = this.launchPreferenceService.retrieveLaunchPrefered(null);
 
 		// Test result
 		assertNotNull(launchPreferedEntities);
 		assertEquals(1, launchPreferedEntities.size());
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).findAll();
 	}
 
 	/**
@@ -959,13 +1000,13 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void retrieveLaunchPreferedCasePreferedTypeNotNullTest() {
 		// call service
-		List<LaunchPreferredEntity> launchPreferedEntities = launchPreferenceService
+		List<LaunchPreferredEntity> launchPreferedEntities = this.launchPreferenceService
 			.retrieveLaunchPrefered("preferedType");
 
 		// Test result
 		assertNotNull(launchPreferedEntities);
 		assertEquals(1, launchPreferedEntities.size());
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findByType(anyString());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).findByType(anyString());
 	}
 
 	/**
@@ -976,14 +1017,14 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void existLaunchPreferedPreferedTypeCaseNotExistingTest() {
 		// Mock
-		when(launchPreferedRepositoryMock.existsByType(anyString())).thenReturn(false);
+		when(this.launchPreferedRepositoryMock.existsByType(anyString())).thenReturn(false);
 
 		// call service
-		boolean exist = launchPreferenceService.existLaunchPreferedPreferedType("preferedType");
+		boolean exist = this.launchPreferenceService.existLaunchPreferedPreferedType("preferedType");
 
 		// Test result
 		assertFalse(exist);
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).existsByType(anyString());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).existsByType(anyString());
 	}
 
 	/**
@@ -994,14 +1035,14 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void existLaunchPreferedPreferedTypeCaseIsExistingTest() {
 		// Mock
-		when(launchPreferedRepositoryMock.existsByType(anyString())).thenReturn(true);
+		when(this.launchPreferedRepositoryMock.existsByType(anyString())).thenReturn(true);
 
 		// call service
-		boolean exist = launchPreferenceService.existLaunchPreferedPreferedType("preferedType");
+		boolean exist = this.launchPreferenceService.existLaunchPreferedPreferedType("preferedType");
 
 		// Test result
 		assertTrue(exist);
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).existsByType(anyString());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).existsByType(anyString());
 	}
 
 	/**
@@ -1012,12 +1053,12 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void retrieveLaunchConfigTest() {
 		// call service
-		List<LaunchConfigEntity> launchConfigEntities = launchPreferenceService.retrieveLaunchConfig();
+		List<LaunchConfigEntity> launchConfigEntities = this.launchPreferenceService.retrieveLaunchConfig();
 
 		// Test result
 		assertNotNull(launchConfigEntities);
 		assertEquals(1, launchConfigEntities.size());
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.launchConfigRepositoryMock, Mockito.times(1)).findAll();
 	}
 
 	/**
@@ -1032,10 +1073,10 @@ class LaunchPreferenceServiceImplTest {
 		targetEntity.setId(1L);
 
 		// call service
-		launchPreferenceService.retrieveLaunchesById(targetEntity);
+		this.launchPreferenceService.retrieveLaunchesById(targetEntity);
 
 		// Test result
-		Mockito.verify(launchRepositoryMock, Mockito.times(1)).findByLaunchEntityPKTargetId(Mockito.anyLong());
+		Mockito.verify(this.launchRepositoryMock, Mockito.times(1)).findByLaunchEntityPKTargetId(Mockito.anyLong());
 	}
 
 	/**
@@ -1046,10 +1087,10 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void retrieveLaunchConfigsByIdTest() {
 		// call service
-		launchPreferenceService.retrieveLaunchConfigsById(Collections.singletonList(1L));
+		this.launchPreferenceService.retrieveLaunchConfigsById(Collections.singletonList(1L));
 
 		// Test result
-		Mockito.verify(launchConfigRepositoryMock, Mockito.times(1)).findAllById(Mockito.anyCollection());
+		Mockito.verify(this.launchConfigRepositoryMock, Mockito.times(1)).findAllById(Mockito.anyCollection());
 	}
 
 	/**
@@ -1060,10 +1101,10 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void retrieveLaunchPreferedByIdTest() {
 		// call service
-		launchPreferenceService.retrieveLaunchPreferedById(Collections.singletonList(1L));
+		this.launchPreferenceService.retrieveLaunchPreferedById(Collections.singletonList(1L));
 
 		// Test result
-		Mockito.verify(launchPreferedRepositoryMock, Mockito.times(1)).findAllById(Mockito.anyCollection());
+		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).findAllById(Mockito.anyCollection());
 	}
 
 }

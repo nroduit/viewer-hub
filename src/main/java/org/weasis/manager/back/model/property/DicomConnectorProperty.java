@@ -1,11 +1,23 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.property;
 
-import java.util.Objects;
 import org.dcm4che3.net.QueryOption;
 import org.weasis.core.util.StringUtil;
 import org.weasis.dicom.param.AdvancedParams;
 import org.weasis.dicom.param.DicomNode;
 import org.weasis.dicom.param.TlsOptions;
+
+import java.util.Objects;
 
 public class DicomConnectorProperty {
 
@@ -39,7 +51,7 @@ public class DicomConnectorProperty {
 	}
 
 	public String getAet() {
-		return aet;
+		return this.aet;
 	}
 
 	public void setAet(String aet) {
@@ -47,7 +59,7 @@ public class DicomConnectorProperty {
 	}
 
 	public String getHost() {
-		return host;
+		return this.host;
 	}
 
 	public void setHost(String host) {
@@ -55,7 +67,7 @@ public class DicomConnectorProperty {
 	}
 
 	public Integer getPort() {
-		return port;
+		return this.port;
 	}
 
 	public void setPort(Integer port) {
@@ -63,7 +75,7 @@ public class DicomConnectorProperty {
 	}
 
 	public DicomConnectorTlsProperty getTls() {
-		return tls;
+		return this.tls;
 	}
 
 	public void setTls(DicomConnectorTlsProperty tls) {
@@ -71,7 +83,7 @@ public class DicomConnectorProperty {
 	}
 
 	public DicomConnectorKeyStoreProperty getKeyStore() {
-		return keyStore;
+		return this.keyStore;
 	}
 
 	public void setKeyStore(DicomConnectorKeyStoreProperty keyStore) {
@@ -79,7 +91,7 @@ public class DicomConnectorProperty {
 	}
 
 	public DicomConnectorTrustStoreProperty getTruststore() {
-		return truststore;
+		return this.truststore;
 	}
 
 	public void setTruststore(DicomConnectorTrustStoreProperty truststore) {
@@ -87,7 +99,7 @@ public class DicomConnectorProperty {
 	}
 
 	public String getCallingAet() {
-		return callingAet;
+		return this.callingAet;
 	}
 
 	public void setCallingAet(String callingAet) {
@@ -95,7 +107,7 @@ public class DicomConnectorProperty {
 	}
 
 	public DicomNode retrieveDicomNodeFromProperties() {
-		return new DicomNode(aet, host, port);
+		return new DicomNode(this.aet, this.host, this.port);
 
 	}
 
@@ -104,31 +116,32 @@ public class DicomConnectorProperty {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		DicomConnectorProperty that = (DicomConnectorProperty) o;
-		return Objects.equals(callingAet, that.callingAet) && Objects.equals(aet, that.aet)
-				&& Objects.equals(host, that.host) && Objects.equals(port, that.port) && Objects.equals(tls, that.tls)
-				&& Objects.equals(keyStore, that.keyStore) && Objects.equals(truststore, that.truststore);
+		return Objects.equals(this.callingAet, that.callingAet) && Objects.equals(this.aet, that.aet)
+				&& Objects.equals(this.host, that.host) && Objects.equals(this.port, that.port)
+				&& Objects.equals(this.tls, that.tls) && Objects.equals(this.keyStore, that.keyStore)
+				&& Objects.equals(this.truststore, that.truststore);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(callingAet, aet, host, port, tls, keyStore, truststore);
+		return Objects.hash(this.callingAet, this.aet, this.host, this.port, this.tls, this.keyStore, this.truststore);
 	}
 
 	public AdvancedParams retrieveAdvancedParamsFromProperties(boolean useQueryRelational) {
 		AdvancedParams params = new AdvancedParams();
-		if (tls != null && tls.getMode()) {
-			TlsOptions tlsOptions = new TlsOptions(tls.isNeedClientAuthentication(),
-					keyStore != null ? keyStore.getUrl() : StringUtil.EMPTY_STRING,
-					keyStore != null ? keyStore.getType() : StringUtil.EMPTY_STRING,
-					keyStore != null ? keyStore.getPassword() : StringUtil.EMPTY_STRING,
-					keyStore != null ? keyStore.getKeyStorePassword() : StringUtil.EMPTY_STRING,
-					truststore != null ? truststore.getUrl() : StringUtil.EMPTY_STRING,
-					truststore != null ? truststore.getType() : StringUtil.EMPTY_STRING,
-					truststore != null ? truststore.getPassword() : StringUtil.EMPTY_STRING);
+		if (this.tls != null && this.tls.getMode()) {
+			TlsOptions tlsOptions = new TlsOptions(this.tls.isNeedClientAuthentication(),
+					this.keyStore != null ? this.keyStore.getUrl() : StringUtil.EMPTY_STRING,
+					this.keyStore != null ? this.keyStore.getType() : StringUtil.EMPTY_STRING,
+					this.keyStore != null ? this.keyStore.getPassword() : StringUtil.EMPTY_STRING,
+					this.keyStore != null ? this.keyStore.getKeyStorePassword() : StringUtil.EMPTY_STRING,
+					this.truststore != null ? this.truststore.getUrl() : StringUtil.EMPTY_STRING,
+					this.truststore != null ? this.truststore.getType() : StringUtil.EMPTY_STRING,
+					this.truststore != null ? this.truststore.getPassword() : StringUtil.EMPTY_STRING);
 			// params = new AdvancedParams();
 			params.setTlsOptions(tlsOptions);
 		}

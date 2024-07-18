@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.connector;
 
 import java.time.LocalDate;
@@ -70,7 +81,7 @@ public class DbConnectorResult {
 	}
 
 	public String getPatientName() {
-		return patientName;
+		return this.patientName;
 	}
 
 	public void setPatientName(String patientName) {
@@ -78,7 +89,7 @@ public class DbConnectorResult {
 	}
 
 	public String getPatientId() {
-		return patientId;
+		return this.patientId;
 	}
 
 	public void setPatientId(String patientId) {
@@ -86,7 +97,7 @@ public class DbConnectorResult {
 	}
 
 	public LocalDate getPatientBirthDate() {
-		return patientBirthDate;
+		return this.patientBirthDate;
 	}
 
 	public void setPatientBirthDate(LocalDate patientBirthDate) {
@@ -94,7 +105,7 @@ public class DbConnectorResult {
 	}
 
 	public String getPatientSex() {
-		return patientSex;
+		return this.patientSex;
 	}
 
 	public void setPatientSex(String patientSex) {
@@ -102,7 +113,7 @@ public class DbConnectorResult {
 	}
 
 	public String getStudyInstanceUid() {
-		return studyInstanceUid;
+		return this.studyInstanceUid;
 	}
 
 	public void setStudyInstanceUid(String studyInstanceUid) {
@@ -110,7 +121,7 @@ public class DbConnectorResult {
 	}
 
 	public String getStudyId() {
-		return studyId;
+		return this.studyId;
 	}
 
 	public void setStudyId(String studyId) {
@@ -118,7 +129,7 @@ public class DbConnectorResult {
 	}
 
 	public LocalDate getStudyDate() {
-		return studyDate;
+		return this.studyDate;
 	}
 
 	public void setStudyDate(LocalDate studyDate) {
@@ -126,7 +137,7 @@ public class DbConnectorResult {
 	}
 
 	public String getAccessionNumber() {
-		return accessionNumber;
+		return this.accessionNumber;
 	}
 
 	public void setAccessionNumber(String accessionNumber) {
@@ -134,7 +145,7 @@ public class DbConnectorResult {
 	}
 
 	public String getReferringPhysicianName() {
-		return referringPhysicianName;
+		return this.referringPhysicianName;
 	}
 
 	public void setReferringPhysicianName(String referringPhysicianName) {
@@ -142,7 +153,7 @@ public class DbConnectorResult {
 	}
 
 	public String getStudyDescription() {
-		return studyDescription;
+		return this.studyDescription;
 	}
 
 	public void setStudyDescription(String studyDescription) {
@@ -150,7 +161,7 @@ public class DbConnectorResult {
 	}
 
 	public String getSeriesInstanceUid() {
-		return seriesInstanceUid;
+		return this.seriesInstanceUid;
 	}
 
 	public void setSeriesInstanceUid(String seriesInstanceUid) {
@@ -158,7 +169,7 @@ public class DbConnectorResult {
 	}
 
 	public String getModality() {
-		return modality;
+		return this.modality;
 	}
 
 	public void setModality(String modality) {
@@ -166,7 +177,7 @@ public class DbConnectorResult {
 	}
 
 	public String getSeriesDescription() {
-		return seriesDescription;
+		return this.seriesDescription;
 	}
 
 	public void setSeriesDescription(String seriesDescription) {
@@ -174,7 +185,7 @@ public class DbConnectorResult {
 	}
 
 	public Integer getSeriesNumber() {
-		return seriesNumber;
+		return this.seriesNumber;
 	}
 
 	public void setSeriesNumber(Integer seriesNumber) {
@@ -182,7 +193,7 @@ public class DbConnectorResult {
 	}
 
 	public String getSopInstanceUid() {
-		return sopInstanceUid;
+		return this.sopInstanceUid;
 	}
 
 	public void setSopInstanceUid(String sopInstanceUid) {
@@ -190,7 +201,7 @@ public class DbConnectorResult {
 	}
 
 	public Integer getInstanceNumber() {
-		return instanceNumber;
+		return this.instanceNumber;
 	}
 
 	public void setInstanceNumber(Integer instanceNumber) {
@@ -202,29 +213,32 @@ public class DbConnectorResult {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		DbConnectorResult that = (DbConnectorResult) o;
-		return Objects.equals(patientName, that.patientName) && Objects.equals(patientId, that.patientId)
-				&& Objects.equals(patientBirthDate, that.patientBirthDate)
-				&& Objects.equals(patientSex, that.patientSex)
-				&& Objects.equals(studyInstanceUid, that.studyInstanceUid) && Objects.equals(studyId, that.studyId)
-				&& Objects.equals(studyDate, that.studyDate) && Objects.equals(accessionNumber, that.accessionNumber)
-				&& Objects.equals(referringPhysicianName, that.referringPhysicianName)
-				&& Objects.equals(studyDescription, that.studyDescription)
-				&& Objects.equals(seriesInstanceUid, that.seriesInstanceUid) && Objects.equals(modality, that.modality)
-				&& Objects.equals(seriesDescription, that.seriesDescription)
-				&& Objects.equals(seriesNumber, that.seriesNumber)
-				&& Objects.equals(sopInstanceUid, that.sopInstanceUid)
-				&& Objects.equals(instanceNumber, that.instanceNumber);
+		return Objects.equals(this.patientName, that.patientName) && Objects.equals(this.patientId, that.patientId)
+				&& Objects.equals(this.patientBirthDate, that.patientBirthDate)
+				&& Objects.equals(this.patientSex, that.patientSex)
+				&& Objects.equals(this.studyInstanceUid, that.studyInstanceUid)
+				&& Objects.equals(this.studyId, that.studyId) && Objects.equals(this.studyDate, that.studyDate)
+				&& Objects.equals(this.accessionNumber, that.accessionNumber)
+				&& Objects.equals(this.referringPhysicianName, that.referringPhysicianName)
+				&& Objects.equals(this.studyDescription, that.studyDescription)
+				&& Objects.equals(this.seriesInstanceUid, that.seriesInstanceUid)
+				&& Objects.equals(this.modality, that.modality)
+				&& Objects.equals(this.seriesDescription, that.seriesDescription)
+				&& Objects.equals(this.seriesNumber, that.seriesNumber)
+				&& Objects.equals(this.sopInstanceUid, that.sopInstanceUid)
+				&& Objects.equals(this.instanceNumber, that.instanceNumber);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(patientName, patientId, patientBirthDate, patientSex, studyInstanceUid, studyId, studyDate,
-				accessionNumber, referringPhysicianName, studyDescription, seriesInstanceUid, modality,
-				seriesDescription, seriesNumber, sopInstanceUid, instanceNumber);
+		return Objects.hash(this.patientName, this.patientId, this.patientBirthDate, this.patientSex,
+				this.studyInstanceUid, this.studyId, this.studyDate, this.accessionNumber, this.referringPhysicianName,
+				this.studyDescription, this.seriesInstanceUid, this.modality, this.seriesDescription, this.seriesNumber,
+				this.sopInstanceUid, this.instanceNumber);
 	}
 
 }

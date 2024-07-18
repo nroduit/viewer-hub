@@ -40,24 +40,24 @@ class ManifestControllerTest {
 	@Test
 	void when_retrieveXmlManifest_with_validData_should_beOk() throws Exception {
 		// Get and test results
-		retrieveXmlManifestShouldBeOk("key");
+		this.retrieveXmlManifestShouldBeOk("key");
 	}
 
 	@Test
 	void when_retrieveXmlManifest_with_key_blank_should_beBadRequest() throws Exception {
 		// Get and test results
-		retrieveXmlManifestShouldBeBadRequest(" ");
+		this.retrieveXmlManifestShouldBeBadRequest(" ");
 	}
 
 	@Test
 	void when_retrieveXmlManifest_with_key_null_should_beBadRequest() throws Exception {
 		// Get and test results
-		retrieveXmlManifestShouldBeBadRequest(null);
+		this.retrieveXmlManifestShouldBeBadRequest(null);
 	}
 
 	private void retrieveXmlManifestShouldBeBadRequest(String key) throws Exception {
 		// Mock service
-		Mockito.when(manifestService.retrieveManifest(Mockito.anyString())).thenReturn(new Manifest());
+		Mockito.when(this.manifestService.retrieveManifest(Mockito.anyString())).thenReturn(new Manifest());
 		// Call controller and check status
 		this.mockMvc.perform(MockMvcRequestBuilders.get(EndPoint.MANIFEST_PATH).param(ParamName.KEY, key))
 			.andExpect(MockMvcResultMatchers.status().isBadRequest());
@@ -65,7 +65,7 @@ class ManifestControllerTest {
 
 	private void retrieveXmlManifestShouldBeOk(String key) throws Exception {
 		// Mock service
-		Mockito.when(manifestService.retrieveManifest(Mockito.anyString())).thenReturn(new Manifest());
+		Mockito.when(this.manifestService.retrieveManifest(Mockito.anyString())).thenReturn(new Manifest());
 		// Call controller and check status
 		this.mockMvc.perform(MockMvcRequestBuilders.get(EndPoint.MANIFEST_PATH).param(ParamName.KEY, key))
 			.andExpect(MockMvcResultMatchers.status().isOk());

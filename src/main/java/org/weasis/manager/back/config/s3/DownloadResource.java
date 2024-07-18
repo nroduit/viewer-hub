@@ -1,4 +1,15 @@
 
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.config.s3;
 
 import lombok.extern.slf4j.Slf4j;
@@ -42,7 +53,7 @@ public class DownloadResource {
 	 */
 	public boolean checkS3KeyExists(String key) {
 		try {
-			return retrieveS3KeysFromPrefix(key).stream().findFirst().isPresent();
+			return this.retrieveS3KeysFromPrefix(key).stream().findFirst().isPresent();
 		}
 		catch (TechnicalException e) {
 			throw new TechnicalException(
@@ -56,7 +67,7 @@ public class DownloadResource {
 	 * @return Set of keys
 	 */
 	public Set<String> retrieveS3KeysFromPrefix(String prefix) {
-		return retrieveS3ObjectsFromPrefix(prefix).stream().map(S3Object::key).collect(Collectors.toSet());
+		return this.retrieveS3ObjectsFromPrefix(prefix).stream().map(S3Object::key).collect(Collectors.toSet());
 	}
 
 	/**
@@ -68,10 +79,10 @@ public class DownloadResource {
 		try {
 			// Retrieve objects with key prefix in parameter
 			ListObjectsV2Request listObjectsV2Request = ListObjectsV2Request.builder()
-				.bucket(s3config.getBucket())
+				.bucket(this.s3config.getBucket())
 				.prefix(StringUtil.prefixWithoutStartingWithS3Separator(prefix))
 				.build();
-			return s3AsyncClient.listObjectsV2(listObjectsV2Request).get().contents();
+			return this.s3AsyncClient.listObjectsV2(listObjectsV2Request).get().contents();
 		}
 		catch (InterruptedException | ExecutionException e) {
 			LOG.error("Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
@@ -89,10 +100,11 @@ public class DownloadResource {
 	public InputStream retrieveS3ObjectInputStream(String key) {
 		try {
 			GetObjectRequest getObjectRequest = GetObjectRequest.builder()
-				.bucket(s3config.getBucket())
+				.bucket(this.s3config.getBucket())
 				.key(key)
 				.build();
-			return s3AsyncClient.getObject(getObjectRequest, AsyncResponseTransformer.toBlockingInputStream()).get();
+			return this.s3AsyncClient.getObject(getObjectRequest, AsyncResponseTransformer.toBlockingInputStream())
+				.get();
 		}
 		catch (ExecutionException | InterruptedException e) {
 			LOG.error("Issue when retrieving S3 object from key %s:%s".formatted(key, e.getMessage()));

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.association.component;
 
 import com.vaadin.flow.component.Key;
@@ -9,10 +20,11 @@ import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.Binder;
-import java.util.Objects;
 import org.apache.commons.lang3.StringUtils;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
+
+import java.util.Objects;
 
 /**
  * Dialog modal for user creation
@@ -30,21 +42,21 @@ public class AssociationAddUserDialog extends Dialog {
 	 */
 	public AssociationAddUserDialog() {
 
-		setWidth("25%");
-		setHeight("15%");
-		setCloseOnEsc(false);
-		setCloseOnOutsideClick(false);
-		setModal(true);
+		this.setWidth("25%");
+		this.setHeight("15%");
+		this.setCloseOnEsc(false);
+		this.setCloseOnOutsideClick(false);
+		this.setModal(true);
 
 		// --- Inputs ---
-		binder = new Binder<>(TargetEntity.class);
-		binder.setBean(new TargetEntity());
+		this.binder = new Binder<>(TargetEntity.class);
+		this.binder.setBean(new TargetEntity());
 
 		// Target name
 		TextField targetNameField = new TextField();
 		targetNameField.setLabel("Target Name");
 		targetNameField.setPlaceholder("Enter Target Name");
-		binder.forField(targetNameField)
+		this.binder.forField(targetNameField)
 			.withValidator(StringUtils::isNotBlank, "Target name is mandatory")
 			.bind(TargetEntity::getName, TargetEntity::setName);
 
@@ -54,7 +66,7 @@ public class AssociationAddUserDialog extends Dialog {
 		targetTypeComboBox.setItemLabelGenerator(TargetType::getDescription);
 		targetTypeComboBox.setPlaceholder("Select Target Type");
 		targetTypeComboBox.setItems(TargetType.values());
-		binder.forField(targetTypeComboBox)
+		this.binder.forField(targetTypeComboBox)
 			.withValidator(Objects::nonNull, "Target type is mandatory")
 			.bind(TargetEntity::getType, TargetEntity::setType);
 
@@ -67,27 +79,27 @@ public class AssociationAddUserDialog extends Dialog {
 
 		// --- Buttons ---
 		// Create button
-		createButton = new Button("Create");
+		this.createButton = new Button("Create");
 
 		// Cancel button
-		Button cancelButton = new Button("Cancel", event -> close());
+		Button cancelButton = new Button("Cancel", event -> this.close());
 
 		// Cancel action on ESC press
-		Shortcuts.addShortcutListener(this, event -> close(), Key.ESCAPE);
+		Shortcuts.addShortcutListener(this, event -> this.close(), Key.ESCAPE);
 
 		// Layout Button
 		HorizontalLayout buttonLayout = new HorizontalLayout();
-		buttonLayout.addAndExpand(createButton, cancelButton);
+		buttonLayout.addAndExpand(this.createButton, cancelButton);
 		buttonLayout.setWidthFull();
 		buttonLayout.setSpacing(true);
 		buttonLayout.setAlignItems(FlexComponent.Alignment.CENTER);
 
 		// -- Add components ---
-		add(inputLayout, buttonLayout);
+		this.add(inputLayout, buttonLayout);
 	}
 
 	public Button getCreateButton() {
-		return createButton;
+		return this.createButton;
 	}
 
 	public void setCreateButton(Button createButton) {
@@ -95,7 +107,7 @@ public class AssociationAddUserDialog extends Dialog {
 	}
 
 	public Binder<TargetEntity> getBinder() {
-		return binder;
+		return this.binder;
 	}
 
 	public void setBinder(Binder<TargetEntity> binder) {

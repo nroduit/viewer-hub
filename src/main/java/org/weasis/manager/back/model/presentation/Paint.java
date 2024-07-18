@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.presentation;
 
 import java.io.Serial;
@@ -12,7 +23,7 @@ public class Paint implements Serializable {
 	private String rgb;
 
 	public String getRgb() {
-		return rgb;
+		return this.rgb;
 	}
 
 	public void setRgb(String rgb) {
@@ -24,16 +35,16 @@ public class Paint implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Paint paint = (Paint) o;
-		return Objects.equals(rgb, paint.rgb);
+		return Objects.equals(this.rgb, paint.rgb);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(rgb);
+		return Objects.hash(this.rgb);
 	}
 
 }

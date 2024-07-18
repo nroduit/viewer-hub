@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -23,10 +35,15 @@ import java.util.List;
 import java.util.Set;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.doCallRealMethod;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
 @Slf4j
@@ -63,20 +80,20 @@ class CacheServiceImplTest {
 	@BeforeEach
 	public void setUp() {
 		// Init data
-		manifest = new Manifest();
-		manifest.setUid("uid");
-		manifestValueWrapper = new SimpleValueWrapper(manifest);
+		this.manifest = new Manifest();
+		this.manifest.setUid("uid");
+		this.manifestValueWrapper = new SimpleValueWrapper(this.manifest);
 
-		packageVersionEntity = new PackageVersionEntity();
-		packageVersionEntity.setVersionNumber("4.1.0");
-		packageVersionValueWrapper = new SimpleValueWrapper(packageVersionEntity);
+		this.packageVersionEntity = new PackageVersionEntity();
+		this.packageVersionEntity.setVersionNumber("4.1.0");
+		this.packageVersionValueWrapper = new SimpleValueWrapper(this.packageVersionEntity);
 
 		// Mock cache manager
-		when(redisCacheManagerMock.getCache(CacheName.MANIFEST)).thenReturn(manifestCacheMock);
-		when(redisCacheManagerMock.getCache(CacheName.PACKAGE_VERSION)).thenReturn(packageVersionCacheMock);
+		when(this.redisCacheManagerMock.getCache(CacheName.MANIFEST)).thenReturn(this.manifestCacheMock);
+		when(this.redisCacheManagerMock.getCache(CacheName.PACKAGE_VERSION)).thenReturn(this.packageVersionCacheMock);
 
-		cacheService = new CacheServiceImpl(redisCacheManagerMock, manifestRedisTemplateMock,
-				packageVersionRedisTemplateMock);
+		this.cacheService = new CacheServiceImpl(this.redisCacheManagerMock, this.manifestRedisTemplateMock,
+				this.packageVersionRedisTemplateMock);
 	}
 
 	// ============================= Manifest ================================
@@ -86,9 +103,9 @@ class CacheServiceImplTest {
 		// Build keys
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 		weasisSearchCriteria.setArchive(new LinkedHashSet<>(List.of("A", "B")));
-		String key = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
+		String key = this.cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
 		weasisSearchCriteria.getArchive().add("C");
-		String keyToCompare = cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
+		String keyToCompare = this.cacheService.constructManifestKeyDependingOnSearchParameters(weasisSearchCriteria);
 
 		// Test keys
 		assertNotEquals(key, keyToCompare);
@@ -97,10 +114,10 @@ class CacheServiceImplTest {
 	@Test
 	void given_newEntryInCache_when_addingInManifestCache_then_shouldReturnManifestAdded(){
 		// Given
-		when(manifestCacheMock.putIfAbsent(anyString(), any(Manifest.class))).thenReturn(manifestValueWrapper);
+		when(this.manifestCacheMock.putIfAbsent(anyString(), any(Manifest.class))).thenReturn(this.manifestValueWrapper);
 
 		// When
-		Manifest manifestReturned = cacheService.putManifestIfAbsent("hash", manifest);
+		Manifest manifestReturned = this.cacheService.putManifestIfAbsent("hash", this.manifest);
 
 		// Then
 		assertThat(manifestReturned).isNotNull();
@@ -110,10 +127,10 @@ class CacheServiceImplTest {
 	@Test
 	void given_existingEntryInManifestCache_when_retrievingThisEntry_then_shouldReturnExistingManifest(){
 		// Given
-		when(manifestCacheMock.get(anyString())).thenReturn(manifestValueWrapper);
+		when(this.manifestCacheMock.get(anyString())).thenReturn(this.manifestValueWrapper);
 
 		// When
-		Manifest manifestReturned = cacheService.getManifest("hash");
+		Manifest manifestReturned = this.cacheService.getManifest("hash");
 
 		// Then
 		assertThat(manifestReturned).isNotNull();
@@ -123,41 +140,41 @@ class CacheServiceImplTest {
 	@Test
 	void given_existingEntryInManifestCache_when_removingThisEntry_then_shouldRemoveEntry() {
 		// Given
-		doCallRealMethod().when(manifestCacheMock).evictIfPresent(any());
+		doCallRealMethod().when(this.manifestCacheMock).evictIfPresent(any());
 
 		// When
-		cacheService.removeManifest("hash");
+		this.cacheService.removeManifest("hash");
 
 		// Then
-		verify(manifestCacheMock, times(1)).evictIfPresent("hash");
+		verify(this.manifestCacheMock, times(1)).evictIfPresent("hash");
 	}
 
 	@Test
 	void given_existingEntriesInManifestCache_when_retrievingTheseEntries_then_shouldReturnExistingManifests(){
 		// Given
-		when(manifestCacheMock.get(anyString())).thenReturn(manifestValueWrapper);
-		when(manifestRedisTemplateMock.keys(anyString())).thenReturn(Set.of(CacheName.MANIFEST+"::"+"hash"));
+		when(this.manifestCacheMock.get(anyString())).thenReturn(this.manifestValueWrapper);
+		when(this.manifestRedisTemplateMock.keys(anyString())).thenReturn(Set.of(CacheName.MANIFEST+"::"+"hash"));
 
 		// When
-		Collection<Manifest> manifestsReturned = cacheService.getAllManifest();
+		Collection<Manifest> manifestsReturned = this.cacheService.getAllManifest();
 
 		// Then
 		assertNotNull(manifestsReturned);
 		assertThat(manifestsReturned).hasSize(1);
-		assertTrue(manifestsReturned.contains(manifest));
+		assertTrue(manifestsReturned.contains(this.manifest));
 	}
 
 	@Test
 	void given_existingEntryInManifestCache_when_removingAllEntries_then_shouldRemoveEntries() {
 		// Given
-		doCallRealMethod().when(manifestCacheMock).evictIfPresent(any());
-		when(manifestRedisTemplateMock.keys(anyString())).thenReturn(Set.of(CacheName.MANIFEST + "::" + "hash"));
+		doCallRealMethod().when(this.manifestCacheMock).evictIfPresent(any());
+		when(this.manifestRedisTemplateMock.keys(anyString())).thenReturn(Set.of(CacheName.MANIFEST + "::" + "hash"));
 
 		// When
-		cacheService.removeAllManifest();
+		this.cacheService.removeAllManifest();
 
 		// Then
-		verify(manifestCacheMock, times(1)).evictIfPresent("hash");
+		verify(this.manifestCacheMock, times(1)).evictIfPresent("hash");
 
 	}
 
@@ -166,10 +183,10 @@ class CacheServiceImplTest {
 	@Test
 	void given_newEntryInCache_when_addingInPackageVersionCache_then_shouldReturnPackageVersionAdded(){
 		// Given
-		when(packageVersionCacheMock.putIfAbsent(anyString(), any(PackageVersionEntity.class))).thenReturn(packageVersionValueWrapper);
+		when(this.packageVersionCacheMock.putIfAbsent(anyString(), any(PackageVersionEntity.class))).thenReturn(this.packageVersionValueWrapper);
 
 		// When
-		PackageVersionEntity packageVersionReturned = cacheService.putPackageVersion("versionRequested", packageVersionEntity);
+		PackageVersionEntity packageVersionReturned = this.cacheService.putPackageVersion("versionRequested", this.packageVersionEntity);
 
 		// Then
 		assertThat(packageVersionReturned).isNotNull();
@@ -179,10 +196,10 @@ class CacheServiceImplTest {
 	@Test
 	void given_existingEntryInPackageVersionCache_when_retrievingThisEntry_then_shouldReturnExistingPackageVersion(){
 		// Given
-		when(packageVersionCacheMock.get(anyString())).thenReturn(packageVersionValueWrapper);
+		when(this.packageVersionCacheMock.get(anyString())).thenReturn(this.packageVersionValueWrapper);
 
 		// When
-		PackageVersionEntity packageVersionReturned = cacheService.getPackageVersion("versionRequested");
+		PackageVersionEntity packageVersionReturned = this.cacheService.getPackageVersion("versionRequested");
 
 		// Then
 		assertThat(packageVersionReturned).isNotNull();
@@ -192,42 +209,42 @@ class CacheServiceImplTest {
 	@Test
 	void given_existingEntryInPackageVersionCache_when_removingThisEntry_then_shouldRemoveEntry() {
 		// Given
-		doCallRealMethod().when(packageVersionCacheMock).evictIfPresent(any());
+		doCallRealMethod().when(this.packageVersionCacheMock).evictIfPresent(any());
 
 		// When
-		cacheService.removePackageVersion("versionRequested");
+		this.cacheService.removePackageVersion("versionRequested");
 
 		// Then
-		verify(packageVersionCacheMock, times(1)).evictIfPresent("versionRequested");
+		verify(this.packageVersionCacheMock, times(1)).evictIfPresent("versionRequested");
 	}
 
 	@Test
 	void given_existingEntriesInPackageVersionCache_when_retrievingTheseEntries_then_shouldReturnExistingPackageVersions(){
 		// Given
-		when(packageVersionCacheMock.get(anyString())).thenReturn(packageVersionValueWrapper);
-		when(packageVersionRedisTemplateMock.keys(anyString())).thenReturn(Set.of(CacheName.PACKAGE_VERSION+"::"+"versionRequested"));
+		when(this.packageVersionCacheMock.get(anyString())).thenReturn(this.packageVersionValueWrapper);
+		when(this.packageVersionRedisTemplateMock.keys(anyString())).thenReturn(Set.of(CacheName.PACKAGE_VERSION+"::"+"versionRequested"));
 
 		// When
-		Collection<PackageVersionEntity> allPackageVersion = cacheService.getAllPackageVersion();
+		Collection<PackageVersionEntity> allPackageVersion = this.cacheService.getAllPackageVersion();
 
 		// Then
 		assertNotNull(allPackageVersion);
 		assertThat(allPackageVersion).hasSize(1);
-		assertTrue(allPackageVersion.contains(packageVersionEntity));
+		assertTrue(allPackageVersion.contains(this.packageVersionEntity));
 	}
 
 	@Test
 	void given_existingEntryInPackageVersionCache_when_removingAllEntries_then_shouldRemoveEntries() {
 		// Given
-		doCallRealMethod().when(packageVersionCacheMock).evictIfPresent(any());
-		when(packageVersionRedisTemplateMock.keys(anyString()))
+		doCallRealMethod().when(this.packageVersionCacheMock).evictIfPresent(any());
+		when(this.packageVersionRedisTemplateMock.keys(anyString()))
 			.thenReturn(Set.of(CacheName.PACKAGE_VERSION + "::" + "versionRequested"));
 
 		// When
-		cacheService.removeAllPackageVersion();
+		this.cacheService.removeAllPackageVersion();
 
 		// Then
-		verify(packageVersionCacheMock, times(1)).evictIfPresent("versionRequested");
+		verify(this.packageVersionCacheMock, times(1)).evictIfPresent("versionRequested");
 	}
 
 }

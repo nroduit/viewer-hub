@@ -55,7 +55,7 @@ class PreferenceControllerTest {
 	void shouldGetPreferencesForUserProfile() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.any(), Mockito.eq(false)))
 			.thenReturn("weasis");
 
@@ -89,7 +89,7 @@ class PreferenceControllerTest {
 	void shouldNotGetPreferencesForUserProfile() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.any(), Mockito.eq(false)))
 			.thenReturn("weasis");
 
@@ -121,7 +121,7 @@ class PreferenceControllerTest {
 	void shouldGetPreferencesForUserProfileModule() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.anyString(), Mockito.eq(true)))
 			.thenReturn("weasis");
 
@@ -157,7 +157,7 @@ class PreferenceControllerTest {
 	void shouldNotGetPreferencesForUserProfileModule() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.readWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.anyString(), Mockito.eq(true)))
 			.thenReturn("weasis");
 
@@ -191,7 +191,7 @@ class PreferenceControllerTest {
 	void shouldPostPreferencesForUserProfile() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.any(), Mockito.anyString()))
 			.thenReturn(OperationType.CREATION);
 
@@ -224,7 +224,7 @@ class PreferenceControllerTest {
 	void shouldNotPostPreferencesForUserProfile() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.any(), Mockito.anyString()))
 			.thenReturn(OperationType.CREATION);
 
@@ -257,7 +257,7 @@ class PreferenceControllerTest {
 	void shouldPostPreferencesForUserProfileModule() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.any(), Mockito.anyString()))
 			.thenReturn(OperationType.CREATION);
 
@@ -292,7 +292,7 @@ class PreferenceControllerTest {
 	void shouldNotPostPreferencesForUserProfileModule() throws Exception {
 		// Mock service
 		Mockito
-			.when(applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
+			.when(this.applicationPreferenceService.updateWeasisPreferences(Mockito.anyString(), Mockito.anyString(),
 					Mockito.any(), Mockito.anyString()))
 			.thenReturn(OperationType.CREATION);
 

@@ -1,9 +1,16 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
-import java.io.Serializable;
-import java.sql.SQLException;
-import java.util.List;
-import java.util.stream.Collectors;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
@@ -20,6 +27,11 @@ import org.weasis.manager.back.repository.ProfileRepository;
 import org.weasis.manager.back.repository.TargetRepository;
 import org.weasis.manager.back.repository.specification.PreferenceByUserProfileModuleSpecification;
 import org.weasis.manager.back.service.ModuleService;
+
+import java.io.Serializable;
+import java.sql.SQLException;
+import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * CRUD (Create, Read, Update and Delete) methods for Weasis Modules
@@ -60,23 +72,24 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		LOG.debug("readWeasisModules");
 
 		// Get all the module ids
-		List<Long> modulesIds = moduleRepository.findAll()
+		List<Long> modulesIds = this.moduleRepository.findAll()
 			.stream()
 			.map(ModuleEntity::getId)
 			.collect(Collectors.toList());
 
 		// Get the profile corresponding to the name requested
-		ProfileEntity profile = profileRepository.findByName(profileName);
+		ProfileEntity profile = this.profileRepository.findByName(profileName);
 
 		// Get the target corresponding to the name requested
-		TargetEntity target = targetRepository.findByNameIgnoreCase(user);
+		TargetEntity target = this.targetRepository.findByNameIgnoreCase(user);
 
 		// Create the specification to query the preference table
 		Specification<PreferenceEntity> preferenceSpecification = new PreferenceByUserProfileModuleSpecification(
 				target.getId(), profile.getId(), modulesIds);
 
 		// Apply the specification to retrieve results
-		List<PreferenceEntity> preferences = preferenceRepository.findAll(Specification.where(preferenceSpecification));
+		List<PreferenceEntity> preferences = this.preferenceRepository
+			.findAll(Specification.where(preferenceSpecification));
 
 		// Transform preference entities into WeasisModule
 		return preferences.stream()

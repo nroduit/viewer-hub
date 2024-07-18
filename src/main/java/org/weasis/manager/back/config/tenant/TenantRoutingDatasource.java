@@ -1,10 +1,18 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.config.tenant;
 
 import com.zaxxer.hikari.HikariConfig;
 import com.zaxxer.hikari.HikariDataSource;
-import java.util.HashMap;
-import java.util.Objects;
-import javax.sql.DataSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.jdbc.datasource.lookup.AbstractRoutingDataSource;
@@ -13,27 +21,31 @@ import org.weasis.manager.back.config.properties.ConnectorConfigurationPropertie
 import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 
+import javax.sql.DataSource;
+import java.util.HashMap;
+import java.util.Objects;
+
 /**
  * Configuration of the routing for tenants
  */
 @Component
 public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 
-	private String weasisManagerDataSourceUrl;
+	private final String weasisManagerDataSourceUrl;
 
-	private String weasisManagerDataSourceUserName;
+	private final String weasisManagerDataSourceUserName;
 
-	private String weasisManagerDataSourcePassword;
+	private final String weasisManagerDataSourcePassword;
 
-	private String weasisManagerDataSourceDriverClassName;
+	private final String weasisManagerDataSourceDriverClassName;
 
-	private String weasisManagerDataSourceHikariPoolName;
+	private final String weasisManagerDataSourceHikariPoolName;
 
-	private long weasisManagerDataSourceHikariIdleTimeout;
+	private final long weasisManagerDataSourceHikariIdleTimeout;
 
-	private TenantIdentifierResolver tenantIdentifierResolver;
+	private final TenantIdentifierResolver tenantIdentifierResolver;
 
-	private ConnectorConfigurationProperties connectorConfigurationProperties;
+	private final ConnectorConfigurationProperties connectorConfigurationProperties;
 
 	/**
 	 * Constructor.
@@ -70,10 +82,10 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 		this.weasisManagerDataSourceHikariIdleTimeout = weasisManagerDataSourceHikariIdleTimeout;
 
 		// Set the weasis-manager application database
-		setDefaultTargetDataSource(createWeasisManagerDataSource());
+		this.setDefaultTargetDataSource(this.createWeasisManagerDataSource());
 
 		// Set the different db connectors to the tenants routing
-		fillTargetDataSourcesFromProperties(connectorConfigurationProperties);
+		this.fillTargetDataSourcesFromProperties(connectorConfigurationProperties);
 	}
 
 	/**
@@ -91,15 +103,16 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 			.forEach(kdb -> {
 				ConnectorProperty connector = connectorConfigurationProperties.getConnectors().get(kdb);
 				targetDataSources.put(kdb,
-						createDataSource(connector.getDbConnector().getDriver(), connector.getDbConnector().getUri(),
-								connector.getDbConnector().getUser(), connector.getDbConnector().getPassword(), kdb));
+						this.createDataSource(connector.getDbConnector().getDriver(),
+								connector.getDbConnector().getUri(), connector.getDbConnector().getUser(),
+								connector.getDbConnector().getPassword(), kdb));
 			});
-		setTargetDataSources(targetDataSources);
+		this.setTargetDataSources(targetDataSources);
 	}
 
 	@Override
 	protected String determineCurrentLookupKey() {
-		return tenantIdentifierResolver.resolveCurrentTenantIdentifier();
+		return this.tenantIdentifierResolver.resolveCurrentTenantIdentifier();
 	}
 
 	/**
@@ -127,10 +140,11 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	 * @return Datasource created
 	 */
 	private DataSource createWeasisManagerDataSource() {
-		HikariDataSource dataSource = (HikariDataSource) createDataSource(weasisManagerDataSourceDriverClassName,
-				weasisManagerDataSourceUrl, weasisManagerDataSourceUserName, weasisManagerDataSourcePassword,
-				weasisManagerDataSourceHikariPoolName);
-		dataSource.setIdleTimeout(weasisManagerDataSourceHikariIdleTimeout);
+		HikariDataSource dataSource = (HikariDataSource) this.createDataSource(
+				this.weasisManagerDataSourceDriverClassName, this.weasisManagerDataSourceUrl,
+				this.weasisManagerDataSourceUserName, this.weasisManagerDataSourcePassword,
+				this.weasisManagerDataSourceHikariPoolName);
+		dataSource.setIdleTimeout(this.weasisManagerDataSourceHikariIdleTimeout);
 		return dataSource;
 	}
 

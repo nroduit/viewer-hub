@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.components;
 
 import com.vaadin.flow.component.Composite;
@@ -57,105 +68,105 @@ public class MessageBox extends Composite<Div> {
 	// DATA
 	private Message message;
 
-	private MessageType type;
+	private final MessageType type;
 
 	public MessageBox(MessageType type) {
 		this.type = type;
 
-		createMessageBox();
-		createLayout();
-		createTitleDiv();
-		createContentDiv();
+		this.createMessageBox();
+		this.createLayout();
+		this.createTitleDiv();
+		this.createContentDiv();
 
-		layout.add(titleDiv, contentDiv);
+		this.layout.add(this.titleDiv, this.contentDiv);
 
-		getContent().add(layout);
+		this.getContent().add(this.layout);
 	}
 
 	public MessageBox(Message message, MessageType type) {
 		this.message = message;
 		this.type = type;
 
-		createMessageBox();
-		createLayout();
-		createTitleDiv();
-		createContentDiv();
+		this.createMessageBox();
+		this.createLayout();
+		this.createTitleDiv();
+		this.createContentDiv();
 
-		layout.add(titleDiv, contentDiv);
+		this.layout.add(this.titleDiv, this.contentDiv);
 
-		getContent().add(layout);
+		this.getContent().add(this.layout);
 	}
 
 	public void setMessage(Message message) {
 		this.message = message;
 
-		updateLayout();
-		updateTitleDiv();
-		updateContentDiv();
+		this.updateLayout();
+		this.updateTitleDiv();
+		this.updateContentDiv();
 	}
 
 	private void createMessageBox() {
-		getContent().addClassName("message-box");
+		this.getContent().addClassName("message-box");
 	}
 
 	private void createLayout() {
-		layout = new HorizontalLayout();
-		layout.addClassName("message-box-layout");
-		if (type == MessageType.EMBEDDED_MESSAGE) {
-			layout.addClassName("message-box-layout-with-margin");
+		this.layout = new HorizontalLayout();
+		this.layout.addClassName("message-box-layout");
+		if (this.type == MessageType.EMBEDDED_MESSAGE) {
+			this.layout.addClassName("message-box-layout-with-margin");
 		}
 
-		if (message != null) {
-			if (MessageLevel.INFO == message.getLevel()) {
-				layout.addClassName(CLASSNAME_INFO);
+		if (this.message != null) {
+			if (MessageLevel.INFO == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_INFO);
 			}
-			else if (MessageLevel.SUCCESS == message.getLevel()) {
-				layout.addClassName(CLASSNAME_SUCCESS);
+			else if (MessageLevel.SUCCESS == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_SUCCESS);
 			}
-			else if (MessageLevel.WARN == message.getLevel()) {
-				layout.addClassName(CLASSNAME_WARN);
+			else if (MessageLevel.WARN == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_WARN);
 			}
-			else if (MessageLevel.ERROR == message.getLevel()) {
-				layout.addClassName(CLASSNAME_ERROR);
+			else if (MessageLevel.ERROR == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_ERROR);
 			}
 		}
 	}
 
 	private void createTitleDiv() {
-		titleDiv = new Div();
-		titleDiv.addClassName("message-box-title");
+		this.titleDiv = new Div();
+		this.titleDiv.addClassName("message-box-title");
 
-		if (message != null) {
-			if (MessageLevel.INFO == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_INFO);
+		if (this.message != null) {
+			if (MessageLevel.INFO == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_INFO);
 			}
-			else if (MessageLevel.SUCCESS == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_SUCCESS);
+			else if (MessageLevel.SUCCESS == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_SUCCESS);
 			}
-			else if (MessageLevel.WARN == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_WARN);
+			else if (MessageLevel.WARN == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_WARN);
 			}
-			else if (MessageLevel.ERROR == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_ERROR);
+			else if (MessageLevel.ERROR == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_ERROR);
 			}
 
-			createIcon();
-			titleDiv.add(icon);
+			this.createIcon();
+			this.titleDiv.add(this.icon);
 		}
 	}
 
 	private void createContentDiv() {
-		contentDiv = new Div();
-		contentDiv.addClassName("message-box-content");
+		this.contentDiv = new Div();
+		this.contentDiv.addClassName("message-box-content");
 
-		if (message != null) {
-			switch (message.getFormat()) {
+		if (this.message != null) {
+			switch (this.message.getFormat()) {
 				case TEXT:
-					contentDiv.setText(message.getText());
+					this.contentDiv.setText(this.message.getText());
 					break;
 				case HTML:
-					contentDiv.removeAll();
-					contentDiv.add(new Html("<span>" + message.getText() + "</span>"));
+					this.contentDiv.removeAll();
+					this.contentDiv.add(new Html("<span>" + this.message.getText() + "</span>"));
 					break;
 				default:
 					break;
@@ -164,74 +175,74 @@ public class MessageBox extends Composite<Div> {
 	}
 
 	private void createIcon() {
-		if (message != null) {
-			if (MessageLevel.INFO == message.getLevel()) {
-				icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
+		if (this.message != null) {
+			if (MessageLevel.INFO == this.message.getLevel()) {
+				this.icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
 			}
-			else if (MessageLevel.SUCCESS == message.getLevel()) {
-				icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
+			else if (MessageLevel.SUCCESS == this.message.getLevel()) {
+				this.icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
 			}
-			else if (MessageLevel.WARN == message.getLevel()) {
-				icon = new Icon(ICONS_COLLECTION, WARNING_ICON);
+			else if (MessageLevel.WARN == this.message.getLevel()) {
+				this.icon = new Icon(ICONS_COLLECTION, WARNING_ICON);
 			}
-			else if (MessageLevel.ERROR == message.getLevel()) {
-				icon = new Icon(ICONS_COLLECTION, ERROR_OUTLINE_ICON);
+			else if (MessageLevel.ERROR == this.message.getLevel()) {
+				this.icon = new Icon(ICONS_COLLECTION, ERROR_OUTLINE_ICON);
 			}
 			else {
-				icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
+				this.icon = new Icon(ICONS_COLLECTION, INFO_OUTLINE_ICON);
 			}
 		}
 	}
 
 	private void updateLayout() {
-		if (message != null) {
-			if (MessageLevel.INFO == message.getLevel()) {
-				layout.addClassName(CLASSNAME_INFO);
+		if (this.message != null) {
+			if (MessageLevel.INFO == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_INFO);
 			}
-			else if (MessageLevel.SUCCESS == message.getLevel()) {
-				layout.addClassName(CLASSNAME_SUCCESS);
+			else if (MessageLevel.SUCCESS == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_SUCCESS);
 			}
-			else if (MessageLevel.WARN == message.getLevel()) {
-				layout.addClassName(CLASSNAME_WARN);
+			else if (MessageLevel.WARN == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_WARN);
 			}
-			else if (MessageLevel.ERROR == message.getLevel()) {
-				layout.addClassName(CLASSNAME_ERROR);
+			else if (MessageLevel.ERROR == this.message.getLevel()) {
+				this.layout.addClassName(CLASSNAME_ERROR);
 			}
 			else {
-				layout.addClassName(CLASSNAME_INFO);
+				this.layout.addClassName(CLASSNAME_INFO);
 			}
 		}
 	}
 
 	private void updateTitleDiv() {
-		if (message != null) {
-			if (MessageLevel.INFO == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_INFO);
+		if (this.message != null) {
+			if (MessageLevel.INFO == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_INFO);
 			}
-			else if (MessageLevel.SUCCESS == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_SUCCESS);
+			else if (MessageLevel.SUCCESS == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_SUCCESS);
 			}
-			else if (MessageLevel.WARN == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_WARN);
+			else if (MessageLevel.WARN == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_WARN);
 			}
-			else if (MessageLevel.ERROR == message.getLevel()) {
-				titleDiv.addClassName(CLASSNAME_ERROR);
+			else if (MessageLevel.ERROR == this.message.getLevel()) {
+				this.titleDiv.addClassName(CLASSNAME_ERROR);
 			}
 
-			createIcon();
-			titleDiv.add(icon);
+			this.createIcon();
+			this.titleDiv.add(this.icon);
 		}
 	}
 
 	private void updateContentDiv() {
-		if (message != null) {
-			switch (message.getFormat()) {
+		if (this.message != null) {
+			switch (this.message.getFormat()) {
 				case TEXT:
-					contentDiv.setText(message.getText());
+					this.contentDiv.setText(this.message.getText());
 					break;
 				case HTML:
-					contentDiv.removeAll();
-					contentDiv.add(new Html("<span>" + message.getText() + "</span>"));
+					this.contentDiv.removeAll();
+					this.contentDiv.add(new Html("<span>" + this.message.getText() + "</span>"));
 					break;
 				default:
 					break;

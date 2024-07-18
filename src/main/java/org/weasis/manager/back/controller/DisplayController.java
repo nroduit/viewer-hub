@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Parameter;
@@ -11,7 +22,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.view.RedirectView;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.constant.ParamName;
@@ -68,8 +84,8 @@ public class DisplayController {
 		// resolveHostSearchCriteria(request, weasisIHESearchCriteria);
 
 		// If encoding enabled decode values
-		cryptographyService.decode(weasisIHESearchCriteria);
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
+		this.cryptographyService.decode(weasisIHESearchCriteria);
+		return new RedirectView(this.displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
 	}
 
 	/**
@@ -86,7 +102,7 @@ public class DisplayController {
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
-			return launchWeasisWithIHEParameters(request, authentication, weasisIHESearchCriteria, extCfg);
+			return this.launchWeasisWithIHEParameters(request, authentication, weasisIHESearchCriteria, extCfg);
 		}
 		finally {
 			// Reset the authentication in order to force OAuth2 to login
@@ -116,8 +132,8 @@ public class DisplayController {
 		// resolveHostSearchCriteria(request, weasisSearchCriteria);
 
 		// If encoding enabled decode values
-		cryptographyService.decode(weasisSearchCriteria);
-		return new RedirectView(displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
+		this.cryptographyService.decode(weasisSearchCriteria);
+		return new RedirectView(this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
 	}
 
 	/**
@@ -134,7 +150,7 @@ public class DisplayController {
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
 			@RequestParam(value = ParamName.EXT_CFG, required = false) String extCfg) {
 		try {
-			return launchWeasisWithoutIHEParameters(request, authentication, weasisSearchCriteria, extCfg);
+			return this.launchWeasisWithoutIHEParameters(request, authentication, weasisSearchCriteria, extCfg);
 		}
 		finally {
 			// Reset the authentication in order to force OAuth2 to login
@@ -147,14 +163,15 @@ public class DisplayController {
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
-		return launchWeasisWithIHEParameters(request, null, weasisIHESearchCriteria,
+		return this.launchWeasisWithIHEParameters(request, null, weasisIHESearchCriteria,
 				weasisIHESearchCriteria.getExtCfg());
 	}
 
 	@PostMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {
-		return launchWeasisWithoutIHEParameters(request, null, weasisSearchCriteria, weasisSearchCriteria.getExtCfg());
+		return this.launchWeasisWithoutIHEParameters(request, null, weasisSearchCriteria,
+				weasisSearchCriteria.getExtCfg());
 	}
 
 	/**

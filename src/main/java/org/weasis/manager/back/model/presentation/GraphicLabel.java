@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.presentation;
 
 import java.io.Serial;
@@ -13,7 +24,7 @@ public class GraphicLabel implements Serializable {
 	private List<String> labels;
 
 	public List<String> getLabels() {
-		return labels;
+		return this.labels;
 	}
 
 	public void setLabels(List<String> labels) {
@@ -25,16 +36,16 @@ public class GraphicLabel implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		GraphicLabel that = (GraphicLabel) o;
-		return Objects.equals(labels, that.labels);
+		return Objects.equals(this.labels, that.labels);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(labels);
+		return Objects.hash(this.labels);
 	}
 
 }

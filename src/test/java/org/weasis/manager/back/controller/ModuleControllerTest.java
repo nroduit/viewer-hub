@@ -62,7 +62,7 @@ class ModuleControllerTest {
 		weasisModule.setName("nameModule");
 
 		// Mock service to return launch value
-		Mockito.when(moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
+		Mockito.when(this.moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
 			.thenReturn(Collections.singletonList(weasisModule));
 
 		// Call service and test results
@@ -101,7 +101,7 @@ class ModuleControllerTest {
 		weasisModule.setName("nameModule");
 
 		// Mock service to return launch value
-		Mockito.when(moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
+		Mockito.when(this.moduleService.readWeasisModules(Mockito.anyString(), Mockito.anyString()))
 			.thenReturn(Collections.singletonList(weasisModule));
 
 		// Call service and test results

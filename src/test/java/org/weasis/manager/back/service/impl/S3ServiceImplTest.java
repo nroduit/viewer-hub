@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import org.junit.jupiter.api.DisplayName;
@@ -49,10 +61,10 @@ class S3ServiceImplTest {
     void given_existingKey_when_checkingExistence_then_shouldReturnTrue() {
         // Given
         // Mock downloadResource
-        when(downloadResource.checkS3KeyExists(anyString())).thenReturn(true);
+        when(this.downloadResource.checkS3KeyExists(anyString())).thenReturn(true);
 
         // When
-        boolean toTest = s3Service.doesS3KeyExists("existingKey");
+        boolean toTest = this.s3Service.doesS3KeyExists("existingKey");
 
         // Then
         assertThat(toTest).isTrue();
@@ -63,10 +75,10 @@ class S3ServiceImplTest {
     void given_notExistingKey_when_checkingExistence_then_shouldReturnFalse() {
         // Given
         // Mock downloadResource
-        when(downloadResource.checkS3KeyExists(anyString())).thenReturn(false);
+        when(this.downloadResource.checkS3KeyExists(anyString())).thenReturn(false);
 
         // When
-        boolean toTest = s3Service.doesS3KeyExists("notExistingKey");
+        boolean toTest = this.s3Service.doesS3KeyExists("notExistingKey");
 
         // Then
         assertThat(toTest).isFalse();
@@ -76,7 +88,7 @@ class S3ServiceImplTest {
 	@DisplayName("doesS3KeyExists: case key blank")
 	void given_blankKey_when_checkingExistence_then_shouldReturnFalse() {
 		// When
-		boolean toTest = s3Service.doesS3KeyExists("");
+		boolean toTest = this.s3Service.doesS3KeyExists("");
 
 		// Then
 		assertThat(toTest).isFalse();
@@ -87,10 +99,10 @@ class S3ServiceImplTest {
     void given_existingKeysFromPrefix_when_retrieveS3KeysFromPrefix_then_shouldReturnKeys() {
         // Given
         // Mock downloadResource
-        when(downloadResource.retrieveS3KeysFromPrefix(anyString())).thenReturn(Set.of("key"));
+        when(this.downloadResource.retrieveS3KeysFromPrefix(anyString())).thenReturn(Set.of("key"));
 
         // When
-        Set<String> toTest = s3Service.retrieveS3KeysFromPrefix("prefix");
+        Set<String> toTest = this.s3Service.retrieveS3KeysFromPrefix("prefix");
 
         // Then
         assertThat(toTest).isNotEmpty();
@@ -101,10 +113,10 @@ class S3ServiceImplTest {
     void given_notExistingKeysFromPrefix_when_retrieveS3KeysFromPrefix_then_shouldReturnEmptySet() {
         // Given
         // Mock downloadResource
-        when(downloadResource.retrieveS3KeysFromPrefix(anyString())).thenReturn(Collections.emptySet());
+        when(this.downloadResource.retrieveS3KeysFromPrefix(anyString())).thenReturn(Collections.emptySet());
 
         // When
-        Set<String> toTest = s3Service.retrieveS3KeysFromPrefix("prefix");
+        Set<String> toTest = this.s3Service.retrieveS3KeysFromPrefix("prefix");
 
         // Then
         assertThat(toTest).isEmpty();
@@ -114,7 +126,7 @@ class S3ServiceImplTest {
 	@DisplayName("retrieveS3KeysFromPrefix: case prefix is blank")
 	void given_blankPrefix_when_retrieveS3KeysFromPrefix_then_shouldReturnEmptySet() {
 		// When
-		Set<String> toTest = s3Service.retrieveS3KeysFromPrefix("");
+		Set<String> toTest = this.s3Service.retrieveS3KeysFromPrefix("");
 
 		// Then
 		assertThat(toTest).isEmpty();
@@ -125,12 +137,12 @@ class S3ServiceImplTest {
     void given_existingObject_when_retrieveS3Object_then_shouldReturnInputStream() throws IOException {
         // Given
         // Mock downloadResource
-        when(downloadResource.retrieveS3ObjectInputStream(anyString())).thenReturn(InputStream.nullInputStream());
+        when(this.downloadResource.retrieveS3ObjectInputStream(anyString())).thenReturn(InputStream.nullInputStream());
 
         InputStream toTest = null;
         try{
             // When
-            toTest =  s3Service.retrieveS3Object("key");
+            toTest =  this.s3Service.retrieveS3Object("key");
             // Then
             assertThat(toTest).isNotNull();
         }
@@ -146,12 +158,12 @@ class S3ServiceImplTest {
     void given_notExistingObject_when_retrieveS3Object_then_shouldReturnNull() throws IOException {
         // Given
         // Mock downloadResource
-        when(downloadResource.retrieveS3ObjectInputStream(anyString())).thenReturn(null);
+        when(this.downloadResource.retrieveS3ObjectInputStream(anyString())).thenReturn(null);
 
         InputStream toTest = null;
         try{
             // When
-            toTest =  s3Service.retrieveS3Object("key");
+            toTest =  this.s3Service.retrieveS3Object("key");
             // Then
             assertThat(toTest).isNull();
         }
@@ -166,7 +178,7 @@ class S3ServiceImplTest {
 	@DisplayName("retrieveS3Object: case key blank")
 	void given_keyBlank_when_retrieveS3Object_then_shouldReturnNull() {
 		// When
-		InputStream toTest = s3Service.retrieveS3Object("");
+		InputStream toTest = this.s3Service.retrieveS3Object("");
 		// Then
 		assertThat(toTest).isNull();
 
@@ -176,7 +188,7 @@ class S3ServiceImplTest {
 	@DisplayName("uploadObjectInS3: case inputStream null")
 	void given_nullInputStream_when_uploadObjectInS3_then_shouldReturnNull() {
 		// When
-		CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(null, "existingKey");
+		CompletableFuture<PutObjectResponse> toTest = this.s3Service.uploadObjectInS3(null, "existingKey");
 
 		// Then
 		assertThat(toTest).isNull();
@@ -189,7 +201,7 @@ class S3ServiceImplTest {
 		ByteArrayInputStream byteArrayInputStreamMock = mock(ByteArrayInputStream.class);
 
 		// When
-		CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(byteArrayInputStreamMock, "");
+		CompletableFuture<PutObjectResponse> toTest = this.s3Service.uploadObjectInS3(byteArrayInputStreamMock, "");
 
 		// Then
 		assertThat(toTest).isNull();
@@ -200,11 +212,11 @@ class S3ServiceImplTest {
     void given_validCriteria_when_uploadObjectInS3_then_shouldReturnNotNullFuture() {
         // Given
         // Mock uploadResource
-        when(uploadResource.uploadObject(any(ByteArrayInputStream.class), anyString())).thenReturn(CompletableFuture.completedFuture(PutObjectResponse.builder().build()));
+        when(this.uploadResource.uploadObject(any(ByteArrayInputStream.class), anyString())).thenReturn(CompletableFuture.completedFuture(PutObjectResponse.builder().build()));
         ByteArrayInputStream byteArrayInputStreamMock = mock(ByteArrayInputStream.class);
 
         // When
-        CompletableFuture<PutObjectResponse> toTest = s3Service.uploadObjectInS3(byteArrayInputStreamMock, "key");
+        CompletableFuture<PutObjectResponse> toTest = this.s3Service.uploadObjectInS3(byteArrayInputStreamMock, "key");
 
         // Then
         assertThat(toTest).isNotNull();
@@ -214,7 +226,7 @@ class S3ServiceImplTest {
 	@DisplayName("copyS3ObjectFromTo: case source key blank")
 	void given_blankSourceKey_when_copyS3ObjectFromTo_then_shouldReturnNull() {
 		// When
-		CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("", "destinationKey");
+		CompletableFuture<CompletedCopy> toTest = this.s3Service.copyS3ObjectFromTo("", "destinationKey");
 
 		// Then
 		assertThat(toTest).isNull();
@@ -224,7 +236,7 @@ class S3ServiceImplTest {
 	@DisplayName("copyS3ObjectFromTo: case destination key blank")
 	void given_blankDestinationKey_when_copyS3ObjectFromTo_then_shouldReturnNull() {
 		// When
-		CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("sourceKey", "");
+		CompletableFuture<CompletedCopy> toTest = this.s3Service.copyS3ObjectFromTo("sourceKey", "");
 
 		// Then
 		assertThat(toTest).isNull();
@@ -235,10 +247,10 @@ class S3ServiceImplTest {
     void given_validCriteria_when_copyS3ObjectFromTo_then_shouldReturnNotNullFuture() {
         // Given
         // Mock uploadResource
-        when(uploadResource.copyObjectFromTo(anyString(), anyString())).thenReturn(CompletableFuture.completedFuture(CompletedCopy.builder().response(CopyObjectResponse.builder().build()).build()));
+        when(this.uploadResource.copyObjectFromTo(anyString(), anyString())).thenReturn(CompletableFuture.completedFuture(CompletedCopy.builder().response(CopyObjectResponse.builder().build()).build()));
 
         // When
-        CompletableFuture<CompletedCopy> toTest = s3Service.copyS3ObjectFromTo("sourceKey", "destinationKey");
+        CompletableFuture<CompletedCopy> toTest = this.s3Service.copyS3ObjectFromTo("sourceKey", "destinationKey");
 
         // Then
         assertThat(toTest).isNotNull();
@@ -249,11 +261,10 @@ class S3ServiceImplTest {
 	void given_blankPrefixKey_when_deleteS3Objects_then_shouldReturnNullCompletableFuture()
 			throws ExecutionException, InterruptedException {
 		// When
-		CompletableFuture<DeleteObjectsResponse> toTest = s3Service.deleteS3Objects("");
+		CompletableFuture<DeleteObjectsResponse> toTest = this.s3Service.deleteS3Objects("");
 
 		// Then
 		assertThat(toTest.get()).isNull();
-		;
 	}
 
 }

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.presentation;
 
 import java.io.Serial;
@@ -23,7 +34,7 @@ public class Graphic implements Serializable {
 	private float thickness;
 
 	public List<GraphicParam> getGraphicParams() {
-		return graphicParams;
+		return this.graphicParams;
 	}
 
 	public void setGraphicParams(List<GraphicParam> graphicParams) {
@@ -31,7 +42,7 @@ public class Graphic implements Serializable {
 	}
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -39,7 +50,7 @@ public class Graphic implements Serializable {
 	}
 
 	public int getClassId() {
-		return classId;
+		return this.classId;
 	}
 
 	public void setClassId(int classId) {
@@ -47,7 +58,7 @@ public class Graphic implements Serializable {
 	}
 
 	public boolean isFill() {
-		return fill;
+		return this.fill;
 	}
 
 	public void setFill(boolean fill) {
@@ -55,7 +66,7 @@ public class Graphic implements Serializable {
 	}
 
 	public boolean isShowLabel() {
-		return showLabel;
+		return this.showLabel;
 	}
 
 	public void setShowLabel(boolean showLabel) {
@@ -63,7 +74,7 @@ public class Graphic implements Serializable {
 	}
 
 	public float getThickness() {
-		return thickness;
+		return this.thickness;
 	}
 
 	public void setThickness(float thickness) {
@@ -75,18 +86,18 @@ public class Graphic implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Graphic graphic = (Graphic) o;
-		return classId == graphic.classId && fill == graphic.fill && showLabel == graphic.showLabel
-				&& Float.compare(graphic.thickness, thickness) == 0
-				&& Objects.equals(graphicParams, graphic.graphicParams) && Objects.equals(uuid, graphic.uuid);
+		return this.classId == graphic.classId && this.fill == graphic.fill && this.showLabel == graphic.showLabel
+				&& Float.compare(graphic.thickness, this.thickness) == 0
+				&& Objects.equals(this.graphicParams, graphic.graphicParams) && Objects.equals(this.uuid, graphic.uuid);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(graphicParams, uuid, classId, fill, showLabel, thickness);
+		return Objects.hash(this.graphicParams, this.uuid, this.classId, this.fill, this.showLabel, this.thickness);
 	}
 
 }

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.presentation;
 
 import java.io.Serial;
@@ -15,7 +26,7 @@ public class Series implements Serializable {
 	private String uuid;
 
 	public List<Image> getImages() {
-		return images;
+		return this.images;
 	}
 
 	public void setImages(List<Image> images) {
@@ -23,7 +34,7 @@ public class Series implements Serializable {
 	}
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -35,16 +46,16 @@ public class Series implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Series series = (Series) o;
-		return Objects.equals(images, series.images) && Objects.equals(uuid, series.uuid);
+		return Objects.equals(this.images, series.images) && Objects.equals(this.uuid, series.uuid);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(images, uuid);
+		return Objects.hash(this.images, this.uuid);
 	}
 
 }

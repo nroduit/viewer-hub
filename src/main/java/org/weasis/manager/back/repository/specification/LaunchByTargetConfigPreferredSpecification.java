@@ -1,6 +1,21 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.repository.specification;
 
-import jakarta.persistence.criteria.*;
+import jakarta.persistence.criteria.CriteriaBuilder;
+import jakarta.persistence.criteria.CriteriaQuery;
+import jakarta.persistence.criteria.Path;
+import jakarta.persistence.criteria.Predicate;
+import jakarta.persistence.criteria.Root;
 import jakarta.validation.Valid;
 import org.springframework.data.jpa.domain.Specification;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
@@ -57,22 +72,24 @@ public class LaunchByTargetConfigPreferredSpecification implements Specification
 		Path<Long> pPreferredId = root.get(LAUNCH_ENTITY_PK).get("launchPreferredId");
 
 		// Target
-		if (targets != null && !targets.isEmpty()) {
-			predicates.add(pTargetId
-				.in(targets.stream().filter(Objects::nonNull).map(TargetEntity::getId).collect(Collectors.toList())));
+		if (this.targets != null && !this.targets.isEmpty()) {
+			predicates.add(pTargetId.in(this.targets.stream()
+				.filter(Objects::nonNull)
+				.map(TargetEntity::getId)
+				.collect(Collectors.toList())));
 		}
 
 		// Config
-		if (configs != null && !configs.isEmpty()) {
-			predicates.add(pConfigId.in(configs.stream()
+		if (this.configs != null && !this.configs.isEmpty()) {
+			predicates.add(pConfigId.in(this.configs.stream()
 				.filter(Objects::nonNull)
 				.map(LaunchConfigEntity::getId)
 				.collect(Collectors.toList())));
 		}
 
 		// Preferred
-		if (preferred != null && !preferred.isEmpty()) {
-			predicates.add(pPreferredId.in(preferred.stream()
+		if (this.preferred != null && !this.preferred.isEmpty()) {
+			predicates.add(pPreferredId.in(this.preferred.stream()
 				.filter(Objects::nonNull)
 				.map(LaunchPreferredEntity::getId)
 				.collect(Collectors.toList())));

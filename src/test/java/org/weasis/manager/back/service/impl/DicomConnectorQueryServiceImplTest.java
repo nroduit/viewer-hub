@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
@@ -18,7 +30,15 @@ import org.weasis.manager.back.enums.ConnectorType;
 import org.weasis.manager.back.model.WeasisSearchCriteria;
 import org.weasis.manager.back.model.manifest.DicomPatientSex;
 import org.weasis.manager.back.model.manifest.Manifest;
-import org.weasis.manager.back.model.property.*;
+import org.weasis.manager.back.model.property.AuthenticationProperty;
+import org.weasis.manager.back.model.property.BasicAuthenticationProperty;
+import org.weasis.manager.back.model.property.ConnectorProperty;
+import org.weasis.manager.back.model.property.DbConnectorProperty;
+import org.weasis.manager.back.model.property.DbConnectorQueryProperty;
+import org.weasis.manager.back.model.property.DicomConnectorProperty;
+import org.weasis.manager.back.model.property.OAuth2AuthenticationProperty;
+import org.weasis.manager.back.model.property.SearchCriteriaProperty;
+import org.weasis.manager.back.model.property.WadoConnectorProperty;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
 
 import java.util.ArrayList;
@@ -52,28 +72,28 @@ class DicomConnectorQueryServiceImplTest {
 				"transferSyntaxUid", 0, true, "additionnalParameters", null, new HashMap<>());
 		DicomConnectorProperty dicomConnectorProperty = new DicomConnectorProperty("callingAet", "aet", "host", 1, null,
 				null, null);
-		connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM,
+		this.connectorProperty = new ConnectorProperty("idDicom", ConnectorType.DICOM,
 				new SearchCriteriaProperty(new HashSet<>()), wadoConnectorProperty, dbConnectorProperty,
 				dicomConnectorProperty);
-		cFindMock = Mockito.mockStatic(CFind.class);
+		this.cFindMock = Mockito.mockStatic(CFind.class);
 		DicomState dicomState = new DicomState();
 		Attributes attributes = new Attributes();
 		attributes.setValue(Tag.PatientID, VR.LO, "patientId");
 		attributes.setValue(Tag.PatientSex, VR.CS, "O");
 		dicomState.getDicomRSP().add(attributes);
-		cFindMock.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0), Mockito.any(),
-				Mockito.any(DicomParam[].class)))
+		this.cFindMock.when(() -> CFind.process(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.eq(0),
+				Mockito.any(), Mockito.any(DicomParam[].class)))
 			.thenReturn(dicomState);
 
 		// Create mocked service
-		dicomConnectorQueryService = new DicomConnectorQueryServiceImpl();
+		this.dicomConnectorQueryService = new DicomConnectorQueryServiceImpl();
 	}
 
 	@AfterEach
 	void tearDown() {
 		// Close static mock
-		if (cFindMock != null) {
-			cFindMock.close();
+		if (this.cFindMock != null) {
+			this.cFindMock.close();
 		}
 	}
 
@@ -85,8 +105,8 @@ class DicomConnectorQueryServiceImplTest {
 		studyAccessionNumbers.add("studyAccessionNumber");
 
 		// Call service
-		dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
-				connectorProperty);
+		this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
+				this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -104,7 +124,7 @@ class DicomConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connectorProperty,
+		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, this.connectorProperty,
 				weasisSearchCriteria);
 
 		// Test results
@@ -122,8 +142,8 @@ class DicomConnectorQueryServiceImplTest {
 		studyInstanceUids.add("studyInstanceUid");
 
 		// Call service
-		dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
-				connectorProperty);
+		this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
+				this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -140,8 +160,8 @@ class DicomConnectorQueryServiceImplTest {
 		seriesInstanceUids.add("seriesInstanceUid");
 
 		// Call service
-		dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
-				connectorProperty);
+		this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
+				this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -158,7 +178,8 @@ class DicomConnectorQueryServiceImplTest {
 		sopInstanceUids.add("sopInstanceUid");
 
 		// Call service
-		dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids, connectorProperty);
+		this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
+				this.connectorProperty);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.util;
 
 import java.util.function.Predicate;
@@ -45,20 +56,20 @@ public class Retryable<T> {
 	}
 
 	public T execute() {
-		for (int i = 0; i < numberOfTries; i++) {
-			T t = action.get();
-			if (successCondition.test(t)) {
+		for (int i = 0; i < this.numberOfTries; i++) {
+			T t = this.action.get();
+			if (this.successCondition.test(t)) {
 				return t;
 			}
 
 			try {
-				Thread.sleep(delay);
+				Thread.sleep(this.delay);
 			}
 			catch (InterruptedException e) {
 				Thread.currentThread().interrupt();
 			}
 		}
-		return fallback.get();
+		return this.fallback.get();
 	}
 
 }

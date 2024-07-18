@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -18,7 +29,11 @@ import org.weasis.manager.back.service.GroupService;
 import org.weasis.manager.back.service.LaunchPreferenceService;
 import org.weasis.manager.back.service.TargetService;
 
-import java.util.*;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -52,14 +67,14 @@ public class AssociationServiceImpl implements AssociationService {
 	@Override
 	public Page<AssociationModel> retrieveAssociationModels(AssociationModelFilter associationModelFilter,
 			Pageable pageable) {
-		return targetService
-			.retrieveTargets(hasFilterInputBelongToMemberOf(associationModelFilter),
-					retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
-					associationModelFilter.getTargetType(), pageable)
+		return this.targetService
+			.retrieveTargets(this.hasFilterInputBelongToMemberOf(associationModelFilter),
+					this.retrieveIdsFilterBelongToMemberOf(associationModelFilter),
+					associationModelFilter.getTargetName(), associationModelFilter.getTargetType(), pageable)
 			.map(targetEntity -> {
 				AssociationModel associationModel = new AssociationModel();
 				associationModel.setTarget(targetEntity);
-				associationModel.setBelongToMemberOf(retrieveBelongToMemberOf(targetEntity));
+				associationModel.setBelongToMemberOf(this.retrieveBelongToMemberOf(targetEntity));
 				return associationModel;
 			});
 	}
@@ -73,14 +88,14 @@ public class AssociationServiceImpl implements AssociationService {
 
 	@Override
 	public int countAssociationModels(AssociationModelFilter associationModelFilter) {
-		return targetService.countTargetEntities(hasFilterInputBelongToMemberOf(associationModelFilter),
-				retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
+		return this.targetService.countTargetEntities(this.hasFilterInputBelongToMemberOf(associationModelFilter),
+				this.retrieveIdsFilterBelongToMemberOf(associationModelFilter), associationModelFilter.getTargetName(),
 				associationModelFilter.getTargetType());
 	}
 
 	@Override
 	public List<TargetEntity> retrieveGroupsBelongsTo(@Valid TargetEntity targetEntity) {
-		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByMember(targetEntity)
+		return this.targetService.retrieveTargetsByIds(this.groupService.retrieveGroupsByMember(targetEntity)
 			.stream()
 			.map(g -> g.getGroupEntityPK().getGroupId())
 			.collect(Collectors.toList()));
@@ -88,7 +103,7 @@ public class AssociationServiceImpl implements AssociationService {
 
 	@Override
 	public void updateBelongToMemberOf(@Valid TargetEntity target, @Valid List<TargetEntity> modifiedBelongToMemberOf) {
-		List<TargetEntity> originalBelongToMemberOf = retrieveBelongToMemberOf(target);
+		List<TargetEntity> originalBelongToMemberOf = this.retrieveBelongToMemberOf(target);
 
 		if (originalBelongToMemberOf.size() > modifiedBelongToMemberOf.size()) {
 			// case remove target: find the target to delete
@@ -99,10 +114,10 @@ public class AssociationServiceImpl implements AssociationService {
 			if (targetToRemoveAssociation != null) {
 				if (Objects.equals(targetToRemoveAssociation.getType(), TargetType.HOST)
 						|| Objects.equals(targetToRemoveAssociation.getType(), TargetType.USER)) {
-					groupService.deleteMembers(target, Collections.singletonList(targetToRemoveAssociation));
+					this.groupService.deleteMembers(target, Collections.singletonList(targetToRemoveAssociation));
 				}
 				else {
-					groupService.deleteGroups(target, Collections.singletonList(targetToRemoveAssociation));
+					this.groupService.deleteGroups(target, Collections.singletonList(targetToRemoveAssociation));
 				}
 			}
 		}
@@ -115,10 +130,10 @@ public class AssociationServiceImpl implements AssociationService {
 			if (targetToAddAssociation != null) {
 				if (Objects.equals(targetToAddAssociation.getType(), TargetType.HOST)
 						|| Objects.equals(targetToAddAssociation.getType(), TargetType.USER)) {
-					groupService.createGroupAssociation(target, Collections.singletonList(targetToAddAssociation));
+					this.groupService.createGroupAssociation(target, Collections.singletonList(targetToAddAssociation));
 				}
 				else {
-					groupService.createGroupAssociation(targetToAddAssociation, Collections.singletonList(target));
+					this.groupService.createGroupAssociation(targetToAddAssociation, Collections.singletonList(target));
 				}
 			}
 		}
@@ -126,32 +141,32 @@ public class AssociationServiceImpl implements AssociationService {
 
 	@Override
 	public List<TargetEntity> retrieveTargets() {
-		return targetService.retrieveTargets();
+		return this.targetService.retrieveTargets();
 	}
 
 	@Override
 	public boolean hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(String name) {
-		return targetService.countTargetsContainingName(name) < 100;
+		return this.targetService.countTargetsContainingName(name) < 100;
 	}
 
 	@Override
 	public boolean createTarget(@Valid TargetEntity targetToCreate) {
-		return !targetService.targetExistsByName(targetToCreate.getName())
-				&& !targetService.createTargets(Collections.singletonList(targetToCreate)).isEmpty();
+		return !this.targetService.targetExistsByName(targetToCreate.getName())
+				&& !this.targetService.createTargets(Collections.singletonList(targetToCreate)).isEmpty();
 	}
 
 	@Override
 	public List<LaunchEntity> retrieveLaunches(@Valid TargetEntity targetEntity) {
 		// Retrieve launches/launch config/launch prefered corresponding to the target
-		List<LaunchEntity> launches = launchService.retrieveLaunchesById(targetEntity);
-		List<LaunchConfigEntity> launchConfigEntities = launchService.retrieveLaunchConfigsById(
+		List<LaunchEntity> launches = this.launchService.retrieveLaunchesById(targetEntity);
+		List<LaunchConfigEntity> launchConfigEntities = this.launchService.retrieveLaunchConfigsById(
 				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchConfigId()).collect(Collectors.toList()));
-		List<LaunchPreferredEntity> launchPreferedEntities = launchService.retrieveLaunchPreferedById(
+		List<LaunchPreferredEntity> launchPreferedEntities = this.launchService.retrieveLaunchPreferedById(
 				launches.stream().map(l -> l.getLaunchEntityPK().getLaunchPreferredId()).collect(Collectors.toList()));
 
 		// Fill the associated entities
-		launchService.fillAssociatedEntitiesLaunches(Collections.singletonList(targetEntity), launchPreferedEntities,
-				launchConfigEntities, launches);
+		this.launchService.fillAssociatedEntitiesLaunches(Collections.singletonList(targetEntity),
+				launchPreferedEntities, launchConfigEntities, launches);
 
 		return launches;
 	}
@@ -166,25 +181,25 @@ public class AssociationServiceImpl implements AssociationService {
 		Set<Long> idsFilterBelongToMemberOf = new HashSet<>();
 
 		// Case input in the filter of the column BelongToMemberOf
-		if (hasFilterInputBelongToMemberOf(associationModelFilter)
+		if (this.hasFilterInputBelongToMemberOf(associationModelFilter)
 				// Limit to 100 matches in order to not slow down the application
-				&& hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(
+				&& this.hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(
 						associationModelFilter.getBelongToMemberOf())) {
 
 			// Find targets containing the input in the filter of the column
 			// BelongToMemberOf
-			List<TargetEntity> targetsContainingNameBelongToMemberOf = targetService
+			List<TargetEntity> targetsContainingNameBelongToMemberOf = this.targetService
 				.retrieveTargetsContainingName(associationModelFilter.getBelongToMemberOf());
 
 			// Retrieve the ids of targets corresponding to the input
 			if (targetsContainingNameBelongToMemberOf != null) {
 				// Find groups
 				targetsContainingNameBelongToMemberOf.forEach(targetEntity -> {
-					idsFilterBelongToMemberOf.addAll(groupService.retrieveGroupsByGroup(targetEntity)
+					idsFilterBelongToMemberOf.addAll(this.groupService.retrieveGroupsByGroup(targetEntity)
 						.stream()
 						.map(g -> g.getGroupEntityPK().getMemberId())
 						.collect(Collectors.toSet()));
-					idsFilterBelongToMemberOf.addAll(groupService.retrieveGroupsByMember(targetEntity)
+					idsFilterBelongToMemberOf.addAll(this.groupService.retrieveGroupsByMember(targetEntity)
 						.stream()
 						.map(g -> g.getGroupEntityPK().getGroupId())
 						.collect(Collectors.toSet()));
@@ -202,8 +217,8 @@ public class AssociationServiceImpl implements AssociationService {
 	 */
 	private List<TargetEntity> retrieveBelongToMemberOf(TargetEntity targetEntity) {
 		return Objects.equals(targetEntity.getType(), TargetType.HOST)
-				|| Objects.equals(targetEntity.getType(), TargetType.USER) ? retrieveGroupsBelongsTo(targetEntity)
-						: retrieveTargetsMemberOf(targetEntity);
+				|| Objects.equals(targetEntity.getType(), TargetType.USER) ? this.retrieveGroupsBelongsTo(targetEntity)
+						: this.retrieveTargetsMemberOf(targetEntity);
 	}
 
 	/**
@@ -212,7 +227,7 @@ public class AssociationServiceImpl implements AssociationService {
 	 * @return List of targets member of the group
 	 */
 	private List<TargetEntity> retrieveTargetsMemberOf(TargetEntity targetEntity) {
-		return targetService.retrieveTargetsByIds(groupService.retrieveGroupsByGroup(targetEntity)
+		return this.targetService.retrieveTargetsByIds(this.groupService.retrieveGroupsByGroup(targetEntity)
 			.stream()
 			.map(g -> g.getGroupEntityPK().getMemberId())
 			.collect(Collectors.toList()));

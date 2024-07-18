@@ -1,11 +1,12 @@
 /*
- * Copyright (c) 2022 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
  *
- * This program and the accompanying materials are made available under the terms of the Eclipse
- * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
- * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
  *
- * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
  */
 package org.weasis.manager.front.views.override;
 
@@ -40,7 +41,7 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	@Override
 	protected Page<T> fetchFromBackEnd(Query<T, OverrideConfigFilter> query, Pageable pageable) {
 		OverrideConfigFilter filter = query.getFilter().orElse(new OverrideConfigFilter());
-		return (Page<T>) overrideLogic.retrieveOverrideConfigs(filter, pageable);
+		return (Page<T>) this.overrideLogic.retrieveOverrideConfigs(filter, pageable);
 	}
 
 	@Override
@@ -56,11 +57,11 @@ public class OverrideDataProvider<T> extends FilterablePageableDataProvider<T, O
 	@Override
 	protected int sizeInBackEnd(Query<T, OverrideConfigFilter> query) {
 		OverrideConfigFilter filter = query.getFilter().orElse(new OverrideConfigFilter());
-		return overrideLogic.countOverrideConfigs(filter);
+		return this.overrideLogic.countOverrideConfigs(filter);
 	}
 
 	public OverrideLogic getOverrideLogic() {
-		return overrideLogic;
+		return this.overrideLogic;
 	}
 
 }

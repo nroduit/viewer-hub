@@ -1,8 +1,18 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
-import java.sql.SQLException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
@@ -16,6 +26,8 @@ import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.model.WeasisModules;
 import org.weasis.manager.back.service.ModuleService;
+
+import java.sql.SQLException;
 
 /**
  * Resource class for Weasis Modules
@@ -63,7 +75,7 @@ public class ModuleController {
 			throw new ParameterException("User and profile empty");
 		}
 
-		WeasisModules weasisModules = new WeasisModules(moduleService.readWeasisModules(user, profile));
+		WeasisModules weasisModules = new WeasisModules(this.moduleService.readWeasisModules(user, profile));
 		ResponseEntity<WeasisModules> response = weasisModules.getWeasisModules().isEmpty()
 				? ResponseEntity.noContent().build() : ResponseEntity.ok(weasisModules);
 

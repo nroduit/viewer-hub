@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.association;
 
 import jakarta.validation.Valid;
@@ -7,7 +18,12 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.LaunchEntity;
 import org.weasis.manager.back.entity.TargetEntity;
-import org.weasis.manager.back.model.*;
+import org.weasis.manager.back.model.AssociationModel;
+import org.weasis.manager.back.model.AssociationModelFilter;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
 import org.weasis.manager.back.service.AssociationService;
 
 import java.util.List;
@@ -42,9 +58,9 @@ public class AssociationLogic {
 			Pageable pageable) {
 
 		// Check match target names for column BelongToMemberOf
-		if (associationService.hasFilterInputBelongToMemberOf(associationModelFilter) && !associationService
+		if (this.associationService.hasFilterInputBelongToMemberOf(associationModelFilter) && !this.associationService
 			.hasNotTooMuchTargetsContainingNameBelongToMemberOfFilter(associationModelFilter.getBelongToMemberOf())) {
-			associationView
+			this.associationView
 				.displayMessage(
 						new Message(MessageLevel.INFO, MessageFormat.TEXT,
 								String.format(
@@ -53,7 +69,7 @@ public class AssociationLogic {
 						MessageType.NOTIFICATION_MESSAGE);
 		}
 
-		return associationService.retrieveAssociationModels(associationModelFilter, pageable);
+		return this.associationService.retrieveAssociationModels(associationModelFilter, pageable);
 	}
 
 	/**
@@ -61,7 +77,7 @@ public class AssociationLogic {
 	 * @return all targets
 	 */
 	public List<TargetEntity> retrieveAllTargets() {
-		return associationService.retrieveTargets();
+		return this.associationService.retrieveTargets();
 	}
 
 	/**
@@ -71,7 +87,8 @@ public class AssociationLogic {
 	public void updateAssociationModel(AssociationModel associationModel) {
 
 		// Update BelongToMemberOf association
-		associationService.updateBelongToMemberOf(associationModel.getTarget(), associationModel.getBelongToMemberOf());
+		this.associationService.updateBelongToMemberOf(associationModel.getTarget(),
+				associationModel.getBelongToMemberOf());
 	}
 
 	/**
@@ -80,7 +97,7 @@ public class AssociationLogic {
 	 * @return count association models
 	 */
 	public int countAssociationModels(AssociationModelFilter associationModelFilter) {
-		return associationService.countAssociationModels(associationModelFilter);
+		return this.associationService.countAssociationModels(associationModelFilter);
 	}
 
 	/**
@@ -89,7 +106,7 @@ public class AssociationLogic {
 	 * @return true if target has been created
 	 */
 	public boolean addTarget(@Valid TargetEntity targetToAdd) {
-		return associationService.createTarget(targetToAdd);
+		return this.associationService.createTarget(targetToAdd);
 	}
 
 	/**
@@ -98,7 +115,7 @@ public class AssociationLogic {
 	 * @return launch found
 	 */
 	public List<LaunchEntity> retrieveLaunches(@Valid TargetEntity target) {
-		return associationService.retrieveLaunches(target);
+		return this.associationService.retrieveLaunches(target);
 	}
 
 	/**
@@ -117,7 +134,7 @@ public class AssociationLogic {
 	}
 
 	public AssociationView getAssociationView() {
-		return associationView;
+		return this.associationView;
 	}
 
 	public void setAssociationView(AssociationView associationView) {

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -58,7 +69,7 @@ public class Serie implements Serializable {
 	}
 
 	public Set<Instance> getInstances() {
-		return instances;
+		return this.instances;
 	}
 
 	public void setInstances(Set<Instance> instances) {
@@ -66,7 +77,7 @@ public class Serie implements Serializable {
 	}
 
 	public String getSeriesInstanceUID() {
-		return seriesInstanceUID;
+		return this.seriesInstanceUID;
 	}
 
 	public void setSeriesInstanceUID(String seriesInstanceUID) {
@@ -74,7 +85,7 @@ public class Serie implements Serializable {
 	}
 
 	public String getSeriesDescription() {
-		return seriesDescription;
+		return this.seriesDescription;
 	}
 
 	public void setSeriesDescription(String seriesDescription) {
@@ -82,7 +93,7 @@ public class Serie implements Serializable {
 	}
 
 	public Integer getSeriesNumber() {
-		return seriesNumber;
+		return this.seriesNumber;
 	}
 
 	public void setSeriesNumber(Integer seriesNumber) {
@@ -90,7 +101,7 @@ public class Serie implements Serializable {
 	}
 
 	public String getModality() {
-		return modality;
+		return this.modality;
 	}
 
 	public void setModality(String modality) {
@@ -98,7 +109,7 @@ public class Serie implements Serializable {
 	}
 
 	public String getWadoTransferSyntaxUID() {
-		return wadoTransferSyntaxUID;
+		return this.wadoTransferSyntaxUID;
 	}
 
 	public void setWadoTransferSyntaxUID(String wadoTransferSyntaxUID) {
@@ -106,7 +117,7 @@ public class Serie implements Serializable {
 	}
 
 	public Integer getWadoCompressionRate() {
-		return wadoCompressionRate;
+		return this.wadoCompressionRate;
 	}
 
 	public void setWadoCompressionRate(Integer wadoCompressionRate) {
@@ -114,7 +125,7 @@ public class Serie implements Serializable {
 	}
 
 	public String getDirectDownloadThumbnail() {
-		return directDownloadThumbnail;
+		return this.directDownloadThumbnail;
 	}
 
 	public void setDirectDownloadThumbnail(String directDownloadThumbnail) {
@@ -126,31 +137,33 @@ public class Serie implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Serie serie = (Serie) o;
-		return Objects.equals(instances, serie.instances) && Objects.equals(seriesInstanceUID, serie.seriesInstanceUID)
-				&& Objects.equals(seriesDescription, serie.seriesDescription)
-				&& Objects.equals(seriesNumber, serie.seriesNumber) && Objects.equals(modality, serie.modality)
-				&& Objects.equals(wadoTransferSyntaxUID, serie.wadoTransferSyntaxUID)
-				&& Objects.equals(wadoCompressionRate, serie.wadoCompressionRate)
-				&& Objects.equals(directDownloadThumbnail, serie.directDownloadThumbnail);
+		return Objects.equals(this.instances, serie.instances)
+				&& Objects.equals(this.seriesInstanceUID, serie.seriesInstanceUID)
+				&& Objects.equals(this.seriesDescription, serie.seriesDescription)
+				&& Objects.equals(this.seriesNumber, serie.seriesNumber)
+				&& Objects.equals(this.modality, serie.modality)
+				&& Objects.equals(this.wadoTransferSyntaxUID, serie.wadoTransferSyntaxUID)
+				&& Objects.equals(this.wadoCompressionRate, serie.wadoCompressionRate)
+				&& Objects.equals(this.directDownloadThumbnail, serie.directDownloadThumbnail);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(instances, seriesInstanceUID, seriesDescription, seriesNumber, modality,
-				wadoTransferSyntaxUID, wadoCompressionRate, directDownloadThumbnail);
+		return Objects.hash(this.instances, this.seriesInstanceUID, this.seriesDescription, this.seriesNumber,
+				this.modality, this.wadoTransferSyntaxUID, this.wadoCompressionRate, this.directDownloadThumbnail);
 	}
 
 	@Override
 	public String toString() {
-		return "Serie{" + "instances=" + instances + ", seriesInstanceUID='" + seriesInstanceUID + '\''
-				+ ", seriesDescription='" + seriesDescription + '\'' + ", seriesNumber=" + seriesNumber + ", modality='"
-				+ modality + '\'' + ", wadoTransferSyntaxUID='" + wadoTransferSyntaxUID + '\''
-				+ ", wadoCompressionRate=" + wadoCompressionRate + ", directDownloadThumbnail='"
-				+ directDownloadThumbnail + '\'' + '}';
+		return "Serie{" + "instances=" + this.instances + ", seriesInstanceUID='" + this.seriesInstanceUID + '\''
+				+ ", seriesDescription='" + this.seriesDescription + '\'' + ", seriesNumber=" + this.seriesNumber
+				+ ", modality='" + this.modality + '\'' + ", wadoTransferSyntaxUID='" + this.wadoTransferSyntaxUID
+				+ '\'' + ", wadoCompressionRate=" + this.wadoCompressionRate + ", directDownloadThumbnail='"
+				+ this.directDownloadThumbnail + '\'' + '}';
 	}
 
 	/**
@@ -161,12 +174,12 @@ public class Serie implements Serializable {
 		// Retrieve instances to merge that are not already in the current serie
 		Set<Instance> instancesNotAlreadyInSerie = serieToMerge.getInstances()
 			.stream()
-			.filter(i -> instances.stream()
+			.filter(i -> this.instances.stream()
 				.noneMatch(instance -> Objects.equals(i.getSopInstanceUID(), instance.getSopInstanceUID())))
 			.collect(Collectors.toSet());
 
 		// Instances not in current serie: add directly
-		instances.addAll(instancesNotAlreadyInSerie);
+		this.instances.addAll(instancesNotAlreadyInSerie);
 	}
 
 }

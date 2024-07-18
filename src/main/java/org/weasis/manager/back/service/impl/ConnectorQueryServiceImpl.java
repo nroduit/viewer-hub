@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -46,14 +57,14 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	@Override
 	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, @Valid SearchCriteria searchCriteria) {
 		// Retrieve default or specific connectors
-		retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
+		this.retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector,
+					this.dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector,
 							searchCriteria);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
+					this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
 							searchCriteria);
 				}
 			}
@@ -64,15 +75,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	public void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids,
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
-		retrieveConnectors(archives).forEach(connector -> {
+		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_INSTANCE_UID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids,
+					this.dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids,
 							connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
-							connector);
+					this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest,
+							studyInstanceUids, connector);
 				}
 			}
 		});
@@ -82,14 +93,14 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	public void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
-		retrieveConnectors(archives).forEach(connector -> {
+		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.STUDY_ACCESSION_NUMBER)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
-							connector);
+					this.dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest,
+							studyAccessionNumbers, connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest,
+					this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest,
 							studyAccessionNumbers, connector);
 				}
 			}
@@ -100,15 +111,15 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	public void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids,
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
-		retrieveConnectors(archives).forEach(connector -> {
+		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SERIE_INSTANCE_UID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids,
+					this.dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids,
 							connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
-							connector);
+					this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest,
+							seriesInstanceUids, connector);
 				}
 			}
 		});
@@ -118,13 +129,14 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids,
 			LinkedHashSet<String> archives) {
 		// Retrieve default or specific connectors
-		retrieveConnectors(archives).forEach(connector -> {
+		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
-					dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids, connector);
+					this.dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids,
+							connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
-					dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
+					this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
 							connector);
 				}
 			}
@@ -143,9 +155,9 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 		// otherwise use default connectors defined
 		// - otherwise parse requested archives
 		return archives.isEmpty()
-				? areDefaultConnectorsValid() ? retrieveConnectorsFromIds(defaultConnectors)
-						: new LinkedHashSet<>(connectorConfigurationProperties.getConnectors().values())
-				: retrieveConnectorsFromIds(archives);
+				? this.areDefaultConnectorsValid() ? this.retrieveConnectorsFromIds(this.defaultConnectors)
+						: new LinkedHashSet<>(this.connectorConfigurationProperties.getConnectors().values())
+				: this.retrieveConnectorsFromIds(archives);
 	}
 
 	/**
@@ -154,9 +166,9 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	 * configured
 	 */
 	private boolean areDefaultConnectorsValid() {
-		return defaultConnectors != null && !defaultConnectors.isEmpty()
-				&& defaultConnectors.stream()
-					.allMatch(dc -> connectorConfigurationProperties.getConnectors()
+		return this.defaultConnectors != null && !this.defaultConnectors.isEmpty()
+				&& this.defaultConnectors.stream()
+					.allMatch(dc -> this.connectorConfigurationProperties.getConnectors()
 						.values()
 						.stream()
 						.anyMatch(c -> Objects.equals(c.getId(), dc)));
@@ -169,7 +181,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	 */
 	private LinkedHashSet<ConnectorProperty> retrieveConnectorsFromIds(LinkedHashSet<String> connectors) {
 		return connectors.stream()
-			.map(connector -> connectorConfigurationProperties.getConnectors()
+			.map(connector -> this.connectorConfigurationProperties.getConnectors()
 				.values()
 				.stream()
 				.filter(c -> Objects.equals(c.getId(), connector))

@@ -1,10 +1,28 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.entity;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonSetter;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
-import jakarta.persistence.*;
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.AttributeOverrides;
+import jakarta.persistence.Basic;
+import jakarta.persistence.Column;
+import jakarta.persistence.EmbeddedId;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 import jakarta.validation.Valid;
 
 import java.io.Serial;
@@ -41,7 +59,7 @@ public class LaunchEntity implements Serializable {
 	// @JacksonXmlProperty(localName = "LaunchKey")
 	@JsonIgnore
 	public LaunchEntityPK getLaunchEntityPK() {
-		return launchEntityPK;
+		return this.launchEntityPK;
 	}
 
 	public void setLaunchEntityPK(LaunchEntityPK launchEntityPK) {
@@ -52,7 +70,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Config")
 	@JsonGetter("config")
 	public LaunchConfigEntity getAssociatedConfig() {
-		return associatedConfig;
+		return this.associatedConfig;
 	}
 
 	@JsonSetter("config")
@@ -64,7 +82,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Preferred")
 	@JsonGetter("preferred")
 	public LaunchPreferredEntity getAssociatedPreferred() {
-		return associatedPreferred;
+		return this.associatedPreferred;
 	}
 
 	@JsonSetter("preferred")
@@ -76,7 +94,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Target")
 	@JsonGetter("target")
 	public TargetEntity getAssociatedTarget() {
-		return associatedTarget;
+		return this.associatedTarget;
 	}
 
 	@JsonSetter("target")
@@ -89,7 +107,7 @@ public class LaunchEntity implements Serializable {
 	@JacksonXmlProperty(localName = "Value")
 	@JsonGetter("selection")
 	public String getSelection() {
-		return selection;
+		return this.selection;
 	}
 
 	@JsonSetter("selection")
@@ -102,23 +120,24 @@ public class LaunchEntity implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		LaunchEntity that = (LaunchEntity) o;
-		return Objects.equals(launchEntityPK, that.launchEntityPK) && Objects.equals(selection, that.selection);
+		return Objects.equals(this.launchEntityPK, that.launchEntityPK)
+				&& Objects.equals(this.selection, that.selection);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(launchEntityPK, selection);
+		return Objects.hash(this.launchEntityPK, this.selection);
 	}
 
 	@Override
 	public String toString() {
-		return "LaunchEntity{" + "launchEntityPK=" + launchEntityPK + ", associatedConfig=" + associatedConfig
-				+ ", associatedPreferred=" + associatedPreferred + ", associatedTarget=" + associatedTarget
-				+ ", selection='" + selection + '\'' + '}';
+		return "LaunchEntity{" + "launchEntityPK=" + this.launchEntityPK + ", associatedConfig=" + this.associatedConfig
+				+ ", associatedPreferred=" + this.associatedPreferred + ", associatedTarget=" + this.associatedTarget
+				+ ", selection='" + this.selection + '\'' + '}';
 	}
 
 }

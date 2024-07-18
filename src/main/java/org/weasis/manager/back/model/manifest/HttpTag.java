@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
@@ -22,7 +33,7 @@ public class HttpTag implements Serializable {
 	}
 
 	public String getKey() {
-		return key;
+		return this.key;
 	}
 
 	public void setKey(String key) {
@@ -30,7 +41,7 @@ public class HttpTag implements Serializable {
 	}
 
 	public String getValue() {
-		return value;
+		return this.value;
 	}
 
 	public void setValue(String value) {
@@ -42,21 +53,21 @@ public class HttpTag implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		HttpTag httpTag = (HttpTag) o;
-		return Objects.equals(key, httpTag.key) && Objects.equals(value, httpTag.value);
+		return Objects.equals(this.key, httpTag.key) && Objects.equals(this.value, httpTag.value);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(key, value);
+		return Objects.hash(this.key, this.value);
 	}
 
 	@Override
 	public String toString() {
-		return "HttpTag{" + "key='" + key + '\'' + ", value='" + value + '\'' + '}';
+		return "HttpTag{" + "key='" + this.key + '\'' + ", value='" + this.value + '\'' + '}';
 	}
 
 }

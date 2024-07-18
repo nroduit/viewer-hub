@@ -1,17 +1,12 @@
 /*
- * Copyright 2014-2023 the original author or authors.
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
  *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
  *
- *     https://www.apache.org/licenses/LICENSE-2.0
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
  */
 
 package org.weasis.manager.back.config.s3;
@@ -47,7 +42,7 @@ public class S3ClientConfiguration {
 	public S3AsyncClient s3AsyncClient() {
 		SdkAsyncHttpClient httpClient = NettyNioAsyncHttpClient.builder()
 			.writeTimeout(Duration.ZERO)
-			.maxConcurrency(s3ClientConfigurationProperties.getMaxConcurrency())
+			.maxConcurrency(this.s3ClientConfigurationProperties.getMaxConcurrency())
 			.build();
 		S3Configuration serviceConfiguration = S3Configuration.builder()
 			.checksumValidationEnabled(false)
@@ -59,13 +54,13 @@ public class S3ClientConfiguration {
 		// S3AsyncClientBuilder clientBuilder = S3AsyncClient.crtBuilder()
 		S3AsyncClientBuilder clientBuilder = S3AsyncClient.builder()
 			.httpClient(httpClient)
-			.region(s3ClientConfigurationProperties.getRegion())
+			.region(this.s3ClientConfigurationProperties.getRegion())
 			.credentialsProvider(StaticCredentialsProvider
-				.create(AwsBasicCredentials.create(s3ClientConfigurationProperties.getAccessKeyId(),
-						s3ClientConfigurationProperties.getSecretAccessKey())))
+				.create(AwsBasicCredentials.create(this.s3ClientConfigurationProperties.getAccessKeyId(),
+						this.s3ClientConfigurationProperties.getSecretAccessKey())))
 			.serviceConfiguration(serviceConfiguration);
-		if (s3ClientConfigurationProperties.getEndpoint() != null) {
-			clientBuilder = clientBuilder.endpointOverride(s3ClientConfigurationProperties.getEndpoint());
+		if (this.s3ClientConfigurationProperties.getEndpoint() != null) {
+			clientBuilder = clientBuilder.endpointOverride(this.s3ClientConfigurationProperties.getEndpoint());
 		}
 		return clientBuilder.build();
 	}

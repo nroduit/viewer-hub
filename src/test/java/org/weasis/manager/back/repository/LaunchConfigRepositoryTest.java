@@ -30,7 +30,7 @@ public class LaunchConfigRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Test Save
 		assertEquals("Name", entity.getName());
@@ -38,7 +38,7 @@ public class LaunchConfigRepositoryTest {
 		LOG.info("Entity with name [{}] and id [{}] saved", entity.getName(), entity.getId());
 
 		// Find By Id
-		Optional<LaunchConfigEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<LaunchConfigEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -57,10 +57,10 @@ public class LaunchConfigRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.saveAndFlush(entity);
+		entity = this.repository.saveAndFlush(entity);
 
 		// Find all
-		List<LaunchConfigEntity> all = repository.findAll();
+		List<LaunchConfigEntity> all = this.repository.findAll();
 
 		// Test find all
 		assertNotNull(all);
@@ -84,7 +84,7 @@ public class LaunchConfigRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 		LOG.info("Id of the entity with name [{}]", entity.getId());
 
 		// Test Save
@@ -94,7 +94,7 @@ public class LaunchConfigRepositoryTest {
 		// Modify the record
 		entity.setName(modifiedText);
 		LOG.info("Modify entity name [{}] to [{}]", initialText, modifiedText);
-		LaunchConfigEntity entityModified = repository.save(entity);
+		LaunchConfigEntity entityModified = this.repository.save(entity);
 
 		// Test Modify
 		assertNotNull(entityModified);
@@ -114,10 +114,10 @@ public class LaunchConfigRepositoryTest {
 
 		// Save the entity
 		LOG.info("Saving entity with name [{}]", entity.getName());
-		entity = repository.save(entity);
+		entity = this.repository.save(entity);
 
 		// Retrieve the entity
-		Optional<LaunchConfigEntity> foundByIdOpt = repository.findById(entity.getId());
+		Optional<LaunchConfigEntity> foundByIdOpt = this.repository.findById(entity.getId());
 
 		// Test Find by Id
 		assertTrue(foundByIdOpt.isPresent());
@@ -126,10 +126,10 @@ public class LaunchConfigRepositoryTest {
 		entity = foundByIdOpt.get();
 		Long id = entity.getId();
 		LOG.info("Deleting entity with id [{}]", id);
-		repository.delete(entity);
+		this.repository.delete(entity);
 
 		// Test Delete
-		foundByIdOpt = repository.findById(id);
+		foundByIdOpt = this.repository.findById(id);
 		LOG.info("Is deleted entity with id [{}] present: [{}]", id, foundByIdOpt.isPresent());
 		assertFalse(foundByIdOpt.isPresent());
 	}
@@ -144,10 +144,10 @@ public class LaunchConfigRepositoryTest {
 		launchConfigEntity.setName("Name");
 
 		LOG.info("Saving entity with name [{}]", launchConfigEntity.getName());
-		launchConfigEntity = repository.saveAndFlush(launchConfigEntity);
+		launchConfigEntity = this.repository.saveAndFlush(launchConfigEntity);
 
 		// Retrieve entity
-		LaunchConfigEntity entity = repository.findByName("Name");
+		LaunchConfigEntity entity = this.repository.findByName("Name");
 
 		// Test result
 		assertEquals(launchConfigEntity.getId(), entity.getId());
@@ -163,15 +163,15 @@ public class LaunchConfigRepositoryTest {
 		LaunchConfigEntity launchConfigEntityFirst = new LaunchConfigEntity();
 		launchConfigEntityFirst.setName("Name First");
 		LOG.info("Saving entity with name [{}]", launchConfigEntityFirst.getName());
-		launchConfigEntityFirst = repository.saveAndFlush(launchConfigEntityFirst);
+		launchConfigEntityFirst = this.repository.saveAndFlush(launchConfigEntityFirst);
 		// Create entity
 		LaunchConfigEntity launchConfigEntitySecond = new LaunchConfigEntity();
 		launchConfigEntitySecond.setName("Name Second");
 		LOG.info("Saving entity with name [{}]", launchConfigEntitySecond.getName());
-		launchConfigEntitySecond = repository.saveAndFlush(launchConfigEntitySecond);
+		launchConfigEntitySecond = this.repository.saveAndFlush(launchConfigEntitySecond);
 
 		// Retrieve entity
-		List<LaunchConfigEntity> entities = repository
+		List<LaunchConfigEntity> entities = this.repository
 			.findByNameIn(Arrays.asList(launchConfigEntityFirst.getName(), launchConfigEntitySecond.getName()));
 
 		// Test result

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.preference.application;
 
 import com.vaadin.flow.component.Component;
@@ -77,159 +88,161 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 		// Bind the autowired service
 		this.logic = logic;
 
-		init();
-		createView();
+		this.init();
+		this.createView();
 
 		// Set the view created in the service
 		this.logic.setView(this);
 
-		createMainLayout();
+		this.createMainLayout();
 
-		add(mainLayout);
+		this.add(this.mainLayout);
 	}
 
 	public void displayUsersField(List<TargetEntity> users) {
 		this.users.clear();
 		this.users.addAll(users);
-		usersDataProvider.refreshAll();
+		this.usersDataProvider.refreshAll();
 
-		userSelector.setEnabled(true);
+		this.userSelector.setEnabled(true);
 
 		if (users.isEmpty()) {
-			userSelector.setPlaceholder("No users found!");
+			this.userSelector.setPlaceholder("No users found!");
 			// userSelector.setReadOnly(true); bug Vaadin -
 			// https://github.com/vaadin/vaadin-combo-box-flow/issues/318
 		}
 		else {
-			userSelector.setPlaceholder("Please select or type a User...");
-			userSelector.setReadOnly(false);
-			userSelector.focus();
+			this.userSelector.setPlaceholder("Please select or type a User...");
+			this.userSelector.setReadOnly(false);
+			this.userSelector.focus();
 		}
 	}
 
 	public void displayWeasisProfilesField(List<WeasisProfile> weasisProfiles) {
 		this.weasisProfiles.clear();
 		this.weasisProfiles.addAll(weasisProfiles);
-		weasisProfilesDataProvider.refreshAll();
+		this.weasisProfilesDataProvider.refreshAll();
 
-		weasisProfileSelector.setEnabled(true);
+		this.weasisProfileSelector.setEnabled(true);
 
 		if (weasisProfiles.isEmpty()) {
-			weasisProfileSelector.setPlaceholder("No Weasis Profile found for this user!");
+			this.weasisProfileSelector.setPlaceholder("No Weasis Profile found for this user!");
 			// weasisProfileSelector.setReadOnly(true); bug Vaadin -
 			// https://github.com/vaadin/vaadin-combo-box-flow/issues/318
 		}
 		else {
-			weasisProfileSelector.setPlaceholder("Please select or type a Weasis Profile...");
-			weasisProfileSelector.setReadOnly(false);
-			weasisProfileSelector.focus();
+			this.weasisProfileSelector.setPlaceholder("Please select or type a Weasis Profile...");
+			this.weasisProfileSelector.setReadOnly(false);
+			this.weasisProfileSelector.focus();
 		}
 	}
 
 	public void displayWeasisModulesField(List<WeasisModule> weasisModules) {
 		this.weasisModules.clear();
 		this.weasisModules.addAll(weasisModules);
-		weasisModulesDataProvider.refreshAll();
+		this.weasisModulesDataProvider.refreshAll();
 
-		weasisModuleSelector.setEnabled(true);
+		this.weasisModuleSelector.setEnabled(true);
 
 		if (weasisModules.isEmpty()) {
-			weasisModuleSelector.setPlaceholder("No Weasis Module found for this user and this Weasis Profile!");
+			this.weasisModuleSelector.setPlaceholder("No Weasis Module found for this user and this Weasis Profile!");
 			// weasisModuleSelector.setReadOnly(true); bug Vaadin -
 			// https://github.com/vaadin/vaadin-combo-box-flow/issues/318
 		}
 		else {
-			weasisModuleSelector.setPlaceholder("Please select or type a Weasis Module...");
-			weasisModuleSelector.setReadOnly(false);
-			weasisModuleSelector.focus();
+			this.weasisModuleSelector.setPlaceholder("Please select or type a Weasis Module...");
+			this.weasisModuleSelector.setReadOnly(false);
+			this.weasisModuleSelector.focus();
 		}
 	}
 
 	public void displayPreferencesField(String preferences) {
-		preferencesFld.setEnabled(true);
+		this.preferencesFld.setEnabled(true);
 
 		if (preferences != null && !preferences.isEmpty()) {
-			preferencesFld.setValue(preferences);
+			this.preferencesFld.setValue(preferences);
 		}
 		else {
-			preferencesFld.setValue("No preferences found for this user, Weasis Profile and Weasis Module!");
+			this.preferencesFld.setValue("No preferences found for this user, Weasis Profile and Weasis Module!");
 		}
 	}
 
 	@Override
 	public void afterNavigation(AfterNavigationEvent event) {
-		logic.viewOpened();
+		this.logic.viewOpened();
 	}
 
 	private void init() {
-		users = new ArrayList<>();
+		this.users = new ArrayList<>();
 
-		usersDataProvider = DataProvider.ofCollection(users);
-		usersDataProvider.setSortOrder(TargetEntity::getName, SortDirection.ASCENDING);
+		this.usersDataProvider = DataProvider.ofCollection(this.users);
+		this.usersDataProvider.setSortOrder(TargetEntity::getName, SortDirection.ASCENDING);
 
-		weasisProfiles = new ArrayList<>();
+		this.weasisProfiles = new ArrayList<>();
 
-		weasisProfilesDataProvider = DataProvider.ofCollection(weasisProfiles);
-		weasisProfilesDataProvider.setSortOrder(WeasisProfile::getName, SortDirection.ASCENDING);
+		this.weasisProfilesDataProvider = DataProvider.ofCollection(this.weasisProfiles);
+		this.weasisProfilesDataProvider.setSortOrder(WeasisProfile::getName, SortDirection.ASCENDING);
 
-		weasisModules = new ArrayList<>();
+		this.weasisModules = new ArrayList<>();
 
-		weasisModulesDataProvider = DataProvider.ofCollection(weasisModules);
-		weasisModulesDataProvider.setSortOrder(WeasisModule::getName, SortDirection.ASCENDING);
+		this.weasisModulesDataProvider = DataProvider.ofCollection(this.weasisModules);
+		this.weasisModulesDataProvider.setSortOrder(WeasisModule::getName, SortDirection.ASCENDING);
 	}
 
 	private void createView() {
-		getStyle().set("min-width", "300px");
-		setSizeFull();
+		this.getStyle().set("min-width", "300px");
+		this.setSizeFull();
 	}
 
 	private void createMainLayout() {
-		mainLayout = new VerticalLayout();
-		mainLayout.setSizeFull();
+		this.mainLayout = new VerticalLayout();
+		this.mainLayout.setSizeFull();
 
-		createQueryLayout();
+		this.createQueryLayout();
 
-		mainLayout.add(queryLayout, preferencesFld);
+		this.mainLayout.add(this.queryLayout, this.preferencesFld);
 	}
 
 	private void createQueryLayout() {
-		queryLayout = new FormLayout();
-		queryLayout.setWidth("100%");
-		queryLayout.setResponsiveSteps(new ResponsiveStep("0px", 1), new ResponsiveStep("500px", 3));
+		this.queryLayout = new FormLayout();
+		this.queryLayout.setWidth("100%");
+		this.queryLayout.setResponsiveSteps(new ResponsiveStep("0px", 1), new ResponsiveStep("500px", 3));
 
-		createUserSelector();
-		createWeasisProfileSelector();
-		createWeasisModuleSelector();
-		createPreferencesField();
+		this.createUserSelector();
+		this.createWeasisProfileSelector();
+		this.createWeasisModuleSelector();
+		this.createPreferencesField();
 
-		queryLayout.add(userSelector, weasisProfileSelector, weasisModuleSelector);
+		this.queryLayout.add(this.userSelector, this.weasisProfileSelector, this.weasisModuleSelector);
 	}
 
 	@SuppressWarnings("serial")
 	private void createUserSelector() {
-		userSelector = new ComboBox<>();
-		userSelector.setAllowCustomValue(false);
-		userSelector.setLabel("User");
-		userSelector.setItemLabelGenerator(TargetEntity::getName);
-		userSelector.setClearButtonVisible(true);
-		userSelector.setEnabled(false);
+		this.userSelector = new ComboBox<>();
+		this.userSelector.setAllowCustomValue(false);
+		this.userSelector.setLabel("User");
+		this.userSelector.setItemLabelGenerator(TargetEntity::getName);
+		this.userSelector.setClearButtonVisible(true);
+		this.userSelector.setEnabled(false);
 
-		userSelector.setItems(usersDataProvider);
+		this.userSelector.setItems(this.usersDataProvider);
 
-		userSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<TargetEntity>>() {
+		this.userSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<TargetEntity>>() {
 
 			@Override
 			public void valueChanged(ValueChangeEvent<TargetEntity> event) {
 				if (event.getValue() != null) {
-					selectedUser = event.getValue();
-					logic.userSelection(selectedUser);
+					ApplicationPreferencesView.this.selectedUser = event.getValue();
+					ApplicationPreferencesView.this.logic.userSelection(ApplicationPreferencesView.this.selectedUser);
 				}
 				else {
-					clearAndDisable(weasisProfileSelector);
-					clearAndDisable(weasisModuleSelector);
-					clearAndDisable(preferencesFld);
+					ApplicationPreferencesView.this
+						.clearAndDisable(ApplicationPreferencesView.this.weasisProfileSelector);
+					ApplicationPreferencesView.this
+						.clearAndDisable(ApplicationPreferencesView.this.weasisModuleSelector);
+					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.preferencesFld);
 
-					userSelector.focus();
+					ApplicationPreferencesView.this.userSelector.focus();
 				}
 			}
 		});
@@ -237,29 +250,32 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 
 	@SuppressWarnings("serial")
 	private void createWeasisProfileSelector() {
-		weasisProfileSelector = new ComboBox<>();
-		weasisProfileSelector.setItems(new ArrayList<>());
-		weasisProfileSelector.setAllowCustomValue(false);
-		weasisProfileSelector.setLabel("Weasis Profile");
-		weasisProfileSelector.setItemLabelGenerator(WeasisProfile::getName);
-		weasisProfileSelector.setClearButtonVisible(true);
-		weasisProfileSelector.setEnabled(false);
+		this.weasisProfileSelector = new ComboBox<>();
+		this.weasisProfileSelector.setItems(new ArrayList<>());
+		this.weasisProfileSelector.setAllowCustomValue(false);
+		this.weasisProfileSelector.setLabel("Weasis Profile");
+		this.weasisProfileSelector.setItemLabelGenerator(WeasisProfile::getName);
+		this.weasisProfileSelector.setClearButtonVisible(true);
+		this.weasisProfileSelector.setEnabled(false);
 
-		weasisProfileSelector.setItems(weasisProfilesDataProvider);
+		this.weasisProfileSelector.setItems(this.weasisProfilesDataProvider);
 
-		weasisProfileSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisProfile>>() {
+		this.weasisProfileSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisProfile>>() {
 
 			@Override
 			public void valueChanged(ValueChangeEvent<WeasisProfile> event) {
 				if (event.getValue() != null) {
-					selectedWeasisProfile = event.getValue();
-					logic.weasisProfileSelection(selectedUser, selectedWeasisProfile);
+					ApplicationPreferencesView.this.selectedWeasisProfile = event.getValue();
+					ApplicationPreferencesView.this.logic.weasisProfileSelection(
+							ApplicationPreferencesView.this.selectedUser,
+							ApplicationPreferencesView.this.selectedWeasisProfile);
 				}
 				else {
-					clearAndDisable(weasisModuleSelector);
-					clearAndDisable(preferencesFld);
+					ApplicationPreferencesView.this
+						.clearAndDisable(ApplicationPreferencesView.this.weasisModuleSelector);
+					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.preferencesFld);
 
-					weasisProfileSelector.focus();
+					ApplicationPreferencesView.this.weasisProfileSelector.focus();
 				}
 			}
 
@@ -268,41 +284,44 @@ public class ApplicationPreferencesView extends AbstractView implements AfterNav
 
 	@SuppressWarnings("serial")
 	private void createWeasisModuleSelector() {
-		weasisModuleSelector = new ComboBox<>();
-		weasisModuleSelector.setItems(new ArrayList<>());
-		weasisModuleSelector.setAllowCustomValue(false);
-		weasisModuleSelector.setLabel("Weasis Module");
-		weasisModuleSelector.setItemLabelGenerator(WeasisModule::getName);
-		weasisModuleSelector.setClearButtonVisible(true);
-		weasisModuleSelector.setEnabled(false);
+		this.weasisModuleSelector = new ComboBox<>();
+		this.weasisModuleSelector.setItems(new ArrayList<>());
+		this.weasisModuleSelector.setAllowCustomValue(false);
+		this.weasisModuleSelector.setLabel("Weasis Module");
+		this.weasisModuleSelector.setItemLabelGenerator(WeasisModule::getName);
+		this.weasisModuleSelector.setClearButtonVisible(true);
+		this.weasisModuleSelector.setEnabled(false);
 
-		weasisModuleSelector.setItems(weasisModulesDataProvider);
+		this.weasisModuleSelector.setItems(this.weasisModulesDataProvider);
 
-		weasisModuleSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisModule>>() {
+		this.weasisModuleSelector.addValueChangeListener(new ValueChangeListener<ValueChangeEvent<WeasisModule>>() {
 
 			@Override
 			public void valueChanged(ValueChangeEvent<WeasisModule> event) {
 				if (event.getValue() != null) {
-					selectedWeasisModule = event.getValue();
-					logic.weasisModuleSelection(selectedUser, selectedWeasisProfile, selectedWeasisModule);
+					ApplicationPreferencesView.this.selectedWeasisModule = event.getValue();
+					ApplicationPreferencesView.this.logic.weasisModuleSelection(
+							ApplicationPreferencesView.this.selectedUser,
+							ApplicationPreferencesView.this.selectedWeasisProfile,
+							ApplicationPreferencesView.this.selectedWeasisModule);
 				}
 				else {
-					clearAndDisable(preferencesFld);
+					ApplicationPreferencesView.this.clearAndDisable(ApplicationPreferencesView.this.preferencesFld);
 
-					weasisModuleSelector.focus();
+					ApplicationPreferencesView.this.weasisModuleSelector.focus();
 				}
 			}
 		});
 	}
 
 	private void createPreferencesField() {
-		preferencesFld = new TextArea();
-		preferencesFld.setSizeFull();
-		preferencesFld.setLabel("Preferences");
+		this.preferencesFld = new TextArea();
+		this.preferencesFld.setSizeFull();
+		this.preferencesFld.setLabel("Preferences");
 		// preferencesFld.setReadOnly(true); //
 		// https://github.com/vaadin/vaadin-text-field-flow/issues/129
-		preferencesFld.setEnabled(false);
-		preferencesFld.getStyle().set("overflow-y", "auto");
+		this.preferencesFld.setEnabled(false);
+		this.preferencesFld.getStyle().set("overflow-y", "auto");
 	}
 
 	private void clearAndDisable(Component component) {

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.front.views.preference.application;
 
 import jakarta.validation.Valid;
@@ -5,7 +16,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.weasis.manager.back.entity.TargetEntity;
 import org.weasis.manager.back.enums.TargetType;
-import org.weasis.manager.back.model.*;
+import org.weasis.manager.back.model.Message;
+import org.weasis.manager.back.model.MessageFormat;
+import org.weasis.manager.back.model.MessageLevel;
+import org.weasis.manager.back.model.MessageType;
+import org.weasis.manager.back.model.WeasisModule;
+import org.weasis.manager.back.model.WeasisProfile;
 import org.weasis.manager.back.service.ApplicationPreferenceService;
 import org.weasis.manager.back.service.ModuleService;
 import org.weasis.manager.back.service.ProfileService;
@@ -62,52 +78,53 @@ public class ApplicationPreferencesLogic implements Serializable {
 	}
 
 	public void viewOpened() {
-		List<TargetEntity> users = targetService.retrieveTargetsByType(TargetType.USER);
-		view.displayUsersField(users);
+		List<TargetEntity> users = this.targetService.retrieveTargetsByType(TargetType.USER);
+		this.view.displayUsersField(users);
 	}
 
 	public void userSelection(@Valid TargetEntity user) {
 		try {
-			List<WeasisProfile> weasisProfiles = profileService.readProfiles(user.getName());
-			view.displayWeasisProfilesField(weasisProfiles);
+			List<WeasisProfile> weasisProfiles = this.profileService.readProfiles(user.getName());
+			this.view.displayWeasisProfilesField(weasisProfiles);
 		}
 		catch (SQLException e) {
 			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_WEASIS_PROFILES);
-			view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
+			this.view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
 		}
 	}
 
 	public void weasisProfileSelection(@Valid TargetEntity user, WeasisProfile weasisProfile) {
 		try {
-			List<WeasisModule> weasisModules = moduleService.readWeasisModules(user.getName(), weasisProfile.getName());
-			view.displayWeasisModulesField(weasisModules);
+			List<WeasisModule> weasisModules = this.moduleService.readWeasisModules(user.getName(),
+					weasisProfile.getName());
+			this.view.displayWeasisModulesField(weasisModules);
 		}
 		catch (SQLException e) {
 			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_WEASIS_MODULES);
-			view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
+			this.view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
 		}
 	}
 
 	public void weasisModuleSelection(@Valid TargetEntity user, WeasisProfile weasisProfile,
 			WeasisModule weasisModule) {
 		try {
-			String preferences = applicationPreferenceService.readWeasisPreferences(user.getName(),
+			String preferences = this.applicationPreferenceService.readWeasisPreferences(user.getName(),
 					weasisProfile.getName(), weasisModule.getName(), true);
 
 			if (preferences == null) {
 				preferences = "No preferences found!";
 			}
 
-			view.displayPreferencesField(preferences);
+			this.view.displayPreferencesField(preferences);
 		}
 		catch (SQLException e) {
 			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_WEASIS_PREFERENCES);
-			view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
+			this.view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
 		}
 	}
 
 	public ApplicationPreferencesView getView() {
-		return view;
+		return this.view;
 	}
 
 	public void setView(ApplicationPreferencesView view) {

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
@@ -9,7 +20,12 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
 import org.weasis.manager.back.constant.EndPoint;
 import org.weasis.manager.back.controller.exception.ParameterException;
 import org.weasis.manager.back.enums.OperationType;
@@ -65,7 +81,7 @@ public class PreferenceController {
 			throw new ParameterException("User and profile empty");
 		}
 
-		String preferences = applicationPreferenceService.readWeasisPreferences(user, profile, null, false);
+		String preferences = this.applicationPreferenceService.readWeasisPreferences(user, profile, null, false);
 		response = preferences == null || preferences.isEmpty() ? ResponseEntity.noContent().build()
 				: ResponseEntity.ok(preferences);
 
@@ -101,7 +117,7 @@ public class PreferenceController {
 			throw new ParameterException("User, profile and module are empty");
 		}
 
-		String preferences = applicationPreferenceService.readWeasisPreferences(user, profile, module, true);
+		String preferences = this.applicationPreferenceService.readWeasisPreferences(user, profile, module, true);
 		ResponseEntity<String> response = preferences == null || preferences.isEmpty()
 				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
@@ -139,7 +155,7 @@ public class PreferenceController {
 			throw new ParameterException("User and profile empty");
 		}
 
-		OperationType operationType = applicationPreferenceService.updateWeasisPreferences(user, profile, null,
+		OperationType operationType = this.applicationPreferenceService.updateWeasisPreferences(user, profile, null,
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
@@ -184,7 +200,7 @@ public class PreferenceController {
 			throw new ParameterException("User, profile and module are empty");
 		}
 
-		OperationType operationType = applicationPreferenceService.updateWeasisPreferences(user, profile, module,
+		OperationType operationType = this.applicationPreferenceService.updateWeasisPreferences(user, profile, module,
 				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();

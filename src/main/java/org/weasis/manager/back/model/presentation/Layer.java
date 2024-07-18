@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.presentation;
 
 import java.io.Serial;
@@ -24,7 +35,7 @@ public class Layer implements Serializable {
 	private String selectable;
 
 	public String getUuid() {
-		return uuid;
+		return this.uuid;
 	}
 
 	public void setUuid(String uuid) {
@@ -32,7 +43,7 @@ public class Layer implements Serializable {
 	}
 
 	public String getType() {
-		return type;
+		return this.type;
 	}
 
 	public void setType(String type) {
@@ -40,7 +51,7 @@ public class Layer implements Serializable {
 	}
 
 	public String getLocked() {
-		return locked;
+		return this.locked;
 	}
 
 	public void setLocked(String locked) {
@@ -48,7 +59,7 @@ public class Layer implements Serializable {
 	}
 
 	public String getVisible() {
-		return visible;
+		return this.visible;
 	}
 
 	public void setVisible(String visible) {
@@ -56,7 +67,7 @@ public class Layer implements Serializable {
 	}
 
 	public String getLevel() {
-		return level;
+		return this.level;
 	}
 
 	public void setLevel(String level) {
@@ -64,7 +75,7 @@ public class Layer implements Serializable {
 	}
 
 	public String getName() {
-		return name;
+		return this.name;
 	}
 
 	public void setName(String name) {
@@ -72,7 +83,7 @@ public class Layer implements Serializable {
 	}
 
 	public String getSelectable() {
-		return selectable;
+		return this.selectable;
 	}
 
 	public void setSelectable(String selectable) {
@@ -84,19 +95,19 @@ public class Layer implements Serializable {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		Layer layer = (Layer) o;
-		return Objects.equals(uuid, layer.uuid) && Objects.equals(type, layer.type)
-				&& Objects.equals(locked, layer.locked) && Objects.equals(visible, layer.visible)
-				&& Objects.equals(level, layer.level) && Objects.equals(name, layer.name)
-				&& Objects.equals(selectable, layer.selectable);
+		return Objects.equals(this.uuid, layer.uuid) && Objects.equals(this.type, layer.type)
+				&& Objects.equals(this.locked, layer.locked) && Objects.equals(this.visible, layer.visible)
+				&& Objects.equals(this.level, layer.level) && Objects.equals(this.name, layer.name)
+				&& Objects.equals(this.selectable, layer.selectable);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(uuid, type, locked, visible, level, name, selectable);
+		return Objects.hash(this.uuid, this.type, this.locked, this.visible, this.level, this.name, this.selectable);
 	}
 
 }

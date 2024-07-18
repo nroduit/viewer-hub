@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model.manifest;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -8,7 +19,11 @@ import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 import jakarta.validation.Valid;
-import lombok.*;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import lombok.ToString;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
@@ -20,7 +35,11 @@ import org.weasis.manager.back.model.selection.Selections;
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDateTime;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Base64;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 /**
@@ -115,12 +134,14 @@ public class Manifest implements Serializable {
 	 */
 	public void update(Set<Patient> patients, @Valid ConnectorProperty connector) {
 		if (!patients.isEmpty()) {
-			if (getArcQueries().isEmpty()
-					|| getArcQueries().stream().noneMatch(aq -> Objects.equals(aq.getArcId(), connector.getId()))) {
-				createAndAddNewArcQuery(connector);
+			if (this.getArcQueries().isEmpty() || this.getArcQueries()
+				.stream()
+				.noneMatch(aq -> Objects.equals(aq.getArcId(), connector.getId()))) {
+				this.createAndAddNewArcQuery(connector);
 			}
 
-			getArcQueries().stream()
+			this.getArcQueries()
+				.stream()
 				.filter(aq -> Objects.equals(aq.getArcId(), connector.getId()))
 				.findFirst()
 				.ifPresent(arcQuery -> patients.forEach(patient -> {
@@ -149,7 +170,7 @@ public class Manifest implements Serializable {
 		// Arc id
 		arcQuery.setArcId(connector.getId());
 		// Manage wado authentication in order for Weasis to retrieve the images
-		handleArcQueryWadoAuthentication(arcQuery, connector);
+		this.handleArcQueryWadoAuthentication(arcQuery, connector);
 		// Require Only SOP InstanceUID
 		arcQuery.setRequireOnlySOPInstanceUID(connector.getWado().getRequireOnlySOPInstanceUID() != null
 				&& connector.getWado().getRequireOnlySOPInstanceUID());
@@ -166,7 +187,7 @@ public class Manifest implements Serializable {
 				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
 				.collect(Collectors.toSet()));
 
-		getArcQueries().add(arcQuery);
+		this.getArcQueries().add(arcQuery);
 	}
 
 	/**
@@ -182,7 +203,8 @@ public class Manifest implements Serializable {
 	 * @param connector Connector properties
 	 */
 	private void handleArcQueryWadoAuthentication(ArcQuery arcQuery, ConnectorProperty connector) {
-		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic() || !isRequestAuthenticated;
+		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic()
+				|| !this.isRequestAuthenticated;
 
 		// Basic authentication: set basic authentication url + encode in base64
 		// "login:password" and set it in weblogin field
@@ -203,7 +225,7 @@ public class Manifest implements Serializable {
 			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getOauth2().getUrl());
 			arcQuery.getHttpTags()
 				.add(new HttpTag(HttpHeaders.AUTHORIZATION,
-						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(), accessToken)));
+						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(), this.accessToken)));
 		}
 	}
 

@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.service.impl;
 
 import jakarta.validation.Valid;
@@ -12,13 +23,23 @@ import org.weasis.dicom.param.DicomParam;
 import org.weasis.dicom.param.DicomState;
 import org.weasis.manager.back.enums.SearchCriteriaType;
 import org.weasis.manager.back.model.SearchCriteria;
-import org.weasis.manager.back.model.manifest.*;
+import org.weasis.manager.back.model.manifest.DicomPatientSex;
+import org.weasis.manager.back.model.manifest.Instance;
+import org.weasis.manager.back.model.manifest.Manifest;
+import org.weasis.manager.back.model.manifest.Patient;
+import org.weasis.manager.back.model.manifest.Serie;
+import org.weasis.manager.back.model.manifest.Study;
 import org.weasis.manager.back.model.property.ConnectorProperty;
 import org.weasis.manager.back.service.DicomConnectorQueryService;
 import org.weasis.manager.back.util.ConnectorUtil;
 import org.weasis.manager.back.util.DateTimeUtil;
 
-import java.util.*;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 @Service
@@ -35,7 +56,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Override
 	public void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, Set<String> studyAccessionNumbers,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, studyAccessionNumbers,
+		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, studyAccessionNumbers,
 				SearchCriteriaType.ACCESSION_NUMBER);
 
 		// Update manifest with patients found
@@ -45,7 +66,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Override
 	public void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds,
 			@Valid ConnectorProperty connector, @Valid SearchCriteria searchCriteria) {
-		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, patientIds,
+		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, patientIds,
 				SearchCriteriaType.PATIENT_ID);
 
 		// Apply patient request filters
@@ -58,7 +79,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Override
 	public void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, Set<String> studyInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, studyInstanceUids,
+		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, studyInstanceUids,
 				SearchCriteriaType.STUDY_INSTANCE_UID);
 
 		// Update manifest with patients found
@@ -68,7 +89,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Override
 	public void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, Set<String> seriesInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, seriesInstanceUids,
+		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, seriesInstanceUids,
 				SearchCriteriaType.SERIE_INSTANCE_UID);
 
 		// Update manifest with patients found
@@ -78,7 +99,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Override
 	public void buildFromSopInstanceUidsDicomConnector(Manifest manifest, Set<String> sopInstanceUids,
 			@Valid ConnectorProperty connector) {
-		Set<Patient> patientsFound = retrieveDicomConnectorResults(connector, sopInstanceUids,
+		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, sopInstanceUids,
 				SearchCriteriaType.SOP_INSTANCE_UID);
 
 		// Update manifest with patients found
@@ -96,19 +117,19 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			SearchCriteriaType searchCriteriaType) {
 		Set<Patient> patientsFound = new HashSet<>();
 		if (Objects.equals(SearchCriteriaType.ACCESSION_NUMBER, searchCriteriaType)) {
-			patientsFound = retrieveDicomConnectorResultsFromAccessionNumbers(connector, searchValues);
+			patientsFound = this.retrieveDicomConnectorResultsFromAccessionNumbers(connector, searchValues);
 		}
 		else if (Objects.equals(SearchCriteriaType.PATIENT_ID, searchCriteriaType)) {
-			patientsFound = retrieveDicomConnectorResultsFromPatientIds(connector, searchValues);
+			patientsFound = this.retrieveDicomConnectorResultsFromPatientIds(connector, searchValues);
 		}
 		else if (Objects.equals(SearchCriteriaType.STUDY_INSTANCE_UID, searchCriteriaType)) {
-			patientsFound = retrieveDicomConnectorResultsFromStudyInstanceUids(connector, searchValues);
+			patientsFound = this.retrieveDicomConnectorResultsFromStudyInstanceUids(connector, searchValues);
 		}
 		else if (Objects.equals(SearchCriteriaType.SERIE_INSTANCE_UID, searchCriteriaType)) {
-			patientsFound = retrieveDicomConnectorResultsFromSerieInstanceUids(connector, searchValues);
+			patientsFound = this.retrieveDicomConnectorResultsFromSerieInstanceUids(connector, searchValues);
 		}
 		else if (Objects.equals(SearchCriteriaType.SOP_INSTANCE_UID, searchCriteriaType)) {
-			patientsFound = retrieveDicomConnectorResultsFromSopInstanceUids(connector, searchValues);
+			patientsFound = this.retrieveDicomConnectorResultsFromSopInstanceUids(connector, searchValues);
 		}
 		return patientsFound;
 	}
@@ -125,10 +146,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		Set<Patient> patients = new HashSet<>();
 		accessionNumbers.stream()
 			// Retrieve studies and patient
-			.map(accessionNumber -> retrieveDicomPatientWithStudiesFromAccessionNumber(accessionNumber, connector))
+			.map(accessionNumber -> this.retrieveDicomPatientWithStudiesFromAccessionNumber(accessionNumber, connector))
 			.filter(Objects::nonNull)
 			// Retrieve series and sop instances
-			.forEach(patient -> retrieveDicomSeriesSopInstancesAndUpdatePatients(connector, patients, patient));
+			.forEach(patient -> this.retrieveDicomSeriesSopInstancesAndUpdatePatients(connector, patients, patient));
 		return patients;
 	}
 
@@ -143,10 +164,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		Set<Patient> patients = new HashSet<>();
 		patientIds.stream()
 			// Retrieve studies and patient
-			.map(patientId -> retrieveDicomPatientStudiesFromPatientId(patientId, connector))
+			.map(patientId -> this.retrieveDicomPatientStudiesFromPatientId(patientId, connector))
 			.filter(Objects::nonNull)
 			// Retrieve series and sop instances
-			.forEach(patient -> retrieveDicomSeriesSopInstancesAndUpdatePatients(connector, patients, patient));
+			.forEach(patient -> this.retrieveDicomSeriesSopInstancesAndUpdatePatients(connector, patients, patient));
 		return patients;
 	}
 
@@ -162,10 +183,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		Set<Patient> patients = new HashSet<>();
 		studyInstanceUids.stream()
 			// Retrieve studies and patient
-			.map(studyInstanceUid -> retrieveDicomPatientStudiesFromStudyInstanceUid(studyInstanceUid, connector))
+			.map(studyInstanceUid -> this.retrieveDicomPatientStudiesFromStudyInstanceUid(studyInstanceUid, connector))
 			.filter(Objects::nonNull)
 			// Retrieve series and sop instances
-			.forEach(patient -> retrieveDicomSeriesSopInstancesAndUpdatePatients(connector, patients, patient));
+			.forEach(patient -> this.retrieveDicomSeriesSopInstancesAndUpdatePatients(connector, patients, patient));
 		return patients;
 	}
 
@@ -181,10 +202,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		Set<Patient> patients = new HashSet<>();
 		serieInstanceUids.stream()
 			// Retrieve serie, study and patient
-			.map(serieInstanceUid -> retrieveDicomPatientStudySerieFromSerieInstanceUid(serieInstanceUid, connector))
+			.map(serieInstanceUid -> this.retrieveDicomPatientStudySerieFromSerieInstanceUid(serieInstanceUid,
+					connector))
 			.filter(Objects::nonNull)
 			// Retrieve sop instances
-			.forEach(patient -> retrieveDicomSopInstancesAndUpdatePatients(connector, patients, patient));
+			.forEach(patient -> this.retrieveDicomSopInstancesAndUpdatePatients(connector, patients, patient));
 		return patients;
 	}
 
@@ -200,7 +222,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		Set<Patient> patients = new HashSet<>();
 		sopInstanceUids.stream()
 			// Retrieve serie, study and patient
-			.map(sopInstanceUid -> retrieveDicomPatientStudySerieSopInstanceUidFromSopInstanceUid(sopInstanceUid,
+			.map(sopInstanceUid -> this.retrieveDicomPatientStudySerieSopInstanceUidFromSopInstanceUid(sopInstanceUid,
 					connector))
 			.filter(Objects::nonNull)
 			// Merge in existing patient or add in list of patients
@@ -217,7 +239,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient) {
 		// Retrieve sop instances
-		retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector);
+		this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector);
 
 		// Merge in existing patient or add in list of patients
 		mergeOrAddInPatients(patients, patient);
@@ -232,10 +254,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private void retrieveDicomSeriesSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient) {
 		// Retrieve series
-		retrieveDicomSeriesFromStudyInstanceUid(patient, connector);
+		this.retrieveDicomSeriesFromStudyInstanceUid(patient, connector);
 
 		// Retrieve sop instances
-		retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector);
+		this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector);
 
 		// Merge in existing patient or add in list of patients
 		mergeOrAddInPatients(patients, patient);
@@ -250,10 +272,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies, serie from serie instance uid and
 		// process dicom query
-		List<Attributes> patientStudySerieAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.SERIES,
-				definePatientStudySerieDicomParamsFromSerieInstanceUid(serieInstanceUid), true);
+		List<Attributes> patientStudySerieAttributes = this.retrieveDicomQueryResults(connector,
+				QueryRetrieveLevel.SERIES,
+				this.definePatientStudySerieDicomParamsFromSerieInstanceUid(serieInstanceUid), true);
 
-		return createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
+		return this.createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
 	}
 
 	/**
@@ -266,8 +289,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies from accession number and process
 		// dicom query
-		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-				definePatientStudiesDicomParamsFromAccessionNumber(accessionNumber), false);
+		List<Attributes> patientStudiesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
+				this.definePatientStudiesDicomParamsFromAccessionNumber(accessionNumber), false);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
@@ -279,8 +302,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * @return Patient created
 	 */
 	private Patient retrieveDicomPatientStudiesFromPatientId(String patientId, ConnectorProperty connector) {
-		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-				definePatientStudiesDicomParamsFromPatientId(patientId), false);
+		List<Attributes> patientStudiesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
+				this.definePatientStudiesDicomParamsFromPatientId(patientId), false);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
@@ -295,8 +318,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies from study instance uid and process
 		// dicom query
-		List<Attributes> patientStudiesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-				definePatientStudiesDicomParamsFromStudyInstanceUid(studyInstanceUid), false);
+		List<Attributes> patientStudiesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
+				this.definePatientStudiesDicomParamsFromStudyInstanceUid(studyInstanceUid), false);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
@@ -312,11 +335,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			ConnectorProperty connector) {
 		// Define query to retrieve patient,studies, serie, instance from sop instance uid
 		// and process dicom query
-		List<Attributes> patientStudySerieSopInstanceAttributes = retrieveDicomQueryResults(connector,
+		List<Attributes> patientStudySerieSopInstanceAttributes = this.retrieveDicomQueryResults(connector,
 				QueryRetrieveLevel.IMAGE,
-				definePatientStudySerieSopInstanceDicomParamsFromSopInstanceUid(sopInstanceUid), true);
+				this.definePatientStudySerieSopInstanceDicomParamsFromSopInstanceUid(sopInstanceUid), true);
 
-		return createPatientFromPatientStudySerieSopInstanceAttributes(patientStudySerieSopInstanceAttributes,
+		return this.createPatientFromPatientStudySerieSopInstanceAttributes(patientStudySerieSopInstanceAttributes,
 				connector);
 	}
 
@@ -384,7 +407,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		if (optionalPatientStudySerieSopInstanceAttributes.isPresent()) {
 			Attributes patientStudySerieSopInstanceAttribute = optionalPatientStudySerieSopInstanceAttributes.get();
 			// Instance
-			Instance instance = buildSopInstanceFromAttribute(patientStudySerieSopInstanceAttribute);
+			Instance instance = this.buildSopInstanceFromAttribute(patientStudySerieSopInstanceAttribute);
 			// Serie
 			Serie serie = buildSerieFromAttribute(connector, patientStudySerieSopInstanceAttribute);
 			// Study
@@ -510,8 +533,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private void retrieveDicomSeriesFromStudyInstanceUid(Patient patient, ConnectorProperty connector) {
 		patient.getStudies().forEach(study -> {
 			// Define and process dicom query to retrieve series from study instance uid
-			List<Attributes> seriesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.SERIES,
-					defineSeriesDicomParamsFromStudyInstanceUid(study.getStudyInstanceUID()), false);
+			List<Attributes> seriesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.SERIES,
+					this.defineSeriesDicomParamsFromStudyInstanceUid(study.getStudyInstanceUID()), false);
 			// Retrieve series from attributes and update study
 			study
 				.setSeries(seriesAttributes.stream()
@@ -533,9 +556,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		patient.getStudies().forEach(study -> study.getSeries().forEach(serie -> {
 			// Define and process dicom query to retrieve sop instances from serie
 			// instance uid and study instance uid
-			List<Attributes> sopInstancesAttributes = retrieveDicomQueryResults(connector, QueryRetrieveLevel.IMAGE,
-					defineSopInstanceDicomParamsFromStudySerieInstanceUids(study.getStudyInstanceUID(),
-							serie.getSeriesInstanceUID()),
+			List<Attributes> sopInstancesAttributes = this.retrieveDicomQueryResults(connector,
+					QueryRetrieveLevel.IMAGE, this.defineSopInstanceDicomParamsFromStudySerieInstanceUids(
+							study.getStudyInstanceUID(), serie.getSeriesInstanceUID()),
 					false);
 
 			// Retrieve instances from attributes and update serie

@@ -43,12 +43,12 @@ class WeasisProfileServiceImplTest {
 
 		// Mock repositories
 		// Profile
-		Mockito.when(preferenceRepositoryMock.findByTargetName(Mockito.anyString()))
+		Mockito.when(this.preferenceRepositoryMock.findByTargetName(Mockito.anyString()))
 			.thenReturn(Collections.singletonList(preferenceEntity));
-		Mockito.when(profileRepositoryMock.findAll()).thenReturn(Collections.singletonList(profile));
+		Mockito.when(this.profileRepositoryMock.findAll()).thenReturn(Collections.singletonList(profile));
 
 		// Build mocked service
-		profileService = new ProfileServiceImpl(profileRepositoryMock, preferenceRepositoryMock);
+		this.profileService = new ProfileServiceImpl(this.profileRepositoryMock, this.preferenceRepositoryMock);
 	}
 
 	/**
@@ -59,11 +59,11 @@ class WeasisProfileServiceImplTest {
 	@Test
 	void readProfilesTest() throws SQLException {
 		// Call service
-		List<WeasisProfile> weasisProfiles = profileService.readProfiles("user");
+		List<WeasisProfile> weasisProfiles = this.profileService.readProfiles("user");
 
 		// Test results
 		assertEquals(1, weasisProfiles.size());
-		Mockito.verify(preferenceRepositoryMock, Mockito.times(1)).findByTargetName(Mockito.anyString());
+		Mockito.verify(this.preferenceRepositoryMock, Mockito.times(1)).findByTargetName(Mockito.anyString());
 		assertEquals(Long.valueOf(1), weasisProfiles.get(0).getId());
 		assertEquals("Profile Name", weasisProfiles.get(0).getName());
 	}
@@ -76,11 +76,11 @@ class WeasisProfileServiceImplTest {
 	@Test
 	void getAllProfilesTest() throws SQLException {
 		// Call service
-		List<WeasisProfile> profiles = profileService.getAllProfiles();
+		List<WeasisProfile> profiles = this.profileService.getAllProfiles();
 
 		// Test results
 		assertEquals(1, profiles.size());
-		Mockito.verify(profileRepositoryMock, Mockito.times(1)).findAll();
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).findAll();
 		assertEquals(Long.valueOf(1), profiles.get(0).getId());
 		assertEquals("Profile Name", profiles.get(0).getName());
 	}

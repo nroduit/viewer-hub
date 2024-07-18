@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
@@ -18,7 +29,7 @@ public class WeasisModules {
 	}
 
 	public List<WeasisModule> getWeasisModules() {
-		return weasisModules;
+		return this.weasisModules;
 	}
 
 	public void setWeasisModules(List<WeasisModule> weasisModules) {
@@ -31,16 +42,16 @@ public class WeasisModules {
 		if (this == o) {
 			return true;
 		}
-		if (o == null || getClass() != o.getClass()) {
+		if (o == null || this.getClass() != o.getClass()) {
 			return false;
 		}
 		WeasisModules that = (WeasisModules) o;
-		return Objects.equals(weasisModules, that.weasisModules);
+		return Objects.equals(this.weasisModules, that.weasisModules);
 	}
 
 	@Override
 	public int hashCode() {
-		return Objects.hash(weasisModules);
+		return Objects.hash(this.weasisModules);
 	}
 
 }

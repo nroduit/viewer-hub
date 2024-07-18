@@ -1,3 +1,15 @@
+/*
+ *
+ *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
+ *  *
+ *  * This program and the accompanying materials are made available under the terms of the Eclipse
+ *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *  *
+ *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.controller;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -79,13 +91,15 @@ class GroupControllerTest {
 		GroupEntity groupEntity = GroupRepositoryTest.buildGroup(group, targetA);
 
 		// Mock service
-		doNothing().when(targetService)
+		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.USER_GROUP)))
 			.thenReturn(group);
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
 			.thenReturn(targetA);
-		Mockito.when(groupService.createGroupAssociation(Mockito.any(), Mockito.any()))
+		Mockito.when(this.groupService.createGroupAssociation(Mockito.any(), Mockito.any()))
 			.thenReturn(Collections.singletonList(groupEntity));
 
 		// Call service and test results
@@ -133,13 +147,15 @@ class GroupControllerTest {
 		GroupEntity groupEntity = GroupRepositoryTest.buildGroup(group, targetA);
 
 		// Mock service
-		doNothing().when(targetService)
+		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.HOST_GROUP)))
 			.thenReturn(group);
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(targetA);
-		Mockito.when(groupService.createGroupAssociation(Mockito.any(), Mockito.any()))
+		Mockito.when(this.groupService.createGroupAssociation(Mockito.any(), Mockito.any()))
 			.thenReturn(Collections.singletonList(groupEntity));
 
 		// Call service and test results
@@ -178,7 +194,7 @@ class GroupControllerTest {
 	@Test
 	void shouldAssociateUsersToUserGroupCaseError() throws Exception {
 		// Mock service
-		doThrow(ParameterException.class).when(targetService)
+		doThrow(ParameterException.class).when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
@@ -216,7 +232,7 @@ class GroupControllerTest {
 	void shouldAssociateHostsToHostGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService)
+		doThrow(ParameterException.class).when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
@@ -258,13 +274,15 @@ class GroupControllerTest {
 		TargetEntity targetA = GroupRepositoryTest.buildTarget(true, 333L, "aaaa", TargetType.USER);
 
 		// Mock service
-		doNothing().when(targetService)
+		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.USER_GROUP)))
 			.thenReturn(group);
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.USER)))
 			.thenReturn(targetA);
-		Mockito.doNothing().when(groupService).deleteMembers(Mockito.any(), Mockito.any());
+		Mockito.doNothing().when(this.groupService).deleteMembers(Mockito.any(), Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -307,13 +325,15 @@ class GroupControllerTest {
 		TargetEntity targetA = GroupRepositoryTest.buildTarget(true, 333L, "aaaa", TargetType.HOST);
 
 		// Mock service
-		doNothing().when(targetService)
+		doNothing().when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST_GROUP)))
+		Mockito
+			.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(),
+					Mockito.eq(TargetType.HOST_GROUP)))
 			.thenReturn(group);
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.eq(TargetType.HOST)))
 			.thenReturn(targetA);
-		Mockito.doNothing().when(groupService).deleteMembers(Mockito.any(), Mockito.any());
+		Mockito.doNothing().when(this.groupService).deleteMembers(Mockito.any(), Mockito.any());
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf())
@@ -354,7 +374,7 @@ class GroupControllerTest {
 	void shouldDeleteUsersFromUserGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService)
+		doThrow(ParameterException.class).when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
@@ -393,7 +413,7 @@ class GroupControllerTest {
 	void shouldDeleteHostsFromHostGroupCaseError() throws Exception {
 
 		// Mock service
-		doThrow(ParameterException.class).when(targetService)
+		doThrow(ParameterException.class).when(this.targetService)
 			.checkParametersAssociation(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.anyString());
 
 		// Call service and test results
@@ -432,7 +452,7 @@ class GroupControllerTest {
 		TargetEntity groupB = GroupRepositoryTest.buildTarget(true, 999L, "groupNameB", TargetType.USER_GROUP);
 
 		// Mock service
-		Mockito.when(targetService.retrieveTargetsByType(Mockito.any())).thenReturn(Arrays.asList(groupA, groupB));
+		Mockito.when(this.targetService.retrieveTargetsByType(Mockito.any())).thenReturn(Arrays.asList(groupA, groupB));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -463,7 +483,7 @@ class GroupControllerTest {
 		TargetEntity groupB = GroupRepositoryTest.buildTarget(true, 999L, "groupNameB", TargetType.HOST_GROUP);
 
 		// Mock service
-		Mockito.when(targetService.retrieveTargetsByType(Mockito.any())).thenReturn(Arrays.asList(groupA, groupB));
+		Mockito.when(this.targetService.retrieveTargetsByType(Mockito.any())).thenReturn(Arrays.asList(groupA, groupB));
 
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
@@ -537,8 +557,9 @@ class GroupControllerTest {
 		TargetEntity userB = GroupRepositoryTest.buildTarget(true, 999L, "userB", TargetType.USER);
 
 		// Mock service
-		Mockito.when(targetService.retrieveTargetsByIds(Mockito.anyList())).thenReturn(Arrays.asList(userA, userB));
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
+		Mockito.when(this.targetService.retrieveTargetsByIds(Mockito.anyList()))
+			.thenReturn(Arrays.asList(userA, userB));
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
 			.thenReturn(group);
 
 		// Call service and test results
@@ -572,8 +593,9 @@ class GroupControllerTest {
 		TargetEntity hostB = GroupRepositoryTest.buildTarget(true, 999L, "hostB", TargetType.HOST);
 
 		// Mock service
-		Mockito.when(targetService.retrieveTargetsByIds(Mockito.anyList())).thenReturn(Arrays.asList(hostA, hostB));
-		Mockito.when(targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
+		Mockito.when(this.targetService.retrieveTargetsByIds(Mockito.anyList()))
+			.thenReturn(Arrays.asList(hostA, hostB));
+		Mockito.when(this.targetService.retrieveTargetByNameAndType(Mockito.anyString(), Mockito.any(TargetType.class)))
 			.thenReturn(group);
 
 		// Call service and test results

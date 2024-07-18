@@ -1,3 +1,14 @@
+/*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
+ *
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *
+ */
+
 package org.weasis.manager.back.model;
 
 import org.weasis.manager.back.enums.TargetType;
@@ -14,7 +25,7 @@ public class AssociationModelFilter {
 	private String belongToMemberOf = "";
 
 	public String getTargetName() {
-		return targetName;
+		return this.targetName;
 	}
 
 	public void setTargetName(String targetName) {
@@ -22,7 +33,7 @@ public class AssociationModelFilter {
 	}
 
 	public TargetType getTargetType() {
-		return targetType;
+		return this.targetType;
 	}
 
 	public void setTargetType(TargetType targetType) {
@@ -30,7 +41,7 @@ public class AssociationModelFilter {
 	}
 
 	public String getBelongToMemberOf() {
-		return belongToMemberOf;
+		return this.belongToMemberOf;
 	}
 
 	public void setBelongToMemberOf(String belongToMemberOf) {
