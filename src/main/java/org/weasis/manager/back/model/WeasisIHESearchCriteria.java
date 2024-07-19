@@ -11,27 +11,40 @@
 
 package org.weasis.manager.back.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.ToString;
 import org.weasis.manager.back.enums.IHERequestType;
 import org.weasis.manager.back.model.validator.IHERequiredParameter;
 import org.weasis.manager.back.util.StringUtil;
 
 import java.time.LocalDateTime;
 import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 /**
  * Model which represents the search criteria when launching Weasis with a IHE query
  */
+@Getter
 @IHERequiredParameter
+@ToString
+@EqualsAndHashCode(callSuper = true)
 public class WeasisIHESearchCriteria extends SearchCriteria {
 
+	@Schema(description = "IHE request type. Value can only be STUDY or PATIENT", name = "requestType",
+			type = "IHERequestType", example = "STUDY")
 	private IHERequestType requestType;
 
+	@Schema(description = "Patient Id to look for", name = "patientID", type = "String", example = "123")
 	private String patientID;
 
+	@Schema(description = "Study UIDs to look for", name = "studyUID", type = "Set<String>",
+			example = "1.3.6.1.4.1.237391,1.3.6.1.4.1.237392,1.3.6.1.4.1.237393")
 	private Set<String> studyUID;
 
+	@Schema(description = "Accession numbers to look for", name = "accessionNumber", type = "Set<String>",
+			example = "A123,A456,A789")
 	private Set<String> accessionNumber;
 
 	// Not handle yet
@@ -53,118 +66,44 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	 * Constructor
 	 */
 	public WeasisIHESearchCriteria() {
-
 		this.studyUID = new HashSet<>();
 		this.accessionNumber = new HashSet<>();
-	}
-
-	public IHERequestType getRequestType() {
-		return this.requestType;
 	}
 
 	public void setRequestType(IHERequestType requestType) {
 		this.requestType = requestType;
 	}
 
-	public String getPatientID() {
-		return this.patientID;
-	}
-
 	public void setPatientID(String patientID) {
 		this.patientID = patientID;
-	}
-
-	public String getPatientName() {
-		return this.patientName;
 	}
 
 	public void setPatientName(String patientName) {
 		this.patientName = patientName;
 	}
 
-	public LocalDateTime getPatientBirthDate() {
-		return this.patientBirthDate;
-	}
-
 	public void setPatientBirthDate(LocalDateTime patientBirthDate) {
 		this.patientBirthDate = patientBirthDate;
-	}
-
-	public String getViewerType() {
-		return this.viewerType;
 	}
 
 	public void setViewerType(String viewerType) {
 		this.viewerType = viewerType;
 	}
 
-	public Boolean getDiagnosticQuality() {
-		return this.diagnosticQuality;
-	}
-
 	public void setDiagnosticQuality(Boolean diagnosticQuality) {
 		this.diagnosticQuality = diagnosticQuality;
-	}
-
-	public Boolean getKeyImagesOnly() {
-		return this.keyImagesOnly;
 	}
 
 	public void setKeyImagesOnly(Boolean keyImagesOnly) {
 		this.keyImagesOnly = keyImagesOnly;
 	}
 
-	public Set<String> getStudyUID() {
-		return this.studyUID;
-	}
-
 	public void setStudyUID(Set<String> studyUID) {
 		this.studyUID = StringUtil.splitCommaSeparatedValuesToList(studyUID);
 	}
 
-	public Set<String> getAccessionNumber() {
-		return this.accessionNumber;
-	}
-
 	public void setAccessionNumber(Set<String> accessionNumber) {
 		this.accessionNumber = StringUtil.splitCommaSeparatedValuesToList(accessionNumber);
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || this.getClass() != o.getClass()) {
-			return false;
-		}
-		if (!super.equals(o)) {
-			return false;
-		}
-		WeasisIHESearchCriteria that = (WeasisIHESearchCriteria) o;
-		return this.requestType == that.requestType && Objects.equals(this.patientID, that.patientID)
-				&& Objects.equals(this.studyUID, that.studyUID)
-				&& Objects.equals(this.accessionNumber, that.accessionNumber)
-				&& Objects.equals(this.patientName, that.patientName)
-				&& Objects.equals(this.patientBirthDate, that.patientBirthDate)
-				&& Objects.equals(this.viewerType, that.viewerType)
-				&& Objects.equals(this.diagnosticQuality, that.diagnosticQuality)
-				&& Objects.equals(this.keyImagesOnly, that.keyImagesOnly);
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(super.hashCode(), this.requestType, this.patientID, this.studyUID, this.accessionNumber,
-				this.patientName, this.patientBirthDate, this.viewerType, this.diagnosticQuality, this.keyImagesOnly);
-	}
-
-	@Override
-	public String toString() {
-		return "\nWeasisIHESearchCriteria{\n" + super.toString() + "\n" + "requestType=" + this.requestType
-				+ ",\npatientID='" + this.patientID + '\'' + ",\nstudyUID=" + this.studyUID + ",\naccessionNumber="
-				+ this.accessionNumber + ",\npatientName='" + this.patientName + '\'' + ",\npatientBirthDate="
-				+ this.patientBirthDate + ",\nviewerType='" + this.viewerType + '\'' + ",\ndiagnosticQuality="
-				+ this.diagnosticQuality + ",\nkeyImagesOnly=" + this.keyImagesOnly + '}';
 	}
 
 }

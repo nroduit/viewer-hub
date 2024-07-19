@@ -13,6 +13,9 @@ package org.weasis.manager.back.model;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonSetter;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 import org.weasis.manager.back.model.manifest.Patient;
 import org.weasis.manager.back.model.validator.ExistingConnector;
 import org.weasis.manager.back.util.StringUtil;
@@ -31,36 +34,63 @@ import java.util.stream.Collectors;
 import static org.weasis.core.util.StringUtil.deAccent;
 
 @ExistingConnector
+@ToString
+@EqualsAndHashCode
 public abstract class SearchCriteria implements Serializable {
 
 	@Serial
 	private static final long serialVersionUID = 3062479886665643364L;
 
+	@Schema(description = "Used to modify the properties of the launcher", name = "pro", type = "List<String>",
+			example = "weasis.export.dicom true")
 	private List<String> pro = new ArrayList<>();
 
+	@Schema(description = "Provide user context for the request. Used to retrieve specific properties depending on user/user group",
+			name = "user", type = "String", example = "abcd")
 	private String user;
 
+	@Schema(description = "Provide host context for the request. Used to retrieve specific properties depending on host/host group",
+			name = "host", type = "String", example = "pc-1234")
 	private String host;
 
+	@Schema(description = "Define the client making the request", name = "client", type = "String", example = "compacs")
 	private String client;
 
+	@Schema(description = "[DEPRECATED][MARK_AS_REMOVAL] Define the context to use for the launcher. Will be replaced by 'config'",
+			name = "extCfg", type = "String", example = "dicomizer")
 	private String extCfg;
 
+	@Schema(description = "Define the context to use for the launcher.", name = "config", type = "String",
+			example = "dicomizer")
 	private String config;
 
+	@Schema(description = "Argument for the launcher", name = "arg", type = "List<String>",
+			example = "$dicom:close –all")
 	private List<String> arg = new ArrayList<>();
 
+	@Schema(description = "Request should be done by using these archives in parameter", name = "archive",
+			type = "LinkedHashSet<String>", example = "vnaDb, vnaDicom, pacsDcm4chee")
 	private LinkedHashSet<String> archive = new LinkedHashSet<>();
 
 	// Patient request filters
+	@Schema(description = "Filter the results depending on StudyDateTime (min)", name = "lowerDateTime",
+			type = "LocalDateTime", example = "2024-07-19T10:15:30")
 	private LocalDateTime lowerDateTime;
 
+	@Schema(description = "Filter the results depending on StudyDateTime (max)", name = "upperDateTime",
+			type = "LocalDateTime", example = "2024-07-19T10:15:30")
 	private LocalDateTime upperDateTime;
 
+	@Schema(description = "Provide the most recent studies (compared by StudyDateTime) and limit the number of results by this parameter",
+			name = "mostRecentResults", type = "Integer", example = "5")
 	private Integer mostRecentResults;
 
+	@Schema(description = "Filter the result of the request depending on the modalities in the study",
+			name = "modalitiesInStudy", type = "Set<String>", example = "XC, CT")
 	private Set<String> modalitiesInStudy = new HashSet<>();
 
+	@Schema(description = "Filter the result of the request depending of the content of the Study description",
+			name = "containsInDescription", type = "Set<String>", example = "abc, def")
 	private Set<String> containsInDescription = new HashSet<>();
 
 	public LocalDateTime getLowerDateTime() {
@@ -245,43 +275,6 @@ public abstract class SearchCriteria implements Serializable {
 					.anyMatch(serie -> this.modalitiesInStudy.contains(serie.getModality())))
 				.collect(Collectors.toSet())));
 		}
-	}
-
-	@Override
-	public boolean equals(Object o) {
-		if (this == o) {
-			return true;
-		}
-		if (o == null || this.getClass() != o.getClass()) {
-			return false;
-		}
-		SearchCriteria that = (SearchCriteria) o;
-		return Objects.equals(this.pro, that.pro) && Objects.equals(this.user, that.user)
-				&& Objects.equals(this.host, that.host) && Objects.equals(this.client, that.client)
-				&& Objects.equals(this.extCfg, that.extCfg) && Objects.equals(this.config, that.config)
-				&& Objects.equals(this.arg, that.arg) && Objects.equals(this.archive, that.archive)
-				&& Objects.equals(this.lowerDateTime, that.lowerDateTime)
-				&& Objects.equals(this.upperDateTime, that.upperDateTime)
-				&& Objects.equals(this.mostRecentResults, that.mostRecentResults)
-				&& Objects.equals(this.modalitiesInStudy, that.modalitiesInStudy)
-				&& Objects.equals(this.containsInDescription, that.containsInDescription);
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.pro, this.user, this.host, this.client, this.extCfg, this.config, this.arg,
-				this.archive, this.lowerDateTime, this.upperDateTime, this.mostRecentResults, this.modalitiesInStudy,
-				this.containsInDescription);
-	}
-
-	@Override
-	public String toString() {
-		return "SearchCriteria{" + "pro=" + this.pro + ", user='" + this.user + '\'' + ", host='" + this.host + '\''
-				+ ", client='" + this.client + '\'' + ", extCfg='" + this.extCfg + '\'' + ", config='" + this.config
-				+ '\'' + ", arg=" + this.arg + ", archive=" + this.archive + ", lowerDateTime=" + this.lowerDateTime
-				+ ", upperDateTime=" + this.upperDateTime + ", mostRecentResults=" + this.mostRecentResults
-				+ ", modalitiesInStudy=" + this.modalitiesInStudy + ", containsInDescription="
-				+ this.containsInDescription + '}';
 	}
 
 }
