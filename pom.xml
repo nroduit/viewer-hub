@@ -46,7 +46,6 @@
         <awssdk.version>2.21.29</awssdk.version>
         <springdoc-openapi-ui.version>1.7.0</springdoc-openapi-ui.version>
         <io.awspring.cloud.version>3.2.0-M1</io.awspring.cloud.version>
-        <archunit.skip>true</archunit.skip>
     </properties>
 
     <dependencyManagement>
@@ -371,13 +370,6 @@
                 </executions>
                 <groupId>com.vaadin</groupId>
                 <version>${vaadin.version}</version>
-            </plugin>
-            <plugin>
-                <groupId>com.societegenerale.commons</groupId>
-                <artifactId>arch-unit-maven-plugin</artifactId>
-                <configuration>
-                    <skip>${archunit.skip}</skip>
-                </configuration>
             </plugin>
         </plugins>
     </build>

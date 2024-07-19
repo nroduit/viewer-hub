@@ -13,7 +13,6 @@ package org.weasis.manager.back.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.stereotype.Repository;
 import org.weasis.manager.back.entity.PreferenceEntity;
 
 import java.util.List;
@@ -21,19 +20,18 @@ import java.util.List;
 /**
  * Repository for the entity Preference.
  */
-@Repository
 public interface PreferenceRepository extends JpaRepository<PreferenceEntity, Long>, JpaSpecificationExecutor {
 
 	/**
 	 * Get all the PreferenceEntity with target name in parameter
-	 * @param targetName Target name to look for
-	 * @return List of preference entities matching the target name in parameter
+	 * @param targetName target name to look for
+	 * @return list of preference entities matching the target name in parameter
 	 */
 	List<PreferenceEntity> findByTargetName(String targetName);
 
 	/**
 	 * Check if the preference corresponding to the name in parameter exists
-	 * @param targetName Preference name to look for
+	 * @param targetName preference name to look for
 	 * @return true if the preference with the given username exists
 	 */
 	boolean existsByTargetName(String targetName);

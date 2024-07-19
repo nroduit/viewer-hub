@@ -13,7 +13,6 @@ package org.weasis.manager.back.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.JpaSpecificationExecutor;
-import org.springframework.stereotype.Repository;
 import org.weasis.manager.back.entity.LaunchConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntity;
 import org.weasis.manager.back.entity.OverrideConfigEntityPK;
@@ -24,16 +23,15 @@ import java.util.List;
 /**
  * Repository for the entity OverrideConfig.
  */
-@Repository
 public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEntity, OverrideConfigEntityPK>,
 		JpaSpecificationExecutor<OverrideConfigEntity> {
 
 	/**
 	 * Check that the package version (ex: xx.xx.xx-QUALIFIER)/ config (ex:3d) / target
 	 * exists in the OverrideConfig repository
-	 * @param packageVersionId Package version to evaluate
-	 * @param launchConfigId Launch Config to evaluate
-	 * @param targetId Target to evaluate
+	 * @param packageVersionId package version to evaluate
+	 * @param launchConfigId launch Config to evaluate
+	 * @param targetId target to evaluate
 	 * @return true if the override config exists
 	 */
 	boolean existsByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
@@ -41,41 +39,41 @@ public interface OverrideConfigRepository extends JpaRepository<OverrideConfigEn
 
 	/**
 	 * Find by Package Version Id, Launch ConfigId And Target Id
-	 * @param packageVersionId Package version Id
-	 * @param launchConfigId Launch Config Id
-	 * @param targetId Target Id
-	 * @return OverrideConfigEntity found
+	 * @param packageVersionId poackage version Id
+	 * @param launchConfigId launch Config Id
+	 * @param targetId target Id
+	 * @return overrideConfigEntity found
 	 */
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetId(Long packageVersionId, Long launchConfigId,
 			Long targetId);
 
 	/**
 	 * Find by Package Version Id, Launch ConfigId And Target name
-	 * @param packageVersionId Package version Id
-	 * @param launchConfigId Launch Config Id
-	 * @param targetName Target Name
-	 * @return OverrideConfigEntity found
+	 * @param packageVersionId package version Id
+	 * @param launchConfigId launch Config Id
+	 * @param targetName target Name
+	 * @return overrideConfigEntity found
 	 */
 	OverrideConfigEntity findByPackageVersionIdAndLaunchConfigIdAndTargetName(Long packageVersionId,
 			Long launchConfigId, String targetName);
 
 	/**
 	 * Find by Package Version Id
-	 * @param packageVersionId Package version Id
-	 * @return OverrideConfigEntities found
+	 * @param packageVersionId package version Id
+	 * @return overrideConfigEntities found
 	 */
 	List<OverrideConfigEntity> findByPackageVersionId(Long packageVersionId);
 
 	/**
 	 * Delete all OverrideConfig entities by package version
-	 * @param packageVersion Package version to evaluate
+	 * @param packageVersion package version to evaluate
 	 */
 	void deleteByPackageVersion(PackageVersionEntity packageVersion);
 
 	/**
 	 * Delete all OverrideConfig entities by package version and launch config
-	 * @param packageVersion Package version to evaluate
-	 * @param launchConfig Launch Config to evaluate
+	 * @param packageVersion package version to evaluate
+	 * @param launchConfig launch Config to evaluate
 	 */
 	void deleteByPackageVersionAndLaunchConfig(PackageVersionEntity packageVersion, LaunchConfigEntity launchConfig);
 
