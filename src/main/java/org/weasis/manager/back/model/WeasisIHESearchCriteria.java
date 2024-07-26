@@ -16,7 +16,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import org.weasis.manager.back.enums.IHERequestType;
-import org.weasis.manager.back.model.validator.IHERequiredParameter;
+import org.weasis.manager.back.model.validator.RequiredIHEParameter;
 import org.weasis.manager.back.util.StringUtil;
 
 import java.time.LocalDateTime;
@@ -27,7 +27,7 @@ import java.util.Set;
  * Model which represents the search criteria when launching Weasis with a IHE query
  */
 @Getter
-@IHERequiredParameter
+@RequiredIHEParameter
 @ToString
 @EqualsAndHashCode(callSuper = true)
 public class WeasisIHESearchCriteria extends SearchCriteria {
@@ -48,18 +48,24 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	private Set<String> accessionNumber;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "patientName", type = "String", example = "Not handle yet")
 	private String patientName;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "patientBirthDate", type = "LocalDateTime",
+			example = "Not handle yet")
 	private LocalDateTime patientBirthDate;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "viewerType", type = "String", example = "Not handle yet")
 	private String viewerType;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "diagnosticQuality", type = "Boolean", example = "Not handle yet")
 	private Boolean diagnosticQuality;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "keyImagesOnly", type = "Boolean", example = "Not handle yet")
 	private Boolean keyImagesOnly;
 
 	/**

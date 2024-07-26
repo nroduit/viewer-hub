@@ -1,12 +1,11 @@
 /*
+ *  Copyright (c) 2022-2024 Weasis Team and other contributors.
  *
- *  * Copyright (c) 2022-20xx Weasis Team and other contributors.
- *  *
- *  * This program and the accompanying materials are made available under the terms of the Eclipse
- *  * Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
- *  * License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
- *  *
- *  * SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
+ *  This program and the accompanying materials are made available under the terms of the Eclipse
+ *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
+ *  License, Version 2.0 which is available at https://www.apache.org/licenses/LICENSE-2.0.
+ *
+ *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  *
  */
 
@@ -57,7 +56,7 @@ import static org.mockito.Mockito.doThrow;
 @ExtendWith(SpringExtension.class)
 // @WebFluxTest(controllers = LaunchPreferenceController.class)
 @WebMvcTest(controllers = LaunchPreferenceController.class)
-class LaunchPreferenceControllerTest {
+class LaunchPreferenceControllerIntegrationTests {
 
 	private MockMvc mockMvc;
 
@@ -185,7 +184,7 @@ class LaunchPreferenceControllerTest {
 		// "<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch></Launches>");
 		this.mockMvc
-			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "vm-01035"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
@@ -233,7 +232,7 @@ class LaunchPreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc
-			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "vm-01035"))
 			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 

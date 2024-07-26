@@ -11,48 +11,30 @@
 
 package org.weasis.manager.back.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.Setter;
+
 import java.io.Serial;
 import java.io.Serializable;
 
+@Setter
+@Getter
+@AllArgsConstructor
 public class Message implements Serializable {
 
 	@Serial
 	private static final long serialVersionUID = -6985321657421271943L;
 
+	@Schema(description = "Logging level of the message", name = "level", type = "MessageLevel", example = "INFO")
 	private MessageLevel level;
 
+	@Schema(description = "Format of the message (TEXT or HTML)", name = "format", type = "MessageFormat",
+			example = "HTML")
 	private MessageFormat format;
 
+	@Schema(description = "Text of the message", name = "text", type = "String", example = "abcdef")
 	private String text;
-
-	public Message(MessageLevel level, MessageFormat format, String text) {
-		this.level = level;
-		this.format = format;
-		this.text = text;
-	}
-
-	public MessageLevel getLevel() {
-		return this.level;
-	}
-
-	public void setLevel(MessageLevel level) {
-		this.level = level;
-	}
-
-	public MessageFormat getFormat() {
-		return this.format;
-	}
-
-	public void setFormat(MessageFormat format) {
-		this.format = format;
-	}
-
-	public String getText() {
-		return this.text;
-	}
-
-	public void setText(String text) {
-		this.text = text;
-	}
 
 }

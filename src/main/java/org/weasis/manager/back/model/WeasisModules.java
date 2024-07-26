@@ -14,44 +14,25 @@ package org.weasis.manager.back.model;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlElementWrapper;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlProperty;
 import com.fasterxml.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
-import java.util.List;
-import java.util.Objects;
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.Setter;
 
+import java.util.List;
+
+@Setter
+@Getter
+@EqualsAndHashCode
+@AllArgsConstructor
 @JacksonXmlRootElement(localName = "weasisModules")
 public class WeasisModules {
 
 	@JacksonXmlProperty(localName = "weasisModule")
 	@JacksonXmlElementWrapper(useWrapping = false)
+	@Schema(description = "Weasis modules", name = "weasisModules", type = "List<WeasisModule>",
+			example = "weasis-core-ui, weasis-dicom-viewer2d")
 	List<WeasisModule> weasisModules;
-
-	public WeasisModules(List<WeasisModule> weasisModules) {
-		this.weasisModules = weasisModules;
-	}
-
-	public List<WeasisModule> getWeasisModules() {
-		return this.weasisModules;
-	}
-
-	public void setWeasisModules(List<WeasisModule> weasisModules) {
-		this.weasisModules = weasisModules;
-	}
-
-	@Override
-	public boolean equals(Object o) {
-
-		if (this == o) {
-			return true;
-		}
-		if (o == null || this.getClass() != o.getClass()) {
-			return false;
-		}
-		WeasisModules that = (WeasisModules) o;
-		return Objects.equals(this.weasisModules, that.weasisModules);
-	}
-
-	@Override
-	public int hashCode() {
-		return Objects.hash(this.weasisModules);
-	}
 
 }

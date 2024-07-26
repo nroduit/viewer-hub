@@ -11,42 +11,28 @@
 
 package org.weasis.manager.back.model;
 
+import io.swagger.v3.oas.annotations.media.Schema;
+import lombok.Getter;
+import lombok.Setter;
 import org.weasis.manager.back.enums.TargetType;
 
 /**
  * AssociationModel Filters
  */
+@Setter
+@Getter
 public class AssociationModelFilter {
 
+	@Schema(description = "Name of the target", name = "targetName", type = "String", example = "user-1")
 	private String targetName = "";
 
+	@Schema(description = "Type of the target define by TargetType", name = "targetType", type = "TargetType",
+			example = "USER")
 	private TargetType targetType;
 
+	@Schema(description = "Define the association of the target (group: members, user/host: groups)",
+			name = "belongToMemberOf", type = "String", example = "USER-GROUP")
 	private String belongToMemberOf = "";
-
-	public String getTargetName() {
-		return this.targetName;
-	}
-
-	public void setTargetName(String targetName) {
-		this.targetName = targetName;
-	}
-
-	public TargetType getTargetType() {
-		return this.targetType;
-	}
-
-	public void setTargetType(TargetType targetType) {
-		this.targetType = targetType;
-	}
-
-	public String getBelongToMemberOf() {
-		return this.belongToMemberOf;
-	}
-
-	public void setBelongToMemberOf(String belongToMemberOf) {
-		this.belongToMemberOf = belongToMemberOf;
-	}
 
 	/**
 	 * Check if the row should be filtered

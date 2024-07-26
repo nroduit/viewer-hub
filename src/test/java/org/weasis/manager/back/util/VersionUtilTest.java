@@ -7,28 +7,28 @@ import static org.assertj.core.api.Assertions.assertThat;
 class VersionUtilTest {
 
 	@Test
-	void when_versionWithQualifier_should_retrieveOnlyVersion() {
+	void should_retrieveOnlyVersion_when_versionWithQualifier() {
 		String versionToTest = "4.2.0-HUG";
 		String toTest = VersionUtil.retrieveVersionWithoutQualifier(versionToTest);
 		assertThat(toTest).isEqualTo("4.2.0");
 	}
 
 	@Test
-	void when_versionWithQualifier_should_retrieveOnlyQualifier() {
+	void should_retrieveOnlyQualifier_when_versionWithQualifier() {
 		String versionToTest = "4.2.0-HUG";
 		String toTest = VersionUtil.retrieveQualifierWithoutVersion(versionToTest);
 		assertThat(toTest).isEqualTo("-HUG");
 	}
 
 	@Test
-	void when_versionWithoutQualifier_should_retrieveVersionRequested() {
+	void should_retrieveVersionRequested_when_versionWithoutQualifier() {
 		String versionToTest = "4.2.0";
 		String toTest = VersionUtil.retrieveVersionWithoutQualifier(versionToTest);
 		assertThat(toTest).isEqualTo("4.2.0");
 	}
 
 	@Test
-	void when_versionWithoutQualifier_should_retrieveBlank() {
+	void should_retrieveBlank_when_versionWithoutQualifier() {
 		String versionToTest = "4.2.0";
 		String toTest = VersionUtil.retrieveQualifierWithoutVersion(versionToTest);
 		assertThat(toTest).isBlank();

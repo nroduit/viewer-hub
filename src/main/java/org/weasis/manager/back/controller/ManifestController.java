@@ -11,6 +11,7 @@
 
 package org.weasis.manager.back.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -49,7 +50,7 @@ public class ManifestController {
 
 	/**
 	 * Autowired constructor
-	 * @param manifestService Manifest service
+	 * @param manifestService manifest service
 	 */
 	@Autowired
 	public ManifestController(final ManifestService manifestService) {
@@ -58,9 +59,11 @@ public class ManifestController {
 
 	/**
 	 * Retrieve manifest corresponding to the key and produce it as xml format
-	 * @param key Key of the manifest to retrieve
-	 * @return Xml manifest found
+	 * @param key key of the manifest to retrieve
+	 * @return xml manifest found
 	 */
+	@Operation(summary = "Retrieve manifest",
+			description = "Retrieve the XML manifest for Weasis and log kv for Kibana regarding request and manifest creation/retrieval")
 	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		LocalDateTime startTimeRetrieveManifest = LocalDateTime.now();
@@ -71,7 +74,7 @@ public class ManifestController {
 			// => Retry occurs when build of manifest is currently in progress
 			// => Retry should not be launch when the manifest has been evicted from cache
 			// after ttl (= manifest is null)
-			.successIs(m -> m == null || !m.isBuildInProgress())
+			.successIs((m) -> m == null || !m.isBuildInProgress())
 			// Retry during 30 seconds: 300 x 100 ms
 			.retries(300)
 			.delay(100L)
@@ -88,8 +91,8 @@ public class ManifestController {
 	/**
 	 * Log used to build dashboard in kibana in order to follow the time taken by the
 	 * client to retrieve the manifest
-	 * @param request Request
-	 * @param manifest Manifest containing the info to display
+	 * @param request request
+	 * @param manifest manifest containing the info to display
 	 */
 	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key,
 			LocalDateTime startRetrieveManifest) {
@@ -101,7 +104,7 @@ public class ManifestController {
 					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user",
-							manifest.getSearchCriteria().getUser() != null
+							(manifest.getSearchCriteria().getUser() != null)
 									? manifest.getSearchCriteria().getUser().toUpperCase() : null),
 					kv("request.client", manifest.getSearchCriteria().getClient()),
 					kv("request.component", request.getHeader("User-Agent")),
