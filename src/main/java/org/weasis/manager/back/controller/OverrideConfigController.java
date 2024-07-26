@@ -11,6 +11,7 @@
 
 package org.weasis.manager.back.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
@@ -73,6 +74,8 @@ public class OverrideConfigController {
 		this.packageService = packageService;
 	}
 
+	@Operation(summary = "Retrieve the configuration properties",
+			description = "Retrieve the configuration properties in props or json format ")
 	@GetMapping(value = "/properties", produces = { MediaType.TEXT_PLAIN_VALUE, MediaType.APPLICATION_JSON_VALUE })
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {

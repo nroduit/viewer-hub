@@ -26,13 +26,15 @@ public class AssociationModelFilter {
 	@Schema(description = "Name of the target", name = "targetName", type = "String", example = "user-1")
 	private String targetName = "";
 
-	@Schema(description = "Type of the target define by TargetType", name = "targetType", type = "TargetType", example = "USER")
+	@Schema(description = "Type of the target define by TargetType", name = "targetType", type = "TargetType",
+			example = "USER")
 	private TargetType targetType;
 
-	@Schema(description = "Define the association of the target (group: members, user/host: groups)", name = "belongToMemberOf", type = "String", example = "USER-GROUP")
+	@Schema(description = "Define the association of the target (group: members, user/host: groups)",
+			name = "belongToMemberOf", type = "String", example = "USER-GROUP")
 	private String belongToMemberOf = "";
 
-    /**
+	/**
 	 * Check if the row should be filtered
 	 * @param associationModel Row to check
 	 * @return true if the row should be kept, false otherwise

@@ -33,14 +33,15 @@ public class AssociationModel {
 	private TargetEntity target;
 
 	@Valid
-	@Schema(description = "Users/Hosts if target is a group or UserGroups/HostGroups if target is a user", name = "belongToMemberOf", type = "List<TargetEntity>")
+	@Schema(description = "Users/Hosts if target is a group or UserGroups/HostGroups if target is a user",
+			name = "belongToMemberOf", type = "List<TargetEntity>")
 	private List<TargetEntity> belongToMemberOf;
 
-    public void setTarget(@Valid TargetEntity target) {
+	public void setTarget(@Valid TargetEntity target) {
 		this.target = target;
 	}
 
-    public void setBelongToMemberOf(@Valid List<TargetEntity> belongToMemberOf) {
+	public void setBelongToMemberOf(@Valid List<TargetEntity> belongToMemberOf) {
 		this.belongToMemberOf = belongToMemberOf;
 	}
 

@@ -11,6 +11,7 @@
 
 package org.weasis.manager.back.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -55,8 +56,8 @@ public class DisplayController {
 
 	/**
 	 * Autowired constructor
-	 * @param displayService Display service
-	 * @param cryptographyService Cryptography service
+	 * @param displayService display service
+	 * @param cryptographyService cryptography service
 	 */
 	@Autowired
 	public DisplayController(final DisplayService displayService, final CryptographyService cryptographyService) {
@@ -65,13 +66,15 @@ public class DisplayController {
 	}
 
 	/**
-	 * Launch Weasis depending on IHE search criteria: unsecured version
-	 * @param weasisIHESearchCriteria Weasis IHE Search Criteria
-	 * @param extCfg Ext config
-	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * Launch Weasis depending on IHE search criteria: not authenticated version
+	 * @param weasisIHESearchCriteria weasis IHE Search Criteria
+	 * @param extCfg ext config
+	 * @return launch weasis with the weasis command thanks to the weasis launch url.
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
+	@Operation(summary = "Launch Weasis (IHE)(Not authenticated)",
+			description = "Launch Weasis depending on IHE search criteria: not authenticated version")
 	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(HttpServletRequest request, Authentication authentication,
 			@Valid WeasisIHESearchCriteria weasisIHESearchCriteria,
@@ -89,13 +92,15 @@ public class DisplayController {
 	}
 
 	/**
-	 * Launch Weasis depending on IHE search criteria: secured version
-	 * @param weasisIHESearchCriteria Weasis IHE Search Criteria
-	 * @param extCfg Ext config
-	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * Launch Weasis depending on IHE search criteria: authenticated version
+	 * @param weasisIHESearchCriteria weasis IHE Search Criteria
+	 * @param extCfg ext config
+	 * @return launch weasis with the weasis command thanks to the weasis launch url.
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
+	@Operation(summary = "Launch Weasis (IHE)(Authenticated)",
+			description = "Launch Weasis depending on IHE search criteria: authenticated version")
 	@GetMapping(EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchAuthWeasisWithIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
@@ -114,12 +119,14 @@ public class DisplayController {
 
 	/**
 	 * Launch Weasis depending on search criteria: unsecured version
-	 * @param weasisSearchCriteria Weasis Search Criteria
-	 * @param extCfg Ext config
-	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * @param weasisSearchCriteria weasis Search Criteria
+	 * @param extCfg ext config
+	 * @return launch weasis with the weasis command thanks to the weasis launch url.
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
+	@Operation(summary = "Launch Weasis (Regular)(Not Authenticated)",
+			description = "Launch Weasis depending on search criteria: not authenticated version")
 	@GetMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
 			@Valid WeasisSearchCriteria weasisSearchCriteria,
@@ -138,12 +145,14 @@ public class DisplayController {
 
 	/**
 	 * Launch Weasis depending on search criteria: secured version
-	 * @param weasisSearchCriteria Weasis Search Criteria
-	 * @param extCfg Ext config
-	 * @return Launch weasis with the weasis command thanks to the weasis launch url.
+	 * @param weasisSearchCriteria weasis Search Criteria
+	 * @param extCfg ext config
+	 * @return launch weasis with the weasis command thanks to the weasis launch url.
 	 * Build also the manifest corresponding to the search criteria if not present in the
 	 * cache.
 	 */
+	@Operation(summary = "Launch Weasis (Regular)(Authenticated)",
+			description = "Launch Weasis depending on search criteria: authenticated version")
 	@GetMapping(EndPoint.AUTH_WEASIS_PATH)
 	public RedirectView launchAuthWeasisWithoutIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
@@ -160,6 +169,8 @@ public class DisplayController {
 		}
 	}
 
+	@Operation(summary = "Launch Weasis (Post)(IHE)(Not Authenticated)",
+			description = "Launch Weasis depending on IHE search criteria: not authenticated version => search criteria in body")
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchWeasisWithIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid WeasisIHESearchCriteria weasisIHESearchCriteria) {
@@ -167,6 +178,8 @@ public class DisplayController {
 				weasisIHESearchCriteria.getExtCfg());
 	}
 
+	@Operation(summary = "Launch Weasis (Post)(Regular)(Not Authenticated)",
+			description = "Launch Weasis depending on search criteria: not authenticated version => search criteria in body")
 	@PostMapping(EndPoint.WEASIS_PATH)
 	public RedirectView launchWeasisWithoutIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid WeasisSearchCriteria weasisSearchCriteria) {

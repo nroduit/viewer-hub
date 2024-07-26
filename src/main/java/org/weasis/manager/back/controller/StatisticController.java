@@ -11,6 +11,7 @@
 
 package org.weasis.manager.back.controller;
 
+import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
@@ -61,6 +62,8 @@ public class StatisticController {
 	 * Log performances of weasis in Kibana
 	 * @param performanceModel Performance model
 	 */
+	@Operation(summary = "Log performances of weasis in Kibana", description = "Log performances of weasis in Kibana",
+			tags = "Statistic")
 	@PostMapping(value = "/perf", consumes = { MediaType.APPLICATION_JSON_VALUE })
 	@ResponseBody
 	public void logWeasisPerf(@RequestBody @Valid PerformanceModel performanceModel) {
