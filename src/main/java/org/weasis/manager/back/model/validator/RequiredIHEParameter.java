@@ -21,7 +21,7 @@ import java.lang.annotation.RetentionPolicy;
 import java.lang.annotation.Target;
 
 /**
- * IHERequiredParameter: used to check required parameters for IHE requests
+ * RequiredIHEParameter: used to check required parameters for IHE requests
  */
 @Target({ ElementType.TYPE })
 @Retention(RetentionPolicy.RUNTIME)
