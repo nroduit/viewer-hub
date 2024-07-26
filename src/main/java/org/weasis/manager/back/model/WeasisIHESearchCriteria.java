@@ -48,18 +48,24 @@ public class WeasisIHESearchCriteria extends SearchCriteria {
 	private Set<String> accessionNumber;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "patientName", type = "String", example = "Not handle yet")
 	private String patientName;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "patientBirthDate", type = "LocalDateTime",
+			example = "Not handle yet")
 	private LocalDateTime patientBirthDate;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "viewerType", type = "String", example = "Not handle yet")
 	private String viewerType;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "diagnosticQuality", type = "Boolean", example = "Not handle yet")
 	private Boolean diagnosticQuality;
 
 	// Not handle yet
+	@Schema(description = "Not handle yet", name = "keyImagesOnly", type = "Boolean", example = "Not handle yet")
 	private Boolean keyImagesOnly;
 
 	/**

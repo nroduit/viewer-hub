@@ -185,7 +185,7 @@ class LaunchPreferenceControllerTest {
 		// "<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch></Launches>");
 		this.mockMvc
-			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "vm-01035"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
@@ -233,7 +233,7 @@ class LaunchPreferenceControllerTest {
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc
-			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "pc-13850"))
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("host", "vm-01035"))
 			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
