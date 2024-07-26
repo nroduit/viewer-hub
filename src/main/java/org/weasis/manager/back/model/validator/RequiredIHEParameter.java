@@ -25,9 +25,9 @@ import java.lang.annotation.Target;
  */
 @Target({ ElementType.TYPE })
 @Retention(RetentionPolicy.RUNTIME)
-@Constraint(validatedBy = IHERequiredParameterValidator.class)
+@Constraint(validatedBy = RequiredIHEParameterValidator.class)
 @Documented
-public @interface IHERequiredParameter {
+public @interface RequiredIHEParameter {
 
 	String message() default "Invalid required parameters for IHE request";
 

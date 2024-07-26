@@ -22,8 +22,8 @@ import java.util.Objects;
  * IHERequiredParameterValidator: used to check required search parameters depending on
  * the requestType provided
  */
-public class IHERequiredParameterValidator
-		implements ConstraintValidator<IHERequiredParameter, WeasisIHESearchCriteria> {
+public class RequiredIHEParameterValidator
+		implements ConstraintValidator<RequiredIHEParameter, WeasisIHESearchCriteria> {
 
 	@Override
 	public boolean isValid(WeasisIHESearchCriteria weasisIHESearchCriteria,

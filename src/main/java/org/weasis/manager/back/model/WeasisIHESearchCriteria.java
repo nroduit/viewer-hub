@@ -16,7 +16,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.ToString;
 import org.weasis.manager.back.enums.IHERequestType;
-import org.weasis.manager.back.model.validator.IHERequiredParameter;
+import org.weasis.manager.back.model.validator.RequiredIHEParameter;
 import org.weasis.manager.back.util.StringUtil;
 
 import java.time.LocalDateTime;
@@ -27,7 +27,7 @@ import java.util.Set;
  * Model which represents the search criteria when launching Weasis with a IHE query
  */
 @Getter
-@IHERequiredParameter
+@RequiredIHEParameter
 @ToString
 @EqualsAndHashCode(callSuper = true)
 public class WeasisIHESearchCriteria extends SearchCriteria {
