@@ -37,7 +37,7 @@ with lc as (select id
                    inner join package_version p on package_version_id = p.id
                    inner join launch_config l on launch_config_id = l.id
                    inner join target t on target_id = t.id
-          where p.version_number like '4.2.%'
+          where p.version_number like '4.%'
             and l.name like '%3d'
             and t.name = 'WEASIS 3D')
 select lc.id, oc.package_version_id, oc.target_id
@@ -113,7 +113,7 @@ where (override_config_package_version_id, override_config_launch_config_id, ove
                 inner join package_version p on package_version_id = p.id
                 inner join launch_config l on launch_config_id = l.id
                 inner join target t on target_id = t.id
-       where p.version_number like '4.2.%'
+       where p.version_number like '4.%'
          and l.name like '%3d'
          and t.name = 'WEASIS 3D');
 
@@ -128,6 +128,6 @@ where (package_version_id, launch_config_id, target_id) in
                            on package_version_id = p.id
                 inner join launch_config l on launch_config_id = l.id
                 inner join target t on target_id = t.id
-       where p.version_number like '4.2.%'
+       where p.version_number like '4.%'
          and l.name like '%3d'
          and t.name like '%3D');
