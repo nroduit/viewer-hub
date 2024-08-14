@@ -81,7 +81,8 @@ class PackageServiceImplTest {
 
 	@NotNull
 	private static Set<String> buildAvailableWeasisManagerPackageVersions() {
-		return Set.of("4.0.3-TEST", "3.8.2-HUG", "4.0.2-TEST", "4.0.2-HUG", "3.8.2-TEST", "4.0.1", "4.1.0-HUG", "4.5.0", "4.5.0.1-HUG", "4.5.0.2-TEST");
+		return Set.of("4.0.3-TEST", "3.8.2-HUG", "4.0.2-TEST", "4.0.2-HUG", "3.8.2-TEST", "4.0.1", "4.1.0-HUG", "4.5.0",
+				"4.5.0.1-HUG", "4.5.0.2-TEST");
 	}
 
 	@NotNull
