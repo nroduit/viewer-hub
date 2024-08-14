@@ -24,6 +24,7 @@ import software.amazon.awssdk.services.s3.model.ListObjectsV2Request;
 import software.amazon.awssdk.services.s3.model.S3Object;
 
 import java.io.InputStream;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 import java.util.concurrent.ExecutionException;
@@ -76,13 +77,20 @@ public class DownloadResource {
 	 * @return List of S3 objects found
 	 */
 	public List<S3Object> retrieveS3ObjectsFromPrefix(String prefix) {
+		List<S3Object> s3Objects = new ArrayList<>();
 		try {
 			// Retrieve objects with key prefix in parameter
 			ListObjectsV2Request listObjectsV2Request = ListObjectsV2Request.builder()
 				.bucket(this.s3config.getBucket())
 				.prefix(StringUtil.prefixWithoutStartingWithS3Separator(prefix))
 				.build();
-			return this.s3AsyncClient.listObjectsV2(listObjectsV2Request).get().contents();
+
+			// As response is limited to max 1000 objects (cf maxKeys): use
+			// listObjectsV2Paginator and ListObjectsV2Publisher to retrieve all
+			// matching S3Objects
+			s3AsyncClient.listObjectsV2Paginator(listObjectsV2Request)
+				.subscribe(response -> s3Objects.addAll(response.contents()))
+				.get();
 		}
 		catch (InterruptedException | ExecutionException e) {
 			LOG.error("Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
@@ -90,6 +98,7 @@ public class DownloadResource {
 			throw new TechnicalException(
 					"Issue when retrieving S3 objects from prefix %s:%s".formatted(prefix, e.getMessage()));
 		}
+		return s3Objects;
 	}
 
 	/**

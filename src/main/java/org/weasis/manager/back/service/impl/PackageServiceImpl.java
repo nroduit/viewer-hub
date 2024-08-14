@@ -88,7 +88,7 @@ import static org.weasis.manager.back.constant.PropertiesFileName.VERSION_COMPAT
 @RefreshScope
 public class PackageServiceImpl implements PackageService {
 
-	public static final String VERIFY_WEASIS_NATIVE_VERSION_REGEX = "^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-([A-Za-z0-9-]+))?$";
+	public static final String VERIFY_WEASIS_NATIVE_VERSION_REGEX = "^\\d+\\.\\d+\\.\\d+(\\.\\d+)?(-[A-Za-z0-9]+)?$";
 
 	public static final String STARTING_VERSION_TO_USE_JSON_PARSING = "4.2.0";
 
