@@ -88,7 +88,7 @@ public class DownloadResource {
 			// As response is limited to max 1000 objects (cf maxKeys): use
 			// listObjectsV2Paginator and ListObjectsV2Publisher to retrieve all
 			// matching S3Objects
-			s3AsyncClient.listObjectsV2Paginator(listObjectsV2Request)
+			this.s3AsyncClient.listObjectsV2Paginator(listObjectsV2Request)
 				.subscribe(response -> s3Objects.addAll(response.contents()))
 				.get();
 		}
