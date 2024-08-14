@@ -81,7 +81,8 @@ class PackageServiceImplTest {
 
 	@NotNull
 	private static Set<String> buildAvailableWeasisManagerPackageVersions() {
-		return Set.of("4.0.3-TEST", "3.8.2-HUG", "4.0.2-TEST", "4.0.2-HUG", "3.8.2-TEST", "4.0.1", "4.1.0-HUG");
+		return Set.of("4.0.3-TEST", "3.8.2-HUG", "4.0.2-TEST", "4.0.2-HUG", "3.8.2-TEST", "4.0.1", "4.1.0-HUG", "4.5.0",
+				"4.5.0.1-HUG", "4.5.0.2-TEST");
 	}
 
 	@NotNull
@@ -98,7 +99,10 @@ class PackageServiceImplTest {
 				new MinimalReleaseVersion("4.0.1", "4.0.0", "3.0.0-SNAPSHOT"),
 				new MinimalReleaseVersion("4.0.2", "4.0.0", "3.0.0-SNAPSHOT"),
 				new MinimalReleaseVersion("4.0.3", "4.0.0", "3.0.0-SNAPSHOT"),
-				new MinimalReleaseVersion("4.1.0", "4.1.0", "4.0.0-SNAPSHOT"));
+				new MinimalReleaseVersion("4.1.0", "4.1.0", "4.0.0-SNAPSHOT"),
+				new MinimalReleaseVersion("4.5.0", "4.5.0", "4.0.0-SNAPSHOT"),
+				new MinimalReleaseVersion("4.5.0.1", "4.5.0", "4.0.0-SNAPSHOT"),
+				new MinimalReleaseVersion("4.5.0.2", "4.5.0", "4.0.0-SNAPSHOT"));
 	}
 
 	@NotNull
@@ -108,10 +112,12 @@ class PackageServiceImplTest {
 		toCompare.put("4.0.2-TEST", "4.0.3-TEST");
 		toCompare.put("4.0.0-HUG", "4.0.2-HUG");
 		toCompare.put("4.0.1-HUG", "4.0.2-HUG");
+		toCompare.put("4.5.0.2-HUG", "4.5.0.1-HUG");
 		toCompare.put("3.6.1-TEST", null);
 		toCompare.put("3.7.1-TEST", "3.8.2-TEST");
 		toCompare.put("3.7.0-HUG", "3.8.2-HUG");
 		toCompare.put("3.6.0-NO_QUALIFIER", null);
+		toCompare.put("4.5.0-NO_QUALIFIER", "4.5.0");
 		toCompare.put("4.0.2-NO_QUALIFIER", "4.0.1");
 		toCompare.put("4.0.3-NO_QUALIFIER", "4.0.1");
 		toCompare.put("4.0.0-TEST", "4.0.3-TEST");
@@ -120,29 +126,36 @@ class PackageServiceImplTest {
 		toCompare.put("3.6.1-NO_QUALIFIER", null);
 		toCompare.put("3.7.1-HUG", "3.8.2-HUG");
 		toCompare.put("3.7.0-NO_QUALIFIER", null);
+		toCompare.put("4.5.0.2-NO_QUALIFIER", "4.5.0");
+		toCompare.put("4.5.0.1-NO_QUALIFIER", "4.5.0");
 		toCompare.put("4.0.2-HUG", "4.0.2-HUG");
 		toCompare.put("3.6.2-TEST", null);
 		toCompare.put("3.8.2-TEST", "3.8.2-TEST");
 		toCompare.put("4.1.0-TEST", null);
+		toCompare.put("4.5.0-TEST", "4.5.0.2-TEST");
 		toCompare.put("4.1.0-HUG", "4.1.0-HUG");
 		toCompare.put("3.8.0-HUG", "3.8.2-HUG");
 		toCompare.put("4.0.3-HUG", "4.0.2-HUG");
 		toCompare.put("3.6.1-HUG", null);
 		toCompare.put("3.7.1-NO_QUALIFIER", null);
+		toCompare.put("4.5.0.2-TEST", "4.5.0.2-TEST");
 		toCompare.put("3.8.1-NO_QUALIFIER", null);
 		toCompare.put("4.1.0-NO_QUALIFIER", null);
 		toCompare.put("4.0.1-TEST", "4.0.3-TEST");
 		toCompare.put("3.6.0-HUG", null);
 		toCompare.put("3.8.0-NO_QUALIFIER", null);
-		toCompare.put("4.0.1-NO_QUALIFIER", "4.0.1");
-		toCompare.put("3.8.2-NO_QUALIFIER", null);
-		toCompare.put("4.0.0-NO_QUALIFIER", "4.0.1");
 		toCompare.put("3.6.2-HUG", null);
 		toCompare.put("3.8.1-HUG", "3.8.2-HUG");
 		toCompare.put("3.8.1-TEST", "3.8.2-TEST");
+		toCompare.put("4.5.0.1-HUG", "4.5.0.1-HUG");
+		toCompare.put("4.0.1-NO_QUALIFIER", "4.0.1");
+		toCompare.put("4.5.0-HUG", "4.5.0.1-HUG");
+		toCompare.put("3.8.2-NO_QUALIFIER", null);
+		toCompare.put("4.0.0-NO_QUALIFIER", "4.0.1");
 		toCompare.put("3.6.0-TEST", null);
 		toCompare.put("3.7.0-TEST", "3.8.2-TEST");
 		toCompare.put("3.8.0-TEST", "3.8.2-TEST");
+		toCompare.put("4.5.0.1-TEST", "4.5.0.2-TEST");
 		return toCompare;
 	}
 
@@ -156,7 +169,7 @@ class PackageServiceImplTest {
 						.toURI())));
 
 		// Test results
-		assertThat(availableWeasisManagerPackageVersions.size()).isEqualTo(7);
+		assertThat(availableWeasisManagerPackageVersions.size()).isEqualTo(10);
 		assertThat(availableWeasisManagerPackageVersions.containsAll(buildAvailableWeasisManagerPackageVersions()))
 			.isTrue();
 	}
@@ -176,7 +189,7 @@ class PackageServiceImplTest {
 		minimalReleaseVersionExample.setReleaseVersion("4.0.3");
 		minimalReleaseVersionExample.setMinimalVersion("4.0.0");
 		minimalReleaseVersionExample.setI18nVersion("3.0.0-SNAPSHOT");
-		assertThat(minimalReleaseVersions.size()).isEqualTo(13);
+		assertThat(minimalReleaseVersions.size()).isEqualTo(16);
 		assertThat(minimalReleaseVersions.contains(minimalReleaseVersionExample)).isTrue();
 	}
 
@@ -195,7 +208,7 @@ class PackageServiceImplTest {
 			.determineAvailablePackageVersionMapping(availableWeasisManagerPackageVersions, minimalReleaseVersions);
 
 		// Test results
-		assertThat(availablePackageVersionMapping.size()).isEqualTo(39);
+		assertThat(availablePackageVersionMapping.size()).isEqualTo(48);
 		assertThat(availablePackageVersionMapping.equals(toCompare)).isTrue();
 	}
 
