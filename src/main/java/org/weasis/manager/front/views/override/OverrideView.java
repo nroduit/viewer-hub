@@ -114,8 +114,10 @@ public class OverrideView extends AbstractView {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
 		// Add Start listener
 		packageVersionFileUpload.addStartedListener(event -> {
-			// Used to force refresh of the vaadin session before the beginning of the upload: otherwise with several
-			// different tabs on browser, the server responds with a 502 bad gateway and restart...
+			// Used to force refresh of the vaadin session before the beginning of the
+			// upload: otherwise with several
+			// different tabs on browser, the server responds with a 502 bad gateway and
+			// restart...
 			VaadinSession.getCurrent().getSession().invalidate();
 			VaadinSession.getCurrent().close();
 		});
