@@ -24,6 +24,7 @@ import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.VaadinSession;
 import lombok.Getter;
+import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
@@ -53,6 +54,7 @@ import static org.weasis.manager.back.constant.PropertiesFileName.PACKAGE_PATTER
  */
 @Route(value = OverrideView.ROUTE, layout = MainLayout.class)
 @Secured({ "ROLE_admin" })
+@Slf4j
 public class OverrideView extends AbstractView {
 
 	@Serial
@@ -132,6 +134,18 @@ public class OverrideView extends AbstractView {
 				this.overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
 			}
 		});
+
+//		packageVersionFileUpload.addFinishedListener(event -> {
+//			LOG.info("finish");
+//			getUI().ifPresent(ui -> {
+////				ui.getPage().reload();
+//				ui.navigate(OverrideView.ROUTE);
+//			});
+//		});
+
+
+
+
 	}
 
 	/**
