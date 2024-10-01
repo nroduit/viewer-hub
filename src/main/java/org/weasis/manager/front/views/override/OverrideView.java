@@ -21,6 +21,7 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
+import com.vaadin.flow.server.VaadinSession;
 import lombok.Getter;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -111,6 +112,14 @@ public class OverrideView extends AbstractView {
 	 */
 	private void uploadPackageVersionListener() {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
+		// Add Start listener
+		packageVersionFileUpload.addStartedListener(event -> {
+			// Used to force refresh of the vaadin session before the beginning of the upload: otherwise with several
+			// different tabs on browser, the server responds with a 502 bad gateway and restart...
+			VaadinSession.getCurrent().getSession().invalidate();
+			VaadinSession.getCurrent().close();
+		});
+
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
 			if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
