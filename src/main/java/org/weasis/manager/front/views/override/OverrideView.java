@@ -127,7 +127,7 @@ public class OverrideView extends AbstractView {
 			// upload: otherwise with several
 			// different tabs on browser, the server responds with a 502 bad gateway and
 			// restart...
-			VaadinSession.getCurrent().getSession().invalidate();
+//			VaadinSession.getCurrent().getSession().invalidate();
 			VaadinSession.getCurrent().close();
 		});
 
@@ -140,15 +140,12 @@ public class OverrideView extends AbstractView {
 
 //		packageVersionFileUpload.addFinishedListener(event -> {
 //			LOG.info("finish");
-//			getUI().ifPresent(ui -> {
-////				ui.getPage().reload();
-//				ui.navigate(OverrideView.ROUTE);
-//			});
+////			UI.getCurrent().navigate(OverrideView.class);
+////			getUI().ifPresent(ui -> {
+//////				ui.getPage().reload();
+////				ui.navigate(OverrideView.ROUTE);
+////			});
 //		});
-
-
-
-
 	}
 
 	/**
