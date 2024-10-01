@@ -113,8 +113,11 @@ public class OverrideView extends AbstractView {
 	 */
 	private void uploadPackageVersionListener() {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
-		// Add listener to force refresh when for example the tab of the browser change, it reloads the view
-		UI.getCurrent().getPage().executeJs("window.addEventListener('visibilitychange', function() { location.reload(); });");
+		// Add listener to force refresh when for example the tab of the browser change,
+		// it reloads the view
+		UI.getCurrent()
+			.getPage()
+			.executeJs("window.addEventListener('visibilitychange', function() { location.reload(); });");
 
 		// Add Start listener
 		packageVersionFileUpload.addStartedListener(event -> {
