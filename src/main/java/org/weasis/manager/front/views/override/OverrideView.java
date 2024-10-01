@@ -11,6 +11,7 @@
 
 package org.weasis.manager.front.views.override;
 
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
 import com.vaadin.flow.component.grid.contextmenu.GridMenuItem;
@@ -112,6 +113,9 @@ public class OverrideView extends AbstractView {
 	 */
 	private void uploadPackageVersionListener() {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
+		// Add listener to force refresh when for example the tab of the browser change, it reloads the view
+		UI.getCurrent().getPage().executeJs("window.addEventListener('visibilitychange', function() { location.reload(); });");
+
 		// Add Start listener
 		packageVersionFileUpload.addStartedListener(event -> {
 			// Used to force refresh of the vaadin session before the beginning of the
