@@ -124,7 +124,8 @@ public class OverrideView extends AbstractView {
 			// Used to force refresh of the vaadin session before the beginning of the
 			// upload: otherwise with several different tabs on browser, the server
 			// responds with a 502 bad gateway and restart...
-			// VaadinSession.getCurrent().getSession().invalidate(); => not working with security config
+			// VaadinSession.getCurrent().getSession().invalidate(); => not working with
+			// security config
 			VaadinSession.getCurrent().close();
 		});
 
