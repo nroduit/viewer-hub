@@ -24,7 +24,6 @@ import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.server.VaadinSession;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
@@ -54,7 +53,6 @@ import static org.weasis.manager.back.constant.PropertiesFileName.PACKAGE_PATTER
  */
 @Route(value = OverrideView.ROUTE, layout = MainLayout.class)
 @Secured({ "ROLE_admin" })
-@Slf4j
 public class OverrideView extends AbstractView {
 
 	@Serial
@@ -125,9 +123,8 @@ public class OverrideView extends AbstractView {
 		packageVersionFileUpload.addStartedListener(event -> {
 			// Used to force refresh of the vaadin session before the beginning of the
 			// upload: otherwise with several different tabs on browser, the server
-			// responds
-			// with a 502 bad gateway and restart...
-			// VaadinSession.getCurrent().getSession().invalidate();
+			// responds with a 502 bad gateway and restart...
+			// VaadinSession.getCurrent().getSession().invalidate(); => not working with security config
 			VaadinSession.getCurrent().close();
 		});
 
