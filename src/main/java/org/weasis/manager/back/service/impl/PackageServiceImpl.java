@@ -892,31 +892,33 @@ public class PackageServiceImpl implements PackageService {
 	 * @param overrideConfigEntities Properties to evaluate
 	 */
 	private void adaptPropertiesByEnvironment(Set<OverrideConfigEntity> overrideConfigEntities) {
-		overrideConfigEntities.forEach(p -> {
-			if (this.environmentOverrideProperties.getOverride().containsKey(p.getLaunchConfig().getName())) {
-				this.environmentOverrideProperties.getOverride()
-					.get(p.getLaunchConfig().getName())
-					.keySet()
-					.forEach(epc -> {
-						if (p.getWeasisPropertyEntities()
-							.stream()
-							.anyMatch(wpe -> Objects.equals(wpe.getCode(), epc))) {
-							p.getWeasisPropertyEntities()
+		if (this.environmentOverrideProperties.getOverride() != null) {
+			overrideConfigEntities.forEach(p -> {
+				if (this.environmentOverrideProperties.getOverride().containsKey(p.getLaunchConfig().getName())) {
+					this.environmentOverrideProperties.getOverride()
+						.get(p.getLaunchConfig().getName())
+						.keySet()
+						.forEach(epc -> {
+							if (p.getWeasisPropertyEntities()
 								.stream()
-								.filter(wpe -> Objects.equals(wpe.getCode(), epc))
-								.findFirst()
-								.ifPresent(weasisPropertyEntityToModify -> {
-									String envOverrideValue = this.environmentOverrideProperties.getOverride()
-										.get(p.getLaunchConfig().getName())
-										.get(epc);
-									// Environment override: value + default value
-									weasisPropertyEntityToModify.setValue(envOverrideValue);
-									weasisPropertyEntityToModify.setDefaultValue(envOverrideValue);
-								});
-						}
-					});
-			}
-		});
+								.anyMatch(wpe -> Objects.equals(wpe.getCode(), epc))) {
+								p.getWeasisPropertyEntities()
+									.stream()
+									.filter(wpe -> Objects.equals(wpe.getCode(), epc))
+									.findFirst()
+									.ifPresent(weasisPropertyEntityToModify -> {
+										String envOverrideValue = this.environmentOverrideProperties.getOverride()
+											.get(p.getLaunchConfig().getName())
+											.get(epc);
+										// Environment override: value + default value
+										weasisPropertyEntityToModify.setValue(envOverrideValue);
+										weasisPropertyEntityToModify.setDefaultValue(envOverrideValue);
+									});
+							}
+						});
+				}
+			});
+		}
 	}
 
 	/**
