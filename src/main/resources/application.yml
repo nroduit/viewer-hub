@@ -44,8 +44,10 @@ spring:
       pool-name: weasis-manager
       minimum-idle: 5
       maximum-pool-size: 10
-      idle-timeout: 20000
-      max-lifetime: 60000
+      idle-timeout: 300000
+      max-lifetime: 270000 # 4 minutes 30 secondes
+      validation-timeout: 3000
+      connection-test-query: SELECT 1
   liquibase:
     enabled: true
     change-log: classpath:db/changelog/db.changelog-master.yaml
