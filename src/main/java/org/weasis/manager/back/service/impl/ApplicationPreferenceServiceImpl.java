@@ -181,6 +181,7 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 			targetEntity.setName(user);
 			targetEntity.setType(TargetType.USER);
 			targetEntity = targetRepository.saveAndFlush(targetEntity);
+			LOG.info("User %s has been created as USER target".formatted(user));
 		}
 
 		// Build preference
