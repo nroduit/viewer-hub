@@ -175,7 +175,8 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 		Optional<TargetEntity> optionalTargetEntity = this.targetRepository.findOptionalByNameIgnoreCase(user);
 		if (optionalTargetEntity.isPresent()) {
 			targetEntity = optionalTargetEntity.get();
-		} else {
+		}
+		else {
 			targetEntity = new TargetEntity();
 			targetEntity.setName(user);
 			targetEntity.setType(TargetType.USER);
