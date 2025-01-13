@@ -42,7 +42,7 @@
         <vaadin.version>24.6.1</vaadin.version>
         <weasis-dicom-tools.version>5.29.0.2</weasis-dicom-tools.version>
         <maven.artifact.version>3.8.6</maven.artifact.version>
-        <node.version>v20.3.1</node.version>
+        <node.version>v23.6.0</node.version>
         <awssdk.version>2.21.29</awssdk.version>
         <io.awspring.cloud.version>3.2.1</io.awspring.cloud.version>
     </properties>
