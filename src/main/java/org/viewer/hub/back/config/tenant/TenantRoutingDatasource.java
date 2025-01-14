@@ -55,9 +55,7 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	 * @param viewerHubDataSourceUserName DataSourceUserName for viewer-hub
 	 * @param viewerHubDataSourcePassword DataSourcePassword for viewer-hub
 	 * @param viewerHubDataSourceDriverClassName DataSourceDriverClassName for
-	 *
-	 * @param viewerHubDataSourceHikariPoolName DataSourceHikariPoolName for
-	 * viewer-hub
+	 * @param viewerHubDataSourceHikariPoolName DataSourceHikariPoolName for viewer-hub
 	 * @param viewerHubDataSourceHikariIdleTimeout DataSourceHikariIdleTimeout for
 	 * viewer-hub
 	 */
@@ -140,9 +138,8 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 	 * @return Datasource created
 	 */
 	private DataSource createViewerHubDataSource() {
-		HikariDataSource dataSource = (HikariDataSource) this.createDataSource(
-				this.viewerHubDataSourceDriverClassName, this.viewerHubDataSourceUrl,
-				this.viewerHubDataSourceUserName, this.viewerHubDataSourcePassword,
+		HikariDataSource dataSource = (HikariDataSource) this.createDataSource(this.viewerHubDataSourceDriverClassName,
+				this.viewerHubDataSourceUrl, this.viewerHubDataSourceUserName, this.viewerHubDataSourcePassword,
 				this.viewerHubDataSourceHikariPoolName);
 		dataSource.setIdleTimeout(this.viewerHubDataSourceHikariIdleTimeout);
 		return dataSource;

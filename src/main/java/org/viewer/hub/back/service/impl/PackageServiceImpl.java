@@ -158,8 +158,8 @@ public class PackageServiceImpl implements PackageService {
 			this.refreshPackageVersionInDb(availableWeasisPackageVersions, minimalReleaseVersions);
 
 			// Refresh cache
-			this.refreshPackageVersionCache(this.determineAvailablePackageVersionMapping(
-					availableWeasisPackageVersions, minimalReleaseVersions));
+			this.refreshPackageVersionCache(this.determineAvailablePackageVersionMapping(availableWeasisPackageVersions,
+					minimalReleaseVersions));
 
 			// Load configurations properties in db if not already present
 			this.loadS3ConfigurationPropertiesInDb(availableWeasisPackageVersions);
@@ -726,11 +726,10 @@ public class PackageServiceImpl implements PackageService {
 		// group is default
 		if (Objects.equals(overrideConfigEntity.getLaunchConfig().getName(), LaunchConfigType.DEFAULT.getCode())
 				&& Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
-			return this.s3Service
-				.deleteS3Objects("%s/%s%s".formatted(this.viewerHubResourcesPackagesWeasisPackagePath,
-						overrideConfigEntity.getPackageVersion().getVersionNumber(),
-						overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
-								: overrideConfigEntity.getPackageVersion().getQualifier()));
+			return this.s3Service.deleteS3Objects("%s/%s%s".formatted(this.viewerHubResourcesPackagesWeasisPackagePath,
+					overrideConfigEntity.getPackageVersion().getVersionNumber(),
+					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
+							: overrideConfigEntity.getPackageVersion().getQualifier()));
 		}
 		// Case delete only the config version selected (properties file) only if the
 		// group is default
@@ -1114,11 +1113,10 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Retrieve the mapping between the different versions requested and the available
 	 * Weasis package installed in Viewer-Hub depending on minimal versions of releases
-	 * @param availableWeasisPackageVersions List of available Weasis
-	 * package versions
+	 * @param availableWeasisPackageVersions List of available Weasis package versions
 	 * @param minimalReleaseVersions Mapping between release and its minimal version
-	 * @return mapping between the different versions requested and the available Weasis package
-	 * installed in Viewer-Hub depending on minimal versions of releases
+	 * @return mapping between the different versions requested and the available Weasis
+	 * package installed in Viewer-Hub depending on minimal versions of releases
 	 */
 	Map<String, String> determineAvailablePackageVersionMapping(Set<String> availableWeasisPackageVersions,
 			List<MinimalReleaseVersion> minimalReleaseVersions) {
@@ -1132,7 +1130,8 @@ public class PackageServiceImpl implements PackageService {
 				availableWeasisPackageVersions, qualifiers);
 
 		// Determine the mapping between the different versions released and the available
-		// Weasis packages installed in Viewer-Hub depending on minimal versions of releases
+		// Weasis packages installed in Viewer-Hub depending on minimal versions of
+		// releases
 		return retrieveAvailablePackageVersionMapping(minimalReleaseVersions, qualifiers,
 				reverseOrderedComparableVersionAvailableMapByQualifier);
 	}
@@ -1141,7 +1140,8 @@ public class PackageServiceImpl implements PackageService {
 	 * Determine the mapping between the different versions released and the available
 	 * packages installed in Viewer-Hub depending on minimal versions of releases
 	 * @param minimalReleaseVersions Mapping between release and its minimal version
-	 * @param qualifiers The different qualifiers of Weasis packages installed in Viewer-Hub
+	 * @param qualifiers The different qualifiers of Weasis packages installed in
+	 * Viewer-Hub
 	 * @param reverseOrderedComparableVersionAvailableMapByQualifier Map by qualifiers
 	 * containing a reverse order list of available package installed in Viewer-Hub
 	 * @return the mapping between the different versions released and the available
@@ -1245,8 +1245,8 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Retrieve a map by qualifiers containing a reverse order list of available package
 	 * installed in Viewer-Hub
-	 * @param availableWeasisPackageVersions List of available weasis
-	 * package versions installed in Viewer-Hub
+	 * @param availableWeasisPackageVersions List of available weasis package versions
+	 * installed in Viewer-Hub
 	 * @param qualifiers The different qualifiers of packages installed in Viewer-Hub
 	 * @return map by qualifiers containing a reverse order list of available package
 	 * installed in Viewer-Hub
@@ -1258,8 +1258,7 @@ public class PackageServiceImpl implements PackageService {
 			Set<ComparableVersion> comparableVersionsAvailableForSpecificQualifierReverseOrder = Objects
 				.equals(PackageUtil.NO_QUALIFIER, qualifier)
 						// Qualifiers without Hyphen
-						? retrieveReverseOrderAvailablePackageVersionWithoutHyphen(
-								availableWeasisPackageVersions)
+						? retrieveReverseOrderAvailablePackageVersionWithoutHyphen(availableWeasisPackageVersions)
 						// Qualifiers with Hyphen
 						: retrieveReverseOrderAvailablePackageVersionWithHyphen(availableWeasisPackageVersions,
 								qualifier);
@@ -1273,8 +1272,8 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Retrieve reverse order available package versions with hyphen containing the
 	 * qualifier in parameter
-	 * @param availableWeasisPackageVersions List of available weasis *
-	 * package versions installed in Viewer-Hub
+	 * @param availableWeasisPackageVersions List of available weasis * package versions
+	 * installed in Viewer-Hub
 	 * @param qualifier Qualifier to evaluate
 	 * @return reverse order available package versions with hyphen containing the
 	 * qualifier in parameter
@@ -1291,8 +1290,8 @@ public class PackageServiceImpl implements PackageService {
 
 	/**
 	 * Reverse order available package versions without hyphen
-	 * @param availableWeasisPackageVersions List of available weasis * *
-	 * package versions installed in Viewer-Hub
+	 * @param availableWeasisPackageVersions List of available weasis * * package versions
+	 * installed in Viewer-Hub
 	 * @return reverse order available package versions without hyphen
 	 */
 	private static LinkedHashSet<ComparableVersion> retrieveReverseOrderAvailablePackageVersionWithoutHyphen(
@@ -1306,8 +1305,8 @@ public class PackageServiceImpl implements PackageService {
 
 	/**
 	 * Retrieve the different qualifiers
-	 * @param availableWeasisPackageVersions List of available weasis
-	 * package versions installed in Viewer-Hub
+	 * @param availableWeasisPackageVersions List of available weasis package versions
+	 * installed in Viewer-Hub
 	 * @return the different qualifiers from installed package in Viewer-Hub
 	 */
 	private Set<String> retrieveDistinctQualifiers(Set<String> availableWeasisPackageVersions) {
@@ -1318,8 +1317,8 @@ public class PackageServiceImpl implements PackageService {
 			.collect(Collectors.toSet());
 
 		// No qualifiers
-		if (this.doesExistAvailablePackageWithoutQualifierAndDefaultQualifierNotFilled(
-				availableWeasisPackageVersions)) {
+		if (this
+			.doesExistAvailablePackageWithoutQualifierAndDefaultQualifierNotFilled(availableWeasisPackageVersions)) {
 			qualifiers.add(PackageUtil.NO_QUALIFIER);
 		}
 
@@ -1327,10 +1326,10 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Check if in the available package installed in Viewer-Hub, some package are
-	 * without qualifier like xx.xx.xx and default package version is null or blank
-	 * @param availableWeasisPackageVersions List of available Weasis *
-	 * package versions installed in Viewer-Hub
+	 * Check if in the available package installed in Viewer-Hub, some package are without
+	 * qualifier like xx.xx.xx and default package version is null or blank
+	 * @param availableWeasisPackageVersions List of available Weasis * package versions
+	 * installed in Viewer-Hub
 	 * @return true if such kind of package exists and default package version is null or
 	 * blank
 	 */
