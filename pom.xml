@@ -25,7 +25,7 @@
 
     <!-- Viewer Hub -->
     <artifactId>viewer-hub</artifactId>
-    <groupId>org.weasis.manager</groupId>
+    <groupId>org.viewer.hub</groupId>
     <name>${project.artifactId}</name>
     <version>${revision}</version>
     <description>Viewer Hub</description>
@@ -460,7 +460,7 @@
                         <configuration>
                             <excludes>
                                 <exclude>**/weasis/**/*</exclude>
-                                <exclude>**/org/weasis/manager/front/**/*</exclude>
+                                <exclude>**/org/viewer/hub/front/**/*</exclude>
                             </excludes>
                         </configuration>
                     </plugin>
