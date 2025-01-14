@@ -23,12 +23,12 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
-    <!-- Weasis Manager -->
-    <artifactId>weasis-manager</artifactId>
+    <!-- Viewer Hub -->
+    <artifactId>viewer-hub</artifactId>
     <groupId>org.weasis.manager</groupId>
     <name>${project.artifactId}</name>
     <version>${revision}</version>
-    <description>Weasis Manager</description>
+    <description>Viewer Hub</description>
 
     <!-- Properties -->
     <properties>

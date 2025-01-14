@@ -72,7 +72,7 @@ class LaunchConfigControllerIntegrationTests {
 		// Mocked data
 		MultiValueMap<String, String> propertiesMap = new LinkedMultiValueMap<>();
 		propertiesMap.add(PreferredType.EXT_CFG.getCode(), "alternatecdb");
-		propertiesMap.add("svr", "http://weasis-manager-dev.hcuge.ch");
+		propertiesMap.add("svr", "http://viewer-hub-dev.hcuge.ch");
 		propertiesMap.add("pro", "weasis.i18n ${svr}/weasis-i18n\n");
 		propertiesMap.add("cfgExt", "${cdbExt}/conf/ext-config${extCfg!}.properties");
 		// propertiesMap.add("cfg", "${cdb}/conf/config.properties");
@@ -116,9 +116,9 @@ class LaunchConfigControllerIntegrationTests {
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
 						// "<property name=\"felix.config.properties\"
-						// value=\"http://weasis-manager-dev.hcuge.ch/weasis/package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\"
+						// value=\"http://viewer-hub-dev.hcuge.ch/weasis/package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\"
 						// />")));
-						"<property name=\"felix.config.properties\" value=\"http://weasis-manager-dev.hcuge.ch/overrideConfig/properties/1.1.1\" />")));
+						"<property name=\"felix.config.properties\" value=\"http://viewer-hub-dev.hcuge.ch/overrideConfig/properties/1.1.1\" />")));
 	}
 
 }

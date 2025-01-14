@@ -24,7 +24,7 @@ import com.vaadin.flow.router.Route;
 import org.weasis.manager.front.layouts.MainLayout;
 
 @Route(value = HelpView.ROUTE, layout = MainLayout.class)
-@PageTitle("Weasis Manager - Help")
+@PageTitle("Viewer Hub - Help")
 @Tag("help-view")
 @Uses(Icon.class)
 public class HelpView extends VerticalLayout {
@@ -81,7 +81,7 @@ public class HelpView extends VerticalLayout {
 				" Versions management of i18n translations used by Weasis");
 		i18nTranslationsFeature.setTarget("_blank");
 		// Compatibility management between versions of Weasis installed on clients
-		// and versions of resources uploaded in Weasis-Manager (storage on Minio S3 +
+		// and versions of resources uploaded in viewer-hub (storage on Minio S3 +
 		// cache)
 		Anchor compatibilityFeature = new Anchor("http://wiki.hcuge.ch/pages/viewpage.action?pageId=165628196",
 				"Compatibility management of Weasis versions");

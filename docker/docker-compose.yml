@@ -3,17 +3,17 @@ version: '3.7'
 services:
 
   # Postgres SQL
-  weasis-manager-db:
+  viewer-hub-db:
     image: repo-docker.hcuge.ch:9082/postgres:14.4-alpine
     environment:
-      POSTGRES_DB: weasis-manager
-      POSTGRES_USER: weasis-manager
-      POSTGRES_PASSWORD: weasis-manager
+      POSTGRES_DB: viewer-hub
+      POSTGRES_USER: viewer-hub
+      POSTGRES_PASSWORD: viewer-hub
     ports:
       - "45101:5432"
 
   # Redis Cache
-  weasis-manager-cache:
+  viewer-hub-cache:
     image: redis:latest
     ports:
       - "6379:6379"
@@ -26,8 +26,8 @@ services:
       - "9080:9000"
       - "9090:9090"
     environment:
-      MINIO_ROOT_USER: weasis-manager
-      MINIO_ROOT_PASSWORD: weasis-manager
+      MINIO_ROOT_USER: viewer-hub
+      MINIO_ROOT_PASSWORD: viewer-hub
       AWS_ACCESS_KEY_ID: access-key
       AWS_SECRET_ACCESS_KEY: secret-key
     volumes:
@@ -35,4 +35,4 @@ services:
 
 volumes:
   minio_storage:
-    name: local_weasis_manager_minio
+    name: local_viewer_hub_minio

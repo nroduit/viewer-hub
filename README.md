@@ -12,8 +12,8 @@
 [![Technical Debt](https://sonarqube.hisaas.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=sqale_index&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube.hisaas.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
 [![Vulnerabilities](https://sonarqube.hisaas.hcuge.ch/api/project_badges/measure?project=org.weasis.manager%3Aweasis-manager&metric=vulnerabilities&token=sqb_2e225dcd05daa6adc1dc70457a0909057dda3d21)](https://sonarqube.hisaas.hcuge.ch/dashboard?id=org.weasis.manager%3Aweasis-manager)
 
-# Weasis-Manager
-Weasis-Manager allow to manage Weasis viewers on a IT Infrastructure. 
+# Viewer-Hub
+Viewer-Hub allows to manage various viewers on a IT Infrastructure. 
 
 ## Architecture
 ![architecture.png](src/main/resources/documentation/architecture.png)
@@ -30,7 +30,7 @@ http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
 - Creation of versions of Weasis launched only for certain groups
 - Live changed of Weasis properties 
 - Versions management of i18n translations used by Weasis
-- Compatibility management between versions of Weasis installed on clients and versions of resources uploaded in Weasis-Manager (storage on Minio S3 + cache)
+- Compatibility management between versions of Weasis installed on clients and versions of resources uploaded in Viewer-Hub (storage on Minio S3 + cache)
 - Pacs connectors management
 - Retrieve OAuth2 tokens on IDP to enable Weasis to authenticate on dcm4chee pacs
 - Cryptography of launch urls
@@ -47,11 +47,11 @@ http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
 
 ### Minio
 
-- Minio console accessible at this address: http://localhost:9090/ with id "weasis-manager" and password "weasis-manager".
+- Minio console accessible at this address: http://localhost:9090/ with id "viewer-hub" and password "viewer-hub".
 
 ![minio_login.png](src/main/resources/documentation/minio_login.png)
 
-- Once logged, go to Administrator -> Buckets and fill the bucket name with "weasis-manager-bucket", then create the bucket.
+- Once logged, go to Administrator -> Buckets and fill the bucket name with "viewer-hub-bucket", then create the bucket.
 
 ![minio_bucket_creation.png](src/main/resources/documentation/minio_bucket_creation.png)
 
@@ -75,14 +75,14 @@ http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
   -DBACKEND_URI=http://localhost:8081
   -DDB_HOST=localhost
   -DDB_PORT=45101
-  -DDB_NAME=weasis-manager
-  -DDB_USER=weasis-manager
-  -DDB_PASSWORD=weasis-manager
+  -DDB_NAME=viewer-hub
+  -DDB_USER=viewer-hub
+  -DDB_PASSWORD=viewer-hub
   -DCONFIGSERVER_URI=http://configdecrypt:987654321@localhost:38888
   -DS3_ACCESS_KEY=access-key
   -DS3_SECRET_KEY=secret-key
   -DS3_ENDPOINT=http://localhost:9080
-  -DS3_BUCKET_NAME=weasis-manager-bucket
+  -DS3_BUCKET_NAME=viewer-hub-bucket
   -DBACKEND_URI=http://localhost:8081
 ```
 - Then clean/install + run...
