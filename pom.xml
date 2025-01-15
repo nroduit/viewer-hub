@@ -23,12 +23,12 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
-    <!-- Weasis Manager -->
-    <artifactId>weasis-manager</artifactId>
-    <groupId>org.weasis.manager</groupId>
+    <!-- Viewer Hub -->
+    <artifactId>viewer-hub</artifactId>
+    <groupId>org.viewer.hub</groupId>
     <name>${project.artifactId}</name>
     <version>${revision}</version>
-    <description>Weasis Manager</description>
+    <description>Viewer Hub</description>
 
     <!-- Properties -->
     <properties>
@@ -460,7 +460,7 @@
                         <configuration>
                             <excludes>
                                 <exclude>**/weasis/**/*</exclude>
-                                <exclude>**/org/weasis/manager/front/**/*</exclude>
+                                <exclude>**/org/viewer/hub/front/**/*</exclude>
                             </excludes>
                         </configuration>
                     </plugin>
