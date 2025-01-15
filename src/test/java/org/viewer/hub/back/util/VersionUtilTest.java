@@ -19,16 +19,16 @@ class VersionUtilTest {
 
 	@Test
 	void should_retrieveOnlyVersion_when_versionWithQualifier() {
-		String versionToTest = "4.2.0-HUG";
+		String versionToTest = "4.2.0-MGR";
 		String toTest = VersionUtil.retrieveVersionWithoutQualifier(versionToTest);
 		assertThat(toTest).isEqualTo("4.2.0");
 	}
 
 	@Test
 	void should_retrieveOnlyQualifier_when_versionWithQualifier() {
-		String versionToTest = "4.2.0-HUG";
+		String versionToTest = "4.2.0-MGR";
 		String toTest = VersionUtil.retrieveQualifierWithoutVersion(versionToTest);
-		assertThat(toTest).isEqualTo("-HUG");
+		assertThat(toTest).isEqualTo("-MGR");
 	}
 
 	@Test

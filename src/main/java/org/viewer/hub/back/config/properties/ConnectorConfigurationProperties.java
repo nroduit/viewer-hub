@@ -23,7 +23,6 @@ import java.util.LinkedHashMap;
  * (DB, DICOM, DICOM WEB)
  */
 @ConfigurationProperties(prefix = "connector")
-// @ConstructorBinding
 @Validated
 public class ConnectorConfigurationProperties {
 

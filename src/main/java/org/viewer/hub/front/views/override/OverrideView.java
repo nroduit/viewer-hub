@@ -22,9 +22,9 @@ import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.dom.DomEventListener;
 import com.vaadin.flow.router.Route;
+import jakarta.validation.constraints.NotNull;
 import com.vaadin.flow.server.VaadinSession;
 import lombok.Getter;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
@@ -346,7 +346,6 @@ public class OverrideView extends AbstractView {
 			// button
 			// or click to remove uploaded file:
 			this.packageVersionUpload.getPackageVersionFileUpload().clearFileList();
-			// http://jira.hcuge.ch/projects/WEASISMGR/issues/WEASISMGR-35
 			this.packageOverrideGrid.getOverrideDataProvider().refreshAll();
 		}));
 	}

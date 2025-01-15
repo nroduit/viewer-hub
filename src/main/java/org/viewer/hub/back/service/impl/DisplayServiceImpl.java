@@ -155,7 +155,7 @@ public class DisplayServiceImpl implements DisplayService {
 		UriComponentsBuilder uriBuilderLaunchConfig = UriComponentsBuilder
 			.fromHttpUrl("%s%s".formatted(this.viewerHubServerUrl, EndPoint.LAUNCH_CONFIG_PATH));
 		// Preference Url
-		// TODO: pas nécessaire? déja géré dans endpoint launch config?
+		// TODO: not necessary ? already handle in launch config endpoint ?
 		// .queryParam("pro", "weasis.pref.url+" + viewerHubServerUrl +
 		// EndPoint.PREFERENCES_PATH);
 

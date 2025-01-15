@@ -12,8 +12,8 @@
 package org.viewer.hub.back.service.impl;
 
 import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
-import org.jetbrains.annotations.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
@@ -397,8 +397,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				// filter no empty values for launch whose prefered type are not
 				// property nor argument:
 				// Used to avoid for example: value=
-				// "http://weasis-dev.hcuge.ch/weasis-"
-				// instead of value= "http://weasis-dev.hcuge.ch/weasis"
+				// "http://example.org/weasis-"
+				// instead of value= "http://example.org/weasis"
 				.filter(this::checkOnEmptyValues)
 				.forEach(launchEntity -> {
 					if (Objects.equals(launchEntity.getAssociatedPreferred().getType(),

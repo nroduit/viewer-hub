@@ -184,7 +184,7 @@ class LaunchPreferenceServiceImplTest {
 	void shouldRetrieveLaunchesByHostUserConfigOrderByTargets() {
 		// Call service
 		List<LaunchEntity> launchEntities = this.launchPreferenceService
-			.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets("pc-13850", "jdcs", "default", null);
+			.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets("pc-001", "user", "default", null);
 
 		// Test results
 		assertEquals(1, launchEntities.size());
@@ -206,11 +206,11 @@ class LaunchPreferenceServiceImplTest {
 	void shouldBuildLaunchConfiguration() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
-		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-HUG");
+		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-MGR");
 		PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
 		packageVersionEntity.setVersionNumber("4.0.3");
 		packageVersionEntity.setId(1L);
-		packageVersionEntity.setQualifier("-HUG");
+		packageVersionEntity.setQualifier("-MGR");
 		packageVersionEntity.setDescription("description");
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
 		launchConfigEntity.setName("default");
@@ -234,11 +234,11 @@ class LaunchPreferenceServiceImplTest {
 	void when_buildLaunchConfiguration_with_launchConfigNull_should_useDefaultLaunchConfigAndDefaultTarget() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
-		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-HUG");
+		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-MGR");
 		PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
 		packageVersionEntity.setVersionNumber("4.0.3");
 		packageVersionEntity.setId(1L);
-		packageVersionEntity.setQualifier("-HUG");
+		packageVersionEntity.setQualifier("-MGR");
 		packageVersionEntity.setDescription("description");
 
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
@@ -266,7 +266,7 @@ class LaunchPreferenceServiceImplTest {
 				"user", "host", null, "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
-		assertEquals("4.0.3-HUG", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
+		assertEquals("4.0.3-MGR", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID).get(0));
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID).get(0));
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID).get(0));
@@ -276,11 +276,11 @@ class LaunchPreferenceServiceImplTest {
 	void when_buildLaunchConfiguration_with_launchConfigNotNullGroupsEmpty_should_useLaunchConfigIdDefaultTarget() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
-		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-HUG");
+		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-MGR");
 		PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
 		packageVersionEntity.setVersionNumber("4.0.3");
 		packageVersionEntity.setId(1L);
-		packageVersionEntity.setQualifier("-HUG");
+		packageVersionEntity.setQualifier("-MGR");
 		packageVersionEntity.setDescription("description");
 
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
@@ -308,7 +308,7 @@ class LaunchPreferenceServiceImplTest {
 				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
-		assertEquals("4.0.3-HUG", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
+		assertEquals("4.0.3-MGR", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID).get(0));
 		assertEquals("2", map.get(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID).get(0));
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID).get(0));
@@ -318,11 +318,11 @@ class LaunchPreferenceServiceImplTest {
 	void when_buildLaunchConfiguration_with_launchConfigNonNullGroupsNonEmpty_should_useLaunchConfigIdTargetId() {
 		// Init data
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
-		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-HUG");
+		launchPropertiesMap.add(PreferredType.QUALIFIER.getCode(), "-MGR");
 		PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
 		packageVersionEntity.setVersionNumber("4.0.3");
 		packageVersionEntity.setId(1L);
-		packageVersionEntity.setQualifier("-HUG");
+		packageVersionEntity.setQualifier("-MGR");
 		packageVersionEntity.setDescription("description");
 
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
@@ -359,7 +359,7 @@ class LaunchPreferenceServiceImplTest {
 				"user", "host", "config", "4.0.3"); // "Weasis/4.0.3 (Windows 10)");
 
 		// Test results
-		assertEquals("4.0.3-HUG", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
+		assertEquals("4.0.3-MGR", map.get(PackageUtil.FREEMARKER_PACKAGE_VERSION).get(0));
 		assertEquals("1", map.get(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID).get(0));
 		assertEquals("2", map.get(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID).get(0));
 		assertEquals("2", map.get(PackageUtil.FREEMARKER_PROPERTIES_GROUP_ID).get(0));
@@ -454,8 +454,8 @@ class LaunchPreferenceServiceImplTest {
 	 * Test the method checkOnEmptyValues
 	 * <p>
 	 * Check if values found in DB should be kept in the freemarker mapping: Used to avoid
-	 * for example: value= "http://weasis-dev.hcuge.ch/weasis-" instead of value=
-	 * "http://weasis-dev.hcuge.ch/weasis"
+	 * for example: value= "http://example.org/weasis-" instead of value=
+	 * "http://example.org/weasis"
 	 * <p>
 	 * Test: LaunchEntity Property Empty Values Expected: should return true Test:
 	 * LaunchEntity Property No Empty Values Expected: should return true Test:

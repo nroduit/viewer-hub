@@ -11,7 +11,7 @@
 
 package org.viewer.hub.back.service.impl;
 
-import org.jetbrains.annotations.NotNull;
+import jakarta.validation.constraints.NotNull;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -80,8 +80,8 @@ class PackageServiceImplTest {
 
 	@NotNull
 	private static Set<String> buildAvailableWeasisPackageVersions() {
-		return Set.of("4.0.3-TEST", "3.8.2-HUG", "4.0.2-TEST", "4.0.2-HUG", "3.8.2-TEST", "4.0.1", "4.1.0-HUG", "4.5.0",
-				"4.5.0.1-HUG", "4.5.0.2-TEST");
+		return Set.of("4.0.3-TEST", "3.8.2-MGR", "4.0.2-TEST", "4.0.2-MGR", "3.8.2-TEST", "4.0.1", "4.1.0-MGR", "4.5.0",
+                "4.5.0.1-MGR", "4.5.0.2-TEST");
 	}
 
 	@NotNull
@@ -107,14 +107,14 @@ class PackageServiceImplTest {
 	@NotNull
 	private static Map<String, String> buildAvailablePackageVersionMappingToCompare() {
 		Map<String, String> toCompare = new HashMap<>();
-		toCompare.put("3.8.2-HUG", "3.8.2-HUG");
+		toCompare.put("3.8.2-MGR", "3.8.2-MGR");
 		toCompare.put("4.0.2-TEST", "4.0.3-TEST");
-		toCompare.put("4.0.0-HUG", "4.0.2-HUG");
-		toCompare.put("4.0.1-HUG", "4.0.2-HUG");
-		toCompare.put("4.5.0.2-HUG", "4.5.0.1-HUG");
+		toCompare.put("4.0.0-MGR", "4.0.2-MGR");
+		toCompare.put("4.0.1-MGR", "4.0.2-MGR");
+        toCompare.put("4.5.0.2-MGR", "4.5.0.1-MGR");
 		toCompare.put("3.6.1-TEST", null);
 		toCompare.put("3.7.1-TEST", "3.8.2-TEST");
-		toCompare.put("3.7.0-HUG", "3.8.2-HUG");
+		toCompare.put("3.7.0-MGR", "3.8.2-MGR");
 		toCompare.put("3.6.0-NO_QUALIFIER", null);
 		toCompare.put("4.5.0-NO_QUALIFIER", "4.5.0");
 		toCompare.put("4.0.2-NO_QUALIFIER", "4.0.1");
@@ -123,37 +123,37 @@ class PackageServiceImplTest {
 		toCompare.put("3.6.2-NO_QUALIFIER", null);
 		toCompare.put("4.0.3-TEST", "4.0.3-TEST");
 		toCompare.put("3.6.1-NO_QUALIFIER", null);
-		toCompare.put("3.7.1-HUG", "3.8.2-HUG");
+		toCompare.put("3.7.1-MGR", "3.8.2-MGR");
 		toCompare.put("3.7.0-NO_QUALIFIER", null);
-		toCompare.put("4.5.0.2-NO_QUALIFIER", "4.5.0");
-		toCompare.put("4.5.0.1-NO_QUALIFIER", "4.5.0");
-		toCompare.put("4.0.2-HUG", "4.0.2-HUG");
+        toCompare.put("4.5.0.2-NO_QUALIFIER", "4.5.0");
+        toCompare.put("4.5.0.1-NO_QUALIFIER", "4.5.0");
+		toCompare.put("4.0.2-MGR", "4.0.2-MGR");
 		toCompare.put("3.6.2-TEST", null);
 		toCompare.put("3.8.2-TEST", "3.8.2-TEST");
 		toCompare.put("4.1.0-TEST", null);
-		toCompare.put("4.5.0-TEST", "4.5.0.2-TEST");
-		toCompare.put("4.1.0-HUG", "4.1.0-HUG");
-		toCompare.put("3.8.0-HUG", "3.8.2-HUG");
-		toCompare.put("4.0.3-HUG", "4.0.2-HUG");
-		toCompare.put("3.6.1-HUG", null);
+        toCompare.put("4.5.0-TEST", "4.5.0.2-TEST");
+		toCompare.put("4.1.0-MGR", "4.1.0-MGR");
+		toCompare.put("3.8.0-MGR", "3.8.2-MGR");
+		toCompare.put("4.0.3-MGR", "4.0.2-MGR");
+		toCompare.put("3.6.1-MGR", null);
 		toCompare.put("3.7.1-NO_QUALIFIER", null);
 		toCompare.put("4.5.0.2-TEST", "4.5.0.2-TEST");
 		toCompare.put("3.8.1-NO_QUALIFIER", null);
 		toCompare.put("4.1.0-NO_QUALIFIER", null);
 		toCompare.put("4.0.1-TEST", "4.0.3-TEST");
-		toCompare.put("3.6.0-HUG", null);
+		toCompare.put("3.6.0-MGR", null);
 		toCompare.put("3.8.0-NO_QUALIFIER", null);
-		toCompare.put("3.6.2-HUG", null);
-		toCompare.put("3.8.1-HUG", "3.8.2-HUG");
-		toCompare.put("3.8.1-TEST", "3.8.2-TEST");
-		toCompare.put("4.5.0.1-HUG", "4.5.0.1-HUG");
-		toCompare.put("4.0.1-NO_QUALIFIER", "4.0.1");
-		toCompare.put("4.5.0-HUG", "4.5.0.1-HUG");
-		toCompare.put("3.8.2-NO_QUALIFIER", null);
-		toCompare.put("4.0.0-NO_QUALIFIER", "4.0.1");
-		toCompare.put("3.6.0-TEST", null);
-		toCompare.put("3.7.0-TEST", "3.8.2-TEST");
-		toCompare.put("3.8.0-TEST", "3.8.2-TEST");
+        toCompare.put("3.6.2-MGR", null);
+        toCompare.put("3.8.1-MGR", "3.8.2-MGR");
+        toCompare.put("3.8.1-TEST", "3.8.2-TEST");
+        toCompare.put("4.5.0.1-MGR", "4.5.0.1-MGR");
+        toCompare.put("4.0.1-NO_QUALIFIER", "4.0.1");
+        toCompare.put("4.5.0-MGR", "4.5.0.1-MGR");
+        toCompare.put("3.8.2-NO_QUALIFIER", null);
+        toCompare.put("4.0.0-NO_QUALIFIER", "4.0.1");
+        toCompare.put("3.6.0-TEST", null);
+        toCompare.put("3.7.0-TEST", "3.8.2-TEST");
+        toCompare.put("3.8.0-TEST", "3.8.2-TEST");
 		toCompare.put("4.5.0.1-TEST", "4.5.0.2-TEST");
 		return toCompare;
 	}
@@ -240,23 +240,21 @@ class PackageServiceImplTest {
 		// Mock
 		PackageVersionEntity packageVersionEntity401 = new PackageVersionEntity();
 		packageVersionEntity401.setVersionNumber("4.0.1");
-		PackageVersionEntity packageVersionEntity402HUG = new PackageVersionEntity();
-		packageVersionEntity402HUG.setVersionNumber("4.0.2");
-		packageVersionEntity402HUG.setQualifier("-HUG");
+		PackageVersionEntity packageVersionEntity402MGR = new PackageVersionEntity();
+		packageVersionEntity402MGR.setVersionNumber("4.0.2");
+		packageVersionEntity402MGR.setQualifier("-MGR");
 
-		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.3-HUG")))
-			.thenReturn(packageVersionEntity402HUG);
+		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.3-MGR"))).thenReturn(packageVersionEntity402MGR);
 		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.2" + PackageUtil.NO_QUALIFIER)))
 			.thenReturn(packageVersionEntity401);
 		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.3" + PackageUtil.NO_QUALIFIER)))
 			.thenReturn(packageVersionEntity401);
-		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.2-HUG")))
-			.thenReturn(packageVersionEntity402HUG);
+		Mockito.when(this.cacheService.getPackageVersion(Mockito.eq("4.0.2-MGR"))).thenReturn(packageVersionEntity402MGR);
 		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionNumber", "4.0.2");
 
 		// Call and test method
-		PackageVersionEntity toTest = this.packageService.retrieveAvailablePackageVersionToUse("4.0.3", "-HUG");
-		assertThat(toTest.getVersionNumber() + toTest.getQualifier()).isEqualTo("4.0.2-HUG");
+		PackageVersionEntity toTest = this.packageService.retrieveAvailablePackageVersionToUse("4.0.3", "-MGR");
+		assertThat(toTest.getVersionNumber() + toTest.getQualifier()).isEqualTo("4.0.2-MGR");
 
 		toTest = this.packageService.retrieveAvailablePackageVersionToUse(null, null);
 		assertThat(toTest.getVersionNumber()).isEqualTo("4.0.1");
@@ -266,8 +264,8 @@ class PackageServiceImplTest {
 		assertThat(toTest.getVersionNumber()).isEqualTo("4.0.1");
 		assertThat(toTest.getQualifier()).isNull();
 
-		toTest = this.packageService.retrieveAvailablePackageVersionToUse(null, "-HUG");
-		assertThat(toTest.getVersionNumber() + toTest.getQualifier()).isEqualTo("4.0.2-HUG");
+		toTest = this.packageService.retrieveAvailablePackageVersionToUse(null, "-MGR");
+		assertThat(toTest.getVersionNumber() + toTest.getQualifier()).isEqualTo("4.0.2-MGR");
 	}
 
 }

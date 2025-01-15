@@ -13,7 +13,6 @@ spring:
       repositories:
         enabled: false
 
-# TODO to remove?
 viewer-hub:
   server:
     url: ${BACKEND_URI}
@@ -29,6 +28,7 @@ weasis:
 
 #  - Connectors
 connector:
+  default: test
   config:
     test:
       type: DICOM

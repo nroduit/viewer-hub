@@ -139,15 +139,14 @@ public class InetUtil {
 	}
 
 	/**
-	 * Removes the fully qualified domain name suffix and HUG specific part <br>
+	 * Removes the fully qualified domain name suffix <br>
 	 *
-	 * @note HUG {host-name} would always be like {litteral}-{number} (ex : pc-04295 or
-	 * mac-0385)<br>
-	 * But within HUG network, a HostName may also have a suffix like
-	 * {host-name}-{literal.ip.adress.suffix} (ex : pc-04295-129195220186). This happened
-	 * when through VPN, or after switching from wire network to wifi and vice versa. The
-	 * trick allows to resolve HostName for the device even if 2 networks connections are
-	 * simultaneously opened
+	 * @note {host-name} would always be like {litteral}-{number} (ex : pc-001 or
+	 * mac-001)<br>
+	 * But a HostName may also have a suffix like {host-name}-{literal.ip.adress.suffix}
+	 * (ex : pc-001-129195220186). This happened when through VPN, or after switching from
+	 * wire network to wifi and vice versa. The trick allows to resolve HostName for the
+	 * device even if 2 networks connections are simultaneously opened
 	 * @param host
 	 * @return <b>hostName</b> in its simplest form without any unneeded SUFFIX part
 	 */

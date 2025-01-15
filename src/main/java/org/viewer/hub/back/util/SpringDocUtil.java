@@ -30,7 +30,7 @@ public class SpringDocUtil {
 			+ "Checks done:\n " + "- group name not empty\n" + "- group name has been found and has the right type";
 
 	// Examples
-	public static final String exObjValReqBodyUsersToUserGroup = "[\n" + "    { \n" + "        \"name\":\"jdcs\" \n"
+	public static final String exObjValReqBodyUsersToUserGroup = "[\n" + "    { \n" + "        \"name\":\"user\" \n"
 			+ "    }, \n" + "    { \n" + "        \"name\":\"nirt\"\n" + "    }, \n" + "    { \n"
 			+ "        \"name\":\"btja\"\n" + "    }, \n" + "    { \n" + "        \"name\":\"jlrz\"\n" + "    }\n"
 			+ "]";
@@ -44,8 +44,8 @@ public class SpringDocUtil {
 			+ "        \"association\": {\n" + "            \"groupId\": 777,\n" + "            \"memberId\": 137\n"
 			+ "        }\n" + "    }\n" + "]";
 
-	public static final String exObjValReqBodyHostsToHostGroup = "[\n" + "    { \n" + "        \"name\":\"pc-13850\" \n"
-			+ "    }, \n" + "    { \n" + "        \"name\":\"pc-05080\"\n" + "    }\n" + "]";
+	public static final String exObjValReqBodyHostsToHostGroup = "[\n" + "    { \n" + "        \"name\":\"pc-001\" \n"
+			+ "    }, \n" + "    { \n" + "        \"name\":\"pc-001\"\n" + "    }\n" + "]";
 
 	public static final String exObjValRespAssociateHostsToHostGroup = "[\n" + "    {\n"
 			+ "        \"association\": {\n" + "            \"groupId\": 999,\n" + "            \"memberId\": 20\n"
@@ -142,12 +142,12 @@ public class SpringDocUtil {
 			+ "            <Name>default</Name>\n" + "        </Config>\n" + "        <Prefered>\n"
 			+ "            <Id>49</Id>\n" + "            <Name>ext-config</Name>\n"
 			+ "            <Type>ext-cfg</Type>\n" + "        </Prefered>\n" + "        <Target>\n"
-			+ "            <Id>20</Id>\n" + "            <Name>pc-13850</Name>\n" + "            <Type>HOST</Type>\n"
+			+ "            <Id>20</Id>\n" + "            <Name>pc-001</Name>\n" + "            <Type>HOST</Type>\n"
 			+ "        </Target>\n" + "        <Value>alternatecdb</Value>\n" + "    </Launch>\n" + "    <Launch>\n"
 			+ "        <Config>\n" + "            <Id>1</Id>\n" + "            <Name>default</Name>\n"
 			+ "        </Config>\n" + "        <Prefered>\n" + "            <Id>76</Id>\n"
 			+ "            <Name>property 2</Name>\n" + "            <Type>pro</Type>\n" + "        </Prefered>\n"
-			+ "        <Target>\n" + "            <Id>20</Id>\n" + "            <Name>pc-13850</Name>\n"
+			+ "        <Target>\n" + "            <Id>20</Id>\n" + "            <Name>pc-001</Name>\n"
 			+ "            <Type>HOST</Type>\n" + "        </Target>\n"
 			+ "        <Value>weasis.export.dicom+false</Value>\n" + "    </Launch>\n" + "</Launches>";
 
