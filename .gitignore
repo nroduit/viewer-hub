@@ -19,4 +19,4 @@ node_modules/
 types.d.ts
 pnpmfile.js
 pnpm-lock.yaml
-/src/main/bundles/prod.bundle
+/src/main/bundles/
