@@ -28,9 +28,7 @@ spring:
       discovery:
         enabled: false
       fail-fast: true
-#      TODO: temporary set weasis-manager config-server: waiting for repo cs viewer-hub
-#      name: ${spring.application.name}
-      name: weasis-manager
+      name: ${spring.application.name}
       label: ${ENVIRONMENT}
       uri: ${CONFIGSERVER_URI}
   config:

@@ -16,10 +16,10 @@
 Viewer-Hub allows to manage various viewers on a IT Infrastructure. 
 
 ## Architecture
-![architecture.png](src/main/resources/documentation/architecture.png)
+![architecture.svg](src/main/resources/documentation/architecture.svg)
 
 ## Documentation
-http://wiki.hcuge.ch/display/APPPAT/Weasis+Manager
+http://wiki.hcuge.ch/display/APPPAT/ViewerHub
 
 ## Main functionalities
 - Launch of Weasis viewers (several launch endpoints, including IHE IID Profile-compatible launch)
