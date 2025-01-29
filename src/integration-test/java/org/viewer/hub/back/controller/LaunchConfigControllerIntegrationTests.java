@@ -72,7 +72,7 @@ class LaunchConfigControllerIntegrationTests {
 		// Mocked data
 		MultiValueMap<String, String> propertiesMap = new LinkedMultiValueMap<>();
 		propertiesMap.add(PreferredType.EXT_CFG.getCode(), "alternatecdb");
-		propertiesMap.add("svr", "http://viewer-hub-dev.hcuge.ch");
+		propertiesMap.add("svr", "http://example.org");
 		propertiesMap.add("pro", "weasis.i18n ${svr}/weasis-i18n\n");
 		propertiesMap.add("cfgExt", "${cdbExt}/conf/ext-config${extCfg!}.properties");
 		// propertiesMap.add("cfg", "${cdb}/conf/config.properties");
@@ -83,7 +83,7 @@ class LaunchConfigControllerIntegrationTests {
 				"${svr}/overrideConfig/properties?packageVersionId=${packageVersionId!}&amp;launchConfigId=${launchConfigId!}&amp;groupId=${groupId!}");
 		propertiesMap.add("cdb", "${svr}/weasis${ver!}");
 		propertiesMap.add("cdbExt", "${svr}/weasis/package/${packageVersion!}");
-		propertiesMap.add("host", "pc-13850");
+		propertiesMap.add("host", "pc-001");
 
 		PackageVersionEntity packageVersionEntityMocked = new PackageVersionEntity();
 		packageVersionEntityMocked.setVersionNumber("1.0.0");
@@ -105,20 +105,20 @@ class LaunchConfigControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/launchConfig").queryParam("host",
-		// "pc-13850").build())
+		// "pc-001").build())
 		// .exchange().expectStatus().isOk()
 		// .expectBody(String.class)
 		// .isEqualTo( "<property name=\"felix.extended.config.properties\"
-		// value=\"http://weasis-dev.hcuge.ch/weasis-ext/conf/ext-config-alternatecdb.properties\"
+		// value=\"http://example.org/weasis-ext/conf/ext-config-alternatecdb.properties\"
 		// />");
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/launchConfig").param("host", "pc-13850"))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/launchConfig").param("host", "pc-001"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
 						// "<property name=\"felix.config.properties\"
-						// value=\"http://viewer-hub-dev.hcuge.ch/weasis/package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\"
+						// value=\"http://example.org/weasis/package/1.0.0-TEST/conf/ext-config-alternatecdb.properties\"
 						// />")));
-						"<property name=\"felix.config.properties\" value=\"http://viewer-hub-dev.hcuge.ch/overrideConfig/properties/1.1.1\" />")));
+						"<property name=\"felix.config.properties\" value=\"http://example.org/overrideConfig/properties/1.1.1\" />")));
 	}
 
 }

@@ -79,7 +79,7 @@ class ModuleControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/weasismodules")
-		// .queryParam("user", "jdcs")
+		// .queryParam("user", "user")
 		// .queryParam("profile", "default")
 		// .build())
 		// .header(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_XML_VALUE)
@@ -90,7 +90,7 @@ class ModuleControllerIntegrationTests {
 
 		this.mockMvc
 			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/weasismodules")
-				.param("user", "jdcs")
+				.param("user", "user")
 				.param("profile", "default"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()

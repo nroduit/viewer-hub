@@ -101,7 +101,7 @@ class TargetControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/target")
-		// .queryParam("user", "jdcs")
+		// .queryParam("user", "user")
 		// .queryParam("profile", "default")
 		// .queryParam("module", "weasis")
 		// .build())

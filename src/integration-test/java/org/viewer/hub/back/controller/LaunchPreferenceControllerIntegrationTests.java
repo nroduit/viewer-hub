@@ -95,10 +95,10 @@ class LaunchPreferenceControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").queryParam("user",
-		// "jdcs").build())
+		// "user").build())
 		// .exchange()
 		// .expectStatus().isNoContent();
-		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch").param("user", "jdcs"))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch").param("user", "user"))
 			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
@@ -135,14 +135,13 @@ class LaunchPreferenceControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences/launch").queryParam("host",
-		// "pc-13850").build())
+		// "pc-001").build())
 		// .exchange()
 		// .expectStatus().isOk()
 		// .expectBody(String.class)
 		// .value(Matchers.containsString("<?xml version='1.0'
 		// encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>1</Id><Name>ext-config</Name><Type>ext-cfg</Type></Prefered><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>2</Id><Name>Property</Name><Type>pro</Type></Prefered><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Prefered><Id>3</Id><Name>Argument</Name><Type>arg</Type></Prefered><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>"));
-		this.mockMvc
-			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/").param("host", "pc-13850"))
+		this.mockMvc.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/").param("host", "pc-001"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
@@ -177,7 +176,7 @@ class LaunchPreferenceControllerIntegrationTests {
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder ->
 		// uriBuilder.path("/ws/preferences/launch/pro").queryParam("host",
-		// "pc-13850").build())
+		// "pc-001").build())
 		// .exchange()
 		// .expectStatus().isOk()
 		// .expectBody(String.class).isEqualTo(
@@ -206,11 +205,11 @@ class LaunchPreferenceControllerIntegrationTests {
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder ->
 		// uriBuilder.path("/ws/preferences/launch/pro").queryParam("user",
-		// "jdcs").build())
+		// "user").build())
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc
-			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("user", "jdcs"))
+			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences/launch/pro").param("user", "user"))
 			.andExpect(MockMvcResultMatchers.status().isNoContent());
 	}
 
@@ -228,7 +227,7 @@ class LaunchPreferenceControllerIntegrationTests {
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder ->
 		// uriBuilder.path("/ws/preferences/launch/pro").queryParam("host",
-		// "pc-13850").build())
+		// "pc-001").build())
 		// .exchange()
 		// .expectStatus().isNoContent();
 		this.mockMvc

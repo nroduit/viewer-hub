@@ -73,7 +73,7 @@ class PreferenceControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences")
-		// .queryParam("user", "jdcs")
+		// .queryParam("user", "user")
 		// .queryParam("profile", "default")
 		// .build())
 		// .header("Accept", "text/x-java-properties")
@@ -83,7 +83,7 @@ class PreferenceControllerIntegrationTests {
 		// .isEqualTo("weasis");
 		this.mockMvc
 			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences")
-				.param("user", "jdcs")
+				.param("user", "user")
 				.param("profile", "default")
 				.accept("text/x-java-properties"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
@@ -139,7 +139,7 @@ class PreferenceControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).get()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences")
-		// .queryParam("user", "jdcs")
+		// .queryParam("user", "user")
 		// .queryParam("profile", "default")
 		// .queryParam("module", "weasis")
 		// .build())
@@ -150,7 +150,7 @@ class PreferenceControllerIntegrationTests {
 		// .isEqualTo("weasis");
 		this.mockMvc
 			.perform(MockMvcRequestBuilders.get("/weasisconfig/ws/preferences")
-				.param("user", "jdcs")
+				.param("user", "user")
 				.param("profile", "default")
 				.param("module", "weasis")
 				.accept(MediaType.APPLICATION_XML_VALUE))
@@ -209,7 +209,7 @@ class PreferenceControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences")
-		// .queryParam("user", "jdcs")
+		// .queryParam("user", "user")
 		// .queryParam("profile", "default")
 		// .build())
 		// .bodyValue("test")
@@ -218,7 +218,7 @@ class PreferenceControllerIntegrationTests {
 		// .expectStatus().isCreated();
 		this.mockMvc
 			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences")
-				.param("user", "jdcs")
+				.param("user", "user")
 				.param("profile", "default")
 				.contentType("text/x-java-properties")
 				.content("test"))
@@ -275,7 +275,7 @@ class PreferenceControllerIntegrationTests {
 		// Call service and test results
 		// webTestClient.mutateWith(csrf()).post()
 		// .uri(uriBuilder -> uriBuilder.path("/ws/preferences")
-		// .queryParam("user", "jdcs")
+		// .queryParam("user", "user")
 		// .queryParam("profile", "default")
 		// .queryParam("module", "weasis")
 		// .build())
@@ -285,7 +285,7 @@ class PreferenceControllerIntegrationTests {
 		// .expectStatus().isCreated();
 		this.mockMvc
 			.perform(MockMvcRequestBuilders.post("/weasisconfig/ws/preferences")
-				.param("user", "jdcs")
+				.param("user", "user")
 				.param("profile", "default")
 				.param("module", "weasis")
 				.contentType(MediaType.APPLICATION_XML_VALUE)
