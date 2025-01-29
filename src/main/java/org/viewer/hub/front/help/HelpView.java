@@ -46,8 +46,8 @@ public class HelpView extends VerticalLayout {
 		// Features
 		H2 featuresHead = new H2("Features");
 		// Weasis viewer launch
-		Anchor weasisViewerLaunchFeature = new Anchor(
-				"https://weasis.org/en/viewer-hub/api/index.html", "Weasis viewer launch");
+		Anchor weasisViewerLaunchFeature = new Anchor("https://weasis.org/en/viewer-hub/api/index.html",
+				"Weasis viewer launch");
 		weasisViewerLaunchFeature.setTarget("_blank");
 		// Association
 		Anchor associationFeature = new Anchor("https://weasis.org/en/viewer-hub/user-guide/groups/index.html",
@@ -58,7 +58,8 @@ public class HelpView extends VerticalLayout {
 				"Manifest construction and storage");
 		manifestFeature.setTarget("_blank");
 		// Package version
-		Anchor packageVersioningFeature = new Anchor("https://weasis.org/en/viewer-hub/user-guide/versioning/index.html",
+		Anchor packageVersioningFeature = new Anchor(
+				"https://weasis.org/en/viewer-hub/user-guide/versioning/index.html",
 				"Weasis package management: versioning");
 		packageVersioningFeature.setTarget("_blank");
 		// Specific groups launch
@@ -67,7 +68,8 @@ public class HelpView extends VerticalLayout {
 				"Weasis package management: qualifier");
 		packageQualifierLaunchFeature.setTarget("_blank");
 		// Versions management of i18n translations used by Weasis
-		Anchor i18nTranslationsFeature = new Anchor("https://weasis.org/en/viewer-hub/user-guide/translation/index.html",
+		Anchor i18nTranslationsFeature = new Anchor(
+				"https://weasis.org/en/viewer-hub/user-guide/translation/index.html",
 				" Versions management of i18n translations used by Weasis");
 		i18nTranslationsFeature.setTarget("_blank");
 		// Compatibility management between versions of Weasis installed on clients
@@ -89,8 +91,8 @@ public class HelpView extends VerticalLayout {
 		// Add links
 		VerticalLayout layout = new VerticalLayout();
 		layout.add(heading, genDocHead, generalDoc, featuresHead, weasisViewerLaunchFeature, associationFeature,
-				manifestFeature, packageVersioningFeature, packageQualifierLaunchFeature, i18nTranslationsFeature, compatibilityFeature,
-				pacsConnectorFeature, launchUrlCryptographyFeature);
+				manifestFeature, packageVersioningFeature, packageQualifierLaunchFeature, i18nTranslationsFeature,
+				compatibilityFeature, pacsConnectorFeature, launchUrlCryptographyFeature);
 		this.add(layout);
 	}
 
