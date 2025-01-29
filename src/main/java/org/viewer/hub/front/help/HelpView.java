@@ -45,23 +45,28 @@ public class HelpView extends VerticalLayout {
 
 		// Features
 		H2 featuresHead = new H2("Features");
+
 		// Weasis viewer launch
 		Anchor weasisViewerLaunchFeature = new Anchor("https://weasis.org/en/viewer-hub/api/index.html",
 				"Weasis viewer launch");
 		weasisViewerLaunchFeature.setTarget("_blank");
+
 		// Association
 		Anchor associationFeature = new Anchor("https://weasis.org/en/viewer-hub/user-guide/groups/index.html",
 				"Association of user or host to groups");
 		associationFeature.setTarget("_blank");
+
 		// Manifest construction and storage
 		Anchor manifestFeature = new Anchor("https://weasis.org/en/viewer-hub/manifest/index.html",
 				"Manifest construction and storage");
 		manifestFeature.setTarget("_blank");
+
 		// Package version
 		Anchor packageVersioningFeature = new Anchor(
 				"https://weasis.org/en/viewer-hub/user-guide/versioning/index.html",
 				"Weasis package management: versioning");
 		packageVersioningFeature.setTarget("_blank");
+
 		// Specific groups launch
 		Anchor packageQualifierLaunchFeature = new Anchor(
 				"https://weasis.org/en/viewer-hub/user-guide/qualifier/index.html",
@@ -72,12 +77,14 @@ public class HelpView extends VerticalLayout {
 				"https://weasis.org/en/viewer-hub/user-guide/translation/index.html",
 				" Versions management of i18n translations used by Weasis");
 		i18nTranslationsFeature.setTarget("_blank");
+
 		// Compatibility management between versions of Weasis installed on clients
 		// and versions of resources uploaded in viewer-hub (storage on Minio S3 +
 		// cache)
 		Anchor compatibilityFeature = new Anchor("https://weasis.org/en/viewer-hub/user-guide/package/index.html",
 				"Compatibility management of Weasis versions");
 		compatibilityFeature.setTarget("_blank");
+
 		// Pacs connectors
 		Anchor pacsConnectorFeature = new Anchor("https://weasis.org/en/viewer-hub/connectors/index.html",
 				"Pacs connector management");
