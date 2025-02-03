@@ -215,9 +215,9 @@ class PackageServiceImplTest {
 		// Mock
 		Mockito.when(this.s3Service.doesS3KeyExists(any())).thenReturn(true);
 		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisPackagePath",
-				"/resources/packages/weasis/package");
+				"resources/packages/weasis/package");
 		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisMappingMinimalVersionPath",
-				"/resources/packages/weasis/mapping-minimal-version.json");
+				"resources/packages/weasis/mapping-minimal-version.json");
 		Mockito.when(this.s3Service.retrieveS3KeysFromPrefix(any()))
 			.thenReturn(Set.of("resources/packages/weasis/package/4.1.0-QUALIFIER/test"));
 		Mockito.when(this.s3Service.retrieveS3Object(any()))
