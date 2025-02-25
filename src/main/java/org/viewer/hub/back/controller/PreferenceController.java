@@ -202,7 +202,7 @@ public class PreferenceController {
 		}
 
 		// Force user to uppercase
-		if (!userIsEmpty){
+		if (!userIsEmpty) {
 			user = user.toUpperCase(Locale.ROOT);
 		}
 
