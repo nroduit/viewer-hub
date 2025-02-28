@@ -20,3 +20,4 @@ types.d.ts
 pnpmfile.js
 pnpm-lock.yaml
 /src/main/bundles/
+/vite.generated.ts
