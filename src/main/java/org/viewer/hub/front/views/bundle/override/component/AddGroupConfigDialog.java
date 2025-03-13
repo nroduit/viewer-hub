@@ -9,7 +9,7 @@
  *
  */
 
-package org.viewer.hub.front.views.override.component;
+package org.viewer.hub.front.views.bundle.override.component;
 
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.Shortcuts;

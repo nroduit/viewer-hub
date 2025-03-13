@@ -9,9 +9,10 @@
  *
  */
 
-package org.viewer.hub.front.views.override;
+package org.viewer.hub.front.views.bundle.override;
 
 import lombok.Getter;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.event.EventListener;
 import org.springframework.data.domain.Page;
@@ -29,9 +30,9 @@ import org.viewer.hub.back.model.MessageLevel;
 import org.viewer.hub.back.model.MessageType;
 import org.viewer.hub.back.service.OverrideConfigService;
 import org.viewer.hub.back.service.PackageService;
-import org.viewer.hub.front.views.override.component.OverrideConfigFilter;
-import org.viewer.hub.front.views.override.component.PackageVersionFileUpload;
-import org.viewer.hub.front.views.override.component.RefreshPackageGridEvent;
+import org.viewer.hub.front.views.bundle.override.component.OverrideConfigFilter;
+import org.viewer.hub.front.views.bundle.override.component.PackageVersionFileUpload;
+import org.viewer.hub.front.views.bundle.override.component.RefreshPackageGridEvent;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -45,7 +46,8 @@ import java.util.Set;
 public class OverrideLogic {
 
 	// View
-	private OverrideView overrideView;
+	@Setter
+    private OverrideView overrideView;
 
 	// Service
 	private final OverrideConfigService overrideConfigService;
@@ -65,11 +67,7 @@ public class OverrideLogic {
 		this.overrideView.clearUploadedFileAndRefresh();
 	}
 
-	public void setOverrideView(OverrideView overrideView) {
-		this.overrideView = overrideView;
-	}
-
-	public Set<PackageVersionEntity> retrievePackageVersions() {
+    public Set<PackageVersionEntity> retrievePackageVersions() {
 		return this.overrideConfigService.retrieveDistinctPackageVersionEntities();
 	}
 

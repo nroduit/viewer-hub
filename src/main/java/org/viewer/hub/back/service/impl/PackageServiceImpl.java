@@ -47,7 +47,7 @@ import org.viewer.hub.back.service.TargetService;
 import org.viewer.hub.back.util.JacksonUtil;
 import org.viewer.hub.back.util.PackageUtil;
 import org.viewer.hub.back.util.StringUtil;
-import org.viewer.hub.front.views.override.component.RefreshPackageGridEvent;
+import org.viewer.hub.front.views.bundle.override.component.RefreshPackageGridEvent;
 import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
 import software.amazon.awssdk.services.s3.model.PutObjectResponse;
 import software.amazon.awssdk.transfer.s3.model.CompletedCopy;

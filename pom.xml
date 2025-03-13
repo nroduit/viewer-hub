@@ -39,7 +39,7 @@
         <liquibase.version>4.23.0</liquibase.version>
         <jackson.version>2.15.3</jackson.version>
         <h2.version>2.2.224</h2.version>
-        <vaadin.version>24.6.1</vaadin.version>
+        <vaadin.version>24.6.5</vaadin.version>
         <weasis-dicom-tools.version>5.29.0.2</weasis-dicom-tools.version>
         <maven.artifact.version>3.8.6</maven.artifact.version>
         <node.version>v23.6.0</node.version>
@@ -226,6 +226,13 @@
             <artifactId>togglebutton</artifactId>
             <groupId>com.vaadin.componentfactory</groupId>
             <version>3.0.0</version>
+        </dependency>
+
+        <!-- Vaadin - Icons Line Awesome -->
+        <dependency>
+            <groupId>org.parttio</groupId>
+            <artifactId>line-awesome</artifactId>
+            <version>2.1.0</version>
         </dependency>
 
         <!-- ===================== -->

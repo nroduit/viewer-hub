@@ -8,9 +8,8 @@
  *  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
  *
  */
-package org.viewer.hub.front.views.override.component;
+package org.viewer.hub.front.views.bundle.override.component;
 
-import com.vaadin.flow.component.Unit;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.grid.HeaderRow;
@@ -21,7 +20,7 @@ import lombok.Getter;
 import lombok.Setter;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.front.components.UIUtil;
-import org.viewer.hub.front.views.override.OverrideDataProvider;
+import org.viewer.hub.front.views.bundle.override.OverrideDataProvider;
 
 import java.io.Serial;
 
@@ -60,7 +59,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 		// Set size for the grid
 		this.setWidthFull();
-		this.setHeight(86, Unit.PERCENTAGE);
+		this.setHeightFull();
 
 		// Themes of the grid
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
