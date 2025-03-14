@@ -31,8 +31,6 @@ import org.viewer.hub.front.views.bundle.repository.WeasisAssetDataProvider;
 
 import java.time.format.DateTimeFormatter;
 
-
-
 /**
  * Grid for the nexus Weasis repository
  */
@@ -325,19 +323,11 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 * @return column built
 	 */
 	private Column<WeasisAssetModel> addColumnAction() {
-		return this
-				.addColumn(
-						new ComponentRenderer<>(Button::new, (button, weasisAssetModel) -> {
-							button.addThemeVariants(ButtonVariant.LUMO_ICON,
-									ButtonVariant.LUMO_PRIMARY,
-									ButtonVariant.LUMO_TERTIARY);
-//							button.addClickListener(e -> weasisAssetModel);
-							button.setIcon(new Icon(VaadinIcon.DOWNLOAD));
-						}))
-				.setHeader("Action")
-				.setWidth("10%")
-				.setSortable(false)
-				.setKey("actionColumn");
+		return this.addColumn(new ComponentRenderer<>(Button::new, (button, weasisAssetModel) -> {
+			button.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_TERTIARY);
+			// button.addClickListener(e -> weasisAssetModel);
+			button.setIcon(new Icon(VaadinIcon.DOWNLOAD));
+		})).setHeader("Action").setWidth("10%").setSortable(false).setKey("actionColumn");
 	}
 
 }

@@ -12,23 +12,23 @@ import org.viewer.hub.front.views.bundle.repository.component.WeasisAssetFilter;
 @Service
 public class WeasisRepositoryLogic {
 
-    // View
-    @Setter
-    private WeasisRepositoryView weasisRepositoryView;
+	// View
+	@Setter
+	private WeasisRepositoryView weasisRepositoryView;
 
-    private final WeasisRepositoryService weasisRepositoryService;
+	private final WeasisRepositoryService weasisRepositoryService;
 
-    @Autowired
-    public WeasisRepositoryLogic(WeasisRepositoryService weasisRepositoryService) {
-        this.weasisRepositoryService = weasisRepositoryService;
-    }
+	@Autowired
+	public WeasisRepositoryLogic(WeasisRepositoryService weasisRepositoryService) {
+		this.weasisRepositoryService = weasisRepositoryService;
+	}
 
+	public Page<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filter, Pageable pageable) {
+		return weasisRepositoryService.retrieveWeasisAssets(filter, pageable);
+	}
 
-    public Page<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filter, Pageable pageable) {
-        return weasisRepositoryService.retrieveWeasisAssets(filter, pageable);
-    }
+	public int countWeasisAssets(WeasisAssetFilter filter) {
+		return weasisRepositoryService.countWeasisAssets(filter);
+	}
 
-    public int countWeasisAssets(WeasisAssetFilter filter) {
-        return weasisRepositoryService.countWeasisAssets(filter);
-    }
 }

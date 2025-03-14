@@ -28,10 +28,15 @@ import java.util.List;
 public class WeasisAssetFilter {
 
 	private String artifactName;
+
 	private String artifactVersion;
+
 	private String fileSize;
+
 	private String uploader;
+
 	private String lastModified;
+
 	private String lastDownloaded;
 
 	public WeasisAssetFilter() {
@@ -49,51 +54,55 @@ public class WeasisAssetFilter {
 	 * @param filters Filters to apply
 	 * @return List of Weasis Assets filtered
 	 */
-	public static List<WeasisAssetModel> applyFilters(List<WeasisAssetModel> weasisAssetModels, WeasisAssetFilter filters) {
+	public static List<WeasisAssetModel> applyFilters(List<WeasisAssetModel> weasisAssetModels,
+			WeasisAssetFilter filters) {
 
-		if(StringUtils.isNotBlank(filters.getArtifactName())){
+		if (StringUtils.isNotBlank(filters.getArtifactName())) {
 			weasisAssetModels = weasisAssetModels.stream()
-					.filter(weasisAssetModel -> weasisAssetModel.getArtifactId() != null
-					&& weasisAssetModel.getArtifactId().contains(filters.getArtifactName().trim()))
-					.toList();
+				.filter(weasisAssetModel -> weasisAssetModel.getArtifactId() != null
+						&& weasisAssetModel.getArtifactId().contains(filters.getArtifactName().trim()))
+				.toList();
 		}
 
-		if(StringUtils.isNotBlank(filters.getArtifactVersion())){
+		if (StringUtils.isNotBlank(filters.getArtifactVersion())) {
 			weasisAssetModels = weasisAssetModels.stream()
-					.filter(weasisAssetModel -> weasisAssetModel.getVersion() != null
-							&& weasisAssetModel.getVersion().contains(filters.getArtifactVersion().trim()))
-					.toList();
+				.filter(weasisAssetModel -> weasisAssetModel.getVersion() != null
+						&& weasisAssetModel.getVersion().contains(filters.getArtifactVersion().trim()))
+				.toList();
 		}
 
-		if(StringUtils.isNotBlank(filters.getFileSize())){
+		if (StringUtils.isNotBlank(filters.getFileSize())) {
 			weasisAssetModels = weasisAssetModels.stream()
-					.filter(weasisAssetModel -> weasisAssetModel.getFileSize() != null
-							&& StringUtil.convertSizeToReadableFormat(weasisAssetModel.getFileSize()).contains(filters.getFileSize().trim()))
-					.toList();
+				.filter(weasisAssetModel -> weasisAssetModel.getFileSize() != null
+						&& StringUtil.convertSizeToReadableFormat(weasisAssetModel.getFileSize())
+							.contains(filters.getFileSize().trim()))
+				.toList();
 		}
 
-		if(StringUtils.isNotBlank(filters.getUploader())){
+		if (StringUtils.isNotBlank(filters.getUploader())) {
 			weasisAssetModels = weasisAssetModels.stream()
-					.filter(weasisAssetModel -> weasisAssetModel.getUploader() != null
-							&& weasisAssetModel.getUploader().contains(filters.getUploader().trim()))
-					.toList();
+				.filter(weasisAssetModel -> weasisAssetModel.getUploader() != null
+						&& weasisAssetModel.getUploader().contains(filters.getUploader().trim()))
+				.toList();
 		}
 
-		if(StringUtils.isNotBlank(filters.getLastModified())){
+		if (StringUtils.isNotBlank(filters.getLastModified())) {
 			weasisAssetModels = weasisAssetModels.stream()
-					.filter(weasisAssetModel ->
-						weasisAssetModel.getLastModified() != null
-								&& DateTimeUtil.parseIso8601DateStringToReadableFormat(
-								weasisAssetModel.getLastModified(), DateTimeFormatter.ofPattern(WeasisAssetModel.DATE_FORMAT)).contains(filters.getLastModified().trim())).toList();
+				.filter(weasisAssetModel -> weasisAssetModel.getLastModified() != null && DateTimeUtil
+					.parseIso8601DateStringToReadableFormat(weasisAssetModel.getLastModified(),
+							DateTimeFormatter.ofPattern(WeasisAssetModel.DATE_FORMAT))
+					.contains(filters.getLastModified().trim()))
+				.toList();
 
 		}
 
-		if(StringUtils.isNotBlank(filters.getLastDownloaded())){
+		if (StringUtils.isNotBlank(filters.getLastDownloaded())) {
 			weasisAssetModels = weasisAssetModels.stream()
-					.filter(weasisAssetModel -> weasisAssetModel.getLastDownloaded() != null
-							&& DateTimeUtil.parseIso8601DateStringToReadableFormat(
-							weasisAssetModel.getLastDownloaded(), DateTimeFormatter.ofPattern(WeasisAssetModel.DATE_FORMAT)).contains(filters.getLastDownloaded().trim()))
-					.toList();
+				.filter(weasisAssetModel -> weasisAssetModel.getLastDownloaded() != null && DateTimeUtil
+					.parseIso8601DateStringToReadableFormat(weasisAssetModel.getLastDownloaded(),
+							DateTimeFormatter.ofPattern(WeasisAssetModel.DATE_FORMAT))
+					.contains(filters.getLastDownloaded().trim()))
+				.toList();
 		}
 
 		return weasisAssetModels;

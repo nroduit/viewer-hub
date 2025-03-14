@@ -7,15 +7,20 @@ import lombok.Setter;
 @Setter
 public class WeasisAssetModel {
 
-    public static final String DATE_FORMAT = "dd/MM/yyyy HH:mm";
+	public static final String DATE_FORMAT = "dd/MM/yyyy HH:mm";
 
+	private String artifactId;
 
-    private String artifactId;
-    private String version;
-    private String extension;
-    private Long fileSize;
-    private String uploader;
-    private String lastModified;
-    private String lastDownloaded;
+	private String version;
+
+	private String extension;
+
+	private Long fileSize;
+
+	private String uploader;
+
+	private String lastModified;
+
+	private String lastDownloaded;
 
 }

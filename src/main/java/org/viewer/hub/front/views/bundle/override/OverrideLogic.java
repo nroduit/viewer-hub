@@ -47,7 +47,7 @@ public class OverrideLogic {
 
 	// View
 	@Setter
-    private OverrideView overrideView;
+	private OverrideView overrideView;
 
 	// Service
 	private final OverrideConfigService overrideConfigService;
@@ -67,7 +67,7 @@ public class OverrideLogic {
 		this.overrideView.clearUploadedFileAndRefresh();
 	}
 
-    public Set<PackageVersionEntity> retrievePackageVersions() {
+	public Set<PackageVersionEntity> retrievePackageVersions() {
 		return this.overrideConfigService.retrieveDistinctPackageVersionEntities();
 	}
 

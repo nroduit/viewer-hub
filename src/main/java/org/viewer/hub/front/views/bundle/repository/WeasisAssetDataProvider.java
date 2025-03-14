@@ -42,16 +42,14 @@ public class WeasisAssetDataProvider<T> extends FilterablePageableDataProvider<T
 		return (Page<T>) this.weasisRepositoryLogic.retrieveWeasisAssets(filter, pageable);
 	}
 
-
-
 	@Override
 	protected List<QuerySortOrder> getDefaultSortOrders() {
 		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
 		// TODO
-//		builder.thenDesc("packageVersionVersionNumber")
-//			.thenAsc("packageVersionQualifier")
-//			.thenAsc("launchConfigName")
-//			.thenAsc("targetName");
+		// builder.thenDesc("packageVersionVersionNumber")
+		// .thenAsc("packageVersionQualifier")
+		// .thenAsc("launchConfigName")
+		// .thenAsc("targetName");
 		return builder.build();
 	}
 

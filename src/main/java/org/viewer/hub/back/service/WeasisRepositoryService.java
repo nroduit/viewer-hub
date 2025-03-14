@@ -11,8 +11,8 @@ import org.viewer.hub.front.views.bundle.repository.component.WeasisAssetFilter;
 public interface WeasisRepositoryService {
 
 	/**
-	 * Retrieve the Weasis assets from the Nexus repository
-	 * corresponding to the package to deploy: the different versions of weasis-native.zip built
+	 * Retrieve the Weasis assets from the Nexus repository corresponding to the package
+	 * to deploy: the different versions of weasis-native.zip built
 	 * @param filter Filter to evaluate
 	 * @param pageable Pageable to evaluate
 	 * @return List of assets found
@@ -20,4 +20,5 @@ public interface WeasisRepositoryService {
 	Page<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filter, Pageable pageable);
 
 	int countWeasisAssets(WeasisAssetFilter filter);
+
 }

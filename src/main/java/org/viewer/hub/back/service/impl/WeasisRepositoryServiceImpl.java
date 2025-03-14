@@ -45,8 +45,9 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 
 	@Override
 	public Page<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filter, Pageable pageable) {
-		List<WeasisAssetModel>  weasisAssetModels = retrieveWeasisAssets(filter);
-		return weasisAssetModels != null && !weasisAssetModels.isEmpty() ? PageUtil.convertToPage(weasisAssetModels, pageable) : Page.empty();
+		List<WeasisAssetModel> weasisAssetModels = retrieveWeasisAssets(filter);
+		return weasisAssetModels != null && !weasisAssetModels.isEmpty()
+				? PageUtil.convertToPage(weasisAssetModels, pageable) : Page.empty();
 	}
 
 	@Override
@@ -57,17 +58,18 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 	private List<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filters) {
 		// Call repository api to retrieve the assets
 		SearchAssetsResponseModel searchAssetsResponseModel = webClientSearchAssetsRepository.get()
-				.uri(uriBuilder -> uriBuilder.queryParam("repository", weasisRepositoryName)
-						.queryParam("group", weasisRepositoryGroup)
-						.queryParam("maven.extension", "zip")
-						.build())
-//				.header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
-				.retrieve()
-				.bodyToMono(SearchAssetsResponseModel.class)
-				.block();
+			.uri(uriBuilder -> uriBuilder.queryParam("repository", weasisRepositoryName)
+				.queryParam("group", weasisRepositoryGroup)
+				.queryParam("maven.extension", "zip")
+				.build())
+			// .header(HttpHeaders.ACCEPT, MediaType.APPLICATION_JSON_VALUE)
+			.retrieve()
+			.bodyToMono(SearchAssetsResponseModel.class)
+			.block();
 
 		// Transform to models
-		List<WeasisAssetModel> weasisAssetModels = searchAssetsResponseModel != null  ? searchAssetsResponseModel.transformToWeasisAssetModels() : new ArrayList<>();
+		List<WeasisAssetModel> weasisAssetModels = searchAssetsResponseModel != null
+				? searchAssetsResponseModel.transformToWeasisAssetModels() : new ArrayList<>();
 
 		// Apply filters
 		return WeasisAssetFilter.applyFilters(weasisAssetModels, filters);
@@ -78,5 +80,3 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 // https://nxrm.hisaas.hcuge.ch/repository/weasis-distributions/org/weasis/weasis-distributions/4.5.2.3-SNAPSHOT/weasis-distributions-4.5.2.3-20250307.153937-5.zip
 
 // TODO handle continueToken ?
-
-

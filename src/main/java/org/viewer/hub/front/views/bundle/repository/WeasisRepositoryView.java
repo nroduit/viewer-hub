@@ -36,7 +36,7 @@ public class WeasisRepositoryView extends AbstractView {
 
 	@Autowired
 	public WeasisRepositoryView(final WeasisRepositoryLogic weasisRepositoryLogic,
-								final WeasisAssetDataProvider<WeasisAssetModel> weasisAssetDataProvider) {
+			final WeasisAssetDataProvider<WeasisAssetModel> weasisAssetDataProvider) {
 		this.weasisRepositoryLogic = weasisRepositoryLogic;
 		this.weasisAssetDataProvider = weasisAssetDataProvider;
 
@@ -65,7 +65,8 @@ public class WeasisRepositoryView extends AbstractView {
 		// Refresh button
 		this.refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
 		this.refreshGridButton.addClickListener(buttonClickEvent -> this.weasisAssetDataProvider.refreshAll());
-		this.refreshGridButton.setSizeFull();;
+		this.refreshGridButton.setSizeFull();
+		;
 		this.refreshGridButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
 	}
 

@@ -9,18 +9,18 @@ import java.util.List;
 
 public class PageUtil {
 
-    /**
-     * Convert a list of objects to a Page object
-     * @param objectList Objects to transforé
-     * @param pageable Pageable
-     * @return Page<T>
-     * @param <T>
-     */
-    public static <T> Page<T> convertToPage(List<T> objectList, Pageable pageable) {
-        int start = (int) pageable.getOffset();
-        int end = Math.min(start + pageable.getPageSize(), objectList.size());
-        List<T> subList = start >= end ? new ArrayList<>() : objectList.subList(start, end);
-        return new PageImpl<>(subList, pageable, objectList.size());
-    }
+	/**
+	 * Convert a list of objects to a Page object
+	 * @param objectList Objects to transforé
+	 * @param pageable Pageable
+	 * @return Page<T>
+	 * @param <T>
+	 */
+	public static <T> Page<T> convertToPage(List<T> objectList, Pageable pageable) {
+		int start = (int) pageable.getOffset();
+		int end = Math.min(start + pageable.getPageSize(), objectList.size());
+		List<T> subList = start >= end ? new ArrayList<>() : objectList.subList(start, end);
+		return new PageImpl<>(subList, pageable, objectList.size());
+	}
 
 }
