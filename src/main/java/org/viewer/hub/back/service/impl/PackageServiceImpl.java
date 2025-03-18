@@ -237,6 +237,63 @@ public class PackageServiceImpl implements PackageService {
 		return toReturn;
 	}
 
+	@Override
+	public PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier) {
+		PackageVersionEntity availablePackageVersionToUse;
+		// Retrieve default qualifier (handle no qualifier case)
+		String defaultQualifierToUse = this.defaultPackageVersionQualifier == null
+				|| this.defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER
+				: this.defaultPackageVersionQualifier;
+
+		if (qualifier == null && weasisVersionRequested == null) {
+			availablePackageVersionToUse = this.cacheService
+					.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, defaultQualifierToUse));
+		}
+		else if (qualifier == null && weasisVersionRequested != null) {
+			availablePackageVersionToUse = this.cacheService
+					.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
+		}
+		else if (qualifier != null && weasisVersionRequested == null) {
+			availablePackageVersionToUse = this.cacheService
+					.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, qualifier));
+		}
+		else {
+			availablePackageVersionToUse = this.cacheService
+					.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
+		}
+		return availablePackageVersionToUse;
+	}
+
+	@Override
+	public void deleteResourcePackageVersion(OverrideConfigEntity overrideConfigEntity) {
+		if (overrideConfigEntity != null && overrideConfigEntity.getPackageVersion() != null
+				&& overrideConfigEntity.getLaunchConfig() != null && overrideConfigEntity.getTarget() != null) {
+			// Update OverrideConfig table
+			this.deleteResourceInDbOverrideConfig(overrideConfigEntity);
+
+			// Update PackageVersion table
+			this.deleteResourceInDbPackageVersion(overrideConfigEntity);
+
+			// S3
+			this.deleteResourcePackageVersionInS3(overrideConfigEntity).whenComplete((result, throwable) -> {
+				if (throwable == null) {
+					// Refresh available package versions
+					this.refreshAvailablePackageVersion();
+				}
+				else {
+					throw new TechnicalException(
+							"Issue when deleting resources files in S3:%s".formatted(throwable.getMessage()));
+				}
+			});
+
+		}
+	}
+
+	@Override
+	public boolean doesVersionNumberAlreadyExists(String versionNumber){
+		return !this.packageVersionRepository.findByVersionNumber(versionNumber).isEmpty();
+	}
+
 	/**
 	 * When all uploads have been done: - Handle replacement of file
 	 * mapping-minimal-version.json - Refresh cache and db
@@ -623,57 +680,7 @@ public class PackageServiceImpl implements PackageService {
 		return this.s3Service.doesS3KeyExists(this.viewerHubResourcesPackagesWeasisMappingMinimalVersionPath);
 	}
 
-	@Override
-	public PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier) {
-		PackageVersionEntity availablePackageVersionToUse;
-		// Retrieve default qualifier (handle no qualifier case)
-		String defaultQualifierToUse = this.defaultPackageVersionQualifier == null
-				|| this.defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER
-						: this.defaultPackageVersionQualifier;
 
-		if (qualifier == null && weasisVersionRequested == null) {
-			availablePackageVersionToUse = this.cacheService
-				.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, defaultQualifierToUse));
-		}
-		else if (qualifier == null && weasisVersionRequested != null) {
-			availablePackageVersionToUse = this.cacheService
-				.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
-		}
-		else if (qualifier != null && weasisVersionRequested == null) {
-			availablePackageVersionToUse = this.cacheService
-				.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, qualifier));
-		}
-		else {
-			availablePackageVersionToUse = this.cacheService
-				.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
-		}
-		return availablePackageVersionToUse;
-	}
-
-	@Override
-	public void deleteResourcePackageVersion(OverrideConfigEntity overrideConfigEntity) {
-		if (overrideConfigEntity != null && overrideConfigEntity.getPackageVersion() != null
-				&& overrideConfigEntity.getLaunchConfig() != null && overrideConfigEntity.getTarget() != null) {
-			// Update OverrideConfig table
-			this.deleteResourceInDbOverrideConfig(overrideConfigEntity);
-
-			// Update PackageVersion table
-			this.deleteResourceInDbPackageVersion(overrideConfigEntity);
-
-			// S3
-			this.deleteResourcePackageVersionInS3(overrideConfigEntity).whenComplete((result, throwable) -> {
-				if (throwable == null) {
-					// Refresh available package versions
-					this.refreshAvailablePackageVersion();
-				}
-				else {
-					throw new TechnicalException(
-							"Issue when deleting resources files in S3:%s".formatted(throwable.getMessage()));
-				}
-			});
-
-		}
-	}
 
 	/**
 	 * Delete package version in db only if launch config default and target default

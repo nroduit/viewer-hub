@@ -22,6 +22,7 @@ import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import lombok.Getter;
 import lombok.Setter;
+import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.model.asset.WeasisAssetModel;
 import org.viewer.hub.back.util.DateTimeUtil;
 import org.viewer.hub.back.util.StringUtil;
@@ -51,13 +52,18 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 
 	public static final String TOOLTIP_FILTER_BY_LAST_DOWNLOADED = "Filter by last downloaded";
 
+	public static final String TOOLTIP_VERSION_ALREADY_INSTALLED = "Version already installed";
+
+	public static final String TOOLTIP_VERSION_NOT_YET_INSTALLED = "Version not yet installed";
+
 	// Filter grid rows
 	private WeasisAssetFilter weasisAssetFilter;
 
 	// DataProvider
 	private final WeasisAssetDataProvider<WeasisAssetModel> weasisAssetDataProvider;
 
-	private OverrideConfigGridItemDetail overrideConfigGridItemDetail;
+	// Components
+//	private PackageWeasisRepositoryActionContent packageWeasisRepositoryActionContent;
 
 	/**
 	 * Constructor
@@ -75,6 +81,8 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Build columns
+		// Status column
+		Column<WeasisAssetModel> statusColumn = this.addColumnStatus();
 		// Artifact name
 		Column<WeasisAssetModel> artifactNameColumn = this.addColumnArtifactName();
 		// Artifact version
@@ -242,6 +250,37 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	}
 
 	/**
+	 * Add column status: version already installed on server or not yet installed
+	 * @return column built
+	 */
+	private Column<WeasisAssetModel> addColumnStatus() {
+		return this.addComponentColumn(weasisAssetModel -> createStatusIcon(weasisAssetModel.isAlreadyInstalled()))
+				.setTooltipGenerator(weasisAssetModel -> weasisAssetModel.isAlreadyInstalled() ? TOOLTIP_VERSION_ALREADY_INSTALLED : TOOLTIP_VERSION_NOT_YET_INSTALLED)
+				.setHeader("Status")
+				.setWidth("1%")
+				.setSortable(false)
+				.setKey("statusColumn");
+	}
+
+	/**
+	 * Build status icon
+	 * @param isAlreadyInstalled: check if version is already installed on server
+	 * @return Icon built
+	 */
+	private Icon createStatusIcon(boolean isAlreadyInstalled) {
+		Icon icon;
+		if (isAlreadyInstalled) {
+			icon = VaadinIcon.CHECK.create();
+			icon.getElement().getThemeList().add("badge success");
+		} else {
+			icon = VaadinIcon.CLOSE_SMALL.create();
+			icon.getElement().getThemeList().add("badge error");
+		}
+		icon.getStyle().set("padding", "var(--lumo-space-xs");
+		return icon;
+	}
+
+	/**
 	 * Add column Artifact name
 	 * @return column built
 	 */
@@ -323,11 +362,21 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 * @return column built
 	 */
 	private Column<WeasisAssetModel> addColumnAction() {
-		return this.addColumn(new ComponentRenderer<>(Button::new, (button, weasisAssetModel) -> {
-			button.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_PRIMARY, ButtonVariant.LUMO_TERTIARY);
-			// button.addClickListener(e -> weasisAssetModel);
-			button.setIcon(new Icon(VaadinIcon.DOWNLOAD));
-		})).setHeader("Action").setWidth("10%").setSortable(false).setKey("actionColumn");
+		return this.addColumn(createActionButtons())
+			.setHeader("Action")
+			.setWidth("10%")
+			.setSortable(false)
+			.setKey("actionColumn");
+	}
+
+	/**
+	 * Create the renderer of the action buttons
+	 * @return the renderer created
+	 */
+	private ComponentRenderer<PackageWeasisRepositoryActionContent, WeasisAssetModel> createActionButtons() {
+		return new ComponentRenderer<>(() -> new PackageWeasisRepositoryActionContent(
+				this.weasisAssetDataProvider.getWeasisRepositoryLogic().getWeasisRepositoryView()),
+				PackageWeasisRepositoryActionContent::buildActionContentToDisplay);
 	}
 
 }

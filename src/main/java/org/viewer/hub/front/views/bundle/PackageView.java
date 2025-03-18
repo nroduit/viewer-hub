@@ -29,14 +29,14 @@ public class PackageView extends Composite<VerticalLayout> {
 
 	private final OverrideView overrideView;
 
-	private final WeasisRepositoryView repositoryView;
+	private final WeasisRepositoryView weasisRepositoryView;
 
 	private final Div content = new Div();
 
 	@Autowired
-	public PackageView(OverrideView overrideView, WeasisRepositoryView repositoryView) {
+	public PackageView(OverrideView overrideView, WeasisRepositoryView weasisRepositoryView) {
 		this.overrideView = overrideView;
-		this.repositoryView = repositoryView;
+		this.weasisRepositoryView = weasisRepositoryView;
 
 		VerticalLayout packageLayout = getContent();
 		packageLayout.setHeight(91, Unit.PERCENTAGE);
@@ -55,7 +55,7 @@ public class PackageView extends Composite<VerticalLayout> {
 				content.add(this.overrideView);
 			}
 			else if (event.getSelectedTab().equals(availableTab)) {
-				content.add(this.repositoryView);
+				content.add(this.weasisRepositoryView);
 			}
 		});
 

@@ -1,5 +1,6 @@
 package org.viewer.hub.front.views.bundle.repository;
 
+import lombok.Getter;
 import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -14,6 +15,7 @@ public class WeasisRepositoryLogic {
 
 	// View
 	@Setter
+	@Getter
 	private WeasisRepositoryView weasisRepositoryView;
 
 	private final WeasisRepositoryService weasisRepositoryService;

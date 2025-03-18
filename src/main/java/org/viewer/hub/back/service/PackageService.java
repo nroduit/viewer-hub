@@ -79,4 +79,10 @@ public interface PackageService {
 	 */
 	PackageVersionEntity retrievePackageVersion(Long packageVersionId);
 
+
+	/**
+	 * Check if the version number already exists and has already been uploaded on the server
+	 * @param versionNumber Version number to evaluate
+	 */
+    boolean doesVersionNumberAlreadyExists(String versionNumber);
 }

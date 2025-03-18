@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.viewer.hub.back.model.asset.SearchAssetsResponseModel;
 import org.viewer.hub.back.model.asset.WeasisAssetModel;
+import org.viewer.hub.back.service.PackageService;
 import org.viewer.hub.back.service.WeasisRepositoryService;
 import org.viewer.hub.back.util.PageUtil;
 import org.viewer.hub.front.views.bundle.repository.component.WeasisAssetFilter;
@@ -32,15 +33,19 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 	// WebClient to search for assets in the nexus repository
 	private final WebClient webClientSearchAssetsRepository;
 
+	// Services
+	private final PackageService packageService;
+
 	// http://localhost:8086/service/rest/v1/search/assets?repository=weasis&group=org.weasis.package&maven.extension=zip
 
 	@Autowired
 	public WeasisRepositoryServiceImpl(@Value("${weasis.repository.name}") String weasisRepositoryName,
 			@Value("${weasis.repository.group}") String weasisRepositoryGroup,
-			WebClient webClientSearchAssetsRepository) {
+			WebClient webClientSearchAssetsRepository, final PackageService packageService) {
 		this.weasisRepositoryName = weasisRepositoryName;
 		this.weasisRepositoryGroup = weasisRepositoryGroup;
 		this.webClientSearchAssetsRepository = webClientSearchAssetsRepository;
+		this.packageService = packageService;
 	}
 
 	@Override
@@ -70,6 +75,13 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 		// Transform to models
 		List<WeasisAssetModel> weasisAssetModels = searchAssetsResponseModel != null
 				? searchAssetsResponseModel.transformToWeasisAssetModels() : new ArrayList<>();
+
+		// Check if already installed on the server
+		weasisAssetModels.forEach(weasisAssetModel -> {
+			if (packageService.doesVersionNumberAlreadyExists(weasisAssetModel.getVersion())) {
+				weasisAssetModel.setAlreadyInstalled(true);
+			}
+		});
 
 		// Apply filters
 		return WeasisAssetFilter.applyFilters(weasisAssetModels, filters);

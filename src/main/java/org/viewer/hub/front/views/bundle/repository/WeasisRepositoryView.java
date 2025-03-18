@@ -8,6 +8,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.UIScope;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.viewer.hub.back.model.asset.WeasisAssetModel;
@@ -18,6 +19,7 @@ import org.viewer.hub.front.views.bundle.repository.component.PackageWeasisRepos
 @Route(WeasisRepositoryView.ROUTE)
 @Component
 @UIScope
+@Slf4j
 public class WeasisRepositoryView extends AbstractView {
 
 	public static final String ROUTE = "weasis-repository";
@@ -25,7 +27,7 @@ public class WeasisRepositoryView extends AbstractView {
 	public static final String VIEW_NAME = "Weasis Repository";
 
 	// Logic
-	private WeasisRepositoryLogic weasisRepositoryLogic;
+	private final WeasisRepositoryLogic weasisRepositoryLogic;
 
 	// UI components
 	private PackageWeasisRepositoryGrid packageWeasisRepositoryGrid;
@@ -91,4 +93,15 @@ public class WeasisRepositoryView extends AbstractView {
 	private void addEventListeners() {
 	}
 
+	public void addActionButtonRemoveClickListener(Button buttonRemove, WeasisAssetModel weasisAssetModel) {
+		buttonRemove.addClickListener(event -> {
+			LOG.info(weasisAssetModel.toString());
+		});
+	}
+
+	public void addActionButtonDownloadClickListener(Button buttonDownload, WeasisAssetModel weasisAssetModel) {
+		buttonDownload.addClickListener(event -> {
+			LOG.info(weasisAssetModel.toString());
+		});
+	}
 }
