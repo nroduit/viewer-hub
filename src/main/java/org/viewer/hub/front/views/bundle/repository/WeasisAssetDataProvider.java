@@ -46,7 +46,7 @@ public class WeasisAssetDataProvider<T> extends FilterablePageableDataProvider<T
 	protected List<QuerySortOrder> getDefaultSortOrders() {
 		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
 		// TODO
-//		builder.thenAsc("artifactVersion");
+		// builder.thenAsc("artifactVersion");
 		// .thenAsc("packageVersionQualifier")
 		// .thenAsc("launchConfigName")
 		// .thenAsc("targetName");

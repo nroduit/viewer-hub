@@ -63,7 +63,7 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	private final WeasisAssetDataProvider<WeasisAssetModel> weasisAssetDataProvider;
 
 	// Components
-//	private PackageWeasisRepositoryActionContent packageWeasisRepositoryActionContent;
+	// private PackageWeasisRepositoryActionContent packageWeasisRepositoryActionContent;
 
 	/**
 	 * Constructor
@@ -255,11 +255,12 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 */
 	private Column<WeasisAssetModel> addColumnStatus() {
 		return this.addComponentColumn(weasisAssetModel -> createStatusIcon(weasisAssetModel.isAlreadyInstalled()))
-				.setTooltipGenerator(weasisAssetModel -> weasisAssetModel.isAlreadyInstalled() ? TOOLTIP_VERSION_ALREADY_INSTALLED : TOOLTIP_VERSION_NOT_YET_INSTALLED)
-				.setHeader("Status")
-				.setWidth("1%")
-				.setSortable(false)
-				.setKey("statusColumn");
+			.setTooltipGenerator(weasisAssetModel -> weasisAssetModel.isAlreadyInstalled()
+					? TOOLTIP_VERSION_ALREADY_INSTALLED : TOOLTIP_VERSION_NOT_YET_INSTALLED)
+			.setHeader("Status")
+			.setWidth("1%")
+			.setSortable(false)
+			.setKey("statusColumn");
 	}
 
 	/**
@@ -272,7 +273,8 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		if (isAlreadyInstalled) {
 			icon = VaadinIcon.CHECK.create();
 			icon.getElement().getThemeList().add("badge success");
-		} else {
+		}
+		else {
 			icon = VaadinIcon.CLOSE_SMALL.create();
 			icon.getElement().getThemeList().add("badge error");
 		}
@@ -374,8 +376,9 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 * @return the renderer created
 	 */
 	private ComponentRenderer<PackageWeasisRepositoryActionContent, WeasisAssetModel> createActionButtons() {
-		return new ComponentRenderer<>(() -> new PackageWeasisRepositoryActionContent(
-				this.weasisAssetDataProvider.getWeasisRepositoryLogic().getWeasisRepositoryView()),
+		return new ComponentRenderer<>(
+				() -> new PackageWeasisRepositoryActionContent(
+						this.weasisAssetDataProvider.getWeasisRepositoryLogic().getWeasisRepositoryView()),
 				PackageWeasisRepositoryActionContent::buildActionContentToDisplay);
 	}
 

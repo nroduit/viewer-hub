@@ -104,4 +104,5 @@ public class WeasisRepositoryView extends AbstractView {
 			LOG.info(weasisAssetModel.toString());
 		});
 	}
+
 }

@@ -243,23 +243,23 @@ public class PackageServiceImpl implements PackageService {
 		// Retrieve default qualifier (handle no qualifier case)
 		String defaultQualifierToUse = this.defaultPackageVersionQualifier == null
 				|| this.defaultPackageVersionQualifier.isBlank() ? PackageUtil.NO_QUALIFIER
-				: this.defaultPackageVersionQualifier;
+						: this.defaultPackageVersionQualifier;
 
 		if (qualifier == null && weasisVersionRequested == null) {
 			availablePackageVersionToUse = this.cacheService
-					.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, defaultQualifierToUse));
+				.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, defaultQualifierToUse));
 		}
 		else if (qualifier == null && weasisVersionRequested != null) {
 			availablePackageVersionToUse = this.cacheService
-					.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
+				.getPackageVersion("%s%s".formatted(weasisVersionRequested, defaultQualifierToUse));
 		}
 		else if (qualifier != null && weasisVersionRequested == null) {
 			availablePackageVersionToUse = this.cacheService
-					.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, qualifier));
+				.getPackageVersion("%s%s".formatted(this.defaultPackageVersionNumber, qualifier));
 		}
 		else {
 			availablePackageVersionToUse = this.cacheService
-					.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
+				.getPackageVersion("%s%s".formatted(weasisVersionRequested, qualifier));
 		}
 		return availablePackageVersionToUse;
 	}
@@ -290,7 +290,7 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@Override
-	public boolean doesVersionNumberAlreadyExists(String versionNumber){
+	public boolean doesVersionNumberAlreadyExists(String versionNumber) {
 		return !this.packageVersionRepository.findByVersionNumber(versionNumber).isEmpty();
 	}
 
@@ -679,8 +679,6 @@ public class PackageServiceImpl implements PackageService {
 	private boolean doesMappingMinimalVersionFileExists() {
 		return this.s3Service.doesS3KeyExists(this.viewerHubResourcesPackagesWeasisMappingMinimalVersionPath);
 	}
-
-
 
 	/**
 	 * Delete package version in db only if launch config default and target default
