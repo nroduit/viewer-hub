@@ -8,6 +8,7 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import com.vaadin.flow.spring.annotation.UIScope;
+import lombok.Getter;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
@@ -20,6 +21,7 @@ import org.viewer.hub.front.views.bundle.repository.component.PackageWeasisRepos
 @Component
 @UIScope
 @Slf4j
+@Getter
 public class WeasisRepositoryView extends AbstractView {
 
 	public static final String ROUTE = "weasis-repository";
@@ -68,7 +70,7 @@ public class WeasisRepositoryView extends AbstractView {
 		this.refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
 		this.refreshGridButton.addClickListener(buttonClickEvent -> this.weasisAssetDataProvider.refreshAll());
 		this.refreshGridButton.setSizeFull();
-		;
+
 		this.refreshGridButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
 	}
 
@@ -78,13 +80,15 @@ public class WeasisRepositoryView extends AbstractView {
 	private void addComponentsView() {
 		// Grid
 		this.add(this.packageWeasisRepositoryGrid);
+
 		// Buttons
 		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton);
+		buttonLayout.getStyle().set("margin-top", "70px");
 		buttonLayout.setWidthFull();
+		this.add(buttonLayout);
 
 		this.setSizeFull();
 		this.setWidthFull();
-		this.add(buttonLayout);
 	}
 
 	/**
@@ -94,14 +98,11 @@ public class WeasisRepositoryView extends AbstractView {
 	}
 
 	public void addActionButtonRemoveClickListener(Button buttonRemove, WeasisAssetModel weasisAssetModel) {
-		buttonRemove.addClickListener(event -> {
-			LOG.info(weasisAssetModel.toString());
-		});
+		buttonRemove.addClickListener(event -> weasisRepositoryLogic.removePackageVersion(weasisAssetModel));
 	}
 
-	public void addActionButtonDownloadClickListener(Button buttonDownload, WeasisAssetModel weasisAssetModel) {
-		buttonDownload.addClickListener(event -> {
-			LOG.info(weasisAssetModel.toString());
-		});
+	public void addActionButtonImportClickListener(Button buttonDownload, WeasisAssetModel weasisAssetModel) {
+		buttonDownload.addClickListener(event -> weasisRepositoryLogic.importPackageVersion(weasisAssetModel));
 	}
+
 }

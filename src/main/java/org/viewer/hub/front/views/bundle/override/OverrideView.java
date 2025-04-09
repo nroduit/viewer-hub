@@ -118,20 +118,22 @@ public class OverrideView extends AbstractView {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
 		// Add listener to force refresh when for example the tab of the browser change,
 		// it reloads the view
-		// TODO to uncomment
+		// TODO to uncomment ?
 		// UI.getCurrent()
 		// .getPage()
 		// .executeJs("window.addEventListener('visibilitychange', function() {
 		// location.reload(); });");
 
 		// Add Start listener
-		packageVersionFileUpload.addStartedListener(event ->
 		// Used to force refresh of the vaadin session before the beginning of the
 		// upload: otherwise with several different tabs on browser, the server
 		// responds with a 502 bad gateway and restart...
 		// VaadinSession.getCurrent().getSession().invalidate(); => not working with
 		// security config
-		VaadinSession.getCurrent().close());
+		// TODO check if still needed after having increase the resource to 2 Go
+		// TODO currently deactivate for tests
+		//packageVersionFileUpload.addStartedListener(event -> VaadinSession.getCurrent().close());
+
 
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
@@ -193,13 +195,13 @@ public class OverrideView extends AbstractView {
 		// Refresh button
 		this.refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
 		this.refreshGridButton.addClickListener(buttonClickEvent -> this.overrideDataProvider.refreshAll());
-		this.refreshGridButton.setMinWidth("47%");
+		this.refreshGridButton.setMinWidth("50%");
 		this.refreshGridButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
 
 		// Create new group config
 		this.createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
 		this.createNewGroupConfigButton.addClickListener(buttonClickEvent -> this.addNewGroupConfigListener());
-		this.createNewGroupConfigButton.setMinWidth("47%");
+		this.createNewGroupConfigButton.setMinWidth("50%");
 		this.createNewGroupConfigButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
 	}
 
@@ -327,17 +329,19 @@ public class OverrideView extends AbstractView {
 	 * Add components in the view
 	 */
 	private void addComponentsView() {
+
 		// Upload
 		this.add(this.packageVersionUpload);
 		// Grid
 		this.add(this.packageOverrideGrid);
+
+		this.setSizeFull();
+		this.setWidthFull();
+
 		// Buttons
 		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton, this.createNewGroupConfigButton);
 		buttonLayout.setWidthFull();
-
 		this.add(buttonLayout);
-		this.setSizeFull();
-		this.setWidthFull();
 	}
 
 	// @Override

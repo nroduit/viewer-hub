@@ -29,7 +29,11 @@ public interface PackageVersionRepository extends JpaRepository<PackageVersionEn
 	 */
 	PackageVersionEntity findByVersionNumberAndQualifier(String version, String qualifier);
 
-
+	/**
+	 * Retrieve the list of package version by version number
+	 * @param versionNumber Version number to retrieve
+	 * @return list of package version by version number found
+	 */
 	List<PackageVersionEntity> findByVersionNumber(String versionNumber);
 
 }

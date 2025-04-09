@@ -12,6 +12,7 @@ package org.viewer.hub.front.views.bundle.repository.component;
 
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
+import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.grid.HeaderRow;
@@ -22,6 +23,7 @@ import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import lombok.Getter;
 import lombok.Setter;
+import org.apache.maven.artifact.versioning.ComparableVersion;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.model.asset.WeasisAssetModel;
 import org.viewer.hub.back.util.DateTimeUtil;
@@ -62,9 +64,6 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	// DataProvider
 	private final WeasisAssetDataProvider<WeasisAssetModel> weasisAssetDataProvider;
 
-	// Components
-//	private PackageWeasisRepositoryActionContent packageWeasisRepositoryActionContent;
-
 	/**
 	 * Constructor
 	 * @param weasisAssetDataProvider Data provider for Weasis assets repository
@@ -79,6 +78,10 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 
 		// Themes of the grid
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
+
+		// Case no assets in the repository or not connected to a nexus repository
+		// TODO to test with issue in call api
+		this.setEmptyStateText("Nexus not connected or issue during connection or no assets built in the provided repository");
 
 		// Build columns
 		// Status column
@@ -255,11 +258,13 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 */
 	private Column<WeasisAssetModel> addColumnStatus() {
 		return this.addComponentColumn(weasisAssetModel -> createStatusIcon(weasisAssetModel.isAlreadyInstalled()))
-				.setTooltipGenerator(weasisAssetModel -> weasisAssetModel.isAlreadyInstalled() ? TOOLTIP_VERSION_ALREADY_INSTALLED : TOOLTIP_VERSION_NOT_YET_INSTALLED)
-				.setHeader("Status")
-				.setWidth("1%")
-				.setSortable(false)
-				.setKey("statusColumn");
+			.setTooltipGenerator(weasisAssetModel -> weasisAssetModel.isAlreadyInstalled()
+					? TOOLTIP_VERSION_ALREADY_INSTALLED : TOOLTIP_VERSION_NOT_YET_INSTALLED)
+			.setHeader("Status")
+			.setWidth("1%")
+			.setTextAlign(ColumnTextAlign.CENTER)
+			.setSortable(true)
+			.setKey("statusColumn");
 	}
 
 	/**
@@ -272,7 +277,8 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		if (isAlreadyInstalled) {
 			icon = VaadinIcon.CHECK.create();
 			icon.getElement().getThemeList().add("badge success");
-		} else {
+		}
+		else {
 			icon = VaadinIcon.CLOSE_SMALL.create();
 			icon.getElement().getThemeList().add("badge error");
 		}
@@ -289,7 +295,7 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 			.setHeader("Artifact name")
 			.setWidth("10%")
 			.setSortable(false)
-			.setKey("artifactNameColumn");
+			.setKey("nameColumn");
 	}
 
 	/**
@@ -300,8 +306,8 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		return this.addColumn(WeasisAssetModel::getVersion)
 			.setHeader("Artifact version")
 			.setWidth("10%")
-			.setSortable(false)
-			.setKey("artifactVersionColumn");
+			.setSortable(true)
+			.setKey("versionColumn");
 	}
 
 	/**
@@ -313,7 +319,7 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 			.addColumn(weasisAssetModel -> StringUtil.convertSizeToReadableFormat(weasisAssetModel.getFileSize()))
 			.setHeader("File size")
 			.setWidth("10%")
-			.setSortable(false)
+			.setSortable(true)
 			.setKey("fileSizeColumn");
 	}
 
@@ -339,7 +345,7 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 					weasisAssetModel.getLastModified(), DateTimeFormatter.ofPattern(WeasisAssetModel.DATE_FORMAT)))
 			.setHeader("Last Modified")
 			.setWidth("10%")
-			.setSortable(false)
+			.setSortable(true)
 			.setKey("lastModifiedColumn");
 	}
 
@@ -353,7 +359,7 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 					weasisAssetModel.getLastDownloaded(), DateTimeFormatter.ofPattern(WeasisAssetModel.DATE_FORMAT)))
 			.setHeader("Last Downloaded")
 			.setWidth("10%")
-			.setSortable(false)
+			.setSortable(true)
 			.setKey("lastDownloadedColumn");
 	}
 
@@ -374,8 +380,9 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 * @return the renderer created
 	 */
 	private ComponentRenderer<PackageWeasisRepositoryActionContent, WeasisAssetModel> createActionButtons() {
-		return new ComponentRenderer<>(() -> new PackageWeasisRepositoryActionContent(
-				this.weasisAssetDataProvider.getWeasisRepositoryLogic().getWeasisRepositoryView()),
+		return new ComponentRenderer<>(
+				() -> new PackageWeasisRepositoryActionContent(
+						this.weasisAssetDataProvider.getWeasisRepositoryLogic().getWeasisRepositoryView()),
 				PackageWeasisRepositoryActionContent::buildActionContentToDisplay);
 	}
 

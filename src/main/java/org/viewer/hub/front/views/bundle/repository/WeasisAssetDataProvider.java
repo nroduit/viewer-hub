@@ -38,18 +38,13 @@ public class WeasisAssetDataProvider<T> extends FilterablePageableDataProvider<T
 
 	@Override
 	protected Page<T> fetchFromBackEnd(Query<T, WeasisAssetFilter> query, Pageable pageable) {
-		WeasisAssetFilter filter = query.getFilter().orElse(new WeasisAssetFilter());
-		return (Page<T>) this.weasisRepositoryLogic.retrieveWeasisAssets(filter, pageable);
+		return (Page<T>) this.weasisRepositoryLogic
+			.retrieveWeasisAssets(query.getFilter().orElse(new WeasisAssetFilter()), query.getSortOrders(), pageable);
 	}
 
 	@Override
 	protected List<QuerySortOrder> getDefaultSortOrders() {
 		QuerySortOrderBuilder builder = new QuerySortOrderBuilder();
-		// TODO
-//		builder.thenAsc("artifactVersion");
-		// .thenAsc("packageVersionQualifier")
-		// .thenAsc("launchConfigName")
-		// .thenAsc("targetName");
 		return builder.build();
 	}
 

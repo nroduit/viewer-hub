@@ -154,17 +154,25 @@ public class OverrideLogic {
 	 */
 	public void handleUploadWeasisNative(PackageVersionFileUpload packageVersionFileUpload) {
 		try (InputStream fileDataInputStream = packageVersionFileUpload.getMemoryBuffer().getInputStream()) {
+			if (this.packageService.isImportCoherent(fileDataInputStream)) {
 
-			// Determine the version to upload, if incorrect format return null
-			String versionToUpload = this.checkVersionToUpload(fileDataInputStream);
+				// Determine the version to upload, if incorrect format return null
+				String versionToUpload = this.checkVersionToUpload(fileDataInputStream);
 
-			if (versionToUpload != null) {
-				this.handlePackageVersionToUpload(fileDataInputStream, versionToUpload);
+				if (versionToUpload != null) {
+					this.handlePackageVersionToUpload(fileDataInputStream, versionToUpload);
+				}
+				else {
+					this.overrideView.getPackageVersionUpload().getPackageVersionFileUpload().clearFileList();
+					this.overrideView.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
+							"Issue when importing: rebuild before importing your weasis-native zip file with appropriate version in the property weasis.version of the file config.properties or base.json"),
+							MessageType.NOTIFICATION_MESSAGE);
+				}
 			}
 			else {
 				this.overrideView.getPackageVersionUpload().getPackageVersionFileUpload().clearFileList();
 				this.overrideView.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
-						"Issue when importing: rebuild before importing your weasis-native zip file with appropriate version in the property weasis.version of the file config.properties "),
+						"Issue when importing: incoherent import (version already present or compatibility version file not coherent)"),
 						MessageType.NOTIFICATION_MESSAGE);
 			}
 		}

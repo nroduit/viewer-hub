@@ -17,6 +17,7 @@ import org.viewer.hub.back.entity.PackageVersionEntity;
 import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
+import java.util.List;
 
 /**
  * Service managing package versions
@@ -79,10 +80,26 @@ public interface PackageService {
 	 */
 	PackageVersionEntity retrievePackageVersion(Long packageVersionId);
 
-
 	/**
-	 * Check if the version number already exists and has already been uploaded on the server
+	 * Check if the version number already exists and has already been uploaded on the
+	 * server
 	 * @param versionNumber Version number to evaluate
 	 */
-    boolean doesVersionNumberAlreadyExists(String versionNumber);
+	boolean doesVersionNumberAlreadyExists(String versionNumber);
+
+	/**
+	 * Retrieve the list of PackageVersion depending on the version number in parameter
+	 * @param versionNumber Version number to evaluate
+	 * @return List of PackageVersion found
+	 */
+	List<PackageVersionEntity> retrievePackageVersionByVersionNumber(String versionNumber);
+
+	/**
+	 * Check if the import of the package version is coherent: version already installed
+	 * or incoherent version compatibility file
+	 * @param fileData Import to check
+	 * @return true if the import is coherent
+	 */
+	boolean isImportCoherent(InputStream fileData);
+
 }
