@@ -69,6 +69,11 @@ public class StringUtil {
 		return path != null ? path.replace("\\", "/") : null;
 	}
 
+	/**
+	 * Convert size in a readable format
+	 * @param size Size to convert
+	 * @return Readable format
+	 */
 	public static String convertSizeToReadableFormat(Long size) {
 		long ONE_KB = 1024;
 		long ONE_MB = ONE_KB * 1024;

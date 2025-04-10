@@ -54,48 +54,19 @@ import java.util.List;
 @JsModule("@vaadin/vaadin-lumo-styles/badge.js")
 @CssImport(value = "./styles/shared-styles.css")
 @CssImport(value = "./styles/empty.css", include = "lumo-badge")
-// @Route(value = "mainLayout")
-// @SuppressWarnings("serial")
 @Uses(Icon.class)
 @Uses(ToggleButton.class)
-// @Secured({ "ROLE_admin" })
 @Layout
 @AnonymousAllowed
-// public class MainLayout extends FlexLayout implements RouterLayout {
 @UIScope
 public class MainLayout extends AppLayout {
-
-	private static final Logger log = LoggerFactory.getLogger(MainLayout.class);
-
-	// private final Menu menu;
 
 	private H1 viewTitle;
 
 	public MainLayout() {
-		// this.setSizeFull();
-		// this.setClassName("main-layout");
-
-		// this.menu = new Menu();
-
 		setPrimarySection(Section.DRAWER);
 		addDrawerContent();
 		addHeaderContent();
-
-		// Add secured Menu
-		// this.addSecuredMenu(ApplicationPreferencesView.class,
-		// ApplicationPreferencesView.VIEW_NAME,
-		// new Icon(VaadinIcon.CHART_GRID));
-		// this.addSecuredMenu(AssociationView.class, AssociationView.VIEW_NAME, new
-		// Icon(VaadinIcon.LINK));
-		// this.addSecuredMenu(OverrideView.class, OverrideView.VIEW_NAME, new
-		// Icon(VaadinIcon.PACKAGE));
-		// this.addSecuredMenu(I18nView.class, I18nView.VIEW_NAME, new
-		// Icon(VaadinIcon.GLOBE));
-		// this.addSecuredMenu(HelpView.class, HelpView.VIEW_NAME, new
-		// Icon(VaadinIcon.INFO_CIRCLE));
-
-		// Add menu to the layout
-		// this.add(this.menu);
 	}
 
 	private void addHeaderContent() {
@@ -146,76 +117,15 @@ public class MainLayout extends AppLayout {
 	private Footer createFooter() {
 		Footer layout = new Footer();
 
-		// Optional<User> maybeUser = authenticatedUser.get();
-		// if (maybeUser.isPresent()) {
-		// User user = maybeUser.get();
-		//
-		// Avatar avatar = new Avatar(user.getName());
-		// StreamResource resource = new StreamResource("profile-pic",
-		// () -> new ByteArrayInputStream(user.getProfilePicture()));
-		// avatar.setImageResource(resource);
-		// avatar.setThemeName("xsmall");
-		// avatar.getElement().setAttribute("tabindex", "-1");
-		//
-		// MenuBar userMenu = new MenuBar();
-		// userMenu.setThemeName("tertiary-inline contrast");
-		//
-		// MenuItem userName = userMenu.addItem("");
-		// Div div = new Div();
-		// div.add(avatar);
-		// div.add(user.getName());
-		// div.add(new Icon("lumo", "dropdown"));
-		// div.addClassNames(LumoUtility.Display.FLEX, LumoUtility.AlignItems.CENTER,
-		// LumoUtility.Gap.SMALL);
-		// userName.add(div);
-		// userName.getSubMenu().addItem("Sign out", e -> {
-		// authenticatedUser.logout();
-		// });
-		//
-		// layout.add(userMenu);
-		// } else {
-		// Anchor loginLink = new Anchor("login", "Sign in");
-		// layout.add(loginLink);
-		// }
-
-		// ToggleButtonTheme toggleButtonTheme = new ToggleButtonTheme();
-		// VerticalLayout themeLayout = new VerticalLayout(toggleButtonTheme,
-		// createIconSwagger());
-		// themeLayout.getElement().getStyle().set("align-items", "center");
-		// layout.add(themeLayout);
-
-		// layout.add(createIconSwagger());
-		// layout.add(new ToggleButtonTheme());
-
 		// logout menu item
-		// Button logoutButton = new Button("Logout", VaadinIcon.SIGN_OUT.create());
 		Button logoutButton = new Button("Logout", LineAwesomeIcon.SIGN_OUT_ALT_SOLID.create());
 		logoutButton.addClickListener(event -> SecurityUtil.signOut());
 		logoutButton.setSizeFull();
 		logoutButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
-		// logoutButton.setThemeName("tertiary-inline contrast");
-
-		// MenuBar userMenu = new MenuBar();
-		// userMenu.setThemeName("tertiary-inline contrast");
-		//
-		// MenuItem userName = userMenu.addItem("Logout");
-		// Div div = new Div();
-		//
-		// div.add(logoutButton);
-		//// div.add(new Icon("lumo", "dropdown"));
-		// div.addClassNames(LumoUtility.Display.FLEX, LumoUtility.AlignItems.CENTER,
-		// LumoUtility.Gap.SMALL);
-		// userName.add(div);
-		// userName.getSubMenu().addItem("Sign out", e -> {
-		//
-		// });
-
-		// layout.add(userMenu);
 
 		VerticalLayout themeLayout = new VerticalLayout(/* createIconSwagger(), */ new ToggleButtonTheme(),
 				logoutButton);
 		themeLayout.getElement().getStyle().set("align-items", "center");
-		// layout.add(logoutButton);
 		layout.add(themeLayout);
 
 		return layout;
@@ -249,28 +159,5 @@ public class MainLayout extends AppLayout {
 	private String getCurrentPageTitle() {
 		return MenuConfiguration.getPageHeader(getContent()).orElse("");
 	}
-
-	// public MainLayout(AuthenticatedUser authenticatedUser, AccessAnnotationChecker
-	// accessChecker) {
-	// this.authenticatedUser = authenticatedUser;
-	// this.accessChecker = accessChecker;
-	//
-	// setPrimarySection(Section.DRAWER);
-	// addDrawerContent();
-	// addHeaderContent();
-	// }
-
-	// /**
-	// * Build and add secured menus
-	// * @param securedClass View to secure
-	// * @param viewName Name of the view
-	// * @param icon Icon to apply to the menu
-	// */
-	// private void addSecuredMenu(Class<? extends Component> securedClass, String
-	// viewName, Icon icon) {
-	// if (SecurityUtil.isAccessGranted(securedClass)) {
-	// this.menu.addView(securedClass, viewName, icon);
-	// }
-	// }
 
 }

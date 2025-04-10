@@ -80,7 +80,6 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Case no assets in the repository or not connected to a nexus repository
-		// TODO to test with issue in call api
 		this.setEmptyStateText(
 				"Nexus not connected or issue during connection or no assets built in the provided repository");
 

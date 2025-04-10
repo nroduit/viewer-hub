@@ -16,6 +16,9 @@ import reactor.netty.http.client.HttpClient;
 
 import java.util.Objects;
 
+/**
+ * Configure the different web clients of the application
+ */
 @Configuration
 @Slf4j
 public class WebClientConfiguration {

@@ -26,7 +26,7 @@ import java.util.Arrays;
 @Getter
 public enum RepositoryAuthType {
 
-	// BAsic authentication
+	// Basic authentication
 	BASIC("basic"),
 	// No authentication
 	NONE("none");
