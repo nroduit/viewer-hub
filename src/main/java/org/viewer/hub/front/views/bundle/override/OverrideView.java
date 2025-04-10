@@ -47,8 +47,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static org.viewer.hub.back.constant.PropertiesFileName.PACKAGE_PATTERN_NAME;
-
 /**
  * View managing override of package configuration
  */
@@ -112,7 +110,7 @@ public class OverrideView extends AbstractView {
 	}
 
 	/**
-	 * Handle upload of weasis-native package version
+	 * Handle upload of package version
 	 */
 	private void uploadPackageVersionListener() {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
@@ -137,7 +135,7 @@ public class OverrideView extends AbstractView {
 
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
-			if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
+			if (event.getFileName() != null) {
 				this.overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
 			}
 		});

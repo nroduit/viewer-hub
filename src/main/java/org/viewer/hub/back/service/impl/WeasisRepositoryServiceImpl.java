@@ -10,13 +10,13 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.stereotype.Service;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.viewer.hub.back.entity.LaunchConfigEntity;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.entity.TargetEntity;
 import org.viewer.hub.back.enums.LaunchConfigType;
+import org.viewer.hub.back.enums.NexusApiQueryParamType;
 import org.viewer.hub.back.enums.TargetType;
 import org.viewer.hub.back.model.asset.SearchAssetsResponseModel;
 import org.viewer.hub.back.model.asset.WeasisAssetModel;
@@ -63,8 +63,6 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 	// Repositories
 	private final LaunchConfigRepository launchConfigRepository;
 
-	// http://localhost:8086/service/rest/v1/search/assets?repository=weasis&group=org.weasis.package&maven.extension=zip
-
 	@Autowired
 	public WeasisRepositoryServiceImpl(@Value("${weasis.repository.name}") String weasisRepositoryName,
 			@Value("${weasis.repository.group}") String weasisRepositoryGroup,
@@ -98,11 +96,11 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 	public InputStream downloadWeasisAsset(WeasisAssetModel weasisAssetModel) {
 
 		byte[] downloadedAssetBytes = webClientDownloadAssetsRepository.get()
-			.uri(uriBuilder -> uriBuilder.queryParam("repository", weasisRepositoryName)
-				.queryParam("group", weasisRepositoryGroup)
-				.queryParam("maven.extension", "zip")
-				.queryParam("name", weasisAssetModel.getArtifactId())
-				.queryParam("version", weasisAssetModel.getVersion())
+			.uri(uriBuilder -> uriBuilder.queryParam(NexusApiQueryParamType.REPOSITORY.getCode(), weasisRepositoryName)
+				.queryParam(NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
+				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), "zip")
+				.queryParam(NexusApiQueryParamType.NAME.getCode(), weasisAssetModel.getArtifactId())
+				.queryParam(NexusApiQueryParamType.VERSION.getCode(), weasisAssetModel.getVersion())
 				.build())
 			.retrieve()
 			.bodyToMono(ByteArrayResource.class)
@@ -131,6 +129,12 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 		}
 	}
 
+	/**
+	 * Sort list of WeasisAssetModel
+	 * @param weasisAssetModels List to sort
+	 * @param sortOrders Used to select which sorting apply
+	 * @return sorted list
+	 */
 	private List<WeasisAssetModel> sortWeasisAssets(List<WeasisAssetModel> weasisAssetModels,
 			List<QuerySortOrder> sortOrders) {
 		if (weasisAssetModels != null && !weasisAssetModels.isEmpty() && sortOrders != null && !sortOrders.isEmpty()) {
@@ -159,6 +163,11 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 		return weasisAssetModels;
 	}
 
+	/**
+	 * Sort list of WeasisAssetModel by last download
+	 * @param weasisAssetModels list to sort
+	 * @param direction Ascending/Descending
+	 */
 	private void sortWeasisAssetsByLastDownloaded(List<WeasisAssetModel> weasisAssetModels, SortDirection direction) {
 		weasisAssetModels.sort(Comparator.comparing(
 				(WeasisAssetModel model) -> model.getLastDownloaded() != null
@@ -167,6 +176,11 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 						: Comparator.nullsLast(Comparator.reverseOrder())));
 	}
 
+	/**
+	 * Sort list of WeasisAssetModel by last modified
+	 * @param weasisAssetModels list to sort
+	 * @param direction Ascending/Descending
+	 */
 	private void sortWeasisAssetsByLastModified(List<WeasisAssetModel> weasisAssetModels, SortDirection direction) {
 		weasisAssetModels.sort(Comparator.comparing(
 				(WeasisAssetModel model) -> model.getLastModified() != null
@@ -175,18 +189,33 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 						: Comparator.nullsLast(Comparator.reverseOrder())));
 	}
 
+	/**
+	 * Sort list of WeasisAssetModel by status
+	 * @param weasisAssetModels list to sort
+	 * @param direction Ascending/Descending
+	 */
 	private void sortWeasisAssetsByStatus(List<WeasisAssetModel> weasisAssetModels, SortDirection direction) {
 		weasisAssetModels.sort(Objects.equals(direction, SortDirection.ASCENDING)
 				? Comparator.comparing(WeasisAssetModel::isAlreadyInstalled)
 				: Comparator.comparing(WeasisAssetModel::isAlreadyInstalled).reversed());
 	}
 
+	/**
+	 * Sort list of WeasisAssetModel by file size
+	 * @param weasisAssetModels list to sort
+	 * @param direction Ascending/Descending
+	 */
 	private void sortWeasisAssetsByFileSize(List<WeasisAssetModel> weasisAssetModels, SortDirection direction) {
 		weasisAssetModels.sort(
 				Objects.equals(direction, SortDirection.ASCENDING) ? Comparator.comparing(WeasisAssetModel::getFileSize)
 						: Comparator.comparing(WeasisAssetModel::getFileSize).reversed());
 	}
 
+	/**
+	 * Sort list of WeasisAssetModel by version
+	 * @param weasisAssetModels list to sort
+	 * @param direction Ascending/Descending
+	 */
 	private void sortWeasisAssetsByVersion(List<WeasisAssetModel> weasisAssetModels, SortDirection direction) {
 		weasisAssetModels.sort((a, b) -> {
 			ComparableVersion comparableVersionA = new ComparableVersion(a.getVersion());
@@ -196,12 +225,18 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 		});
 	}
 
+	/**
+	 * Retrieve Weasis assets in the nexus repository and apply filters in parameter
+	 * @param filters Filters to apply
+	 * @return WeasisAssetModels found
+	 */
 	private List<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filters) {
 		// Call repository api to retrieve the assets
 		SearchAssetsResponseModel searchAssetsResponseModel = webClientSearchAssetsRepository.get()
-			.uri(uriBuilder -> uriBuilder.queryParam("repository", weasisRepositoryName)
-				.queryParam("group", weasisRepositoryGroup)
-				.queryParam("maven.extension", "zip")
+			.uri(uriBuilder -> uriBuilder.queryParam(NexusApiQueryParamType.REPOSITORY.getCode(), weasisRepositoryName)
+				.queryParam(
+						NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
+				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), "zip")
 				.build())
 			.retrieve()
 			.bodyToMono(SearchAssetsResponseModel.class)
@@ -225,6 +260,4 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 
 }
 
-// https://nxrm.hisaas.hcuge.ch/repository/weasis-distributions/org/weasis/weasis-distributions/4.5.2.3-SNAPSHOT/weasis-distributions-4.5.2.3-20250307.153937-5.zip
-
-// TODO handle continueToken ?
+// TODO handle continueToken if more than 100 assets ?

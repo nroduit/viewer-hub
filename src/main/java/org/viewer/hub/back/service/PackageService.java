@@ -64,7 +64,7 @@ public interface PackageService {
 	void handlePackageVersionToUpload(InputStream fileData, String versionToUpload);
 
 	/**
-	 * Determine the version to upload: check if the weasis-native zip file to import has
+	 * Determine the version to upload: check if the zip file to import has
 	 * the appropriate version format in the property weasis.version of the file
 	 * config.properties and if yes return the version filled otherwise null
 	 * @param fileData InputStream corresponding to the zip file to extract

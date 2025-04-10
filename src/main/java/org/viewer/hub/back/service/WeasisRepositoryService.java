@@ -16,7 +16,7 @@ public interface WeasisRepositoryService {
 
 	/**
 	 * Retrieve the Weasis assets from the Nexus repository corresponding to the package
-	 * to deploy: the different versions of weasis-native.zip built
+	 * to deploy
 	 * @param filter Filter to evaluate
 	 * @param sortOrders Use to sort the result found
 	 * @param pageable Pageable to evaluate

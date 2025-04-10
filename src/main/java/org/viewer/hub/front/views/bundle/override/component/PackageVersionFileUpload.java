@@ -32,7 +32,7 @@ public class PackageVersionFileUpload extends Upload {
 		super();
 		this.memoryBuffer = new MemoryBuffer();
 		this.setReceiver(this.memoryBuffer);
-		this.setDropLabel(new Span("Drag and drop your package version here (format weasis-native.zip)"));
+		this.setDropLabel(new Span("Drag and drop your package version here..."));
 	}
 
 }

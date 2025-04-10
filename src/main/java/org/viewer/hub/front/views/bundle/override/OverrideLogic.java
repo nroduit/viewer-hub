@@ -150,7 +150,7 @@ public class OverrideLogic {
 	}
 
 	/**
-	 * Handle upload of weasis-native package version
+	 * Handle upload of package version
 	 */
 	public void handleUploadWeasisNative(PackageVersionFileUpload packageVersionFileUpload) {
 		try (InputStream fileDataInputStream = packageVersionFileUpload.getMemoryBuffer().getInputStream()) {
@@ -165,7 +165,7 @@ public class OverrideLogic {
 				else {
 					this.overrideView.getPackageVersionUpload().getPackageVersionFileUpload().clearFileList();
 					this.overrideView.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
-							"Issue when importing: rebuild before importing your weasis-native zip file with appropriate version in the property weasis.version of the file config.properties or base.json"),
+							"Issue when importing: rebuild before importing your zip file with appropriate version in the property weasis.version of the file config.properties or base.json"),
 							MessageType.NOTIFICATION_MESSAGE);
 				}
 			}

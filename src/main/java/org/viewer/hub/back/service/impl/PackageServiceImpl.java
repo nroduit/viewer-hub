@@ -394,7 +394,7 @@ public class PackageServiceImpl implements PackageService {
 		}
 		catch (IOException e) {
 			throw new TechnicalException(
-					"Issue when checking version of the weasis-native zip file to import (using json file):%s"
+					"Issue when checking version of the zip file to import (using json file):%s"
 						.formatted(e.getMessage()));
 		}
 		finally {
@@ -704,7 +704,7 @@ public class PackageServiceImpl implements PackageService {
 		}
 		catch (IOException e) {
 			throw new TechnicalException(
-					"Issue when checking version of the weasis-native zip file to import (using json file):%s"
+					"Issue when checking version of the zip file to import (using json file):%s"
 						.formatted(e.getMessage()));
 		}
 		return null;
@@ -729,7 +729,7 @@ public class PackageServiceImpl implements PackageService {
 		}
 		catch (IOException e) {
 			throw new TechnicalException(
-					"Issue when checking version of the weasis-native zip file to import (using properties file):%s"
+					"Issue when checking version of the zip file to import (using properties file):%s"
 						.formatted(e.getMessage()));
 		}
 		return null;

@@ -31,8 +31,6 @@ public class PropertiesFileName {
 
 	public static final String ZIP_EXTENSION = ".zip";
 
-	public static final String PACKAGE_PATTERN_NAME = "weasis-native";
-
 	public static final String RESOURCES_FOLDER_NAME = "resources";
 
 	public static final String CONF_FOLDER_NAME = "conf";

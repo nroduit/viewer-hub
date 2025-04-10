@@ -1,6 +1,5 @@
 package org.viewer.hub.back.config;
 
-import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
@@ -20,10 +19,6 @@ import java.util.Objects;
 @Configuration
 @Slf4j
 public class WebClientConfiguration {
-
-	// http://localhost:8086/service/rest/v1/search?repository=weasis&group=org.weasis.package&maven.extension=zip
-
-	// http://localhost:8086/service/rest/v1/search/assets?repository=weasis&group=org.weasis.package&maven.extension=zip
 
 	@Value("${weasis.repository.url}")
 	private String repositoryUrl;
