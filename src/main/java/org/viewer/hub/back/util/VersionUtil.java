@@ -36,7 +36,6 @@ public class VersionUtil {
 		return null;
 	}
 
-
 	// Method to count groups of digits separated by dots
 	public static int countDigitsGroups(String version) {
 		// Split the string by "."

@@ -205,7 +205,7 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 				.build())
 			.retrieve()
 			.bodyToMono(SearchAssetsResponseModel.class)
-				.onErrorResume(e -> Mono.empty())
+			.onErrorResume(e -> Mono.empty())
 			.block();
 
 		// Transform to models
