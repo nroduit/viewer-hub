@@ -97,7 +97,8 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 		byte[] downloadedAssetBytes = webClientDownloadAssetsRepository.get()
 			.uri(uriBuilder -> uriBuilder.queryParam(NexusApiQueryParamType.REPOSITORY.getCode(), weasisRepositoryName)
 				.queryParam(NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
-				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), NexusApiQueryParamType.ZIP_EXTENSION.getCode())
+				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(),
+						NexusApiQueryParamType.ZIP_EXTENSION.getCode())
 				.queryParam(NexusApiQueryParamType.NAME.getCode(), weasisAssetModel.getArtifactId())
 				.queryParam(NexusApiQueryParamType.VERSION.getCode(), weasisAssetModel.getVersion())
 				.build())
@@ -233,9 +234,9 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 		// Call repository api to retrieve the assets
 		SearchAssetsResponseModel searchAssetsResponseModel = webClientSearchAssetsRepository.get()
 			.uri(uriBuilder -> uriBuilder.queryParam(NexusApiQueryParamType.REPOSITORY.getCode(), weasisRepositoryName)
-				.queryParam(
-						NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
-				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), NexusApiQueryParamType.ZIP_EXTENSION.getCode())
+				.queryParam(NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
+				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(),
+						NexusApiQueryParamType.ZIP_EXTENSION.getCode())
 				.build())
 			.retrieve()
 			.bodyToMono(SearchAssetsResponseModel.class)

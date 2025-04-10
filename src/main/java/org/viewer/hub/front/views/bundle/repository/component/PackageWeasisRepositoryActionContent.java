@@ -9,9 +9,9 @@ import org.viewer.hub.back.model.asset.WeasisAssetModel;
 import org.viewer.hub.front.components.UIUtil;
 import org.viewer.hub.front.views.bundle.repository.WeasisRepositoryView;
 
-
 /**
- * Component which allow to do display action buttons: used to handle the removal and download of a package version in the nexus repository
+ * Component which allow to do display action buttons: used to handle the removal and
+ * download of a package version in the nexus repository
  */
 public class PackageWeasisRepositoryActionContent extends HorizontalLayout {
 
@@ -29,7 +29,7 @@ public class PackageWeasisRepositoryActionContent extends HorizontalLayout {
 
 	/**
 	 * Build action button
-	 * @param weasisAssetModel WeasisAssetModel  linked to these buttons
+	 * @param weasisAssetModel WeasisAssetModel linked to these buttons
 	 */
 	public void buildActionContentToDisplay(WeasisAssetModel weasisAssetModel) {
 		if (weasisAssetModel != null) {
