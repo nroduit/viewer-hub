@@ -94,11 +94,10 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 
 	@Override
 	public InputStream downloadWeasisAsset(WeasisAssetModel weasisAssetModel) {
-
 		byte[] downloadedAssetBytes = webClientDownloadAssetsRepository.get()
 			.uri(uriBuilder -> uriBuilder.queryParam(NexusApiQueryParamType.REPOSITORY.getCode(), weasisRepositoryName)
 				.queryParam(NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
-				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), "zip")
+				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), NexusApiQueryParamType.ZIP_EXTENSION.getCode())
 				.queryParam(NexusApiQueryParamType.NAME.getCode(), weasisAssetModel.getArtifactId())
 				.queryParam(NexusApiQueryParamType.VERSION.getCode(), weasisAssetModel.getVersion())
 				.build())
@@ -236,7 +235,7 @@ public class WeasisRepositoryServiceImpl implements WeasisRepositoryService {
 			.uri(uriBuilder -> uriBuilder.queryParam(NexusApiQueryParamType.REPOSITORY.getCode(), weasisRepositoryName)
 				.queryParam(
 						NexusApiQueryParamType.GROUP.getCode(), weasisRepositoryGroup)
-				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), "zip")
+				.queryParam(NexusApiQueryParamType.MAVEN_EXTENSION.getCode(), NexusApiQueryParamType.ZIP_EXTENSION.getCode())
 				.build())
 			.retrieve()
 			.bodyToMono(SearchAssetsResponseModel.class)

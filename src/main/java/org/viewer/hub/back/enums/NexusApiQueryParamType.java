@@ -4,7 +4,8 @@ import lombok.Getter;
 
 @Getter
 public enum NexusApiQueryParamType {
-    GROUP("group"), REPOSITORY("repository"), MAVEN_EXTENSION("maven.extension"), NAME("name"), VERSION("version");
+    GROUP("group"), REPOSITORY("repository"), MAVEN_EXTENSION("maven.extension"),
+    NAME("name"), VERSION("version"), ZIP_EXTENSION("zip");
 
 
     /**
