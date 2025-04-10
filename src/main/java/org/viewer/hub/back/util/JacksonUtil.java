@@ -146,10 +146,11 @@ public class JacksonUtil {
 	 * @param inputStream InputStream
 	 * @return mapping minimal version from InputStream
 	 */
-	public static List<MinimalReleaseVersion> deserializeMinimalReleaseVersionsFromInputStream(InputStream inputStream) {
+	public static List<MinimalReleaseVersion> deserializeMinimalReleaseVersionsFromInputStream(
+			InputStream inputStream) {
 		try (inputStream) {
 			ObjectMapper objectMapper = new ObjectMapper()
-					.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
+				.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE);
 
 			// Retrieve the minimal release versions
 			List<MinimalReleaseVersion> minimalReleaseVersions = objectMapper.readValue(inputStream,
@@ -162,8 +163,8 @@ public class JacksonUtil {
 			return minimalReleaseVersions;
 		}
 		catch (IOException e) {
-			throw new TechnicalException("Issue when trying to retrieve minimal release versions: %s"
-					.formatted(e.getMessage()));
+			throw new TechnicalException(
+					"Issue when trying to retrieve minimal release versions: %s".formatted(e.getMessage()));
 		}
 	}
 

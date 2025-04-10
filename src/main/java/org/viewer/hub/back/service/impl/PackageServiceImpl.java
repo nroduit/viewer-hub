@@ -312,8 +312,7 @@ public class PackageServiceImpl implements PackageService {
 		isImportCoherent = isImportCoherentVersionNotAlreadyInstalledOnServer(versionToImport);
 
 		// Incoherent version compatibility file
-		isImportCoherent = isImportCoherent
-				&& isImportCoherentVersionCompatibilityFileCoherent(fileData);
+		isImportCoherent = isImportCoherent && isImportCoherentVersionCompatibilityFileCoherent(fileData);
 
 		return isImportCoherent;
 	}
@@ -341,7 +340,8 @@ public class PackageServiceImpl implements PackageService {
 
 			// Case it is a replacement of the file
 			if (this.doesMappingMinimalVersionFileExists()) {
-				// Check that all the previous versions declared are presents in the new compatibility file
+				// Check that all the previous versions declared are presents in the new
+				// compatibility file
 				isImportCoherentVersionCompatibilityFileCoherent = isImportCoherentVersionCompatibilityFileCoherent
 						&& isImportCoherentVersionCompatibilityPreviousVersionsExist(minimalReleaseVersionsFromImport);
 			}
@@ -385,8 +385,7 @@ public class PackageServiceImpl implements PackageService {
 		try (ZipInputStream zis = new ZipInputStream(fileData)) {
 			ZipEntry ze;
 			while ((ze = zis.getNextEntry()) != null) {
-				if (!ze.isDirectory()
-						&& Objects.equals(ze.getName(), PropertiesFileName.VERSION_COMPATIBILITY_PATH)) {
+				if (!ze.isDirectory() && Objects.equals(ze.getName(), PropertiesFileName.VERSION_COMPATIBILITY_PATH)) {
 					// Retrieve the file version compatibility file in the zip
 					return JacksonUtil.deserializeMinimalReleaseVersionsFromInputStream(zis);
 				}

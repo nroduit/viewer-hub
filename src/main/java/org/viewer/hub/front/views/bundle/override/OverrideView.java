@@ -130,8 +130,8 @@ public class OverrideView extends AbstractView {
 		// security config
 		// TODO check if still needed after having increase the resource to 2 Go
 		// TODO currently deactivate for tests
-		//packageVersionFileUpload.addStartedListener(event -> VaadinSession.getCurrent().close());
-
+		// packageVersionFileUpload.addStartedListener(event ->
+		// VaadinSession.getCurrent().close());
 
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {

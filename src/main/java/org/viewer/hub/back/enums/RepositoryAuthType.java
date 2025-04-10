@@ -52,9 +52,9 @@ public enum RepositoryAuthType {
 	public static RepositoryAuthType fromCode(final String code) {
 		if (code != null) {
 			return Arrays.stream(RepositoryAuthType.values())
-					.filter(repositoryAuthType -> code.trim().equalsIgnoreCase(repositoryAuthType.getCode()))
-					.findFirst()
-					.orElse(null);
+				.filter(repositoryAuthType -> code.trim().equalsIgnoreCase(repositoryAuthType.getCode()))
+				.findFirst()
+				.orElse(null);
 		}
 		return null;
 	}
