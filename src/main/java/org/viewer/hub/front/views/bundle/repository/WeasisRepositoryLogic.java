@@ -47,7 +47,7 @@ public class WeasisRepositoryLogic {
 	 * @param filter Filters applied
 	 * @param sortOrders Sorts applied
 	 * @param pageable Pageable
-	 * @return  Page of Weasis assets from nexus repository
+	 * @return Page of Weasis assets from nexus repository
 	 */
 	public Page<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filter, List<QuerySortOrder> sortOrders,
 			Pageable pageable) {
@@ -55,7 +55,7 @@ public class WeasisRepositoryLogic {
 	}
 
 	/**
-	 * Count  Weasis assets from nexus repository depending on filters
+	 * Count Weasis assets from nexus repository depending on filters
 	 * @param filter Filters applied
 	 * @return number of Weasis assets from nexus repository
 	 */

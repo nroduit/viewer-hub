@@ -25,6 +25,7 @@ import java.util.List;
 
 /**
  * Data provider for the grid containing the assets in the Weasis nexus repository
+ *
  * @param <T>
  */
 @Component
