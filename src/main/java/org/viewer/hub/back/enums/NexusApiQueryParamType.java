@@ -2,6 +2,9 @@ package org.viewer.hub.back.enums;
 
 import lombok.Getter;
 
+/**
+ * Query params used to query Nexus repository
+ */
 @Getter
 public enum NexusApiQueryParamType {
 

@@ -21,6 +21,9 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.List;
 
+/**
+ * Service for the front view of the Weasis nexus repository
+ */
 @Service
 public class WeasisRepositoryLogic {
 
@@ -39,11 +42,23 @@ public class WeasisRepositoryLogic {
 		this.packageService = packageService;
 	}
 
+	/**
+	 * Retrieve Page of Weasis assets from nexus repository
+	 * @param filter Filters applied
+	 * @param sortOrders Sorts applied
+	 * @param pageable Pageable
+	 * @return  Page of Weasis assets from nexus repository
+	 */
 	public Page<WeasisAssetModel> retrieveWeasisAssets(WeasisAssetFilter filter, List<QuerySortOrder> sortOrders,
 			Pageable pageable) {
 		return weasisRepositoryService.retrieveWeasisAssets(filter, sortOrders, pageable);
 	}
 
+	/**
+	 * Count  Weasis assets from nexus repository depending on filters
+	 * @param filter Filters applied
+	 * @return number of Weasis assets from nexus repository
+	 */
 	public int countWeasisAssets(WeasisAssetFilter filter) {
 		return weasisRepositoryService.countWeasisAssets(filter);
 	}
@@ -86,6 +101,10 @@ public class WeasisRepositoryLogic {
 		}
 	}
 
+	/**
+	 * Remove package version installed on the server
+	 * @param weasisAssetModel WeasisAssetModel
+	 */
 	public void removePackageVersion(WeasisAssetModel weasisAssetModel) {
 		this.weasisRepositoryService.removeResourcePackageVersion(weasisAssetModel);
 		this.weasisRepositoryView.displayMessage(

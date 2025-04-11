@@ -11,6 +11,7 @@
 
 package org.viewer.hub.front.views.bundle.override;
 
+import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
@@ -116,22 +117,9 @@ public class OverrideView extends AbstractView {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
 		// Add listener to force refresh when for example the tab of the browser change,
 		// it reloads the view
-		// TODO to uncomment ?
-		// UI.getCurrent()
-		// .getPage()
-		// .executeJs("window.addEventListener('visibilitychange', function() {
-		// location.reload(); });");
-
-		// Add Start listener
-		// Used to force refresh of the vaadin session before the beginning of the
-		// upload: otherwise with several different tabs on browser, the server
-		// responds with a 502 bad gateway and restart...
-		// VaadinSession.getCurrent().getSession().invalidate(); => not working with
-		// security config
-		// TODO check if still needed after having increase the resource to 2 Go
-		// TODO currently deactivate for tests
-		// packageVersionFileUpload.addStartedListener(event ->
-		// VaadinSession.getCurrent().close());
+		 UI.getCurrent()
+		 .getPage()
+		 .executeJs("window.addEventListener('visibilitychange', function() {location.reload(); });");
 
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
