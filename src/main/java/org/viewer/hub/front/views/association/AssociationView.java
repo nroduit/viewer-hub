@@ -26,10 +26,13 @@ import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.splitlayout.SplitLayout;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.function.ValueProvider;
+import com.vaadin.flow.router.Menu;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.access.annotation.Secured;
+import org.vaadin.lineawesome.LineAwesomeIconUrl;
 import org.viewer.hub.back.entity.LaunchEntity;
 import org.viewer.hub.back.entity.TargetEntity;
 import org.viewer.hub.back.enums.TargetType;
@@ -38,7 +41,6 @@ import org.viewer.hub.back.model.Message;
 import org.viewer.hub.back.model.MessageFormat;
 import org.viewer.hub.back.model.MessageLevel;
 import org.viewer.hub.back.model.MessageType;
-import org.viewer.hub.front.layouts.MainLayout;
 import org.viewer.hub.front.views.AbstractView;
 import org.viewer.hub.front.views.association.component.AssociationAddUserDialog;
 import org.viewer.hub.front.views.association.component.AssociationGrid;
@@ -53,7 +55,9 @@ import java.util.Set;
 /**
  * View managing associations
  */
-@Route(value = AssociationView.ROUTE, layout = MainLayout.class)
+@PageTitle(AssociationView.VIEW_NAME)
+@Route(AssociationView.ROUTE)
+@Menu(order = 1, icon = LineAwesomeIconUrl.LINK_SOLID)
 @Secured({ "ROLE_admin" })
 public class AssociationView extends AbstractView {
 

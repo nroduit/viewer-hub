@@ -34,6 +34,7 @@ http://wiki.hcuge.ch/display/APPPAT/ViewerHub
 - Pacs connectors management
 - Retrieve OAuth2 tokens on IDP to enable Weasis to authenticate on dcm4chee pacs
 - Cryptography of launch urls
+- Retrieve in Nexus the stored package versions of Weasis
 
 ## Launch in local
 
@@ -60,6 +61,10 @@ http://wiki.hcuge.ch/display/APPPAT/ViewerHub
 - Then go to User -> Access Keys and create the access key "access-key" with the secret key "secret-key"
 
 ![minio_access_key.png](src/main/resources/documentation/minio_access_key.png)
+
+### Nexus
+
+- Nexus console accessible at this address: http://localhost:8086/
 
 ### Run configuration 
 

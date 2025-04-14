@@ -9,10 +9,11 @@
  *
  */
 
-package org.viewer.hub.front.views.override;
+package org.viewer.hub.front.views.bundle.override;
 
 import com.vaadin.flow.component.UI;
 import com.vaadin.flow.component.button.Button;
+import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.contextmenu.GridContextMenu;
 import com.vaadin.flow.component.grid.contextmenu.GridMenuItem;
 import com.vaadin.flow.component.icon.Icon;
@@ -21,38 +22,39 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.dom.DomEventListener;
+import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import jakarta.validation.constraints.NotNull;
 import com.vaadin.flow.server.VaadinSession;
+import com.vaadin.flow.spring.annotation.UIScope;
+import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.annotation.Secured;
+import org.springframework.stereotype.Component;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.enums.WeasisPropertyCategory;
 import org.viewer.hub.back.model.Message;
 import org.viewer.hub.back.model.MessageFormat;
 import org.viewer.hub.back.model.MessageLevel;
 import org.viewer.hub.back.model.MessageType;
-import org.viewer.hub.front.layouts.MainLayout;
 import org.viewer.hub.front.views.AbstractView;
-import org.viewer.hub.front.views.override.component.AddGroupConfigDialog;
-import org.viewer.hub.front.views.override.component.OverrideConfigGridItemDetail;
-import org.viewer.hub.front.views.override.component.PackageOverrideGrid;
-import org.viewer.hub.front.views.override.component.PackageVersionFileUpload;
-import org.viewer.hub.front.views.override.component.PackageVersionUpload;
+import org.viewer.hub.front.views.bundle.override.component.AddGroupConfigDialog;
+import org.viewer.hub.front.views.bundle.override.component.OverrideConfigGridItemDetail;
+import org.viewer.hub.front.views.bundle.override.component.PackageOverrideGrid;
+import org.viewer.hub.front.views.bundle.override.component.PackageVersionFileUpload;
+import org.viewer.hub.front.views.bundle.override.component.PackageVersionUpload;
 
 import java.io.Serial;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import static org.viewer.hub.back.constant.PropertiesFileName.PACKAGE_PATTERN_NAME;
-
 /**
  * View managing override of package configuration
  */
-@Route(value = OverrideView.ROUTE, layout = MainLayout.class)
-@Secured({ "ROLE_admin" })
+@PageTitle(OverrideView.VIEW_NAME)
+@Route(OverrideView.ROUTE)
+@Component
+@UIScope
 public class OverrideView extends AbstractView {
 
 	@Serial
@@ -60,7 +62,7 @@ public class OverrideView extends AbstractView {
 
 	public static final String ROUTE = "override";
 
-	public static final String VIEW_NAME = "Package";
+	public static final String VIEW_NAME = "Override";
 
 	// Logic
 	private final transient OverrideLogic overrideLogic;
@@ -109,7 +111,7 @@ public class OverrideView extends AbstractView {
 	}
 
 	/**
-	 * Handle upload of weasis-native package version
+	 * Handle upload of package version
 	 */
 	private void uploadPackageVersionListener() {
 		PackageVersionFileUpload packageVersionFileUpload = this.packageVersionUpload.getPackageVersionFileUpload();
@@ -117,20 +119,11 @@ public class OverrideView extends AbstractView {
 		// it reloads the view
 		UI.getCurrent()
 			.getPage()
-			.executeJs("window.addEventListener('visibilitychange', function() { location.reload(); });");
-
-		// Add Start listener
-		packageVersionFileUpload.addStartedListener(event ->
-		// Used to force refresh of the vaadin session before the beginning of the
-		// upload: otherwise with several different tabs on browser, the server
-		// responds with a 502 bad gateway and restart...
-		// VaadinSession.getCurrent().getSession().invalidate(); => not working with
-		// security config
-		VaadinSession.getCurrent().close());
+			.executeJs("window.addEventListener('visibilitychange', function() {location.reload(); });");
 
 		// Manage the upload of the package version to add
 		packageVersionFileUpload.addSucceededListener(event -> {
-			if (event.getFileName() != null && event.getFileName().contains(PACKAGE_PATTERN_NAME)) {
+			if (event.getFileName() != null) {
 				this.overrideLogic.handleUploadWeasisNative(packageVersionFileUpload);
 			}
 		});
@@ -188,12 +181,14 @@ public class OverrideView extends AbstractView {
 		// Refresh button
 		this.refreshGridButton = new Button("Refresh", new Icon(VaadinIcon.REFRESH));
 		this.refreshGridButton.addClickListener(buttonClickEvent -> this.overrideDataProvider.refreshAll());
-		this.refreshGridButton.setMinWidth("47%");
+		this.refreshGridButton.setMinWidth("50%");
+		this.refreshGridButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
 
 		// Create new group config
 		this.createNewGroupConfigButton = new Button("Create new group config", new Icon(VaadinIcon.PLUS));
 		this.createNewGroupConfigButton.addClickListener(buttonClickEvent -> this.addNewGroupConfigListener());
-		this.createNewGroupConfigButton.setMinWidth("47%");
+		this.createNewGroupConfigButton.setMinWidth("50%");
+		this.createNewGroupConfigButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
 	}
 
 	/**
@@ -320,17 +315,19 @@ public class OverrideView extends AbstractView {
 	 * Add components in the view
 	 */
 	private void addComponentsView() {
+
 		// Upload
 		this.add(this.packageVersionUpload);
 		// Grid
 		this.add(this.packageOverrideGrid);
+
+		this.setSizeFull();
+		this.setWidthFull();
+
 		// Buttons
 		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton, this.createNewGroupConfigButton);
 		buttonLayout.setWidthFull();
-
 		this.add(buttonLayout);
-		this.setSizeFull();
-		this.setWidthFull();
 	}
 
 	// @Override

@@ -27,7 +27,7 @@ import org.viewer.hub.back.repository.OverrideConfigRepository;
 import org.viewer.hub.back.repository.TargetRepository;
 import org.viewer.hub.back.repository.specification.OverrideConfigSpecification;
 import org.viewer.hub.back.service.OverrideConfigService;
-import org.viewer.hub.front.views.override.component.OverrideConfigFilter;
+import org.viewer.hub.front.views.bundle.override.component.OverrideConfigFilter;
 
 import java.util.Collections;
 import java.util.Objects;
