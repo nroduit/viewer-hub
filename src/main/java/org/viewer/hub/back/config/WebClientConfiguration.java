@@ -33,7 +33,7 @@ public class WebClientConfiguration {
 	private String repositoryDownloadAssetsApi;
 
 	@NotNull
-	@Value("${weasis.repository.authentication.type}")
+	@Value("${weasis.repository.authentication.type:NONE}")
 	private RepositoryAuthType authenticationType;
 
 	@Value("${weasis.repository.authentication.basic.login}")
