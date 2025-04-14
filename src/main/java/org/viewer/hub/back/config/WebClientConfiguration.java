@@ -75,15 +75,15 @@ public class WebClientConfiguration {
 	 * @return WebClient Builder
 	 */
 	private WebClient.Builder webClientBuilder() {
-		WebClient.Builder webClientBuilder = null;
-		if (Objects.equals(authenticationType, RepositoryAuthType.NONE)) {
-			webClientBuilder = WebClient.builder().filter(this.logRequest()).filter(this.logResponse());
-		}
-		else if (Objects.equals(authenticationType, RepositoryAuthType.BASIC)) {
+		WebClient.Builder webClientBuilder;
+		if (Objects.equals(authenticationType, RepositoryAuthType.BASIC)) {
 			webClientBuilder = WebClient.builder()
 				.defaultHeaders(header -> header.setBasicAuth(basicAuthLogin, basicAuthPwd))
 				.filter(this.logRequest())
 				.filter(this.logResponse());
+		}
+		else {
+			webClientBuilder = WebClient.builder().filter(this.logRequest()).filter(this.logResponse());
 		}
 		return webClientBuilder;
 	}
