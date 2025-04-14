@@ -297,7 +297,8 @@ class PackageServiceImplTest {
 		minimalReleaseVersionBase.setMinimalVersion("4.5.0");
 		minimalReleaseVersion4Digits.setReleaseVersion("4.5.2.4");
 		minimalReleaseVersion4Digits.setMinimalVersion("4.5.0");
-		List<MinimalReleaseVersion> minimalReleaseVersions = List.of(minimalReleaseVersionBase, minimalReleaseVersion4Digits);
+		List<MinimalReleaseVersion> minimalReleaseVersions = List.of(minimalReleaseVersionBase,
+				minimalReleaseVersion4Digits);
 
 		// Built inputStream
 		try (InputStream fileData = buildFileData(overrideConfigEntity, minimalReleaseVersions)) {
@@ -331,7 +332,7 @@ class PackageServiceImplTest {
 
 			// Mock: version already installed on server
 			Mockito.when(this.packageVersionRepository.findByVersionNumberAndQualifier(Mockito.any(), Mockito.any()))
-					.thenReturn(null);
+				.thenReturn(null);
 
 			// Test service
 			assertThat(this.packageService.isImportCoherent(fileData)).isFalse();
@@ -340,7 +341,8 @@ class PackageServiceImplTest {
 
 	@Test
 	void when_versionPreviousVersionsMissing_shouldReturnFalse() throws IOException {
-		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisMappingMinimalVersionPath", "test");
+		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisMappingMinimalVersionPath",
+				"test");
 
 		// OverrideConfigEntity
 		OverrideConfigEntity overrideConfigEntity = new OverrideConfigEntity();
@@ -356,14 +358,15 @@ class PackageServiceImplTest {
 		minimalReleaseVersionBase.setMinimalVersion("4.5.0");
 		minimalReleaseVersion4Digits.setReleaseVersion("4.5.2.4");
 		minimalReleaseVersion4Digits.setMinimalVersion("4.5.0");
-		List<MinimalReleaseVersion> minimalReleaseVersions = List.of(minimalReleaseVersionBase, minimalReleaseVersion4Digits);
+		List<MinimalReleaseVersion> minimalReleaseVersions = List.of(minimalReleaseVersionBase,
+				minimalReleaseVersion4Digits);
 
 		// Built inputStream
 		try (InputStream fileData = buildFileData(overrideConfigEntity, minimalReleaseVersions)) {
 
 			// Mock: version not already installed on server
 			Mockito.when(this.packageVersionRepository.findByVersionNumberAndQualifier(Mockito.any(), Mockito.any()))
-					.thenReturn(null);
+				.thenReturn(null);
 			// Mock: retrieve previous versions
 			List<MinimalReleaseVersion> list = new ArrayList<>();
 			MinimalReleaseVersion minimalReleaseVersion362 = new MinimalReleaseVersion();
@@ -384,7 +387,8 @@ class PackageServiceImplTest {
 
 	@Test
 	void when_inputValid_shouldReturnTrue() throws IOException {
-		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisMappingMinimalVersionPath", "test");
+		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisMappingMinimalVersionPath",
+				"test");
 
 		// OverrideConfigEntity
 		OverrideConfigEntity overrideConfigEntity = new OverrideConfigEntity();
@@ -404,14 +408,15 @@ class PackageServiceImplTest {
 		minimalReleaseVersionBase.setMinimalVersion("4.5.0");
 		minimalReleaseVersion4Digits.setReleaseVersion("4.5.2.4");
 		minimalReleaseVersion4Digits.setMinimalVersion("4.5.0");
-		List<MinimalReleaseVersion> minimalReleaseVersions = List.of(minimalReleaseVersion362,minimalReleaseVersionBase, minimalReleaseVersion4Digits);
+		List<MinimalReleaseVersion> minimalReleaseVersions = List.of(minimalReleaseVersion362,
+				minimalReleaseVersionBase, minimalReleaseVersion4Digits);
 
 		// Built inputStream
 		try (InputStream fileData = buildFileData(overrideConfigEntity, minimalReleaseVersions)) {
 
 			// Mock: version not already installed on server
 			Mockito.when(this.packageVersionRepository.findByVersionNumberAndQualifier(Mockito.any(), Mockito.any()))
-					.thenReturn(null);
+				.thenReturn(null);
 			// Mock: retrieve previous versions
 			List<MinimalReleaseVersion> list = new ArrayList<>();
 			list.add(minimalReleaseVersion362);
@@ -426,7 +431,8 @@ class PackageServiceImplTest {
 		}
 	}
 
-	private InputStream buildFileData(OverrideConfigEntity overrideConfigEntity, List<MinimalReleaseVersion> minimalReleaseVersions) throws IOException {
+	private InputStream buildFileData(OverrideConfigEntity overrideConfigEntity,
+			List<MinimalReleaseVersion> minimalReleaseVersions) throws IOException {
 		// Create a ByteArrayOutputStream to hold zip content
 		try (ByteArrayOutputStream baos = new ByteArrayOutputStream();
 				ZipOutputStream zos = new ZipOutputStream(baos)) {
@@ -449,8 +455,8 @@ class PackageServiceImplTest {
 
 			// Serialize the object into JSON string
 			String jsonContentMinimalReleaseVersions = objectMapper
-					.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE)
-					.writeValueAsString(minimalReleaseVersions);
+				.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE)
+				.writeValueAsString(minimalReleaseVersions);
 
 			// Create a zip entry for the JSON file
 			ZipEntry zipEntryVersionCompatibilityFile = new ZipEntry(PropertiesFileName.VERSION_COMPATIBILITY_PATH);
@@ -467,11 +473,11 @@ class PackageServiceImplTest {
 		}
 	}
 
-	private InputStream buildInputStreamPreviousVersionsCompatibility(List<MinimalReleaseVersion> minimalReleaseVersions) throws IOException {
+	private InputStream buildInputStreamPreviousVersionsCompatibility(
+			List<MinimalReleaseVersion> minimalReleaseVersions) throws IOException {
 		ObjectMapper objectMapper = new ObjectMapper();
-		String jsonString = objectMapper
-		.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE)
-				.writeValueAsString(minimalReleaseVersions);
+		String jsonString = objectMapper.setPropertyNamingStrategy(PropertyNamingStrategies.KEBAB_CASE)
+			.writeValueAsString(minimalReleaseVersions);
 
 		// Create an InputStream from the JSON string
 		return new ByteArrayInputStream(jsonString.getBytes());
