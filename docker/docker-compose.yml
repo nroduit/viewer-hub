@@ -35,6 +35,7 @@ services:
     volumes:
       - minio_storage:/resources
 
+  # Nexus used to store the package versions of Weasis
   nexus:
     image: sonatype/nexus3:3.78.0-alpine
     volumes:
