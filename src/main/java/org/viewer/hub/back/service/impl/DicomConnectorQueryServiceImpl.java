@@ -479,9 +479,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private static Patient buildPatientFromAttributes(Attributes attributesPatient) {
 		return new Patient(attributesPatient.getString(Tag.PatientID), attributesPatient.getString(Tag.PatientName),
 				attributesPatient.getString(Tag.IssuerOfPatientID),
-				DateTimeUtil.toLocalDate(attributesPatient.getDate(Tag.PatientBirthDate)),
-				DateTimeUtil.toLocalTime(attributesPatient.getDate(Tag.PatientBirthTime)),
-				DicomPatientSex.valueOf(attributesPatient.getString(Tag.PatientSex)));
+				attributesPatient.getDate(Tag.PatientBirthDate) != null ? DateTimeUtil.toLocalDate(attributesPatient.getDate(Tag.PatientBirthDate)) : null,
+				attributesPatient.getDate(Tag.PatientBirthTime) != null ? DateTimeUtil.toLocalTime(attributesPatient.getDate(Tag.PatientBirthTime)) : null,
+				attributesPatient.getString(Tag.PatientSex) != null ? DicomPatientSex.valueOf(attributesPatient.getString(Tag.PatientSex)) : null);
 	}
 
 	/**
