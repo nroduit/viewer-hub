@@ -152,8 +152,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 		if (dbConnectorResults != null) {
 			// Patients
 			patients = dbConnectorResults.stream()
-				.map(rs -> new Patient(rs.getPatientId(), rs.getPatientName(),
-						rs.getPatientBirthDate(),
+				.map(rs -> new Patient(rs.getPatientId(), rs.getPatientName(), rs.getPatientBirthDate(),
 						rs.getPatientSex() != null ? DicomPatientSex.valueOf(rs.getPatientSex()) : null))
 				.collect(Collectors.toSet());
 
