@@ -38,8 +38,11 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 	// Tooltips
 	public static final String TOOLTIP_FILTER_BY_PACKAGE_VERSION = "Filter by package version";
+
 	public static final String TOOLTIP_FILTER_BY_LAUNCH_CONFIG = "Filter by launch config";
+
 	public static final String TOOLTIP_FILTER_BY_WEASIS_PROFILE = "Filter by Weasis profile";
+
 	public static final String TOOLTIP_FILTER_BY_GROUP = "Filter by group";
 
 	// Filter grid rows
@@ -101,7 +104,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @param groupColumn group column
 	 */
 	private void createFiltersOnRows(Column<OverrideConfigEntity> packageVersionColumn,
-			Column<OverrideConfigEntity> launchConfigColumn, Column<OverrideConfigEntity> weasisProfileColumn, Column<OverrideConfigEntity> groupColumn) {
+			Column<OverrideConfigEntity> launchConfigColumn, Column<OverrideConfigEntity> weasisProfileColumn,
+			Column<OverrideConfigEntity> groupColumn) {
 		// Filters
 		HeaderRow filterRow = this.appendHeaderRow();
 		this.overrideConfigFilter = new OverrideConfigFilter();
@@ -226,7 +230,8 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 				.stream()
 				.filter(p -> Objects.equals(p.getCode(), "weasis.profile"))
 				.findFirst()
-				.orElse(WeasisPropertyEntity.builder().value("").build()).getValue())
+				.orElse(WeasisPropertyEntity.builder().value("").build())
+				.getValue())
 			.setHeader("Weasis profile")
 			.setWidth("20%")
 			.setSortable(false)
