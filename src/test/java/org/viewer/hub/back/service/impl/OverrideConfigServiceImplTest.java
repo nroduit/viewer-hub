@@ -243,6 +243,19 @@ class OverrideConfigServiceImplTest {
 	}
 
 	@Test
+	void when_retrieveOverrideConfigsPageable_with_filterWeasisProfile_should_callCorrectRepositoryMethod() {
+		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
+		overrideConfigFilter.setWeasisProfile("weasisProfile");
+
+		// Call service
+		this.overrideConfigService.retrieveOverrideConfigsPageable(overrideConfigFilter, mock(Pageable.class));
+
+		// Tests results
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1))
+				.findAll(any(Specification.class));
+	}
+
+	@Test
 	void when_countingOverrideConfigs_without_filter_should_callCorrectRepositoryMethod() {
 		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
 
@@ -263,6 +276,18 @@ class OverrideConfigServiceImplTest {
 
 		// Tests results
 		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).count(any(Specification.class));
+	}
+
+	@Test
+	void when_countingOverrideConfigs_with_filterWeasisProfile_should_callCorrectRepositoryMethod() {
+		OverrideConfigFilter overrideConfigFilter = new OverrideConfigFilter();
+		overrideConfigFilter.setWeasisProfile("weasisProfile");
+
+		// Call service
+		this.overrideConfigService.countOverrideConfigs(overrideConfigFilter);
+
+		// Tests results
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).findAll(any(Specification.class));
 	}
 
 	@Test
