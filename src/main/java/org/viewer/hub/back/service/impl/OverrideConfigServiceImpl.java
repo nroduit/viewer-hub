@@ -148,8 +148,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		else if (StringUtils.isNotBlank(filter.getWeasisProfile())) {
 			// Create the specification, query the override_config table and filter depending on the value of weasis profile
 			Specification<OverrideConfigEntity> overrideConfigSpecification = new OverrideConfigSpecification(filter);
-			List<OverrideConfigEntity> overrideConfigsFoundList = this.overrideConfigRepository.findAll(overrideConfigSpecification);
-			overrideConfigsFound = PageUtil.convertToPage(overrideConfigsFoundList.stream()
+			overrideConfigsFound = PageUtil.convertToPage(this.overrideConfigRepository.findAll(overrideConfigSpecification).stream()
 					.filter(o -> doesOverrideConfigPropertyContainsCodeFilter(o, "weasis.profile",
 							filter.getWeasisProfile()))
 					.toList(), pageable);
@@ -173,8 +172,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 		else if (StringUtils.isNotBlank(filter.getWeasisProfile())) {
 			// Create the specification, query the override config table and filter depending on the value of weasis profile
 			Specification<OverrideConfigEntity> overrideConfigSpecification = new OverrideConfigSpecification(filter);
-			List<OverrideConfigEntity> overrideConfigsFound = this.overrideConfigRepository.findAll(overrideConfigSpecification);
-			countOverrideConfigs = overrideConfigsFound.stream()
+			countOverrideConfigs = this.overrideConfigRepository.findAll(overrideConfigSpecification).stream()
 					.filter(o -> doesOverrideConfigPropertyContainsCodeFilter(o, "weasis.profile",
 							filter.getWeasisProfile()))
 					.toList().size();
