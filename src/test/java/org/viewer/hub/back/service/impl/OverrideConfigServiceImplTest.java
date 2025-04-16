@@ -251,8 +251,7 @@ class OverrideConfigServiceImplTest {
 		this.overrideConfigService.retrieveOverrideConfigsPageable(overrideConfigFilter, mock(Pageable.class));
 
 		// Tests results
-		Mockito.verify(this.overrideConfigRepositoryMock, times(1))
-				.findAll(any(Specification.class));
+		Mockito.verify(this.overrideConfigRepositoryMock, times(1)).findAll(any(Specification.class));
 	}
 
 	@Test
