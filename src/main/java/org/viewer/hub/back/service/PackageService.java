@@ -83,16 +83,16 @@ public interface PackageService {
 	/**
 	 * Check if the version number already exists and has already been uploaded on the
 	 * server
-	 * @param versionNumber Version number to evaluate
+	 * @param version Version to evaluate
 	 */
-	boolean doesVersionNumberAlreadyExists(String versionNumber);
+	boolean doesVersionNumberAlreadyExists(String version);
 
 	/**
 	 * Retrieve the list of PackageVersion depending on the version number in parameter
-	 * @param versionNumber Version number to evaluate
+	 * @param version Version to evaluate
 	 * @return List of PackageVersion found
 	 */
-	List<PackageVersionEntity> retrievePackageVersionByVersionNumber(String versionNumber);
+	List<PackageVersionEntity> retrievePackageVersionByVersionNumber(String version);
 
 	/**
 	 * Check if the import of the package version is coherent: version already installed
