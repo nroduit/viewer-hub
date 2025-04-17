@@ -292,13 +292,20 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	@Override
-	public boolean doesVersionNumberAlreadyExists(String versionNumber) {
-		return !this.packageVersionRepository.findByVersionNumber(versionNumber).isEmpty();
+	public boolean doesVersionNumberAlreadyExists(String version) {
+		return version != null && !this.packageVersionRepository
+			.findByVersionNumber(version.contains(StringUtil.HYPHEN) ? version.split(StringUtil.HYPHEN)[0] : version)
+			.isEmpty();
 	}
 
 	@Override
-	public List<PackageVersionEntity> retrievePackageVersionByVersionNumber(String versionNumber) {
-		return this.packageVersionRepository.findByVersionNumber(versionNumber);
+	public List<PackageVersionEntity> retrievePackageVersionByVersionNumber(String version) {
+		List<PackageVersionEntity> packageVersionEntities = new ArrayList<>();
+		if (version != null) {
+			packageVersionEntities = this.packageVersionRepository.findByVersionNumber(
+					version.contains(StringUtil.HYPHEN) ? version.split(StringUtil.HYPHEN)[0] : version);
+		}
+		return packageVersionEntities;
 	}
 
 	@Override
@@ -324,7 +331,7 @@ public class PackageServiceImpl implements PackageService {
 	 * @return true if the version compatibility is coherent
 	 */
 	private boolean isImportCoherentVersionCompatibilityFileCoherent(InputStream fileData) {
-		boolean isImportCoherentVersionCompatibilityFileCoherent = false;
+		boolean isImportCoherentVersionCompatibilityFileCoherent;
 
 		// Retrieve the version compatibility file in the zip import
 		List<MinimalReleaseVersion> minimalReleaseVersionsFromImport = retrieveMinimalVersionsFromImport(fileData);
