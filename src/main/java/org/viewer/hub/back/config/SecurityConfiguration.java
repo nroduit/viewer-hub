@@ -132,17 +132,17 @@ public class SecurityConfiguration {
 	 * @param jwt access token
 	 * @return Roles found
 	 */
-	 Set<SimpleGrantedAuthority> retrieveRolesFromAccessToken(Jwt jwt) {
+	Set<SimpleGrantedAuthority> retrieveRolesFromAccessToken(Jwt jwt) {
 		// Build roles
 		return Optional.ofNullable(jwt.getClaims())
-				.map(claims -> (Map<String, Object>) claims.get(Token.RESOURCE_ACCESS))
-				.map(resourceAccess -> (Map<String, Object>) resourceAccess.get(Token.RESOURCE_NAME))
-				.map(resourceNameMap -> (List<String>) resourceNameMap.get(Token.ROLES))
-				.orElse(Collections.emptyList())
-				.stream()
-				.map(roleName -> "%s%s".formatted(Token.PREFIX_ROLE, roleName))
-				.map(SimpleGrantedAuthority::new)
-				.collect(Collectors.toSet());
+			.map(claims -> (Map<String, Object>) claims.get(Token.RESOURCE_ACCESS))
+			.map(resourceAccess -> (Map<String, Object>) resourceAccess.get(Token.RESOURCE_NAME))
+			.map(resourceNameMap -> (List<String>) resourceNameMap.get(Token.ROLES))
+			.orElse(Collections.emptyList())
+			.stream()
+			.map(roleName -> "%s%s".formatted(Token.PREFIX_ROLE, roleName))
+			.map(SimpleGrantedAuthority::new)
+			.collect(Collectors.toSet());
 	}
 
 }
