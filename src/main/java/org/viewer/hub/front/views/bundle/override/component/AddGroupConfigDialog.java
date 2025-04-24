@@ -50,7 +50,7 @@ public class AddGroupConfigDialog extends Dialog {
 
 	private ComboBox<LaunchConfigEntity> launchConfigComboBox;
 
-	private ComboBox<TargetEntity> groupComboBox;
+	private GroupComboBox groupComboBox;
 
 	/**
 	 * Constructor
@@ -89,11 +89,10 @@ public class AddGroupConfigDialog extends Dialog {
 			.bind(OverrideConfigEntity::getLaunchConfig, OverrideConfigEntity::setLaunchConfig);
 
 		// Group
-		this.groupComboBox = new ComboBox<>();
+		this.groupComboBox = new GroupComboBox();
 		this.groupComboBox.setLabel("Group");
-		this.groupComboBox.setItemLabelGenerator(TargetEntity::getName);
-		this.groupComboBox.setPlaceholder("Select group");
-		this.binder.forField(this.groupComboBox)
+		this.groupComboBox.setPlaceHolder("Select group");
+		this.binder.forField(this.groupComboBox.getComboBox())
 			.withValidator(Objects::nonNull, "Group is mandatory")
 			.bind(OverrideConfigEntity::getTarget, OverrideConfigEntity::setTarget);
 

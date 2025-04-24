@@ -99,12 +99,13 @@ public class OverrideLogic {
 	}
 
 	/**
-	 * Update an OverrideConfigEntity in DB
+	 * Create a new OverrideConfigEntity or update properties of an existing
+	 * OverrideConfigEntity in DB
 	 * @param overrideConfigEntity OverrideConfigEntity
 	 * @return updated OverrideConfigEntity
 	 */
-	public OverrideConfigEntity updateOverrideConfig(OverrideConfigEntity overrideConfigEntity) {
-		return this.overrideConfigService.update(overrideConfigEntity);
+	public OverrideConfigEntity createUpdate(OverrideConfigEntity overrideConfigEntity) {
+		return this.overrideConfigService.createUpdate(overrideConfigEntity);
 	}
 
 	/**
@@ -190,6 +191,15 @@ public class OverrideLogic {
 	 */
 	public String checkVersionToUpload(InputStream fileData) {
 		return this.packageService.checkWeasisNativeVersionToUpload(fileData);
+	}
+
+	/**
+	 * Modify the target of an overrideConfig
+	 * @param overrideConfigEntity OverrideConfig to modify
+	 * @param targetEntity Modified target
+	 */
+	public OverrideConfigEntity modifyTarget(OverrideConfigEntity overrideConfigEntity, TargetEntity targetEntity) {
+		return this.overrideConfigService.modifyTarget(overrideConfigEntity, targetEntity);
 	}
 
 }

@@ -10,16 +10,22 @@
  */
 package org.viewer.hub.front.views.bundle.override.component;
 
+import com.vaadin.flow.component.combobox.ComboBox;
+import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.grid.HeaderRow;
+import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.function.ValueProvider;
 import lombok.Getter;
 import lombok.Setter;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
+import org.viewer.hub.back.entity.TargetEntity;
 import org.viewer.hub.back.entity.WeasisPropertyEntity;
+import org.viewer.hub.back.model.AssociationModel;
 import org.viewer.hub.front.components.UIUtil;
 import org.viewer.hub.front.views.bundle.override.OverrideDataProvider;
 
@@ -53,13 +59,18 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 	private OverrideConfigGridItemDetail overrideConfigGridItemDetail;
 
+	// Value provider for column BelongToMemberOf
+	private final ValueProvider<OverrideConfigEntity, GroupComboBox> comboBoxGroupValueProvider;
+
 	/**
 	 * Constructor
 	 * @param overrideDataProvider Data provider for override configs
 	 */
-	public PackageOverrideGrid(OverrideDataProvider<OverrideConfigEntity> overrideDataProvider) {
+	public PackageOverrideGrid(OverrideDataProvider<OverrideConfigEntity> overrideDataProvider,
+			ValueProvider<OverrideConfigEntity, GroupComboBox> comboBoxGroupValueProvider) {
 		super();
 		this.overrideDataProvider = overrideDataProvider;
+		this.comboBoxGroupValueProvider = comboBoxGroupValueProvider;
 
 		// Set size for the grid
 		this.setWidthFull();
@@ -67,6 +78,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 		// Themes of the grid
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
+		// this.getElement().setAttribute("theme", "compact");
 
 		// Build columns
 		// Package version
@@ -242,12 +254,43 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * Add column group
 	 * @return column built
 	 */
+	// private Column<OverrideConfigEntity> addColumnGroup() {
+	// return this.addColumn(overrideConfigEntity ->
+	// overrideConfigEntity.getTarget().getName())
+	// .setHeader("Group")
+	// .setWidth("20%")
+	// .setSortable(false)
+	// .setKey("groupColumn");
+	// }
+
+	// private Column<OverrideConfigEntity> addColumnGroup() {
+	// return this.addColumn(createColumnGroupComponentRenderer())
+	// .setHeader("Group")
+	// .setWidth("20%")
+	// .setSortable(false)
+	// .setKey("groupColumn");
+	// }
+
 	private Column<OverrideConfigEntity> addColumnGroup() {
-		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getTarget().getName())
+		return this.addComponentColumn(this.comboBoxGroupValueProvider)
 			.setHeader("Group")
 			.setWidth("20%")
 			.setSortable(false)
 			.setKey("groupColumn");
 	}
+
+	// /**
+	// * Create the badge to display depending on the success of the transfer
+	// * @return badge created
+	// */
+	// private ComponentRenderer<ComboBox<String>, OverrideConfigEntity>
+	// createColumnGroupComponentRenderer() {
+	// return new ComponentRenderer<>(ComboBox::new, (comboBox, overrideConfigEntity) -> {
+	//
+	// comboBox.setItems(overrideConfigEntity.get)
+	// comboBox.setValue(overrideConfigEntity.getTarget().getName());
+	//
+	// });
+	// }
 
 }
