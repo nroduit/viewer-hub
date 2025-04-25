@@ -38,10 +38,10 @@ public class GroupComboBox extends HorizontalLayout {
 		buildComponents(selectedGroup);
 
 		// Set the different groups
-		comboBox.setItems(groups);
+		this.comboBox.setItems(groups);
 
 		// Set selected value
-		comboBox.setValue(selectedGroup);
+		this.comboBox.setValue(selectedGroup);
 	}
 
 	/**
@@ -51,11 +51,11 @@ public class GroupComboBox extends HorizontalLayout {
 	private void buildComponents(TargetEntity selectedGroup) {
 		// Build ComboBox
 		this.comboBox = new ComboBox<>();
-		comboBox.setWidthFull();
-		comboBox.setItemLabelGenerator(TargetEntity::getName);
+		this.comboBox.setWidthFull();
+		this.comboBox.setItemLabelGenerator(TargetEntity::getName);
 
 		// Renderer
-		comboBox.setRenderer(new ComponentRenderer<Component, TargetEntity>(item -> {
+		this.comboBox.setRenderer(new ComponentRenderer<Component, TargetEntity>(item -> {
 			Div div = new Div();
 			NativeLabel l = new NativeLabel(item.getName());
 			div.add(retrieveGroupIcon(item), l);
@@ -63,13 +63,13 @@ public class GroupComboBox extends HorizontalLayout {
 		}));
 
 		// Build icon button
-		iconButton = selectedGroup != null ? new Button(retrieveGroupIcon(selectedGroup))
+		this.iconButton = selectedGroup != null ? new Button(retrieveGroupIcon(selectedGroup))
 				: new Button(new Icon(VaadinIcon.QUESTION));
 
 		// Listener
-		comboBox.addValueChangeListener(event -> {
-			iconButton.setIcon(retrieveGroupIcon(event.getValue()));
-			iconButton.setText("");
+		this.comboBox.addValueChangeListener(event -> {
+			this.iconButton.setIcon(retrieveGroupIcon(event.getValue()));
+			this.iconButton.setText("");
 		});
 
 		this.add(iconButton);

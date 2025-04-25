@@ -73,7 +73,6 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 		// Themes of the grid
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
-		// this.getElement().setAttribute("theme", "compact");
 
 		// Build columns
 		// Package version

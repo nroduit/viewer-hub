@@ -245,27 +245,6 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 
 		return overrideConfigUpdated;
 	}
-	// public OverrideConfigEntity modifyTarget(OverrideConfigEntity overrideConfigEntity,
-	// TargetEntity targetEntity) {
-	// if (overrideConfigEntity == null) {
-	// throw new IllegalArgumentException("OverrideConfigEntity cannot be null.");
-	// }
-	// if (targetEntity == null) {
-	// throw new IllegalArgumentException("TargetEntity cannot be null.");
-	// }
-	//
-	// // Set the new target on the entity.
-	// overrideConfigEntity.setTarget(targetEntity);
-	//
-	// // Update the embedded id.
-	// // Assuming that OverrideConfigEntityPK has a property called targetId and
-	// // that targetEntity.getId() correctly returns the ID.
-	// overrideConfigEntity.getOverrideConfigEntityPK().setTargetId(targetEntity.getId());
-	//
-	// this.overrideConfigRepository.save(overrideConfigEntity);
-	//
-	// return overrideConfigEntity;
-	// }
 
 	/**
 	 * Check if the override config contains a property with the code in parameter and if
