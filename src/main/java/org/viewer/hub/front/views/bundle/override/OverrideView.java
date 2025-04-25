@@ -205,7 +205,7 @@ public class OverrideView extends AbstractView {
 			GroupComboBox groupComboBox = new GroupComboBox(groups, overrideConfigEntity.getTarget());
 
 			// Disable base configuration of each launch config of the bundle
-			if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)){
+			if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
 				groupComboBox.setEnabled(false);
 			}
 
