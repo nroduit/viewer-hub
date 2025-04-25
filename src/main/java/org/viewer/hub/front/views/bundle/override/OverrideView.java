@@ -32,6 +32,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.entity.TargetEntity;
+import org.viewer.hub.back.enums.TargetType;
 import org.viewer.hub.back.enums.WeasisPropertyCategory;
 import org.viewer.hub.back.model.Message;
 import org.viewer.hub.back.model.MessageFormat;
@@ -48,6 +49,7 @@ import org.viewer.hub.front.views.bundle.override.component.PackageVersionUpload
 import java.io.Serial;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -201,6 +203,11 @@ public class OverrideView extends AbstractView {
 		// Listener
 		return overrideConfigEntity -> {
 			GroupComboBox groupComboBox = new GroupComboBox(groups, overrideConfigEntity.getTarget());
+
+			// Disable base configuration of each launch config of the bundle
+			if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)){
+				groupComboBox.setEnabled(false);
+			}
 
 			// Change listener => refresh model + update in backend
 			groupComboBox.getComboBox().addValueChangeListener(event -> {
