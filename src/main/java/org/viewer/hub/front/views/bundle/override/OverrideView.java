@@ -22,15 +22,17 @@ import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.binder.BinderValidationStatus;
 import com.vaadin.flow.dom.DomEventListener;
+import com.vaadin.flow.function.ValueProvider;
 import com.vaadin.flow.router.PageTitle;
 import com.vaadin.flow.router.Route;
-import com.vaadin.flow.server.VaadinSession;
 import com.vaadin.flow.spring.annotation.UIScope;
 import jakarta.validation.constraints.NotNull;
 import lombok.Getter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
+import org.viewer.hub.back.entity.TargetEntity;
+import org.viewer.hub.back.enums.TargetType;
 import org.viewer.hub.back.enums.WeasisPropertyCategory;
 import org.viewer.hub.back.model.Message;
 import org.viewer.hub.back.model.MessageFormat;
@@ -38,6 +40,7 @@ import org.viewer.hub.back.model.MessageLevel;
 import org.viewer.hub.back.model.MessageType;
 import org.viewer.hub.front.views.AbstractView;
 import org.viewer.hub.front.views.bundle.override.component.AddGroupConfigDialog;
+import org.viewer.hub.front.views.bundle.override.component.GroupComboBox;
 import org.viewer.hub.front.views.bundle.override.component.OverrideConfigGridItemDetail;
 import org.viewer.hub.front.views.bundle.override.component.PackageOverrideGrid;
 import org.viewer.hub.front.views.bundle.override.component.PackageVersionFileUpload;
@@ -46,6 +49,7 @@ import org.viewer.hub.front.views.bundle.override.component.PackageVersionUpload
 import java.io.Serial;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -157,7 +161,7 @@ public class OverrideView extends AbstractView {
 				if (overrideConfigGridItemDetail != null && overrideConfigGridItemDetail.getBinder() != null
 						&& overrideConfigGridItemDetail.getBinder().getBean() != null) {
 					// Update in DB the override config
-					this.overrideLogic.updateOverrideConfig(overrideConfigGridItemDetail.getBinder().getBean());
+					this.overrideLogic.createUpdate(overrideConfigGridItemDetail.getBinder().getBean());
 				}
 
 				// Set back the textfield in read only
@@ -173,7 +177,8 @@ public class OverrideView extends AbstractView {
 		this.packageVersionUpload = new PackageVersionUpload();
 
 		// Grid + data provider + right click context menu
-		this.packageOverrideGrid = new PackageOverrideGrid(this.overrideDataProvider);
+		this.packageOverrideGrid = new PackageOverrideGrid(this.overrideDataProvider,
+				this.createComboBoxGroupValueProvider());
 		this.overrideDataProvider.setFilter(this.packageOverrideGrid.getOverrideConfigFilter());
 		this.packageOverrideGrid.setDataProvider(this.overrideDataProvider);
 		this.createPackageOverrideGridContextMenu();
@@ -189,6 +194,59 @@ public class OverrideView extends AbstractView {
 		this.createNewGroupConfigButton.addClickListener(buttonClickEvent -> this.addNewGroupConfigListener());
 		this.createNewGroupConfigButton.setMinWidth("50%");
 		this.createNewGroupConfigButton.addThemeVariants(ButtonVariant.MATERIAL_CONTAINED);
+	}
+
+	private ValueProvider<OverrideConfigEntity, GroupComboBox> createComboBoxGroupValueProvider() {
+		// Retrieve all groups
+		Set<TargetEntity> groups = this.overrideLogic.retrieveGroups();
+
+		// Listener
+		return overrideConfigEntity -> {
+			GroupComboBox groupComboBox = new GroupComboBox(groups, overrideConfigEntity.getTarget());
+
+			// Disable base configuration of each launch config of the bundle
+			if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)){
+				groupComboBox.setEnabled(false);
+			}
+
+			// Change listener => refresh model + update in backend
+			groupComboBox.getComboBox().addValueChangeListener(event -> {
+				// Modify target
+				OverrideConfigEntity overrideConfigModified = new OverrideConfigEntity();
+				overrideConfigModified.setTarget(event.getValue());
+				overrideConfigModified.setLaunchConfig(overrideConfigEntity.getLaunchConfig());
+				overrideConfigModified.setPackageVersion(overrideConfigEntity.getPackageVersion());
+
+				if (!this.overrideLogic.doesOverrideConfigAlreadyExists(overrideConfigModified)) {
+					// Modify OverrideConfig
+					OverrideConfigEntity overrideConfigUpdated = this.overrideLogic.modifyTarget(overrideConfigEntity,
+							event.getValue());
+					if (overrideConfigUpdated != null) {
+						// OverrideConfig has been updated
+						this.displayMessage(
+								new Message(MessageLevel.INFO, MessageFormat.TEXT,
+										String.format("Override config %s has been updated", overrideConfigUpdated)),
+								MessageType.NOTIFICATION_MESSAGE);
+					}
+					else {
+						// OverrideConfig has not been updated
+						this.displayMessage(
+								new Message(MessageLevel.WARN, MessageFormat.TEXT, String
+									.format("Override config %s has not been updated", overrideConfigModified)),
+								MessageType.NOTIFICATION_MESSAGE);
+					}
+					this.packageOverrideGrid.getOverrideDataProvider().refreshAll();
+				}
+				else {
+					// Override config has not been updated because already existing
+					this.displayMessage(
+							new Message(MessageLevel.WARN, MessageFormat.TEXT,
+									String.format("Override config %s already existing!", overrideConfigModified)),
+							MessageType.NOTIFICATION_MESSAGE);
+				}
+			});
+			return groupComboBox;
+		};
 	}
 
 	/**
@@ -286,10 +344,9 @@ public class OverrideView extends AbstractView {
 				// copy them in the entity to create
 				this.overrideLogic.copyAllValuesFromDefaultGroupExceptId(overrideConfigToCreate);
 
-				// Create target
-				OverrideConfigEntity overrideConfigCreated = this.overrideLogic
-					.doesOverrideConfigAlreadyExists(overrideConfigToCreate) ? null
-							: this.overrideLogic.updateOverrideConfig(overrideConfigToCreate);
+				// Create OverrideConfig
+				OverrideConfigEntity overrideConfigCreated = this.overrideLogic.doesOverrideConfigAlreadyExists(
+						overrideConfigToCreate) ? null : this.overrideLogic.createUpdate(overrideConfigToCreate);
 
 				if (overrideConfigCreated != null) {
 					// OverrideConfig has been created

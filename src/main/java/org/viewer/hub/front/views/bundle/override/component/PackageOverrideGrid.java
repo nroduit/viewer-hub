@@ -16,6 +16,7 @@ import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
+import com.vaadin.flow.function.ValueProvider;
 import lombok.Getter;
 import lombok.Setter;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
@@ -53,13 +54,18 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 	private OverrideConfigGridItemDetail overrideConfigGridItemDetail;
 
+	// Value provider for column BelongToMemberOf
+	private final ValueProvider<OverrideConfigEntity, GroupComboBox> comboBoxGroupValueProvider;
+
 	/**
 	 * Constructor
 	 * @param overrideDataProvider Data provider for override configs
 	 */
-	public PackageOverrideGrid(OverrideDataProvider<OverrideConfigEntity> overrideDataProvider) {
+	public PackageOverrideGrid(OverrideDataProvider<OverrideConfigEntity> overrideDataProvider,
+			ValueProvider<OverrideConfigEntity, GroupComboBox> comboBoxGroupValueProvider) {
 		super();
 		this.overrideDataProvider = overrideDataProvider;
+		this.comboBoxGroupValueProvider = comboBoxGroupValueProvider;
 
 		// Set size for the grid
 		this.setWidthFull();
@@ -67,6 +73,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 
 		// Themes of the grid
 		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
+		// this.getElement().setAttribute("theme", "compact");
 
 		// Build columns
 		// Package version
@@ -243,7 +250,7 @@ public class PackageOverrideGrid extends Grid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnGroup() {
-		return this.addColumn(overrideConfigEntity -> overrideConfigEntity.getTarget().getName())
+		return this.addComponentColumn(this.comboBoxGroupValueProvider)
 			.setHeader("Group")
 			.setWidth("20%")
 			.setSortable(false)

@@ -58,7 +58,7 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	}
 
 	@Override
-	public OverrideConfigEntity update(OverrideConfigEntity overrideConfig) {
+	public OverrideConfigEntity createUpdate(OverrideConfigEntity overrideConfig) {
 		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
 		overrideConfigEntityPK.setPackageVersionId(overrideConfig.getPackageVersion().getId());
 		overrideConfigEntityPK.setLaunchConfigId(overrideConfig.getLaunchConfig().getId());
@@ -219,6 +219,53 @@ public class OverrideConfigServiceImpl implements OverrideConfigService {
 	public void deleteOverrideConfigEntity(OverrideConfigEntity overrideConfigEntity) {
 		this.overrideConfigRepository.delete(overrideConfigEntity);
 	}
+
+	@Override
+	@Transactional
+	public OverrideConfigEntity modifyTarget(OverrideConfigEntity overrideConfigEntity, TargetEntity targetEntity) {
+		OverrideConfigEntity overrideConfigEntityModified = new OverrideConfigEntity();
+		overrideConfigEntityModified.setLaunchConfig(overrideConfigEntity.getLaunchConfig());
+		overrideConfigEntityModified.setPackageVersion(overrideConfigEntity.getPackageVersion());
+		overrideConfigEntityModified.setTarget(targetEntity);
+		OverrideConfigEntityPK overrideConfigEntityPK = new OverrideConfigEntityPK();
+		overrideConfigEntityPK.setPackageVersionId(overrideConfigEntity.getPackageVersion().getId());
+		overrideConfigEntityPK.setLaunchConfigId(overrideConfigEntity.getLaunchConfig().getId());
+		overrideConfigEntityPK.setTargetId(targetEntity.getId());
+		overrideConfigEntityModified.setOverrideConfigEntityPK(overrideConfigEntityPK);
+
+		// Fill the link between the property and the new overrideConfig before saving
+		overrideConfigEntity.getWeasisPropertyEntities()
+			.forEach(p -> overrideConfigEntityModified.getWeasisPropertyEntities().add(WeasisPropertyEntity.copy(p)));
+		overrideConfigEntityModified.getWeasisPropertyEntities()
+			.forEach(p -> p.setOverrideConfigEntity(overrideConfigEntityModified));
+
+		// Replace entity
+		OverrideConfigEntity overrideConfigUpdated = this.overrideConfigRepository.save(overrideConfigEntityModified);
+		this.overrideConfigRepository.delete(overrideConfigEntity);
+
+		return overrideConfigUpdated;
+	}
+	// public OverrideConfigEntity modifyTarget(OverrideConfigEntity overrideConfigEntity,
+	// TargetEntity targetEntity) {
+	// if (overrideConfigEntity == null) {
+	// throw new IllegalArgumentException("OverrideConfigEntity cannot be null.");
+	// }
+	// if (targetEntity == null) {
+	// throw new IllegalArgumentException("TargetEntity cannot be null.");
+	// }
+	//
+	// // Set the new target on the entity.
+	// overrideConfigEntity.setTarget(targetEntity);
+	//
+	// // Update the embedded id.
+	// // Assuming that OverrideConfigEntityPK has a property called targetId and
+	// // that targetEntity.getId() correctly returns the ID.
+	// overrideConfigEntity.getOverrideConfigEntityPK().setTargetId(targetEntity.getId());
+	//
+	// this.overrideConfigRepository.save(overrideConfigEntity);
+	//
+	// return overrideConfigEntity;
+	// }
 
 	/**
 	 * Check if the override config contains a property with the code in parameter and if
