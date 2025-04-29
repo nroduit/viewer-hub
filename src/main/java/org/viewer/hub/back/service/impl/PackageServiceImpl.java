@@ -926,13 +926,16 @@ public class PackageServiceImpl implements PackageService {
 		// Case delete only the config version selected (properties file) only if the
 		// group is default
 		else if (Objects.equals(overrideConfigEntity.getTarget().getType(), TargetType.DEFAULT)) {
+			boolean shouldUseJsonParsing = this.shouldUseJsonParsing(overrideConfigEntity.getPackageVersion());
 			return this.s3Service.deleteS3Objects("%s/%s%s%s/%s%s%s".formatted(
 					this.viewerHubResourcesPackagesWeasisPackagePath,
 					overrideConfigEntity.getPackageVersion().getVersionNumber(),
 					overrideConfigEntity.getPackageVersion().getQualifier() == null ? StringUtil.EMPTY_STRING
 							: overrideConfigEntity.getPackageVersion().getQualifier(),
-					PropertiesFileName.PATH_CONF_FOLDER, PropertiesFileName.EXT_PATTERN_NAME,
-					overrideConfigEntity.getLaunchConfig().getName(), PropertiesFileName.EXTENSION_PROPERTIES_FILE));
+					PropertiesFileName.PATH_CONF_FOLDER,
+					shouldUseJsonParsing ? StringUtil.EMPTY_STRING : PropertiesFileName.EXT_PATTERN_NAME,
+					overrideConfigEntity.getLaunchConfig().getName(), shouldUseJsonParsing
+							? PropertiesFileName.EXTENSION_JSON_FILE : PropertiesFileName.EXTENSION_PROPERTIES_FILE));
 		}
 		return CompletableFuture.completedFuture(null);
 	}
