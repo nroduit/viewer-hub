@@ -33,17 +33,18 @@ public class SecurityServiceImpl implements SecurityService {
 	private final OAuth2AuthorizedClientService oAuth2AuthorizedClientService;
 
 	private final OAuth2AuthorizedClientManager clientCredentialsAuthorizedClientManager;
+
 	// TODO to delete
 	private final OAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager;
-	private final ClientRegistrationRepository clientRegistrationRepository;
 
+	private final ClientRegistrationRepository clientRegistrationRepository;
 
 	@Autowired
 	public SecurityServiceImpl(ConnectorQueryService connectorQueryService,
 			OAuth2AuthorizedClientService oAuth2AuthorizedClientService,
-							   final OAuth2AuthorizedClientManager clientCredentialsAuthorizedClientManager,
-							   final OAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
-							   final ClientRegistrationRepository clientRegistrationRepository) {
+			final OAuth2AuthorizedClientManager clientCredentialsAuthorizedClientManager,
+			final OAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
+			final ClientRegistrationRepository clientRegistrationRepository) {
 		this.connectorQueryService = connectorQueryService;
 		this.oAuth2AuthorizedClientService = oAuth2AuthorizedClientService;
 		this.clientCredentialsAuthorizedClientManager = clientCredentialsAuthorizedClientManager;
@@ -136,10 +137,8 @@ public class SecurityServiceImpl implements SecurityService {
 									.getOauth2()
 									.getServer()
 									.getUrl(),
-								oAuth2Port, oAuth2Context), connectorProperty.getDbConnector()
-								.getWado()
-								.getAuthentication()
-								.getOauth2().getOidcId());
+								oAuth2Port, oAuth2Context),
+						connectorProperty.getDbConnector().getWado().getAuthentication().getOauth2().getOidcId());
 			}
 			else if (Objects.equals(ConnectorType.DICOM, connectorProperty.getType())) {
 				String basicPort = StringUtils.isNotBlank(connectorProperty.getDicomConnector()
@@ -215,10 +214,8 @@ public class SecurityServiceImpl implements SecurityService {
 									.getOauth2()
 									.getServer()
 									.getUrl(),
-								oAuth2Port, oAuth2Context), connectorProperty.getDicomConnector()
-								.getWado()
-								.getAuthentication()
-								.getOauth2().getOidcId());
+								oAuth2Port, oAuth2Context),
+						connectorProperty.getDicomConnector().getWado().getAuthentication().getOauth2().getOidcId());
 			}
 			else if (Objects.equals(ConnectorType.DICOM_WEB, connectorProperty.getType())) {
 				String basicPort = StringUtils.isNotBlank(connectorProperty.getDicomWebConnector()
@@ -298,10 +295,12 @@ public class SecurityServiceImpl implements SecurityService {
 									.getOauth2()
 									.getServer()
 									.getUrl(),
-								oAuth2Port, oAuth2Context), connectorProperty.getDicomWebConnector()
-								.getWadoRs()
-								.getAuthentication()
-								.getOauth2().getOidcId());
+								oAuth2Port, oAuth2Context),
+						connectorProperty.getDicomWebConnector()
+							.getWadoRs()
+							.getAuthentication()
+							.getOauth2()
+							.getOidcId());
 			}
 		});
 	}
@@ -336,15 +335,18 @@ public class SecurityServiceImpl implements SecurityService {
 		// client id registration et/ou authentification pour autorisation code?
 		// TODO authentication pour authorisation code
 
-		AuthorizationGrantType authorizationGrantType = StringUtils.isNotBlank(oAuth2OidcId) && clientRegistrationRepository.findByRegistrationId(oAuth2OidcId) != null ?
-			clientRegistrationRepository.findByRegistrationId(oAuth2OidcId).getAuthorizationGrantType() : null;
+		AuthorizationGrantType authorizationGrantType = StringUtils.isNotBlank(oAuth2OidcId)
+				&& clientRegistrationRepository.findByRegistrationId(oAuth2OidcId) != null
+						? clientRegistrationRepository.findByRegistrationId(oAuth2OidcId).getAuthorizationGrantType()
+						: null;
 
 		// TODO FORCE_BASIC à enlever: plus nécessaire ?
 		boolean shouldUseBasic = Objects.equals(ConnectorAuthType.FORCE_BASIC, connectorAuthType)
 				|| Objects.equals(ConnectorAuthType.BASIC, connectorAuthType)
 				// Case the client didn't make an authenticated request: default use basic
 				|| (Objects.equals(ConnectorAuthType.OAUTH2, connectorAuthType)
-						&& Objects.equals(authorizationGrantType, AuthorizationGrantType.AUTHORIZATION_CODE) && authentication == null) ;
+						&& Objects.equals(authorizationGrantType, AuthorizationGrantType.AUTHORIZATION_CODE)
+						&& authentication == null);
 
 		// Basic authentication: set basic authentication url + encode in base64
 		// "login:password" and set it in weblogin field
@@ -362,14 +364,15 @@ public class SecurityServiceImpl implements SecurityService {
 		else {
 			arcQuery.setBaseUrl(oauth2Url);
 			arcQuery.getHttpTags()
-				.add(new HttpTag(HttpHeaders.AUTHORIZATION, "%s %s".formatted(
-						OAuth2AccessToken.TokenType.BEARER.getValue(),
-						authorizationGrantType != null &&
-						Objects.equals(authorizationGrantType, AuthorizationGrantType.CLIENT_CREDENTIALS) ?
-								// Client credentials
-								retrieveAccessTokenClientCredentials(oAuth2OidcId)
-								// Authorisation code // TODO to test
-								: retrieveAccessTokenAuthorizationCode(oAuth2OidcId, authentication))));
+				.add(new HttpTag(HttpHeaders.AUTHORIZATION, "%s %s"
+					.formatted(OAuth2AccessToken.TokenType.BEARER.getValue(),
+							authorizationGrantType != null
+									&& Objects.equals(authorizationGrantType, AuthorizationGrantType.CLIENT_CREDENTIALS)
+											?
+											// Client credentials
+											retrieveAccessTokenClientCredentials(oAuth2OidcId)
+											// Authorisation code // TODO to test
+											: retrieveAccessTokenAuthorizationCode(oAuth2OidcId, authentication))));
 		}
 	}
 
@@ -383,7 +386,7 @@ public class SecurityServiceImpl implements SecurityService {
 		String accessTokenFound = null;
 		if (authentication != null) {
 			OAuth2AuthorizedClient authorizedClient = this.oAuth2AuthorizedClientService
-				.loadAuthorizedClient(/*"keycloak"*/clientRegistrationId, authentication.getName());
+				.loadAuthorizedClient(/* "keycloak" */clientRegistrationId, authentication.getName());
 			accessTokenFound = authorizedClient != null && authorizedClient.getAccessToken() != null
 					? authorizedClient.getAccessToken().getTokenValue() : null;
 		}
@@ -399,12 +402,12 @@ public class SecurityServiceImpl implements SecurityService {
 	private String retrieveAccessTokenClientCredentials(String clientRegistrationId) {
 		String accessTokenFound = null;
 		if (clientRegistrationId != null) {
-			OAuth2AuthorizedClient authorizedClient = clientCredentialsAuthorizedClientManager.authorize(OAuth2AuthorizeRequest.withClientRegistrationId(clientRegistrationId)
-					.principal("weasis")
-					.build());
+			OAuth2AuthorizedClient authorizedClient = clientCredentialsAuthorizedClientManager.authorize(
+					OAuth2AuthorizeRequest.withClientRegistrationId(clientRegistrationId).principal("weasis").build());
 
-//			OAuth2AuthorizedClient authorizedClient = this.oAuth2AuthorizedClientService
-//				.loadAuthorizedClient(clientRegistrationId, principal);
+			// OAuth2AuthorizedClient authorizedClient =
+			// this.oAuth2AuthorizedClientService
+			// .loadAuthorizedClient(clientRegistrationId, principal);
 			accessTokenFound = authorizedClient != null && authorizedClient.getAccessToken() != null
 					? authorizedClient.getAccessToken().getTokenValue() : null;
 		}

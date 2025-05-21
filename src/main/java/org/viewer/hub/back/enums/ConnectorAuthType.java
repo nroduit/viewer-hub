@@ -13,7 +13,8 @@ public enum ConnectorAuthType {
 	BASIC,
 	// Oauth2 authentication
 	OAUTH2,
-	// Used in case of an authorization code oauth2 registration to force usage of basic authentication parameters to
+	// Used in case of an authorization code oauth2 registration to force usage of basic
+	// authentication parameters to
 	// retrieve images (even if request is authenticated) instead of using oauth2 config
 	FORCE_BASIC;
 
