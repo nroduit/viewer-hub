@@ -18,12 +18,12 @@ import org.viewer.hub.back.model.property.ConnectorProperty;
 import java.util.Set;
 
 /**
- * Used to make requests to the different configured Dicom connectors
+ * Used to make requests to the different configured dicom/dicom-web connectors
  */
 public interface DicomConnectorQueryService {
 
 	/**
-	 * Fill manifest from patients ids requests with dicom connector
+	 * Fill manifest from patients ids requests with dicom/dicom-web connector
 	 * @param manifest Manifest to fill
 	 * @param patientIds Patient ids to look for
 	 * @param connector Connector properties
@@ -33,7 +33,7 @@ public interface DicomConnectorQueryService {
 			SearchCriteria searchCriteria);
 
 	/**
-	 * Fill manifest from study instance uids requests with dicom connector
+	 * Fill manifest from study instance uids requests with dicom/dicom-web connector
 	 * @param manifest Manifest to fill
 	 * @param studyInstanceUids Study instance uids to look for
 	 * @param connector Connector properties
@@ -42,7 +42,7 @@ public interface DicomConnectorQueryService {
 			ConnectorProperty connector);
 
 	/**
-	 * Fill manifest from study accession numbers requests with dicom connector
+	 * Fill manifest from study accession numbers requests with dicom/dicom-web connector
 	 * @param manifest Manifest to fill
 	 * @param studyAccessionNumbers Study accession numbers to look for
 	 * @param connector Connector properties
@@ -51,7 +51,7 @@ public interface DicomConnectorQueryService {
 			ConnectorProperty connector);
 
 	/**
-	 * Fill manifest from serie instance uids requests with dicom connector
+	 * Fill manifest from serie instance uids requests with dicom/dicom-web connector
 	 * @param manifest Manifest to fill
 	 * @param seriesInstanceUids Serie instance uids numbers to look for
 	 * @param connector Connector properties
@@ -60,7 +60,7 @@ public interface DicomConnectorQueryService {
 			ConnectorProperty connector);
 
 	/**
-	 * Fill manifest from sop instance uids requests with dicom connector
+	 * Fill manifest from sop instance uids requests with dicom/dicom-web connector
 	 * @param manifest Manifest to fill
 	 * @param sopInstanceUids Sop instance uids numbers to look for
 	 * @param connector Connector properties

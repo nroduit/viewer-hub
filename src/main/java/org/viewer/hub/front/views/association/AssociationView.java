@@ -20,6 +20,7 @@ import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.details.DetailsVariant;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.html.Label;
+import com.vaadin.flow.component.html.NativeLabel;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
@@ -138,7 +139,7 @@ public class AssociationView extends AbstractView {
 		this.launchLayout.setSplitterPosition(50);
 
 		// Selected target preferences
-		this.launchLayout.addToPrimary(new Label("Select row to see preferences..."));
+		this.launchLayout.addToPrimary(new NativeLabel("Select row to see preferences..."));
 		// Inherited preferences
 		this.launchLayout.addToSecondary(this.belongToMemberOfAccordion);
 		this.launchLayout.setPrimaryStyle("min-width", "50%");
@@ -268,7 +269,7 @@ public class AssociationView extends AbstractView {
 			this.selectedLaunchGrid.setItems(launchesSelected);
 		}
 		else {
-			this.launchLayout.addToPrimary(new Label("Select row to see preferences..."));
+			this.launchLayout.addToPrimary(new NativeLabel("Select row to see preferences..."));
 			this.launchLayout.setPrimaryStyle("min-width", "50%");
 		}
 
@@ -316,7 +317,7 @@ public class AssociationView extends AbstractView {
 					// Apply duplicate row style
 					launchGrid.applyDuplicateRowStyle(launchesDuplicates);
 					// Build label of the accordion panel
-					Label label = new Label(String.format("%s [%d]", belongToMemberOfTarget.getName(),
+					NativeLabel label = new NativeLabel(String.format("%s [%d]", belongToMemberOfTarget.getName(),
 							launchesBelongToMemberOf.size()));
 					// Set color to red in the accordion panel if contains a duplicate
 					if (!launchesDuplicates.isEmpty()) {
@@ -328,7 +329,8 @@ public class AssociationView extends AbstractView {
 				}
 				else {
 					this.belongToMemberOfAccordion
-						.add(String.format("%s [%d]", belongToMemberOfTarget.getName(), 0), new Label("No preferences"))
+						.add(String.format("%s [%d]", belongToMemberOfTarget.getName(), 0),
+								new NativeLabel("No preferences"))
 						.addThemeVariants(DetailsVariant.FILLED);
 				}
 			}

@@ -13,6 +13,7 @@ package org.viewer.hub.back.service;
 
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.manifest.Manifest;
+import org.viewer.hub.back.model.property.ConnectorProperty;
 
 import java.util.LinkedHashSet;
 import java.util.Set;
@@ -62,5 +63,7 @@ public interface ConnectorQueryService {
 	 * @param archives Archives
 	 */
 	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives);
+
+	ConnectorProperty retrieveConnectorFromId(String connectorId);
 
 }

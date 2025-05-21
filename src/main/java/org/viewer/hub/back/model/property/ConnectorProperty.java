@@ -33,15 +33,15 @@ public class ConnectorProperty {
 	@NotNull
 	private ConnectorType type;
 
-	// -------- Wado --------
+	// -------- Search criteria --------
 	@Valid
 	@NotNull
 	private SearchCriteriaProperty searchCriteria;
 
-	// -------- Wado --------
+	// -------- Weasis --------
 	@Valid
 	@NotNull
-	private WadoConnectorProperty wado;
+	private WeasisConnectorProperty weasis;
 
 	// -------- For database --------
 
@@ -50,5 +50,9 @@ public class ConnectorProperty {
 	// -------- For dicom ----------
 
 	private DicomConnectorProperty dicomConnector;
+
+	// -------- For dicom-web ----------
+
+	private DicomWebConnectorProperty dicomWebConnector;
 
 }

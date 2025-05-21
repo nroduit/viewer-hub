@@ -20,7 +20,7 @@ import java.util.LinkedHashMap;
 
 /**
  * Used to retrieve the different connector configuration properties from config server
- * (DB, DICOM, DICOM WEB)
+ * (DB, DICOM, DICOM_WEB)
  */
 @ConfigurationProperties(prefix = "connector")
 @Validated

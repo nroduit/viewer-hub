@@ -11,7 +11,6 @@
 
 package org.viewer.hub.back.model.property;
 
-import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -29,10 +28,7 @@ import java.util.Set;
 @Setter
 @NoArgsConstructor
 @Validated
-public class WadoConnectorProperty {
-
-	@NotNull
-	private AuthenticationProperty authentication;
+public class WeasisManifestConnectorProperty {
 
 	private String transferSyntaxUid;
 
@@ -48,12 +44,11 @@ public class WadoConnectorProperty {
 
 	private Map<String, String> httpTags = new HashMap<>();
 
-	public WadoConnectorProperty(AuthenticationProperty authentication, String transferSyntaxUid,
-			Integer compressionRate, Boolean requireOnlySOPInstanceUID, String additionnalParameters,
+	public WeasisManifestConnectorProperty(String transferSyntaxUid, Integer compressionRate,
+			Boolean requireOnlySOPInstanceUID, String additionnalParameters,
 			Set<@Pattern(
 					regexp = "0x[0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F][0-9A-F]") String> overrideDicomTags,
 			Map<String, String> httpTags) {
-		this.authentication = authentication;
 		this.transferSyntaxUid = transferSyntaxUid;
 		this.compressionRate = compressionRate;
 		this.requireOnlySOPInstanceUID = requireOnlySOPInstanceUID;

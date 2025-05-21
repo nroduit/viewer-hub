@@ -21,6 +21,8 @@ import org.springframework.validation.annotation.Validated;
 /**
  * Manage the wado authentication in order to retrieve images from manifest in Weasis
  */
+
+// TODO to delete
 @Validated
 @Getter
 @Setter

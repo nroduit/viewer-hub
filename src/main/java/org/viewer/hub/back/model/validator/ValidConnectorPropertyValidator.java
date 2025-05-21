@@ -26,12 +26,15 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 
 	@Override
 	public boolean isValid(ConnectorProperty connector, ConstraintValidatorContext constraintValidatorContext) {
-		// Check wado: use to retrieve the image from the viewer
+		// Check manifest: use to retrieve the image from the viewer
 		// Both basic and oauth2 authorization are currently mandatory
-		if (StringUtils.isBlank(connector.getWado().getAuthentication().getOauth2().getUrl())
-				|| StringUtils.isBlank(connector.getWado().getAuthentication().getBasic().getUrl())) {
-			return false;
-		}
+		// if
+		// (StringUtils.isBlank(connector.getManifest().getAuthentication().getOauth2().getUrl())
+		// ||
+		// StringUtils.isBlank(connector.getManifest().getAuthentication().getBasic().getUrl()))
+		// {
+		// return false;
+		// } // TODO check if still necessary
 
 		// Case database configuration
 		if (Objects.equals(connector.getType(), ConnectorType.DB) && connector.getDbConnector() != null
@@ -48,13 +51,19 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 				&& StringUtils.isNotBlank(connector.getDbConnector().getQuery().getSopInstanceUidColumn())) {
 			return true;
 		}
+		// TODO: si dicom web rendre obligatoire certains champs à la place des
+		// annotations sur le modele pour plus de flexibilité
+		else if (Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)) {
+			// return StringUtils.isNotBlank(connector.getDicomWebConnector().getUrl());
+			return true;
+		}
 		else {
 			// Case dicom configuration
 			return Objects.equals(connector.getType(), ConnectorType.DICOM) && connector.getDicomConnector() != null
-					&& StringUtils.isNotBlank(connector.getDicomConnector().getAet())
-					&& StringUtils.isNotBlank(connector.getDicomConnector().getHost())
-					&& connector.getDicomConnector().getPort() != 0
-					&& StringUtils.isNotBlank(connector.getDicomConnector().getCallingAet());
+					&& StringUtils.isNotBlank(connector.getDicomConnector().getDimse().getAet())
+					&& StringUtils.isNotBlank(connector.getDicomConnector().getDimse().getHost())
+					&& connector.getDicomConnector().getDimse().getPort() != 0
+					&& StringUtils.isNotBlank(connector.getDicomConnector().getDimse().getCallingAet());
 		}
 	}
 

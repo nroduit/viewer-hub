@@ -63,7 +63,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 					this.dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, connector,
 							searchCriteria);
 				}
-				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())
+						|| Objects.equals(ConnectorType.DICOM_WEB, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, connector,
 							searchCriteria);
 				}
@@ -81,7 +82,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 					this.dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids,
 							connector);
 				}
-				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())
+						|| Objects.equals(ConnectorType.DICOM_WEB, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest,
 							studyInstanceUids, connector);
 				}
@@ -99,7 +101,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 					this.dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest,
 							studyAccessionNumbers, connector);
 				}
-				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())
+						|| Objects.equals(ConnectorType.DICOM_WEB, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest,
 							studyAccessionNumbers, connector);
 				}
@@ -117,7 +120,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 					this.dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids,
 							connector);
 				}
-				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())
+						|| Objects.equals(ConnectorType.DICOM_WEB, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest,
 							seriesInstanceUids, connector);
 				}
@@ -135,7 +139,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 					this.dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids,
 							connector);
 				}
-				else if (Objects.equals(ConnectorType.DICOM, connector.getType())) {
+				else if (Objects.equals(ConnectorType.DICOM, connector.getType())
+						|| Objects.equals(ConnectorType.DICOM_WEB, connector.getType())) {
 					this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
 							connector);
 				}
@@ -148,7 +153,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	 * @param archives Archive to evaluate
 	 * @return List of connector properties
 	 */
-	LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives) {
+	private LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives) {
 		// If archive list empty:
 		// - if no default (or invalid default connector defined) parse defined default
 		// ordered connectors config
@@ -188,6 +193,21 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 				.findFirst()
 				.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connector)))
 			.collect(Collectors.toCollection(LinkedHashSet::new));
+	}
+
+	/**
+	 * Retrieve the connector from the connector id in parameter
+	 * @param connectorId Connector id
+	 * @return Connectors found
+	 */
+	@Override
+	public ConnectorProperty retrieveConnectorFromId(String connectorId) {
+		return this.connectorConfigurationProperties.getConnectors()
+			.values()
+			.stream()
+			.filter(c -> Objects.equals(c.getId(), connectorId))
+			.findFirst()
+			.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connectorId));
 	}
 
 }

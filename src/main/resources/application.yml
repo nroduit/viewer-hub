@@ -65,11 +65,18 @@ spring:
       max-file-size: 100MB
       max-request-size: 100MB
 
+  codec:
+    max-in-memory-size: 10MB
+
 # - Logs
 logging:
   level:
     org:
-      viewer: INFO
+      viewer: TRACE
+
+# - Timeout
+timeout:
+  dicom-web: 50 # Timeout 50 seconds
 
 # - Eureka
 eureka:

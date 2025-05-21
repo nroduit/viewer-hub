@@ -40,11 +40,12 @@
         <jackson.version>2.15.3</jackson.version>
         <h2.version>2.2.224</h2.version>
         <vaadin.version>24.6.5</vaadin.version>
-        <weasis-dicom-tools.version>5.29.0.2</weasis-dicom-tools.version>
+        <weasis-dicom-tools.version>5.32.0</weasis-dicom-tools.version>
         <maven.artifact.version>3.8.6</maven.artifact.version>
         <node.version>v23.6.0</node.version>
         <awssdk.version>2.21.29</awssdk.version>
         <io.awspring.cloud.version>3.2.1</io.awspring.cloud.version>
+        <jakarta-json.version>2.0.1</jakarta-json.version>
     </properties>
 
     <dependencyManagement>
@@ -133,6 +134,15 @@
             <version>${jackson.version}</version>
         </dependency>
 
+        <!-- ==== -->
+        <!-- Json -->
+        <!-- ==== -->
+        <dependency>
+            <groupId>org.glassfish</groupId>
+            <artifactId>jakarta.json</artifactId>
+            <version>${jakarta-json.version}</version>
+        </dependency>
+
         <!-- ==================================-->
         <!-- Amazon Sdk 2 => Spring cloud aws 3-->
         <!-- ==================================-->
@@ -172,6 +182,29 @@
             <artifactId>vaadin-spring-boot-starter</artifactId>
             <version>${vaadin.version}</version>
         </dependency>
+
+        <!-- For reactive web support -->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-webflux</artifactId>-->
+<!--        </dependency>-->
+<!--        &lt;!&ndash; For OAuth2 client support &ndash;&gt;-->
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-oauth2-client</artifactId>-->
+<!--        </dependency>-->
+
+<!--        <dependency>-->
+<!--            <groupId>org.springframework.boot</groupId>-->
+<!--            <artifactId>spring-boot-starter-oauth2-client</artifactId>-->
+<!--        </dependency>-->
+
+
+
+<!--        <dependency>-->
+<!--            <groupId>ch.hcuge.springcloud</groupId>-->
+<!--            <artifactId>spring-cloud-security</artifactId>-->
+<!--        </dependency>-->
 
         <!-- Vaadin -->
         <dependency>
@@ -375,6 +408,14 @@
                 </executions>
                 <groupId>com.vaadin</groupId>
                 <version>${vaadin.version}</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <source>8</source>
+                    <target>8</target>
+                </configuration>
             </plugin>
         </plugins>
     </build>

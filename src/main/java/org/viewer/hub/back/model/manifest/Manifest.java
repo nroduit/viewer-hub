@@ -27,6 +27,7 @@ import lombok.ToString;
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.oauth2.core.OAuth2AccessToken;
+import org.viewer.hub.back.enums.ConnectorAuthType;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.presentation.Presentation;
 import org.viewer.hub.back.model.property.ConnectorProperty;
@@ -59,7 +60,7 @@ public class Manifest implements Serializable {
 	private static final long serialVersionUID = 5188895105209680366L;
 
 	@JacksonXmlProperty(isAttribute = true)
-	private final String xmlns = "http://www.weasis.org/xsd/2.5";
+	private final String xmlns = "http://www.weasis.org/xsd/2.6";
 
 	@JacksonXmlProperty(isAttribute = true, localName = "xmlns:xsi")
 	private final String xmlnsXsi = "http://www.w3.org/2001/XMLSchema-instance";
@@ -169,29 +170,31 @@ public class Manifest implements Serializable {
 		ArcQuery arcQuery = new ArcQuery();
 		// Arc id
 		arcQuery.setArcId(connector.getId());
-		// Manage wado authentication in order for Weasis to retrieve the images
-		this.handleArcQueryWadoAuthentication(arcQuery, connector);
+		// Manage manifest authentication in order for Weasis to retrieve the images
+		// TODO: to move at the end of building manifest to loop on the different arc ids
+		this.handleArcQueryManifestAuthentication(arcQuery, connector);
 		// Require Only SOP InstanceUID
-		arcQuery.setRequireOnlySOPInstanceUID(connector.getWado().getRequireOnlySOPInstanceUID() != null
-				&& connector.getWado().getRequireOnlySOPInstanceUID());
+		arcQuery.setRequireOnlySOPInstanceUID(connector.getWeasis().getManifest().getRequireOnlySOPInstanceUID() != null
+				&& connector.getWeasis().getManifest().getRequireOnlySOPInstanceUID());
 		// Additional Parameters
-		arcQuery.setAdditionnalParameters(connector.getWado().getAdditionnalParameters());
+		arcQuery.setAdditionnalParameters(connector.getWeasis().getManifest().getAdditionnalParameters());
 		// Override Dicom Tags List
-		arcQuery.setOverrideDicomTags(connector.getWado().getOverrideDicomTags());
+		arcQuery.setOverrideDicomTags(connector.getWeasis().getManifest().getOverrideDicomTags());
 		// Http Tags
 		arcQuery.getHttpTags()
-			.addAll(connector.getWado()
+			.addAll(connector.getWeasis()
+				.getManifest()
 				.getHttpTags()
 				.keySet()
 				.stream()
-				.map(k -> new HttpTag(k, connector.getWado().getHttpTags().get(k)))
+				.map(k -> new HttpTag(k, connector.getWeasis().getManifest().getHttpTags().get(k)))
 				.collect(Collectors.toSet()));
 
 		this.getArcQueries().add(arcQuery);
 	}
 
 	/**
-	 * Manage wado authentication in order for Weasis to retrieve the images. <br/>
+	 * Manage manifest authentication in order for Weasis to retrieve the images. <br/>
 	 * Rules: <br/>
 	 * - if property force basic is set to true, use the basic authentication parameters
 	 * (even if the request is authenticated) <br/>
@@ -202,17 +205,26 @@ public class Manifest implements Serializable {
 	 * @param arcQuery arcQuery to fill
 	 * @param connector Connector properties
 	 */
-	private void handleArcQueryWadoAuthentication(ArcQuery arcQuery, ConnectorProperty connector) {
-		boolean shouldUseBasic = connector.getWado().getAuthentication().getForceBasic()
-				|| !this.isRequestAuthenticated;
+	// TODO adapt to dicom web + to move to security service
+	private void handleArcQueryManifestAuthentication(ArcQuery arcQuery, ConnectorProperty connector) {
+
+		// Wado url: if request is authenticated, use this url to retrieve images by
+		// adding
+		// the oauth2 authenticated request access token in the manifest in order
+		// for Weasis to retrieve the images => arc query / http tags
+
+		boolean shouldUseBasic = Objects.equals(ConnectorAuthType.FORCE_BASIC,
+				connector.getDicomConnector().getWado().getAuthentication().getType()) || !this.isRequestAuthenticated;
 
 		// Basic authentication: set basic authentication url + encode in base64
 		// "login:password" and set it in weblogin field
 		if (shouldUseBasic) {
-			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getBasic().getUrl());
+			// TODO handle port + context
+			arcQuery.setBaseUrl(
+					connector.getDicomConnector().getWado().getAuthentication().getBasic().getServer().getUrl());
 			// Web login
-			String wadoLogin = connector.getWado().getAuthentication().getBasic().getLogin();
-			String wadoPassword = connector.getWado().getAuthentication().getBasic().getPassword();
+			String wadoLogin = connector.getDicomConnector().getWado().getAuthentication().getBasic().getLogin();
+			String wadoPassword = connector.getDicomConnector().getWado().getAuthentication().getBasic().getPassword();
 			if (StringUtils.isNotBlank(wadoLogin) && StringUtils.isNotBlank(wadoPassword)) {
 				// Encode in base64 login:password
 				arcQuery.setWebLogin(Base64.getEncoder()
@@ -222,7 +234,9 @@ public class Manifest implements Serializable {
 		// Request authenticated and not force to use basic parameters: use oAuth2 access
 		// token of the authenticated request and set it in the httpTag field
 		else {
-			arcQuery.setBaseUrl(connector.getWado().getAuthentication().getOauth2().getUrl());
+			// TODO handle port + context
+			arcQuery.setBaseUrl(
+					connector.getDicomConnector().getWado().getAuthentication().getOauth2().getServer().getUrl());
 			arcQuery.getHttpTags()
 				.add(new HttpTag(HttpHeaders.AUTHORIZATION,
 						"%s %s".formatted(OAuth2AccessToken.TokenType.BEARER.getValue(), this.accessToken)));
