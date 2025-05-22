@@ -35,6 +35,17 @@ services:
     volumes:
       - minio_storage:/resources
 
+  # Nexus used to store the package versions of Weasis
+  nexus:
+    image: sonatype/nexus3:3.78.0-alpine
+    volumes:
+      - "nexus-data:/sonatype-work"
+    ports:
+      - "8086:8081"
+      - "8085:8085"
+
 volumes:
   minio_storage:
     name: local_viewer_hub_minio
+  nexus-data:
+    name: local_viewer_hub_nexus
