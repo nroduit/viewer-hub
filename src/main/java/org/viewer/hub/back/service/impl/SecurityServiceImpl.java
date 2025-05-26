@@ -52,8 +52,8 @@ public class SecurityServiceImpl implements SecurityService {
 		// Loop on each arc ids
 		manifest.getArcQueries().forEach(arcQuery -> {
 			// Retrieve the connector corresponding to the arc id
-			ConnectorProperty connectorProperty
-					= this.connectorQueryService.retrieveConnectorFromId(arcQuery.getArcId());
+			ConnectorProperty connectorProperty = this.connectorQueryService
+				.retrieveConnectorFromId(arcQuery.getArcId());
 
 			// Depending on the type of the connector and the type of authentication
 			// set the token or basic credentials in the manifest
@@ -75,36 +75,37 @@ public class SecurityServiceImpl implements SecurityService {
 	 * @param arcQuery ArcQuery to fill
 	 * @param connectorProperty Connector property to evaluate
 	 */
-	private void handleDicomWebManifestAuthentication(Authentication authentication, ArcQuery arcQuery, ConnectorProperty connectorProperty) {
+	private void handleDicomWebManifestAuthentication(Authentication authentication, ArcQuery arcQuery,
+			ConnectorProperty connectorProperty) {
 		String basicPort = retrieveProperty(connectorProperty.getDicomWebConnector()
-				.getWadoRs()
-				.getAuthentication()
-				.getBasic()
-				.getServer()
-				.getPort());
+			.getWadoRs()
+			.getAuthentication()
+			.getBasic()
+			.getServer()
+			.getPort());
 		basicPort = StringUtils.isNotBlank(basicPort) ? ":%s".formatted(basicPort) : "";
 
 		String basicContext = retrieveProperty(connectorProperty.getDicomWebConnector()
-				.getWadoRs()
-				.getAuthentication()
-				.getBasic()
-				.getServer()
-				.getContext());
+			.getWadoRs()
+			.getAuthentication()
+			.getBasic()
+			.getServer()
+			.getContext());
 
 		String oAuth2Port = retrieveProperty(connectorProperty.getDicomWebConnector()
-				.getWadoRs()
-				.getAuthentication()
-				.getOauth2()
-				.getServer()
-				.getPort());
+			.getWadoRs()
+			.getAuthentication()
+			.getOauth2()
+			.getServer()
+			.getPort());
 		oAuth2Port = StringUtils.isNotBlank(oAuth2Port) ? ":%s".formatted(oAuth2Port) : "";
 
 		String oAuth2Context = retrieveProperty(connectorProperty.getDicomWebConnector()
-				.getWadoRs()
-				.getAuthentication()
-				.getOauth2()
-				.getServer()
-				.getContext());
+			.getWadoRs()
+			.getAuthentication()
+			.getOauth2()
+			.getServer()
+			.getContext());
 
 		handleArcQueryManifestAuthentication(arcQuery, connectorProperty, authentication,
 				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getType(),
@@ -117,11 +118,7 @@ public class SecurityServiceImpl implements SecurityService {
 							.getUrl(),
 						basicPort, basicContext),
 				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getBasic().getLogin(),
-				connectorProperty.getDicomWebConnector()
-					.getWadoRs()
-					.getAuthentication()
-					.getBasic()
-					.getPassword(),
+				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getBasic().getPassword(),
 				String.format("%s%s%s",
 						connectorProperty.getDicomWebConnector()
 							.getWadoRs()
@@ -130,11 +127,7 @@ public class SecurityServiceImpl implements SecurityService {
 							.getServer()
 							.getUrl(),
 						oAuth2Port, oAuth2Context),
-				connectorProperty.getDicomWebConnector()
-					.getWadoRs()
-					.getAuthentication()
-					.getOauth2()
-					.getOidcId());
+				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getOauth2().getOidcId());
 	}
 
 	/**
@@ -143,36 +136,29 @@ public class SecurityServiceImpl implements SecurityService {
 	 * @param arcQuery ArcQuery to fill
 	 * @param connectorProperty Connector property to evaluate
 	 */
-	private void handleDicomManifestAuthentication(Authentication authentication, ArcQuery arcQuery, ConnectorProperty connectorProperty) {
-		String basicPort = retrieveProperty(connectorProperty.getDicomConnector()
-				.getWado()
-				.getAuthentication()
-				.getBasic()
-				.getServer()
-				.getPort());
+	private void handleDicomManifestAuthentication(Authentication authentication, ArcQuery arcQuery,
+			ConnectorProperty connectorProperty) {
+		String basicPort = retrieveProperty(
+				connectorProperty.getDicomConnector().getWado().getAuthentication().getBasic().getServer().getPort());
 		basicPort = StringUtils.isNotBlank(basicPort) ? ":%s".formatted(basicPort) : "";
 
 		String basicContext = retrieveProperty(connectorProperty.getDicomConnector()
-				.getWado()
-				.getAuthentication()
-				.getBasic()
-				.getServer()
-				.getContext());
+			.getWado()
+			.getAuthentication()
+			.getBasic()
+			.getServer()
+			.getContext());
 
-		String oAuth2Port = retrieveProperty(connectorProperty.getDicomConnector()
-				.getWado()
-				.getAuthentication()
-				.getOauth2()
-				.getServer()
-				.getPort());
+		String oAuth2Port = retrieveProperty(
+				connectorProperty.getDicomConnector().getWado().getAuthentication().getOauth2().getServer().getPort());
 		oAuth2Port = StringUtils.isNotBlank(oAuth2Port) ? ":%s".formatted(oAuth2Port) : "";
 
 		String oAuth2Context = retrieveProperty(connectorProperty.getDicomConnector()
-				.getWado()
-				.getAuthentication()
-				.getOauth2()
-				.getServer()
-				.getContext());
+			.getWado()
+			.getAuthentication()
+			.getOauth2()
+			.getServer()
+			.getContext());
 
 		handleArcQueryManifestAuthentication(arcQuery, connectorProperty, authentication,
 				connectorProperty.getDicomConnector().getWado().getAuthentication().getType(),
@@ -203,36 +189,21 @@ public class SecurityServiceImpl implements SecurityService {
 	 * @param arcQuery ArcQuery to fill
 	 * @param connectorProperty Connector property to evaluate
 	 */
-	private void handleDbManifestAuthentication(Authentication authentication, ArcQuery arcQuery, ConnectorProperty connectorProperty) {
-		String basicPort = retrieveProperty(connectorProperty.getDbConnector()
-				.getWado()
-				.getAuthentication()
-				.getBasic()
-				.getServer()
-				.getPort());
+	private void handleDbManifestAuthentication(Authentication authentication, ArcQuery arcQuery,
+			ConnectorProperty connectorProperty) {
+		String basicPort = retrieveProperty(
+				connectorProperty.getDbConnector().getWado().getAuthentication().getBasic().getServer().getPort());
 		basicPort = StringUtils.isNotBlank(basicPort) ? ":%s".formatted(basicPort) : "";
 
-		String basicContext = retrieveProperty(connectorProperty.getDbConnector()
-				.getWado()
-				.getAuthentication()
-				.getBasic()
-				.getServer()
-				.getContext());
+		String basicContext = retrieveProperty(
+				connectorProperty.getDbConnector().getWado().getAuthentication().getBasic().getServer().getContext());
 
-		String oAuth2Port = retrieveProperty(connectorProperty.getDbConnector()
-				.getWado()
-				.getAuthentication()
-				.getOauth2()
-				.getServer()
-				.getPort());
+		String oAuth2Port = retrieveProperty(
+				connectorProperty.getDbConnector().getWado().getAuthentication().getOauth2().getServer().getPort());
 		oAuth2Port = StringUtils.isNotBlank(oAuth2Port) ? ":%s".formatted(oAuth2Port) : "";
 
-		String oAuth2Context = retrieveProperty(connectorProperty.getDbConnector()
-				.getWado()
-				.getAuthentication()
-				.getOauth2()
-				.getServer()
-				.getContext());
+		String oAuth2Context = retrieveProperty(
+				connectorProperty.getDbConnector().getWado().getAuthentication().getOauth2().getServer().getContext());
 
 		handleArcQueryManifestAuthentication(arcQuery, connectorProperty, authentication,
 				connectorProperty.getDbConnector().getWado().getAuthentication().getType(),
@@ -260,13 +231,16 @@ public class SecurityServiceImpl implements SecurityService {
 	/**
 	 * Manage manifest authentication in order for Weasis to retrieve the images. <br/>
 	 * Rules: <br/>
-	 *  - if property is basic, use the basic authentication parameters
-	 * - if property force basic is set to true, use the basic authentication parameters
-	 * (even if the request is authenticated on authorization code flow or client credential configuration is defined) <br/>
+	 * - if property is basic, use the basic authentication parameters - if property force
+	 * basic is set to true, use the basic authentication parameters (even if the request
+	 * is authenticated on authorization code flow or client credential configuration is
+	 * defined) <br/>
 	 * - if property force basic is set to false: <br/>
-	 * -- if request is authenticated in authorization_code flow or client_credentials configuration is set:
-	 * set the oauth2 access token of the request in httpTags and use oauth2 url property <br/>
-	 * -- if request is not authenticated and authorization_code flow should be used: use the basic authentication parameters
+	 * -- if request is authenticated in authorization_code flow or client_credentials
+	 * configuration is set: set the oauth2 access token of the request in httpTags and
+	 * use oauth2 url property <br/>
+	 * -- if request is not authenticated and authorization_code flow should be used: use
+	 * the basic authentication parameters
 	 * @param arcQuery arcQuery to fill
 	 * @param connector Connector properties
 	 */
@@ -281,7 +255,8 @@ public class SecurityServiceImpl implements SecurityService {
 		// TODO remove usage of FORCE_BASIC not necessary anymore ?
 		boolean shouldUseBasic = Objects.equals(ConnectorAuthType.FORCE_BASIC, connectorAuthType)
 				|| Objects.equals(ConnectorAuthType.BASIC, connectorAuthType)
-				// Case the client didn't make an authenticated request on authorization_code flow: default use basic
+				// Case the client didn't make an authenticated request on
+				// authorization_code flow: default use basic
 				|| (Objects.equals(ConnectorAuthType.OAUTH2, connectorAuthType)
 						&& Objects.equals(authorizationGrantType, AuthorizationGrantType.AUTHORIZATION_CODE)
 						&& authentication == null);
@@ -347,8 +322,8 @@ public class SecurityServiceImpl implements SecurityService {
 		return accessTokenFound;
 	}
 
-
 	private String retrieveProperty(String property) {
-		return StringUtils.isNotBlank(property) ? property  : "";
+		return StringUtils.isNotBlank(property) ? property : "";
 	}
+
 }

@@ -56,7 +56,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, @Valid SearchCriteria searchCriteria, Authentication authentication) {
+	public void buildFromPatientIds(Manifest manifest, Set<String> patientIds, @Valid SearchCriteria searchCriteria,
+			Authentication authentication) {
 		// Retrieve default or specific connectors
 		this.retrieveConnectors(searchCriteria.getArchive()).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
@@ -131,8 +132,8 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	@Override
-	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids,
-			LinkedHashSet<String> archives, Authentication authentication) {
+	public void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives,
+			Authentication authentication) {
 		// Retrieve default or specific connectors
 		this.retrieveConnectors(archives).forEach(connector -> {
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.SOP_INSTANCE_UID)) {

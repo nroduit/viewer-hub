@@ -57,8 +57,6 @@ public class ManifestServiceImpl implements ManifestService {
 
 	private final SecurityService securityService;
 
-
-
 	/**
 	 * Autowired constructor
 	 * @param cacheService Cache service
@@ -75,7 +73,8 @@ public class ManifestServiceImpl implements ManifestService {
 	@Override
 	@Async
 	// TODO currently security context propagation not working in @ASync methods call
-	// Normally should work like this https://www.baeldung.com/spring-security-async-principal-propagation
+	// Normally should work like this
+	// https://www.baeldung.com/spring-security-async-principal-propagation
 	// instead of propagating the authentication parameter in the methods calls
 	// When working should use SecurityContextHolder.getContext().getAuthentication()
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
@@ -145,7 +144,8 @@ public class ManifestServiceImpl implements ManifestService {
 		}
 		// Patient Id
 		if (!searchCriteria.getPatientID().isEmpty()) {
-			this.connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria, authentication);
+			this.connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria,
+					authentication);
 		}
 
 		// Handle authentication
@@ -216,17 +216,20 @@ public class ManifestServiceImpl implements ManifestService {
 	 * @param manifest Manifest to evaluate
 	 */
 	private void dicomWebLevelLimit(Manifest manifest) {
-		manifest.getArcQueries().stream().filter(a -> Objects.equals(a.getQueryMode(), ConnectorType.DICOM_WEB))
-				.forEach(a -> a.getPatients().forEach(p -> {
-			if (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)){
-				// Remove every series
-				p.getStudies().forEach(st -> st.setSeries(new HashSet<>()));
-			}
-			else if (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE)){
-				// Remove every Sop Instance
-				p.getStudies().forEach(st -> st.getSeries().forEach(se -> se.setInstances(new HashSet<>())));
-			}
-		}));
+		manifest.getArcQueries()
+			.stream()
+			.filter(a -> Objects.equals(a.getQueryMode(), ConnectorType.DICOM_WEB))
+			.forEach(a -> a.getPatients().forEach(p -> {
+				if (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)) {
+					// Remove every series
+					p.getStudies().forEach(st -> st.setSeries(new HashSet<>()));
+				}
+				else if (Objects.equals(weasisManifestDicomWebLevelLimitType,
+						WeasisManifestDicomWebLevelLimitType.SERIE)) {
+					// Remove every Sop Instance
+					p.getStudies().forEach(st -> st.getSeries().forEach(se -> se.setInstances(new HashSet<>())));
+				}
+			}));
 	}
 
 }

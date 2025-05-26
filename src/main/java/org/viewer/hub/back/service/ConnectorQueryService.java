@@ -30,7 +30,8 @@ public interface ConnectorQueryService {
 	 * @param patientIds Patient ids to look for
 	 * @param searchCriteria Search criteria
 	 */
-	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria, Authentication authentication);
+	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria,
+			Authentication authentication);
 
 	/**
 	 * Fill manifest from study instance uids requests
@@ -38,7 +39,8 @@ public interface ConnectorQueryService {
 	 * @param studyInstanceUids Study instance uids to look for
 	 * @param archives Archives
 	 */
-	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives, Authentication authentication);
+	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives,
+			Authentication authentication);
 
 	/**
 	 * Fill manifest from study accession numbers requests
@@ -55,7 +57,8 @@ public interface ConnectorQueryService {
 	 * @param seriesInstanceUids Serie instance uids numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives, Authentication authentication);
+	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives,
+			Authentication authentication);
 
 	/**
 	 * Fill manifest from sop instance uids requests
@@ -63,7 +66,8 @@ public interface ConnectorQueryService {
 	 * @param sopInstanceUids Sop instance uids numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives, Authentication authentication);
+	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives,
+			Authentication authentication);
 
 	ConnectorProperty retrieveConnectorFromId(String connectorId);
 

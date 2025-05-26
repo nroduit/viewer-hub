@@ -187,7 +187,8 @@ public class Manifest implements Serializable {
 				.map(k -> new HttpTag(k, connector.getWeasis().getManifest().getHttpTags().get(k)))
 				.collect(Collectors.toSet()));
 
-		// Set the query mode in order for Weasis to user the corresponding requests to retrieve the images
+		// Set the query mode in order for Weasis to user the corresponding requests to
+		// retrieve the images
 		arcQuery.setQueryMode(connector.getType());
 
 		this.getArcQueries().add(arcQuery);
