@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.service;
 
+import org.springframework.security.core.Authentication;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.manifest.Manifest;
 import org.viewer.hub.back.model.property.ConnectorProperty;
@@ -30,7 +31,7 @@ public interface DicomConnectorQueryService {
 	 * @param searchCriteria Search criteria
 	 */
 	void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds, ConnectorProperty connector,
-			SearchCriteria searchCriteria);
+			SearchCriteria searchCriteria, Authentication authentication);
 
 	/**
 	 * Fill manifest from study instance uids requests with dicom/dicom-web connector
@@ -39,7 +40,7 @@ public interface DicomConnectorQueryService {
 	 * @param connector Connector properties
 	 */
 	void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, Set<String> studyInstanceUids,
-			ConnectorProperty connector);
+			ConnectorProperty connector, Authentication authentication);
 
 	/**
 	 * Fill manifest from study accession numbers requests with dicom/dicom-web connector
@@ -48,7 +49,7 @@ public interface DicomConnectorQueryService {
 	 * @param connector Connector properties
 	 */
 	void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, Set<String> studyAccessionNumbers,
-			ConnectorProperty connector);
+			ConnectorProperty connector, Authentication authentication);
 
 	/**
 	 * Fill manifest from serie instance uids requests with dicom/dicom-web connector
@@ -57,7 +58,7 @@ public interface DicomConnectorQueryService {
 	 * @param connector Connector properties
 	 */
 	void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, Set<String> seriesInstanceUids,
-			ConnectorProperty connector);
+			ConnectorProperty connector, Authentication authentication);
 
 	/**
 	 * Fill manifest from sop instance uids requests with dicom/dicom-web connector
@@ -66,6 +67,6 @@ public interface DicomConnectorQueryService {
 	 * @param connector Connector properties
 	 */
 	void buildFromSopInstanceUidsDicomConnector(Manifest manifest, Set<String> sopInstanceUids,
-			ConnectorProperty connector);
+			ConnectorProperty connector, Authentication authentication);
 
 }

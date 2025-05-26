@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.service;
 
+import org.springframework.security.core.Authentication;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.manifest.Manifest;
 import org.viewer.hub.back.model.property.ConnectorProperty;
@@ -29,7 +30,7 @@ public interface ConnectorQueryService {
 	 * @param patientIds Patient ids to look for
 	 * @param searchCriteria Search criteria
 	 */
-	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria);
+	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria, Authentication authentication);
 
 	/**
 	 * Fill manifest from study instance uids requests
@@ -37,7 +38,7 @@ public interface ConnectorQueryService {
 	 * @param studyInstanceUids Study instance uids to look for
 	 * @param archives Archives
 	 */
-	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives);
+	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives, Authentication authentication);
 
 	/**
 	 * Fill manifest from study accession numbers requests
@@ -46,7 +47,7 @@ public interface ConnectorQueryService {
 	 * @param archives Archives
 	 */
 	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
-			LinkedHashSet<String> archives);
+			LinkedHashSet<String> archives, Authentication authentication);
 
 	/**
 	 * Fill manifest from serie instance uids requests
@@ -54,7 +55,7 @@ public interface ConnectorQueryService {
 	 * @param seriesInstanceUids Serie instance uids numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives);
+	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives, Authentication authentication);
 
 	/**
 	 * Fill manifest from sop instance uids requests
@@ -62,7 +63,7 @@ public interface ConnectorQueryService {
 	 * @param sopInstanceUids Sop instance uids numbers to look for
 	 * @param archives Archives
 	 */
-	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives);
+	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives, Authentication authentication);
 
 	ConnectorProperty retrieveConnectorFromId(String connectorId);
 

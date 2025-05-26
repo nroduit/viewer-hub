@@ -84,7 +84,7 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 	public WebClient buildWebClientWadoRs(ConnectorProperty connectorProperty) {
 		return this.buildWebClient(clientCredentialsAuthorizedClientManager, authorizationCodeAuthorizedClientManager,
 				clientRegistrationRepository, connectorProperty.getDicomWebConnector().getWadoRs(),
-				connectorProperty.getId());
+				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getOauth2().getOidcId());
 	}
 
 	/**
@@ -110,7 +110,7 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 	public WebClient buildWebClientQidoRs(ConnectorProperty connectorProperty) {
 		return this.buildWebClient(clientCredentialsAuthorizedClientManager, authorizationCodeAuthorizedClientManager,
 				clientRegistrationRepository, connectorProperty.getDicomWebConnector().getQidoRs(),
-				connectorProperty.getId());
+				connectorProperty.getDicomWebConnector().getQidoRs().getAuthentication().getOauth2().getOidcId());
 	}
 
 	/**

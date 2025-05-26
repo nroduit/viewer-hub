@@ -13,13 +13,18 @@ package org.viewer.hub.back.service.impl;
 
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
+import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
 import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.stereotype.Service;
+import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.enums.IHERequestType;
+import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.WeasisIHESearchCriteria;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
@@ -30,6 +35,9 @@ import org.viewer.hub.back.service.ManifestService;
 import org.viewer.hub.back.service.SecurityService;
 import org.viewer.hub.back.util.DateTimeUtil;
 
+import java.util.HashSet;
+import java.util.LinkedHashSet;
+import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -39,12 +47,17 @@ import java.util.Set;
 @Slf4j
 public class ManifestServiceImpl implements ManifestService {
 
+	@Value("${connector.weasis-manifest-dicom-web-level-limit}")
+	private WeasisManifestDicomWebLevelLimitType weasisManifestDicomWebLevelLimitType;
+
 	// Services
 	private final CacheService cacheService;
 
 	private final ConnectorQueryService connectorQueryService;
 
 	private final SecurityService securityService;
+
+
 
 	/**
 	 * Autowired constructor
@@ -61,6 +74,10 @@ public class ManifestServiceImpl implements ManifestService {
 
 	@Override
 	@Async
+	// TODO currently security context propagation not working in @ASync methods call
+	// Normally should work like this https://www.baeldung.com/spring-security-async-principal-propagation
+	// instead of propagating the authentication parameter in the methods calls
+	// When working should use SecurityContextHolder.getContext().getAuthentication()
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
 		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
@@ -109,30 +126,33 @@ public class ManifestServiceImpl implements ManifestService {
 		// Sop Instance Uid
 		if (!searchCriteria.getObjectUID().isEmpty()) {
 			this.connectorQueryService.buildFromSopInstanceUids(manifest, searchCriteria.getObjectUID(),
-					searchCriteria.getArchive());
+					searchCriteria.getArchive(), authentication);
 		}
 		// Series Instance Uid
 		if (!searchCriteria.getSeriesUID().isEmpty()) {
 			this.connectorQueryService.buildFromSeriesInstanceUids(manifest, searchCriteria.getSeriesUID(),
-					searchCriteria.getArchive());
+					searchCriteria.getArchive(), authentication);
 		}
 		// Accession Number
 		if (!searchCriteria.getAccessionNumber().isEmpty()) {
 			this.connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
-					searchCriteria.getArchive());
+					searchCriteria.getArchive(), authentication);
 		}
 		// Study Uid
 		if (!searchCriteria.getStudyUID().isEmpty()) {
 			this.connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
-					searchCriteria.getArchive());
+					searchCriteria.getArchive(), authentication);
 		}
 		// Patient Id
 		if (!searchCriteria.getPatientID().isEmpty()) {
-			this.connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria);
+			this.connectorQueryService.buildFromPatientIds(manifest, searchCriteria.getPatientID(), searchCriteria, authentication);
 		}
 
-		// TODO handle authentication
+		// Handle authentication
 		this.securityService.handleManifestAuthentication(manifest, authentication);
+
+		// Limit manifest at the requested dicom-web level
+		dicomWebLevelLimit(manifest);
 
 		// manifest built
 		return manifest;
@@ -168,24 +188,45 @@ public class ManifestServiceImpl implements ManifestService {
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {
 			if (!searchCriteria.getAccessionNumber().isEmpty()) {
 				this.connectorQueryService.buildFromStudyAccessionNumbers(manifest, searchCriteria.getAccessionNumber(),
-						searchCriteria.getArchive());
+						searchCriteria.getArchive(), authentication);
 			}
 			else if (!searchCriteria.getStudyUID().isEmpty()) {
 				this.connectorQueryService.buildFromStudyInstanceUids(manifest, searchCriteria.getStudyUID(),
-						searchCriteria.getArchive());
+						searchCriteria.getArchive(), authentication);
 			}
 		}
 		// Patient level
 		else if (searchCriteria.getRequestType() == IHERequestType.PATIENT) {
 			this.connectorQueryService.buildFromPatientIds(manifest, Set.of(searchCriteria.getPatientID()),
-					searchCriteria);
+					searchCriteria, authentication);
 		}
 
-		// TODO handle authentication
+		// Handle authentication
 		this.securityService.handleManifestAuthentication(manifest, authentication);
+
+		// Limit manifest at the requested dicom-web level
+		dicomWebLevelLimit(manifest);
 
 		// Manifest built
 		return manifest;
+	}
+
+	/**
+	 * Limit manifest at the requested dicom-web level
+	 * @param manifest Manifest to evaluate
+	 */
+	private void dicomWebLevelLimit(Manifest manifest) {
+		manifest.getArcQueries().stream().filter(a -> Objects.equals(a.getQueryMode(), ConnectorType.DICOM_WEB))
+				.forEach(a -> a.getPatients().forEach(p -> {
+			if (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)){
+				// Remove every series
+				p.getStudies().forEach(st -> st.setSeries(new HashSet<>()));
+			}
+			else if (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE)){
+				// Remove every Sop Instance
+				p.getStudies().forEach(st -> st.getSeries().forEach(se -> se.setInstances(new HashSet<>())));
+			}
+		}));
 	}
 
 }

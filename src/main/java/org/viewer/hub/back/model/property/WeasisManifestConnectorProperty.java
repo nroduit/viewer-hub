@@ -16,6 +16,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.springframework.validation.annotation.Validated;
+import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 
 import java.util.HashMap;
 import java.util.Map;
