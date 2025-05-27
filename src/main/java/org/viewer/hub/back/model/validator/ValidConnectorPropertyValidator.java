@@ -47,7 +47,7 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 			return false;
 		}
 		// Case database configuration
-		else if (Objects.equals(connector.getType(), ConnectorType.DB) ) {
+		else if (Objects.equals(connector.getType(), ConnectorType.DB)) {
 			return isDbConnectorValid(connector.getDbConnector());
 		}
 		// Case dicom web configuration
@@ -69,13 +69,11 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 	 * @return true if valid
 	 */
 	private boolean isDicomConnectorValid(DicomConnectorProperty dicomConnector) {
-		return dicomConnector != null
-				&& dicomConnector.getDimse() != null
+		return dicomConnector != null && dicomConnector.getDimse() != null
 				&& StringUtils.isNotBlank(dicomConnector.getDimse().getAet())
 				&& StringUtils.isNotBlank(dicomConnector.getDimse().getHost())
 				&& dicomConnector.getDimse().getPort() != 0
-				&& StringUtils.isNotBlank(dicomConnector.getDimse().getCallingAet())
-				&& dicomConnector.getWado() != null
+				&& StringUtils.isNotBlank(dicomConnector.getDimse().getCallingAet()) && dicomConnector.getWado() != null
 				&& isAuthenticationValid(dicomConnector.getWado().getAuthentication());
 	}
 
@@ -85,8 +83,7 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 	 * @return true if valid
 	 */
 	private boolean isDicomWebConnectorValid(DicomWebConnectorProperty dicomWebConnector) {
-		return dicomWebConnector != null
-				&& dicomWebConnector.getWadoRs() != null
+		return dicomWebConnector != null && dicomWebConnector.getWadoRs() != null
 				&& isAuthenticationValid(dicomWebConnector.getWadoRs().getAuthentication())
 				&& dicomWebConnector.getQidoRs() != null
 				&& isAuthenticationValid(dicomWebConnector.getQidoRs().getAuthentication());
@@ -98,22 +95,17 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 	 * @return true if valid
 	 */
 	private boolean isDbConnectorValid(DbConnectorProperty dbConnector) {
-		return dbConnector != null
-				&& StringUtils.isNotBlank(dbConnector.getUser())
-				&& StringUtils.isNotBlank(dbConnector.getPassword())
-				&& StringUtils.isNotBlank(dbConnector.getUri())
-				&& StringUtils.isNotBlank(dbConnector.getDriver())
-				&& dbConnector.getQuery() != null
+		return dbConnector != null && StringUtils.isNotBlank(dbConnector.getUser())
+				&& StringUtils.isNotBlank(dbConnector.getPassword()) && StringUtils.isNotBlank(dbConnector.getUri())
+				&& StringUtils.isNotBlank(dbConnector.getDriver()) && dbConnector.getQuery() != null
 				&& StringUtils.isNotBlank(dbConnector.getQuery().getSelect())
 				&& StringUtils.isNotBlank(dbConnector.getQuery().getAccessionNumberColumn())
 				&& StringUtils.isNotBlank(dbConnector.getQuery().getPatientIdColumn())
 				&& StringUtils.isNotBlank(dbConnector.getQuery().getStudyInstanceUidColumn())
 				&& StringUtils.isNotBlank(dbConnector.getQuery().getSerieInstanceUidColumn())
 				&& StringUtils.isNotBlank(dbConnector.getQuery().getSopInstanceUidColumn())
-				&& dbConnector.getWado() != null
-				&& isAuthenticationValid(dbConnector.getWado().getAuthentication());
+				&& dbConnector.getWado() != null && isAuthenticationValid(dbConnector.getWado().getAuthentication());
 	}
-
 
 	/**
 	 * Validate the authentication properties
@@ -126,26 +118,27 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 		if (authentication == null || authentication.getType() == null) {
 			return false;
 		}
-		else if (Objects.equals(authentication.getType(), ConnectorAuthType.OAUTH2)){
-			if (authentication.getOauth2() == null ||
-					StringUtils.isBlank(authentication.getOauth2().getOidcId()) ||
-					clientRegistrationRepository.findByRegistrationId(authentication.getOauth2().getOidcId()) == null) {
+		else if (Objects.equals(authentication.getType(), ConnectorAuthType.OAUTH2)) {
+			if (authentication.getOauth2() == null || StringUtils.isBlank(authentication.getOauth2().getOidcId())
+					|| clientRegistrationRepository
+						.findByRegistrationId(authentication.getOauth2().getOidcId()) == null) {
 				return false;
 			}
 			else {
-				if (Objects.equals(
-						AuthorizationGrantType.CLIENT_CREDENTIALS, clientRegistrationRepository.findByRegistrationId(authentication.getOauth2().getOidcId()).getAuthorizationGrantType())) {
-					isAuthenticationValid =
-							authentication.getOauth2().getServer() != null &&
-									StringUtils.isNotBlank(authentication.getOauth2().getServer().getUrl());
+				if (Objects.equals(AuthorizationGrantType.CLIENT_CREDENTIALS,
+						clientRegistrationRepository.findByRegistrationId(authentication.getOauth2().getOidcId())
+							.getAuthorizationGrantType())) {
+					isAuthenticationValid = authentication.getOauth2().getServer() != null
+							&& StringUtils.isNotBlank(authentication.getOauth2().getServer().getUrl());
 				}
-				// If authorization code flow, both oauth2 and basic should be defined as if request not authenticated by default use basic authentication
-				else if (Objects.equals(
-						AuthorizationGrantType.AUTHORIZATION_CODE, clientRegistrationRepository.findByRegistrationId(authentication.getOauth2().getOidcId()).getAuthorizationGrantType())){
-					isAuthenticationValid =
-							authentication.getOauth2().getServer() != null &&
-									StringUtils.isNotBlank(authentication.getOauth2().getServer().getUrl()) &&
-									isAuthenticationBasicValid(authentication);
+				// If authorization code flow, both oauth2 and basic should be defined as
+				// if request not authenticated by default use basic authentication
+				else if (Objects.equals(AuthorizationGrantType.AUTHORIZATION_CODE,
+						clientRegistrationRepository.findByRegistrationId(authentication.getOauth2().getOidcId())
+							.getAuthorizationGrantType())) {
+					isAuthenticationValid = authentication.getOauth2().getServer() != null
+							&& StringUtils.isNotBlank(authentication.getOauth2().getServer().getUrl())
+							&& isAuthenticationBasicValid(authentication);
 				}
 				else {
 					// No other flow currently implemented
@@ -167,11 +160,10 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 	 * @return true if valid
 	 */
 	private static boolean isAuthenticationBasicValid(ConnectorAuthenticationProperty authentication) {
-        return authentication.getBasic() != null &&
-                StringUtils.isNotBlank(authentication.getBasic().getLogin()) &&
-                StringUtils.isNotBlank(authentication.getBasic().getPassword()) &&
-        authentication.getBasic().getServer() != null &&
-        StringUtils.isNotBlank(authentication.getBasic().getServer().getUrl());
-    }
+		return authentication.getBasic() != null && StringUtils.isNotBlank(authentication.getBasic().getLogin())
+				&& StringUtils.isNotBlank(authentication.getBasic().getPassword())
+				&& authentication.getBasic().getServer() != null
+				&& StringUtils.isNotBlank(authentication.getBasic().getServer().getUrl());
+	}
 
 }

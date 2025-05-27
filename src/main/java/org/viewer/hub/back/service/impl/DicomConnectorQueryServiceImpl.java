@@ -354,9 +354,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		else {
 			// Dicom-web query
 			// Qido-rs to retrieve Study UID associated to the serie UID
-			String studyUid = this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
-					uriBuilder -> uriBuilder.path(EndPoint.SERIES_PATH).queryParam(ParamName.DICOM_WEB_SERIES_INSTANCE_UID, serieInstanceUid).build(),
-					connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
+			String studyUid = this
+				.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
+						uriBuilder -> uriBuilder.path(EndPoint.SERIES_PATH)
+							.queryParam(ParamName.DICOM_WEB_SERIES_INSTANCE_UID, serieInstanceUid)
+							.build(),
+						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
 				.stream()
 				.findFirst()
 				.orElse(new Attributes())
@@ -412,28 +415,33 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private Patient retrieveDicomPatientStudiesFromPatientId(String patientId, ConnectorProperty connector,
 			Authentication authentication) {
 		List<Attributes> patientStudiesAttributes;// Dicom request
-// Dicom-web request
-// Qido-rs to retrieve studies metadata
-        if (Objects.equals(connector.getType(), ConnectorType.DICOM)) {
+		// Dicom-web request
+		// Qido-rs to retrieve studies metadata
+		if (Objects.equals(connector.getType(), ConnectorType.DICOM)) {
 			patientStudiesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
 					this.definePatientStudiesDicomParamsFromPatientId(patientId), false);
 		}
-        else {
+		else {
 			// Dicom-web request
 			// Qido-rs to retrieve studies metadata
-			Function<UriBuilder, URI> uriBuilderURIFunction = ConnectorUtil.determineIssuerPatientIdDependingHl7Syntax(patientId) != null ?
-					(uriBuilder -> uriBuilder.path(EndPoint.STUDIES_PATH)
-                    .queryParam(ParamName.DICOM_WEB_PATIENT_ID, ConnectorUtil.determinePatientIdDependingHl7Syntax(patientId))
-                    .queryParam(ParamName.DICOM_WEB_ISSUER_OF_PATIENT_ID, ConnectorUtil.determineIssuerPatientIdDependingHl7Syntax(patientId))
-                    .build())
-					: (uriBuilder -> uriBuilder.path(EndPoint.STUDIES_PATH).queryParam(ParamName.DICOM_WEB_PATIENT_ID, patientId).build());
+			Function<UriBuilder, URI> uriBuilderURIFunction = ConnectorUtil
+				.determineIssuerPatientIdDependingHl7Syntax(patientId) != null
+						? (uriBuilder -> uriBuilder.path(EndPoint.STUDIES_PATH)
+							.queryParam(ParamName.DICOM_WEB_PATIENT_ID,
+									ConnectorUtil.determinePatientIdDependingHl7Syntax(patientId))
+							.queryParam(ParamName.DICOM_WEB_ISSUER_OF_PATIENT_ID,
+									ConnectorUtil.determineIssuerPatientIdDependingHl7Syntax(patientId))
+							.build())
+						: (uriBuilder -> uriBuilder.path(EndPoint.STUDIES_PATH)
+							.queryParam(ParamName.DICOM_WEB_PATIENT_ID, patientId)
+							.build());
 
-            patientStudiesAttributes = this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
-					uriBuilderURIFunction,
+			patientStudiesAttributes = this.retrieveDicomWebQueryResults(
+					connector.getDicomWebConnector().getWebClientQidoRs(), uriBuilderURIFunction,
 					connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication);
 		}
 
-        return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
+		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
 	/**
@@ -453,7 +461,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				:
 				// Dicom-web query
 				this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientWadoRs(),
-						uriBuilder -> uriBuilder.path(EndPoint.STUDIES_METADATA_PATH.formatted(studyInstanceUid)).build(),
+						uriBuilder -> uriBuilder.path(EndPoint.STUDIES_METADATA_PATH.formatted(studyInstanceUid))
+							.build(),
 						connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
@@ -745,7 +754,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 					:
 			// Dicom-web query
 					this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientWadoRs(),
-							uriBuilder -> uriBuilder.path(EndPoint.STUDIES_SERIES_PATH.formatted(study.getStudyInstanceUID()))
+							uriBuilder -> uriBuilder
+								.path(EndPoint.STUDIES_SERIES_PATH.formatted(study.getStudyInstanceUID()))
 								.build(),
 							connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
 
