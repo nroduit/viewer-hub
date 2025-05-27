@@ -13,6 +13,7 @@ package org.viewer.hub.back.service.impl;
 
 import jakarta.annotation.PostConstruct;
 import jakarta.validation.Valid;
+import org.apache.commons.lang3.StringUtils;
 import org.dcm4che3.data.Attributes;
 import org.dcm4che3.data.Tag;
 import org.dcm4che3.net.service.QueryRetrieveLevel;
@@ -409,18 +410,29 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private Patient retrieveDicomPatientStudiesFromPatientId(String patientId, ConnectorProperty connector,
 			Authentication authentication) {
-		List<Attributes> patientStudiesAttributes = Objects.equals(connector.getType(), ConnectorType.DICOM) ?
-		// Dicom request
-				this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
-						this.definePatientStudiesDicomParamsFromPatientId(patientId), false)
-				:
-				// Dicom-web request
-				// Qido-rs to retrieve studies metadata
-				this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
-						uriBuilder -> uriBuilder.path("/studies").queryParam("PatientID", patientId).build(),
-						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication);
+		List<Attributes> patientStudiesAttributes;// Dicom request
+// Dicom-web request
+// Qido-rs to retrieve studies metadata
+        if (Objects.equals(connector.getType(), ConnectorType.DICOM)) {
+			patientStudiesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
+					this.definePatientStudiesDicomParamsFromPatientId(patientId), false);
+		}
+        else {
+			// Dicom-web request
+			// Qido-rs to retrieve studies metadata
+			Function<UriBuilder, URI> uriBuilderURIFunction = ConnectorUtil.determineIssuerPatientIdDependingHl7Syntax(patientId) != null ?
+					(uriBuilder -> uriBuilder.path("/studies")
+                    .queryParam("PatientID", ConnectorUtil.determinePatientIdDependingHl7Syntax(patientId))
+                    .queryParam("IssuerOfPatientID", ConnectorUtil.determineIssuerPatientIdDependingHl7Syntax(patientId))
+                    .build())
+					: (uriBuilder -> uriBuilder.path("/studies").queryParam("PatientID", patientId).build());
 
-		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
+            patientStudiesAttributes = this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
+					uriBuilderURIFunction,
+					connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication);
+		}
+
+        return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
 
 	/**

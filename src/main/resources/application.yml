@@ -72,7 +72,7 @@ spring:
 logging:
   level:
     org:
-      viewer: TRACE
+      viewer: INFO
 
 # - Timeout
 timeout:
