@@ -183,29 +183,6 @@
             <version>${vaadin.version}</version>
         </dependency>
 
-        <!-- For reactive web support -->
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.boot</groupId>-->
-<!--            <artifactId>spring-boot-starter-webflux</artifactId>-->
-<!--        </dependency>-->
-<!--        &lt;!&ndash; For OAuth2 client support &ndash;&gt;-->
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.boot</groupId>-->
-<!--            <artifactId>spring-boot-starter-oauth2-client</artifactId>-->
-<!--        </dependency>-->
-
-<!--        <dependency>-->
-<!--            <groupId>org.springframework.boot</groupId>-->
-<!--            <artifactId>spring-boot-starter-oauth2-client</artifactId>-->
-<!--        </dependency>-->
-
-
-
-<!--        <dependency>-->
-<!--            <groupId>ch.hcuge.springcloud</groupId>-->
-<!--            <artifactId>spring-cloud-security</artifactId>-->
-<!--        </dependency>-->
-
         <!-- Vaadin -->
         <dependency>
             <groupId>com.vaadin</groupId>

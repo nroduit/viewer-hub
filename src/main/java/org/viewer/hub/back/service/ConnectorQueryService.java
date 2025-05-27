@@ -69,6 +69,11 @@ public interface ConnectorQueryService {
 	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives,
 			Authentication authentication);
 
+	/**
+	 * Retrieve the connector corresponding to connector id
+	 * @param connectorId Connector id to evaluate
+	 * @return ConnectorProperty found
+	 */
 	ConnectorProperty retrieveConnectorFromId(String connectorId);
 
 }

@@ -114,10 +114,6 @@ public class ManifestServiceImpl implements ManifestService {
 		manifest.setBuildInProgress(true);
 		this.cacheService.putManifestIfAbsent(key, manifest);
 
-		// If authenticated: set access token to use it when building manifest
-		// TODO adapt to dicom web
-		// manifest.setAccessToken(this.retrieveAccessToken(authentication));
-
 		// TODO: addGeneralViewerMessage...
 		// TODO: decrypt..
 		// TODO: doBuildQuery...
@@ -178,11 +174,6 @@ public class ManifestServiceImpl implements ManifestService {
 		// Set flag manifest under construction and set it in the cache
 		manifest.setBuildInProgress(true);
 		this.cacheService.putManifestIfAbsent(key, manifest);
-
-		// TODO adapt to dicom web
-
-		// If authenticated: set access token to use it when building manifest
-		// manifest.setAccessToken(this.retrieveAccessToken(authentication));
 
 		// Study level
 		if (searchCriteria.getRequestType() == IHERequestType.STUDY) {

@@ -32,7 +32,6 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 
 	private final ClientRegistrationRepository clientRegistrationRepository;
 
-	//
 	@Autowired
 	public DicomWebClientServiceImpl(final OAuth2AuthorizedClientManager clientCredentialsAuthorizedClientManager,
 			final OAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
@@ -42,110 +41,25 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 		this.clientRegistrationRepository = clientRegistrationRepository;
 	}
 
-	/**
-	 * WebClient stow-rs configuration: depending on the configuration will create a bean
-	 * for the stow-rs based on the authentication method selected
-	 * @param clientCredentialsAuthorizedClientManager For client credentials grant type
-	 * @param authorizationCodeAuthorizedClientManager For authorisation code grant type
-	 * @param reactiveClientRegistrationRepository client registration repository
-	 * @return WebClient stow-rs
-	 */
-	// @Bean
-	// WebClient webClientStowRs(ReactiveOAuth2AuthorizedClientManager
-	// clientCredentialsAuthorizedClientManager,
-	// ReactiveOAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
-	// ReactiveClientRegistrationRepository reactiveClientRegistrationRepository) {
-	// return this.buildWebClient(clientCredentialsAuthorizedClientManager,
-	// authorizationCodeAuthorizedClientManager,
-	// reactiveClientRegistrationRepository,
-	// this.connectorConfigurationProperties.getConnectors().get(this.activeConnector).getStowRs());
-	// }
-
-	/**
-	 * WebClient wado-rs configuration: depending on the configuration will create a bean
-	 * for the wado-rs based on the authentication method selected
-	 * @param clientCredentialsAuthorizedClientManager For client credentials grant type
-	 * @param authorizationCodeAuthorizedClientManager For authorisation code grant type
-	 * @param reactiveClientRegistrationRepository client registration repository
-	 * @return WebClient wado-rs
-	 */
-	// @Bean
-	// WebClient webClientWadoRs(ReactiveOAuth2AuthorizedClientManager
-	// clientCredentialsAuthorizedClientManager,
-	// ReactiveOAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
-	// ReactiveClientRegistrationRepository reactiveClientRegistrationRepository) {
-	// return this.buildWebClient(clientCredentialsAuthorizedClientManager,
-	// authorizationCodeAuthorizedClientManager,
-	// reactiveClientRegistrationRepository,
-	// this.connectorConfigurationProperties.getConnectors().get(this.activeConnector).getWadoRs());
-	// }
-	// @Bean
 	@Override
 	public WebClient buildWebClientWadoRs(ConnectorProperty connectorProperty) {
-		return this.buildWebClient(clientCredentialsAuthorizedClientManager, authorizationCodeAuthorizedClientManager,
-				clientRegistrationRepository, connectorProperty.getDicomWebConnector().getWadoRs(),
+		return this.buildWebClient(connectorProperty.getDicomWebConnector().getWadoRs(),
 				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getOauth2().getOidcId());
 	}
 
-	/**
-	 * WebClient qido-rs configuration: depending on the configuration will create a bean
-	 * for the qido-rs based on the authentication method selected
-	 * @param clientCredentialsAuthorizedClientManager For client credentials grant type
-	 * @param authorizationCodeAuthorizedClientManager For authorisation code grant type
-	 * @param reactiveClientRegistrationRepository client registration repository
-	 * @return WebClient qido-rs
-	 */
-	// @Bean
-	// WebClient webClientQidoRs(ReactiveOAuth2AuthorizedClientManager
-	// clientCredentialsAuthorizedClientManager,
-	// ReactiveOAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
-	// ReactiveClientRegistrationRepository reactiveClientRegistrationRepository) {
-	// return this.buildWebClient(clientCredentialsAuthorizedClientManager,
-	// authorizationCodeAuthorizedClientManager,
-	// reactiveClientRegistrationRepository,
-	// this.connectorConfigurationProperties.getConnectors().get(this.activeConnector).getQidoRs());
-	// }
-	// @Bean
 	@Override
 	public WebClient buildWebClientQidoRs(ConnectorProperty connectorProperty) {
-		return this.buildWebClient(clientCredentialsAuthorizedClientManager, authorizationCodeAuthorizedClientManager,
-				clientRegistrationRepository, connectorProperty.getDicomWebConnector().getQidoRs(),
+		return this.buildWebClient(connectorProperty.getDicomWebConnector().getQidoRs(),
 				connectorProperty.getDicomWebConnector().getQidoRs().getAuthentication().getOauth2().getOidcId());
 	}
 
 	/**
-	 * WebClient wado-uri configuration: depending on the configuration will create a bean
-	 * for the wado-uri based on the authentication method selected
-	 * @param clientCredentialsAuthorizedClientManager For client credentials grant type
-	 * @param authorizationCodeAuthorizedClientManager For authorisation code grant type
-	 * @param reactiveClientRegistrationRepository client registration repository
-	 * @return WebClient wado-uri
-	 */
-	// @Bean
-	// WebClient webClientWadoUri(ReactiveOAuth2AuthorizedClientManager
-	// clientCredentialsAuthorizedClientManager,
-	// ReactiveOAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
-	// ReactiveClientRegistrationRepository reactiveClientRegistrationRepository) {
-	// return this.buildWebClient(clientCredentialsAuthorizedClientManager,
-	// authorizationCodeAuthorizedClientManager,
-	// reactiveClientRegistrationRepository,
-	// this.connectorConfigurationProperties.getConnectors().get(this.activeConnector).getWadoUri());
-	// }
-
-	/**
 	 * Build the webClient depending on auth type (OAUTH2/BASIC). If OAUTH2 check the
 	 * authorisation grant type (client credentials or authorisation code)
-	 * @param clientCredentialsAuthorizedClientManager For client credentials grant type
-	 * @param authorizationCodeAuthorizedClientManager For authorisation code grant type
-	 * @param reactiveClientRegistrationRepository client registration repository
 	 * @param connectorDicomWebProperty active ConnectorDicomWebProperty
 	 * @return WebClient built
 	 */
-	private WebClient buildWebClient(
-			/* ReactiveOAuth2AuthorizedClientManager */ OAuth2AuthorizedClientManager clientCredentialsAuthorizedClientManager,
-			/* ReactiveOAuth2AuthorizedClientManager */ OAuth2AuthorizedClientManager authorizationCodeAuthorizedClientManager,
-			/* ReactiveClientRegistrationRepository */ClientRegistrationRepository reactiveClientRegistrationRepository,
-			ConnectorDicomWebProperty connectorDicomWebProperty, String connectorId) {
+	private WebClient buildWebClient(ConnectorDicomWebProperty connectorDicomWebProperty, String connectorId) {
 		WebClient webClient;
 
 		// ExchangeStrategies
@@ -156,8 +70,7 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 		// Oauth2 webClient
 		if (ConnectorAuthType.OAUTH2 == connectorDicomWebProperty.getAuthentication().getType()) {
 			// Retrieve the authorisation grant type
-			ClientRegistration clientRegistration = reactiveClientRegistrationRepository
-				.findByRegistrationId(connectorId);
+			ClientRegistration clientRegistration = clientRegistrationRepository.findByRegistrationId(connectorId);
 			// .block();
 			AuthorizationGrantType authorizationGrantType = clientRegistration != null
 					? clientRegistration.getAuthorizationGrantType() : null;
@@ -224,39 +137,12 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 	 * @param clientRegistrationId Client registration id
 	 * @return WebClient Builder
 	 */
-	/*
-	 * private WebClient.Builder createOAuth2WebClientBuilder(
-	 * ReactiveOAuth2AuthorizedClientManager authorizedClientManager, String
-	 * clientRegistrationId) { ServerOAuth2AuthorizedClientExchangeFilterFunction
-	 * oauth2Client = new ServerOAuth2AuthorizedClientExchangeFilterFunction(
-	 * authorizedClientManager); // Set the active client registration id
-	 * oauth2Client.setDefaultClientRegistrationId(clientRegistrationId); return
-	 * WebClient.builder().filter(oauth2Client).filter(this.logRequest()).filter(this.
-	 * logResponse()); }
-	 */
-
-	private WebClient.Builder createOAuth2WebClientBuilder(
-			/* ReactiveOAuth2AuthorizedClientManager */ OAuth2AuthorizedClientManager authorizedClientManager,
+	private WebClient.Builder createOAuth2WebClientBuilder(OAuth2AuthorizedClientManager authorizedClientManager,
 			String clientRegistrationId) {
-
-		// ServerOAuth2AuthorizedClientExchangeFilterFunction oauth2Client = new
-		// ServerOAuth2AuthorizedClientExchangeFilterFunction(authorizedClientManager);
-		// ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2Client = new
-		// ServletOAuth2AuthorizedClientExchangeFilterFunction (authorizedClientManager);
 		ServletOAuth2AuthorizedClientExchangeFilterFunction oauth2Client = new ServletOAuth2AuthorizedClientExchangeFilterFunction(
 				authorizedClientManager);
-
 		oauth2Client.setDefaultClientRegistrationId(clientRegistrationId);
-
-		// return WebClient.builder().apply(oauth2Client.oauth2Configuration());
 		return WebClient.builder().filter(oauth2Client).filter(this.logRequest()).filter(this.logResponse());
-
-		// ServerOAuth2AuthorizedClientExchangeFilterFunction oauth2Client = new
-		// ServerOAuth2AuthorizedClientExchangeFilterFunction(
-		// // Set the active client registration id
-		// oauth2Client.setDefaultClientRegistrationId(clientRegistrationId);
-		// return
-		// WebClient.builder().filter(oauth2Client).filter(this.logRequest()).filter(this.logResponse());
 	}
 
 	/**

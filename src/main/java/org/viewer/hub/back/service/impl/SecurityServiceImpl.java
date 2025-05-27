@@ -252,7 +252,6 @@ public class SecurityServiceImpl implements SecurityService {
 						? clientRegistrationRepository.findByRegistrationId(oAuth2OidcId).getAuthorizationGrantType()
 						: null;
 
-		// TODO remove usage of FORCE_BASIC not necessary anymore ?
 		boolean shouldUseBasic = Objects.equals(ConnectorAuthType.FORCE_BASIC, connectorAuthType)
 				|| Objects.equals(ConnectorAuthType.BASIC, connectorAuthType)
 				// Case the client didn't make an authenticated request on
