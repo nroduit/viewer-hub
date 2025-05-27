@@ -31,6 +31,17 @@ public final class ParamName {
 
 	public static final String KEY = "key";
 
+	// Dicom-web
+	public static final String DICOM_WEB_SERIES_INSTANCE_UID = "SeriesInstanceUID";
+
+	public static final String DICOM_WEB_ACCESSION_NUMBER = "AccessionNumber";
+
+	public static final String DICOM_WEB_PATIENT_ID = "PatientID";
+
+	public static final String DICOM_WEB_ISSUER_OF_PATIENT_ID = "IssuerOfPatientID";
+
+	public static final String DICOM_WEB_SOP_INSTANCE_UID = "SOPInstanceUID";
+
 	private ParamName() {
 		// Private constructor to hide implicit one
 	}
