@@ -1,8 +1,10 @@
 package org.viewer.hub.back.model.property;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.dcm4che3.net.QueryOption;
 import org.springframework.validation.annotation.Validated;
@@ -16,6 +18,8 @@ import org.weasis.dicom.param.TlsOptions;
 @Validated
 @EqualsAndHashCode
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class DicomConnectorDimseProperty {
 
 	private String callingAet;

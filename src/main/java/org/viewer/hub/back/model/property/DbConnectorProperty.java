@@ -12,14 +12,18 @@
 package org.viewer.hub.back.model.property;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Setter
 @Getter
 @AllArgsConstructor
 @EqualsAndHashCode
+@NoArgsConstructor
+@Builder
 public class DbConnectorProperty {
 
 	private String user;

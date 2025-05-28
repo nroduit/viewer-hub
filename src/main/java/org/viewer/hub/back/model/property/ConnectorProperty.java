@@ -14,8 +14,10 @@ package org.viewer.hub.back.model.property;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.model.validator.ValidConnectorProperty;
@@ -26,6 +28,8 @@ import org.viewer.hub.back.model.validator.ValidConnectorProperty;
 @Setter
 @EqualsAndHashCode
 @AllArgsConstructor
+@NoArgsConstructor
+@Builder
 public class ConnectorProperty {
 
 	private String id;

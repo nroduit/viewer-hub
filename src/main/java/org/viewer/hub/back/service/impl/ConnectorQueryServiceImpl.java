@@ -155,7 +155,7 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	 * @param archives Archive to evaluate
 	 * @return List of connector properties
 	 */
-	private LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives) {
+	 LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives) {
 		// If archive list empty:
 		// - if no default (or invalid default connector defined) parse defined default
 		// ordered connectors config

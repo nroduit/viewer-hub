@@ -178,14 +178,16 @@ public class Manifest implements Serializable {
 		// Override Dicom Tags List
 		arcQuery.setOverrideDicomTags(connector.getWeasis().getManifest().getOverrideDicomTags());
 		// Http Tags
-		arcQuery.getHttpTags()
-			.addAll(connector.getWeasis()
-				.getManifest()
-				.getHttpTags()
-				.keySet()
-				.stream()
-				.map(k -> new HttpTag(k, connector.getWeasis().getManifest().getHttpTags().get(k)))
-				.collect(Collectors.toSet()));
+		if (connector.getWeasis().getManifest().getHttpTags() != null) {
+			arcQuery.getHttpTags()
+					.addAll(connector.getWeasis()
+							.getManifest()
+							.getHttpTags()
+							.keySet()
+							.stream()
+							.map(k -> new HttpTag(k, connector.getWeasis().getManifest().getHttpTags().get(k)))
+							.collect(Collectors.toSet()));
+		}
 
 		// Set the query mode in order for Weasis to user the corresponding requests to
 		// retrieve the images
