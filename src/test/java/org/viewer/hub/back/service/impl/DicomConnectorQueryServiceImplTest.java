@@ -75,7 +75,6 @@ class DicomConnectorQueryServiceImplTest {
 	@Mock
 	private ClientRegistrationRepository clientRegistrationRepository;
 
-
 	@BeforeEach
 	public void setUp() {
 		// Mock
@@ -84,37 +83,39 @@ class DicomConnectorQueryServiceImplTest {
 				"sopInstanceUidColumn");
 
 		DbConnectorProperty dbConnectorProperty = DbConnectorProperty.builder()
-				.user("user")
-				.password("password")
-				.uri("uri")
-				.driver("driver")
-				.query(dbConnectorQueryProperty)
-				.build();
+			.user("user")
+			.password("password")
+			.uri("uri")
+			.driver("driver")
+			.query(dbConnectorQueryProperty)
+			.build();
 
 		DicomConnectorProperty dicomConnectorProperty = DicomConnectorProperty.builder()
-				.dimse(DicomConnectorDimseProperty.builder()
-						.callingAet("callingAet")
-						.aet("aet")
-						.host("host")
-						.port(1)
-						.build())
-				.wado(ConnectorWadoProperty.builder().build())
-				.build();
+			.dimse(DicomConnectorDimseProperty.builder()
+				.callingAet("callingAet")
+				.aet("aet")
+				.host("host")
+				.port(1)
+				.build())
+			.wado(ConnectorWadoProperty.builder().build())
+			.build();
 
 		DicomWebConnectorProperty dicomWebConnectorProperty = DicomWebConnectorProperty.builder()
-				.wadoRs(ConnectorDicomWebProperty.builder().build())
-				.qidoRs(ConnectorDicomWebProperty.builder().build())
-				.build();
+			.wadoRs(ConnectorDicomWebProperty.builder().build())
+			.qidoRs(ConnectorDicomWebProperty.builder().build())
+			.build();
 
 		this.connectorProperty = ConnectorProperty.builder()
-				.id("idDicom")
-				.type(ConnectorType.DICOM)
-				.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
-				.weasis(WeasisConnectorProperty.builder().manifest(WeasisManifestConnectorProperty.builder().build()).build())
-				.dbConnector(dbConnectorProperty)
-				.dicomConnector(dicomConnectorProperty)
-				.dicomWebConnector(dicomWebConnectorProperty)
-				.build();
+			.id("idDicom")
+			.type(ConnectorType.DICOM)
+			.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
+			.weasis(WeasisConnectorProperty.builder()
+				.manifest(WeasisManifestConnectorProperty.builder().build())
+				.build())
+			.dbConnector(dbConnectorProperty)
+			.dicomConnector(dicomConnectorProperty)
+			.dicomWebConnector(dicomWebConnectorProperty)
+			.build();
 
 		this.cFindMock = Mockito.mockStatic(CFind.class);
 		DicomState dicomState = new DicomState();
@@ -128,7 +129,7 @@ class DicomConnectorQueryServiceImplTest {
 
 		// Create mocked service
 		this.dicomConnectorQueryService = new DicomConnectorQueryServiceImpl(connectorConfigurationProperties,
-		dicomWebClientService, oAuth2AuthorizedClientService, clientRegistrationRepository);
+				dicomWebClientService, oAuth2AuthorizedClientService, clientRegistrationRepository);
 	}
 
 	@AfterEach

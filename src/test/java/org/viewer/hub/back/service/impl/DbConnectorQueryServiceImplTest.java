@@ -72,20 +72,22 @@ class DbConnectorQueryServiceImplTest {
 				"accessionNumberColumn", "patientIdColumn", "studyInstanceUidColumn", "serieInstanceUidColumn",
 				"sopInstanceUidColumn");
 		DbConnectorProperty dbConnectorProperty = DbConnectorProperty.builder()
-				.user("user")
-				.password("password")
-				.uri("uri")
-				.driver("driver")
-				.query(dbConnectorQueryProperty)
-				.build();
+			.user("user")
+			.password("password")
+			.uri("uri")
+			.driver("driver")
+			.query(dbConnectorQueryProperty)
+			.build();
 
 		this.connectorProperty = ConnectorProperty.builder()
-				.id("idDb")
-				.type(ConnectorType.DB)
-				.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
-				.weasis(WeasisConnectorProperty.builder().manifest(WeasisManifestConnectorProperty.builder().build()).build())
-				.dbConnector(dbConnectorProperty)
-				.build();
+			.id("idDb")
+			.type(ConnectorType.DB)
+			.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
+			.weasis(WeasisConnectorProperty.builder()
+				.manifest(WeasisManifestConnectorProperty.builder().build())
+				.build())
+			.dbConnector(dbConnectorProperty)
+			.build();
 
 		// Create mocked service
 		this.dbConnectorQueryService = new DbConnectorQueryServiceImpl(this.currentTenantMock,

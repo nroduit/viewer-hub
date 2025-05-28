@@ -180,13 +180,13 @@ public class Manifest implements Serializable {
 		// Http Tags
 		if (connector.getWeasis().getManifest().getHttpTags() != null) {
 			arcQuery.getHttpTags()
-					.addAll(connector.getWeasis()
-							.getManifest()
-							.getHttpTags()
-							.keySet()
-							.stream()
-							.map(k -> new HttpTag(k, connector.getWeasis().getManifest().getHttpTags().get(k)))
-							.collect(Collectors.toSet()));
+				.addAll(connector.getWeasis()
+					.getManifest()
+					.getHttpTags()
+					.keySet()
+					.stream()
+					.map(k -> new HttpTag(k, connector.getWeasis().getManifest().getHttpTags().get(k)))
+					.collect(Collectors.toSet()));
 		}
 
 		// Set the query mode in order for Weasis to user the corresponding requests to
