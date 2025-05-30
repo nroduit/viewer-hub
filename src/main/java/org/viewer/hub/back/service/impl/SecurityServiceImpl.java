@@ -231,7 +231,7 @@ public class SecurityServiceImpl implements SecurityService {
 	/**
 	 * Manage manifest authentication in order for Weasis to retrieve the images. <br/>
 	 * Rules: <br/>
-	 * - if property is basic, use the basic authentication parameters  <br/>
+	 * - if property is basic, use the basic authentication parameters <br/>
 	 * - if request is authenticated in authorization_code flow or client_credentials
 	 * configuration is set: set the oauth2 access token of the request in httpTags and
 	 * use oauth2 url property <br/>
