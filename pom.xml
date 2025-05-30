@@ -19,7 +19,6 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
-<!--        <version>3.3.8-2023.0.4-1.1</version>-->
         <version>3.3.11-2023.0.5-2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
@@ -47,6 +46,7 @@
         <awssdk.version>2.21.29</awssdk.version>
         <io.awspring.cloud.version>3.2.1</io.awspring.cloud.version>
         <jakarta-json.version>2.0.1</jakarta-json.version>
+        <springdoc-openapi-starter-webmvc-ui.version>2.6.0</springdoc-openapi-starter-webmvc-ui.version>
     </properties>
 
     <dependencyManagement>
@@ -319,7 +319,7 @@
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.8.8</version>
+            <version>${springdoc-openapi-starter-webmvc-ui.version}</version>
         </dependency>
 
         <!-- ==== -->
@@ -388,14 +388,6 @@
                 <groupId>com.vaadin</groupId>
                 <version>${vaadin.version}</version>
             </plugin>
-<!--            <plugin>-->
-<!--                <groupId>org.apache.maven.plugins</groupId>-->
-<!--                <artifactId>maven-compiler-plugin</artifactId>-->
-<!--                <configuration>-->
-<!--                    <source>8</source>-->
-<!--                    <target>8</target>-->
-<!--                </configuration>-->
-<!--            </plugin>-->
         </plugins>
     </build>
 
