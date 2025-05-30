@@ -146,8 +146,7 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 				}
 			}
 		}
-		else if (Objects.equals(authentication.getType(), ConnectorAuthType.BASIC)
-				|| Objects.equals(authentication.getType(), ConnectorAuthType.FORCE_BASIC)) {
+		else if (Objects.equals(authentication.getType(), ConnectorAuthType.BASIC)) {
 			isAuthenticationValid = isAuthenticationBasicValid(authentication);
 		}
 

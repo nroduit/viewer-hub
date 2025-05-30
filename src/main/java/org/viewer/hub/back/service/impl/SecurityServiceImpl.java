@@ -231,15 +231,11 @@ public class SecurityServiceImpl implements SecurityService {
 	/**
 	 * Manage manifest authentication in order for Weasis to retrieve the images. <br/>
 	 * Rules: <br/>
-	 * - if property is basic, use the basic authentication parameters - if property force
-	 * basic is set to true, use the basic authentication parameters (even if the request
-	 * is authenticated on authorization code flow or client credential configuration is
-	 * defined) <br/>
-	 * - if property force basic is set to false: <br/>
-	 * -- if request is authenticated in authorization_code flow or client_credentials
+	 * - if property is basic, use the basic authentication parameters  <br/>
+	 * - if request is authenticated in authorization_code flow or client_credentials
 	 * configuration is set: set the oauth2 access token of the request in httpTags and
 	 * use oauth2 url property <br/>
-	 * -- if request is not authenticated and authorization_code flow should be used: use
+	 * - if request is not authenticated and authorization_code flow should be used: use
 	 * the basic authentication parameters
 	 * @param arcQuery arcQuery to fill
 	 * @param connector Connector properties
@@ -252,8 +248,7 @@ public class SecurityServiceImpl implements SecurityService {
 						? clientRegistrationRepository.findByRegistrationId(oAuth2OidcId).getAuthorizationGrantType()
 						: null;
 
-		boolean shouldUseBasic = Objects.equals(ConnectorAuthType.FORCE_BASIC, connectorAuthType)
-				|| Objects.equals(ConnectorAuthType.BASIC, connectorAuthType)
+		boolean shouldUseBasic = Objects.equals(ConnectorAuthType.BASIC, connectorAuthType)
 				// Case the client didn't make an authenticated request on
 				// authorization_code flow: default use basic
 				|| (Objects.equals(ConnectorAuthType.OAUTH2, connectorAuthType)
@@ -271,8 +266,7 @@ public class SecurityServiceImpl implements SecurityService {
 					.encodeToString("%s:%s".formatted(basicWadoLogin.trim(), basicWadoPassword.trim()).getBytes()));
 			}
 		}
-		// Request authenticated and not force to use basic parameters: use oAuth2 access
-		// token of the authenticated request and set it in the httpTag field
+		// OAuth2 authentication: use oAuth2 access token and set it in the httpTag field
 		else {
 			arcQuery.setBaseUrl(oauth2Url);
 			arcQuery.getHttpTags()
