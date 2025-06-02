@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.model.property;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -32,31 +33,35 @@ import org.viewer.hub.back.model.validator.ValidConnectorProperty;
 @Builder
 public class ConnectorProperty {
 
+	@Schema(description = "Id of the connector")
 	private String id;
 
 	@NotNull
+	@Schema(description = "Type of connector: DB, dicom, dicom-web")
 	private ConnectorType type;
 
 	// -------- Search criteria --------
 	@Valid
 	@NotNull
+	@Schema(description = "Search criteria")
 	private SearchCriteriaProperty searchCriteria;
 
 	// -------- Weasis --------
 	@Valid
 	@NotNull
+	@Schema(description = "Properties specific to Weasis")
 	private WeasisConnectorProperty weasis;
 
 	// -------- For database --------
-
+	@Schema(description = "Db connector properties")
 	private DbConnectorProperty dbConnector;
 
 	// -------- For dicom ----------
-
+	@Schema(description = "Dicom connector properties")
 	private DicomConnectorProperty dicomConnector;
 
 	// -------- For dicom-web ----------
-
+	@Schema(description = "Dicom-web connector properties")
 	private DicomWebConnectorProperty dicomWebConnector;
 
 }

@@ -1,5 +1,6 @@
 package org.viewer.hub.back.model.property;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
 import lombok.AllArgsConstructor;
@@ -19,6 +20,7 @@ public class WeasisConnectorProperty {
 
 	@Valid
 	@NotNull
+	@Schema(description = "Weasis manifest properties")
 	private WeasisManifestConnectorProperty manifest;
 
 }

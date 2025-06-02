@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.model.property;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -26,8 +27,10 @@ import lombok.Setter;
 @Builder
 public class DicomConnectorProperty {
 
+	@Schema(description = "Properties for dimse requests")
 	private DicomConnectorDimseProperty dimse;
 
+	@Schema(description = "Wado properties to retrieve images")
 	private ConnectorWadoProperty wado;
 
 }

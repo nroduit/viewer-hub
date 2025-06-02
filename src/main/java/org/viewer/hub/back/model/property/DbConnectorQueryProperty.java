@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.model.property;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
@@ -24,16 +25,22 @@ import lombok.Setter;
 @EqualsAndHashCode
 public class DbConnectorQueryProperty {
 
+	@Schema(description = "Represents the select query to execute ")
 	private String select;
 
+	@Schema(description = "Name of the accession number column")
 	private String accessionNumberColumn;
 
+	@Schema(description = "Name of the accession number column")
 	private String patientIdColumn;
 
+	@Schema(description = "Name of the study instance uid column")
 	private String studyInstanceUidColumn;
 
+	@Schema(description = "Name of the series instance uid column")
 	private String serieInstanceUidColumn;
 
+	@Schema(description = "Name of the sop instance uid column")
 	private String sopInstanceUidColumn;
 
 }

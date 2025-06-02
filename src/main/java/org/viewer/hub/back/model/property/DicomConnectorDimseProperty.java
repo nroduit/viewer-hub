@@ -1,5 +1,6 @@
 package org.viewer.hub.back.model.property;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -22,18 +23,25 @@ import org.weasis.dicom.param.TlsOptions;
 @Builder
 public class DicomConnectorDimseProperty {
 
+	@Schema(description = "Calling aet")
 	private String callingAet;
 
+	@Schema(description = "Aet")
 	private String aet;
 
+	@Schema(description = "Host")
 	private String host;
 
+	@Schema(description = "Port")
 	private Integer port;
 
+	@Schema(description = "Tls properties")
 	private DicomConnectorTlsProperty tls;
 
+	@Schema(description = "Keystore properties")
 	private DicomConnectorKeyStoreProperty keyStore;
 
+	@Schema(description = "Truststore properties")
 	private DicomConnectorTrustStoreProperty truststore;
 
 	public DicomNode retrieveDicomNodeFromProperties() {

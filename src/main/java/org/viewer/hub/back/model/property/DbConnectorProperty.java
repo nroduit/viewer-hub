@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.model.property;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
@@ -26,16 +27,22 @@ import lombok.Setter;
 @Builder
 public class DbConnectorProperty {
 
+	@Schema(description = "Database user")
 	private String user;
 
+	@Schema(description = "Database password")
 	private String password;
 
+	@Schema(description = "Database uri")
 	private String uri;
 
+	@Schema(description = "Database driver")
 	private String driver;
 
+	@Schema(description = "Query properties to execute")
 	private DbConnectorQueryProperty query;
 
+	@Schema(description = "Wado properties to retrieve images")
 	private ConnectorWadoProperty wado;
 
 }
