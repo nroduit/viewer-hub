@@ -158,11 +158,11 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	@Override
 	public ConnectorProperty retrieveConnectorFromId(String connectorId) {
 		return this.connectorConfigurationProperties.getConnectors()
-				.values()
-				.stream()
-				.filter(c -> Objects.equals(c.getId(), connectorId))
-				.findFirst()
-				.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connectorId));
+			.values()
+			.stream()
+			.filter(c -> Objects.equals(c.getId(), connectorId))
+			.findFirst()
+			.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connectorId));
 	}
 
 	/**

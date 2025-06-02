@@ -201,7 +201,7 @@ public class ManifestServiceImpl implements ManifestService {
 	 * Limit manifest at the requested dicom-web level
 	 * @param manifest Manifest to evaluate
 	 */
-	 void dicomWebLevelLimit(Manifest manifest) {
+	void dicomWebLevelLimit(Manifest manifest) {
 		manifest.getArcQueries()
 			.stream()
 			.filter(a -> Objects.equals(a.getQueryMode(), ConnectorType.DICOM_WEB))

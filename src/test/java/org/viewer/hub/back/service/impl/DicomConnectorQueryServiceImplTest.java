@@ -67,6 +67,7 @@ class DicomConnectorQueryServiceImplTest {
 	private DicomConnectorQueryService dicomConnectorQueryService;
 
 	private ConnectorProperty dicomConnectorProperty;
+
 	private ConnectorProperty dicomWebConnectorProperty;
 
 	private MockedStatic<CFind> cFindMock;
@@ -98,7 +99,6 @@ class DicomConnectorQueryServiceImplTest {
 	@Mock
 	private WebClient.ResponseSpec responseSpec;
 
-
 	@BeforeEach
 	public void setUp() {
 		// Mock
@@ -125,10 +125,14 @@ class DicomConnectorQueryServiceImplTest {
 			.build();
 
 		DicomWebConnectorProperty dicomWebConnectorProperty = DicomWebConnectorProperty.builder()
-			.wadoRs(ConnectorDicomWebProperty.builder().authentication(ConnectorAuthenticationProperty.builder().type(ConnectorAuthType.BASIC).build()).build())
-			.qidoRs(ConnectorDicomWebProperty.builder().authentication(ConnectorAuthenticationProperty.builder().type(ConnectorAuthType.BASIC).build()).build())
-				.webClientQidoRs(webClientQidoRs)
-				.webClientWadoRs(webClientWadoRs)
+			.wadoRs(ConnectorDicomWebProperty.builder()
+				.authentication(ConnectorAuthenticationProperty.builder().type(ConnectorAuthType.BASIC).build())
+				.build())
+			.qidoRs(ConnectorDicomWebProperty.builder()
+				.authentication(ConnectorAuthenticationProperty.builder().type(ConnectorAuthType.BASIC).build())
+				.build())
+			.webClientQidoRs(webClientQidoRs)
+			.webClientWadoRs(webClientWadoRs)
 			.build();
 
 		this.dicomConnectorProperty = ConnectorProperty.builder()
@@ -144,17 +148,16 @@ class DicomConnectorQueryServiceImplTest {
 			.build();
 
 		this.dicomWebConnectorProperty = ConnectorProperty.builder()
-				.id("idDicomWeb")
-				.type(ConnectorType.DICOM_WEB)
-				.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
-				.weasis(WeasisConnectorProperty.builder()
-						.manifest(WeasisManifestConnectorProperty.builder().build())
-						.build())
-				.dbConnector(dbConnectorProperty)
-				.dicomConnector(dicomConnectorProperty)
-				.dicomWebConnector(dicomWebConnectorProperty)
-				.build();
-
+			.id("idDicomWeb")
+			.type(ConnectorType.DICOM_WEB)
+			.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
+			.weasis(WeasisConnectorProperty.builder()
+				.manifest(WeasisManifestConnectorProperty.builder().build())
+				.build())
+			.dbConnector(dbConnectorProperty)
+			.dicomConnector(dicomConnectorProperty)
+			.dicomWebConnector(dicomWebConnectorProperty)
+			.build();
 
 		// Mock CFind
 		this.cFindMock = Mockito.mockStatic(CFind.class);
@@ -171,7 +174,9 @@ class DicomConnectorQueryServiceImplTest {
 		Mockito.lenient().when(webClientQidoRs.get()).thenReturn(headerSpec);
 		Mockito.lenient().when(webClientWadoRs.get()).thenReturn(headerSpec);
 		Mockito.lenient().when(headerSpec.uri(Mockito.anyString(), Mockito.anyMap())).thenReturn(requestHeadersSpec);
-		Mockito.lenient().when(requestHeadersSpec.header(Mockito.anyString(), Mockito.any())).thenReturn(requestHeadersSpec);
+		Mockito.lenient()
+			.when(requestHeadersSpec.header(Mockito.anyString(), Mockito.any()))
+			.thenReturn(requestHeadersSpec);
 		Mockito.lenient().when(headerSpec.uri(Mockito.any(Function.class))).thenReturn(requestHeadersSpec);
 		Mockito.lenient().when(requestHeadersSpec.retrieve()).thenReturn(responseSpec);
 		Mockito.lenient().when(responseSpec.onStatus(Mockito.any(), Mockito.any())).thenReturn(responseSpec);
@@ -211,14 +216,17 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 	@Test
-	void when_buildingFromStudyAccessionNumber_withDicomWebConnector_with_validData_should_addCorrectValuesInManifest() throws JsonProcessingException {
+	void when_buildingFromStudyAccessionNumber_withDicomWebConnector_with_validData_should_addCorrectValuesInManifest()
+			throws JsonProcessingException {
 		// Init data
 		Manifest manifest = new Manifest();
 		Set<String> studyAccessionNumbers = new HashSet<>();
 		studyAccessionNumbers.add("studyAccessionNumber");
 
 		// Mock behaviour
-		Mockito.when(responseSpec.bodyToMono(String.class)).thenReturn(Mono.just("[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
+		Mockito.when(responseSpec.bodyToMono(String.class))
+			.thenReturn(Mono.just(
+					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
 		this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
@@ -241,8 +249,8 @@ class DicomConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, this.dicomConnectorProperty,
-				weasisSearchCriteria, null);
+		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds,
+				this.dicomConnectorProperty, weasisSearchCriteria, null);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -261,11 +269,13 @@ class DicomConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Mock behaviour
-		Mockito.when(responseSpec.bodyToMono(String.class)).thenReturn(Mono.just("[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
+		Mockito.when(responseSpec.bodyToMono(String.class))
+			.thenReturn(Mono.just(
+					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds, this.dicomWebConnectorProperty,
-				weasisSearchCriteria, null);
+		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds,
+				this.dicomWebConnectorProperty, weasisSearchCriteria, null);
 
 		// Test results
 		assertEquals("patientId", new ArrayList<>(manifest.getArcQueries().get(0).getPatients()).get(0).getPatientID());
@@ -302,7 +312,9 @@ class DicomConnectorQueryServiceImplTest {
 		studyInstanceUids.add("studyInstanceUid");
 
 		// Mock behaviour
-		Mockito.when(responseSpec.bodyToMono(String.class)).thenReturn(Mono.just("[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
+		Mockito.when(responseSpec.bodyToMono(String.class))
+			.thenReturn(Mono.just(
+					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
 		this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
@@ -343,7 +355,9 @@ class DicomConnectorQueryServiceImplTest {
 		seriesInstanceUids.add("seriesInstanceUid");
 
 		// Mock behaviour
-		Mockito.when(responseSpec.bodyToMono(String.class)).thenReturn(Mono.just("[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"0020000D\":{\"vr\":\"UI\",\"Value\":[\"studyInstanceUID\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
+		Mockito.when(responseSpec.bodyToMono(String.class))
+			.thenReturn(Mono.just(
+					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"0020000D\":{\"vr\":\"UI\",\"Value\":[\"studyInstanceUID\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
 		this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
@@ -384,7 +398,9 @@ class DicomConnectorQueryServiceImplTest {
 		sopInstanceUids.add("sopInstanceUid");
 
 		// Mock behaviour
-		Mockito.when(responseSpec.bodyToMono(String.class)).thenReturn(Mono.just("[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"0020000D\":{\"vr\":\"UI\",\"Value\":[\"studyInstanceUID\"]},\"0020000E\":{\"vr\":\"UI\",\"Value\":[\"serieInstanceUID\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
+		Mockito.when(responseSpec.bodyToMono(String.class))
+			.thenReturn(Mono.just(
+					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"0020000D\":{\"vr\":\"UI\",\"Value\":[\"studyInstanceUID\"]},\"0020000E\":{\"vr\":\"UI\",\"Value\":[\"serieInstanceUID\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
 		this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
@@ -399,5 +415,3 @@ class DicomConnectorQueryServiceImplTest {
 	}
 
 }
-
-

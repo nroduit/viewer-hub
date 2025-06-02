@@ -319,17 +319,21 @@ class ManifestServiceImplTest {
 			.getSeries()
 			.size()).isEqualTo(1);
 		assertThat(manifest.getArcQueries()
-				.getFirst()
-				.getPatients()
-				.stream()
-				.toList()
-				.get(0)
-				.getStudies()
-				.stream()
-				.toList()
-				.get(0)
-				.getSeries()
-				.stream().toList().get(0).getInstances().size()).isEqualTo(0);
+			.getFirst()
+			.getPatients()
+			.stream()
+			.toList()
+			.get(0)
+			.getStudies()
+			.stream()
+			.toList()
+			.get(0)
+			.getSeries()
+			.stream()
+			.toList()
+			.get(0)
+			.getInstances()
+			.size()).isEqualTo(0);
 	}
 
 }

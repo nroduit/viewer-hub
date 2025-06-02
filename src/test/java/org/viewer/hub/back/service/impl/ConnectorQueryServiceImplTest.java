@@ -134,14 +134,14 @@ class ConnectorQueryServiceImplTest {
 			.build();
 
 		ConnectorProperty connectorPropertyDicomWebA = ConnectorProperty.builder()
-				.id("idDicomWebA")
-				.type(ConnectorType.DICOM_WEB)
-				.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
-				.weasis(WeasisConnectorProperty.builder().build())
-				.dbConnector(dbConnectorProperty)
-				.dicomConnector(dicomConnectorProperty)
-				.dicomWebConnector(dicomWebConnectorProperty)
-				.build();
+			.id("idDicomWebA")
+			.type(ConnectorType.DICOM_WEB)
+			.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
+			.weasis(WeasisConnectorProperty.builder().build())
+			.dbConnector(dbConnectorProperty)
+			.dicomConnector(dicomConnectorProperty)
+			.dicomWebConnector(dicomWebConnectorProperty)
+			.build();
 
 		config.put("idDbA", connectorPropertyDbA);
 		config.put("idDbB", connectorPropertyDbb);
@@ -246,10 +246,10 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromPatientIdsDbConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromPatientIdsDbConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any(),
-						Mockito.any());
+			.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any(),
+					Mockito.any());
 	}
 
 	@Test
@@ -325,9 +325,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -402,9 +402,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -478,9 +478,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -555,9 +555,9 @@ class ConnectorQueryServiceImplTest {
 
 		// Test results
 		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
-				.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
-				.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+			.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
