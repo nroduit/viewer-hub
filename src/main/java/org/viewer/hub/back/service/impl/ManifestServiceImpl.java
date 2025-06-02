@@ -13,14 +13,10 @@ package org.viewer.hub.back.service.impl;
 
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.stereotype.Service;
 import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.enums.IHERequestType;
@@ -36,7 +32,6 @@ import org.viewer.hub.back.service.SecurityService;
 import org.viewer.hub.back.util.DateTimeUtil;
 
 import java.util.HashSet;
-import java.util.LinkedHashSet;
 import java.util.Objects;
 import java.util.Set;
 
@@ -206,7 +201,7 @@ public class ManifestServiceImpl implements ManifestService {
 	 * Limit manifest at the requested dicom-web level
 	 * @param manifest Manifest to evaluate
 	 */
-	private void dicomWebLevelLimit(Manifest manifest) {
+	 void dicomWebLevelLimit(Manifest manifest) {
 		manifest.getArcQueries()
 			.stream()
 			.filter(a -> Objects.equals(a.getQueryMode(), ConnectorType.DICOM_WEB))

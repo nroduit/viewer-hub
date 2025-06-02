@@ -133,10 +133,21 @@ class ConnectorQueryServiceImplTest {
 			.dicomWebConnector(dicomWebConnectorProperty)
 			.build();
 
+		ConnectorProperty connectorPropertyDicomWebA = ConnectorProperty.builder()
+				.id("idDicomWebA")
+				.type(ConnectorType.DICOM_WEB)
+				.searchCriteria(new SearchCriteriaProperty(new HashSet<>()))
+				.weasis(WeasisConnectorProperty.builder().build())
+				.dbConnector(dbConnectorProperty)
+				.dicomConnector(dicomConnectorProperty)
+				.dicomWebConnector(dicomWebConnectorProperty)
+				.build();
+
 		config.put("idDbA", connectorPropertyDbA);
 		config.put("idDbB", connectorPropertyDbb);
 		config.put("idDicomA", connectorPropertyDicomA);
 		config.put("idDicomB", connectorPropertyDicomB);
+		config.put("idDicomWebA", connectorPropertyDicomWebA);
 
 		Mockito.when(this.connectorConfigurationPropertiesMock.getConnectors()).thenReturn(config);
 
@@ -225,6 +236,23 @@ class ConnectorQueryServiceImplTest {
 	}
 
 	@Test
+	void when_fillingManifestFromPatientIds_with_dicomWebArchive_should_callCorrectConnectorService() {
+		// Init data
+		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		weasisSearchCriteria.getArchive().add("idDicomWebA");
+
+		// Call service
+		this.connectorQueryService.buildFromPatientIds(new Manifest(), Set.of("uid"), weasisSearchCriteria, null);
+
+		// Test results
+		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromPatientIdsDbConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
+				.buildFromPatientIdsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any(),
+						Mockito.any());
+	}
+
+	@Test
 	void when_fillingManifestFromPatientIds_with_deactivatedPatientIdSearchCriteria_should_notCallConnectorService() {
 		// Init data
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
@@ -284,6 +312,22 @@ class ConnectorQueryServiceImplTest {
 			.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
 			.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
+	void when_fillingManifestFromStudyInstanceUids_with_dicomWebArchive_should_callCorrectConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomWebA");
+
+		// Call service
+		this.connectorQueryService.buildFromStudyInstanceUids(new Manifest(), Set.of("uid"), archives, null);
+
+		// Test results
+		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromStudyInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
+				.buildFromStudyInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -348,6 +392,22 @@ class ConnectorQueryServiceImplTest {
 	}
 
 	@Test
+	void when_fillingManifestFromAccessionNumbers_with_dicomWebArchive_should_callCorrectConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomWebA");
+
+		// Call service
+		this.connectorQueryService.buildFromStudyAccessionNumbers(new Manifest(), Set.of("uid"), archives, null);
+
+		// Test results
+		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromStudyAccessionNumbersDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
+				.buildFromStudyAccessionNumbersDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
 	void when_fillingManifestFromAccessionNumbers_with_deactivatedAccessionNumberSearchCriteria_should_notCallConnectorService() {
 		// Init data
 		LinkedHashSet<String> archives = new LinkedHashSet<>();
@@ -405,6 +465,22 @@ class ConnectorQueryServiceImplTest {
 			.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
 			.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
+	void when_fillingManifestFromSeriesInstanceUids_with_dicomWebArchive_should_callCorrectConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomWebA");
+
+		// Call service
+		this.connectorQueryService.buildFromSeriesInstanceUids(new Manifest(), Set.of("uid"), archives, null);
+
+		// Test results
+		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromSeriesInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
+				.buildFromSeriesInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test
@@ -466,6 +542,22 @@ class ConnectorQueryServiceImplTest {
 			.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
 			.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
+	}
+
+	@Test
+	void when_fillingManifestFromSopInstanceUids_with_dicomWebArchive_should_callCorrectConnectorService() {
+		// Init data
+		LinkedHashSet<String> archives = new LinkedHashSet<>();
+		archives.add("idDicomWebA");
+
+		// Call service
+		this.connectorQueryService.buildFromSopInstanceUids(new Manifest(), Set.of("uid"), archives, null);
+
+		// Test results
+		Mockito.verify(this.dbConnectorQueryServiceMock, Mockito.never())
+				.buildFromSopInstanceUidsDbConnector(Mockito.any(), Mockito.any(), Mockito.any());
+		Mockito.verify(this.dicomConnectorQueryServiceMock, Mockito.times(1))
+				.buildFromSopInstanceUidsDicomConnector(Mockito.any(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
 
 	@Test

@@ -14,21 +14,30 @@ package org.viewer.hub.back.service.impl;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
+import org.springframework.test.util.ReflectionTestUtils;
+import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.enums.IHERequestType;
+import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.WeasisIHESearchCriteria;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
+import org.viewer.hub.back.model.manifest.ArcQuery;
+import org.viewer.hub.back.model.manifest.Instance;
+import org.viewer.hub.back.model.manifest.Manifest;
+import org.viewer.hub.back.model.manifest.Patient;
+import org.viewer.hub.back.model.manifest.Serie;
+import org.viewer.hub.back.model.manifest.Study;
 import org.viewer.hub.back.service.CacheService;
 import org.viewer.hub.back.service.ConnectorQueryService;
-import org.viewer.hub.back.service.ManifestService;
 import org.viewer.hub.back.service.SecurityService;
 
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
+
+import static org.assertj.core.api.Assertions.assertThat;
 
 class ManifestServiceImplTest {
 
@@ -40,7 +49,7 @@ class ManifestServiceImplTest {
 
 	private SecurityService securityServiceMock;
 
-	private ManifestService manifestService;
+	private ManifestServiceImpl manifestService;
 
 	AutoCloseable openMocks;
 
@@ -233,6 +242,94 @@ class ManifestServiceImplTest {
 
 		// Test results
 		Mockito.verify(this.cacheServiceMock, Mockito.atLeastOnce()).getManifest(Mockito.anyString());
+	}
+
+	@Test
+	void when_filteringByDicomWebLevelLimitStudy_should_limitManifestAtRequestedLevel() {
+
+		// Build manifest to test
+		Manifest manifest = Manifest.builder()
+			.arcQueries(List.of(ArcQuery.builder()
+				.queryMode(ConnectorType.DICOM_WEB)
+				.patients(Set.of(Patient.builder()
+					.studies(Set.of(Study.builder().series(Set.of(Serie.builder().build())).build()))
+					.build()))
+				.build()))
+			.build();
+		ReflectionTestUtils.setField(this.manifestService, "weasisManifestDicomWebLevelLimitType",
+				WeasisManifestDicomWebLevelLimitType.STUDY);
+
+		// Call service
+		this.manifestService.dicomWebLevelLimit(manifest);
+
+		// Test results
+		assertThat(manifest.getArcQueries().size()).isEqualTo(1);
+		assertThat(manifest.getArcQueries().getFirst().getPatients().size()).isEqualTo(1);
+		assertThat(manifest.getArcQueries().getFirst().getPatients().stream().toList().get(0).getStudies().size())
+			.isEqualTo(1);
+		assertThat(manifest.getArcQueries()
+			.getFirst()
+			.getPatients()
+			.stream()
+			.toList()
+			.get(0)
+			.getStudies()
+			.stream()
+			.toList()
+			.get(0)
+			.getSeries()
+			.size()).isEqualTo(0);
+	}
+
+	@Test
+	void when_filteringByDicomWebLevelLimitSerie_should_limitManifestAtRequestedLevel() {
+
+		// Build manifest to test
+		Manifest manifest = Manifest.builder()
+			.arcQueries(List.of(ArcQuery.builder()
+				.queryMode(ConnectorType.DICOM_WEB)
+				.patients(Set.of(Patient.builder()
+					.studies(Set.of(Study.builder()
+						.series(Set.of(Serie.builder().instances(Set.of(Instance.builder().build())).build()))
+						.build()))
+					.build()))
+				.build()))
+			.build();
+		ReflectionTestUtils.setField(this.manifestService, "weasisManifestDicomWebLevelLimitType",
+				WeasisManifestDicomWebLevelLimitType.SERIE);
+
+		// Call service
+		this.manifestService.dicomWebLevelLimit(manifest);
+
+		// Test results
+		assertThat(manifest.getArcQueries().size()).isEqualTo(1);
+		assertThat(manifest.getArcQueries().getFirst().getPatients().size()).isEqualTo(1);
+		assertThat(manifest.getArcQueries().getFirst().getPatients().stream().toList().get(0).getStudies().size())
+			.isEqualTo(1);
+		assertThat(manifest.getArcQueries()
+			.getFirst()
+			.getPatients()
+			.stream()
+			.toList()
+			.get(0)
+			.getStudies()
+			.stream()
+			.toList()
+			.get(0)
+			.getSeries()
+			.size()).isEqualTo(1);
+		assertThat(manifest.getArcQueries()
+				.getFirst()
+				.getPatients()
+				.stream()
+				.toList()
+				.get(0)
+				.getStudies()
+				.stream()
+				.toList()
+				.get(0)
+				.getSeries()
+				.stream().toList().get(0).getInstances().size()).isEqualTo(0);
 	}
 
 }

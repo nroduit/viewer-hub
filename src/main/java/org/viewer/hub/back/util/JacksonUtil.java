@@ -19,6 +19,7 @@ import com.fasterxml.jackson.databind.module.SimpleModule;
 import com.fasterxml.jackson.databind.ser.std.StdSerializer;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsMapper;
 import com.fasterxml.jackson.dataformat.javaprop.JavaPropsSchema;
+import lombok.NoArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.viewer.hub.back.controller.exception.TechnicalException;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
@@ -32,11 +33,8 @@ import java.util.List;
 import java.util.Map;
 
 @Slf4j
+@NoArgsConstructor
 public class JacksonUtil {
-
-	private JacksonUtil() {
-		// Private constructor to hide implicit one
-	}
 
 	/**
 	 * Transform object in Json String

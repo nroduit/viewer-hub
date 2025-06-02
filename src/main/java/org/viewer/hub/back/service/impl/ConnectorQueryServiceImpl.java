@@ -151,6 +151,21 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 	}
 
 	/**
+	 * Retrieve the connector from the connector id in parameter
+	 * @param connectorId Connector id
+	 * @return Connectors found
+	 */
+	@Override
+	public ConnectorProperty retrieveConnectorFromId(String connectorId) {
+		return this.connectorConfigurationProperties.getConnectors()
+				.values()
+				.stream()
+				.filter(c -> Objects.equals(c.getId(), connectorId))
+				.findFirst()
+				.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connectorId));
+	}
+
+	/**
 	 * Retrieve the connector properties from the list of archives id in parameter
 	 * @param archives Archive to evaluate
 	 * @return List of connector properties
@@ -195,21 +210,6 @@ public class ConnectorQueryServiceImpl implements ConnectorQueryService {
 				.findFirst()
 				.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connector)))
 			.collect(Collectors.toCollection(LinkedHashSet::new));
-	}
-
-	/**
-	 * Retrieve the connector from the connector id in parameter
-	 * @param connectorId Connector id
-	 * @return Connectors found
-	 */
-	@Override
-	public ConnectorProperty retrieveConnectorFromId(String connectorId) {
-		return this.connectorConfigurationProperties.getConnectors()
-			.values()
-			.stream()
-			.filter(c -> Objects.equals(c.getId(), connectorId))
-			.findFirst()
-			.orElseThrow(() -> new TechnicalException("Connector id not existing:" + connectorId));
 	}
 
 }
