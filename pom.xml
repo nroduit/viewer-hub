@@ -19,7 +19,7 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
-        <version>3.3.8-2023.0.4-1.1</version>
+        <version>3.3.11-2023.0.5-2.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
