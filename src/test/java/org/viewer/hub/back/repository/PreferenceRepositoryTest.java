@@ -18,13 +18,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.boot.test.mock.mockito.MockBean;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
-import org.viewer.hub.back.config.properties.ConnectorConfigurationProperties;
 import org.viewer.hub.back.entity.ModuleEntity;
 import org.viewer.hub.back.entity.PreferenceEntity;
 import org.viewer.hub.back.entity.ProfileEntity;
 import org.viewer.hub.back.entity.TargetEntity;
 import org.viewer.hub.back.enums.TargetType;
-import org.viewer.hub.back.model.validator.ValidConnectorPropertyValidator;
 
 import java.util.List;
 import java.util.Optional;

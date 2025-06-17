@@ -21,14 +21,7 @@ import lombok.EqualsAndHashCode;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.dcm4che3.net.QueryOption;
 import org.springframework.web.reactive.function.client.WebClient;
-import org.weasis.core.util.StringUtil;
-import org.weasis.dicom.param.AdvancedParams;
-import org.weasis.dicom.param.DicomNode;
-import org.weasis.dicom.param.TlsOptions;
-
-import java.util.Objects;
 
 @Getter
 @Setter

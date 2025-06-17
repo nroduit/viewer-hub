@@ -14,7 +14,6 @@ import org.springframework.web.reactive.function.client.ExchangeStrategies;
 import org.springframework.web.reactive.function.client.WebClient;
 import org.viewer.hub.back.enums.ConnectorAuthType;
 import org.viewer.hub.back.model.property.ConnectorBasicAuthProperty;
-
 import org.viewer.hub.back.model.property.ConnectorDicomWebProperty;
 import org.viewer.hub.back.model.property.ConnectorProperty;
 import org.viewer.hub.back.service.DicomWebClientService;
