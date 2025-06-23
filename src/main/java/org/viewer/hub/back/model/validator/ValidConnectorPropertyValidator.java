@@ -85,9 +85,13 @@ public class ValidConnectorPropertyValidator implements ConstraintValidator<Vali
 	private boolean isDicomWebConnectorValid(DicomWebConnectorProperty dicomWebConnector) {
 		//
 		return dicomWebConnector != null
-				// Currently not mandatory because Wado-Rs /metadata has been replaced by Qido-Rs
-				/*&& dicomWebConnector.getWadoRs() != null
-				&& isAuthenticationValid(dicomWebConnector.getWadoRs().getAuthentication())*/
+				// Currently not mandatory because Wado-Rs /metadata has been replaced by
+				// Qido-Rs
+				/*
+				 * && dicomWebConnector.getWadoRs() != null &&
+				 * isAuthenticationValid(dicomWebConnector.getWadoRs().getAuthentication()
+				 * )
+				 */
 				&& dicomWebConnector.getQidoRs() != null
 				&& isAuthenticationValid(dicomWebConnector.getQidoRs().getAuthentication());
 	}
