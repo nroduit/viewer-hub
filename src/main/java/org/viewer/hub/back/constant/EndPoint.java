@@ -66,14 +66,8 @@ public class EndPoint {
 
 	public static final String INSTANCES_PATH = "/instances";
 
-	public static final String STUDIES_SERIES_PATH = "/studies/%s/series";
+	public static final String STUDIES_SERIES_PATH = "/studies/{studyUID}/series";
 
-	public static final String STUDIES_SERIES_INSTANCES_PATH = "/studies/%s/series/%s/instances";
-
-	public static final String STUDIES_SERIES_INSTANCES_METADATA_PATH = "/studies/%s/series/%s/instances/%s/metadata";
-
-	public static final String STUDIES_SERIES_METADATA_PATH = "/studies/%s/series/%s/metadata";
-
-	public static final String STUDIES_METADATA_PATH = "/studies/%s/metadata";
+	public static final String STUDIES_SERIES_INSTANCES_PATH = "/studies/{studyUID}/series/{serieUID}/instances";
 
 }

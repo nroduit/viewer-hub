@@ -42,8 +42,11 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 
 	@Override
 	public WebClient buildWebClientWadoRs(ConnectorProperty connectorProperty) {
-		return this.buildWebClient(connectorProperty.getDicomWebConnector().getWadoRs(),
-				connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getOauth2().getOidcId());
+		// Check because Wado-Rs currently not mandatory (has been replaced by Qido-Rs)
+		return connectorProperty.getDicomWebConnector().getWadoRs() != null ?
+			this.buildWebClient(connectorProperty.getDicomWebConnector().getWadoRs(),
+					connectorProperty.getDicomWebConnector().getWadoRs().getAuthentication().getOauth2().getOidcId())
+				:  null;
 	}
 
 	@Override

@@ -18,7 +18,6 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
-import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.enums.IHERequestType;
 import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.SearchCriteria;
@@ -31,8 +30,6 @@ import org.viewer.hub.back.service.ManifestService;
 import org.viewer.hub.back.service.SecurityService;
 import org.viewer.hub.back.util.DateTimeUtil;
 
-import java.util.HashSet;
-import java.util.Objects;
 import java.util.Set;
 
 /**
@@ -142,9 +139,6 @@ public class ManifestServiceImpl implements ManifestService {
 		// Handle authentication
 		this.securityService.handleManifestAuthentication(manifest, authentication);
 
-		// Limit manifest at the requested dicom-web level
-		dicomWebLevelLimit(manifest);
-
 		// manifest built
 		return manifest;
 	}
@@ -190,32 +184,8 @@ public class ManifestServiceImpl implements ManifestService {
 		// Handle authentication
 		this.securityService.handleManifestAuthentication(manifest, authentication);
 
-		// Limit manifest at the requested dicom-web level
-		dicomWebLevelLimit(manifest);
-
 		// Manifest built
 		return manifest;
-	}
-
-	/**
-	 * Limit manifest at the requested dicom-web level
-	 * @param manifest Manifest to evaluate
-	 */
-	void dicomWebLevelLimit(Manifest manifest) {
-		manifest.getArcQueries()
-			.stream()
-			.filter(a -> Objects.equals(a.getQueryMode(), ConnectorType.DICOM_WEB))
-			.forEach(a -> a.getPatients().forEach(p -> {
-				if (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)) {
-					// Remove every series
-					p.getStudies().forEach(st -> st.setSeries(new HashSet<>()));
-				}
-				else if (Objects.equals(weasisManifestDicomWebLevelLimitType,
-						WeasisManifestDicomWebLevelLimitType.SERIE)) {
-					// Remove every Sop Instance
-					p.getStudies().forEach(st -> st.getSeries().forEach(se -> se.setInstances(new HashSet<>())));
-				}
-			}));
 	}
 
 }

@@ -38,6 +38,7 @@ import org.viewer.hub.back.enums.ConnectorAuthType;
 import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.enums.HeaderType;
 import org.viewer.hub.back.enums.SearchCriteriaType;
+import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.manifest.DicomPatientSex;
 import org.viewer.hub.back.model.manifest.Instance;
@@ -76,6 +77,8 @@ import static org.springframework.security.oauth2.client.web.reactive.function.c
 @Service
 public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryService {
 
+	private static final int DICOM_WEB_PAGE_SIZE = 1000;
+
 	private final DicomWebClientService dicomWebClientService;
 
 	private final ConnectorConfigurationProperties connectorConfigurationProperties;
@@ -86,6 +89,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	@Value("${timeout.dicom-web}")
 	private String dicomWebTimeoutDuration;
+
+	@Value("${connector.weasis-manifest-dicom-web-level-limit}")
+	private WeasisManifestDicomWebLevelLimitType weasisManifestDicomWebLevelLimitType;
 
 	/**
 	 * Autowired constructor.
@@ -304,32 +310,42 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 	/**
 	 * Retrieve Sop Instances From Study/Serie Instance Uids and update patients
+	 * If DICOM_WEB connector and a limitation is set on the weasis manifest configuration to limit to serie, the request is not made
 	 * @param connector Connector
 	 * @param patients Patients to update
 	 * @param patient Patient result to add/merge
 	 */
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
-		// Retrieve sop instances
-		this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
-
+		if(!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
+				&& Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE))) {
+			// Retrieve sop instances
+			this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
+		}
 		// Merge in existing patient or add in list of patients
 		mergeOrAddInPatients(patients, patient);
 	}
 
 	/**
-	 * Retrieve Series and Sop Instances and update patients
+	 * Retrieve Series and Sop Instances and update patients.
+	 * If DICOM_WEB connector and a limitation is set on the weasis manifest configuration to limit to serie or study, the requests are not made
 	 * @param connector Connector
 	 * @param patients Patients to update
 	 * @param patient Patient result to add/merge
 	 */
 	private void retrieveDicomSeriesSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
-		// Retrieve series
-		this.retrieveDicomSeriesFromStudyInstanceUid(patient, connector, authentication);
+		if(!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
+				&& Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY))){
+			// Retrieve series
+			this.retrieveDicomSeriesFromStudyInstanceUid(patient, connector, authentication);
 
-		// Retrieve sop instances
-		this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
+			if(!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
+					&& Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE))) {
+				// Retrieve sop instances
+				this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
+			}
+		}
 
 		// Merge in existing patient or add in list of patients
 		mergeOrAddInPatients(patients, patient);
@@ -342,7 +358,6 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private Patient retrieveDicomPatientStudySerieFromSerieInstanceUid(String serieInstanceUid,
 			ConnectorProperty connector, Authentication authentication) {
-
 		List<Attributes> patientStudySerieAttributes = new ArrayList<>();
 
 		if (Objects.equals(connector.getType(), ConnectorType.DICOM)) {
@@ -354,29 +369,32 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		else {
 			// Dicom-web query
 			// Qido-rs to retrieve Study UID associated to the serie UID
-			String studyUid = this
-				.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
-						uriBuilder -> uriBuilder.path(EndPoint.SERIES_PATH)
-							.queryParam(ParamName.DICOM_WEB_SERIES_INSTANCE_UID, serieInstanceUid)
-							.build(),
-						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
-				.stream()
-				.findFirst()
-				.orElse(new Attributes())
-				.getString(Tag.StudyInstanceUID);
+			Attributes serieAttributes = retrieveQidoRsSerieAttributesFromSerieUid(serieInstanceUid, connector, authentication);
 
-			if (studyUid != null) {
-				// Wado-rs to retrieve metadata from studyUID/serieUID
-				patientStudySerieAttributes = this.retrieveDicomWebQueryResults(
-						connector.getDicomWebConnector().getWebClientWadoRs(),
-						uriBuilder -> uriBuilder
-							.path(EndPoint.STUDIES_SERIES_METADATA_PATH.formatted(studyUid, serieInstanceUid))
-							.build(),
-						connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
-			}
+			if (serieAttributes.getString(Tag.StudyInstanceUID) != null) {
+				// Qido-rs to retrieve Study attributes from studyUID
+				Attributes studyAttributes = retrieveQidoRsStudyAttributesFromStudyUid(connector, authentication,
+						serieAttributes.getString(Tag.StudyInstanceUID));
+                serieAttributes.addAll(studyAttributes);
+            }
+
+			patientStudySerieAttributes.add(serieAttributes);
 		}
 
 		return this.createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
+	}
+
+	private Attributes retrieveQidoRsSerieAttributesFromSerieUid(String serieInstanceUid, ConnectorProperty connector, Authentication authentication) {
+		return this
+				.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
+						uriBuilder -> uriBuilder.path(EndPoint.SERIES_PATH)
+								.queryParam(ParamName.DICOM_WEB_SERIES_INSTANCE_UID, serieInstanceUid)
+								.queryParam(ParamName.INCLUDE_FIELD, ParamName.INCLUDE_FIELD_SERIE_ATTRIBUTES)
+								.build(),
+						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
+				.stream()
+				.findFirst()
+				.orElse(new Attributes());
 	}
 
 	/**
@@ -458,12 +476,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		// dicom query
 				this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
 						this.definePatientStudiesDicomParamsFromStudyInstanceUid(studyInstanceUid), false)
-				:
 				// Dicom-web query
-				this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientWadoRs(),
-						uriBuilder -> uriBuilder.path(EndPoint.STUDIES_METADATA_PATH.formatted(studyInstanceUid))
-							.build(),
-						connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
+				: List.of(retrieveQidoRsStudyAttributesFromStudyUid(connector, authentication, studyInstanceUid));
 
 		return createPatientFromPatientStudiesAttributes(patientStudiesAttributes);
 	}
@@ -489,32 +503,70 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			// Dicom-web query
 
 			// Qido-rs from SopInstanceUID to retrieve study/serie uids
-			Attributes instanceAttributes = this
-				.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
-						uriBuilder -> uriBuilder.path(EndPoint.INSTANCES_PATH)
-							.queryParam(ParamName.DICOM_WEB_SOP_INSTANCE_UID, sopInstanceUid)
-							.build(),
-						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
-				.stream()
-				.findFirst()
-				.orElse(null);
-			String studyUID = instanceAttributes != null ? instanceAttributes.getString(Tag.StudyInstanceUID) : null;
-			String serieUID = instanceAttributes != null ? instanceAttributes.getString(Tag.SeriesInstanceUID) : null;
+			Attributes instanceAttributes = retrieveQidoRsInstanceAttributesFromSopInstanceUid(sopInstanceUid, connector, authentication);
 
-			// Wado-rs to retrieve study/serie/instance metadata
+			String studyUID = instanceAttributes.getString(Tag.StudyInstanceUID);
+			String serieUID = instanceAttributes.getString(Tag.SeriesInstanceUID);
+
+			// Qido-rs to retrieve study/serie attributes
 			if (studyUID != null && serieUID != null) {
-				patientStudySerieSopInstanceAttributes = this.retrieveDicomWebQueryResults(
-						connector.getDicomWebConnector().getWebClientWadoRs(),
-						uriBuilder -> uriBuilder
-							.path(EndPoint.STUDIES_SERIES_INSTANCES_METADATA_PATH.formatted(studyUID, serieUID,
-									sopInstanceUid))
-							.build(),
-						connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
+				// Serie attributes
+				Attributes serieAttributes = retrieveQidoRsSerieAttributesFromStudySerieUids(connector, authentication, serieUID, studyUID);
+
+				// Study attributes
+				Attributes studyAttributes = retrieveQidoRsStudyAttributesFromStudyUid(connector, authentication,
+						studyUID);
+
+                instanceAttributes.addAll(serieAttributes);
+                instanceAttributes.addAll(studyAttributes);
+                patientStudySerieSopInstanceAttributes.add(instanceAttributes);
 			}
 		}
 
 		return this.createPatientFromPatientStudySerieSopInstanceAttributes(patientStudySerieSopInstanceAttributes,
 				connector);
+	}
+
+	private Attributes retrieveQidoRsInstanceAttributesFromSopInstanceUid(String sopInstanceUid, ConnectorProperty connector, Authentication authentication) {
+		return this
+				.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
+						uriBuilder -> uriBuilder.path(EndPoint.INSTANCES_PATH)
+								.queryParam(ParamName.DICOM_WEB_SOP_INSTANCE_UID, sopInstanceUid)
+								.queryParam(ParamName.INCLUDE_FIELD,
+										ParamName.INCLUDE_FIELD_INSTANCE_ATTRIBUTES)
+								.build(),
+						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
+				.stream()
+				.findFirst()
+				.orElse(new Attributes());
+	}
+
+	private Attributes retrieveQidoRsSerieAttributesFromStudySerieUids(ConnectorProperty connector, Authentication authentication, String serieUID, String studyUID) {
+		return this
+				.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
+						uriBuilder -> uriBuilder.path(EndPoint.STUDIES_SERIES_PATH)
+								.queryParam(ParamName.DICOM_WEB_SERIES_INSTANCE_UID, serieUID)
+								.queryParam(ParamName.INCLUDE_FIELD,
+										ParamName.INCLUDE_FIELD_SERIE_ATTRIBUTES)
+								.build(studyUID),
+						connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
+				.stream()
+				.findFirst()
+				.orElse(new Attributes());
+	}
+
+	private Attributes retrieveQidoRsStudyAttributesFromStudyUid(ConnectorProperty connector,
+			Authentication authentication, String studyUID) {
+		return this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
+				uriBuilder -> uriBuilder.path(EndPoint.STUDIES_PATH)
+					.queryParam(ParamName.DICOM_WEB_STUDY_INSTANCE_UID, studyUID)
+					.queryParam(ParamName.INCLUDE_FIELD,
+							ParamName.INCLUDE_FIELD_STUDY_ATTRIBUTES)
+					.build(),
+				connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication)
+			.stream()
+			.findFirst()
+			.orElse(new Attributes());
 	}
 
 	private List<Attributes> retrieveDicomWebQueryResults(WebClient webClient,
@@ -536,7 +588,16 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		}
 
 		// Call pacs api in dicom-web to retrieve Attributes
-		return webClientGet.uri(uriBuilderURIFunction)
+		return retrieveDicomWebQueryResultsRequest(uriBuilderURIFunction, webClientGet, 0, new ArrayList<>()).block();
+	}
+
+	private Mono<List<Attributes>> retrieveDicomWebQueryResultsRequest(Function<UriBuilder, URI> uriBuilderURIFunction,
+			WebClient.RequestHeadersUriSpec<?> webClientGet, int offset, List<Attributes> accumulator) {
+		// Recursive request
+		// Modify the function to handle page
+		return webClientGet
+			.uri(uriBuilder -> uriBuilderURIFunction
+				.apply(uriBuilder.queryParam(ParamName.LIMIT, DICOM_WEB_PAGE_SIZE).queryParam(ParamName.OFFSET, offset)))
 			.header(HttpHeaders.ACCEPT, HeaderType.APPLICATION_DICOM_JSON.getCode())
 			.retrieve()
 			.onStatus(httpStatus -> Objects.equals(HttpStatus.FORBIDDEN.value(), httpStatus.value()),
@@ -546,10 +607,20 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			.bodyToMono(String.class)
 			.map(JsonUtil::transformJsonToAttributes)
 			.flatMapIterable(Function.identity())
-			.timeout(Duration.ofSeconds(Long.parseLong(this.dicomWebTimeoutDuration)),
-					Mono.error(new TechnicalException(Message.PACS_SERVER_NOT_AVAILABLE)))
 			.collectList()
-			.block();
+			.flatMap(pageList -> {
+				// Add current page in the accumulator
+				accumulator.addAll(pageList);
+				// If the retrieved page contains exactly the DICOM_WEB_PAGE_SIZE elements
+				// that means that there is maybe another page
+				// Otherwise last page, return the completed accumulator
+				return pageList.size() == DICOM_WEB_PAGE_SIZE
+						? retrieveDicomWebQueryResultsRequest(uriBuilderURIFunction, webClientGet,
+								offset + DICOM_WEB_PAGE_SIZE, accumulator)
+						: Mono.just(accumulator);
+			})
+			.timeout(Duration.ofSeconds(Long.parseLong(this.dicomWebTimeoutDuration)),
+					Mono.error(new TechnicalException(Message.PACS_SERVER_NOT_AVAILABLE)));
 	}
 
 	/**
@@ -753,11 +824,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 							this.defineSeriesDicomParamsFromStudyInstanceUid(study.getStudyInstanceUID()), false)
 					:
 			// Dicom-web query
-					this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientWadoRs(),
+					this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
 							uriBuilder -> uriBuilder
-								.path(EndPoint.STUDIES_SERIES_PATH.formatted(study.getStudyInstanceUID()))
-								.build(),
-							connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
+								.path(EndPoint.STUDIES_SERIES_PATH)
+								.build(study.getStudyInstanceUID()),
+							connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication);
 
 			// Retrieve series from attributes and update study
 			study.setSeries(seriesAttributes.stream()
@@ -785,15 +856,13 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 					this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.IMAGE,
 							this.defineSopInstanceDicomParamsFromStudySerieInstanceUids(study.getStudyInstanceUID(),
 									serie.getSeriesInstanceUID()),
-							false)
-					:
-			// Dicom-web query
-					this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientWadoRs(),
+							false) :
+					// Dicom-web query
+					 this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
 							uriBuilder -> uriBuilder
-								.path(EndPoint.STUDIES_SERIES_INSTANCES_PATH.formatted(study.getStudyInstanceUID(),
-										serie.getSeriesInstanceUID()))
-								.build(),
-							connector.getDicomWebConnector().getWadoRs().getAuthentication(), authentication);
+								.path(EndPoint.STUDIES_SERIES_INSTANCES_PATH)
+								.build(study.getStudyInstanceUID(),serie.getSeriesInstanceUID()),
+							connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication);
 
 			// Retrieve instances from attributes and update serie
 			serie.setInstances(sopInstancesAttributes.stream()
