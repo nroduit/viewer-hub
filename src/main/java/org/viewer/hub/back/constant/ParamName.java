@@ -46,7 +46,7 @@ public final class ParamName {
 
 	public static final String INCLUDE_FIELD = "includefield";
 
-	public static final String INCLUDE_FIELD_INSTANCE_ATTRIBUTES = "StudyInstanceUID, SeriesInstanceUID, SOPInstanceUID, InstanceNumber";
+	public static final String INCLUDE_FIELD_INSTANCE_ATTRIBUTES = "StudyInstanceUID,SeriesInstanceUID,SOPInstanceUID,InstanceNumber";
 
 	public static final Object INCLUDE_FIELD_SERIE_ATTRIBUTES = "StudyInstanceUID,SeriesInstanceUID,SeriesDescription,SeriesNumber,Modality";
 

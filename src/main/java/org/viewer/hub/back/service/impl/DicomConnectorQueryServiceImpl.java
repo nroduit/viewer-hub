@@ -179,7 +179,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * @param connector Connector
 	 * @param searchValues Search criteria
 	 * @param searchCriteriaType Level of search
-	 * @return List of patients found
+	 * @return Set of patients found
 	 */
 	private Set<Patient> retrieveDicomConnectorResults(ConnectorProperty connector, Set<String> searchValues,
 			SearchCriteriaType searchCriteriaType, Authentication authentication) {
@@ -211,7 +211,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * criteria
 	 * @param connector Connector
 	 * @param accessionNumbers Accession numbers to look for
-	 * @return List of patients found
+	 * @return Set of patients found
 	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromAccessionNumbers(ConnectorProperty connector,
 			Set<String> accessionNumbers, Authentication authentication) {
@@ -231,7 +231,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * Retrieve the list of patients found from dicom requests with patient ids criteria
 	 * @param connector Connector
 	 * @param patientIds Patient ids to look for
-	 * @return List of patients found
+	 * @return Set of patients found
 	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromPatientIds(ConnectorProperty connector,
 			Set<String> patientIds, Authentication authentication) {
@@ -251,7 +251,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * criteria
 	 * @param connector Connector
 	 * @param studyInstanceUids Study instance uids to look for
-	 * @return List of patients found
+	 * @return Set of patients found
 	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromStudyInstanceUids(ConnectorProperty connector,
 			Set<String> studyInstanceUids, Authentication authentication) {
@@ -272,7 +272,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * criteria
 	 * @param connector Connector
 	 * @param serieInstanceUids Serie instance uids to look for
-	 * @return List of patients found
+	 * @return Set of patients found
 	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromSerieInstanceUids(ConnectorProperty connector,
 			Set<String> serieInstanceUids, Authentication authentication) {
@@ -293,7 +293,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * criteria
 	 * @param connector Connector
 	 * @param sopInstanceUids Sop instance uids to look for
-	 * @return List of patients found
+	 * @return Set of patients found
 	 */
 	private Set<Patient> retrieveDicomConnectorResultsFromSopInstanceUids(ConnectorProperty connector,
 			Set<String> sopInstanceUids, Authentication authentication) {
@@ -319,7 +319,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
 		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
-				&& Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE))) {
+				&& (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE)
+				 || Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)))) {
 			// Retrieve sop instances
 			this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
 		}
