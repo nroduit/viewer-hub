@@ -512,10 +512,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 					connector, authentication);
 
 			// Qido-rs to retrieve study/serie attributes
-			if (instanceAttributes.getString(Tag.StudyInstanceUID) != null && instanceAttributes.getString(Tag.SeriesInstanceUID) != null) {
+			if (instanceAttributes.getString(Tag.StudyInstanceUID) != null
+					&& instanceAttributes.getString(Tag.SeriesInstanceUID) != null) {
 				// Serie attributes
 				Attributes serieAttributes = retrieveQidoRsSerieAttributesFromStudySerieUids(connector, authentication,
-						instanceAttributes.getString(Tag.SeriesInstanceUID), instanceAttributes.getString(Tag.StudyInstanceUID));
+						instanceAttributes.getString(Tag.SeriesInstanceUID),
+						instanceAttributes.getString(Tag.StudyInstanceUID));
 
 				// Study attributes
 				Attributes studyAttributes = retrieveQidoRsStudyAttributesFromStudyUid(connector, authentication,
