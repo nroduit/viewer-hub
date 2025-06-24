@@ -318,9 +318,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
-		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
-				&& (Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE)
-				 || Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)))) {
+		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB) && (Objects
+			.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE)
+				|| Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)))) {
 			// Retrieve sop instances
 			this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
 		}
@@ -496,8 +496,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private Patient retrieveDicomPatientStudySerieSopInstanceUidFromSopInstanceUid(String sopInstanceUid,
 			ConnectorProperty connector, Authentication authentication) {
-
 		List<Attributes> patientStudySerieSopInstanceAttributes = new ArrayList<>();
+
 		// Define query to retrieve patient,studies, serie, instance from sop instance uid
 		// and process dicom query
 		if (Objects.equals(connector.getType(), ConnectorType.DICOM)) {
@@ -511,18 +511,15 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			Attributes instanceAttributes = retrieveQidoRsInstanceAttributesFromSopInstanceUid(sopInstanceUid,
 					connector, authentication);
 
-			String studyUID = instanceAttributes.getString(Tag.StudyInstanceUID);
-			String serieUID = instanceAttributes.getString(Tag.SeriesInstanceUID);
-
 			// Qido-rs to retrieve study/serie attributes
-			if (studyUID != null && serieUID != null) {
+			if (instanceAttributes.getString(Tag.StudyInstanceUID) != null && instanceAttributes.getString(Tag.SeriesInstanceUID) != null) {
 				// Serie attributes
 				Attributes serieAttributes = retrieveQidoRsSerieAttributesFromStudySerieUids(connector, authentication,
-						serieUID, studyUID);
+						instanceAttributes.getString(Tag.SeriesInstanceUID), instanceAttributes.getString(Tag.StudyInstanceUID));
 
 				// Study attributes
 				Attributes studyAttributes = retrieveQidoRsStudyAttributesFromStudyUid(connector, authentication,
-						studyUID);
+						instanceAttributes.getString(Tag.StudyInstanceUID));
 
 				instanceAttributes.addAll(serieAttributes);
 				instanceAttributes.addAll(studyAttributes);
