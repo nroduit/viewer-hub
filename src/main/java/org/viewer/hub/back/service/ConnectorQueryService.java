@@ -29,6 +29,7 @@ public interface ConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param patientIds Patient ids to look for
 	 * @param searchCriteria Search criteria
+	 * @param authentication Authentication
 	 */
 	void buildFromPatientIds(Manifest manifest, Set<String> patientIds, SearchCriteria searchCriteria,
 			Authentication authentication);
@@ -38,6 +39,7 @@ public interface ConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param studyInstanceUids Study instance uids to look for
 	 * @param archives Archives
+	 * @param authentication Authentication
 	 */
 	void buildFromStudyInstanceUids(Manifest manifest, Set<String> studyInstanceUids, LinkedHashSet<String> archives,
 			Authentication authentication);
@@ -47,6 +49,7 @@ public interface ConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param studyAccessionNumbers Study accession numbers to look for
 	 * @param archives Archives
+	 * @param authentication Authentication
 	 */
 	void buildFromStudyAccessionNumbers(Manifest manifest, Set<String> studyAccessionNumbers,
 			LinkedHashSet<String> archives, Authentication authentication);
@@ -56,6 +59,7 @@ public interface ConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param seriesInstanceUids Serie instance uids numbers to look for
 	 * @param archives Archives
+	 * @param authentication Authentication
 	 */
 	void buildFromSeriesInstanceUids(Manifest manifest, Set<String> seriesInstanceUids, LinkedHashSet<String> archives,
 			Authentication authentication);
@@ -65,6 +69,7 @@ public interface ConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param sopInstanceUids Sop instance uids numbers to look for
 	 * @param archives Archives
+	 * @param authentication Authentication
 	 */
 	void buildFromSopInstanceUids(Manifest manifest, Set<String> sopInstanceUids, LinkedHashSet<String> archives,
 			Authentication authentication);

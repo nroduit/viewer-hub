@@ -29,6 +29,7 @@ public interface DicomConnectorQueryService {
 	 * @param patientIds Patient ids to look for
 	 * @param connector Connector properties
 	 * @param searchCriteria Search criteria
+	 * @param authentication Authentication
 	 */
 	void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds, ConnectorProperty connector,
 			SearchCriteria searchCriteria, Authentication authentication);
@@ -38,6 +39,7 @@ public interface DicomConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param studyInstanceUids Study instance uids to look for
 	 * @param connector Connector properties
+	 * @param authentication Authentication
 	 */
 	void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, Set<String> studyInstanceUids,
 			ConnectorProperty connector, Authentication authentication);
@@ -47,6 +49,7 @@ public interface DicomConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param studyAccessionNumbers Study accession numbers to look for
 	 * @param connector Connector properties
+	 * @param authentication Authentication
 	 */
 	void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, Set<String> studyAccessionNumbers,
 			ConnectorProperty connector, Authentication authentication);
@@ -56,6 +59,7 @@ public interface DicomConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param seriesInstanceUids Serie instance uids numbers to look for
 	 * @param connector Connector properties
+	 * @param authentication Authentication
 	 */
 	void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, Set<String> seriesInstanceUids,
 			ConnectorProperty connector, Authentication authentication);
@@ -65,6 +69,7 @@ public interface DicomConnectorQueryService {
 	 * @param manifest Manifest to fill
 	 * @param sopInstanceUids Sop instance uids numbers to look for
 	 * @param connector Connector properties
+	 * @param authentication Authentication
 	 */
 	void buildFromSopInstanceUidsDicomConnector(Manifest manifest, Set<String> sopInstanceUids,
 			ConnectorProperty connector, Authentication authentication);

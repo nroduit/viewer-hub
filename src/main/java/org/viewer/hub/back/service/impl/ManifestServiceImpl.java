@@ -14,12 +14,10 @@ package org.viewer.hub.back.service.impl;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.viewer.hub.back.enums.IHERequestType;
-import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.WeasisIHESearchCriteria;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
@@ -38,9 +36,6 @@ import java.util.Set;
 @Service
 @Slf4j
 public class ManifestServiceImpl implements ManifestService {
-
-	@Value("${connector.weasis-manifest-dicom-web-level-limit}")
-	private WeasisManifestDicomWebLevelLimitType weasisManifestDicomWebLevelLimitType;
 
 	// Services
 	private final CacheService cacheService;

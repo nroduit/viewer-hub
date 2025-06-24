@@ -76,7 +76,7 @@ logging:
 
 # - Timeout
 timeout:
-  dicom-web: 50 # Timeout 50 seconds
+  dicom-web: 90 # Timeout 90 seconds
 
 # - Eureka
 eureka:

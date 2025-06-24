@@ -388,6 +388,13 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return this.createPatientFromPatientStudySerieAttributes(patientStudySerieAttributes, connector);
 	}
 
+	/**
+	 * Retrieve serie attributes from serieUid by using Qido-Rs request
+	 * @param serieInstanceUid Serie Instance Uid
+	 * @param connector Connector to use
+	 * @param authentication Authentication
+	 * @return Attributes found
+	 */
 	private Attributes retrieveQidoRsSerieAttributesFromSerieUid(String serieInstanceUid, ConnectorProperty connector,
 			Authentication authentication) {
 		return this
@@ -531,6 +538,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				connector);
 	}
 
+
+	/**
+	 * Retrieve sop instance attributes from sop instance uid by using Qido-Rs request
+	 * @param sopInstanceUid Sop Instance Uid
+	 * @param connector Connector to use
+	 * @param authentication Authentication
+	 * @return Attributes found
+	 */
 	private Attributes retrieveQidoRsInstanceAttributesFromSopInstanceUid(String sopInstanceUid,
 			ConnectorProperty connector, Authentication authentication) {
 		return this
@@ -545,6 +560,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			.orElse(new Attributes());
 	}
 
+	/**
+	 * Retrieve serie attributes from study/serie uids by using Qido-Rs request
+	 * @param connector Connector to use
+	 * @param authentication Authentication
+	 * @param serieUID Serie Uid
+	 * @param studyUID Study Uid
+	 * @return Attributes found
+	 */
 	private Attributes retrieveQidoRsSerieAttributesFromStudySerieUids(ConnectorProperty connector,
 			Authentication authentication, String serieUID, String studyUID) {
 		return this
@@ -559,6 +582,13 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			.orElse(new Attributes());
 	}
 
+	/**
+	 * Retrieve study attributes from study uid by using Qido-Rs request
+	 * @param connector Connector to use
+	 * @param authentication Authentication
+	 * @param studyUID Study Uid
+	 * @return Attributes found
+	 */
 	private Attributes retrieveQidoRsStudyAttributesFromStudyUid(ConnectorProperty connector,
 			Authentication authentication, String studyUID) {
 		return this
@@ -573,6 +603,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			.orElse(new Attributes());
 	}
 
+	/**
+	 * Execute dicom-web queries
+	 * @param webClient WebClient
+	 * @param uriBuilderURIFunction Function containing uri to apply
+	 * @param connectorAuthenticationProperty ConnectorAuthenticationProperty
+	 * @param authentication Authentication
+	 * @return List<Attributes> found
+	 */
 	private List<Attributes> retrieveDicomWebQueryResults(WebClient webClient,
 			Function<UriBuilder, URI> uriBuilderURIFunction,
 			ConnectorAuthenticationProperty connectorAuthenticationProperty, Authentication authentication) {
@@ -595,6 +633,14 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		return retrieveDicomWebQueryResultsRequest(uriBuilderURIFunction, webClientGet, 0, new ArrayList<>()).block();
 	}
 
+	/**
+	 * Execute dicom-web queries using pagination by calling recursive method
+	 * @param uriBuilderURIFunction Function to determine uri
+	 * @param webClientGet GET WeClient
+	 * @param offset Pagination offset
+	 * @param accumulator Used to store the intermediate results when calling recursive method
+	 * @return attributes found
+	 */
 	private Mono<List<Attributes>> retrieveDicomWebQueryResultsRequest(Function<UriBuilder, URI> uriBuilderURIFunction,
 			WebClient.RequestHeadersUriSpec<?> webClientGet, int offset, List<Attributes> accumulator) {
 		// Recursive request
@@ -817,6 +863,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * Retrieve series from study instance uids and fill patient in parameter
 	 * @param patient Patient to fill
 	 * @param connector Connector
+	 * @param authentication Authentication
 	 */
 	private void retrieveDicomSeriesFromStudyInstanceUid(Patient patient, ConnectorProperty connector,
 			Authentication authentication) {
@@ -847,6 +894,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * Retrieve Sop instances from study/serie instance uids and fill patient in parameter
 	 * @param patient Patient to fill
 	 * @param connector Connector
+	 * @param authentication Authentication
 	 */
 	private void retrieveDicomSopInstancesFromStudySerieInstanceUids(Patient patient, ConnectorProperty connector,
 			Authentication authentication) {
