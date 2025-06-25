@@ -40,11 +40,12 @@
         <jackson.version>2.15.3</jackson.version>
         <h2.version>2.2.224</h2.version>
         <vaadin.version>24.6.5</vaadin.version>
-        <weasis-dicom-tools.version>5.29.0.2</weasis-dicom-tools.version>
+        <weasis-dicom-tools.version>5.32.0</weasis-dicom-tools.version>
         <maven.artifact.version>3.8.6</maven.artifact.version>
         <node.version>v23.6.0</node.version>
         <awssdk.version>2.21.29</awssdk.version>
         <io.awspring.cloud.version>3.2.1</io.awspring.cloud.version>
+        <jakarta-json.version>2.0.1</jakarta-json.version>
         <springdoc-openapi-starter-webmvc-ui.version>2.6.0</springdoc-openapi-starter-webmvc-ui.version>
     </properties>
 
@@ -132,6 +133,15 @@
             <groupId>com.fasterxml.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-properties</artifactId>
             <version>${jackson.version}</version>
+        </dependency>
+
+        <!-- ==== -->
+        <!-- Json -->
+        <!-- ==== -->
+        <dependency>
+            <groupId>org.glassfish</groupId>
+            <artifactId>jakarta.json</artifactId>
+            <version>${jakarta-json.version}</version>
         </dependency>
 
         <!-- ==================================-->

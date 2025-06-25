@@ -168,8 +168,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 				.forEach(study -> study.setSeries(dbConnectorResults.stream()
 					.filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
 					.map(rss -> new Serie(rss.getSeriesInstanceUid(), rss.getSeriesDescription(), rss.getSeriesNumber(),
-							rss.getModality(), connector.getWado().getTransferSyntaxUid(),
-							connector.getWado().getCompressionRate()))
+							rss.getModality(), connector.getWeasis().getManifest().getTransferSyntaxUid(),
+							connector.getWeasis().getManifest().getCompressionRate()))
 					.collect(Collectors.toSet()))));
 
 			// Instance

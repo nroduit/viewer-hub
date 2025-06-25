@@ -17,11 +17,11 @@ import reactor.netty.http.client.HttpClient;
 import java.util.Objects;
 
 /**
- * Configure the different web clients of the application
+ * Configure the different web clients for the Nexus Repository
  */
 @Configuration
 @Slf4j
-public class WebClientConfiguration {
+public class WebClientNexusRepositoryConfiguration {
 
 	@Value("${weasis.repository.url}")
 	private String repositoryUrl;
