@@ -540,7 +540,6 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				connector);
 	}
 
-
 	/**
 	 * Retrieve sop instance attributes from sop instance uid by using Qido-Rs request
 	 * @param sopInstanceUid Sop Instance Uid
@@ -640,7 +639,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * @param uriBuilderURIFunction Function to determine uri
 	 * @param webClientGet GET WeClient
 	 * @param offset Pagination offset
-	 * @param accumulator Used to store the intermediate results when calling recursive method
+	 * @param accumulator Used to store the intermediate results when calling recursive
+	 * method
 	 * @return attributes found
 	 */
 	private Mono<List<Attributes>> retrieveDicomWebQueryResultsRequest(Function<UriBuilder, URI> uriBuilderURIFunction,
