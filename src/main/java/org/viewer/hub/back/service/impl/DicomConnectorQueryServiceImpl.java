@@ -444,9 +444,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private Patient retrieveDicomPatientStudiesFromPatientId(String patientId, ConnectorProperty connector,
 			Authentication authentication) {
-		List<Attributes> patientStudiesAttributes;// Dicom request
-		// Dicom-web request
-		// Qido-rs to retrieve studies metadata
+		List<Attributes> patientStudiesAttributes;
+		// Dicom request
 		if (Objects.equals(connector.getType(), ConnectorType.DICOM)) {
 			patientStudiesAttributes = this.retrieveDicomQueryResults(connector, QueryRetrieveLevel.STUDY,
 					this.definePatientStudiesDicomParamsFromPatientId(patientId), false);
