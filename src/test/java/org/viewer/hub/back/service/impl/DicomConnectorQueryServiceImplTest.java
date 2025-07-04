@@ -32,8 +32,8 @@ import org.viewer.hub.back.config.properties.ConnectorConfigurationProperties;
 import org.viewer.hub.back.enums.ConnectorAuthType;
 import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
-import org.viewer.hub.back.model.manifest.DicomPatientSex;
 import org.viewer.hub.back.model.manifest.Manifest;
+import org.viewer.hub.back.model.patient.DicomPatientSex;
 import org.viewer.hub.back.model.property.ConnectorAuthenticationProperty;
 import org.viewer.hub.back.model.property.ConnectorDicomWebProperty;
 import org.viewer.hub.back.model.property.ConnectorProperty;
@@ -204,7 +204,7 @@ class DicomConnectorQueryServiceImplTest {
 		studyAccessionNumbers.add("studyAccessionNumber");
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
+		this.dicomConnectorQueryService.retrievePatientsFromStudyAccessionNumbersDicomConnector(studyAccessionNumbers,
 				this.dicomConnectorProperty, null);
 
 		// Test results
@@ -229,7 +229,7 @@ class DicomConnectorQueryServiceImplTest {
 					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromStudyAccessionNumbersDicomConnector(manifest, studyAccessionNumbers,
+		this.dicomConnectorQueryService.retrievePatientsFromStudyAccessionNumbersDicomConnector(studyAccessionNumbers,
 				this.dicomWebConnectorProperty, null);
 
 		// Test results
@@ -249,7 +249,7 @@ class DicomConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds,
+		this.dicomConnectorQueryService.retrievePatientsFromPatientIdsDicomConnector(patientIds,
 				this.dicomConnectorProperty, weasisSearchCriteria, null);
 
 		// Test results
@@ -274,7 +274,7 @@ class DicomConnectorQueryServiceImplTest {
 					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromPatientIdsDicomConnector(manifest, patientIds,
+		this.dicomConnectorQueryService.retrievePatientsFromPatientIdsDicomConnector(patientIds,
 				this.dicomWebConnectorProperty, weasisSearchCriteria, null);
 
 		// Test results
@@ -293,7 +293,7 @@ class DicomConnectorQueryServiceImplTest {
 		studyInstanceUids.add("studyInstanceUid");
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
+		this.dicomConnectorQueryService.retrievePatientsFromStudyInstanceUidsDicomConnector(studyInstanceUids,
 				this.dicomConnectorProperty, null);
 
 		// Test results
@@ -317,7 +317,7 @@ class DicomConnectorQueryServiceImplTest {
 					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromStudyInstanceUidsDicomConnector(manifest, studyInstanceUids,
+		this.dicomConnectorQueryService.retrievePatientsFromStudyInstanceUidsDicomConnector(studyInstanceUids,
 				this.dicomWebConnectorProperty, null);
 
 		// Test results
@@ -336,7 +336,7 @@ class DicomConnectorQueryServiceImplTest {
 		seriesInstanceUids.add("seriesInstanceUid");
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
+		this.dicomConnectorQueryService.retrievePatientsFromSeriesInstanceUidsDicomConnector(seriesInstanceUids,
 				this.dicomConnectorProperty, null);
 
 		// Test results
@@ -360,7 +360,7 @@ class DicomConnectorQueryServiceImplTest {
 					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"0020000D\":{\"vr\":\"UI\",\"Value\":[\"studyInstanceUID\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromSeriesInstanceUidsDicomConnector(manifest, seriesInstanceUids,
+		this.dicomConnectorQueryService.retrievePatientsFromSeriesInstanceUidsDicomConnector(seriesInstanceUids,
 				this.dicomWebConnectorProperty, null);
 
 		// Test results
@@ -379,7 +379,7 @@ class DicomConnectorQueryServiceImplTest {
 		sopInstanceUids.add("sopInstanceUid");
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
+		this.dicomConnectorQueryService.retrievePatientsFromSopInstanceUidsDicomConnector(sopInstanceUids,
 				this.dicomConnectorProperty, null);
 
 		// Test results
@@ -403,7 +403,7 @@ class DicomConnectorQueryServiceImplTest {
 					"[{\"00100020\":{\"vr\":\"LO\",\"Value\":[\"patientId\"]},\"0020000D\":{\"vr\":\"UI\",\"Value\":[\"studyInstanceUID\"]},\"0020000E\":{\"vr\":\"UI\",\"Value\":[\"serieInstanceUID\"]},\"00100040\":{\"vr\":\"CS\",\"Value\":[\"O\"]}}]"));
 
 		// Call service
-		this.dicomConnectorQueryService.buildFromSopInstanceUidsDicomConnector(manifest, sopInstanceUids,
+		this.dicomConnectorQueryService.retrievePatientsFromSopInstanceUidsDicomConnector(sopInstanceUids,
 				this.dicomWebConnectorProperty, null);
 
 		// Test results

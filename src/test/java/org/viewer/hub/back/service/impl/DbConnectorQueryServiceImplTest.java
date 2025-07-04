@@ -102,7 +102,7 @@ class DbConnectorQueryServiceImplTest {
 		studyAccessionNumbers.add("studyAccessionNumber");
 
 		// Call service
-		this.dbConnectorQueryService.buildFromStudyAccessionNumbersDbConnector(manifest, studyAccessionNumbers,
+		this.dbConnectorQueryService.retrievePatientsFromStudyAccessionNumbersDbConnector(studyAccessionNumbers,
 				this.connectorProperty);
 
 		// Test results
@@ -122,7 +122,7 @@ class DbConnectorQueryServiceImplTest {
 		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
 
 		// Call service
-		this.dbConnectorQueryService.buildFromPatientIdsDbConnector(manifest, patientIds, this.connectorProperty,
+		this.dbConnectorQueryService.retrievePatientsFromPatientIdsDbConnector(patientIds, this.connectorProperty,
 				weasisSearchCriteria);
 
 		// Test results
@@ -141,7 +141,7 @@ class DbConnectorQueryServiceImplTest {
 		studyInstanceUids.add("studyInstanceUids");
 
 		// Call service
-		this.dbConnectorQueryService.buildFromStudyInstanceUidsDbConnector(manifest, studyInstanceUids,
+		this.dbConnectorQueryService.retrievePatientsFromStudyInstanceUidsDbConnector(studyInstanceUids,
 				this.connectorProperty);
 
 		// Test results
@@ -160,7 +160,7 @@ class DbConnectorQueryServiceImplTest {
 		seriesInstanceUids.add("seriesInstanceUids");
 
 		// Call service
-		this.dbConnectorQueryService.buildFromSeriesInstanceUidsDbConnector(manifest, seriesInstanceUids,
+		this.dbConnectorQueryService.retrievePatientsFromSeriesInstanceUidsDbConnector(seriesInstanceUids,
 				this.connectorProperty);
 
 		// Test results
@@ -179,7 +179,7 @@ class DbConnectorQueryServiceImplTest {
 		sopInstanceUids.add("sopInstanceUids");
 
 		// Call service
-		this.dbConnectorQueryService.buildFromSopInstanceUidsDbConnector(manifest, sopInstanceUids,
+		this.dbConnectorQueryService.retrievePatientsFromSopInstanceUidsDbConnector(sopInstanceUids,
 				this.connectorProperty);
 
 		// Test results

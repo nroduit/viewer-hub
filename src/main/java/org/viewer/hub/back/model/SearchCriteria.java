@@ -16,7 +16,7 @@ import com.fasterxml.jackson.annotation.JsonSetter;
 import io.swagger.v3.oas.annotations.media.Schema;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-import org.viewer.hub.back.model.manifest.Patient;
+import org.viewer.hub.back.model.patient.Patient;
 import org.viewer.hub.back.model.validator.ExistingConnector;
 import org.viewer.hub.back.util.StringUtil;
 

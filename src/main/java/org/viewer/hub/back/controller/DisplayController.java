@@ -36,7 +36,7 @@ import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.WeasisIHESearchCriteria;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
 import org.viewer.hub.back.service.CryptographyService;
-import org.viewer.hub.back.service.DisplayService;
+import org.viewer.hub.back.service.WeasisDisplayService;
 import org.viewer.hub.back.util.InetUtil;
 
 /**
@@ -50,18 +50,19 @@ import org.viewer.hub.back.util.InetUtil;
 public class DisplayController {
 
 	// Services
-	private final DisplayService displayService;
+	private final WeasisDisplayService weasisDisplayService;
 
 	private final CryptographyService cryptographyService;
 
 	/**
 	 * Autowired constructor
-	 * @param displayService display service
+	 * @param weasisDisplayService display service
 	 * @param cryptographyService cryptography service
 	 */
 	@Autowired
-	public DisplayController(final DisplayService displayService, final CryptographyService cryptographyService) {
-		this.displayService = displayService;
+	public DisplayController(final WeasisDisplayService weasisDisplayService,
+			final CryptographyService cryptographyService) {
+		this.weasisDisplayService = weasisDisplayService;
 		this.cryptographyService = cryptographyService;
 	}
 
@@ -88,7 +89,8 @@ public class DisplayController {
 
 		// If encoding enabled decode values
 		this.cryptographyService.decode(weasisIHESearchCriteria);
-		return new RedirectView(this.displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
+		return new RedirectView(
+				this.weasisDisplayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, authentication));
 	}
 
 	/**
@@ -140,7 +142,8 @@ public class DisplayController {
 
 		// If encoding enabled decode values
 		this.cryptographyService.decode(weasisSearchCriteria);
-		return new RedirectView(this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
+		return new RedirectView(
+				this.weasisDisplayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, authentication));
 	}
 
 	/**

@@ -26,7 +26,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.model.manifest.Manifest;
-import org.viewer.hub.back.service.ManifestService;
+import org.viewer.hub.back.service.WeasisService;
 import org.viewer.hub.back.util.DateTimeUtil;
 import org.viewer.hub.back.util.JacksonUtil;
 import org.viewer.hub.back.util.Retryable;
@@ -46,14 +46,14 @@ import static net.logstash.logback.argument.StructuredArguments.kv;
 public class ManifestController {
 
 	// Services
-	private final ManifestService manifestService;
+	private final WeasisService manifestService;
 
 	/**
 	 * Autowired constructor
 	 * @param manifestService manifest service
 	 */
 	@Autowired
-	public ManifestController(final ManifestService manifestService) {
+	public ManifestController(final WeasisService manifestService) {
 		this.manifestService = manifestService;
 	}
 

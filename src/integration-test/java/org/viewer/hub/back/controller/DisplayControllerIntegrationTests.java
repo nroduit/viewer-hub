@@ -34,7 +34,7 @@ import org.viewer.hub.back.enums.IHERequestType;
 import org.viewer.hub.back.model.WeasisIHESearchCriteria;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
 import org.viewer.hub.back.service.CryptographyService;
-import org.viewer.hub.back.service.DisplayService;
+import org.viewer.hub.back.service.WeasisDisplayService;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -47,7 +47,7 @@ class DisplayControllerIntegrationTests {
 	private MockMvc mockMvc;
 
 	@MockBean
-	private DisplayService displayService;
+	private WeasisDisplayService displayService;
 
 	@MockBean
 	private CryptographyService cryptographyService;

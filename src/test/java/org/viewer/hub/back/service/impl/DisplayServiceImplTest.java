@@ -20,8 +20,8 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
 import org.viewer.hub.back.service.CacheService;
-import org.viewer.hub.back.service.DisplayService;
-import org.viewer.hub.back.service.ManifestService;
+import org.viewer.hub.back.service.WeasisDisplayService;
+import org.viewer.hub.back.service.WeasisService;
 
 import java.util.List;
 
@@ -33,13 +33,13 @@ class DisplayServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
 
-	private final ManifestService manifestServiceMock = Mockito.mock(ManifestService.class);
+	private final WeasisService manifestServiceMock = Mockito.mock(WeasisService.class);
 
-	private DisplayService displayService;
+	private WeasisDisplayService displayService;
 
 	@BeforeEach
 	public void setUp() {
-		this.displayService = new DisplayServiceImpl(this.cacheServiceMock, this.manifestServiceMock);
+		this.displayService = new WeasisDisplayServiceImpl(this.cacheServiceMock, this.manifestServiceMock);
 		ReflectionTestUtils.setField(this.displayService, "viewerHubServerUrl", "http://test.com");
 	}
 

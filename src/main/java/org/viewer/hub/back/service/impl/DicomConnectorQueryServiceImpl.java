@@ -40,12 +40,11 @@ import org.viewer.hub.back.enums.HeaderType;
 import org.viewer.hub.back.enums.SearchCriteriaType;
 import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.SearchCriteria;
-import org.viewer.hub.back.model.manifest.DicomPatientSex;
-import org.viewer.hub.back.model.manifest.Instance;
-import org.viewer.hub.back.model.manifest.Manifest;
-import org.viewer.hub.back.model.manifest.Patient;
-import org.viewer.hub.back.model.manifest.Serie;
-import org.viewer.hub.back.model.manifest.Study;
+import org.viewer.hub.back.model.patient.DicomPatientSex;
+import org.viewer.hub.back.model.patient.Instance;
+import org.viewer.hub.back.model.patient.Patient;
+import org.viewer.hub.back.model.patient.Serie;
+import org.viewer.hub.back.model.patient.Study;
 import org.viewer.hub.back.model.property.ConnectorAuthenticationProperty;
 import org.viewer.hub.back.model.property.ConnectorProperty;
 import org.viewer.hub.back.service.DicomConnectorQueryService;
@@ -109,56 +108,41 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	}
 
 	@Override
-	public void buildFromStudyAccessionNumbersDicomConnector(Manifest manifest, Set<String> studyAccessionNumbers,
+	public Set<Patient> retrievePatientsFromStudyAccessionNumbersDicomConnector(Set<String> studyAccessionNumbers,
 			@Valid ConnectorProperty connector, Authentication authentication) {
-		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, studyAccessionNumbers,
-				SearchCriteriaType.ACCESSION_NUMBER, authentication);
-
-		// Update manifest with patients found
-		manifest.update(patientsFound, connector);
+		return this.retrieveDicomConnectorResults(connector, studyAccessionNumbers, SearchCriteriaType.ACCESSION_NUMBER,
+				authentication);
 	}
 
 	@Override
-	public void buildFromPatientIdsDicomConnector(Manifest manifest, Set<String> patientIds,
+	public Set<Patient> retrievePatientsFromPatientIdsDicomConnector(Set<String> patientIds,
 			@Valid ConnectorProperty connector, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, patientIds,
 				SearchCriteriaType.PATIENT_ID, authentication);
 
 		// Apply patient request filters
-		patientsFound = searchCriteria.applyPatientRequestSearchCriteriaFilters(patientsFound);
-
-		// Update manifest with patients found
-		manifest.update(patientsFound, connector);
+		return searchCriteria.applyPatientRequestSearchCriteriaFilters(patientsFound);
 	}
 
 	@Override
-	public void buildFromStudyInstanceUidsDicomConnector(Manifest manifest, Set<String> studyInstanceUids,
+	public Set<Patient> retrievePatientsFromStudyInstanceUidsDicomConnector(Set<String> studyInstanceUids,
 			@Valid ConnectorProperty connector, Authentication authentication) {
-		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, studyInstanceUids,
-				SearchCriteriaType.STUDY_INSTANCE_UID, authentication);
-
-		// Update manifest with patients found
-		manifest.update(patientsFound, connector);
+		return this.retrieveDicomConnectorResults(connector, studyInstanceUids, SearchCriteriaType.STUDY_INSTANCE_UID,
+				authentication);
 	}
 
 	@Override
-	public void buildFromSeriesInstanceUidsDicomConnector(Manifest manifest, Set<String> seriesInstanceUids,
+	public Set<Patient> retrievePatientsFromSeriesInstanceUidsDicomConnector(Set<String> seriesInstanceUids,
 			@Valid ConnectorProperty connector, Authentication authentication) {
-		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, seriesInstanceUids,
-				SearchCriteriaType.SERIE_INSTANCE_UID, authentication);
-
-		// Update manifest with patients found
-		manifest.update(patientsFound, connector);
+		return this.retrieveDicomConnectorResults(connector, seriesInstanceUids, SearchCriteriaType.SERIE_INSTANCE_UID,
+				authentication);
 	}
 
 	@Override
-	public void buildFromSopInstanceUidsDicomConnector(Manifest manifest, Set<String> sopInstanceUids,
+	public Set<Patient> retrievePatientsFromSopInstanceUidsDicomConnector(Set<String> sopInstanceUids,
 			@Valid ConnectorProperty connector, Authentication authentication) {
-		Set<Patient> patientsFound = this.retrieveDicomConnectorResults(connector, sopInstanceUids,
-				SearchCriteriaType.SOP_INSTANCE_UID, authentication);
-
-		// Update manifest with patients found
-		manifest.update(patientsFound, connector);
+		return this.retrieveDicomConnectorResults(connector, sopInstanceUids, SearchCriteriaType.SOP_INSTANCE_UID,
+				authentication);
 	}
 
 	@PostConstruct

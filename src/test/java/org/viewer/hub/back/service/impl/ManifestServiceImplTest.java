@@ -21,8 +21,8 @@ import org.viewer.hub.back.enums.IHERequestType;
 import org.viewer.hub.back.model.WeasisIHESearchCriteria;
 import org.viewer.hub.back.model.WeasisSearchCriteria;
 import org.viewer.hub.back.service.CacheService;
-import org.viewer.hub.back.service.ConnectorQueryService;
 import org.viewer.hub.back.service.SecurityService;
+import org.viewer.hub.back.service.WeasisConnectorQueryService;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -31,13 +31,14 @@ class ManifestServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
 
-	private final ConnectorQueryService connectorQueryServiceMock = Mockito.mock(ConnectorQueryService.class);
+	private final WeasisConnectorQueryService connectorQueryServiceMock = Mockito
+		.mock(WeasisConnectorQueryService.class);
 
 	@Mock
 
 	private SecurityService securityServiceMock;
 
-	private ManifestServiceImpl manifestService;
+	private WeasisServiceImpl manifestService;
 
 	AutoCloseable openMocks;
 
@@ -46,7 +47,7 @@ class ManifestServiceImplTest {
 
 		openMocks = MockitoAnnotations.openMocks(this);
 
-		this.manifestService = new ManifestServiceImpl(this.cacheServiceMock, this.connectorQueryServiceMock,
+		this.manifestService = new WeasisServiceImpl(this.cacheServiceMock, this.connectorQueryServiceMock,
 				this.securityServiceMock);
 	}
 

@@ -24,8 +24,8 @@ import org.viewer.hub.back.constant.ParamName;
 import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.manifest.Manifest;
 import org.viewer.hub.back.service.CacheService;
-import org.viewer.hub.back.service.DisplayService;
-import org.viewer.hub.back.service.ManifestService;
+import org.viewer.hub.back.service.WeasisDisplayService;
+import org.viewer.hub.back.service.WeasisService;
 import org.viewer.hub.back.util.StringUtil;
 
 import java.net.URLEncoder;
@@ -34,20 +34,20 @@ import java.time.LocalDateTime;
 
 @Service
 @Slf4j
-public class DisplayServiceImpl implements DisplayService {
+public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 
 	// Services
 	private final CacheService cacheService;
 
-	private final ManifestService manifestService;
+	private final WeasisService weasisService;
 
 	@Value("${viewer-hub.server.url}")
 	private String viewerHubServerUrl;
 
 	@Autowired
-	public DisplayServiceImpl(final CacheService cacheService, final ManifestService manifestService) {
+	public WeasisDisplayServiceImpl(final CacheService cacheService, final WeasisService weasisService) {
 		this.cacheService = cacheService;
-		this.manifestService = manifestService;
+		this.weasisService = weasisService;
 	}
 
 	@Override
@@ -64,7 +64,7 @@ public class DisplayServiceImpl implements DisplayService {
 		if (!isBuildInProgress) {
 			// Case no manifest built yet: build the manifest asynchronously
 			if (manifest == null) {
-				this.manifestService.buildManifest(key, searchCriteria, authentication);
+				this.weasisService.buildManifest(key, searchCriteria, authentication);
 			}
 			// Case manifest already built and in the cache: reset structured arguments
 			// for monitoring
