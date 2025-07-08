@@ -36,9 +36,9 @@ import org.viewer.hub.back.constant.ParamName;
 import org.viewer.hub.back.controller.exception.TechnicalException;
 import org.viewer.hub.back.enums.ConnectorAuthType;
 import org.viewer.hub.back.enums.ConnectorType;
+import org.viewer.hub.back.enums.DicomWebLevelLimitType;
 import org.viewer.hub.back.enums.HeaderType;
 import org.viewer.hub.back.enums.SearchCriteriaType;
-import org.viewer.hub.back.enums.WeasisManifestDicomWebLevelLimitType;
 import org.viewer.hub.back.model.patient.DicomPatientSex;
 import org.viewer.hub.back.model.patient.Instance;
 import org.viewer.hub.back.model.patient.Patient;
@@ -89,8 +89,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Value("${timeout.dicom-web}")
 	private String dicomWebTimeoutDuration;
 
-	@Value("${connector.weasis-manifest-dicom-web-level-limit}")
-	private WeasisManifestDicomWebLevelLimitType weasisManifestDicomWebLevelLimitType;
+	@Value("${connector.dicom-web-level-limit}")
+	private DicomWebLevelLimitType dicomWebLevelLimitType;
 
 	/**
 	 * Autowired constructor.
@@ -303,8 +303,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
 		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB) && (Objects
-			.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE)
-				|| Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY)))) {
+			.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.SERIE)
+				|| Objects.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.STUDY)))) {
 			// Retrieve sop instances
 			this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
 		}
@@ -323,12 +323,12 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private void retrieveDicomSeriesSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
 		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
-				&& Objects.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.STUDY))) {
+				&& Objects.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.STUDY))) {
 			// Retrieve series
 			this.retrieveDicomSeriesFromStudyInstanceUid(patient, connector, authentication);
 
 			if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB) && Objects
-				.equals(weasisManifestDicomWebLevelLimitType, WeasisManifestDicomWebLevelLimitType.SERIE))) {
+				.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.SERIE))) {
 				// Retrieve sop instances
 				this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
 			}
