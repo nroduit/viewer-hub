@@ -20,6 +20,7 @@ import org.viewer.hub.back.enums.IHERequestType;
 import org.viewer.hub.back.model.validator.RequiredIHEParameter;
 import org.viewer.hub.back.util.StringUtil;
 
+import java.io.Serial;
 import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
@@ -32,6 +33,9 @@ import java.util.Set;
 @ToString
 @EqualsAndHashCode(callSuper = true)
 public class IHESearchCriteria extends SearchCriteria {
+
+	@Serial
+	private static final long serialVersionUID = 6842437540541176730L;
 
 	@Setter
 	@Schema(description = "IHE request type. Value can only be STUDY or PATIENT", name = "requestType",

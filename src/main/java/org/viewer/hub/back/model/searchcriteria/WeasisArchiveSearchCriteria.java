@@ -19,6 +19,7 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.io.Serial;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -28,6 +29,9 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode(callSuper = true)
 public class WeasisArchiveSearchCriteria extends ArchiveSearchCriteria {
+
+	@Serial
+	private static final long serialVersionUID = 2599354478322159888L;
 
 	@Schema(description = "Used to modify the properties of the launcher", name = "pro", type = "List<String>",
 			example = "weasis.export.dicom true")

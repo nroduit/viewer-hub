@@ -18,6 +18,7 @@ import lombok.Getter;
 import lombok.ToString;
 import org.viewer.hub.back.util.StringUtil;
 
+import java.io.Serial;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -30,6 +31,9 @@ import java.util.Set;
 @ToString
 @EqualsAndHashCode(callSuper = true)
 public class ArchiveSearchCriteria extends SearchCriteria {
+
+	@Serial
+	private static final long serialVersionUID = 7032216009372539489L;
 
 	@Schema(description = "Patient Ids to look for", name = "patientID", type = "Set<String>", example = "123,456,789")
 	private Set<String> patientID;
