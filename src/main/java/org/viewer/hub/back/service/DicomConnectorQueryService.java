@@ -13,9 +13,9 @@ package org.viewer.hub.back.service;
 
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
-import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.patient.Patient;
 import org.viewer.hub.back.model.property.ConnectorProperty;
+import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 
 import java.util.Set;
 

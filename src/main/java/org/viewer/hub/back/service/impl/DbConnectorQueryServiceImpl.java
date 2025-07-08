@@ -20,7 +20,6 @@ import org.springframework.jdbc.core.namedparam.SqlParameterSource;
 import org.springframework.stereotype.Service;
 import org.viewer.hub.back.config.tenant.TenantIdentifierResolver;
 import org.viewer.hub.back.constant.DbQueryConstant;
-import org.viewer.hub.back.model.SearchCriteria;
 import org.viewer.hub.back.model.connector.DbConnectorResult;
 import org.viewer.hub.back.model.patient.DicomPatientSex;
 import org.viewer.hub.back.model.patient.Instance;
@@ -28,6 +27,7 @@ import org.viewer.hub.back.model.patient.Patient;
 import org.viewer.hub.back.model.patient.Serie;
 import org.viewer.hub.back.model.patient.Study;
 import org.viewer.hub.back.model.property.ConnectorProperty;
+import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 import org.viewer.hub.back.service.DbConnectorQueryService;
 
 import java.util.HashSet;

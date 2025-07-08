@@ -18,10 +18,11 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
 import org.viewer.hub.back.enums.IHERequestType;
-import org.viewer.hub.back.model.SearchCriteria;
-import org.viewer.hub.back.model.WeasisIHESearchCriteria;
-import org.viewer.hub.back.model.WeasisSearchCriteria;
 import org.viewer.hub.back.model.manifest.Manifest;
+import org.viewer.hub.back.model.searchcriteria.IHESearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.WeasisArchiveSearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.WeasisIHESearchCriteria;
 import org.viewer.hub.back.service.CacheService;
 import org.viewer.hub.back.service.SecurityService;
 import org.viewer.hub.back.service.WeasisConnectorQueryService;
@@ -66,10 +67,10 @@ public class WeasisServiceImpl implements WeasisService {
 	// When working should use SecurityContextHolder.getContext().getAuthentication()
 	public void buildManifest(String key, @Valid SearchCriteria searchCriteria, Authentication authentication) {
 		// Build the manifest depending on the configured connectors
-		Manifest manifest = searchCriteria instanceof WeasisIHESearchCriteria
+		Manifest manifest = searchCriteria instanceof IHESearchCriteria
 				? this.buildManifestWithIHESearchCriteria((WeasisIHESearchCriteria) searchCriteria, authentication, key)
-				: this.buildManifestWithoutIHESearchCriteria((WeasisSearchCriteria) searchCriteria, authentication,
-						key);
+				: this.buildManifestWithoutIHESearchCriteria((WeasisArchiveSearchCriteria) searchCriteria,
+						authentication, key);
 
 		// Update the build duration
 		manifest.setBuildDuration(DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest()));
@@ -92,7 +93,7 @@ public class WeasisServiceImpl implements WeasisService {
 	 * basic or oAuth2 wado parameters should be used
 	 * @return Manifest built
 	 */
-	private Manifest buildManifestWithoutIHESearchCriteria(WeasisSearchCriteria searchCriteria,
+	private Manifest buildManifestWithoutIHESearchCriteria(WeasisArchiveSearchCriteria searchCriteria,
 			Authentication authentication, String key) {
 		LOG.debug("Building manifest without IHE search criteria");
 		Manifest manifest = new Manifest(authentication != null, searchCriteria);

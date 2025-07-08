@@ -12,7 +12,7 @@
 package org.viewer.hub.back.service;
 
 import org.springframework.security.core.Authentication;
-import org.viewer.hub.back.model.SearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 
 /**
  * Service used to launch the application Weasis

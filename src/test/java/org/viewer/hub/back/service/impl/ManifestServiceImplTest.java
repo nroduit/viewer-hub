@@ -18,8 +18,8 @@ import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.MockitoAnnotations;
 import org.viewer.hub.back.enums.IHERequestType;
-import org.viewer.hub.back.model.WeasisIHESearchCriteria;
-import org.viewer.hub.back.model.WeasisSearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.WeasisArchiveSearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.WeasisIHESearchCriteria;
 import org.viewer.hub.back.service.CacheService;
 import org.viewer.hub.back.service.SecurityService;
 import org.viewer.hub.back.service.WeasisConnectorQueryService;
@@ -60,7 +60,7 @@ class ManifestServiceImplTest {
 	void when_buildingManifestWithoutIHE_with_weasisSearchCriteria_should_putManifestInCache() {
 
 		// Init data
-		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 
 		// Call service
 		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
@@ -74,7 +74,7 @@ class ManifestServiceImplTest {
 	void when_buildingManifestWithoutIHE_with_sopInstanceUids_should_callCorrespondingMethod() {
 
 		// Init data
-		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 		weasisSearchCriteria.setObjectUID(new LinkedHashSet<>(List.of("objectUid")));
 
 		// Call service
@@ -89,7 +89,7 @@ class ManifestServiceImplTest {
 	void when_buildingManifestWithoutIHE_with_serieInstanceUids_should_callCorrespondingMethod() {
 
 		// Init data
-		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 		weasisSearchCriteria.setSeriesUID(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
@@ -104,7 +104,7 @@ class ManifestServiceImplTest {
 	void when_buildingManifestWithoutIHE_with_studyAccessionsNumber_should_callCorrespondingMethod() {
 
 		// Init data
-		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 		weasisSearchCriteria.setAccessionNumber(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
@@ -119,7 +119,7 @@ class ManifestServiceImplTest {
 	void when_buildingManifestWithoutIHE_with_studyUids_should_callCorrespondingMethod() {
 
 		// Init data
-		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 		weasisSearchCriteria.setStudyUID(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
@@ -134,7 +134,7 @@ class ManifestServiceImplTest {
 	void when_buildingManifestWithoutIHE_with_patientIds_should_callCorrespondingMethod() {
 
 		// Init data
-		WeasisSearchCriteria weasisSearchCriteria = new WeasisSearchCriteria();
+		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 		weasisSearchCriteria.setPatientID(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
