@@ -302,9 +302,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 */
 	private void retrieveDicomSopInstancesAndUpdatePatients(ConnectorProperty connector, Set<Patient> patients,
 			Patient patient, Authentication authentication) {
-		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB) && (Objects
-			.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.SERIE)
-				|| Objects.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.STUDY)))) {
+		if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
+				&& (Objects.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.SERIE)
+						|| Objects.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.STUDY)))) {
 			// Retrieve sop instances
 			this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
 		}
@@ -327,8 +327,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			// Retrieve series
 			this.retrieveDicomSeriesFromStudyInstanceUid(patient, connector, authentication);
 
-			if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB) && Objects
-				.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.SERIE))) {
+			if (!(Objects.equals(connector.getType(), ConnectorType.DICOM_WEB)
+					&& Objects.equals(dicomWebLevelLimitType, DicomWebLevelLimitType.SERIE))) {
 				// Retrieve sop instances
 				this.retrieveDicomSopInstancesFromStudySerieInstanceUids(patient, connector, authentication);
 			}
