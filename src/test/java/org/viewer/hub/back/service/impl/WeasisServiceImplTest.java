@@ -27,7 +27,7 @@ import org.viewer.hub.back.service.WeasisConnectorQueryService;
 import java.util.LinkedHashSet;
 import java.util.List;
 
-class ManifestServiceImplTest {
+class WeasisServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
 
@@ -38,7 +38,7 @@ class ManifestServiceImplTest {
 
 	private SecurityService securityServiceMock;
 
-	private WeasisServiceImpl manifestService;
+	private WeasisServiceImpl weasisService;
 
 	AutoCloseable openMocks;
 
@@ -47,7 +47,7 @@ class ManifestServiceImplTest {
 
 		openMocks = MockitoAnnotations.openMocks(this);
 
-		this.manifestService = new WeasisServiceImpl(this.cacheServiceMock, this.connectorQueryServiceMock,
+		this.weasisService = new WeasisServiceImpl(this.cacheServiceMock, this.connectorQueryServiceMock,
 				this.securityServiceMock);
 	}
 
@@ -63,7 +63,7 @@ class ManifestServiceImplTest {
 		WeasisArchiveSearchCriteria weasisSearchCriteria = new WeasisArchiveSearchCriteria();
 
 		// Call service
-		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
+		this.weasisService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.cacheServiceMock, Mockito.atLeastOnce())
@@ -78,7 +78,7 @@ class ManifestServiceImplTest {
 		weasisSearchCriteria.setObjectUID(new LinkedHashSet<>(List.of("objectUid")));
 
 		// Call service
-		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
+		this.weasisService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -93,7 +93,7 @@ class ManifestServiceImplTest {
 		weasisSearchCriteria.setSeriesUID(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
-		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
+		this.weasisService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -108,7 +108,7 @@ class ManifestServiceImplTest {
 		weasisSearchCriteria.setAccessionNumber(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
-		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
+		this.weasisService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -123,7 +123,7 @@ class ManifestServiceImplTest {
 		weasisSearchCriteria.setStudyUID(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
-		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
+		this.weasisService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -138,7 +138,7 @@ class ManifestServiceImplTest {
 		weasisSearchCriteria.setPatientID(new LinkedHashSet<>(List.of("uid")));
 
 		// Call service
-		this.manifestService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
+		this.weasisService.buildManifest("testWithoutIHE", weasisSearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -152,7 +152,7 @@ class ManifestServiceImplTest {
 		WeasisIHESearchCriteria weasisIHESearchCriteria = new WeasisIHESearchCriteria();
 
 		// Call service
-		this.manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
+		this.weasisService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.cacheServiceMock, Mockito.atLeastOnce())
@@ -168,7 +168,7 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setRequestType(IHERequestType.STUDY);
 
 		// Call service
-		this.manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
+		this.weasisService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -184,7 +184,7 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setRequestType(IHERequestType.STUDY);
 
 		// Call service
-		this.manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
+		this.weasisService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -200,7 +200,7 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setRequestType(IHERequestType.STUDY);
 
 		// Call service
-		this.manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
+		this.weasisService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.never())
@@ -216,7 +216,7 @@ class ManifestServiceImplTest {
 		weasisIHESearchCriteria.setRequestType(IHERequestType.PATIENT);
 
 		// Call service
-		this.manifestService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
+		this.weasisService.buildManifest("testWithIHE", weasisIHESearchCriteria, null);
 
 		// Test results
 		Mockito.verify(this.connectorQueryServiceMock, Mockito.atLeastOnce())
@@ -227,7 +227,7 @@ class ManifestServiceImplTest {
 	void when_retrievingManifest_should_putGetManifestFromCache() {
 
 		// Call service
-		this.manifestService.retrieveManifest("testWithoutIHE");
+		this.weasisService.retrieveManifest("testWithoutIHE");
 
 		// Test results
 		Mockito.verify(this.cacheServiceMock, Mockito.atLeastOnce()).getManifest(Mockito.anyString());
