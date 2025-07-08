@@ -10,8 +10,6 @@
  */
 package org.viewer.hub.front.views.bundle.repository.component;
 
-import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.GridVariant;
@@ -23,13 +21,10 @@ import com.vaadin.flow.data.renderer.ComponentRenderer;
 import com.vaadin.flow.data.value.ValueChangeMode;
 import lombok.Getter;
 import lombok.Setter;
-import org.apache.maven.artifact.versioning.ComparableVersion;
-import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.model.asset.WeasisAssetModel;
 import org.viewer.hub.back.util.DateTimeUtil;
 import org.viewer.hub.back.util.StringUtil;
 import org.viewer.hub.front.components.UIUtil;
-import org.viewer.hub.front.views.bundle.override.component.OverrideConfigGridItemDetail;
 import org.viewer.hub.front.views.bundle.repository.WeasisAssetDataProvider;
 
 import java.time.format.DateTimeFormatter;
