@@ -158,7 +158,7 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 				.forEach(study -> study.getSeries()
 					.forEach(serie -> serie.setInstances(dbConnectorResults.stream()
 						.filter(rs -> Objects.equals(rs.getSeriesInstanceUid(), serie.getSeriesInstanceUID()))
-						.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getInstanceNumber()))
+						.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getSopClassUid(), rss.getInstanceNumber(), null))
 						.collect(Collectors.toSet())))));
 		}
 

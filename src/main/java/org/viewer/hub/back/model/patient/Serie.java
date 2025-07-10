@@ -57,6 +57,12 @@ public class Serie implements Serializable {
 	@JacksonXmlProperty(isAttribute = true, localName = "Modality")
 	private String modality;
 
+	@JacksonXmlProperty(isAttribute = true, localName = "SeriesDate")
+	private String seriesDate;
+
+	@JacksonXmlProperty(isAttribute = true, localName = "SeriesTime")
+	private String seriesTime;
+
 	@JacksonXmlProperty(isAttribute = true, localName = "WadoTransferSyntaxUID")
 	@JsonInclude(Include.NON_EMPTY)
 	private String wadoTransferSyntaxUID;
