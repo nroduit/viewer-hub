@@ -808,9 +808,11 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * @return Instance created
 	 */
 	private Instance buildSopInstanceFromAttribute(Attributes patientStudySerieSopInstanceAttribute) {
-		return new Instance(patientStudySerieSopInstanceAttribute.getString(Tag.SOPInstanceUID), patientStudySerieSopInstanceAttribute.getString(Tag.SOPClassUID),
+		return new Instance(patientStudySerieSopInstanceAttribute.getString(Tag.SOPInstanceUID),
+				patientStudySerieSopInstanceAttribute.getString(Tag.SOPClassUID),
 				patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber) != null
-						? Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)) : null, null);
+						? Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)) : null,
+				null);
 	}
 
 	/**
@@ -871,8 +873,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			study.setSeries(seriesAttributes.stream()
 				.map(s -> new Serie(s.getString(Tag.SeriesInstanceUID), s.getString(Tag.SeriesDescription),
 						s.getString(Tag.SeriesNumber) == null ? null : Integer.parseInt(s.getString(Tag.SeriesNumber)),
-						s.getString(Tag.Modality),
-						DateTimeUtil.toLocalDate(s.getDate(Tag.SeriesDate)),
+						s.getString(Tag.Modality), DateTimeUtil.toLocalDate(s.getDate(Tag.SeriesDate)),
 						DateTimeUtil.toLocalTime(s.getDate(Tag.SeriesTime)),
 						connector.getWeasis().getManifest().getTransferSyntaxUid(),
 						connector.getWeasis().getManifest().getCompressionRate()))
@@ -909,7 +910,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			serie.setInstances(sopInstancesAttributes.stream()
 				.map(s -> new Instance(s.getString(Tag.SOPInstanceUID), s.getString(Tag.SOPClassUID),
 						s.getString(Tag.InstanceNumber) == null ? null
-								: Integer.parseInt(s.getString(Tag.InstanceNumber)), null))
+								: Integer.parseInt(s.getString(Tag.InstanceNumber)),
+						null))
 				.collect(Collectors.toSet()));
 		}));
 	}

@@ -79,7 +79,7 @@ public class Serie implements Serializable {
 	private String directDownloadThumbnail;
 
 	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality,
-				 LocalDate seriesDate, LocalTime seriesTime, String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
+			LocalDate seriesDate, LocalTime seriesTime, String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
 		this.seriesInstanceUID = seriesInstanceUID;
 		this.seriesDescription = seriesDescription;
 		this.seriesNumber = seriesNumber;

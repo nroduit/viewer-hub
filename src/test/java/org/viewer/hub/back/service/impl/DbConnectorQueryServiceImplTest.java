@@ -61,8 +61,8 @@ class DbConnectorQueryServiceImplTest {
 		DbConnectorResult dbConnectorResult = new DbConnectorResult("patientName", "patientId",
 				LocalDate.of(2023, 1, 1), "O", "studyInstanceUid", "studyId", LocalDate.of(2023, 1, 1),
 				"accessionNumber", "referringPhysicianName", "studyDescription", "seriesInstanceUid", "modality",
-				LocalDate.of(2025, 1, 1), LocalTime.of(23,59,0),
-				"seriesDescription", 2, "sopInstanceUid", "sopClassUid",1);
+				LocalDate.of(2025, 1, 1), LocalTime.of(23, 59, 0), "seriesDescription", 2, "sopInstanceUid",
+				"sopClassUid", 1);
 		dbConnectorResults.add(dbConnectorResult);
 
 		Mockito

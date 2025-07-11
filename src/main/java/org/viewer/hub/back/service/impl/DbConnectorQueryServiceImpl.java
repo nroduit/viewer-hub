@@ -149,7 +149,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 				.forEach(study -> study.setSeries(dbConnectorResults.stream()
 					.filter(rs -> Objects.equals(rs.getStudyInstanceUid(), study.getStudyInstanceUID()))
 					.map(rss -> new Serie(rss.getSeriesInstanceUid(), rss.getSeriesDescription(), rss.getSeriesNumber(),
-							rss.getModality(), rss.getSeriesDate(), rss.getSeriesTime(), connector.getWeasis().getManifest().getTransferSyntaxUid(),
+							rss.getModality(), rss.getSeriesDate(), rss.getSeriesTime(),
+							connector.getWeasis().getManifest().getTransferSyntaxUid(),
 							connector.getWeasis().getManifest().getCompressionRate()))
 					.collect(Collectors.toSet()))));
 
@@ -158,7 +159,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 				.forEach(study -> study.getSeries()
 					.forEach(serie -> serie.setInstances(dbConnectorResults.stream()
 						.filter(rs -> Objects.equals(rs.getSeriesInstanceUid(), serie.getSeriesInstanceUID()))
-						.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getSopClassUid(), rss.getInstanceNumber(), null))
+						.map(rss -> new Instance(rss.getSopInstanceUid(), rss.getSopClassUid(), rss.getInstanceNumber(),
+								null))
 						.collect(Collectors.toSet())))));
 		}
 
