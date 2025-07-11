@@ -808,9 +808,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	 * @return Instance created
 	 */
 	private Instance buildSopInstanceFromAttribute(Attributes patientStudySerieSopInstanceAttribute) {
-		return new Instance(patientStudySerieSopInstanceAttribute.getString(Tag.SOPInstanceUID),
+		return new Instance(patientStudySerieSopInstanceAttribute.getString(Tag.SOPInstanceUID), patientStudySerieSopInstanceAttribute.getString(Tag.SOPClassUID),
 				patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber) != null
-						? Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)) : null);
+						? Integer.parseInt(patientStudySerieSopInstanceAttribute.getString(Tag.InstanceNumber)) : null, null);
 	}
 
 	/**
@@ -825,6 +825,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				patientStudySerieAttribute.getString(Tag.SeriesNumber) != null
 						? Integer.parseInt(patientStudySerieAttribute.getString(Tag.SeriesNumber)) : null,
 				patientStudySerieAttribute.getString(Tag.Modality),
+				DateTimeUtil.toLocalDate(patientStudySerieAttribute.getDate(Tag.SeriesDate)),
+				DateTimeUtil.toLocalTime(patientStudySerieAttribute.getDate(Tag.SeriesTime)),
 				connector.getWeasis().getManifest().getTransferSyntaxUid(),
 				connector.getWeasis().getManifest().getCompressionRate());
 	}
@@ -869,7 +871,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			study.setSeries(seriesAttributes.stream()
 				.map(s -> new Serie(s.getString(Tag.SeriesInstanceUID), s.getString(Tag.SeriesDescription),
 						s.getString(Tag.SeriesNumber) == null ? null : Integer.parseInt(s.getString(Tag.SeriesNumber)),
-						s.getString(Tag.Modality), connector.getWeasis().getManifest().getTransferSyntaxUid(),
+						s.getString(Tag.Modality),
+						DateTimeUtil.toLocalDate(s.getDate(Tag.SeriesDate)),
+						DateTimeUtil.toLocalTime(s.getDate(Tag.SeriesTime)),
+						connector.getWeasis().getManifest().getTransferSyntaxUid(),
 						connector.getWeasis().getManifest().getCompressionRate()))
 				.collect(Collectors.toSet()));
 		});
@@ -902,9 +907,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 
 			// Retrieve instances from attributes and update serie
 			serie.setInstances(sopInstancesAttributes.stream()
-				.map(s -> new Instance(s.getString(Tag.SOPInstanceUID),
+				.map(s -> new Instance(s.getString(Tag.SOPInstanceUID), s.getString(Tag.SOPClassUID),
 						s.getString(Tag.InstanceNumber) == null ? null
-								: Integer.parseInt(s.getString(Tag.InstanceNumber))))
+								: Integer.parseInt(s.getString(Tag.InstanceNumber)), null))
 				.collect(Collectors.toSet()));
 		}));
 	}

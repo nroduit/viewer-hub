@@ -35,6 +35,7 @@ import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
 import org.viewer.hub.back.service.DbConnectorQueryService;
 
 import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -60,7 +61,8 @@ class DbConnectorQueryServiceImplTest {
 		DbConnectorResult dbConnectorResult = new DbConnectorResult("patientName", "patientId",
 				LocalDate.of(2023, 1, 1), "O", "studyInstanceUid", "studyId", LocalDate.of(2023, 1, 1),
 				"accessionNumber", "referringPhysicianName", "studyDescription", "seriesInstanceUid", "modality",
-				"seriesDescription", 2, "sopInstanceUid", 1);
+				LocalDate.of(2025, 1, 1), LocalTime.of(23,59,0),
+				"seriesDescription", 2, "sopInstanceUid", "sopClassUid",1);
 		dbConnectorResults.add(dbConnectorResult);
 
 		Mockito

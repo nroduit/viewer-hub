@@ -20,11 +20,14 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.EqualsAndHashCode;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
 
 import java.io.Serial;
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -34,6 +37,7 @@ import java.util.stream.Collectors;
 @Getter
 @Builder
 @AllArgsConstructor
+@NoArgsConstructor
 @EqualsAndHashCode
 @ToString
 public class Serie implements Serializable {
@@ -58,10 +62,10 @@ public class Serie implements Serializable {
 	private String modality;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "SeriesDate")
-	private String seriesDate;
+	private LocalDate seriesDate;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "SeriesTime")
-	private String seriesTime;
+	private LocalTime seriesTime;
 
 	@JacksonXmlProperty(isAttribute = true, localName = "WadoTransferSyntaxUID")
 	@JsonInclude(Include.NON_EMPTY)
@@ -74,15 +78,14 @@ public class Serie implements Serializable {
 	// TODO later: not implemented yet
 	private String directDownloadThumbnail;
 
-	public Serie() {
-	}
-
 	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality,
-			String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
+				 LocalDate seriesDate, LocalTime seriesTime, String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
 		this.seriesInstanceUID = seriesInstanceUID;
 		this.seriesDescription = seriesDescription;
 		this.seriesNumber = seriesNumber;
 		this.modality = modality;
+		this.seriesDate = seriesDate;
+		this.seriesTime = seriesTime;
 		this.wadoTransferSyntaxUID = wadoTransferSyntaxUID;
 		this.wadoCompressionRate = wadoCompressionRate;
 	}
