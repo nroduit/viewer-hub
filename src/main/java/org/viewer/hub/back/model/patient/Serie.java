@@ -23,11 +23,14 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import lombok.ToString;
+import org.viewer.hub.back.util.DateTimeUtil;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
@@ -79,13 +82,25 @@ public class Serie implements Serializable {
 	private String directDownloadThumbnail;
 
 	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality,
-			LocalDate seriesDate, LocalTime seriesTime, String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
+			LocalDateTime seriesDateTime, String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
 		this.seriesInstanceUID = seriesInstanceUID;
 		this.seriesDescription = seriesDescription;
 		this.seriesNumber = seriesNumber;
 		this.modality = modality;
-		this.seriesDate = seriesDate;
-		this.seriesTime = seriesTime;
+		this.seriesDate = seriesDateTime != null ? seriesDateTime.toLocalDate() : null;
+		this.seriesTime = seriesDateTime != null ? seriesDateTime.toLocalTime() : null;
+		this.wadoTransferSyntaxUID = wadoTransferSyntaxUID;
+		this.wadoCompressionRate = wadoCompressionRate;
+	}
+
+	public Serie(String seriesInstanceUID, String seriesDescription, Integer seriesNumber, String modality,
+			Date seriesDate, Date seriesTime, String wadoTransferSyntaxUID, Integer wadoCompressionRate) {
+		this.seriesInstanceUID = seriesInstanceUID;
+		this.seriesDescription = seriesDescription;
+		this.seriesNumber = seriesNumber;
+		this.modality = modality;
+		this.seriesDate = seriesDate != null ? DateTimeUtil.toLocalDate(seriesDate) : null;
+		this.seriesTime = seriesTime != null ? DateTimeUtil.toLocalTime(seriesTime) : null;
 		this.wadoTransferSyntaxUID = wadoTransferSyntaxUID;
 		this.wadoCompressionRate = wadoCompressionRate;
 	}

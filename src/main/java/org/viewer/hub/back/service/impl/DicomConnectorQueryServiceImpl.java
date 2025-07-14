@@ -687,11 +687,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 		// Retrieve studies
 		Set<Study> studies = patientStudiesAttributes.stream()
 			.map(studyFound -> new Study(studyFound.getString(Tag.StudyInstanceUID),
-					studyFound.getString(Tag.StudyDescription),
-					DateTimeUtil.toLocalDate(studyFound.getDate(Tag.StudyDate)),
-					DateTimeUtil.toLocalTime(studyFound.getDate(Tag.StudyTime)),
-					studyFound.getString(Tag.AccessionNumber), studyFound.getString(Tag.StudyID),
-					studyFound.getString(Tag.ReferringPhysicianName)))
+					studyFound.getString(Tag.StudyDescription), studyFound.getDate(Tag.StudyDate),
+					studyFound.getDate(Tag.StudyTime), studyFound.getString(Tag.AccessionNumber),
+					studyFound.getString(Tag.StudyID), studyFound.getString(Tag.ReferringPhysicianName)))
 			.collect(Collectors.toSet());
 
 		Optional<Attributes> optionalPatient = patientStudiesAttributes.stream().findFirst();
@@ -826,9 +824,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				patientStudySerieAttribute.getString(Tag.SeriesDescription),
 				patientStudySerieAttribute.getString(Tag.SeriesNumber) != null
 						? Integer.parseInt(patientStudySerieAttribute.getString(Tag.SeriesNumber)) : null,
-				patientStudySerieAttribute.getString(Tag.Modality),
-				DateTimeUtil.toLocalDate(patientStudySerieAttribute.getDate(Tag.SeriesDate)),
-				DateTimeUtil.toLocalTime(patientStudySerieAttribute.getDate(Tag.SeriesTime)),
+				patientStudySerieAttribute.getString(Tag.Modality), patientStudySerieAttribute.getDate(Tag.SeriesDate),
+				patientStudySerieAttribute.getDate(Tag.SeriesTime),
 				connector.getWeasis().getManifest().getTransferSyntaxUid(),
 				connector.getWeasis().getManifest().getCompressionRate());
 	}
@@ -841,8 +838,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	private static Study buildStudyFromAttribute(Attributes patientStudySerieAttribute) {
 		return new Study(patientStudySerieAttribute.getString(Tag.StudyInstanceUID),
 				patientStudySerieAttribute.getString(Tag.StudyDescription),
-				DateTimeUtil.toLocalDate(patientStudySerieAttribute.getDate(Tag.StudyDate)),
-				DateTimeUtil.toLocalTime(patientStudySerieAttribute.getDate(Tag.StudyTime)),
+				patientStudySerieAttribute.getDate(Tag.StudyDate), patientStudySerieAttribute.getDate(Tag.StudyTime),
 				patientStudySerieAttribute.getString(Tag.AccessionNumber),
 				patientStudySerieAttribute.getString(Tag.StudyID),
 				patientStudySerieAttribute.getString(Tag.ReferringPhysicianName));
@@ -873,8 +869,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			study.setSeries(seriesAttributes.stream()
 				.map(s -> new Serie(s.getString(Tag.SeriesInstanceUID), s.getString(Tag.SeriesDescription),
 						s.getString(Tag.SeriesNumber) == null ? null : Integer.parseInt(s.getString(Tag.SeriesNumber)),
-						s.getString(Tag.Modality), DateTimeUtil.toLocalDate(s.getDate(Tag.SeriesDate)),
-						DateTimeUtil.toLocalTime(s.getDate(Tag.SeriesTime)),
+						s.getString(Tag.Modality), s.getDate(Tag.SeriesDate), s.getDate(Tag.SeriesTime),
 						connector.getWeasis().getManifest().getTransferSyntaxUid(),
 						connector.getWeasis().getManifest().getCompressionRate()))
 				.collect(Collectors.toSet()));

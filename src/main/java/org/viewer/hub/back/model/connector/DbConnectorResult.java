@@ -11,11 +11,14 @@
 
 package org.viewer.hub.back.model.connector;
 
-import lombok.*;
+import lombok.AllArgsConstructor;
+import lombok.EqualsAndHashCode;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.time.LocalDate;
-import java.time.LocalTime;
-import java.util.Objects;
+import java.time.LocalDateTime;
 
 /**
  * Model which will contains db results
@@ -41,7 +44,7 @@ public class DbConnectorResult {
 
 	private String studyId;
 
-	private LocalDate studyDate;
+	private LocalDateTime studyDateTime;
 
 	private String accessionNumber;
 
@@ -54,9 +57,7 @@ public class DbConnectorResult {
 
 	private String modality;
 
-	private LocalDate seriesDate;
-
-	private LocalTime seriesTime;
+	private LocalDateTime seriesDateTime;
 
 	private String seriesDescription;
 
