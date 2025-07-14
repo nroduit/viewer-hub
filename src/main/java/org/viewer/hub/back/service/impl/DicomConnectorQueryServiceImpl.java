@@ -862,7 +862,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 			// Dicom-web query
 					this.retrieveDicomWebQueryResults(connector.getDicomWebConnector().getWebClientQidoRs(),
 							uriBuilder -> uriBuilder.path(EndPoint.STUDIES_SERIES_PATH)
-									.queryParam(ParamName.INCLUDE_FIELD, ParamName.INCLUDE_FIELD_SERIE_ATTRIBUTES)
+								.queryParam(ParamName.INCLUDE_FIELD, ParamName.INCLUDE_FIELD_SERIE_ATTRIBUTES)
 								.build(study.getStudyInstanceUID()),
 							connector.getDicomWebConnector().getQidoRs().getAuthentication(), authentication);
 
