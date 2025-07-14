@@ -924,7 +924,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				new DicomParam(Tag.StudyInstanceUID, studyInstanceUID),
 				new DicomParam(Tag.SeriesInstanceUID, seriesInstanceUID),
 				// Return Keys
-				CFind.SOPInstanceUID, CFind.InstanceNumber);
+				// TODO: when present in weasis-dicom-tools replace with Cfind attributes
+				CFind.SOPInstanceUID, /*CFind.SOPClassUID*/ new DicomParam(Tag.SOPClassUID), CFind.InstanceNumber);
 	}
 
 	/**
@@ -952,7 +953,8 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				// Matching Keys
 				new DicomParam(Tag.StudyInstanceUID, studyInstanceUid),
 				// Return Keys
-				CFind.SeriesInstanceUID, CFind.Modality, CFind.SeriesNumber, CFind.SeriesDescription);
+				// TODO: when present in weasis-dicom-tools replace with Cfind attributes
+				CFind.SeriesInstanceUID, CFind.Modality, /*CFind.SeriesDate*/  new DicomParam(Tag.SeriesDate), /*CFind.SeriesTime*/ new DicomParam(Tag.SeriesTime), CFind.SeriesNumber, CFind.SeriesDescription);
 	}
 
 	/**
@@ -1002,8 +1004,10 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				// Return Keys
 				CFind.PatientID, CFind.IssuerOfPatientID, CFind.PatientName, CFind.PatientBirthDate, CFind.PatientSex,
 				CFind.ReferringPhysicianName, CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime,
-				CFind.AccessionNumber, CFind.StudyInstanceUID, CFind.StudyID, CFind.Modality, CFind.SeriesNumber,
-				CFind.SeriesDescription);
+				CFind.AccessionNumber, CFind.StudyInstanceUID, CFind.StudyID, CFind.Modality,
+				// TODO: when present in weasis-dicom-tools replace with Cfind attributes
+				/*CFind.SeriesDate*/  new DicomParam(Tag.SeriesDate), /*CFind.SeriesTime*/  new DicomParam(Tag.SeriesTime),
+				CFind.SeriesNumber, CFind.SeriesDescription);
 	}
 
 	/**
@@ -1018,8 +1022,9 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 				// Return Keys
 				CFind.PatientID, CFind.IssuerOfPatientID, CFind.PatientName, CFind.PatientBirthDate, CFind.PatientSex,
 				CFind.ReferringPhysicianName, CFind.StudyDescription, CFind.StudyDate, CFind.StudyTime,
-				CFind.AccessionNumber, CFind.StudyInstanceUID, CFind.StudyID, CFind.Modality, CFind.SeriesNumber,
-				CFind.SeriesDescription, CFind.InstanceNumber);
+				// TODO: when present in weasis-dicom-tools replace with Cfind attributes
+				CFind.AccessionNumber, CFind.StudyInstanceUID, CFind.StudyID, CFind.Modality, /*CFind.SeriesDate*/new DicomParam(Tag.SeriesDate) , /*CFind.SeriesTime*/ new DicomParam(Tag.SeriesTime),CFind.SeriesNumber,
+				CFind.SeriesDescription, /*CFind.SOPClassUID*/ new DicomParam(Tag.SOPClassUID), CFind.InstanceNumber);
 	}
 
 }
