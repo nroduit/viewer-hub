@@ -46,9 +46,9 @@ public final class ParamName {
 
 	public static final String INCLUDE_FIELD = "includefield";
 
-	public static final String INCLUDE_FIELD_INSTANCE_ATTRIBUTES = "StudyInstanceUID,SeriesInstanceUID,SOPInstanceUID,InstanceNumber";
+	public static final String INCLUDE_FIELD_INSTANCE_ATTRIBUTES = "StudyInstanceUID,SeriesInstanceUID,SOPInstanceUID,SOPClassUID,InstanceNumber";
 
-	public static final String INCLUDE_FIELD_SERIE_ATTRIBUTES = "StudyInstanceUID,SeriesInstanceUID,SeriesDescription,SeriesNumber,Modality";
+	public static final String INCLUDE_FIELD_SERIE_ATTRIBUTES = "StudyInstanceUID,SeriesInstanceUID,SeriesDescription,SeriesNumber,Modality,SeriesDate,SeriesTime";
 
 	public static final String INCLUDE_FIELD_STUDY_ATTRIBUTES = "StudyInstanceUID,StudyDescription,StudyDate,StudyTime,AccessionNumber,StudyID,ReferringPhysicianName,PatientID,PatientName,IssuerOfPatientID,PatientBirthDate,PatientBirthTime,PatientSex";
 
