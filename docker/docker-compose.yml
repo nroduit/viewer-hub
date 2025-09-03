@@ -22,7 +22,7 @@ services:
 
   # Minio for using S3 cloud storage API minio:latest
   minio-storage:
-    image: minio/minio:latest
+    image: minio/minio:RELEASE.2024-10-29T16-01-48Z
     command: server --console-address ":9090" /resources
     ports:
       - "9080:9000"
