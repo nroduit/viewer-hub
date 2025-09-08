@@ -86,9 +86,10 @@ public class OverrideConfigSpecification implements Specification<OverrideConfig
 				&& StringUtils.isNotBlank(this.overrideConfigFilter.getPackageVersion())) {
 			predicates.add(criteriaBuilder.or(
 					criteriaBuilder.like(criteriaBuilder.upper(pPackageVersionVersionNumber),
-							LIKE + this.overrideConfigFilter.getPackageVersion().trim().toUpperCase(Locale.ROOT) + LIKE),
-					criteriaBuilder.like(criteriaBuilder.upper(pPackageVersionQualifier),
-							LIKE + this.overrideConfigFilter.getPackageVersion().trim().toUpperCase(Locale.ROOT) + LIKE)));
+							LIKE + this.overrideConfigFilter.getPackageVersion().trim().toUpperCase(Locale.ROOT)
+									+ LIKE),
+					criteriaBuilder.like(criteriaBuilder.upper(pPackageVersionQualifier), LIKE
+							+ this.overrideConfigFilter.getPackageVersion().trim().toUpperCase(Locale.ROOT) + LIKE)));
 		}
 	}
 
