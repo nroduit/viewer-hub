@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -15,7 +15,6 @@ import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.viewer.hub.back.model.patient.Patient;
 import org.viewer.hub.back.model.property.ConnectorProperty;
-import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 
 import java.util.Set;
 
@@ -28,11 +27,10 @@ public interface DicomConnectorQueryService {
 	 * Retrieve patients from patients ids requests with dicom/dicom-web connector
 	 * @param patientIds Patient ids to look for
 	 * @param connector Connector properties
-	 * @param searchCriteria Search criteria
 	 * @param authentication Authentication
 	 */
 	Set<Patient> retrievePatientsFromPatientIdsDicomConnector(Set<String> patientIds,
-			@Valid ConnectorProperty connector, @Valid SearchCriteria searchCriteria, Authentication authentication);
+			@Valid ConnectorProperty connector, Authentication authentication);
 
 	/**
 	 * Retrieve patients from study instance uids requests with dicom/dicom-web connector

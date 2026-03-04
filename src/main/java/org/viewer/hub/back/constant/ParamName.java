@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -18,8 +18,6 @@ public final class ParamName {
 	public static final String USER = "user";
 
 	public static final String HOST = "host";
-
-	public static final String EXT_CFG = "ext-cfg";
 
 	public static final String CONFIG = "config";
 
@@ -56,6 +54,36 @@ public final class ParamName {
 	public static final String LIMIT = "limit";
 
 	public static final String OFFSET = "offset";
+
+	// Ohif
+	public static final String OHIF_STUDY_INSTANCE_UID = "StudyInstanceUIDs";
+
+	public static final String OHIF_SERIES_INSTANCE_UID = "SeriesInstanceUIDs";
+
+	public static final String OHIF_INITIAL_SERIES_INSTANCE_UID = "initialSeriesInstanceUID";
+
+	public static final String OHIF_INITIAL_SOP_INSTANCE_UID = "initialSopInstanceUID";
+
+	public static final String OHIF_TOKEN = "token";
+
+	// Slicer
+	public static final String SLICER_STUDY_INSTANCE_UID = "studyUID";
+
+	public static final String SLICER_DICOM_WEB_ENDPOINT = "dicomweb_endpoint";
+
+	public static final String SLICER_TOKEN = "access_token";
+
+	// MicroDicom
+	public static final String MICRODICOM_VALUE = "value";
+
+	public static final String MICRODICOM_PARAM = "param";
+
+	public static final String MICRODICOM_PACS_TAG_VALUE = "pacsTagValue";
+
+	public static final String MICRODICOM_PACS_SERVER = "pacsServer";
+
+	// Controller
+	public static final String CONTINUE_PARAM = "continue";
 
 	private ParamName() {
 		// Private constructor to hide implicit one

@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -59,15 +59,7 @@ public class StringUtil {
 		return listToReturn;
 	}
 
-	/**
-	 * Ensure that the path will use / separator even when testing on Windows: used for S3
-	 * paths
-	 * @param path Path to transform
-	 * @return Paths updated
-	 */
-	public static String pathWithS3Separator(String path) {
-		return path != null ? path.replace("\\", "/") : null;
-	}
+
 
 	/**
 	 * Convert size in a readable format

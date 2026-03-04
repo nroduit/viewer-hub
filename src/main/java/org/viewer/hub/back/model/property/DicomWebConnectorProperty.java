@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -15,12 +15,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotNull;
-import lombok.AllArgsConstructor;
-import lombok.Builder;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 import org.springframework.web.reactive.function.client.WebClient;
 
 @Getter
@@ -32,7 +27,7 @@ import org.springframework.web.reactive.function.client.WebClient;
 public class DicomWebConnectorProperty {
 
 	@Valid
-	@NotNull
+//	@NotNull
 	@Schema(description = "Wado-rs properties")
 	private ConnectorDicomWebProperty wadoRs;
 

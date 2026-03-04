@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -12,6 +12,7 @@
 package org.viewer.hub.back.util;
 
 import org.springframework.util.MultiValueMap;
+import org.viewer.hub.back.constant.ParamName;
 
 public class MultiValueMapUtil {
 
@@ -31,4 +32,13 @@ public class MultiValueMapUtil {
 		}
 	}
 
+
+	/**
+	 * Clean input params
+	 * @param params Parameters to evaluate
+	 */
+	public static void cleanInputParameters(MultiValueMap<String, String> params) {
+		// Remove following authentication "continue" param
+		params.remove(ParamName.CONTINUE_PARAM);
+	}
 }
