@@ -431,6 +431,16 @@
                         </executions>
                     </plugin>
                 </plugins>
+                <testResources>
+                    <testResource>
+                        <directory>${project.basedir}/src/integration-test/resources</directory>
+                        <filtering>true</filtering>
+                    </testResource>
+                    <testResource>
+                        <directory>${project.basedir}/src/test/resources</directory>
+                        <filtering>true</filtering>
+                    </testResource>
+                </testResources>
             </build>
         </profile>
 

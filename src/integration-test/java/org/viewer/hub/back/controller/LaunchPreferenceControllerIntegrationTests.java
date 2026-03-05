@@ -149,7 +149,7 @@ class LaunchPreferenceControllerIntegrationTests {
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()
 				.string(containsString(
-						"<?xml version='1.0' encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>1</Id><Name>ext-config</Name><Type>ext-cfg</Type></Preferred><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>2</Id><Name>Property</Name><Type>pro</Type></Preferred><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>3</Id><Name>Argument</Name><Type>arg</Type></Preferred><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>")));
+						"<?xml version='1.0' encoding='UTF-8'?><Launches><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>1</Id><Name>ext-config</Name><Type>config</Type></Preferred><Target><Id>1</Id><Name>TARGETNAME</Name><Type>USER</Type></Target><Value>extendedConfig</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>2</Id><Name>Property</Name><Type>pro</Type></Preferred><Target><Id>2</Id><Name>TARGETNAME</Name><Type>HOST</Type></Target><Value>property</Value></Launch><Launch><Config><Id>1</Id><Name>LaunchConfigName</Name></Config><Preferred><Id>3</Id><Name>Argument</Name><Type>arg</Type></Preferred><Target><Id>3</Id><Name>TARGETNAME</Name><Type>HOSTGROUP</Type></Target><Value>argument</Value></Launch></Launches>")));
 
 	}
 
@@ -589,7 +589,7 @@ class LaunchPreferenceControllerIntegrationTests {
 					+ "        \"value\":\"LaunchValueSecond\" \n" + "    }\n" + "]"))
 			.andExpect(MockMvcResultMatchers.status().isOk())
 			.andExpect(MockMvcResultMatchers.content()
-				.string("[{\"config\":{\"id\":1,\"name\":\"LaunchConfigNameFirst\"},\"preferred\":{\"id\":1,\"name\":\"PreferedNameFirst\",\"type\":\"ext-cfg\"},\"target\":{\"id\":1,\"name\":\"TARGETNAMEFIRST\",\"type\":\"USER\"},\"selection\":\"LaunchValueFirst\"},{\"config\":{\"id\":2,\"name\":\"LaunchConfigNameSecond\"},\"preferred\":{\"id\":2,\"name\":\"PreferedNameSecond\",\"type\":\"ext-cfg\"},\"target\":{\"id\":2,\"name\":\"TARGETNAMESECOND\",\"type\":\"USER\"},\"selection\":\"LaunchValueSecond\"}]"));
+				.string("[{\"config\":{\"id\":1,\"name\":\"LaunchConfigNameFirst\"},\"preferred\":{\"id\":1,\"name\":\"PreferedNameFirst\",\"type\":\"config\"},\"target\":{\"id\":1,\"name\":\"TARGETNAMEFIRST\",\"type\":\"USER\"},\"selection\":\"LaunchValueFirst\"},{\"config\":{\"id\":2,\"name\":\"LaunchConfigNameSecond\"},\"preferred\":{\"id\":2,\"name\":\"PreferedNameSecond\",\"type\":\"config\"},\"target\":{\"id\":2,\"name\":\"TARGETNAMESECOND\",\"type\":\"USER\"},\"selection\":\"LaunchValueSecond\"}]"));
 
 	}
 
