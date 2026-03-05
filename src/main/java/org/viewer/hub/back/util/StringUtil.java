@@ -59,8 +59,6 @@ public class StringUtil {
 		return listToReturn;
 	}
 
-
-
 	/**
 	 * Convert size in a readable format
 	 * @param size Size to convert

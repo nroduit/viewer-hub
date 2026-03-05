@@ -175,7 +175,7 @@ class LaunchPreferenceServiceImplTest {
 	/**
 	 * Test method buildLaunchConfiguration
 	 * <p>
-	 * Expected: retrieve mocked values - key: PreferedType.EXT_CFG - value: weasis
+	 * Expected: retrieve mocked values - key: PreferedType.CONFIG - value: weasis
 	 */
 
 	@Test

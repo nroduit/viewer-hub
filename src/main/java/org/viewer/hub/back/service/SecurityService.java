@@ -30,4 +30,5 @@ public interface SecurityService {
 	 * @return access token found
 	 */
 	String retrieveAccessToken(OAuth2AuthenticationToken authentication);
+
 }

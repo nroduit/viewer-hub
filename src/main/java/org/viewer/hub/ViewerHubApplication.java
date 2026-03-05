@@ -24,7 +24,7 @@ import org.viewer.hub.back.config.properties.*;
 @EnableConfigurationProperties({ ConnectorConfigurationProperties.class,
 		WeasisPackageDefaultConfigurationProperties.class, EnvironmentOverrideProperties.class,
 		WeasisConfigurationProperties.class, OhifConfigurationProperties.class, SlicerConfigurationProperties.class,
-		MicroDicomConfigurationProperties.class})
+		MicroDicomConfigurationProperties.class })
 @EnableCaching
 @EnableScheduling
 public class ViewerHubApplication {

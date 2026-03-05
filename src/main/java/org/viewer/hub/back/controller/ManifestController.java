@@ -114,8 +114,7 @@ public class ManifestController {
 							(manifest.getSearchCriteria().getUser() != null)
 									? manifest.getSearchCriteria().getUser().toUpperCase() : null),
 					kv("request.client", manifest.getSearchCriteria().getClient()),
-					kv("request.component", request.getHeader("User-Agent")),
-					kv("request.config", config),
+					kv("request.component", request.getHeader("User-Agent")), kv("request.config", config),
 					kv("request.parameters", JacksonUtil.serializeIntoJson(manifest.getSearchCriteria())),
 					kv("manifest.size", manifest.toString().length()));
 		}

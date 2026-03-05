@@ -64,4 +64,5 @@ public interface CryptographyService {
 	 * @param searchCriteria values to decode
 	 */
 	void decode(SearchCriteria searchCriteria);
+
 }

@@ -36,9 +36,11 @@ public interface ConnectorService {
 	LinkedHashSet<ConnectorProperty> retrieveConnectors(LinkedHashSet<String> archives);
 
 	/**
-	 * Retrieve first default or first specific connector depending on archive value in Search Criteria
+	 * Retrieve first default or first specific connector depending on archive value in
+	 * Search Criteria
 	 * @param searchCriteria Search Criteria to evaluate
 	 * @return archive found
 	 */
 	String retrieveFirstDefaultOrFirstSpecificConnector(SearchCriteria searchCriteria);
+
 }

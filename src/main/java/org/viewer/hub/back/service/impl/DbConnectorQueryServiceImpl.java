@@ -48,8 +48,8 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	@Override
 	public Set<Patient> retrievePatientsFromPatientIdsDbConnector(Set<String> patientIds,
 			@Valid ConnectorProperty connector) {
-		return this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS,
-				patientIds, connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
+		return this.retrieveDbConnectorResults(connector, DbQueryConstant.PARAM_PATIENT_IDS, patientIds,
+				connector.getDbConnector().getQuery().getPatientIdColumn(), DbQueryConstant.IN_PATIENT_ID);
 	}
 
 	@Override

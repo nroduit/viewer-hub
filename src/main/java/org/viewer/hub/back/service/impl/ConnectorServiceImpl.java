@@ -69,8 +69,11 @@ public class ConnectorServiceImpl implements ConnectorService {
 
 	@Override
 	public String retrieveFirstDefaultOrFirstSpecificConnector(SearchCriteria searchCriteria) {
-		ConnectorProperty connectorProperty = this.retrieveConnectors(searchCriteria != null ?
-				searchCriteria.getArchive() : new LinkedHashSet<>()).stream().findFirst().orElse(null);
+		ConnectorProperty connectorProperty = this
+			.retrieveConnectors(searchCriteria != null ? searchCriteria.getArchive() : new LinkedHashSet<>())
+			.stream()
+			.findFirst()
+			.orElse(null);
 		return connectorProperty != null ? connectorProperty.getId() : null;
 	}
 

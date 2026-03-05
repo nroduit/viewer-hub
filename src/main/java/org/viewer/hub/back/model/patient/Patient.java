@@ -112,22 +112,23 @@ public class Patient implements Serializable {
 			Optional<Study> optionalStudy = this.studies.stream()
 				.filter(s -> Objects.equals(s.getStudyInstanceUID(), studyAlreadyInPatient.getStudyInstanceUID()))
 				.findFirst();
-            optionalStudy.ifPresent(study -> study.merge(studyAlreadyInPatient));
+			optionalStudy.ifPresent(study -> study.merge(studyAlreadyInPatient));
 		});
 	}
 
 	public static void mergePatients(Set<Patient> patients, Set<Patient> toMerge) {
-        toMerge.forEach(p -> {
-            Patient existing = patients.stream()
-                    .filter(bp -> Objects.equals(bp.getPatientID(), p.getPatientID()))
-                    .findFirst()
-                    .orElse(null);
-            if (existing != null) {
-                existing.merge(p);
-            } else {
-                patients.add(p);
-            }
-        });
+		toMerge.forEach(p -> {
+			Patient existing = patients.stream()
+				.filter(bp -> Objects.equals(bp.getPatientID(), p.getPatientID()))
+				.findFirst()
+				.orElse(null);
+			if (existing != null) {
+				existing.merge(p);
+			}
+			else {
+				patients.add(p);
+			}
+		});
 	}
 
 }

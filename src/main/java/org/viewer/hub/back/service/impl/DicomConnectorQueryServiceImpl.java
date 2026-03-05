@@ -102,8 +102,7 @@ public class DicomConnectorQueryServiceImpl implements DicomConnectorQueryServic
 	@Override
 	public Set<Patient> retrievePatientsFromPatientIdsDicomConnector(Set<String> patientIds,
 			@Valid ConnectorProperty connector, Authentication authentication) {
-		return this.retrieveDicomConnectorResults(connector, patientIds,
-				SearchCriteriaType.PATIENT_ID, authentication);
+		return this.retrieveDicomConnectorResults(connector, patientIds, SearchCriteriaType.PATIENT_ID, authentication);
 	}
 
 	@Override

@@ -34,14 +34,20 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class WeasisDisplayServiceImplTest {
 
 	private final CacheService cacheServiceMock = Mockito.mock(CacheService.class);
+
 	private final WeasisService manifestServiceMock = Mockito.mock(WeasisService.class);
-	private final WeasisConfigurationProperties weasisConfigurationProperties = Mockito.mock(WeasisConfigurationProperties.class);
+
+	private final WeasisConfigurationProperties weasisConfigurationProperties = Mockito
+		.mock(WeasisConfigurationProperties.class);
+
 	private WeasisDisplayService displayService;
 
 	@BeforeEach
 	void setUp() {
-		Mockito.when(weasisConfigurationProperties.getCommand()).thenReturn(new Command("weasis://", "", "$weasis:config wcfg=", "$dicom:get -w"));
-		this.displayService = new WeasisDisplayServiceImpl(this.cacheServiceMock, this.manifestServiceMock, this.weasisConfigurationProperties);
+		Mockito.when(weasisConfigurationProperties.getCommand())
+			.thenReturn(new Command("weasis://", "", "$weasis:config wcfg=", "$dicom:get -w"));
+		this.displayService = new WeasisDisplayServiceImpl(this.cacheServiceMock, this.manifestServiceMock,
+				this.weasisConfigurationProperties);
 		ReflectionTestUtils.setField(this.displayService, "viewerHubServerUrl", "http://test.com");
 	}
 
@@ -136,5 +142,5 @@ class WeasisDisplayServiceImplTest {
 				"weasis://%24acquire%3Apatient+-s+H4s+%24weasis%3Aconfig+wcfg%3D%22http%3A%2F%2Ftest.com%2Fweasisconfig%2Fws%2FlaunchConfig%3Fpro%3Dpro%26user%3Duser%26host%3Dhost%26config%3Dconfig%22",
 				launchUrl);
 	}
-}
 
+}

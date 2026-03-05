@@ -32,7 +32,6 @@ public class MultiValueMapUtil {
 		}
 	}
 
-
 	/**
 	 * Clean input params
 	 * @param params Parameters to evaluate
@@ -41,4 +40,5 @@ public class MultiValueMapUtil {
 		// Remove following authentication "continue" param
 		params.remove(ParamName.CONTINUE_PARAM);
 	}
+
 }

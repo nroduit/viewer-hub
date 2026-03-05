@@ -83,9 +83,8 @@ public class SecurityServiceImpl implements SecurityService {
 
 	@Override
 	public String retrieveAccessToken(OAuth2AuthenticationToken authentication) {
-		OAuth2AuthorizedClient client = oAuth2AuthorizedClientService.loadAuthorizedClient(
-				authentication.getAuthorizedClientRegistrationId(),
-				authentication.getName());
+		OAuth2AuthorizedClient client = oAuth2AuthorizedClientService
+			.loadAuthorizedClient(authentication.getAuthorizedClientRegistrationId(), authentication.getName());
 		return client.getAccessToken().getTokenValue();
 	}
 
@@ -327,8 +326,10 @@ public class SecurityServiceImpl implements SecurityService {
 	private String retrieveAccessTokenClientCredentials(String clientRegistrationId) {
 		String accessTokenFound = null;
 		if (clientRegistrationId != null) {
-			OAuth2AuthorizedClient authorizedClient = clientCredentialsAuthorizedClientManager.authorize(
-					OAuth2AuthorizeRequest.withClientRegistrationId(clientRegistrationId).principal("viewer-hub").build());
+			OAuth2AuthorizedClient authorizedClient = clientCredentialsAuthorizedClientManager
+				.authorize(OAuth2AuthorizeRequest.withClientRegistrationId(clientRegistrationId)
+					.principal("viewer-hub")
+					.build());
 			accessTokenFound = authorizedClient != null && authorizedClient.getAccessToken() != null
 					? authorizedClient.getAccessToken().getTokenValue() : null;
 		}

@@ -27,10 +27,10 @@ import java.util.Map;
 @ConfigurationProperties(prefix = "microdicom")
 public class MicroDicomConfigurationProperties {
 
-    @NotNull
-    private Command command;
+	@NotNull
+	private Command command;
 
-    @NotNull
-    private Map<String, ConnectorServerProperty> archives;
+	@NotNull
+	private Map<String, ConnectorServerProperty> archives;
 
 }

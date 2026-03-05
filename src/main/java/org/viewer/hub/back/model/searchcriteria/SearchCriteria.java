@@ -37,16 +37,10 @@ import java.util.stream.Collectors;
 
 import static org.weasis.core.util.StringUtil.deAccent;
 
-@JsonTypeInfo(
-		use = JsonTypeInfo.Id.DEDUCTION,
-		defaultImpl= WeasisArchiveSearchCriteria.class
-)
-@JsonSubTypes({
-		@JsonSubTypes.Type(value = ArchiveSearchCriteria.class),
-		@JsonSubTypes.Type(value = IHESearchCriteria.class),
-		@JsonSubTypes.Type(value = WeasisIHESearchCriteria.class),
-		@JsonSubTypes.Type(value = WeasisArchiveSearchCriteria.class)
-})
+@JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION, defaultImpl = WeasisArchiveSearchCriteria.class)
+@JsonSubTypes({ @JsonSubTypes.Type(value = ArchiveSearchCriteria.class),
+		@JsonSubTypes.Type(value = IHESearchCriteria.class), @JsonSubTypes.Type(value = WeasisIHESearchCriteria.class),
+		@JsonSubTypes.Type(value = WeasisArchiveSearchCriteria.class) })
 @Getter
 @ExistingConnector
 @ToString
@@ -75,10 +69,9 @@ public abstract class SearchCriteria implements Serializable {
 	private LinkedHashSet<String> archive = new LinkedHashSet<>();
 
 	@Setter
-	@Schema(description = "Request should be done by using this viewer", name = "viewer",
-			type = "ViewerType", example = "WEASIS")
+	@Schema(description = "Request should be done by using this viewer", name = "viewer", type = "ViewerType",
+			example = "WEASIS")
 	private ViewerType viewer;
-
 
 	// Patient request filters
 	@Setter
@@ -195,15 +188,16 @@ public abstract class SearchCriteria implements Serializable {
 	}
 
 	/**
-	 * Jackson will deduct the object to build based on the criteria received in the request
+	 * Jackson will deduct the object to build based on the criteria received in the
+	 * request
 	 * @param params Request params received
-	 * @return built object can be one of the following: ArchiveSearchCriteria, IHESearchCriteria,
-	 * WeasisIHESearchCriteria, WeasisArchiveSearchCriteria
+	 * @return built object can be one of the following: ArchiveSearchCriteria,
+	 * IHESearchCriteria, WeasisIHESearchCriteria, WeasisArchiveSearchCriteria
 	 */
 	public static SearchCriteria jacksonDeduction(MultiValueMap<String, String> params) {
 		ObjectMapper mapper = new ObjectMapper().findAndRegisterModules()
-				.enable(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)
-				.enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
+			.enable(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)
+			.enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
 		return mapper.convertValue(params, SearchCriteria.class);
 	}
 

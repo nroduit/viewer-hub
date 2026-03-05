@@ -55,17 +55,20 @@ public class DisplayController {
 
 	// Services
 	private final DisplayService displayService;
+
 	private final CryptographyService cryptographyService;
+
 	private final Validator validator;
 
 	/**
 	 * Autowired constructor
-	 * @param displayService service which will select the viewer to launch depending on rules
+	 * @param displayService service which will select the viewer to launch depending on
+	 * rules
 	 * @param cryptographyService cryptography service
 	 */
 	@Autowired
-	public DisplayController(final DisplayService displayService,
-			final CryptographyService cryptographyService,  final Validator validator) {
+	public DisplayController(final DisplayService displayService, final CryptographyService cryptographyService,
+			final Validator validator) {
 		this.displayService = displayService;
 		this.cryptographyService = cryptographyService;
 		this.validator = validator;
@@ -80,7 +83,7 @@ public class DisplayController {
 			description = "Launch a viewer depending on search criteria: not authenticated version")
 	@GetMapping
 	public RedirectView launchViewerWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
-														 @RequestParam MultiValueMap<String,String> params) {
+			@RequestParam MultiValueMap<String, String> params) {
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, ArchiveSearchCriteria.class);
 	}
 
@@ -94,8 +97,8 @@ public class DisplayController {
 	@GetMapping(EndPoint.AUTH_PATH)
 	@PreAuthorize("hasRole('viewer_display')")
 	public RedirectView launchAuthViewerWithoutIHEParameters(HttpServletRequest request,
-															 @Parameter(hidden = true, required = true) @NotNull Authentication authentication,
-															 @RequestParam MultiValueMap<String,String> params) {
+			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
+			@RequestParam MultiValueMap<String, String> params) {
 		try {
 			MultiValueMapUtil.cleanInputParameters(params);
 			return this.launchViewerWithoutIHEParameters(request, authentication, params);
@@ -117,7 +120,7 @@ public class DisplayController {
 			description = "Launch a viewer depending on IHE search criteria: not authenticated version")
 	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
 	public RedirectView launchViewerWithIHEParameters(HttpServletRequest request, Authentication authentication,
-													  @RequestParam MultiValueMap<String,String> params) {
+			@RequestParam MultiValueMap<String, String> params) {
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, IHESearchCriteria.class);
 	}
 
@@ -132,7 +135,7 @@ public class DisplayController {
 	@PreAuthorize("hasRole('viewer_display')")
 	public RedirectView launchAuthViewerWithIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
-														  @RequestParam MultiValueMap<String,String> params) {
+			@RequestParam MultiValueMap<String, String> params) {
 		try {
 			MultiValueMapUtil.cleanInputParameters(params);
 			return this.launchViewerWithIHEParameters(request, authentication, params);
@@ -144,6 +147,7 @@ public class DisplayController {
 			SecurityContextHolder.getContext().setAuthentication(null);
 		}
 	}
+
 	@Operation(summary = "Launch a viewer (Post)(IHE)(Not Authenticated)",
 			description = "Launch a viewer depending on IHE search criteria: not authenticated version => search criteria in body")
 	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
@@ -166,7 +170,8 @@ public class DisplayController {
 	 * @param searchCriteriaClassType Class type expected
 	 * @return RedirectView
 	 */
-	private <T extends SearchCriteria> RedirectView launchViewerByEvaluatingQueryParams(HttpServletRequest request, Authentication authentication, MultiValueMap<String, String> params, Class<T> searchCriteriaClassType) {
+	private <T extends SearchCriteria> RedirectView launchViewerByEvaluatingQueryParams(HttpServletRequest request,
+			Authentication authentication, MultiValueMap<String, String> params, Class<T> searchCriteriaClassType) {
 		// Map search criteria to corresponding object and validate inputs
 		SearchCriteria searchCriteria = retrieveSearchCriteriaFromQueryParams(params, searchCriteriaClassType);
 
@@ -197,30 +202,36 @@ public class DisplayController {
 			searchCriteria.setHost(InetUtil.getClientHostFromRequest(request));
 		}
 	}
+
 	/**
 	 * Map search criteria to corresponding object and validate inputs
 	 * @param parameters Parameters to evaluate
 	 * @param classToEvaluate Parent class type expected
 	 * @return SearchCriteria built from parameters
 	 */
-	private SearchCriteria retrieveSearchCriteriaFromQueryParams(MultiValueMap<String, String> parameters, @NotNull Class<?> classToEvaluate) {
+	private SearchCriteria retrieveSearchCriteriaFromQueryParams(MultiValueMap<String, String> parameters,
+			@NotNull Class<?> classToEvaluate) {
 		// let Jackson do its deduction & binding
 		SearchCriteria searchCriteria = SearchCriteria.jacksonDeduction(parameters);
 
 		// Compare with expected parent class
-		if(!classToEvaluate.isInstance(searchCriteria)){
+		if (!classToEvaluate.isInstance(searchCriteria)) {
 			if (searchCriteria == null) {
 				throw new ConstraintException("Search criteria cannot be null.");
 			}
 			else {
-				throw new ConstraintException("Wrong type parameters, deducted class %s instead of %s".formatted(searchCriteria.getClass(), classToEvaluate.getTypeName()));
+				throw new ConstraintException("Wrong type parameters, deducted class %s instead of %s"
+					.formatted(searchCriteria.getClass(), classToEvaluate.getTypeName()));
 			}
 		}
 
 		// Validation of constraints
 		Set<ConstraintViolation<SearchCriteria>> violations = validator.validate(searchCriteria);
 		if (!violations.isEmpty()) {
-			throw new ConstraintViolationException("Validation failed: %s".formatted(violations.stream().map(ConstraintViolation::getMessage).collect(Collectors.joining(","))), violations);
+			throw new ConstraintViolationException(
+					"Validation failed: %s".formatted(
+							violations.stream().map(ConstraintViolation::getMessage).collect(Collectors.joining(","))),
+					violations);
 		}
 		return searchCriteria;
 	}

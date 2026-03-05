@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -118,7 +118,7 @@ class LaunchPreferenceControllerIntegrationTests {
 
 		// Create Launches
 		LaunchEntity launchUser = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetName", TargetType.USER, 1L,
-				"LaunchConfigName", 1L, "ext-config", PreferredType.EXT_CFG, "extendedConfig");
+				"LaunchConfigName", 1L, "config", PreferredType.CONFIG, "config");
 		LaunchEntity launchHost = LaunchRepositoryTest.buildLaunchEntity(2L, "TargetName", TargetType.HOST, 1L,
 				"LaunchConfigName", 2L, "Property", PreferredType.PROPERTY, "property");
 		LaunchEntity launchHostGroup = LaunchRepositoryTest.buildLaunchEntity(3L, "TargetName", TargetType.HOST_GROUP,
@@ -533,9 +533,9 @@ class LaunchPreferenceControllerIntegrationTests {
 
 		// Init data
 		LaunchEntity launchEntityFirst = LaunchRepositoryTest.buildLaunchEntity(1L, "TargetNameFirst", TargetType.USER,
-				1L, "LaunchConfigNameFirst", 1L, "PreferedNameFirst", PreferredType.EXT_CFG, "LaunchValueFirst");
+				1L, "LaunchConfigNameFirst", 1L, "PreferedNameFirst", PreferredType.CONFIG, "LaunchValueFirst");
 		LaunchEntity launchEntitySecond = LaunchRepositoryTest.buildLaunchEntity(2L, "TargetNameSecond",
-				TargetType.USER, 2L, "LaunchConfigNameSecond", 2L, "PreferedNameSecond", PreferredType.EXT_CFG,
+				TargetType.USER, 2L, "LaunchConfigNameSecond", 2L, "PreferedNameSecond", PreferredType.CONFIG,
 				"LaunchValueSecond");
 
 		// Mock service

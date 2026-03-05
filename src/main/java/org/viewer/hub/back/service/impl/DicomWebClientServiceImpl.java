@@ -93,20 +93,21 @@ public class DicomWebClientServiceImpl implements DicomWebClientService {
 						AuthorizationGrantType.CLIENT_CREDENTIALS.equals(authorizationGrantType)
 								? clientCredentialsAuthorizedClientManager : authorizationCodeAuthorizedClientManager,
 						connectorId)
-				.baseUrl(PathUrlUtil.buildUrlFromServerProperty(connectorDicomWebProperty.getAuthentication().getOauth2().getServer()))
+				.baseUrl(PathUrlUtil
+					.buildUrlFromServerProperty(connectorDicomWebProperty.getAuthentication().getOauth2().getServer()))
 				.exchangeStrategies(strategies)
 				.build();
 		}
 		else {
 			// Basic webClient
 			webClient = this.createBasicWebClientBuilder(connectorDicomWebProperty.getAuthentication().getBasic())
-				.baseUrl(PathUrlUtil.buildUrlFromServerProperty(connectorDicomWebProperty.getAuthentication().getBasic().getServer()))
+				.baseUrl(PathUrlUtil
+					.buildUrlFromServerProperty(connectorDicomWebProperty.getAuthentication().getBasic().getServer()))
 				.exchangeStrategies(strategies)
 				.build();
 		}
 		return webClient;
 	}
-
 
 	/**
 	 * Create Basic WebClient builder.

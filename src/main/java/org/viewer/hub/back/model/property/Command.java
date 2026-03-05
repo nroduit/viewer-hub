@@ -25,13 +25,13 @@ import org.springframework.validation.annotation.Validated;
 @NoArgsConstructor
 public class Command {
 
-    @NotBlank
-    private String protocol;
+	@NotBlank
+	private String protocol;
 
-    private String context;
+	private String context;
 
-    private String config;
+	private String config;
 
-    private String get;
+	private String get;
 
 }

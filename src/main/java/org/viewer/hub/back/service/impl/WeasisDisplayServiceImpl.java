@@ -54,14 +54,16 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 	private String viewerHubServerUrl;
 
 	@Autowired
-	public WeasisDisplayServiceImpl(final CacheService cacheService, final WeasisService weasisService, final WeasisConfigurationProperties weasisConfigurationProperties) {
+	public WeasisDisplayServiceImpl(final CacheService cacheService, final WeasisService weasisService,
+			final WeasisConfigurationProperties weasisConfigurationProperties) {
 		this.cacheService = cacheService;
 		this.weasisService = weasisService;
 		this.weasisConfigurationProperties = weasisConfigurationProperties;
 	}
 
 	@Override
-	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria, Map<String, Set<Patient>> patientsByArchive, Authentication authentication) {
+	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria,
+			Map<String, Set<Patient>> patientsByArchive, Authentication authentication) {
 		// Hash parameters to build the key
 		String key = this.cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
 
@@ -126,7 +128,7 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 	 */
 	private String buildWeasisProtocolCommand(String dicomGetOrArgumentCommand, String weasisConfigCommand) {
 		return "%s%s".formatted(weasisConfigurationProperties.getCommand().getProtocol(), URLEncoder
-                .encode("%s %s".formatted(dicomGetOrArgumentCommand, weasisConfigCommand), StandardCharsets.UTF_8));
+			.encode("%s %s".formatted(dicomGetOrArgumentCommand, weasisConfigCommand), StandardCharsets.UTF_8));
 	}
 
 	/**
@@ -155,7 +157,8 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 			.queryParam(ParamName.KEY, key);
 
 		// Weasis dicom get command
-		return "%s \"%s\"".formatted(weasisConfigurationProperties.getCommand().getGet(), uriBuilderRetrieveManifest.toUriString());
+		return "%s \"%s\"".formatted(weasisConfigurationProperties.getCommand().getGet(),
+				uriBuilderRetrieveManifest.toUriString());
 	}
 
 	/**
@@ -200,7 +203,8 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 		}
 
 		// Weasis config command
-		return "%s\"%s\"".formatted(weasisConfigurationProperties.getCommand().getConfig(), uriBuilderLaunchConfig.toUriString());
+		return "%s\"%s\"".formatted(weasisConfigurationProperties.getCommand().getConfig(),
+				uriBuilderLaunchConfig.toUriString());
 	}
 
 }

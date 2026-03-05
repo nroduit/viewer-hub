@@ -17,7 +17,6 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.validation.annotation.Validated;
 import org.viewer.hub.back.model.property.ConnectorServerProperty;
 
-
 @Validated
 @ConfigurationProperties(prefix = "ohif")
 @Getter
@@ -25,6 +24,7 @@ import org.viewer.hub.back.model.property.ConnectorServerProperty;
 public class OhifConfigurationProperties {
 
 	private boolean tokenAuthQueryParam;
+
 	private ConnectorServerProperty server;
 
 }

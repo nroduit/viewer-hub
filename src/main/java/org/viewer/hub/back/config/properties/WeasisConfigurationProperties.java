@@ -24,7 +24,7 @@ import org.viewer.hub.back.model.property.Command;
 @ConfigurationProperties(prefix = "weasis")
 public class WeasisConfigurationProperties {
 
-    @NotNull
-    private Command command;
+	@NotNull
+	private Command command;
 
 }
