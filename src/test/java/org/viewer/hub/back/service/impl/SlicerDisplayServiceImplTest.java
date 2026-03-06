@@ -286,7 +286,8 @@ class SlicerDisplayServiceImplTest {
 		when(connectorService.retrieveFirstDefaultOrFirstSpecificConnector(any())).thenReturn("test-archive");
 
 		// When
-		String result = slicerDisplayService.retrieveSlicerLaunchUrl(searchCriteria, patientsByArchive, oAuth2Authentication);
+		String result = slicerDisplayService.retrieveSlicerLaunchUrl(searchCriteria, patientsByArchive,
+				oAuth2Authentication);
 
 		// Then
 		assertNotNull(result);

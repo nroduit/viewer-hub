@@ -366,7 +366,8 @@ class OhifDisplayServiceImplTest {
 		when(connectorService.retrieveFirstDefaultOrFirstSpecificConnector(any())).thenReturn("test-archive");
 
 		// When
-		String result = ohifDisplayService.retrieveOhifLaunchUrl(searchCriteria, patientsByArchive, oAuth2Authentication);
+		String result = ohifDisplayService.retrieveOhifLaunchUrl(searchCriteria, patientsByArchive,
+				oAuth2Authentication);
 
 		// Then
 		assertNotNull(result);
@@ -395,7 +396,8 @@ class OhifDisplayServiceImplTest {
 		when(connectorService.retrieveFirstDefaultOrFirstSpecificConnector(any())).thenReturn("test-archive");
 
 		// When
-		String result = ohifDisplayService.retrieveOhifLaunchUrl(searchCriteria, patientsByArchive, oAuth2Authentication);
+		String result = ohifDisplayService.retrieveOhifLaunchUrl(searchCriteria, patientsByArchive,
+				oAuth2Authentication);
 
 		// Then
 		assertNotNull(result);

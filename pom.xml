@@ -19,7 +19,7 @@
     <parent>
         <groupId>ch.hcuge.springcloud</groupId>
         <artifactId>spring-cloud-ms-dependencies</artifactId>
-        <version>3.3.11-2023.0.5-2.0</version>
+        <version>3.5.11-2025.0.1-1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
@@ -39,14 +39,14 @@
         <liquibase.version>4.23.0</liquibase.version>
         <jackson.version>2.16.1</jackson.version>
         <h2.version>2.2.224</h2.version>
-        <vaadin.version>24.6.5</vaadin.version>
+        <vaadin.version>24.9.12</vaadin.version>
         <weasis-dicom-tools.version>5.32.0</weasis-dicom-tools.version>
         <maven.artifact.version>3.8.6</maven.artifact.version>
         <node.version>v23.6.0</node.version>
         <awssdk.version>2.27.0</awssdk.version>
-        <io.awspring.cloud.version>3.2.1</io.awspring.cloud.version>
+        <io.awspring.cloud.version>3.3.0</io.awspring.cloud.version>
         <jakarta-json.version>2.0.1</jakarta-json.version>
-        <springdoc-openapi-starter-webmvc-ui.version>2.6.0</springdoc-openapi-starter-webmvc-ui.version>
+        <springdoc-openapi-starter-webmvc-ui.version>2.8.15</springdoc-openapi-starter-webmvc-ui.version>
     </properties>
 
     <dependencyManagement>
