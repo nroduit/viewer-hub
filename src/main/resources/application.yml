@@ -1,4 +1,6 @@
 # - Info
+application:
+  team: imagerie
 info:
   component: viewer-hub
   app:
@@ -12,6 +14,7 @@ spring:
     name: viewer-hub
     version: '@project.version@'
   profiles:
+    # for Local: without_bus
     active: oidc, connectors, environment-override, package, cryptography, ohif, weasis, slicer, microdicom
   cloud:
     aws:
@@ -33,7 +36,7 @@ spring:
       name: ${spring.application.name}
       label: ${ENVIRONMENT}
   config:
-    import: 'configserver:'
+    import: 'optional:configserver:'
   main:
     allow-bean-definition-overriding: true
   datasource:
