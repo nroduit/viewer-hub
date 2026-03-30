@@ -11,6 +11,8 @@
 
 package org.viewer.hub.back.controller;
 
+import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
+import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -18,12 +20,13 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
+import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.constant.MDCConstants;
 import org.viewer.hub.back.constant.ParamName;
@@ -110,9 +113,6 @@ public class LaunchConfigController {
 		this.launchPreferenceService = launchPreferenceService;
 	}
 
-	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
-			description = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
-			tags = "Weasis Config Preference")
 	/**
 	 * Retrieve launch preferences for the user/host in parameter and generate a config
 	 * file
@@ -121,7 +121,12 @@ public class LaunchConfigController {
 	 * @param model Model for freemarker
 	 * @return the generated launch preference config
 	 */
-	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
+	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
+			description = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
+			tags = "Weasis Config Preference")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE }, ressourceAccess = "viewer-hub_search")
+	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
+	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
 			HttpServletRequest request, Model model) {
 		LocalDateTime startTimeRetrieveLaunchConfig = LocalDateTime.now();
@@ -192,15 +197,13 @@ public class LaunchConfigController {
 		return "launchConfigTemplate";
 	}
 
-	private static String removeEnglobingQuotes(String value) {
-		return value.replaceAll("(^\")|(\"$)", "");
-	}
-
 	/**
 	 * Log performances of weasis in Kibana
 	 * @param performanceModel Performance model
 	 */
-	@PostMapping(value = "/perf", consumes = { MediaType.APPLICATION_JSON_VALUE })
+	@OperationSecurityRole(realmAccess = { TokenRoleName.SERVICE }, ressourceAccess = "viewer-hub_create")
+	@PostMapping(value = "/perf", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	@PreAuthorize("hasAnyAuthority('service') AND hasAuthority('viewer-hub_create')")
 	@ResponseBody
 	public void logWeasisPerf(@RequestBody @Valid PerformanceModel performanceModel) {
 		Instant tStart = Instant.now();
@@ -220,6 +223,10 @@ public class LaunchConfigController {
 		finally {
 			MDCUtil.endWSLogging(tStart, true, null, null);
 		}
+	}
+
+	private static String removeEnglobingQuotes(String value) {
+		return value.replaceAll("(^\")|(\"$)", "");
 	}
 
 }

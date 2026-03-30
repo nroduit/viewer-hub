@@ -11,8 +11,11 @@
 
 package org.viewer.hub.back.controller;
 
+import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
+import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.ConstraintViolation;
@@ -30,6 +33,7 @@ import org.springframework.util.MultiValueMap;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
+import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.controller.exception.ConstraintException;
 import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
@@ -81,7 +85,12 @@ public class DisplayController {
 	 */
 	@Operation(summary = "Launch a viewer (Regular)(Not Authenticated)",
 			description = "Launch a viewer depending on search criteria: not authenticated version")
-	@GetMapping
+	@ApiResponse(responseCode = "302",
+			description = "Found: redirect to the selected viewer launch URL")
+	@ApiResponse(responseCode = "400",
+			description = "Bad request: search criteria is null, wrong criteria type, constraint violations, or unrecognized viewer type")
+	@GetMapping(produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	// TODO: to remove
 	public RedirectView launchViewerWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, ArchiveSearchCriteria.class);
@@ -94,8 +103,14 @@ public class DisplayController {
 	 */
 	@Operation(summary = "Launch a viewer (Regular)(Authenticated)",
 			description = "Launch a viewer depending on search criteria: authenticated version")
-	@GetMapping(EndPoint.AUTH_PATH)
-	@PreAuthorize("hasRole('viewer_display')")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewer_display")
+	@ApiResponse(responseCode = "302",
+			description = "Found: redirect to the selected viewer launch URL")
+	@ApiResponse(responseCode = "400",
+			description = "Bad request: search criteria is null, wrong criteria type, constraint violations, or unrecognized viewer type")
+	@GetMapping(value=EndPoint.AUTH_PATH, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer_display')")
 	public RedirectView launchAuthViewerWithoutIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
@@ -118,7 +133,12 @@ public class DisplayController {
 	 */
 	@Operation(summary = "Launch a viewer (IHE)(Not authenticated)",
 			description = "Launch a viewer depending on IHE search criteria: not authenticated version")
-	@GetMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
+	@ApiResponse(responseCode = "302",
+			description = "Found: redirect to the selected viewer launch URL")
+	@ApiResponse(responseCode = "400",
+			description = "Bad request: search criteria is null, wrong criteria type, constraint violations, or unrecognized viewer type")
+	@GetMapping(value=EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	// TODO: to remove
 	public RedirectView launchViewerWithIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, IHESearchCriteria.class);
@@ -131,8 +151,14 @@ public class DisplayController {
 	 */
 	@Operation(summary = "Launch a viewer (IHE)(Authenticated)",
 			description = "Launch a viewer depending on IHE search criteria: authenticated version")
-	@GetMapping(EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH)
-	@PreAuthorize("hasRole('viewer_display')")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewer_display")
+	@ApiResponse(responseCode = "302",
+			description = "Found: redirect to the selected viewer launch URL")
+	@ApiResponse(responseCode = "400",
+			description = "Bad request: search criteria is null, wrong criteria type, constraint violations, or unrecognized viewer type")
+	@GetMapping(value=EndPoint.AUTH_IHE_INVOKE_IMAGE_DISPLAY_PATH, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer_display')")
 	public RedirectView launchAuthViewerWithIHEParameters(HttpServletRequest request,
 			@Parameter(hidden = true, required = true) @NotNull Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
@@ -150,7 +176,12 @@ public class DisplayController {
 
 	@Operation(summary = "Launch a viewer (Post)(IHE)(Not Authenticated)",
 			description = "Launch a viewer depending on IHE search criteria: not authenticated version => search criteria in body")
-	@PostMapping(EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH)
+	@ApiResponse(responseCode = "302",
+			description = "Found: redirect to the selected viewer launch URL")
+	@ApiResponse(responseCode = "400",
+			description = "Bad request: IHE search criteria body invalid or unrecognized viewer type")
+	@PostMapping(value=EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	// TODO: make secured/authenticated version of this endpoint ands remove this one
 	public RedirectView launchViewerWithIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid IHESearchCriteria iheSearchCriteria) {
 		return this.launchViewer(null, iheSearchCriteria);
@@ -158,7 +189,12 @@ public class DisplayController {
 
 	@Operation(summary = "Launch a viewer (Post)(Regular)(Not Authenticated)",
 			description = "Launch a viewer depending on search criteria: not authenticated version => search criteria in body")
-	@PostMapping
+	@ApiResponse(responseCode = "302",
+			description = "Found: redirect to the selected viewer launch URL")
+	@ApiResponse(responseCode = "400",
+			description = "Bad request: archive search criteria body invalid or unrecognized viewer type")
+	@PostMapping(produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	// TODO: make secured/authenticated version of this endpoint ands remove this one
 	public RedirectView launchViewerWithoutIHEParameters(HttpServletRequest request,
 			@RequestBody @Valid ArchiveSearchCriteria archiveSearchCriteria) {
 		return this.launchViewer(null, archiveSearchCriteria);
