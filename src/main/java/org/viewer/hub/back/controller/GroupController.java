@@ -274,7 +274,7 @@ public class GroupController {
 	 * @return the response of the association
 	 */
 	private ResponseEntity<List<GroupEntity>> associateTargetsToTargetGroup(String groupName,
-																			List<TargetEntity> targets, TargetType targetType) {
+			List<TargetEntity> targets, TargetType targetType) {
 		LOG.debug("GroupController -> associateTargetsToTargetGroup");
 
 		// Check if there are errors in the inputs
@@ -286,8 +286,8 @@ public class GroupController {
 				Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
 		// retrieve the targets
 		List<TargetEntity> targetEntities = targets.stream()
-				.map(t -> this.targetService.retrieveTargetByNameAndType(t.getName(), targetType))
-				.collect(Collectors.toList());
+			.map(t -> this.targetService.retrieveTargetByNameAndType(t.getName(), targetType))
+			.collect(Collectors.toList());
 		// save in database
 		List<GroupEntity> groupAssociations = this.groupService.createGroupAssociation(groupEntity, targetEntities);
 
@@ -303,7 +303,7 @@ public class GroupController {
 	 * @return RESULT_MEMBERS_DELETED, otherwise error message
 	 */
 	private ResponseEntity<String> deleteMembersFromGroup(String groupName, List<TargetEntity> members,
-														  TargetType targetType) {
+			TargetType targetType) {
 		LOG.debug("GroupController -> deleteMembersFromGroup");
 
 		// Check if there are errors in the inputs
@@ -315,8 +315,8 @@ public class GroupController {
 				Objects.equals(TargetType.HOST, targetType) ? TargetType.HOST_GROUP : TargetType.USER_GROUP);
 		// retrieve the targets
 		List<TargetEntity> targetEntities = members.stream()
-				.map(t -> this.targetService.retrieveTargetByNameAndType(t.getName(), targetType))
-				.collect(Collectors.toList());
+			.map(t -> this.targetService.retrieveTargetByNameAndType(t.getName(), targetType))
+			.collect(Collectors.toList());
 		// delete in database
 		this.groupService.deleteMembers(groupEntity, targetEntities);
 		LOG.info(RESULT_MEMBERS_DELETED);

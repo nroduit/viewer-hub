@@ -124,7 +124,8 @@ public class LaunchConfigController {
 	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
 			description = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
 			tags = "Weasis Config Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE }, ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
+			ressourceAccess = "viewer-hub_search")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
 	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,

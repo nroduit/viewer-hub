@@ -63,7 +63,8 @@ public class StatisticController {
 	 */
 	@Operation(summary = "Log performances of weasis in Kibana", description = "Log performances of weasis in Kibana",
 			tags = "Statistic")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE }, ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
+			ressourceAccess = "viewer-hub_create")
 	@PostMapping(value = "/perf", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE })
 	@ResponseBody
 	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_create')")

@@ -69,7 +69,8 @@ public class ManifestController {
 	 */
 	@Operation(summary = "Retrieve manifest",
 			description = "Retrieve the XML manifest for Weasis and log kv for Kibana regarding request and manifest creation/retrieval")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE }, ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
+			ressourceAccess = "viewer-hub_search")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
 	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
