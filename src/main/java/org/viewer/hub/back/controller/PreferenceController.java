@@ -67,11 +67,13 @@ public class PreferenceController {
 			summary = "Returns the Weasis application preferences for a given user as well as for a given Weasis profile",
 			description = "Returns the Weasis application preferences for a given user as well as for a given Weasis profile",
 			tags = "Weasis Preference")
-//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-//			ressourceAccess = "viewerhub_search")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_search")
 	@GetMapping(produces = { ApiVersion.V1_TEXT_X_JAVA_PROPERTIES_VALUE })
-//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
-	//	TODO temporary deactivate security: wait for Weasis to make secured calls
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_search')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<String> getWeasisPreferences(@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile) throws SQLException {
 		LOG.debug("getWeasisPreferences");
@@ -103,11 +105,13 @@ public class PreferenceController {
 			summary = "Returns the Weasis module preferences for a given user as well as for a given Weasis profile and a Weasis module",
 			description = "Returns the Weasis module preferences for a given user as well as for a given Weasis profile and a Weasis module",
 			tags = "Weasis Preference")
-//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-//			ressourceAccess = "viewerhub_search")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_search")
 	@GetMapping(produces = { ApiVersion.V1_TEXT_PLAIN_VALUE })
-//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
-	//	TODO temporary deactivate security: wait for Weasis to make secured calls
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_search')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<String> getWeasisPreferences(@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
 			@RequestParam(value = PARAM_MODULE, required = false) String module) throws SQLException {
@@ -144,11 +148,13 @@ public class PreferenceController {
 			summary = "Updates the Weasis application preferences for a given user as well as for a given Weasis profile",
 			description = "Updates the Weasis application preferences for a given user as well as for a given Weasis profile",
 			tags = "Weasis Preference")
-//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-//			ressourceAccess = "viewerhub_update")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_update")
 	@PostMapping(consumes = { ApiVersion.V1_TEXT_X_JAVA_PROPERTIES_VALUE })
-//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_update')")
-	//	TODO temporary deactivate security: wait for Weasis to make secured calls
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_update')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<String> updateWeasisPreferences(
 			@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
@@ -191,11 +197,13 @@ public class PreferenceController {
 			summary = "Updates a Weasis module preferences for a given user as well as for a given Weasis profile and a Weasis module",
 			description = "Updates a Weasis module preferences for a given user as well as for a given Weasis profile and a Weasis module",
 			tags = "Weasis Preference")
-//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-//			ressourceAccess = "viewerhub_update")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_update")
 	@PostMapping(consumes = { ApiVersion.V1_TEXT_PLAIN_VALUE })
-//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_update')")
-	//	TODO temporary deactivate security: wait for Weasis to make secured calls
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_update')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<String> updateWeasisPreferences(
 			@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile,

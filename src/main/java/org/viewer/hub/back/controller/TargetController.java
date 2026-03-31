@@ -106,8 +106,7 @@ public class TargetController {
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyTargets)))
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_create")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Creation has been done",
 					content = @Content(
@@ -152,8 +151,7 @@ public class TargetController {
 	 * @return RESULT_GROUP_ASSOCIATION_TARGET_DELETED if ok or error message otherwise
 	 */
 	@Operation(summary = "Delete selected target", description = SpringDocUtil.descriptionDeleteTarget, tags = "Target")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_delete")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Delete has been done",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = String.class)),

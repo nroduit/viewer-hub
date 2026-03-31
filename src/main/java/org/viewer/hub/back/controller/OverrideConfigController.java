@@ -76,12 +76,14 @@ public class OverrideConfigController {
 
 	@Operation(summary = "Retrieve the configuration properties",
 			description = "Retrieve the configuration properties in props or json format ")
-//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-//			ressourceAccess = "viewerhub_search")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_search")
 	@GetMapping(value = "/properties",
 			produces = { ApiVersion.V1_TEXT_PLAIN_VALUE, ApiVersion.V1_APPLICATION_JSON_VALUE })
-//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
-	//	TODO temporary deactivate security: wait for Weasis to make secured calls
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_search')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
 		ResponseEntity<byte[]> toReturn = null;

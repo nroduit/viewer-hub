@@ -66,11 +66,13 @@ public class ManifestController {
 	 */
 	@Operation(summary = "Retrieve manifest",
 			description = "Retrieve the XML manifest for Weasis and log kv for Kibana regarding request and manifest creation/retrieval")
-//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-//			ressourceAccess = "viewerhub_search")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_search")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
-//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
-	//	TODO temporary deactivate security: wait for Weasis to make secured calls
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_search')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		LocalDateTime startTimeRetrieveManifest = LocalDateTime.now();
 

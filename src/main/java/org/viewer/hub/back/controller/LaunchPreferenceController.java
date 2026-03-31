@@ -127,8 +127,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve all the Launches depending on user/host/config",
 			description = SpringDocUtil.descriptionLaunchesByUserHostConfig, tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Retrieve the Launches by requested prefered",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = Launches.class)),
@@ -156,8 +155,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve the Launches for a group", description = SpringDocUtil.descriptionLaunchesForAGroup,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Retrieve the Launches for a group",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = Launches.class)),
@@ -208,8 +206,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve the Launches depending on user/host/config/preferedType",
 			description = SpringDocUtil.descriptionLaunchesByUserHostConfigPrefered, tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Retrieve the Launches by requested prefered",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = Launches.class)),
@@ -236,8 +233,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve all the launch prefered", description = "Retrieve all the launch prefered",
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_read")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_read")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Retrieve all the launch prefered",
 			content = @Content(array = @ArraySchema(schema = @Schema(implementation = LaunchPreferredEntity.class)),
 					examples = @ExampleObject(value = SpringDocUtil.exObjValRespLaunchPrefered))) })
@@ -256,8 +252,7 @@ public class LaunchPreferenceController {
 	@Operation(summary = "Retrieve launch prefered filtered by the prefered type in parameter",
 			description = "Retrieve launch prefered filtered by the prefered type in parameter. Check that the prefered type has been filled and exists",
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200",
 					description = "Retrieve launch prefered filtered by the prefered type in parameter",
@@ -290,8 +285,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve all the launch config", description = "Retrieve all the launch config",
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_read")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_read")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Retrieve all the launch config",
 			content = @Content(array = @ArraySchema(schema = @Schema(implementation = LaunchConfigEntity.class)),
 					examples = @ExampleObject(value = SpringDocUtil.exObjValRespLaunchConfig))) })
@@ -346,8 +340,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Create launches", description = SpringDocUtil.descriptionCreateLaunch,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyCreateLaunch)))
@@ -391,8 +384,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Create launch configs", description = SpringDocUtil.descriptionCreateLaunchConfig,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchConfigEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyCreateLaunchConfig)))
@@ -453,8 +445,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Create prefered", description = SpringDocUtil.descriptionCreateLaunchPrefered,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchPreferredEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyCreateLaunchPrefered)))
@@ -502,8 +493,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Delete launches", description = SpringDocUtil.descriptionDeleteLaunch,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_delete")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyDeleteLaunch)))
@@ -539,8 +529,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Delete a launch config", description = SpringDocUtil.descriptionDeleteLaunchConfig,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_delete")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Delete has been done",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = String.class)),
@@ -573,8 +562,7 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Delete a launch prefered", description = SpringDocUtil.descriptionDeleteLaunchPrefered,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
-			ressourceAccess = "viewerhub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_delete")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Delete has been done",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = String.class)),
