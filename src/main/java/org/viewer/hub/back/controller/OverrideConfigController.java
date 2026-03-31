@@ -11,8 +11,6 @@
 
 package org.viewer.hub.back.controller;
 
-import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
-import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotNull;
@@ -23,7 +21,6 @@ import org.springframework.cloud.context.config.annotation.RefreshScope;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -79,11 +76,12 @@ public class OverrideConfigController {
 
 	@Operation(summary = "Retrieve the configuration properties",
 			description = "Retrieve the configuration properties in props or json format ")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
+//			ressourceAccess = "viewerhub_search")
 	@GetMapping(value = "/properties",
 			produces = { ApiVersion.V1_TEXT_PLAIN_VALUE, ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
+	//	TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
 		ResponseEntity<byte[]> toReturn = null;

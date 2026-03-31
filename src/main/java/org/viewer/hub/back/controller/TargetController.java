@@ -106,8 +106,8 @@ public class TargetController {
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyTargets)))
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_create")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Creation has been done",
 					content = @Content(
@@ -117,7 +117,7 @@ public class TargetController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@PostMapping(consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_create')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_create')")
 	public ResponseEntity<List<TargetEntity>> createTarget(@RequestBody List<@Valid TargetEntity> targets) {
 		LOG.debug("TargetController -> createTarget");
 
@@ -152,8 +152,8 @@ public class TargetController {
 	 * @return RESULT_GROUP_ASSOCIATION_TARGET_DELETED if ok or error message otherwise
 	 */
 	@Operation(summary = "Delete selected target", description = SpringDocUtil.descriptionDeleteTarget, tags = "Target")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_delete")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Delete has been done",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = String.class)),
@@ -161,7 +161,7 @@ public class TargetController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@DeleteMapping(produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_delete')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_delete')")
 	public ResponseEntity<String> deleteTarget(@RequestParam(PARAM_TARGET_NAME) String targetName) {
 		LOG.debug("TargetController -> deleteTarget");
 

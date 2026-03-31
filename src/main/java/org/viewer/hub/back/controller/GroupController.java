@@ -84,7 +84,7 @@ public class GroupController {
 	 */
 	@Operation(summary = "Associate users to the group in parameter",
 			description = SpringDocUtil.descriptionCheckParametersAssociation, tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyUsersToUserGroup)))
@@ -97,7 +97,7 @@ public class GroupController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@PostMapping(value = "/users", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_create')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_create')")
 	public ResponseEntity<List<GroupEntity>> associateUsersToUserGroup(
 			@RequestParam(PARAM_GROUP_NAME) @NotBlank String userGroupName,
 			@RequestBody @Valid List<TargetEntity> userTargets) {
@@ -112,7 +112,7 @@ public class GroupController {
 	 */
 	@Operation(summary = "Associate hosts to the group in parameter",
 			description = SpringDocUtil.descriptionCheckParametersAssociation, tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyHostsToHostGroup)))
@@ -125,7 +125,7 @@ public class GroupController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@PostMapping(value = "/hosts", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_create')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_create')")
 	public ResponseEntity<List<GroupEntity>> associateHostsToHostGroup(
 			@RequestParam(PARAM_GROUP_NAME) @NotBlank String hostGroupName,
 			@RequestBody @Valid List<TargetEntity> hostTargets) {
@@ -140,7 +140,7 @@ public class GroupController {
 	 */
 	@Operation(summary = "Delete members of a user group",
 			description = SpringDocUtil.descriptionCheckParametersAssociation, tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_delete")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyUsersToUserGroup)))
@@ -151,7 +151,7 @@ public class GroupController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@DeleteMapping(value = "/users", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_delete')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_delete')")
 	public ResponseEntity<String> deleteUsersFromUserGroup(
 			@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
 			@RequestBody @Valid List<TargetEntity> members) {
@@ -166,7 +166,7 @@ public class GroupController {
 	 */
 	@Operation(summary = "Delete members of a host group",
 			description = SpringDocUtil.descriptionCheckParametersAssociation, tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_delete")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyHostsToHostGroup)))
@@ -177,7 +177,7 @@ public class GroupController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@DeleteMapping(value = "/hosts", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_delete')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_delete')")
 	public ResponseEntity<String> deleteHostsFromHostGroup(
 			@RequestParam(value = PARAM_GROUP_NAME) @NotBlank String groupName,
 			@RequestBody @Valid List<TargetEntity> members) {
@@ -190,13 +190,13 @@ public class GroupController {
 	 */
 	@Operation(summary = "Retrieve user groups", description = "Retrieve targets with TargetType = 'USERGROUP'",
 			tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_read")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_read")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "User groups found",
 			content = @Content(
 					array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 					examples = @ExampleObject(value = SpringDocUtil.exObjValRespTargetsUserGroup))) })
 	@GetMapping(value = "/users", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_read')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_read')")
 	public ResponseEntity<List<TargetEntity>> retrieveUserGroups() {
 		return this.retrieveGroups(TargetType.USER_GROUP);
 	}
@@ -207,13 +207,13 @@ public class GroupController {
 	 */
 	@Operation(summary = "Retrieve host groups", description = "Retrieve targets with TargetType = 'HOSTGROUP'",
 			tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_read")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_read")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Host groups found",
 			content = @Content(
 					array = @ArraySchema(schema = @Schema(type = "array", implementation = TargetEntity.class)),
 					examples = @ExampleObject(value = SpringDocUtil.exObjValRespTargetsHostGroup))) })
 	@GetMapping(value = "/hosts", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_read')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_read')")
 	public ResponseEntity<List<TargetEntity>> retrieveHostGroups() {
 		return this.retrieveGroups(TargetType.HOST_GROUP);
 	}
@@ -224,7 +224,7 @@ public class GroupController {
 	 */
 	@Operation(summary = "Retrieve members of the user group in parameter",
 			description = SpringDocUtil.descriptionRetrieveUsersFromUserGroup, tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_search")
 	@ApiResponses(
 			value = {
 					@ApiResponse(responseCode = "200",
@@ -236,7 +236,7 @@ public class GroupController {
 					@ApiResponse(responseCode = "400", description = "Bad request",
 							content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@GetMapping(value = "/users/{groupName}", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<List<TargetEntity>> retrieveUsersFromUserGroup(
 			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
 		return this.retrieveTargetsFromGroups(groupName, TargetType.USER_GROUP);
@@ -248,7 +248,7 @@ public class GroupController {
 	 */
 	@Operation(summary = "Retrieve members of the host group in parameter",
 			description = SpringDocUtil.descriptionRetrieveHostsFromHostGroup, tags = "Group")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR }, ressourceAccess = "viewerhub_search")
 	@ApiResponses(
 			value = {
 					@ApiResponse(responseCode = "200",
@@ -260,7 +260,7 @@ public class GroupController {
 					@ApiResponse(responseCode = "400", description = "Bad request",
 							content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@GetMapping(value = "/hosts/{groupName}", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<List<TargetEntity>> retrieveHostsFromHostGroup(
 			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank String groupName) {
 		return this.retrieveTargetsFromGroups(groupName, TargetType.HOST_GROUP);

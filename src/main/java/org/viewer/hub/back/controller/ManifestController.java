@@ -11,8 +11,6 @@
 
 package org.viewer.hub.back.controller;
 
-import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
-import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,7 +18,6 @@ import jakarta.validation.Valid;
 import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -69,10 +66,11 @@ public class ManifestController {
 	 */
 	@Operation(summary = "Retrieve manifest",
 			description = "Retrieve the XML manifest for Weasis and log kv for Kibana regarding request and manifest creation/retrieval")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
+//			ressourceAccess = "viewerhub_search")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
+	//	TODO temporary deactivate security: wait for Weasis to make secured calls
 	public Manifest retrieveXmlManifest(HttpServletRequest request, @Valid @NotBlank String key) {
 		LocalDateTime startTimeRetrieveManifest = LocalDateTime.now();
 

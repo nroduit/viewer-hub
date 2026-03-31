@@ -11,8 +11,6 @@
 
 package org.viewer.hub.back.controller;
 
-import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
-import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,7 +18,6 @@ import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
@@ -124,10 +121,11 @@ public class LaunchConfigController {
 	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
 			description = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
 			tags = "Weasis Config Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+//	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
+//			ressourceAccess = "viewerhub_search")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+//	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewerhub_search')")
+//	TODO temporary deactivate security: wait for Weasis to make secured calls
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
 			HttpServletRequest request, Model model) {
 		LocalDateTime startTimeRetrieveLaunchConfig = LocalDateTime.now();
@@ -202,9 +200,10 @@ public class LaunchConfigController {
 	 * Log performances of weasis in Kibana
 	 * @param performanceModel Performance model
 	 */
-	@OperationSecurityRole(realmAccess = { TokenRoleName.SERVICE }, ressourceAccess = "viewer-hub_create")
+//	@OperationSecurityRole(realmAccess = { TokenRoleName.SERVICE }, ressourceAccess = "viewerhub_create")
 	@PostMapping(value = "/perf", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('service') AND hasAuthority('viewer-hub_create')")
+//	@PreAuthorize("hasAnyAuthority('service') AND hasAuthority('viewerhub_create')")
+	//	TODO temporary deactivate security: wait for Weasis to make secured calls
 	@ResponseBody
 	public void logWeasisPerf(@RequestBody @Valid PerformanceModel performanceModel) {
 		Instant tStart = Instant.now();

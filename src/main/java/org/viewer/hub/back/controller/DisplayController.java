@@ -89,7 +89,7 @@ public class DisplayController {
 	@ApiResponse(responseCode = "400",
 			description = "Bad request: search criteria is null, wrong criteria type, constraint violations, or unrecognized viewer type")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	// TODO: to remove
+	// TODO: to remove when all clients will make secured calls
 	public RedirectView launchViewerWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, ArchiveSearchCriteria.class);
@@ -134,7 +134,7 @@ public class DisplayController {
 	@ApiResponse(responseCode = "400",
 			description = "Bad request: search criteria is null, wrong criteria type, constraint violations, or unrecognized viewer type")
 	@GetMapping(value = EndPoint.IHE_INVOKE_IMAGE_DISPLAY_PATH, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	// TODO: to remove
+	// TODO: to remove when all clients will make secured calls
 	public RedirectView launchViewerWithIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, IHESearchCriteria.class);

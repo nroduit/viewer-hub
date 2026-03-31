@@ -127,8 +127,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve all the Launches depending on user/host/config",
 			description = SpringDocUtil.descriptionLaunchesByUserHostConfig, tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Retrieve the Launches by requested prefered",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = Launches.class)),
@@ -139,7 +139,7 @@ public class LaunchPreferenceController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@GetMapping(value = { "/launch" },
 			produces = { ApiVersion.V1_APPLICATION_XML_VALUE, ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<Launches> retrieveLaunches(
 			@RequestParam(value = PARAM_USER, required = false) String userParam,
 			@RequestParam(value = PARAM_HOST, required = false) String hostParam,
@@ -156,8 +156,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve the Launches for a group", description = SpringDocUtil.descriptionLaunchesForAGroup,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Retrieve the Launches for a group",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = Launches.class)),
@@ -165,7 +165,7 @@ public class LaunchPreferenceController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@GetMapping(value = { "/launch/group/{groupName}" }, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<List<LaunchEntity>> retrieveGroupLaunches(
 			@PathVariable(value = PARAM_GROUP_NAME) @NotBlank(message = "Group name missing") String groupNameParam,
 			@RequestParam(value = PARAM_CONFIG, required = false) String configParam) {
@@ -208,8 +208,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve the Launches depending on user/host/config/preferedType",
 			description = SpringDocUtil.descriptionLaunchesByUserHostConfigPrefered, tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Retrieve the Launches by requested prefered",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = Launches.class)),
@@ -220,7 +220,7 @@ public class LaunchPreferenceController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@GetMapping(value = { "/launch/{preferedType}" },
 			produces = { ApiVersion.V1_APPLICATION_XML_VALUE, ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<Launches> retrieveLaunchesByRequestedPrefered(
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam,
 			@RequestParam(value = PARAM_USER, required = false) String userParam,
@@ -236,13 +236,13 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve all the launch prefered", description = "Retrieve all the launch prefered",
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_read")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_read")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Retrieve all the launch prefered",
 			content = @Content(array = @ArraySchema(schema = @Schema(implementation = LaunchPreferredEntity.class)),
 					examples = @ExampleObject(value = SpringDocUtil.exObjValRespLaunchPrefered))) })
 	@GetMapping(value = { "/launch_prefered" }, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_read')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_read')")
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPrefered() {
 		LOG.debug("retrieveLaunchPrefered");
 		return ResponseEntity.ok(this.launchPreferenceService.retrieveLaunchPrefered(null));
@@ -256,8 +256,8 @@ public class LaunchPreferenceController {
 	@Operation(summary = "Retrieve launch prefered filtered by the prefered type in parameter",
 			description = "Retrieve launch prefered filtered by the prefered type in parameter. Check that the prefered type has been filled and exists",
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_search")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200",
 					description = "Retrieve launch prefered filtered by the prefered type in parameter",
@@ -267,7 +267,7 @@ public class LaunchPreferenceController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@GetMapping(value = { "/launch_prefered/{preferedType}" }, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<List<LaunchPreferredEntity>> retrieveLaunchPreferedByPreferedType(
 			@PathVariable(value = PARAM_PREFERED_TYPE) String preferedTypeParam) {
 		LOG.debug("retrieveLaunchPreferedByPreferedType");
@@ -290,13 +290,13 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Retrieve all the launch config", description = "Retrieve all the launch config",
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_read")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_read")
 	@ApiResponses(value = { @ApiResponse(responseCode = "200", description = "Retrieve all the launch config",
 			content = @Content(array = @ArraySchema(schema = @Schema(implementation = LaunchConfigEntity.class)),
 					examples = @ExampleObject(value = SpringDocUtil.exObjValRespLaunchConfig))) })
 	@GetMapping(value = { "/launch_config" }, produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_read')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_read')")
 	public ResponseEntity<List<LaunchConfigEntity>> retrieveLaunchConfigs() {
 		LOG.debug("retrieveLaunchConfigs");
 		List<LaunchConfigEntity> launchConfigEntities = this.launchPreferenceService.retrieveLaunchConfig();
@@ -346,8 +346,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Create launches", description = SpringDocUtil.descriptionCreateLaunch,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyCreateLaunch)))
@@ -360,7 +360,7 @@ public class LaunchPreferenceController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@PostMapping(value = "/launch", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_create')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_create')")
 	public ResponseEntity<List<LaunchEntity>> createLaunchPreference(@RequestBody List<LaunchEntity> launches) {
 		LOG.debug("LaunchPreferenceController -> createLaunchPreference");
 		// Check if there are errors in the inputs
@@ -391,8 +391,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Create launch configs", description = SpringDocUtil.descriptionCreateLaunchConfig,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchConfigEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyCreateLaunchConfig)))
@@ -406,7 +406,7 @@ public class LaunchPreferenceController {
 							content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@PostMapping(value = "/launch_config", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_create')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_create')")
 	public ResponseEntity<List<LaunchConfigEntity>> createLaunchConfig(
 			@RequestBody @NotNull @Valid List<LaunchConfigEntity> configs) {
 		LOG.debug("LaunchPreferenceController -> createLaunchConfig");
@@ -453,8 +453,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Create prefered", description = SpringDocUtil.descriptionCreateLaunchPrefered,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_create")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_create")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchPreferredEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyCreateLaunchPrefered)))
@@ -468,7 +468,7 @@ public class LaunchPreferenceController {
 							content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@PostMapping(value = "/launch_prefered", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_create')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_create')")
 	public ResponseEntity<List<LaunchPreferredEntity>> createLaunchPrefered(
 			@RequestBody @Valid List<LaunchPreferredEntity> prefered) {
 		LOG.debug("LaunchPreferenceController -> createLaunchPrefered");
@@ -502,8 +502,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Delete launches", description = SpringDocUtil.descriptionDeleteLaunch,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_delete")
 	@io.swagger.v3.oas.annotations.parameters.RequestBody(content = @Content(
 			array = @ArraySchema(schema = @Schema(type = "array", implementation = LaunchEntity.class)),
 			examples = @ExampleObject(value = SpringDocUtil.exObjValReqBodyDeleteLaunch)))
@@ -515,7 +515,7 @@ public class LaunchPreferenceController {
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@DeleteMapping(value = "/launch", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE },
 			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_delete')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_delete')")
 	public ResponseEntity<String> deleteLaunches(@RequestBody List<LaunchEntity> launches) {
 		LOG.debug("LaunchPreferenceController -> deleteLaunches");
 
@@ -539,8 +539,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Delete a launch config", description = SpringDocUtil.descriptionDeleteLaunchConfig,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_delete")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Delete has been done",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = String.class)),
@@ -548,7 +548,7 @@ public class LaunchPreferenceController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@DeleteMapping(value = "/launch_config", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_delete')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_delete')")
 	public ResponseEntity<String> deleteLaunchConfig(
 			@RequestParam(value = PARAM_LAUNCH_CONFIG_NAME) String launchConfigName) {
 		LOG.debug("LaunchPreferenceController -> deleteLaunchConfig");
@@ -573,8 +573,8 @@ public class LaunchPreferenceController {
 	 */
 	@Operation(summary = "Delete a launch prefered", description = SpringDocUtil.descriptionDeleteLaunchPrefered,
 			tags = "Launch Preference")
-	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_delete")
+	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR },
+			ressourceAccess = "viewerhub_delete")
 	@ApiResponses(value = {
 			@ApiResponse(responseCode = "200", description = "Delete has been done",
 					content = @Content(array = @ArraySchema(schema = @Schema(implementation = String.class)),
@@ -582,7 +582,7 @@ public class LaunchPreferenceController {
 			@ApiResponse(responseCode = "400", description = "Bad request",
 					content = @Content(schema = @Schema(implementation = ErrorMessage.class))) })
 	@DeleteMapping(value = "/launch_prefered", produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_delete')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_delete')")
 	public ResponseEntity<String> deleteLaunchPrefered(
 			@RequestParam(value = PARAM_LAUNCH_PREFERED_NAME) String launchPreferedName) {
 		LOG.debug("LaunchPreferenceController -> deleteLaunchPrefered");

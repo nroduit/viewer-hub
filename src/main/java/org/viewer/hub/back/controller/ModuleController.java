@@ -65,9 +65,9 @@ public class ModuleController {
 			description = "Returns the list of all Weasis Modules found for a User and a Weasis Profile",
 			tags = "Weasis Module")
 	@OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR, TokenRoleName.SERVICE },
-			ressourceAccess = "viewer-hub_search")
+			ressourceAccess = "viewerhub_search")
 	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
-	@PreAuthorize("hasAnyAuthority('collaborator','service') AND hasAuthority('viewer-hub_search')")
+	@PreAuthorize("hasAnyAuthority('collaborator') AND hasAuthority('viewerhub_search')")
 	public ResponseEntity<WeasisModules> getWeasisModules(
 			@RequestParam(value = PARAM_USER, required = false) String user,
 			@RequestParam(value = PARAM_PROFILE, required = false) String profile) throws SQLException {
