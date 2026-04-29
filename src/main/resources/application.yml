@@ -31,10 +31,7 @@ spring:
         access-key: ${S3_ACCESS_KEY}
         secret-key: ${S3_SECRET_KEY}
     config:
-      discovery:
-        enabled: true
-        service-id: configserver-3
-#      uri: ${CONFIGSERVER_URI}
+      uri: ${CONFIGSERVER_URI}
       fail-fast: true
       name: ${spring.application.name}
       label: ${ENVIRONMENT}
