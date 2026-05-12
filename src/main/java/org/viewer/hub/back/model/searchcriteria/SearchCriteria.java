@@ -11,7 +11,6 @@
 
 package org.viewer.hub.back.model.searchcriteria;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.DeserializationFeature;
@@ -38,7 +37,8 @@ import java.util.stream.Collectors;
 
 import static org.weasis.core.util.StringUtil.deAccent;
 
-@JsonIgnoreProperties("continue")
+//@JsonIgnoreProperties("continue")
+//@JsonIgnoreProperties(ignoreUnknown = true)
 @JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION, defaultImpl = WeasisArchiveSearchCriteria.class)
 @JsonSubTypes({ @JsonSubTypes.Type(value = ArchiveSearchCriteria.class),
 		@JsonSubTypes.Type(value = IHESearchCriteria.class), @JsonSubTypes.Type(value = WeasisIHESearchCriteria.class),

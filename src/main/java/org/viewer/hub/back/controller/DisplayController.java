@@ -92,6 +92,7 @@ public class DisplayController {
 	// TODO: to remove when all clients will make secured calls
 	public RedirectView launchViewerWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
+		MultiValueMapUtil.cleanInputParameters(params);
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, ArchiveSearchCriteria.class);
 	}
 
@@ -137,6 +138,7 @@ public class DisplayController {
 	// TODO: to remove when all clients will make secured calls
 	public RedirectView launchViewerWithIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
+		MultiValueMapUtil.cleanInputParameters(params);
 		return launchViewerByEvaluatingQueryParams(request, authentication, params, IHESearchCriteria.class);
 	}
 
