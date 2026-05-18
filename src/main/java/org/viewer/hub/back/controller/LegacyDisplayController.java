@@ -66,7 +66,8 @@ public class LegacyDisplayController {
 	@GetMapping(value = EndPoint.WEASIS_PATH)
 	public RedirectView legacyLaunchWeasis(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
-		LOG.warn("Deprecated endpoint called: /display/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to /display?viewer=WEASIS",
+		LOG.warn(
+				"Deprecated endpoint called: /display/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to /display?viewer=WEASIS",
 				params.getFirst("client"), request.getRemoteAddr(), request.getHeader("User-Agent"));
 		addViewerParam(params);
 		return displayController.launchViewerWithoutIHEParameters(request, authentication, params);
@@ -87,7 +88,8 @@ public class LegacyDisplayController {
 	@GetMapping(value = EndPoint.AUTH_WEASIS_PATH)
 	public RedirectView legacyLaunchAuthWeasis(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
-		LOG.warn("Deprecated endpoint called: /display/auth/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to /display/auth?viewer=WEASIS",
+		LOG.warn(
+				"Deprecated endpoint called: /display/auth/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to /display/auth?viewer=WEASIS",
 				params.getFirst("client"), request.getRemoteAddr(), request.getHeader("User-Agent"));
 		addViewerParam(params);
 		return displayController.launchAuthViewerWithoutIHEParameters(request, authentication, params);
@@ -117,7 +119,8 @@ public class LegacyDisplayController {
 	@PostMapping(value = EndPoint.WEASIS_PATH)
 	public RedirectView legacyPostLaunchWeasis(HttpServletRequest request,
 			@RequestBody @Valid ArchiveSearchCriteria archiveSearchCriteria) {
-		LOG.warn("Deprecated endpoint called: POST /display/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to POST /display",
+		LOG.warn(
+				"Deprecated endpoint called: POST /display/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to POST /display",
 				archiveSearchCriteria.getClient(), request.getRemoteAddr(), request.getHeader("User-Agent"));
 		archiveSearchCriteria.setViewer(ViewerType.WEASIS);
 		return displayController.launchViewerWithoutIHEParameters(request, archiveSearchCriteria);
