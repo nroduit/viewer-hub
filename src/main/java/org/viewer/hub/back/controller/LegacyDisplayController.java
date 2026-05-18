@@ -27,19 +27,19 @@ import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
 
 /**
  * Legacy controller for backward compatibility with the old /display/weasis and
- * /display/auth/weasis endpoints. Delegates directly to the new DisplayController
- * endpoints after injecting the viewer=WEASIS parameter.
+ * /display/auth/weasis endpoints. Delegates directly to the new DisplayController endpoints
+ * after injecting the viewer=WEASIS parameter.
  *
- * @deprecated This controller is scheduled for removal once the migration to the new
- * endpoints is complete.
+ * @deprecated This controller is scheduled for removal once the migration to the new endpoints is
+ * complete.
  */
 @Deprecated(forRemoval = true)
 @RestController
 @RequestMapping(EndPoint.DISPLAY_PATH)
-@Tag(name = "Legacy Display",
-		description = "Deprecated legacy endpoints for backward compatibility - will be removed after migration")
+@Tag(name = "Legacy Display", description = "Deprecated legacy endpoints for backward compatibility - will be removed after migration")
 @Slf4j
 public class LegacyDisplayController {
+
 
 	private static final String VIEWER_PARAM = "viewer";
 
@@ -66,15 +66,13 @@ public class LegacyDisplayController {
 	@GetMapping(value = EndPoint.WEASIS_PATH)
 	public RedirectView legacyLaunchWeasis(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
-		LOG.warn("Deprecated endpoint called: /display/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to /display?viewer=WEASIS",
-				params.getFirst("client"), request.getRemoteAddr(), request.getHeader("User-Agent"));
+		LOG.warn("Deprecated endpoint called: /display/weasis. Please migrate to /display?viewer=WEASIS");
 		addViewerParam(params);
 		return displayController.launchViewerWithoutIHEParameters(request, authentication, params);
 	}
 
 	/**
-	 * Legacy endpoint: /display/auth/weasis?... Delegates to
-	 * /display/auth?viewer=WEASIS&...
+	 * Legacy endpoint: /display/auth/weasis?... Delegates to /display/auth?viewer=WEASIS&...
 	 * @param request HttpServletRequest
 	 * @param authentication Authentication
 	 * @param params Query parameters
@@ -87,15 +85,13 @@ public class LegacyDisplayController {
 	@GetMapping(value = EndPoint.AUTH_WEASIS_PATH)
 	public RedirectView legacyLaunchAuthWeasis(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
-		LOG.warn("Deprecated endpoint called: /display/auth/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to /display/auth?viewer=WEASIS",
-				params.getFirst("client"), request.getRemoteAddr(), request.getHeader("User-Agent"));
+		LOG.warn("Deprecated endpoint called: /display/auth/weasis. Please migrate to /display/auth?viewer=WEASIS");
 		addViewerParam(params);
 		return displayController.launchAuthViewerWithoutIHEParameters(request, authentication, params);
 	}
 
 	/**
-	 * Injects the viewer=WEASIS parameter into the query parameters if not already
-	 * present
+	 * Injects the viewer=WEASIS parameter into the query parameters if not already present
 	 * @param params Query parameters to enrich
 	 */
 	private void addViewerParam(MultiValueMap<String, String> params) {
@@ -117,8 +113,7 @@ public class LegacyDisplayController {
 	@PostMapping(value = EndPoint.WEASIS_PATH)
 	public RedirectView legacyPostLaunchWeasis(HttpServletRequest request,
 			@RequestBody @Valid ArchiveSearchCriteria archiveSearchCriteria) {
-		LOG.warn("Deprecated endpoint called: POST /display/weasis by client [{}] from IP [{}] (User-Agent: {}). Please migrate to POST /display",
-				archiveSearchCriteria.getClient(), request.getRemoteAddr(), request.getHeader("User-Agent"));
+		LOG.warn("Deprecated endpoint called: POST /display/weasis. Please migrate to POST /display");
 		archiveSearchCriteria.setViewer(ViewerType.WEASIS);
 		return displayController.launchViewerWithoutIHEParameters(request, archiveSearchCriteria);
 	}
