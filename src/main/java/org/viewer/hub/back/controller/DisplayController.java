@@ -93,8 +93,16 @@ public class DisplayController {
 	// TODO: to remove when all clients will make secured calls
 	public RedirectView launchViewerWithoutIHEParameters(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
-		MultiValueMapUtil.cleanInputParameters(params);
-		return launchViewerByEvaluatingQueryParams(request, authentication, params, ArchiveSearchCriteria.class);
+		try {
+			MultiValueMapUtil.cleanInputParameters(params);
+			return launchViewerByEvaluatingQueryParams(request, authentication, params, ArchiveSearchCriteria.class);
+		}
+		finally {
+			// Reset the authentication in order to force OAuth2 to login
+			// again and get a new fresh access token when using oauth2Login in
+			// SecurityConfiguration
+			SecurityContextHolder.getContext().setAuthentication(null);
+		}
 	}
 
 	/**
