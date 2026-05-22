@@ -27,19 +27,19 @@ import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
 
 /**
  * Legacy controller for backward compatibility with the old /display/weasis and
- * /display/auth/weasis endpoints. Delegates directly to the new DisplayController endpoints
- * after injecting the viewer=WEASIS parameter.
+ * /display/auth/weasis endpoints. Delegates directly to the new DisplayController
+ * endpoints after injecting the viewer=WEASIS parameter.
  *
- * @deprecated This controller is scheduled for removal once the migration to the new endpoints is
- * complete.
+ * @deprecated This controller is scheduled for removal once the migration to the new
+ * endpoints is complete.
  */
 @Deprecated(forRemoval = true)
 @RestController
 @RequestMapping(EndPoint.DISPLAY_PATH)
-@Tag(name = "Legacy Display", description = "Deprecated legacy endpoints for backward compatibility - will be removed after migration")
+@Tag(name = "Legacy Display",
+		description = "Deprecated legacy endpoints for backward compatibility - will be removed after migration")
 @Slf4j
 public class LegacyDisplayController {
-
 
 	private static final String VIEWER_PARAM = "viewer";
 
@@ -72,7 +72,8 @@ public class LegacyDisplayController {
 	}
 
 	/**
-	 * Legacy endpoint: /display/auth/weasis?... Delegates to /display/auth?viewer=WEASIS&...
+	 * Legacy endpoint: /display/auth/weasis?... Delegates to
+	 * /display/auth?viewer=WEASIS&...
 	 * @param request HttpServletRequest
 	 * @param authentication Authentication
 	 * @param params Query parameters
@@ -91,7 +92,8 @@ public class LegacyDisplayController {
 	}
 
 	/**
-	 * Injects the viewer=WEASIS parameter into the query parameters if not already present
+	 * Injects the viewer=WEASIS parameter into the query parameters if not already
+	 * present
 	 * @param params Query parameters to enrich
 	 */
 	private void addViewerParam(MultiValueMap<String, String> params) {
