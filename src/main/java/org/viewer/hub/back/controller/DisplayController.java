@@ -101,11 +101,11 @@ public class DisplayController {
 			// Reset the authentication in order to force OAuth2 to login
 			// again and get a new fresh access token when using oauth2Login in
 			// SecurityConfiguration
-//			SecurityContextHolder.getContext().setAuthentication(null);
+			// SecurityContextHolder.getContext().setAuthentication(null);
 			SecurityContextHolder.clearContext();
-			 if (request.getSession() != null) {
-				 request.getSession().invalidate();
-			 }
+			if (request.getSession() != null) {
+				request.getSession().invalidate();
+			}
 			LOG.info("Authentication cleared after viewer launch for unauthenticated endpoint");
 		}
 	}
