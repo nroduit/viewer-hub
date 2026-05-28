@@ -122,6 +122,7 @@ class SearchCriteriaTest {
 			assertThat(weasisCriteria.getArg()).contains("arg1");
 			assertThat(weasisCriteria.getPatientID()).contains("patient001");
 		}
+
 	}
 
 	@Nested
@@ -232,6 +233,7 @@ class SearchCriteriaTest {
 			assertThat(archiveCriteria.getStudyUID()).contains("1.2.3");
 			assertThat(archiveCriteria.getAccessionNumber()).contains("ACC002");
 		}
+
 	}
 
 	@Nested
@@ -296,6 +298,7 @@ class SearchCriteriaTest {
 			WeasisIHESearchCriteria weasisIHECriteria = (WeasisIHESearchCriteria) result;
 			assertThat(weasisIHECriteria.getArg()).contains("someArg");
 		}
+
 	}
 
 	@Nested
@@ -394,6 +397,7 @@ class SearchCriteriaTest {
 			IHESearchCriteria iheCriteria = (IHESearchCriteria) result;
 			assertThat(iheCriteria.getPatientName()).isEqualTo("Doe^John");
 		}
+
 	}
 
 	@Nested
@@ -429,6 +433,7 @@ class SearchCriteriaTest {
 			// Then
 			assertThat(result).isInstanceOf(ArchiveSearchCriteria.class);
 		}
+
 	}
 
 	@Nested
@@ -512,6 +517,7 @@ class SearchCriteriaTest {
 			ArchiveSearchCriteria archiveCriteria = (ArchiveSearchCriteria) result;
 			assertThat(archiveCriteria.getPatientID()).contains("patientArchive");
 		}
+
 	}
 
 	@Nested
@@ -529,7 +535,8 @@ class SearchCriteriaTest {
 			// When
 			SearchCriteria result = SearchCriteria.jacksonDeduction(params);
 
-			// Then - the controller expects ArchiveSearchCriteria.class.isInstance(result)
+			// Then - the controller expects
+			// ArchiveSearchCriteria.class.isInstance(result)
 			assertThat(result).isInstanceOf(ArchiveSearchCriteria.class);
 		}
 
@@ -545,7 +552,8 @@ class SearchCriteriaTest {
 			// When
 			SearchCriteria result = SearchCriteria.jacksonDeduction(params);
 
-			// Then - WeasisArchiveSearchCriteria extends ArchiveSearchCriteria, so isInstance should be true
+			// Then - WeasisArchiveSearchCriteria extends ArchiveSearchCriteria, so
+			// isInstance should be true
 			assertThat(result).isInstanceOf(WeasisArchiveSearchCriteria.class);
 			assertThat(result).isInstanceOf(ArchiveSearchCriteria.class);
 		}
@@ -585,7 +593,8 @@ class SearchCriteriaTest {
 		@Test
 		@DisplayName("IHESearchCriteria endpoint: should accept WeasisIHESearchCriteria (extends IHESearchCriteria)")
 		void iheEndpoint_shouldAcceptWeasisIHESearchCriteria() {
-			// Given - simulating GET /display/IHEInvokeImageDisplay with weasis IHE params
+			// Given - simulating GET /display/IHEInvokeImageDisplay with weasis IHE
+			// params
 			MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
 			params.add("requestType", IHERequestType.PATIENT.getCode());
 			params.add("patientID", "patient1");
@@ -595,7 +604,8 @@ class SearchCriteriaTest {
 			// When
 			SearchCriteria result = SearchCriteria.jacksonDeduction(params);
 
-			// Then - WeasisIHESearchCriteria extends IHESearchCriteria, so isInstance should be true
+			// Then - WeasisIHESearchCriteria extends IHESearchCriteria, so isInstance
+			// should be true
 			assertThat(result).isInstanceOf(WeasisIHESearchCriteria.class);
 			assertThat(result).isInstanceOf(IHESearchCriteria.class);
 		}
@@ -603,7 +613,8 @@ class SearchCriteriaTest {
 		@Test
 		@DisplayName("IHESearchCriteria endpoint: should reject ArchiveSearchCriteria")
 		void iheEndpoint_shouldRejectArchiveSearchCriteria() {
-			// Given - simulating GET /display/IHEInvokeImageDisplay with archive params (wrong endpoint)
+			// Given - simulating GET /display/IHEInvokeImageDisplay with archive params
+			// (wrong endpoint)
 			MultiValueMap<String, String> params = new LinkedMultiValueMap<>();
 			params.add("patientID", "patient123");
 			params.add("user", "testUser");
@@ -614,6 +625,7 @@ class SearchCriteriaTest {
 			// Then - ArchiveSearchCriteria is not an instance of IHESearchCriteria
 			assertThat(result).isNotInstanceOf(IHESearchCriteria.class);
 		}
+
 	}
 
 	@Nested
@@ -665,6 +677,7 @@ class SearchCriteriaTest {
 			assertThat(result.getClient()).isEqualTo("clientValue");
 			assertThat(result.getArchive()).contains("archive1");
 		}
+
 	}
 
 }
