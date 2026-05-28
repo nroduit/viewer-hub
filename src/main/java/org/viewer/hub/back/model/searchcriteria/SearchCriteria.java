@@ -11,8 +11,6 @@
 
 package org.viewer.hub.back.model.searchcriteria;
 
-import com.fasterxml.jackson.annotation.JsonSubTypes;
-import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import com.fasterxml.jackson.databind.DeserializationFeature;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.swagger.v3.oas.annotations.media.Schema;
@@ -39,10 +37,10 @@ import static org.weasis.core.util.StringUtil.deAccent;
 
 //@JsonIgnoreProperties("continue")
 //@JsonIgnoreProperties(ignoreUnknown = true)
-@JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION, defaultImpl = WeasisArchiveSearchCriteria.class)
-@JsonSubTypes({ @JsonSubTypes.Type(value = ArchiveSearchCriteria.class),
-		@JsonSubTypes.Type(value = IHESearchCriteria.class), @JsonSubTypes.Type(value = WeasisIHESearchCriteria.class),
-		@JsonSubTypes.Type(value = WeasisArchiveSearchCriteria.class) })
+//@JsonTypeInfo(use = JsonTypeInfo.Id.DEDUCTION, defaultImpl = WeasisArchiveSearchCriteria.class)
+//@JsonSubTypes({ @JsonSubTypes.Type(value = ArchiveSearchCriteria.class),
+//		@JsonSubTypes.Type(value = IHESearchCriteria.class), @JsonSubTypes.Type(value = WeasisIHESearchCriteria.class),
+//		@JsonSubTypes.Type(value = WeasisArchiveSearchCriteria.class) })
 @Getter
 @ExistingConnector
 @ToString
@@ -200,7 +198,13 @@ public abstract class SearchCriteria implements Serializable {
 		ObjectMapper mapper = new ObjectMapper().findAndRegisterModules()
 			.enable(DeserializationFeature.UNWRAP_SINGLE_VALUE_ARRAYS)
 			.enable(DeserializationFeature.ACCEPT_SINGLE_VALUE_AS_ARRAY);
-		return mapper.convertValue(params, SearchCriteria.class);
+		// Use the appropriate intermediate class for deduction based on the presence of
+		// requestType, since the top-level deduction cannot distinguish IHE from Archive
+		// subtypes when child-specific properties (pro/config/arg) are absent.
+		if (params.containsKey("requestType")) {
+			return mapper.convertValue(params, IHESearchCriteria.class);
+		}
+		return mapper.convertValue(params, ArchiveSearchCriteria.class);
 	}
 
 }

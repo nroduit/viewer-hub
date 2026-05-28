@@ -61,8 +61,8 @@ public class LegacyDisplayController {
 	 * @deprecated Use /display?viewer=WEASIS instead
 	 */
 	@Deprecated(forRemoval = true)
-	@Operation(summary = "[DEPRECATED] Launch Weasis viewer (Not Authenticated)",
-			description = "Deprecated: delegates to /display?viewer=WEASIS. Use the new endpoint directly.")
+	@Operation(summary = "Launch Weasis viewer (Not Authenticated)",
+			description = "Deprecated: delegates to /display?viewer=WEASIS. Use the new endpoint directly.", deprecated = true)
 	@GetMapping(value = EndPoint.WEASIS_PATH)
 	public RedirectView legacyLaunchWeasis(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
@@ -81,8 +81,8 @@ public class LegacyDisplayController {
 	 * @deprecated Use /display/auth?viewer=WEASIS instead
 	 */
 	@Deprecated(forRemoval = true)
-	@Operation(summary = "[DEPRECATED] Launch Weasis viewer (Authenticated)",
-			description = "Deprecated: delegates to /display/auth?viewer=WEASIS. Use the new endpoint directly.")
+	@Operation(summary = "Launch Weasis viewer (Authenticated)",
+			description = "Deprecated: delegates to /display/auth?viewer=WEASIS. Use the new endpoint directly.", deprecated = true)
 	@GetMapping(value = EndPoint.AUTH_WEASIS_PATH)
 	public RedirectView legacyLaunchAuthWeasis(HttpServletRequest request, Authentication authentication,
 			@RequestParam MultiValueMap<String, String> params) {
@@ -111,7 +111,7 @@ public class LegacyDisplayController {
 	 */
 	@Deprecated(forRemoval = true)
 	@Operation(summary = "[DEPRECATED] Launch Weasis viewer (Post)(Not Authenticated)",
-			description = "Deprecated: delegates to POST /display. Use the new endpoint directly.")
+			description = "Deprecated: delegates to POST /display. Use the new endpoint directly.", deprecated = true)
 	@PostMapping(value = EndPoint.WEASIS_PATH)
 	public RedirectView legacyPostLaunchWeasis(HttpServletRequest request,
 			@RequestBody @Valid ArchiveSearchCriteria archiveSearchCriteria) {
