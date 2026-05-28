@@ -137,10 +137,8 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 	 * @return weasis argument commands
 	 */
 	private String retrieveArgumentCommands(SearchCriteria searchCriteria) {
-		List<String> args = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE
-				? weasisIHE.getArg()
-				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive
-						? weasisArchive.getArg()
+		List<String> args = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE ? weasisIHE.getArg()
+				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive ? weasisArchive.getArg()
 						: List.of();
 		return args != null && !args.isEmpty() ? String.join(StringUtil.SPACE, args) : null;
 	}
@@ -176,17 +174,13 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 		// EndPoint.PREFERENCES_PATH);
 
 		// Pro
-		List<String> props = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE
-				? weasisIHE.getPro()
-				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive
-						? weasisArchive.getPro()
+		List<String> props = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE ? weasisIHE.getPro()
+				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive ? weasisArchive.getPro()
 						: List.of();
 
 		// Config
-		String config = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE
-				? weasisIHE.getConfig()
-				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive
-						? weasisArchive.getConfig()
+		String config = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE ? weasisIHE.getConfig()
+				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive ? weasisArchive.getConfig()
 						: null;
 
 		// Add additional params if existing in initial request

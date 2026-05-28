@@ -106,10 +106,9 @@ public class ManifestController {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			// Config
 			String config = (manifest.getSearchCriteria() instanceof WeasisIHESearchCriteria weasisIHE)
-                    ? weasisIHE.getConfig()
-                    : (manifest.getSearchCriteria() instanceof WeasisArchiveSearchCriteria weasisArchive)
-                    ? weasisArchive.getConfig()
-                    : null;
+					? weasisIHE.getConfig()
+					: (manifest.getSearchCriteria() instanceof WeasisArchiveSearchCriteria weasisArchive)
+							? weasisArchive.getConfig() : null;
 
 			LOG.info("Manifest with key %s has been retrieved".formatted(key),
 					kv("weasis.manifest.launch.time",

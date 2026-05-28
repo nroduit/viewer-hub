@@ -81,13 +81,11 @@ public class WeasisServiceImpl implements WeasisService {
 		if (patientsByArchive == null) {
 			if (searchCriteria instanceof IHESearchCriteria iheSearchCriteria) {
 				// Build manifest with IHE search criteria
-				this.buildManifestWithIHESearchCriteria(manifest, iheSearchCriteria,
-						authentication);
+				this.buildManifestWithIHESearchCriteria(manifest, iheSearchCriteria, authentication);
 			}
 			else if (searchCriteria instanceof ArchiveSearchCriteria archiveSearchCriteria) {
 				// Build manifest with non-IHE search criteria
-				this.buildManifestWithoutIHESearchCriteria(manifest, archiveSearchCriteria,
-						authentication);
+				this.buildManifestWithoutIHESearchCriteria(manifest, archiveSearchCriteria, authentication);
 			}
 		}
 		else {
