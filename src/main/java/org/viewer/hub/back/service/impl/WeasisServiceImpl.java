@@ -20,10 +20,9 @@ import org.springframework.stereotype.Service;
 import org.viewer.hub.back.enums.IHERequestType;
 import org.viewer.hub.back.model.manifest.Manifest;
 import org.viewer.hub.back.model.patient.Patient;
+import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.IHESearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
-import org.viewer.hub.back.model.searchcriteria.WeasisArchiveSearchCriteria;
-import org.viewer.hub.back.model.searchcriteria.WeasisIHESearchCriteria;
 import org.viewer.hub.back.service.*;
 import org.viewer.hub.back.util.DateTimeUtil;
 
@@ -80,14 +79,14 @@ public class WeasisServiceImpl implements WeasisService {
 		// Build manifest depending on the presence of patientsByArchive in parameter and
 		// the type of search criteria (IHE or non-IHE)
 		if (patientsByArchive == null) {
-			if (searchCriteria instanceof IHESearchCriteria) {
+			if (searchCriteria instanceof IHESearchCriteria iheSearchCriteria) {
 				// Build manifest with IHE search criteria
-				this.buildManifestWithIHESearchCriteria(manifest, (WeasisIHESearchCriteria) searchCriteria,
+				this.buildManifestWithIHESearchCriteria(manifest, iheSearchCriteria,
 						authentication);
 			}
-			else {
+			else if (searchCriteria instanceof ArchiveSearchCriteria archiveSearchCriteria) {
 				// Build manifest with non-IHE search criteria
-				this.buildManifestWithoutIHESearchCriteria(manifest, (WeasisArchiveSearchCriteria) searchCriteria,
+				this.buildManifestWithoutIHESearchCriteria(manifest, archiveSearchCriteria,
 						authentication);
 			}
 		}
@@ -160,7 +159,7 @@ public class WeasisServiceImpl implements WeasisService {
 	 * @param authentication Authentication: used to know depending on the connector if
 	 * basic or oAuth2 wado parameters should be used
 	 */
-	private void buildManifestWithoutIHESearchCriteria(Manifest manifest, WeasisArchiveSearchCriteria searchCriteria,
+	private void buildManifestWithoutIHESearchCriteria(Manifest manifest, ArchiveSearchCriteria searchCriteria,
 			Authentication authentication) {
 		LOG.debug("Building manifest without IHE search criteria");
 
@@ -202,7 +201,7 @@ public class WeasisServiceImpl implements WeasisService {
 	 * @param authentication Authentication: used to know depending on the connector if
 	 * basic or oAuth2 wado parameters should be used
 	 */
-	private void buildManifestWithIHESearchCriteria(Manifest manifest, WeasisIHESearchCriteria searchCriteria,
+	private void buildManifestWithIHESearchCriteria(Manifest manifest, IHESearchCriteria searchCriteria,
 			Authentication authentication) {
 		LOG.debug("Building manifest with IHE search criteria");
 

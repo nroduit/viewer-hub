@@ -23,7 +23,6 @@ import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.constant.ParamName;
 import org.viewer.hub.back.model.manifest.Manifest;
 import org.viewer.hub.back.model.patient.Patient;
-import org.viewer.hub.back.model.searchcriteria.IHESearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.WeasisArchiveSearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.WeasisIHESearchCriteria;
@@ -138,9 +137,11 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 	 * @return weasis argument commands
 	 */
 	private String retrieveArgumentCommands(SearchCriteria searchCriteria) {
-		List<String> args = searchCriteria instanceof IHESearchCriteria
-				? ((WeasisIHESearchCriteria) searchCriteria).getArg()
-				: ((WeasisArchiveSearchCriteria) searchCriteria).getArg();
+		List<String> args = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE
+				? weasisIHE.getArg()
+				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive
+						? weasisArchive.getArg()
+						: List.of();
 		return args != null && !args.isEmpty() ? String.join(StringUtil.SPACE, args) : null;
 	}
 
@@ -175,14 +176,18 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 		// EndPoint.PREFERENCES_PATH);
 
 		// Pro
-		List<String> props = searchCriteria instanceof IHESearchCriteria
-				? ((WeasisIHESearchCriteria) searchCriteria).getPro()
-				: ((WeasisArchiveSearchCriteria) searchCriteria).getPro();
+		List<String> props = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE
+				? weasisIHE.getPro()
+				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive
+						? weasisArchive.getPro()
+						: List.of();
 
 		// Config
-		String config = searchCriteria instanceof IHESearchCriteria
-				? ((WeasisIHESearchCriteria) searchCriteria).getConfig()
-				: ((WeasisArchiveSearchCriteria) searchCriteria).getConfig();
+		String config = searchCriteria instanceof WeasisIHESearchCriteria weasisIHE
+				? weasisIHE.getConfig()
+				: searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive
+						? weasisArchive.getConfig()
+						: null;
 
 		// Add additional params if existing in initial request
 		// Properties

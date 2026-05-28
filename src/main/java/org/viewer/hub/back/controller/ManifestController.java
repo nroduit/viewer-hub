@@ -25,7 +25,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.model.manifest.Manifest;
-import org.viewer.hub.back.model.searchcriteria.IHESearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.WeasisArchiveSearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.WeasisIHESearchCriteria;
 import org.viewer.hub.back.service.WeasisService;
@@ -106,9 +105,11 @@ public class ManifestController {
 			LocalDateTime startRetrieveManifest) {
 		if (manifest != null && manifest.getStartManifestRequest() != null) {
 			// Config
-			String config = manifest.getSearchCriteria() instanceof IHESearchCriteria
-					? ((WeasisIHESearchCriteria) manifest.getSearchCriteria()).getConfig()
-					: ((WeasisArchiveSearchCriteria) manifest.getSearchCriteria()).getConfig();
+			String config = (manifest.getSearchCriteria() instanceof WeasisIHESearchCriteria weasisIHE)
+                    ? weasisIHE.getConfig()
+                    : (manifest.getSearchCriteria() instanceof WeasisArchiveSearchCriteria weasisArchive)
+                    ? weasisArchive.getConfig()
+                    : null;
 
 			LOG.info("Manifest with key %s has been retrieved".formatted(key),
 					kv("weasis.manifest.launch.time",
