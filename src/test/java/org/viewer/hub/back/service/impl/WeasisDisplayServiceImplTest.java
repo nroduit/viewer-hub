@@ -137,7 +137,8 @@ class WeasisDisplayServiceImplTest {
 		// Call service
 		this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null, null);
 
-		// Test results: buildManifest should be called even though manifest exists in cache
+		// Test results: buildManifest should be called even though manifest exists in
+		// cache
 		Mockito.verify(this.manifestServiceMock, Mockito.times(1))
 			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
@@ -157,7 +158,8 @@ class WeasisDisplayServiceImplTest {
 		// Call service
 		this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null, null);
 
-		// Test results: buildManifest should NOT be called, manifest should be reused from cache
+		// Test results: buildManifest should NOT be called, manifest should be reused
+		// from cache
 		Mockito.verify(this.manifestServiceMock, Mockito.never())
 			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any(), Mockito.any());
 		Mockito.verify(this.cacheServiceMock, Mockito.times(1)).putManifest(Mockito.anyString(), Mockito.any());
@@ -197,7 +199,8 @@ class WeasisDisplayServiceImplTest {
 		// Call service
 		this.displayService.retrieveWeasisLaunchUrl(weasisIHESearchCriteria, null, null);
 
-		// Test results: buildManifest should be called even though manifest exists in cache
+		// Test results: buildManifest should be called even though manifest exists in
+		// cache
 		Mockito.verify(this.manifestServiceMock, Mockito.times(1))
 			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any(), Mockito.any());
 	}
@@ -217,7 +220,8 @@ class WeasisDisplayServiceImplTest {
 		// Call service
 		this.displayService.retrieveWeasisLaunchUrl(weasisSearchCriteria, null, null);
 
-		// Test results: buildManifest should NOT be called because build is already in progress
+		// Test results: buildManifest should NOT be called because build is already in
+		// progress
 		Mockito.verify(this.manifestServiceMock, Mockito.never())
 			.buildManifest(Mockito.anyString(), Mockito.any(), Mockito.any(), Mockito.any());
 	}

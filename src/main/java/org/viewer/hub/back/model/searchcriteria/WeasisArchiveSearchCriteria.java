@@ -36,8 +36,8 @@ public class WeasisArchiveSearchCriteria extends ArchiveSearchCriteria {
 			example = "$dicom:close –all")
 	private List<String> arg = new ArrayList<>();
 
-	@Schema(description = "Allow to by pass the use of the current Weasis manifest from the cache and force to rebuild it", name = "skipWeasisManifestCache", type = "boolean",
-			example = "false")
+	@Schema(description = "Allow to by pass the use of the current Weasis manifest from the cache and force to rebuild it",
+			name = "skipWeasisManifestCache", type = "boolean", example = "false")
 	private boolean skipWeasisManifestCache;
 
 }

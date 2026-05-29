@@ -63,10 +63,12 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 	@Override
 	public String retrieveWeasisLaunchUrl(@Valid SearchCriteria searchCriteria,
 			Map<String, Set<Patient>> patientsByArchive, Authentication authentication) {
-		// Use to by pass the retrieval of the Weasis from the cache and force to rebuild it
+		// Use to by pass the retrieval of the Weasis from the cache and force to rebuild
+		// it
 		boolean skipWeasisManifestCache = (searchCriteria instanceof WeasisIHESearchCriteria weasisIHE)
-                ? weasisIHE.isSkipWeasisManifestCache()
-                : ((searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive) && weasisArchive.isSkipWeasisManifestCache());
+				? weasisIHE.isSkipWeasisManifestCache()
+				: ((searchCriteria instanceof WeasisArchiveSearchCriteria weasisArchive)
+						&& weasisArchive.isSkipWeasisManifestCache());
 
 		// Hash parameters to build the key
 		String key = this.cacheService.constructManifestKeyDependingOnSearchParameters(searchCriteria);
@@ -78,8 +80,9 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 
 		// If no build of manifest in progress for this key
 		if (!isBuildInProgress) {
-			// Case no manifest built yet or skip cache requested: build the manifest asynchronously
-			if (manifest == null  || skipWeasisManifestCache) {
+			// Case no manifest built yet or skip cache requested: build the manifest
+			// asynchronously
+			if (manifest == null || skipWeasisManifestCache) {
 				this.weasisService.buildManifest(key, searchCriteria, patientsByArchive, authentication);
 			}
 			// Case manifest already built and in the cache: reset structured arguments
