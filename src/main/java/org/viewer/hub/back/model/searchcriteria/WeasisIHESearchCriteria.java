@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -11,13 +11,8 @@
 
 package org.viewer.hub.back.model.searchcriteria;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
-import lombok.AllArgsConstructor;
-import lombok.EqualsAndHashCode;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -33,11 +28,6 @@ public class WeasisIHESearchCriteria extends IHESearchCriteria {
 			example = "weasis.export.dicom true")
 	private List<String> pro = new ArrayList<>();
 
-	@Schema(description = "[DEPRECATED][MARK_AS_REMOVAL] Define the context to use for the launcher. Will be replaced by 'config'",
-			name = "extCfg", type = "String", example = "dicomizer")
-	@JsonProperty("ext-cfg")
-	private String extCfg;
-
 	@Schema(description = "Define the context to use for the launcher.", name = "config", type = "String",
 			example = "dicomizer")
 	private String config;
@@ -45,5 +35,9 @@ public class WeasisIHESearchCriteria extends IHESearchCriteria {
 	@Schema(description = "Argument for the launcher", name = "arg", type = "List<String>",
 			example = "$dicom:close –all")
 	private List<String> arg = new ArrayList<>();
+
+	@Schema(description = "Allow to by pass the use of the current Weasis manifest from the cache and force to rebuild it",
+			name = "skipWeasisManifestCache", type = "boolean", example = "false")
+	private boolean skipWeasisManifestCache;
 
 }

@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -16,31 +16,20 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.extern.slf4j.Slf4j;
-import org.apache.commons.lang3.StringUtils;
 import org.slf4j.MDC;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.MediaType;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.util.MultiValueMap;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.ResponseBody;
+import org.springframework.web.bind.annotation.*;
+import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.constant.MDCConstants;
 import org.viewer.hub.back.constant.ParamName;
 import org.viewer.hub.back.model.PerformanceModel;
 import org.viewer.hub.back.service.LaunchPreferenceService;
-import org.viewer.hub.back.util.DateTimeUtil;
-import org.viewer.hub.back.util.InetUtil;
-import org.viewer.hub.back.util.MDCUtil;
-import org.viewer.hub.back.util.MultiValueMapUtil;
-import org.viewer.hub.back.util.PackageUtil;
-import org.viewer.hub.back.util.PropertiesLoader;
+import org.viewer.hub.back.util.*;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
@@ -121,9 +110,6 @@ public class LaunchConfigController {
 		this.launchPreferenceService = launchPreferenceService;
 	}
 
-	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
-			description = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
-			tags = "Weasis Config Preference")
 	/**
 	 * Retrieve launch preferences for the user/host in parameter and generate a config
 	 * file
@@ -132,7 +118,16 @@ public class LaunchConfigController {
 	 * @param model Model for freemarker
 	 * @return the generated launch preference config
 	 */
-	@GetMapping(produces = { MediaType.APPLICATION_XML_VALUE })
+	@Operation(summary = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
+			description = "Retrieve launch preferences for the user/host in parameter and generate a config xml",
+			tags = "Weasis Config Preference")
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.COLLABORATOR,
+	// TokenRoleName.SERVICE },
+	// ressourceAccess = "viewerhub_search")
+	@GetMapping(produces = { ApiVersion.V1_APPLICATION_XML_VALUE })
+	// @PreAuthorize("hasAnyAuthority('collaborator','service') AND
+	// hasAuthority('viewerhub_search')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
 			HttpServletRequest request, Model model) {
 		LocalDateTime startTimeRetrieveLaunchConfig = LocalDateTime.now();
@@ -155,8 +150,7 @@ public class LaunchConfigController {
 
 		final String userParam = launchPropertiesMap.getFirst(ParamName.USER);
 		final String hostParam = launchPropertiesMap.getFirst(ParamName.HOST);
-		final String configParam = StringUtils.isNotBlank(launchPropertiesMap.getFirst(ParamName.CONFIG))
-				? launchPropertiesMap.getFirst(ParamName.CONFIG) : launchPropertiesMap.getFirst(ParamName.EXT_CFG);
+		final String configParam = launchPropertiesMap.getFirst(ParamName.CONFIG);
 		final String versionParam = launchPropertiesMap.getFirst(PARAM_LAUNCH_VERSION);
 
 		// GET_USER from parameters
@@ -204,15 +198,15 @@ public class LaunchConfigController {
 		return "launchConfigTemplate";
 	}
 
-	private static String removeEnglobingQuotes(String value) {
-		return value.replaceAll("(^\")|(\"$)", "");
-	}
-
 	/**
 	 * Log performances of weasis in Kibana
 	 * @param performanceModel Performance model
 	 */
-	@PostMapping(value = "/perf", consumes = { MediaType.APPLICATION_JSON_VALUE })
+	// @OperationSecurityRole(realmAccess = { TokenRoleName.SERVICE }, ressourceAccess =
+	// "viewerhub_create")
+	@PostMapping(value = "/perf", consumes = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	// @PreAuthorize("hasAnyAuthority('service') AND hasAuthority('viewerhub_create')")
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	@ResponseBody
 	public void logWeasisPerf(@RequestBody @Valid PerformanceModel performanceModel) {
 		Instant tStart = Instant.now();
@@ -232,6 +226,10 @@ public class LaunchConfigController {
 		finally {
 			MDCUtil.endWSLogging(tStart, true, null, null);
 		}
+	}
+
+	private static String removeEnglobingQuotes(String value) {
+		return value.replaceAll("(^\")|(\"$)", "");
 	}
 
 }

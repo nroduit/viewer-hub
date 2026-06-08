@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -14,6 +14,7 @@ package org.viewer.hub.back.service;
 import jakarta.validation.Valid;
 import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.IHESearchCriteria;
+import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 
 /**
  * Service dealing with cryptography
@@ -35,27 +36,33 @@ public interface CryptographyService {
 	String decode(String toDecode);
 
 	/**
-	 * Encode WeasisSearchCriteria values
-	 * @param weasisSearchCriteria values to encode
+	 * Encode ArchiveSearchCriteria values
+	 * @param archiveSearchCriteria values to encode
 	 */
-	void encode(@Valid ArchiveSearchCriteria weasisSearchCriteria);
+	void encode(@Valid ArchiveSearchCriteria archiveSearchCriteria);
 
 	/**
-	 * Decode WeasisSearchCriteria values
-	 * @param weasisSearchCriteria values to decode
+	 * Decode ArchiveSearchCriteria values
+	 * @param archiveSearchCriteria values to decode
 	 */
-	void decode(ArchiveSearchCriteria weasisSearchCriteria);
+	void decode(ArchiveSearchCriteria archiveSearchCriteria);
 
 	/**
-	 * Encode WeasisIHESearchCriteria values
-	 * @param weasisIHESearchCriteria values to encode
+	 * Encode IHESearchCriteria values
+	 * @param iheSearchCriteria values to encode
 	 */
-	void encode(@Valid IHESearchCriteria weasisIHESearchCriteria);
+	void encode(@Valid IHESearchCriteria iheSearchCriteria);
 
 	/**
-	 * Decode WeasisIHESearchCriteria values
-	 * @param weasisIHESearchCriteria values to decode
+	 * Decode IHESearchCriteria values
+	 * @param iheSearchCriteria values to decode
 	 */
-	void decode(IHESearchCriteria weasisIHESearchCriteria);
+	void decode(IHESearchCriteria iheSearchCriteria);
+
+	/**
+	 * Decode SearchCriteria values
+	 * @param searchCriteria values to decode
+	 */
+	void decode(SearchCriteria searchCriteria);
 
 }

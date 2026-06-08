@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -55,13 +55,13 @@ public class WeasisConnectorQueryServiceImpl implements WeasisConnectorQueryServ
 			if (!connector.getSearchCriteria().getDeactivated().contains(QueryLevelType.PATIENT_ID)) {
 				if (Objects.equals(ConnectorType.DB, connector.getType())) {
 					manifest.update(this.dbConnectorQueryService.retrievePatientsFromPatientIdsDbConnector(patientIds,
-							connector, searchCriteria), connector);
+							connector), connector);
 				}
 				else if (Objects.equals(ConnectorType.DICOM, connector.getType())
 						|| Objects.equals(ConnectorType.DICOM_WEB, connector.getType())) {
 					// Update manifest with patients found
 					manifest.update(this.dicomConnectorQueryService.retrievePatientsFromPatientIdsDicomConnector(
-							patientIds, connector, searchCriteria, authentication), connector);
+							patientIds, connector, authentication), connector);
 				}
 			}
 		});

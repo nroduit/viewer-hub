@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -25,12 +25,7 @@ import org.viewer.hub.back.config.tenant.TenantIdentifierResolver;
 import org.viewer.hub.back.enums.ConnectorType;
 import org.viewer.hub.back.model.connector.DbConnectorResult;
 import org.viewer.hub.back.model.manifest.Manifest;
-import org.viewer.hub.back.model.property.ConnectorProperty;
-import org.viewer.hub.back.model.property.DbConnectorProperty;
-import org.viewer.hub.back.model.property.DbConnectorQueryProperty;
-import org.viewer.hub.back.model.property.SearchCriteriaProperty;
-import org.viewer.hub.back.model.property.WeasisConnectorProperty;
-import org.viewer.hub.back.model.property.WeasisManifestConnectorProperty;
+import org.viewer.hub.back.model.property.*;
 import org.viewer.hub.back.model.searchcriteria.ArchiveSearchCriteria;
 import org.viewer.hub.back.service.DbConnectorQueryService;
 
@@ -120,11 +115,10 @@ class DbConnectorQueryServiceImplTest {
 		Manifest manifest = new Manifest();
 		Set<String> patientIds = new HashSet<>();
 		patientIds.add("patientIds");
-		ArchiveSearchCriteria weasisSearchCriteria = new ArchiveSearchCriteria();
+		ArchiveSearchCriteria archiveSearchCriteria = new ArchiveSearchCriteria();
 
 		// Call service
-		this.dbConnectorQueryService.retrievePatientsFromPatientIdsDbConnector(patientIds, this.connectorProperty,
-				weasisSearchCriteria);
+		this.dbConnectorQueryService.retrievePatientsFromPatientIdsDbConnector(patientIds, this.connectorProperty);
 
 		// Test results
 		Mockito.verify(this.currentTenantMock, Mockito.times(1)).setCurrentTenant(Mockito.anyString());

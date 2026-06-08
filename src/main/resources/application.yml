@@ -1,4 +1,6 @@
 # - Info
+application:
+  team: imagerie
 info:
   component: viewer-hub
   app:
@@ -12,9 +14,13 @@ spring:
     name: viewer-hub
     version: '@project.version@'
   profiles:
-    active: oidc, connectors, environment-override, package, cryptography
+    # for Local: without_bus
+    active: oidc, connectors, environment-override, package, cryptography, ohif, weasis, slicer, microdicom
   cloud:
     aws:
+      # Region
+      region:
+        static: eu-west-1
       s3:
         path-style-access-enabled: true # Used for s3 resources
         endpoint: ${S3_ENDPOINT}
@@ -25,14 +31,12 @@ spring:
         access-key: ${S3_ACCESS_KEY}
         secret-key: ${S3_SECRET_KEY}
     config:
-      discovery:
-        enabled: false
+      uri: ${CONFIGSERVER_URI}
       fail-fast: true
       name: ${spring.application.name}
       label: ${ENVIRONMENT}
-      uri: ${CONFIGSERVER_URI}
   config:
-    import: 'configserver:'
+    import: 'optional:configserver:'
   main:
     allow-bean-definition-overriding: true
   datasource:
@@ -65,8 +69,9 @@ spring:
       max-file-size: 100MB
       max-request-size: 100MB
 
-  codec:
-    max-in-memory-size: 10MB
+  http:
+    codecs:
+      max-in-memory-size: 10MB
 
 # - Logs
 logging:
@@ -111,9 +116,3 @@ server:
 #    min-response-size: 1000000 # => 1 Mo : currently not working as response is chunk encoded and no content-length is sent
   use-relative-redirects: true
 
-#  - Weasis
-weasis:
-  config:
-    filename:
-      properties: config.properties
-      json: base.json

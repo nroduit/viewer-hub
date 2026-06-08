@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -27,11 +27,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
-import java.util.Date;
-import java.util.HashSet;
-import java.util.Objects;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Builder
@@ -196,10 +192,7 @@ public class Study implements Serializable {
 			Optional<Serie> optionalSerie = this.series.stream()
 				.filter(s -> Objects.equals(s.getSeriesInstanceUID(), serieToMerge.getSeriesInstanceUID()))
 				.findFirst();
-			if (optionalSerie.isPresent()) {
-				Serie serie = optionalSerie.get();
-				serie.merge(serieToMerge);
-			}
+			optionalSerie.ifPresent(serie -> serie.merge(serieToMerge));
 		});
 	}
 
