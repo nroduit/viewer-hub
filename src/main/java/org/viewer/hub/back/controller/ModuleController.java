@@ -11,8 +11,8 @@
 
 package org.viewer.hub.back.controller;
 
-import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
-import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
+import ch.hug.spring.openapi.annotations.OperationSecurityRole;
+import ch.hug.spring.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import lombok.extern.slf4j.Slf4j;

@@ -11,8 +11,8 @@
 
 package org.viewer.hub.back.controller;
 
-import ch.hcuge.docopenapi.annotations.OperationSecurityRole;
-import ch.hcuge.springcloud.security.oauth2.TokenRoleName;
+import ch.hug.spring.openapi.annotations.OperationSecurityRole;
+import ch.hug.spring.security.oauth2.TokenRoleName;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
@@ -31,7 +31,6 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.MultiValueMap;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.view.RedirectView;
 import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;

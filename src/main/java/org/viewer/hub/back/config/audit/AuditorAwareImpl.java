@@ -11,7 +11,7 @@
 
 package org.viewer.hub.back.config.audit;
 
-import ch.hcuge.springcloud.security.oauth2.service.JWTSecurityService;
+import ch.hug.spring.security.oauth2.service.JWTSecurityService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.AuditorAware;
