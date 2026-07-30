@@ -17,15 +17,15 @@
 
     <!-- Pom Parent -->
     <parent>
-        <groupId>ch.hcuge.springcloud</groupId>
-        <artifactId>spring-cloud-ms-dependencies</artifactId>
-        <version>3.5.16-2025.0.3-1.0</version>
+        <groupId>ch.hug.spring</groupId>
+        <artifactId>spring-boot-starter-microservice-webmvc</artifactId>
+        <version>4.1.0-2025.1.2-1.0</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
 
     <!-- Viewer Hub -->
-    <artifactId>viewer-hub</artifactId>
     <groupId>org.viewer.hub</groupId>
+    <artifactId>viewer-hub</artifactId>
     <name>${project.artifactId}</name>
     <version>${revision}</version>
     <description>Viewer Hub</description>
@@ -33,34 +33,37 @@
     <!-- Properties -->
     <properties>
         <revision>BUILD</revision>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
-        <enforcer.maven-version>[3.3.0,)</enforcer.maven-version>
-        <vaadin.version>24.9.12</vaadin.version>
-        <weasis-dicom-tools.version>5.32.0</weasis-dicom-tools.version>
-        <maven.artifact.version>3.8.6</maven.artifact.version>
-        <node.version>v23.6.0</node.version>
-        <jakarta-json.version>2.0.1</jakarta-json.version>
-        <springdoc-openapi-starter-webmvc-ui.version>2.8.15</springdoc-openapi-starter-webmvc-ui.version>
-        <liquibase.version>4.31.0</liquibase.version>
-        <jackson.version>2.19.0</jackson.version>
+        <enforcer.maven-version>[3.9.0,)</enforcer.maven-version>
+        <io.awspring.cloud.version>4.1.0</io.awspring.cloud.version>
+        <vaadin.version>25.2.4</vaadin.version>
+        <liquibase.version>4.33.0</liquibase.version>
         <h2.version>2.3.232</h2.version>
-        <awssdk.version>2.30.36</awssdk.version>
-        <io.awspring.cloud.version>3.4.0</io.awspring.cloud.version>
+        <weasis-dicom-tools.version>5.34.3.2</weasis-dicom-tools.version>
+        <maven.artifact.version>3.9.16</maven.artifact.version>
+        <node.version>v24.11.0</node.version>
+        <awssdk.version>2.49.5</awssdk.version>
+        <lombok.version>1.18.46</lombok.version>
+        <jakarta-json.version>2.0.1</jakarta-json.version>
+        <springdoc-openapi-starter-webmvc-ui.version>3.0.3</springdoc-openapi-starter-webmvc-ui.version>
+        <!--        <jackson.version>2.19.0</jackson.version>-->
     </properties>
 
     <dependencyManagement>
         <dependencies>
+
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-starter-parent</artifactId>
+                <version>${springboot.version}</version>
+            </dependency>
             <dependency>
                 <groupId>com.vaadin</groupId>
                 <artifactId>vaadin-bom</artifactId>
                 <version>${vaadin.version}</version>
                 <type>pom</type>
                 <scope>import</scope>
-            </dependency>
-            <dependency>
-                <groupId>org.springframework.boot</groupId>
-                <artifactId>spring-boot-starter-parent</artifactId>
             </dependency>
             <dependency>
                 <groupId>io.awspring.cloud</groupId>
@@ -81,7 +84,12 @@
         <dependency>
             <groupId>org.liquibase</groupId>
             <artifactId>liquibase-core</artifactId>
-            <version>${liquibase.version}</version>
+        </dependency>
+        <!-- Spring Boot 4 moved the Liquibase auto-configuration into this module:
+             without it the changelogs are never applied at startup -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-liquibase</artifactId>
         </dependency>
 
         <!-- =========== -->
@@ -108,31 +116,20 @@
             <groupId>org.springframework.boot</groupId>
         </dependency>
 
-        <!-- =========== -->
-        <!-- Jackson Xml -->
-        <!-- =========== -->
+        <!-- ======== -->
+        <!-- Jackson  -->
+        <!-- ======== -->
         <dependency>
-            <groupId>com.fasterxml.jackson.dataformat</groupId>
-            <artifactId>jackson-dataformat-xml</artifactId>
-            <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.module</groupId>
-            <artifactId>jackson-module-parameter-names</artifactId>
-            <version>${jackson.version}</version>
-        </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.core</groupId>
+            <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
-            <version>${jackson.version}</version>
         </dependency>
-        <!-- ================== -->
-        <!-- Jackson Properties -->
-        <!-- ================== -->
         <dependency>
-            <groupId>com.fasterxml.jackson.dataformat</groupId>
+            <groupId>tools.jackson.dataformat</groupId>
+            <artifactId>jackson-dataformat-xml</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>tools.jackson.dataformat</groupId>
             <artifactId>jackson-dataformat-properties</artifactId>
-            <version>${jackson.version}</version>
         </dependency>
 
         <!-- ==== -->
@@ -171,7 +168,16 @@
         <dependency>
             <groupId>software.amazon.awssdk.crt</groupId>
             <artifactId>aws-crt</artifactId>
-            <version>0.28.9</version>
+            <version>0.48.2</version>
+        </dependency>
+
+        <!-- =========== -->
+        <!--    Lombok   -->
+        <!-- =========== -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <optional>true</optional>
         </dependency>
 
         <!-- =========== -->
@@ -219,11 +225,20 @@
             </exclusions>
         </dependency>
 
+        <!-- Vaadin dev-mode server (Vaadin 25: no longer transitive). Needed to run
+             in development mode, e.g. from the IDE without -Dvaadin.productionMode=true.
+             Optional so it is not propagated transitively; production mode ignores it. -->
+        <dependency>
+            <groupId>com.vaadin</groupId>
+            <artifactId>vaadin-dev</artifactId>
+            <optional>true</optional>
+        </dependency>
+
         <!-- Vaadin - Grid pagination -->
         <dependency>
             <groupId>org.vaadin.klaudeta</groupId>
             <artifactId>grid-pagination</artifactId>
-            <version>4.0.0</version>
+            <version>4.0.1</version>
         </dependency>
 
         <!-- Vaadin - Data provider Spring Data -->
@@ -236,7 +251,7 @@
         <dependency>
             <artifactId>togglebutton</artifactId>
             <groupId>com.vaadin.componentfactory</groupId>
-            <version>3.0.0</version>
+            <version>4.2.0</version>
         </dependency>
 
         <!-- Vaadin - Icons Line Awesome -->
@@ -313,6 +328,15 @@
             <scope>test</scope>
         </dependency>
 
+        <!-- ========================== -->
+        <!--  Spring Security for tests -->
+        <!-- ========================== -->
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
         <!-- ================== -->
         <!-- Spring Doc Openapi -->
         <!-- ================== -->
@@ -330,16 +354,25 @@
             <artifactId>spring-boot-starter-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <!-- Spring Boot 4 split the test slices into separate modules -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-webmvc-test</artifactId>
+            <scope>test</scope>
+        </dependency>
         <dependency>
             <groupId>io.awspring.cloud</groupId>
             <artifactId>spring-cloud-aws-test</artifactId>
-            <version>${io.awspring.cloud.version}</version>
             <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.mockito</groupId>
-            <artifactId>mockito-inline</artifactId>
-            <version>5.2.0</version>
+            <artifactId>mockito-core</artifactId>
             <scope>test</scope>
         </dependency>
 
@@ -348,7 +381,38 @@
     <!-- Build -->
     <build>
         <defaultGoal>spring-boot:run</defaultGoal>
+        <pluginManagement>
+            <plugins>
+                <plugin>
+                    <groupId>com.diffplug.spotless</groupId>
+                    <artifactId>spotless-maven-plugin</artifactId>
+                    <version>3.9.0</version>
+                </plugin>
+            </plugins>
+        </pluginManagement>
+
         <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <!-- Reused/persisted CI workspaces (e.g. Jenkins agents that don't run
+                         `mvn clean`) can trip the source/.class staleness check after a fresh
+                         git checkout resets file timestamps: a newly added test class then
+                         looks "already compiled" even though target/test-classes has no
+                         matching .class, and surefire fails with ClassNotFoundException while
+                         scanning the classpath. Disabling incremental compilation forces a
+                         full recompile every run and avoids that class of failure. -->
+                    <useIncrementalCompilation>false</useIncrementalCompilation>
+                    <annotationProcessorPaths>
+                        <path>
+                            <groupId>org.projectlombok</groupId>
+                            <artifactId>lombok</artifactId>
+                            <version>${lombok.version}</version>
+                        </path>
+                    </annotationProcessorPaths>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
@@ -356,7 +420,6 @@
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-enforcer-plugin</artifactId>
-                <version>3.0.0-M3</version>
                 <executions>
                     <execution>
                         <id>min-requirement</id>

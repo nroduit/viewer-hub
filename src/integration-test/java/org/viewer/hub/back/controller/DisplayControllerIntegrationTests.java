@@ -11,16 +11,15 @@
 
 package org.viewer.hub.back.controller;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.http.MediaType;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.security.test.context.support.WithMockUser;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
@@ -37,6 +36,7 @@ import org.viewer.hub.back.model.searchcriteria.IHESearchCriteria;
 import org.viewer.hub.back.model.searchcriteria.WeasisArchiveSearchCriteria;
 import org.viewer.hub.back.service.CryptographyService;
 import org.viewer.hub.back.service.DisplayService;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -48,19 +48,19 @@ class DisplayControllerIntegrationTests {
 
 	private MockMvc mockMvc;
 
-	@MockBean
+	@MockitoBean
 	private DisplayService displayService;
 
-	@MockBean
+	@MockitoBean
 	private CryptographyService cryptographyService;
 
-	@MockBean
+	@MockitoBean
 	ConnectorConfigurationProperties connectorConfigurationProperties;
 
-	@MockBean
+	@MockitoBean
 	private S3ClientConfigurationProperties s3ClientConfigurationProperties;
 
-	@MockBean
+	@MockitoBean
 	ClientRegistrationRepository clientRegistrationRepository;
 
 	@BeforeEach
