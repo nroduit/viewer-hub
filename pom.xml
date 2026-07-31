@@ -34,6 +34,7 @@
     <properties>
         <revision>BUILD</revision>
         <java.version>25</java.version>
+        <nullability.skip>true</nullability.skip>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
         <enforcer.maven-version>[3.9.0,)</enforcer.maven-version>
         <io.awspring.cloud.version>4.1.0</io.awspring.cloud.version>
@@ -409,6 +410,14 @@
         </pluginManagement>
 
         <plugins>
+            <plugin>
+                <groupId>am.ik.maven</groupId>
+                <artifactId>nullability-maven-plugin</artifactId>
+                <configuration>
+                    <skip>${nullability.skip}</skip>
+                    <checking>main</checking>
+                </configuration>
+            </plugin>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
