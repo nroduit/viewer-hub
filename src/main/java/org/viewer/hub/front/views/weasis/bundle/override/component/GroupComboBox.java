@@ -54,8 +54,9 @@ public class GroupComboBox extends HorizontalLayout {
 	}
 
 	/**
-	 * Build comboBox with the group icon displayed as a prefix inside the input field, so it stays
-	 * naturally aligned with the input regardless of the presence of a label above it
+	 * Build comboBox with the group icon displayed as a prefix inside the input field, so
+	 * it stays naturally aligned with the input regardless of the presence of a label
+	 * above it
 	 * @param selectedGroup If a group is already selected
 	 */
 	private void buildComponents(TargetEntity selectedGroup) {

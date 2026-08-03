@@ -116,7 +116,6 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		HeaderRow filterRow = this.appendHeaderRow();
 		this.weasisAssetFilter = new WeasisAssetFilter();
 
-
 		// Artifact name filter
 		this.createArtifactNameFilter(artifactNameColumn, filterRow);
 		// Artifact version filter
