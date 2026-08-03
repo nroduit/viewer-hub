@@ -368,26 +368,26 @@ public class OverrideView extends AbstractView {
 	 * Add components in the view
 	 */
 	private void addComponentsView() {
+		this.getStyle().set("display", "flex");
+		this.getStyle().set("flex-direction", "column");
 
-		// Upload
+		this.packageVersionUpload.getStyle().set("flex-shrink", "0");
 		this.add(this.packageVersionUpload);
-		// Grid
+
+		this.packageOverrideGrid.getStyle().set("flex-grow", "1");
+		this.packageOverrideGrid.getStyle().set("min-height", "0");
 		this.add(this.packageOverrideGrid);
+
+		// Buttons: fixed to their natural height, never shrunk, pinned to the bottom
+		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton, this.createNewGroupConfigButton);
+		buttonLayout.getStyle().set("flex-shrink", "0");
+		buttonLayout.getStyle().set("margin-top", "8px");
+		buttonLayout.setWidthFull();
+		this.add(buttonLayout);
 
 		this.setSizeFull();
 		this.setWidthFull();
-
-		// Buttons
-		HorizontalLayout buttonLayout = new HorizontalLayout(this.refreshGridButton, this.createNewGroupConfigButton);
-		buttonLayout.setWidthFull();
-		this.add(buttonLayout);
 	}
-
-	// @Override
-	// protected void onAttach(AttachEvent attachEvent) {
-	// super.onAttach(attachEvent);
-	// ui = attachEvent.getUI();
-	// }
 
 	// TODO: refresh not working
 	public void clearUploadedFileAndRefresh() {

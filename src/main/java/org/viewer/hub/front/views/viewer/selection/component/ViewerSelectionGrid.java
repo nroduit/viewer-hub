@@ -262,7 +262,8 @@ public class ViewerSelectionGrid extends Grid<ViewerSelectionEntity> {
 					MessageType.NOTIFICATION_MESSAGE);
 			return false;
 		}
-		if (modalities == null || modalities.isEmpty()) {
+		boolean isDefaultArchive = Objects.equals(archive, ViewerSelectionType.DEFAULT.name());
+		if (!isDefaultArchive && (modalities == null || modalities.isEmpty())) {
 			viewerSelectionView.displayMessage(
 					new Message(MessageLevel.ERROR, MessageFormat.TEXT, "At least one modality must be selected!"),
 					MessageType.NOTIFICATION_MESSAGE);
