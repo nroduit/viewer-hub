@@ -320,7 +320,8 @@ public class PackageServiceImpl implements PackageService {
 		isImportCoherent = isImportCoherentVersionNotAlreadyInstalledOnServer(versionToImport);
 
 		// Incoherent version compatibility file
-		isImportCoherent = isImportCoherent && isImportCoherentVersionCompatibilityFileCoherent(fileData);
+		isImportCoherent = isImportCoherent && isImportCoherentVersionCompatibilityFileCoherent(fileData,
+				versionToImport);
 
 		return isImportCoherent;
 	}
@@ -329,13 +330,19 @@ public class PackageServiceImpl implements PackageService {
 	 * If the compatibility file has to be imported, check if the version compatibility is
 	 * coherent
 	 * @param fileData File to check
+	 * @param versionToImport Version currently being uploaded
 	 * @return true if the version compatibility is coherent
 	 */
-	private boolean isImportCoherentVersionCompatibilityFileCoherent(InputStream fileData) {
+	private boolean isImportCoherentVersionCompatibilityFileCoherent(InputStream fileData, String versionToImport) {
 		boolean isImportCoherentVersionCompatibilityFileCoherent;
 
 		// Retrieve the version compatibility file in the zip import
 		List<MinimalReleaseVersion> minimalReleaseVersionsFromImport = retrieveMinimalVersionsFromImport(fileData);
+
+		// Check that no version declared in the compatibility file is greater than the
+		// version currently being uploaded
+		isImportCoherentVersionCompatibilityFileCoherent = isImportCoherentVersionCompatibilityNoVersionGreaterThanVersionToImport(
+				versionToImport, minimalReleaseVersionsFromImport);
 
 		// if (shouldReplaceMappingMinimalVersion(mappingMinimalVersionFilePath)){
 		if (shouldReplaceMappingMinimalVersion(null, minimalReleaseVersionsFromImport)) {
@@ -343,8 +350,8 @@ public class PackageServiceImpl implements PackageService {
 			// Check that if there is a version with 4 digits, the base version with 3
 			// digits is declared
 			assert minimalReleaseVersionsFromImport != null;
-			isImportCoherentVersionCompatibilityFileCoherent = isImportCoherentVersionCompatibilityBaseVersion(
-					minimalReleaseVersionsFromImport);
+			isImportCoherentVersionCompatibilityFileCoherent = isImportCoherentVersionCompatibilityFileCoherent
+					&& isImportCoherentVersionCompatibilityBaseVersion(minimalReleaseVersionsFromImport);
 
 			// Case it is a replacement of the file
 			if (this.doesMappingMinimalVersionFileExists()) {
@@ -354,11 +361,39 @@ public class PackageServiceImpl implements PackageService {
 						&& isImportCoherentVersionCompatibilityPreviousVersionsExist(minimalReleaseVersionsFromImport);
 			}
 		}
-		else {
-			isImportCoherentVersionCompatibilityFileCoherent = true;
-		}
 
 		return isImportCoherentVersionCompatibilityFileCoherent;
+	}
+
+	/**
+	 * Check that no version declared in the version compatibility file to import is
+	 * greater than the version currently being uploaded
+	 * @param versionToImport Version currently being uploaded
+	 * @param minimalReleaseVersionsFromImport MinimalReleaseVersions from the import
+	 * @return true if no version declared in the compatibility file is greater than the
+	 * version being uploaded
+	 */
+	private boolean isImportCoherentVersionCompatibilityNoVersionGreaterThanVersionToImport(String versionToImport,
+			List<MinimalReleaseVersion> minimalReleaseVersionsFromImport) {
+		if (StringUtils.isBlank(versionToImport) || minimalReleaseVersionsFromImport == null) {
+			return true;
+		}
+
+		// Remove the qualifier (ex: -MGR) from the version to import in order to only
+		// compare the numeric part of the version
+		String versionToImportWithoutQualifier = versionToImport.contains(StringUtil.HYPHEN)
+				? versionToImport.split(StringUtil.HYPHEN)[0] : versionToImport;
+		ComparableVersion versionToImportComparable = new ComparableVersion(versionToImportWithoutQualifier);
+
+		return minimalReleaseVersionsFromImport.stream()
+			.filter(Objects::nonNull)
+			.map(MinimalReleaseVersion::getReleaseVersion)
+			.filter(Objects::nonNull)
+			// A release version with 4 digits (hotfix) is considered part of its 3
+			// digits base version family for the comparison
+			.map(releaseVersion -> VersionUtil.countDigitsGroups(releaseVersion) == 4
+					? VersionUtil.extract3GroupsDigitsOf4GroupsDigitsVersion(releaseVersion) : releaseVersion)
+			.noneMatch(releaseVersion -> new ComparableVersion(releaseVersion).compareTo(versionToImportComparable) > 0);
 	}
 
 	/**
