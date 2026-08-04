@@ -320,8 +320,8 @@ public class PackageServiceImpl implements PackageService {
 		isImportCoherent = isImportCoherentVersionNotAlreadyInstalledOnServer(versionToImport);
 
 		// Incoherent version compatibility file
-		isImportCoherent = isImportCoherent && isImportCoherentVersionCompatibilityFileCoherent(fileData,
-				versionToImport);
+		isImportCoherent = isImportCoherent
+				&& isImportCoherentVersionCompatibilityFileCoherent(fileData, versionToImport);
 
 		return isImportCoherent;
 	}
@@ -393,7 +393,8 @@ public class PackageServiceImpl implements PackageService {
 			// digits base version family for the comparison
 			.map(releaseVersion -> VersionUtil.countDigitsGroups(releaseVersion) == 4
 					? VersionUtil.extract3GroupsDigitsOf4GroupsDigitsVersion(releaseVersion) : releaseVersion)
-			.noneMatch(releaseVersion -> new ComparableVersion(releaseVersion).compareTo(versionToImportComparable) > 0);
+			.noneMatch(
+					releaseVersion -> new ComparableVersion(releaseVersion).compareTo(versionToImportComparable) > 0);
 	}
 
 	/**
