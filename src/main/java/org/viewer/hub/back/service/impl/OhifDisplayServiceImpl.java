@@ -176,8 +176,8 @@ public class OhifDisplayServiceImpl implements OhifDisplayService {
 			if (seriesUIDs.size() == 1) {
 				Optional<String> seriesUID = seriesUIDs.stream().findFirst();
 				if (seriesUID.isPresent()) {
-					uriComponentsBuilder = uriComponentsBuilder
-						.queryParam(ParamName.OHIF_INITIAL_SERIES_INSTANCE_UID, seriesUID.get());
+					uriComponentsBuilder = uriComponentsBuilder.queryParam(ParamName.OHIF_INITIAL_SERIES_INSTANCE_UID,
+							seriesUID.get());
 				}
 			}
 			else {
@@ -187,8 +187,8 @@ public class OhifDisplayServiceImpl implements OhifDisplayService {
 				if (sopInstanceUIDs.size() == 1) {
 					Optional<String> sopInstanceUID = sopInstanceUIDs.stream().findFirst();
 					if (sopInstanceUID.isPresent()) {
-						uriComponentsBuilder = uriComponentsBuilder
-							.queryParam(ParamName.OHIF_INITIAL_SOP_INSTANCE_UID, sopInstanceUID.get());
+						uriComponentsBuilder = uriComponentsBuilder.queryParam(ParamName.OHIF_INITIAL_SOP_INSTANCE_UID,
+								sopInstanceUID.get());
 					}
 				}
 			}
