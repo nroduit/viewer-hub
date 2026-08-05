@@ -14,7 +14,6 @@ package org.viewer.hub.front.views.viewer.selection.component;
 import com.vaadin.flow.component.ClickEvent;
 import com.vaadin.flow.component.ComponentEventListener;
 import com.vaadin.flow.component.button.Button;
-import com.vaadin.flow.component.button.ButtonVariant;
 import com.vaadin.flow.component.combobox.MultiSelectComboBox;
 import com.vaadin.flow.component.grid.Grid;
 import com.vaadin.flow.component.grid.dnd.GridDropLocation;
@@ -37,7 +36,11 @@ import org.viewer.hub.front.views.viewer.selection.ViewerSelectionDataProvider;
 import org.viewer.hub.front.views.viewer.selection.ViewerSelectionLogic;
 import org.viewer.hub.front.views.viewer.selection.ViewerSelectionView;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
 import java.util.function.Consumer;
 
 /**
@@ -222,8 +225,7 @@ public class ViewerSelectionGrid extends Grid<ViewerSelectionEntity> {
 			}
 
 			Button deleteButton = new Button();
-			deleteButton.addThemeVariants(ButtonVariant.LUMO_ICON, ButtonVariant.LUMO_PRIMARY,
-					ButtonVariant.LUMO_ERROR);
+			deleteButton.getElement().setAttribute("theme", "icon-button primary error");
 			deleteButton.setIcon(new Icon(VaadinIcon.TRASH));
 			deleteButton.addClickListener((ComponentEventListener<ClickEvent<Button>>) event -> {
 				viewerSelectionLogic.deleteViewerSelection(model);
@@ -260,7 +262,8 @@ public class ViewerSelectionGrid extends Grid<ViewerSelectionEntity> {
 					MessageType.NOTIFICATION_MESSAGE);
 			return false;
 		}
-		if (modalities == null || modalities.isEmpty()) {
+		boolean isDefaultArchive = Objects.equals(archive, ViewerSelectionType.DEFAULT.name());
+		if (!isDefaultArchive && (modalities == null || modalities.isEmpty())) {
 			viewerSelectionView.displayMessage(
 					new Message(MessageLevel.ERROR, MessageFormat.TEXT, "At least one modality must be selected!"),
 					MessageType.NOTIFICATION_MESSAGE);

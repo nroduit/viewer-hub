@@ -12,7 +12,6 @@ package org.viewer.hub.front.views.weasis.bundle.repository.component;
 
 import com.vaadin.flow.component.grid.ColumnTextAlign;
 import com.vaadin.flow.component.grid.Grid;
-import com.vaadin.flow.component.grid.GridVariant;
 import com.vaadin.flow.component.grid.HeaderRow;
 import com.vaadin.flow.component.icon.Icon;
 import com.vaadin.flow.component.icon.VaadinIcon;
@@ -69,10 +68,9 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 
 		// Set size for the grid
 		this.setWidthFull();
-		this.setHeightFull();
 
 		// Themes of the grid
-		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
+		this.getElement().setAttribute("theme", "no-border row-stripes");
 
 		// Case no assets in the repository or not connected to a nexus repository
 		this.setEmptyStateText(
@@ -117,13 +115,6 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 		// Filters
 		HeaderRow filterRow = this.appendHeaderRow();
 		this.weasisAssetFilter = new WeasisAssetFilter();
-
-		// Set size for the grid
-		this.setWidthFull();
-		this.setHeightFull();
-
-		// Themes of the grid
-		this.addThemeVariants(GridVariant.LUMO_NO_BORDER, GridVariant.LUMO_ROW_STRIPES);
 
 		// Artifact name filter
 		this.createArtifactNameFilter(artifactNameColumn, filterRow);
@@ -270,14 +261,14 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	private Icon createStatusIcon(boolean isAlreadyInstalled) {
 		Icon icon;
 		if (isAlreadyInstalled) {
-			icon = VaadinIcon.CHECK.create();
-			icon.getElement().getThemeList().add("badge success");
+			icon = VaadinIcon.CHECK_CIRCLE.create();
+			icon.setColor("#679436");
 		}
 		else {
-			icon = VaadinIcon.CLOSE_SMALL.create();
-			icon.getElement().getThemeList().add("badge error");
+			icon = VaadinIcon.CLOSE_CIRCLE.create();
+			icon.setColor("#D7572B");
 		}
-		icon.getStyle().set("padding", "var(--lumo-space-xs");
+		icon.setSize("1.5em");
 		return icon;
 	}
 
