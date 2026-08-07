@@ -660,7 +660,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				.orElse(null);
 
 			// Check if launch config is associated to a launch
-			if (this.launchRepository.existsByLaunchEntityPKLaunchConfigId(launchConfigFound.getId())) {
+			if (launchConfigFound != null
+					&& this.launchRepository.existsByLaunchEntityPKLaunchConfigId(launchConfigFound.getId())) {
 				// case there is a launch associated to the launch config:
 				throw new ConstraintException(
 						"Delete not done: a launch is associated to the launch config. Please remove launch before deleting launch config.");
@@ -674,9 +675,10 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 		// Retrieve the launch config
 		LaunchConfigEntity launchConfig = this.launchConfigRepository.findOptionalByName(launchConfigName).orElse(null);
-
 		// Delete launch config
-		this.launchConfigRepository.delete(launchConfig);
+		if (launchConfig != null) {
+			this.launchConfigRepository.delete(launchConfig);
+		}
 	}
 
 	@Override
@@ -698,7 +700,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				.orElse(null);
 
 			// Check if launch prefered is associated to a launch
-			if (this.launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId())) {
+			if (launchPreferedFound != null
+					&& this.launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId())) {
 				// case there is a launch associated to the launch prefered:
 				throw new ConstraintException(
 						"Delete not done: a launch is associated to the launch prefered. Please remove launch before deleting launch prefered.");
