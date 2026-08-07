@@ -1,5 +1,5 @@
 /*
- *  Copyright (c) 2022-2025 Weasis Team and other contributors.
+ *  Copyright (c) 2022-2026 Weasis Team and other contributors.
  *
  *  This program and the accompanying materials are made available under the terms of the Eclipse
  *  Public License 2.0 which is available at https://www.eclipse.org/legal/epl-2.0, or the Apache
@@ -44,6 +44,7 @@ import org.viewer.hub.back.repository.LaunchRepository;
 import org.viewer.hub.back.repository.TargetRepository;
 import org.viewer.hub.back.repository.specification.LaunchByTargetConfigPreferredSpecification;
 import org.viewer.hub.back.service.GroupService;
+import org.viewer.hub.back.service.I18nService;
 import org.viewer.hub.back.service.LaunchPreferenceService;
 import org.viewer.hub.back.service.OverrideConfigService;
 import org.viewer.hub.back.service.PackageService;
@@ -89,6 +90,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	private final PackageService packageService;
 
+	private final I18nService i18nService;
+
 	/**
 	 * Autowired constructor with parameters
 	 * @param launchRepository Launch Repository
@@ -101,7 +104,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 			final LaunchConfigRepository launchConfigRepository,
 			final LaunchPreferredRepository launchPreferredRepository, final TargetRepository targetRepository,
 			final GroupService groupService, final PackageService packageService,
-			final OverrideConfigService overrideConfigService) {
+			final OverrideConfigService overrideConfigService, final I18nService i18nService) {
 		this.launchRepository = launchRepository;
 		this.launchConfigRepository = launchConfigRepository;
 		this.launchPreferredRepository = launchPreferredRepository;
@@ -109,6 +112,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		this.groupService = groupService;
 		this.packageService = packageService;
 		this.overrideConfigService = overrideConfigService;
+		this.i18nService = i18nService;
 	}
 
 	@Override
@@ -169,7 +173,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	private void determineConfigurationPropertiesUrl(String user, String host, String config,
 			MultiValueMap<String, String> launchProperties, PackageVersionEntity packageVersionToUse) {
 		// Get the config corresponding to the name requested
-		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findByNameIgnoreCase(config);
+		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findOptionalByNameIgnoreCase(config)
+			.orElse(null);
 
 		// Retrieve the groups of the host/user and sort them by priority
 		List<TargetEntity> targetsToLookFor = new ArrayList<>(this.retrieveTargetsToLookFor(host, user)
@@ -200,8 +205,18 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		launchProperties.add(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME,
 				packageVersion.getVersionNumber() + packageVersion.getQualifier());
 
-		// I18n
-		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_I18N_VERSION, packageVersion.getI18nVersion());
+		// I18n. When the i18n version is build-stamped, pin the weasis.i18n URL to the immutable
+		// <i18nVersion>/<buildId> sub-directory so the session downloads a single coherent
+		// snapshot; fall back to the legacy top-level URL (no build stamp) otherwise.
+		String i18nVersion = packageVersion.getI18nVersion();
+		String i18nSegment = i18nVersion;
+		if (i18nVersion != null && !i18nVersion.isBlank()) {
+			String i18nBuildId = this.i18nService.retrieveI18nBuildId(i18nVersion);
+			if (i18nBuildId != null && !i18nBuildId.isBlank()) {
+				i18nSegment = i18nVersion + "/" + i18nBuildId;
+			}
+		}
+		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_I18N_VERSION, i18nSegment);
 
 		if (launchConfig == null) {
 			this.fillFreeMarkerPropertiesDefaultLaunchConfig(launchProperties);
@@ -227,7 +242,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 	private void fillFreeMarkerPropertiesDefaultLaunchConfig(MultiValueMap<String, String> launchProperties) {
 		LaunchConfigEntity defaultLaunchConfigEntity = this.launchConfigRepository
-			.findByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode());
+			.findOptionalByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode())
+			.orElse(null);
 		if (defaultLaunchConfigEntity != null) {
 			launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_LAUNCH_CONFIG_ID,
 					defaultLaunchConfigEntity.getId().toString());
@@ -245,7 +261,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	}
 
 	private TargetEntity retrieveDefaultTarget() {
-		TargetEntity defaultTargetEntity = this.targetRepository.findByNameIgnoreCase(TargetType.DEFAULT.getCode());
+		TargetEntity defaultTargetEntity = this.targetRepository.findOptionalByNameIgnoreCase(TargetType.DEFAULT.getCode())
+			.orElse(null);
 		if (defaultTargetEntity == null) {
 			throw new TechnicalException("Default target not configured in database");
 		}
@@ -266,7 +283,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		List<TargetEntity> targetsToLookFor = this.retrieveTargetsToLookFor(host, user);
 
 		// Get the config corresponding to the name requested
-		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findByName(configName);
+		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findOptionalByName(configName)
+			.orElse(null);
 
 		// Get the prefered corresponding to the type requested: null = all, preferedType
 		// requested otherwise
@@ -374,11 +392,16 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 					"Version not installed on server", WeasisLevelMessageType.WARN)));
 		}
 
-		// Set in the variables of freemarker
-		launchPropertiesMap
-			.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionEntityToReturn.getQualifier() == null
-					? packageVersionEntityToReturn.getVersionNumber()
-					: packageVersionEntityToReturn.getVersionNumber() + packageVersionEntityToReturn.getQualifier());
+		// Set in the variables of freemarker. When the version is build-stamped, pin the launch
+		// codebase URL to the immutable <version>/<buildId> sub-directory so the whole session
+		// downloads a single coherent snapshot even if the version is re-uploaded meanwhile.
+		String packageVersionSegment = packageVersionEntityToReturn.getQualifier() == null
+				? packageVersionEntityToReturn.getVersionNumber()
+				: packageVersionEntityToReturn.getVersionNumber() + packageVersionEntityToReturn.getQualifier();
+		if (packageVersionEntityToReturn.getBuildId() != null && !packageVersionEntityToReturn.getBuildId().isBlank()) {
+			packageVersionSegment = packageVersionSegment + "/" + packageVersionEntityToReturn.getBuildId();
+		}
+		launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionSegment);
 
 		return packageVersionEntityToReturn;
 	}
@@ -457,7 +480,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	 * @param targetsToLookFor List of targets to fill
 	 */
 	private void fillTargetsToLookFor(String targetName, TargetType targetType, List<TargetEntity> targetsToLookFor) {
-		TargetEntity target = this.targetRepository.findByNameIgnoreCaseAndType(targetName, targetType);
+		TargetEntity target = this.targetRepository.findOptionalByNameIgnoreCaseAndType(targetName, targetType)
+			.orElse(null);
 		// If target exist in database
 		if (target != null) {
 			// Add the target to look for
@@ -603,7 +627,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		boolean hasLaunchWithTargetName = false;
 
 		// retrieve the target
-		TargetEntity targetFound = this.targetRepository.findByNameIgnoreCase(targetName);
+		TargetEntity targetFound = this.targetRepository.findOptionalByNameIgnoreCase(targetName).orElse(null);
 
 		// Check if target is associated to a launch
 		if (targetFound != null) {
@@ -627,7 +651,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Check launch config not associated to a launch entity
 		else {
 			// retrieve the launch config
-			LaunchConfigEntity launchConfigFound = this.launchConfigRepository.findByName(launchConfigName);
+			LaunchConfigEntity launchConfigFound = this.launchConfigRepository.findOptionalByName(launchConfigName)
+				.orElse(null);
 
 			// Check if launch config is associated to a launch
 			if (this.launchRepository.existsByLaunchEntityPKLaunchConfigId(launchConfigFound.getId())) {
@@ -643,7 +668,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		LOG.debug("deleteLaunchConfig");
 
 		// Retrieve the launch config
-		LaunchConfigEntity launchConfig = this.launchConfigRepository.findByName(launchConfigName);
+		LaunchConfigEntity launchConfig = this.launchConfigRepository.findOptionalByName(launchConfigName)
+			.orElse(null);
 
 		// Delete launch config
 		this.launchConfigRepository.delete(launchConfig);
@@ -663,7 +689,9 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Check launch prefered not associated to a launch entity
 		else {
 			// retrieve the launch prefered
-			LaunchPreferredEntity launchPreferedFound = this.launchPreferredRepository.findByName(launchPreferedName);
+			LaunchPreferredEntity launchPreferedFound = this.launchPreferredRepository
+				.findOptionalByName(launchPreferedName)
+				.orElse(null);
 
 			// Check if launch prefered is associated to a launch
 			if (this.launchRepository.existsByLaunchEntityPKLaunchPreferredId(launchPreferedFound.getId())) {
@@ -679,7 +707,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		LOG.debug("deleteLaunchPrefered");
 
 		// Retrieve the launch prefered
-		LaunchPreferredEntity launchPrefered = this.launchPreferredRepository.findByName(launchPreferedName);
+		LaunchPreferredEntity launchPrefered = this.launchPreferredRepository.findOptionalByName(launchPreferedName)
+			.orElse(null);
 
 		// Delete launch Prefered
 		this.launchPreferredRepository.delete(launchPrefered);
@@ -691,7 +720,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Get the config corresponding to the name requested or if launch config name is
 		// null retrieve all the launch configs
 		List<LaunchConfigEntity> launchConfigEntities = launchConfigName == null ? this.launchConfigRepository.findAll()
-				: Collections.singletonList(this.launchConfigRepository.findByName(launchConfigName));
+				: Collections
+					.singletonList(this.launchConfigRepository.findOptionalByName(launchConfigName).orElse(null));
 
 		// Get all the Launch Prefered
 		List<LaunchPreferredEntity> launchPreferedEntities = this.launchPreferredRepository.findAll();
@@ -760,11 +790,13 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	private LaunchEntity retrieveLaunchByTargetConfigPreferedNames(String targetName, String configName,
 			String preferedName) {
 		// Get the target corresponding to the name requested
-		TargetEntity targetEntity = this.targetRepository.findByNameIgnoreCase(targetName);
+		TargetEntity targetEntity = this.targetRepository.findOptionalByNameIgnoreCase(targetName).orElse(null);
 		// Get the config corresponding to the name requested
-		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findByName(configName);
+		LaunchConfigEntity launchConfigEntity = this.launchConfigRepository.findOptionalByName(configName)
+			.orElse(null);
 		// Get the prefered corresponding to the name requested
-		LaunchPreferredEntity launchPreferedEntity = this.launchPreferredRepository.findByName(preferedName);
+		LaunchPreferredEntity launchPreferedEntity = this.launchPreferredRepository.findOptionalByName(preferedName)
+			.orElse(null);
 
 		// Create the specification to query the launch table
 		Specification<LaunchEntity> launchSpecification = new LaunchByTargetConfigPreferredSpecification(
