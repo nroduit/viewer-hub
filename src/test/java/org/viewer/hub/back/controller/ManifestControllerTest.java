@@ -90,7 +90,7 @@ class ManifestControllerTest {
 		searchCriteria.setClient("client");
 		searchCriteria.setConfig("config");
 
-		Manifest manifest = new Manifest(true, searchCriteria);
+		Manifest manifest = new Manifest(searchCriteria);
 		manifest.setUid("uid");
 		manifest.setBuildInProgress(false);
 		manifest.setStartManifestRequest(LocalDateTime.now());
