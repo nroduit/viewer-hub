@@ -27,8 +27,7 @@
     <groupId>org.viewer.hub</groupId>
     <artifactId>viewer-hub</artifactId>
     <name>${project.artifactId}</name>
-    <version>0.0.0</version>
-<!--    <version>0.13.0-SNAPSHOT</version>-->
+    <version>0.13.0-SNAPSHOT</version>
     <description>Viewer Hub</description>
 
     <!-- Properties -->
