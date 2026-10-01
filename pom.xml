@@ -33,7 +33,7 @@
     <!-- Properties -->
     <properties>
 <!--        <revision>BUILD</revision>-->
-        <revision>0.12.0</revision>
+        <revision>0.13.0-SNAPSHOT</revision>
         <java.version>25</java.version>
         <nullability.skip>true</nullability.skip>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
