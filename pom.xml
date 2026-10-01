@@ -27,13 +27,14 @@
     <groupId>org.viewer.hub</groupId>
     <artifactId>viewer-hub</artifactId>
     <name>${project.artifactId}</name>
-    <version>${revision}</version>
+<!--    <version>${revision}</version>-->
+    <version>0.0.0</version>
     <description>Viewer Hub</description>
 
     <!-- Properties -->
     <properties>
 <!--        <revision>BUILD</revision>-->
-        <revision>0.13.0-SNAPSHOT</revision>
+<!--        <revision>0.13.0-SNAPSHOT</revision>-->
         <java.version>25</java.version>
         <nullability.skip>true</nullability.skip>
         <enforcer.jdk-version>[${java.version},)</enforcer.jdk-version>
