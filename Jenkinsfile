@@ -27,8 +27,3 @@ pipelineSpringBootMaven(
         'QGFailOnError': false
     ]
 )
-
-// @Library('dsi-pipeline@master') _
-// import ch.hcuge.dsi.jenkins.BuildImage;
-// springBootMavenPipeline(mavenImage: BuildImage.MVN_39_JDK25, useSemanticVersion: true, QGFailOnError: false, CheckstyleFailOnError: false)
-//
