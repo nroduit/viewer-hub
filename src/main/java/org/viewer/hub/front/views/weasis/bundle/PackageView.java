@@ -11,6 +11,8 @@
 
 package org.viewer.hub.front.views.weasis.bundle;
 
+import java.io.Serial;
+
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
@@ -40,6 +42,9 @@ import org.viewer.hub.front.views.weasis.bundle.repository.WeasisRepositoryView;
 @UIScope
 public class PackageView extends Composite<VerticalLayout> implements BeforeEnterObserver {
 
+	@Serial
+	private static final long serialVersionUID = 4172853096481250793L;
+
 	public static final String ROUTE = "/package";
 
 	private static final String TAB_PARAM = "tab";
@@ -66,7 +71,7 @@ public class PackageView extends Composite<VerticalLayout> implements BeforeEnte
 
 		Tab installedTab = new Tab(LineAwesomeIcon.SERVER_SOLID.create(), new Span("Installed"));
 		this.availableTab = new Tab(LineAwesomeIcon.DOWNLOAD_SOLID.create(), new Span("Available"));
-		this.tabs = new Tabs(installedTab, availableTab);
+		this.tabs = new Tabs(installedTab, this.availableTab);
 
 		tabs.getStyle().set("flex-grow", "1");
 		tabs.setWidth("100%");
@@ -77,11 +82,11 @@ public class PackageView extends Composite<VerticalLayout> implements BeforeEnte
 			if (event.getSelectedTab().equals(installedTab)) {
 				content.add(this.overrideView);
 			}
-			else if (event.getSelectedTab().equals(availableTab)) {
+			else if (event.getSelectedTab().equals(this.availableTab)) {
 				content.add(this.weasisRepositoryView);
 			}
 			// Keep the active tab in the URL so that a page refresh (F5) restores it
-			String url = event.getSelectedTab().equals(availableTab)
+			String url = event.getSelectedTab().equals(this.availableTab)
 					? "%s%s?%s=%s".formatted(AbstractView.WEASIS, ROUTE, TAB_PARAM, AVAILABLE_TAB_VALUE)
 					: "%s%s".formatted(AbstractView.WEASIS, ROUTE);
 			event.getSource().getUI().ifPresent(ui -> ui.getPage().getHistory().replaceState(null, url));

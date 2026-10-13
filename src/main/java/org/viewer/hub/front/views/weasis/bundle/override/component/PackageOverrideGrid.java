@@ -38,7 +38,7 @@ import java.util.Objects;
  */
 @Getter
 @Setter
-public class PackageOverrideGrid extends TreeGrid<OverrideConfigEntity> {
+public final class PackageOverrideGrid extends TreeGrid<OverrideConfigEntity> {
 
 	@Serial
 	private static final long serialVersionUID = 846447925124975065L;
@@ -217,7 +217,7 @@ public class PackageOverrideGrid extends TreeGrid<OverrideConfigEntity> {
 	 * @param overrideConfigEntity item to display
 	 * @return component built
 	 */
-	private Component createPackageVersionCell(OverrideConfigEntity overrideConfigEntity) {
+	private static Component createPackageVersionCell(OverrideConfigEntity overrideConfigEntity) {
 		PackageVersionEntity packageVersion = overrideConfigEntity.getPackageVersion();
 		if (OverrideDataProvider.isVersionNode(overrideConfigEntity)) {
 			Icon folderIcon = VaadinIcon.FOLDER_O.create();
@@ -228,8 +228,8 @@ public class PackageOverrideGrid extends TreeGrid<OverrideConfigEntity> {
 			layout.setAlignItems(FlexComponent.Alignment.CENTER);
 			return layout;
 		}
-		return new Span(packageVersion.getQualifier() == null ? packageVersion.getVersionNumber()
-				: packageVersion.getVersionNumber() + packageVersion.getQualifier());
+		return new Span((packageVersion.getQualifier() == null) ? packageVersion.getVersionNumber()
+				: (packageVersion.getVersionNumber() + packageVersion.getQualifier()));
 	}
 
 	/**
@@ -237,7 +237,7 @@ public class PackageOverrideGrid extends TreeGrid<OverrideConfigEntity> {
 	 * @return column built
 	 */
 	private Column<OverrideConfigEntity> addColumnPackageVersion() {
-		return this.addComponentHierarchyColumn(this::createPackageVersionCell)
+		return this.addComponentHierarchyColumn(PackageOverrideGrid::createPackageVersionCell)
 			.setHeader("Package version")
 			.setWidth("20%")
 			.setSortable(false)
