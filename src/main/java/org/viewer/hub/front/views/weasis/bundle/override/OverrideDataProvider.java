@@ -51,6 +51,7 @@ public class OverrideDataProvider
 	// Services
 	private final transient OverrideLogic overrideLogic;
 
+	@SuppressWarnings("java:S3749") // Filter state set by the grid, not a Spring dependency
 	private transient OverrideConfigFilter filter = new OverrideConfigFilter();
 
 	@Autowired
@@ -114,7 +115,7 @@ public class OverrideDataProvider
 
 	@Override
 	public Object getId(OverrideConfigEntity item) {
-		return isVersionNode(item) ? "version:" + item.getPackageVersion().getVersionNumber() : item;
+		return isVersionNode(item) ? ("version:" + item.getPackageVersion().getVersionNumber()) : item;
 	}
 
 }

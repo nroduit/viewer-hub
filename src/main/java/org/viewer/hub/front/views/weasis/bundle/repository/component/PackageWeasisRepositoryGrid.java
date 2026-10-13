@@ -33,7 +33,7 @@ import java.time.format.DateTimeFormatter;
  */
 @Getter
 @Setter
-public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
+public final class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 
 	// Tooltips
 	public static final String TOOLTIP_FILTER_BY_ARTIFACT_NAME = "Filter by artifact name";
@@ -261,7 +261,7 @@ public class PackageWeasisRepositoryGrid extends Grid<WeasisAssetModel> {
 	 * @param isAlreadyInstalled: check if version is already installed on server
 	 * @return Badge built
 	 */
-	private Span createStatusBadge(boolean isAlreadyInstalled) {
+	private static Span createStatusBadge(boolean isAlreadyInstalled) {
 		Icon icon = isAlreadyInstalled ? VaadinIcon.CLOUD.create() : VaadinIcon.CLOUD_DOWNLOAD_O.create();
 		Span badge = new Span(icon, new Span(isAlreadyInstalled ? "Installed" : "Not installed"));
 		badge.addClassNames("package-status-badge",
