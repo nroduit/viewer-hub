@@ -111,7 +111,8 @@ public class WebConfiguration implements WebMvcConfigurer {
 		registry.addResourceHandler("/logo/**").addResourceLocations("classpath:META-INF/resources/logo/");
 		// The UI routes (/weasis/package, /weasis/i18n, ...) share the /weasis prefix:
 		// the handlers must only match paths deeper than these routes, otherwise a page
-		// refresh (F5) on a route is served by the S3 resource handler instead of Vaadin and ends
+		// refresh (F5) on a route is served by the S3 resource handler instead of Vaadin
+		// and ends
 		// with a 404
 		this.addS3WeasisResourceHandler(registry, "/weasis/package/*/**", "package/");
 		this.addS3WeasisResourceHandler(registry, "/weasis/i18n/*/**", "i18n/");

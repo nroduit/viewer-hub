@@ -49,9 +49,9 @@ public class OverrideDataProvider
 		.thenComparing(o -> o.getTarget().getName(), Comparator.nullsFirst(Comparator.naturalOrder()));
 
 	// Services
-    private final transient OverrideLogic overrideLogic;
+	private final transient OverrideLogic overrideLogic;
 
-    private transient OverrideConfigFilter filter = new OverrideConfigFilter();
+	private transient OverrideConfigFilter filter = new OverrideConfigFilter();
 
 	@Autowired
 	public OverrideDataProvider(OverrideLogic overrideLogic) {
@@ -59,7 +59,7 @@ public class OverrideDataProvider
 		this.overrideLogic = overrideLogic;
 	}
 
-    /**
+	/**
 	 * A version node is not a persisted override config: it has no launch config
 	 * @param item Item to evaluate
 	 * @return true if the item is a version node
