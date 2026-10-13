@@ -11,8 +11,6 @@
 
 package org.viewer.hub.front.views.weasis.bundle;
 
-import java.io.Serial;
-
 import com.vaadin.flow.component.Composite;
 import com.vaadin.flow.component.html.Div;
 import com.vaadin.flow.component.html.Span;
@@ -41,9 +39,6 @@ import org.viewer.hub.front.views.weasis.bundle.repository.WeasisRepositoryView;
 @Component
 @UIScope
 public class PackageView extends Composite<VerticalLayout> implements BeforeEnterObserver {
-
-	@Serial
-	private static final long serialVersionUID = 4172853096481250793L;
 
 	public static final String ROUTE = "/package";
 
@@ -84,6 +79,9 @@ public class PackageView extends Composite<VerticalLayout> implements BeforeEnte
 			}
 			else if (event.getSelectedTab().equals(this.availableTab)) {
 				content.add(this.weasisRepositoryView);
+			}
+			else {
+				// Unknown tab: nothing to display
 			}
 			// Keep the active tab in the URL so that a page refresh (F5) restores it
 			String url = event.getSelectedTab().equals(this.availableTab)
