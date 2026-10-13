@@ -51,7 +51,8 @@ public class OverrideDataProvider
 	// Services
 	private final transient OverrideLogic overrideLogic;
 
-	@SuppressWarnings("java:S3749") // Filter state set by the grid, not a Spring dependency
+	@SuppressWarnings("java:S3749") // Filter state set by the grid, not a Spring
+									// dependency
 	private transient OverrideConfigFilter filter = new OverrideConfigFilter();
 
 	@Autowired
