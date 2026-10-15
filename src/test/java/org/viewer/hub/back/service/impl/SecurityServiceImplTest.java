@@ -219,20 +219,13 @@ class SecurityServiceImplTest {
 		return ConnectorBasicAuthProperty.builder()
 			.login("login")
 			.password("password")
-			.server(ConnectorServerProperty.builder()
-				.url("https://basic.test")
-				.port("8443")
-				.context("/wado")
-				.build())
+			.server(ConnectorServerProperty.builder().url("https://basic.test").port("8443").context("/wado").build())
 			.build();
 	}
 
 	private ConnectorOauth2AuthProperty oauth2() {
-		return new ConnectorOauth2AuthProperty(OIDC_ID, ConnectorServerProperty.builder()
-			.url("https://oauth2.test")
-			.port("9443")
-			.context("/wado")
-			.build());
+		return new ConnectorOauth2AuthProperty(OIDC_ID,
+				ConnectorServerProperty.builder().url("https://oauth2.test").port("9443").context("/wado").build());
 	}
 
 }

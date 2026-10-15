@@ -157,6 +157,7 @@ public class SecurityServiceImpl implements SecurityService {
 		String context = retrieveProperty(server.getContext());
 		return String.format("%s%s%s", server.getUrl(), port, context);
 	}
+
 	/**
 	 * Manage manifest authentication in order for Weasis to retrieve the images. <br/>
 	 * Rules: <br/>
