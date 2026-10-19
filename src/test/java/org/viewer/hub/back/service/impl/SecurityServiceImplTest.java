@@ -48,6 +48,7 @@ import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -116,7 +117,7 @@ class SecurityServiceImplTest {
 	@Test
 	void when_handleManifestAuthentication_with_oauth2ClientCredentials_and_noBasic_should_useOauth2UrlAndToken() {
 		mockRegistration(AuthorizationGrantType.CLIENT_CREDENTIALS);
-		OAuth2AuthorizedClient client = org.mockito.Mockito.mock(OAuth2AuthorizedClient.class);
+		OAuth2AuthorizedClient client = mock(OAuth2AuthorizedClient.class);
 		when(client.getAccessToken()).thenReturn(new OAuth2AccessToken(OAuth2AccessToken.TokenType.BEARER, "token",
 				Instant.now(), Instant.now().plusSeconds(60)));
 		when(clientCredentialsAuthorizedClientManager.authorize(any())).thenReturn(client);
@@ -147,9 +148,9 @@ class SecurityServiceImplTest {
 	@Test
 	void when_handleManifestAuthentication_with_oauth2AuthorizationCode_and_authenticated_should_useOauth2Token() {
 		mockRegistration(AuthorizationGrantType.AUTHORIZATION_CODE);
-		Authentication userAuthentication = org.mockito.Mockito.mock(Authentication.class);
+		Authentication userAuthentication = mock(Authentication.class);
 		when(userAuthentication.getName()).thenReturn("user");
-		OAuth2AuthorizedClient client = org.mockito.Mockito.mock(OAuth2AuthorizedClient.class);
+		OAuth2AuthorizedClient client = mock(OAuth2AuthorizedClient.class);
 		when(client.getAccessToken()).thenReturn(new OAuth2AccessToken(OAuth2AccessToken.TokenType.BEARER, "token",
 				Instant.now(), Instant.now().plusSeconds(60)));
 		when(oAuth2AuthorizedClientService.loadAuthorizedClient(OIDC_ID, "user")).thenReturn(client);
@@ -166,9 +167,9 @@ class SecurityServiceImplTest {
 	@Test
 	void when_handleManifestAuthentication_with_oauth2AuthorizationCode_and_authenticated_and_noBasicServer_should_notFail() {
 		mockRegistration(AuthorizationGrantType.AUTHORIZATION_CODE);
-		Authentication userAuthentication = org.mockito.Mockito.mock(Authentication.class);
+		Authentication userAuthentication = mock(Authentication.class);
 		when(userAuthentication.getName()).thenReturn("user");
-		OAuth2AuthorizedClient client = org.mockito.Mockito.mock(OAuth2AuthorizedClient.class);
+		OAuth2AuthorizedClient client = mock(OAuth2AuthorizedClient.class);
 		when(client.getAccessToken()).thenReturn(new OAuth2AccessToken(OAuth2AccessToken.TokenType.BEARER, "token",
 				Instant.now(), Instant.now().plusSeconds(60)));
 		when(oAuth2AuthorizedClientService.loadAuthorizedClient(OIDC_ID, "user")).thenReturn(client);
