@@ -140,8 +140,8 @@ public class ViewerSelectionServiceImpl implements ViewerSelectionService {
 	private static String describe(ViewerSelectionEntity entity, int totalRules) {
 		String modalities = entity.getModalities() == null || entity.getModalities().isEmpty() ? "any"
 				: entity.getModalities().stream().map(ModalityType::name).collect(Collectors.joining(","));
-		return "Rule #" + (totalRules - entity.getPriority()) + " (archive: " + entity.getArchive()
-				+ ", modalities: " + modalities + ")";
+		return "Rule #" + (totalRules - entity.getPriority()) + " (archive: " + entity.getArchive() + ", modalities: "
+				+ modalities + ")";
 	}
 
 	@Override
