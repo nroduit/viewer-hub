@@ -16,8 +16,8 @@ import java.time.LocalDateTime;
 /**
  * Statistics of the requests of one archive
  */
-public record ArchiveStatistics(String archive, long requests, long errors, double averageDurationMs, long maxDurationMs,
-		long distinctUsers, LocalDateTime lastRequest) {
+public record ArchiveStatistics(String archive, long requests, long errors, double averageDurationMs,
+		long maxDurationMs, long distinctUsers, LocalDateTime lastRequest) {
 
 	public double errorRatePercent() {
 		return requests == 0 ? 0 : errors * 100.0 / requests;

@@ -18,7 +18,7 @@ import org.viewer.hub.back.entity.DisplayRequestMonitoringEntity;
 /**
  * Repository for the entity DisplayRequestMonitoring.
  */
-public interface DisplayRequestMonitoringRepository
-		extends JpaRepository<DisplayRequestMonitoringEntity, Long>, JpaSpecificationExecutor<DisplayRequestMonitoringEntity> {
+public interface DisplayRequestMonitoringRepository extends JpaRepository<DisplayRequestMonitoringEntity, Long>,
+		JpaSpecificationExecutor<DisplayRequestMonitoringEntity> {
 
 }

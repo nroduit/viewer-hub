@@ -87,7 +87,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 
 	private static final int BATCH_SIZE = 500;
 
-	private final BlockingQueue<DisplayRequestMonitoringEntity> pendingRequests = new LinkedBlockingQueue<>(QUEUE_CAPACITY);
+	private final BlockingQueue<DisplayRequestMonitoringEntity> pendingRequests = new LinkedBlockingQueue<>(
+			QUEUE_CAPACITY);
 
 	private final DisplayRequestMonitoringRepository displayRequestMonitoringRepository;
 
@@ -211,12 +212,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	@Transactional(readOnly = true)
 	public List<ActivityDay> activityDays(DisplayRequestMonitoringFilter filter) {
 		Map<LocalDate, Long> byDay = new TreeMap<>(Comparator.reverseOrder());
-		loadRows(filter)
-			.forEach(r -> byDay.merge(r.getCreatedAt().toLocalDate(), 1L, Long::sum));
-		return byDay.entrySet()
-			.stream()
-			.map(e -> new ActivityDay(e.getKey(), e.getValue()))
-			.toList();
+		loadRows(filter).forEach(r -> byDay.merge(r.getCreatedAt().toLocalDate(), 1L, Long::sum));
+		return byDay.entrySet().stream().map(e -> new ActivityDay(e.getKey(), e.getValue())).toList();
 	}
 
 	@Override
@@ -292,8 +289,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 			.toList());
 	}
 
-	private record RequestIds(String requestType, Set<String> patientIds, Set<String> studyUids,
-			Set<String> seriesUids, Set<String> objectUids, Set<String> accessionNumbers) {
+	private record RequestIds(String requestType, Set<String> patientIds, Set<String> studyUids, Set<String> seriesUids,
+			Set<String> objectUids, Set<String> accessionNumbers) {
 	}
 
 	private static boolean isEmpty(Collection<String> values) {
@@ -370,7 +367,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 				q -> q.as(DisplayRequestMonitoringRow.class).all());
 	}
 
-	private static Specification<DisplayRequestMonitoringEntity> toSpecification(DisplayRequestMonitoringFilter filter) {
+	private static Specification<DisplayRequestMonitoringEntity> toSpecification(
+			DisplayRequestMonitoringFilter filter) {
 		return new DisplayRequestMonitoringSpecification(filter);
 	}
 
@@ -395,8 +393,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 		return dayStart.plusMinutes(minuteOfDay / bucketMinutes * bucketMinutes);
 	}
 
-	private static List<TimeBucket> buildTimeline(List<DisplayRequestMonitoringRow> rows, LocalDateTime start, LocalDateTime end,
-			Duration size) {
+	private static List<TimeBucket> buildTimeline(List<DisplayRequestMonitoringRow> rows, LocalDateTime start,
+			LocalDateTime end, Duration size) {
 		if (rows.isEmpty() || start == null || end == null) {
 			return List.of();
 		}

@@ -24,7 +24,8 @@ import lombok.Setter;
 import java.time.LocalDateTime;
 
 /**
- * Entity for the table display_request_monitoring: one row per viewer launch request (monitoring).
+ * Entity for the table display_request_monitoring: one row per viewer launch request
+ * (monitoring).
  */
 @Entity
 @Table(name = "display_request_monitoring")
@@ -35,7 +36,8 @@ public class DisplayRequestMonitoringEntity {
 	@Id
 	@Column(name = "id", nullable = false)
 	@GeneratedValue(strategy = GenerationType.SEQUENCE, generator = "display_request_monitoring_seq")
-	@SequenceGenerator(name = "display_request_monitoring_seq", sequenceName = "display_request_monitoring_seq", allocationSize = 50)
+	@SequenceGenerator(name = "display_request_monitoring_seq", sequenceName = "display_request_monitoring_seq",
+			allocationSize = 50)
 	private Long id;
 
 	@Column(name = "created_at", nullable = false)

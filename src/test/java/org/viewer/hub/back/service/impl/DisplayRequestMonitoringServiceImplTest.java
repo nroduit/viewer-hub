@@ -73,7 +73,8 @@ class DisplayRequestMonitoringServiceImplTest {
 	void when_repositoryFails_flush_should_notThrow() {
 		when(this.displayRequestMonitoringRepository.saveAll(any())).thenThrow(new IllegalStateException("db down"));
 
-		this.displayRequestMonitoringService.registerRequest(DisplayRequestMonitoringRecord.builder().viewer("WEASIS").build());
+		this.displayRequestMonitoringService
+			.registerRequest(DisplayRequestMonitoringRecord.builder().viewer("WEASIS").build());
 		assertDoesNotThrow(() -> this.displayRequestMonitoringService.flush());
 	}
 
@@ -87,9 +88,11 @@ class DisplayRequestMonitoringServiceImplTest {
 		entity.setJwtUser("=cmd|' /C calc'!A0");
 		entity.setPatientId("a\"b");
 		Page<DisplayRequestMonitoringEntity> page = new PageImpl<>(List.of(entity));
-		when(this.displayRequestMonitoringRepository.findAll(any(Specification.class), any(Pageable.class))).thenReturn(page);
+		when(this.displayRequestMonitoringRepository.findAll(any(Specification.class), any(Pageable.class)))
+			.thenReturn(page);
 
-		String csv = new String(this.displayRequestMonitoringService.exportActivityCsv(new DisplayRequestMonitoringFilter()),
+		String csv = new String(
+				this.displayRequestMonitoringService.exportActivityCsv(new DisplayRequestMonitoringFilter()),
 				StandardCharsets.UTF_8);
 
 		assertTrue(csv.startsWith("\"id\",\"createdAt\""));

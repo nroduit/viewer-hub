@@ -83,9 +83,8 @@ class DisplayRequestMonitoringExporter {
 	}
 
 	private static void appendCsvLine(StringBuilder sb, Object... values) {
-		sb.append(Arrays.stream(values)
-			.map(DisplayRequestMonitoringExporter::csvCell)
-			.collect(Collectors.joining(","))).append('\n');
+		sb.append(Arrays.stream(values).map(DisplayRequestMonitoringExporter::csvCell).collect(Collectors.joining(",")))
+			.append('\n');
 	}
 
 	private static String csvCell(Object value) {
