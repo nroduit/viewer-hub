@@ -60,6 +60,9 @@ spring:
   jpa:
     properties:
       hibernate:
+        jdbc:
+          batch_size: 50
+        order_inserts: true
         id:
           db_structure_naming_strategy: legacy
 
