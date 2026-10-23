@@ -85,8 +85,7 @@ public class RequestsChart extends Div {
 			svg.append(
 					"<line x1=\"0\" x2=\"%d\" y1=\"%s\" y2=\"%s\" stroke=\"color-mix(in srgb, currentColor 20%%, transparent)\" stroke-width=\"1\" vector-effect=\"non-scaling-stroke\"/>"
 						.formatted(VIEW_WIDTH, num(y), num(y)));
-			yLabels.append("<span style=\"position:absolute;right:0;bottom:%s%%;transform:translateY(50%%)\">%s</span>"
-				.formatted(num(20.0 * i), yMax * i % 5 == 0 ? String.valueOf(yMax * i / 5) : num(value)));
+			yLabels.append("<span style=\"position:absolute;right:0;bottom:%s%%;transform:translateY(50%%)\">%s</span>".formatted(num(20.0 * i), yMax * i % 5 == 0 ? String.valueOf(yMax * i / 5) : num(value)));
 		}
 
 		// Bars

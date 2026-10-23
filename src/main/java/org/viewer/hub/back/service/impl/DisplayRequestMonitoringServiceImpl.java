@@ -298,7 +298,15 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	}
 
 	private static String join(Collection<String> values) {
-		return isEmpty(values) ? null : String.join(",", values);
+		if (isEmpty(values)) {
+			return null;
+		}
+		// DICOM multi-value separator can be left at the end of a value (e.g. "1111\")
+		String joined = values.stream()
+			.map(value -> StringUtils.strip(value, "\\ "))
+			.filter(StringUtils::isNotEmpty)
+			.collect(Collectors.joining(","));
+		return joined.isEmpty() ? null : joined;
 	}
 
 	private DashboardData buildDashboard(DisplayRequestMonitoringFilter filter, Duration fixedBucketSize) {
