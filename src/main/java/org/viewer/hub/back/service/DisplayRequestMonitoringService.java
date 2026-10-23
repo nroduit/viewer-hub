@@ -22,6 +22,7 @@ import org.viewer.hub.back.model.monitoring.DashboardData;
 import org.viewer.hub.back.model.monitoring.DisplayRequestMonitoringFilter;
 import org.viewer.hub.back.model.monitoring.DisplayRequestMonitoringRecord;
 
+import java.time.ZoneId;
 import java.util.List;
 
 /**
@@ -47,6 +48,13 @@ public interface DisplayRequestMonitoringService {
 	 * @param request request to record
 	 */
 	void registerRequest(DisplayRequestMonitoringRecord request);
+
+	/**
+	 * Time zone of the recorded dates (property viewer-hub.monitoring.time-zone, server
+	 * time zone by default)
+	 * @return the time zone
+	 */
+	ZoneId retrieveTimeZone();
 
 	/**
 	 * Search the requests (activity tab)

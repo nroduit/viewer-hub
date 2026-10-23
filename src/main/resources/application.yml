@@ -116,7 +116,10 @@ viewer-hub:
     build-retention:
       enabled: true
       grace-period: PT24H
-
+  # - Monitoring of the viewer requests
+  monitoring:
+    # Time zone of the recorded dates
+    time-zone: Europe/Zurich
 # - Circuit breakers (Resilience4j)
 resilience4j:
   circuitbreaker:
