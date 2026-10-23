@@ -758,7 +758,7 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 
 	private void applyQuickRange() {
 		QuickRange range = this.quickRange.getValue();
-		this.relativeFrom = (range != null && range.duration != null) ? LocalDateTime.now().minus(range.duration)
+		this.relativeFrom = (range != null && range.duration != null) ? LocalDateTime.now(this.displayRequestMonitoringService.retrieveTimeZone()).minus(range.duration)
 				: null;
 	}
 

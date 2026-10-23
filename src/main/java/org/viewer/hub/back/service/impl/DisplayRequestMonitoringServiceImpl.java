@@ -29,6 +29,7 @@ import org.viewer.hub.back.model.searchcriteria.SearchCriteria;
 import org.viewer.hub.back.service.ConnectorService;
 import org.viewer.hub.back.util.SecurityUtil;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -95,6 +96,10 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	private final ConnectorService connectorService;
 
 	private final DisplayRequestMonitoringExporter exporter = new DisplayRequestMonitoringExporter();
+
+	/** Time zone of the recorded dates (default: the one of the server) */
+	@Value("${viewer-hub.monitoring.time-zone:}")
+	private String timeZone = "";
 
 	@Autowired
 	public DisplayRequestMonitoringServiceImpl(DisplayRequestMonitoringRepository displayRequestMonitoringRepository,
@@ -167,7 +172,7 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	public void registerRequest(DisplayRequestMonitoringRecord request) {
 		try {
 			DisplayRequestMonitoringEntity entity = new DisplayRequestMonitoringEntity();
-			entity.setCreatedAt(LocalDateTime.now(ZoneId.systemDefault()));
+			entity.setCreatedAt(LocalDateTime.now(zone()));
 			entity.setViewer(truncate(request.getViewer(), 100));
 			entity.setRequestType(truncate(request.getRequestType(), 20));
 			entity.setQueryLevel(truncate(request.getQueryLevel(), 20));
@@ -291,6 +296,15 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 
 	private record RequestIds(String requestType, Set<String> patientIds, Set<String> studyUids, Set<String> seriesUids,
 			Set<String> objectUids, Set<String> accessionNumbers) {
+	}
+
+	@Override
+	public ZoneId retrieveTimeZone() {
+		return zone();
+	}
+
+	private ZoneId zone() {
+		return StringUtils.isBlank(this.timeZone) ? ZoneId.systemDefault() : ZoneId.of(this.timeZone.trim());
 	}
 
 	private static boolean isEmpty(Collection<String> values) {
