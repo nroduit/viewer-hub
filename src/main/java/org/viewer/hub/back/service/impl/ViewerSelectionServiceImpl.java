@@ -125,19 +125,23 @@ public class ViewerSelectionServiceImpl implements ViewerSelectionService {
 		// Get all viewer selection rules sorted by priority (reversed for highest
 		// priority first)
 		// Find first matching rule
-		return retrieveViewerSelection(Sort.Direction.DESC).stream()
+		List<ViewerSelectionEntity> rules = retrieveViewerSelection(Sort.Direction.DESC);
+		return rules.stream()
 			.filter(entity -> viewerSelectionRulesMatchingCondition(patientsByArchive, entity, retrievedModalities))
 			.findFirst()
-			.map(entity -> new Selection(entity.getViewer(), describe(entity)))
+			.map(entity -> new Selection(entity.getViewer(), describe(entity, rules.size())))
 			// Fallback to default rule if no matching rule found
 			.orElse(new Selection(defaultViewer, "Default viewer (no matching rule)"));
 	}
 
-	private static String describe(ViewerSelectionEntity entity) {
+	/**
+	 * Rule number as displayed in the grid: 1 for the rule evaluated first
+	 */
+	private static String describe(ViewerSelectionEntity entity, int totalRules) {
 		String modalities = entity.getModalities() == null || entity.getModalities().isEmpty() ? "any"
 				: entity.getModalities().stream().map(ModalityType::name).collect(Collectors.joining(","));
-		return "Rule #" + entity.getPriority() + " (archive: " + entity.getArchive() + ", modalities: " + modalities
-				+ ")";
+		return "Rule #" + (totalRules - entity.getPriority()) + " (archive: " + entity.getArchive()
+				+ ", modalities: " + modalities + ")";
 	}
 
 	@Override
