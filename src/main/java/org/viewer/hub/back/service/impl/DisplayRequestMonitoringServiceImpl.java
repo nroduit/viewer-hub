@@ -101,6 +101,10 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	@Value("${viewer-hub.monitoring.time-zone:}")
 	private String timeZone = "";
 
+	/** Rolling retention of the recorded requests, in months */
+	@Value("${viewer-hub.monitoring.retention-months:3}")
+	private int retentionMonths = 3;
+
 	@Autowired
 	public DisplayRequestMonitoringServiceImpl(DisplayRequestMonitoringRepository displayRequestMonitoringRepository,
 			ConnectorService connectorService) {
@@ -274,6 +278,27 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 				LOG.warn("Unable to record {} viewer request(s) in the monitoring", batch.size(), e);
 			}
 			batch = new ArrayList<>(BATCH_SIZE);
+		}
+	}
+
+	/**
+	 * Rolling retention: delete the requests older than the configured number of months
+	 * (property viewer-hub.monitoring.retention-months, 0 or less to keep everything)
+	 */
+	@Scheduled(cron = "${viewer-hub.monitoring.purge-cron:0 30 3 * * *}")
+	public void purgeOldRequests() {
+		if (this.retentionMonths <= 0) {
+			return;
+		}
+		LocalDateTime limit = LocalDateTime.now(zone()).minusMonths(this.retentionMonths);
+		try {
+			int deleted = this.displayRequestMonitoringRepository.deleteOlderThan(limit);
+			if (deleted > 0) {
+				LOG.info("Monitoring: {} request(s) older than {} deleted", deleted, limit);
+			}
+		}
+		catch (Exception e) {
+			LOG.warn("Unable to purge the old monitoring requests", e);
 		}
 	}
 

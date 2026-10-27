@@ -422,8 +422,10 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 			.setSortProperty("createdAt")
 			.setWidth("14rem")
 			.setFlexGrow(0);
-		this.activityColumn("Viewer", "viewer", DisplayRequestMonitoringEntity::getViewer);
-		this.activityTextColumn("User", "jwtUser", 3, r -> {
+		this.activityColumn("Viewer", "viewer", 1, DisplayRequestMonitoringEntity::getViewer)
+			.setWidth("7rem")
+			.setFlexGrow(0);
+		this.activityTextColumn("User", "jwtUser", 2, r -> {
 			String jwt = StringUtils.trimToNull(r.getJwtUser());
 			String req = StringUtils.trimToNull(r.getRequestUser());
 			if (jwt != null && req != null) {
@@ -434,13 +436,9 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 			}
 			return req == null ? "" : req + " (request)";
 		});
-		this.activityTextColumn("Patient ID", "patientId", DisplayRequestMonitoringEntity::getPatientId);
-		this.activityTextColumn("Study UID", "studyUid", 8, DisplayRequestMonitoringEntity::getStudyUid);
-		this.activityTextColumn("Series UID", "seriesUid", 8, DisplayRequestMonitoringEntity::getSeriesUid);
-		this.activityTextColumn("Instance UID", "objectUid", 8, DisplayRequestMonitoringEntity::getObjectUid);
-		this.activityTextColumn("Accession", "accessionNumber", DisplayRequestMonitoringEntity::getAccessionNumber);
-		this.activityTextColumn("Archive", "archive", DisplayRequestMonitoringEntity::getArchive);
-		this.activityTextColumn("Client", "client", DisplayRequestMonitoringEntity::getClient);
+		this.buildCriteriaColumn();
+		this.activityTextColumn("Archive", "archive", 2, DisplayRequestMonitoringEntity::getArchive);
+		this.activityTextColumn("Client", "client", 2, DisplayRequestMonitoringEntity::getClient);
 		this.activityGrid
 			.addComponentColumn(n -> n.request() == null ? new Span()
 					: stateIcon(n.request().isAuthenticated(), VaadinIcon.LOCK, VaadinIcon.UNLOCK, "Authenticated",
@@ -448,9 +446,11 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 			.setHeader("Authenticated")
 			.setTextAlign(ColumnTextAlign.CENTER)
 			.setSortProperty("authenticated")
-			.setWidth("7rem")
+			.setWidth("9rem")
 			.setFlexGrow(0);
-		this.activityColumn("Duration", "durationMs", r -> formatDuration(r.getDurationMs()));
+		this.activityColumn("Duration", "durationMs", 1, r -> formatDuration(r.getDurationMs()))
+			.setWidth("6rem")
+			.setFlexGrow(0);
 		this.activityGrid
 			.addComponentColumn(n -> n.request() == null ? new Span()
 					: stateIcon(n.request().isSuccess(), VaadinIcon.CHECK_CIRCLE, VaadinIcon.CLOSE_CIRCLE, SUCCESS,
@@ -514,6 +514,36 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 	}
 
 	/**
+	 * One column with the search criteria, one labelled line per criterion, fully visible
+	 */
+	private void buildCriteriaColumn() {
+		this.activityGrid.addComponentColumn(n -> {
+			Div cell = new Div();
+			if (n.request() == null) {
+				return cell;
+			}
+			DisplayRequestMonitoringEntity r = n.request();
+			this.addCriterion(cell, "Patient ID", r.getPatientId());
+			this.addCriterion(cell, "Accession", r.getAccessionNumber());
+			this.addCriterion(cell, "Study UID", r.getStudyUid());
+			this.addCriterion(cell, "Series UID", r.getSeriesUid());
+			this.addCriterion(cell, "Instance UID", r.getObjectUid());
+			return cell;
+		}).setHeader("Identifiers").setSortProperty("studyUid").setWidth("0").setFlexGrow(10).setResizable(true);
+	}
+
+	private void addCriterion(Div cell, String label, String value) {
+		if (StringUtils.isBlank(value)) {
+			return;
+		}
+		Span name = new Span(label + ": ");
+		name.getStyle().set("font-weight", "600");
+		Div line = new Div(name, new Span(value));
+		line.getStyle().set("overflow-wrap", "anywhere");
+		cell.add(line);
+	}
+
+	/**
 	 * Long values (several UIDs...) are cut with "..." in the cell, the full value is in
 	 * the row details
 	 */
@@ -522,9 +552,9 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 		this.activityTextColumn(header, sortProperty, 2, value);
 	}
 
-	private void activityTextColumn(String header, String sortProperty, int weight,
+	private Grid.Column<ActivityNode> activityTextColumn(String header, String sortProperty, int weight,
 			Function<DisplayRequestMonitoringEntity, String> value) {
-		this.activityGrid.addComponentColumn(n -> {
+		return this.activityGrid.addComponentColumn(n -> {
 			Span text = new Span();
 			if (n.request() != null) {
 				String content = StringUtils.defaultString(value.apply(n.request()));
@@ -544,7 +574,12 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 
 	private void activityColumn(String header, String sortProperty,
 			Function<DisplayRequestMonitoringEntity, Object> value) {
-		this.activityTextColumn(header, sortProperty, 2, r -> {
+		this.activityColumn(header, sortProperty, 2, value);
+	}
+
+	private Grid.Column<ActivityNode> activityColumn(String header, String sortProperty, int weight,
+			Function<DisplayRequestMonitoringEntity, Object> value) {
+		return this.activityTextColumn(header, sortProperty, weight, r -> {
 			Object v = value.apply(r);
 			return v == null ? "" : v.toString();
 		});
