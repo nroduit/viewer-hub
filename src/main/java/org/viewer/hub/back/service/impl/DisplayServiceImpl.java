@@ -86,8 +86,8 @@ public class DisplayServiceImpl implements DisplayService {
 			String url = retrieveViewerLaunchUrl(viewerType, searchCriteria, patientsByArchive, authentication);
 			String selectionRule = this.viewerSelectionService.describeViewerSelectionRule(searchCriteria,
 					patientsByArchive);
-			this.displayRequestMonitoringService.recordRequest(searchCriteria, authentication, viewerType, selectionRule,
-					startNanos, null);
+			this.displayRequestMonitoringService.recordRequest(searchCriteria, authentication, viewerType,
+					selectionRule, startNanos, null);
 			return url;
 		}
 		catch (RuntimeException e) {

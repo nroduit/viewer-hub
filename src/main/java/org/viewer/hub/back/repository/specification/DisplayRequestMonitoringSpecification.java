@@ -25,7 +25,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Display request specification: used to look for monitoring entries depending on criteria
+ * Display request specification: used to look for monitoring entries depending on
+ * criteria
  */
 public class DisplayRequestMonitoringSpecification implements Specification<DisplayRequestMonitoringEntity> {
 
@@ -41,7 +42,8 @@ public class DisplayRequestMonitoringSpecification implements Specification<Disp
 	}
 
 	@Override
-	public Predicate toPredicate(Root<DisplayRequestMonitoringEntity> root, CriteriaQuery<?> query, CriteriaBuilder cb) {
+	public Predicate toPredicate(Root<DisplayRequestMonitoringEntity> root, CriteriaQuery<?> query,
+			CriteriaBuilder cb) {
 		List<Predicate> predicates = new ArrayList<>();
 		if (this.filter != null) {
 			if (this.filter.getFrom() != null) {

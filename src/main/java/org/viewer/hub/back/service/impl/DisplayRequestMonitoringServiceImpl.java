@@ -88,7 +88,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 
 	private static final int BATCH_SIZE = 500;
 
-	private final BlockingQueue<DisplayRequestMonitoringEntity> pendingRequests = new LinkedBlockingQueue<>(QUEUE_CAPACITY);
+	private final BlockingQueue<DisplayRequestMonitoringEntity> pendingRequests = new LinkedBlockingQueue<>(
+			QUEUE_CAPACITY);
 
 	private final DisplayRequestMonitoringRepository displayRequestMonitoringRepository;
 
@@ -99,6 +100,10 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	/** Time zone of the recorded dates (default: the one of the server) */
 	@Value("${viewer-hub.monitoring.time-zone:}")
 	private String timeZone = "";
+
+	/** Rolling retention of the recorded requests, in months */
+	@Value("${viewer-hub.monitoring.retention-months:3}")
+	private int retentionMonths = 3;
 
 	@Autowired
 	public DisplayRequestMonitoringServiceImpl(DisplayRequestMonitoringRepository displayRequestMonitoringRepository,
@@ -216,12 +221,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	@Transactional(readOnly = true)
 	public List<ActivityDay> activityDays(DisplayRequestMonitoringFilter filter) {
 		Map<LocalDate, Long> byDay = new TreeMap<>(Comparator.reverseOrder());
-		loadRows(filter)
-			.forEach(r -> byDay.merge(r.getCreatedAt().toLocalDate(), 1L, Long::sum));
-		return byDay.entrySet()
-			.stream()
-			.map(e -> new ActivityDay(e.getKey(), e.getValue()))
-			.toList();
+		loadRows(filter).forEach(r -> byDay.merge(r.getCreatedAt().toLocalDate(), 1L, Long::sum));
+		return byDay.entrySet().stream().map(e -> new ActivityDay(e.getKey(), e.getValue())).toList();
 	}
 
 	@Override
@@ -281,6 +282,27 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 	}
 
 	/**
+	 * Rolling retention: delete the requests older than the configured number of months
+	 * (property viewer-hub.monitoring.retention-months, 0 or less to keep everything)
+	 */
+	@Scheduled(cron = "${viewer-hub.monitoring.purge-cron:0 30 3 * * *}")
+	public void purgeOldRequests() {
+		if (this.retentionMonths <= 0) {
+			return;
+		}
+		LocalDateTime limit = LocalDateTime.now(zone()).minusMonths(this.retentionMonths);
+		try {
+			int deleted = this.displayRequestMonitoringRepository.deleteOlderThan(limit);
+			if (deleted > 0) {
+				LOG.info("Monitoring: {} request(s) older than {} deleted", deleted, limit);
+			}
+		}
+		catch (Exception e) {
+			LOG.warn("Unable to purge the old monitoring requests", e);
+		}
+	}
+
+	/**
 	 * Archives requested or, when none is requested, the archives actually used (default
 	 * connectors)
 	 */
@@ -297,8 +319,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 			.toList());
 	}
 
-	private record RequestIds(String requestType, Set<String> patientIds, Set<String> studyUids,
-			Set<String> seriesUids, Set<String> objectUids, Set<String> accessionNumbers) {
+	private record RequestIds(String requestType, Set<String> patientIds, Set<String> studyUids, Set<String> seriesUids,
+			Set<String> objectUids, Set<String> accessionNumbers) {
 	}
 
 	@Override
@@ -392,7 +414,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 				q -> q.as(DisplayRequestMonitoringRow.class).all());
 	}
 
-	private static Specification<DisplayRequestMonitoringEntity> toSpecification(DisplayRequestMonitoringFilter filter) {
+	private static Specification<DisplayRequestMonitoringEntity> toSpecification(
+			DisplayRequestMonitoringFilter filter) {
 		return new DisplayRequestMonitoringSpecification(filter);
 	}
 
@@ -417,8 +440,8 @@ public class DisplayRequestMonitoringServiceImpl implements DisplayRequestMonito
 		return dayStart.plusMinutes(minuteOfDay / bucketMinutes * bucketMinutes);
 	}
 
-	private static List<TimeBucket> buildTimeline(List<DisplayRequestMonitoringRow> rows, LocalDateTime start, LocalDateTime end,
-			Duration size) {
+	private static List<TimeBucket> buildTimeline(List<DisplayRequestMonitoringRow> rows, LocalDateTime start,
+			LocalDateTime end, Duration size) {
 		if (rows.isEmpty() || start == null || end == null) {
 			return List.of();
 		}

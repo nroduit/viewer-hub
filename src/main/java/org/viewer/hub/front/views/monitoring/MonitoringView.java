@@ -271,10 +271,12 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 
 		// The export depends on the active tab: activity => requests, dashboard =>
 		// statistics
-		Anchor exportCsv = this.createExportAnchor("Export CSV", "csv", this.displayRequestMonitoringService::exportActivityCsv,
+		Anchor exportCsv = this.createExportAnchor("Export CSV", "csv",
+				this.displayRequestMonitoringService::exportActivityCsv,
 				this.displayRequestMonitoringService::exportDashboardCsv);
 		Anchor exportJson = this.createExportAnchor("Export JSON", "json",
-				this.displayRequestMonitoringService::exportActivityJson, this.displayRequestMonitoringService::exportDashboardJson);
+				this.displayRequestMonitoringService::exportActivityJson,
+				this.displayRequestMonitoringService::exportDashboardJson);
 
 		HorizontalLayout toolbar = new HorizontalLayout(refresh, exportCsv, exportJson, deleteAll);
 		toolbar.setWidthFull();
@@ -288,7 +290,8 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 		return toolbar;
 	}
 
-	private Anchor createExportAnchor(String label, String extension, Function<DisplayRequestMonitoringFilter, byte[]> activity,
+	private Anchor createExportAnchor(String label, String extension,
+			Function<DisplayRequestMonitoringFilter, byte[]> activity,
 			Function<DisplayRequestMonitoringFilter, byte[]> dashboard) {
 		DownloadHandler handler = DownloadHandler.fromInputStream(event -> {
 			boolean activityTab = this.tabSheet.getSelectedIndex() == 0;
@@ -514,7 +517,8 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 	 * Long values (several UIDs...) are cut with "..." in the cell, the full value is in
 	 * the row details
 	 */
-	private void activityTextColumn(String header, String sortProperty, Function<DisplayRequestMonitoringEntity, String> value) {
+	private void activityTextColumn(String header, String sortProperty,
+			Function<DisplayRequestMonitoringEntity, String> value) {
 		this.activityTextColumn(header, sortProperty, 2, value);
 	}
 
@@ -538,7 +542,8 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 		}).setHeader(header).setSortProperty(sortProperty).setWidth("0").setFlexGrow(weight).setResizable(true);
 	}
 
-	private void activityColumn(String header, String sortProperty, Function<DisplayRequestMonitoringEntity, Object> value) {
+	private void activityColumn(String header, String sortProperty,
+			Function<DisplayRequestMonitoringEntity, Object> value) {
 		this.activityTextColumn(header, sortProperty, 2, r -> {
 			Object v = value.apply(r);
 			return v == null ? "" : v.toString();
@@ -560,7 +565,9 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 		this.viewerStatisticsGrid.addColumn(s -> formatDuration(s.maxDurationMs()))
 			.setHeader("Max duration")
 			.setAutoWidth(true);
-		this.viewerStatisticsGrid.addColumn(ViewerStatistics::distinctUsers).setHeader("Distinct users").setAutoWidth(true);
+		this.viewerStatisticsGrid.addColumn(ViewerStatistics::distinctUsers)
+			.setHeader("Distinct users")
+			.setAutoWidth(true);
 		this.viewerStatisticsGrid.addColumn(s -> s.lastRequest() != null ? s.lastRequest().format(DATE_TIME) : "-")
 			.setHeader("Last request")
 			.setAutoWidth(true);
@@ -581,7 +588,9 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 		this.archiveStatisticsGrid.addColumn(s -> formatDuration(s.maxDurationMs()))
 			.setHeader("Max duration")
 			.setAutoWidth(true);
-		this.archiveStatisticsGrid.addColumn(ArchiveStatistics::distinctUsers).setHeader("Distinct users").setAutoWidth(true);
+		this.archiveStatisticsGrid.addColumn(ArchiveStatistics::distinctUsers)
+			.setHeader("Distinct users")
+			.setAutoWidth(true);
 		this.archiveStatisticsGrid.addColumn(s -> s.lastRequest() != null ? s.lastRequest().format(DATE_TIME) : "-")
 			.setHeader("Last request")
 			.setAutoWidth(true);
@@ -749,7 +758,8 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 
 	private void applyQuickRange() {
 		QuickRange range = this.quickRange.getValue();
-		this.relativeFrom = (range != null && range.duration != null) ? LocalDateTime.now(this.displayRequestMonitoringService.retrieveTimeZone()).minus(range.duration)
+		this.relativeFrom = (range != null && range.duration != null)
+				? LocalDateTime.now(this.displayRequestMonitoringService.retrieveTimeZone()).minus(range.duration)
 				: null;
 	}
 
