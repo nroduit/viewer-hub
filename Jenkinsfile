@@ -5,7 +5,7 @@
 @Library('dsi-pipeline@v2') _
 import ch.hcuge.dsi.jenkins.BuildImage;
 
-pipelineSpringBootMaven(
+pipelineMaven(
     buildImage: BuildImage.MVN_39_JDK25,
     deployableType: "DOCKER",
     versionStrategy: "MANUAL",
