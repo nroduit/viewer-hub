@@ -223,16 +223,13 @@ class PackageServiceImplTest {
 		Mockito.when(this.packageVersionRepository.findByVersionNumberAndQualifier("1.0.0", "-MGR"))
 			.thenReturn(Optional.empty());
 
-		assertThat(this.packageService.retrievePackageVersionByVersionNumber("1.0.0-TEST"))
-			.containsExactly(entity);
-		assertThat(this.packageService.retrievePackageVersionByVersionNumber("1.0.0-MGR"))
-			.isEmpty();
+		assertThat(this.packageService.retrievePackageVersionByVersionNumber("1.0.0-TEST")).containsExactly(entity);
+		assertThat(this.packageService.retrievePackageVersionByVersionNumber("1.0.0-MGR")).isEmpty();
 	}
 
 	@Test
 	void when_retrievingPackageVersionByVersionNumber_withNullVersion_should_returnEmptyList() {
-		assertThat(this.packageService.retrievePackageVersionByVersionNumber(null))
-			.isEmpty();
+		assertThat(this.packageService.retrievePackageVersionByVersionNumber(null)).isEmpty();
 	}
 
 	@Test
@@ -246,7 +243,9 @@ class PackageServiceImplTest {
 
 		// Test results
 		AssertionsForClassTypes.assertThat(availableWeasisPackageVersions.size()).isEqualTo(10);
-		AssertionsForClassTypes.assertThat(availableWeasisPackageVersions.containsAll(buildAvailableWeasisPackageVersions())).isTrue();
+		AssertionsForClassTypes
+			.assertThat(availableWeasisPackageVersions.containsAll(buildAvailableWeasisPackageVersions()))
+			.isTrue();
 	}
 
 	@Test
@@ -427,8 +426,10 @@ class PackageServiceImplTest {
 		AssertionsForClassTypes.assertThat(savedOverrideConfig.getLaunchConfig()).isEqualTo(defaultLaunchConfig);
 		AssertionsForClassTypes.assertThat(savedOverrideConfig.getTarget()).isEqualTo(defaultTarget);
 		AssertionsForClassTypes.assertThat(savedOverrideConfig.getWeasisPropertyEntities().size()).isEqualTo(1);
-		AssertionsForClassTypes.assertThat(savedOverrideConfig.getWeasisPropertyEntities().get(0).getCode()).isEqualTo("weasis.name");
-		AssertionsForClassTypes.assertThat(savedOverrideConfig.getWeasisPropertyEntities().get(0).getValue()).isEqualTo("Weasis new build");
+		AssertionsForClassTypes.assertThat(savedOverrideConfig.getWeasisPropertyEntities().get(0).getCode())
+			.isEqualTo("weasis.name");
+		AssertionsForClassTypes.assertThat(savedOverrideConfig.getWeasisPropertyEntities().get(0).getValue())
+			.isEqualTo("Weasis new build");
 	}
 
 	@NotNull
@@ -471,7 +472,8 @@ class PackageServiceImplTest {
 		// published
 		ArgumentCaptor<String> captor = ArgumentCaptor.forClass(String.class);
 		Mockito.verify(this.s3Service, Mockito.times(1)).deleteS3Objects(captor.capture());
-		AssertionsForClassTypes.assertThat(captor.getValue()).isEqualTo("resources/packages/weasis/package/4.5.0-TEST/build-42/conf/3d.json");
+		AssertionsForClassTypes.assertThat(captor.getValue())
+			.isEqualTo("resources/packages/weasis/package/4.5.0-TEST/build-42/conf/3d.json");
 	}
 
 	@Test
@@ -491,7 +493,8 @@ class PackageServiceImplTest {
 		// Test results
 		ArgumentCaptor<String> captor = ArgumentCaptor.forClass(String.class);
 		Mockito.verify(this.s3Service, Mockito.times(1)).deleteS3Objects(captor.capture());
-		AssertionsForClassTypes.assertThat(captor.getValue()).isEqualTo("resources/packages/weasis/package/4.5.0-TEST/conf/3d.json");
+		AssertionsForClassTypes.assertThat(captor.getValue())
+			.isEqualTo("resources/packages/weasis/package/4.5.0-TEST/conf/3d.json");
 	}
 
 	@Test
