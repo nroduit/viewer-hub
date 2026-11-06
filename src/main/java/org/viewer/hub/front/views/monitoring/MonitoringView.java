@@ -481,6 +481,14 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 			.setWidth("6rem")
 			.setFlexGrow(0);
 
+		// The details of a day row are empty: only the request rows can open them
+		this.activityGrid.setDetailsVisibleOnClick(false);
+		this.activityGrid.addItemClickListener(e -> {
+			ActivityNode node = e.getItem();
+			if (node != null && node.request() != null) {
+				this.activityGrid.setDetailsVisible(node, !this.activityGrid.isDetailsVisible(node));
+			}
+		});
 		this.activityGrid.setItemDetailsRenderer(new com.vaadin.flow.data.renderer.ComponentRenderer<>(node -> {
 			DisplayRequestMonitoringEntity request = node.request();
 			Div details = new Div();
