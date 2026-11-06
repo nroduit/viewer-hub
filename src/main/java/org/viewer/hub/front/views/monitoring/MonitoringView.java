@@ -199,6 +199,8 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 
 	private boolean resetting;
 
+	private transient List<String> knownClients;
+
 	@Autowired
 	public MonitoringView(DisplayRequestMonitoringService displayRequestMonitoringService,
 			ConnectorConfigurationProperties connectorConfigurationProperties) {
@@ -250,7 +252,10 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 
 		this.client.setClearButtonVisible(true);
 		this.client.setAllowCustomValue(true);
-		this.client.addCustomValueSetListener(e -> this.client.setValue(e.getDetail()));
+		this.client.addCustomValueSetListener(e -> {
+			this.client.setValue(e.getDetail());
+			this.search();
+		});
 		this.client.addValueChangeListener(e -> {
 			if (e.isFromClient()) {
 				this.search();
@@ -839,7 +844,12 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 		if (current != null && !clients.contains(current)) {
 			clients.add(current);
 		}
-		this.client.setItems(clients);
+		// Replacing the items of the combo box while it is used would clear its value
+		if (!clients.equals(this.knownClients)) {
+			this.knownClients = clients;
+			this.client.setItems(clients);
+			this.client.setValue(current);
+		}
 	}
 
 	@Override
