@@ -199,7 +199,10 @@ class AssociationServiceImplTest {
 
 		TargetEntity result = this.associationService.setGroupActive(stale, false);
 
-		assertEquals("CurrentName", result.getName());
+		// TargetEntity normalizes names to upper case
+		assertEquals("CURRENTNAME", result.getName());
+		assertSame(persisted, result);
+		assertFalse(result.isActive());
 		assertTrue(stale.isActive());
 	}
 
