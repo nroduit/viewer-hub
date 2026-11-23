@@ -152,10 +152,10 @@ public class AssociationView extends AbstractView {
 		// Container: full width grid + drawer positioned over its right side
 		Div container = new Div(gridLayout, this.drawer);
 		container.getStyle().set("position", "relative").set("overflow", "hidden").set("min-height", "400px");
-		container.setWidthFull();
-		container.setHeight("calc(100vh - 110px)");
-		this.setWidth("100%");
+		container.setSizeFull();
 		this.add(container);
+		this.setSizeFull();
+		this.getStyle().set("overflow-x", "hidden");
 	}
 
 	/**
