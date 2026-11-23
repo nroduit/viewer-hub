@@ -156,7 +156,8 @@ public class I18nView extends AbstractView {
 		}
 		this.i18nGrid.select(ov);
 
-		String itemSelected = "%s%s".formatted(ov.getVersionNumber(), ov.getQualifier() == null ? "" : ov.getQualifier());
+		String itemSelected = "%s%s".formatted(ov.getVersionNumber(),
+				ov.getQualifier() == null ? "" : ov.getQualifier());
 		GridMenuItem<I18nEntity> deleteContextMenuItem = ctxMenu
 			.addItem(createDeleteMenuItemContent("Delete", "Version %s".formatted(itemSelected)));
 		deleteContextMenuItem.getElement().getClassList().add("ctx-menu-item-danger");
@@ -172,8 +173,9 @@ public class I18nView extends AbstractView {
 						MessageType.NOTIFICATION_MESSAGE);
 			}
 			catch (Exception e) {
-				this.displayMessage(new Message(MessageLevel.ERROR, MessageFormat.TEXT,
-						"%s not deleted".formatted(itemSelected)), MessageType.NOTIFICATION_MESSAGE);
+				this.displayMessage(
+						new Message(MessageLevel.ERROR, MessageFormat.TEXT, "%s not deleted".formatted(itemSelected)),
+						MessageType.NOTIFICATION_MESSAGE);
 			}
 		});
 		return true;
