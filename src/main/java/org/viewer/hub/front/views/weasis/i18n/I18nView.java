@@ -175,8 +175,9 @@ public class I18nView extends AbstractView {
 		for (I18nEntity i : items) {
 			String itemSelected = "%s%s".formatted(i.getVersionNumber(),
 					i.getQualifier() == null ? "" : i.getQualifier());
-			GridMenuItem<I18nEntity> deleteContextMenuItem = ctxMenu.addItem("Delete %s ?".formatted(itemSelected));
-			deleteContextMenuItem.addComponentAsFirst(VaadinIcon.TRASH.create());
+			GridMenuItem<I18nEntity> deleteContextMenuItem = ctxMenu
+				.addItem(createDeleteMenuItemContent("Delete", "Version %s".formatted(itemSelected)));
+			deleteContextMenuItem.getElement().getClassList().add("ctx-menu-item-danger");
 			deleteContextMenuItem.addMenuItemClickListener(ev -> ev.getItem().ifPresent(ov -> {
 				try {
 					// Delete version in volume
