@@ -142,6 +142,8 @@ public class AssociationView extends AbstractView {
 		buttonAddTarget.setWidthFull();
 		this.associationGrid.asSingleSelect().addValueChangeListener(this::selectedRowAssociationGridListener);
 		gridLayout.add(buttonAddTarget, this.associationGrid);
+		this.associationGrid.setSizeFull();
+		gridLayout.setFlexGrow(1, this.associationGrid);
 		gridLayout.setSizeFull();
 
 		// Side drawer displayed over the grid when a row is selected
@@ -149,8 +151,9 @@ public class AssociationView extends AbstractView {
 
 		// Container: full width grid + drawer positioned over its right side
 		Div container = new Div(gridLayout, this.drawer);
-		container.getStyle().set("position", "relative").set("overflow", "hidden").set("min-height", "700px");
-		container.setSizeFull();
+		container.getStyle().set("position", "relative").set("overflow", "hidden").set("min-height", "400px");
+		container.setWidthFull();
+		container.setHeight("calc(100vh - 110px)");
 		this.setWidth("100%");
 		this.add(container);
 	}
