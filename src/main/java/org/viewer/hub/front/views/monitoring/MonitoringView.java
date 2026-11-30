@@ -691,8 +691,17 @@ public class MonitoringView extends AbstractView implements BeforeEnterObserver 
 				if (page.getSort().isUnsorted()) {
 					page = page.withSort(Sort.by(Sort.Direction.DESC, "createdAt"));
 				}
+				// The Vaadin helper may return a page larger than requested when the
+				// offset is
+				// not a multiple of the limit: trim to the exact requested window
+				int offset = query.getOffset();
+				int limit = query.getLimit();
+				int pageSize = Math.max(1, offset + limit);
+				page = PageRequest.of(0, pageSize, page.getSort());
 				return MonitoringView.this.displayRequestMonitoringService.search(dayFilter(filter, parent.day()), page)
 					.stream()
+					.skip(offset)
+					.limit(limit)
 					.map(r -> new ActivityNode(parent.day(), 0, r));
 			}
 
