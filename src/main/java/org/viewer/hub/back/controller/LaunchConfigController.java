@@ -78,6 +78,12 @@ public class LaunchConfigController {
 		.filter(s -> !(s.isEmpty()))
 		.map(String::toLowerCase);
 
+	/** Runtime modules of a Weasis 5 client, sent by its bootstrap. */
+	private static final String HEADER_RUNTIME_MODULES = "Weasis-Runtime-Modules";
+
+	/** Digest of a launcher set that did not start on the client. */
+	private static final String HEADER_BOOTSTRAP_FAILED = "Weasis-Bootstrap-Failed";
+
 	static final Pattern weasisVersionFromUserAgentPattern = Pattern.compile("(?i)weasis\\s*/\\s*(\\d+\\.\\d+\\.\\d+)",
 			Pattern.UNICODE_CHARACTER_CLASS);
 
@@ -181,7 +187,14 @@ public class LaunchConfigController {
 
 		// Build Launch Configuration
 		MultiValueMap<String, String> launchProperties = this.launchPreferenceService
-			.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version);
+			.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, userAgent,
+					request.getHeader(HEADER_RUNTIME_MODULES));
+
+		// A launcher set this server delivered did not start on that client
+		String failedSet = request.getHeader(HEADER_BOOTSTRAP_FAILED);
+		if (failedSet != null && failedSet.matches("[0-9a-fA-F]{8,64}")) {
+			LOG.warn("A client reports that the launcher set {} failed to start (host {})", failedSet, host);
+		}
 
 		// Map to the freemarker model
 		this.launchPreferenceService.freeMarkerModelMapping(model, launchProperties);

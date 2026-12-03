@@ -66,6 +66,8 @@ import java.util.concurrent.CompletableFuture;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
 
+import org.viewer.hub.back.util.PackageEvaluator;
+import org.viewer.hub.back.util.VersionFacts;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anySet;
@@ -795,6 +797,111 @@ class PackageServiceImplTest {
 
 		// Create an InputStream from the JSON string
 		return new ByteArrayInputStream(jsonString.getBytes());
+	}
+
+	private static PackageVersionEntity packageVersion(String number, String qualifier, String jdk) {
+		PackageVersionEntity entity = new PackageVersionEntity();
+		entity.setVersionNumber(number);
+		entity.setQualifier(qualifier);
+		entity.setRequiresJdk(jdk);
+		entity.setRequiresModules(jdk == null ? null : "java.base,java.desktop");
+		entity.setRequiresBootstrap(jdk == null ? null : "1");
+		return entity;
+	}
+
+	@Test
+	void should_selectInTheChannelOfTheServer_when_selectingByFacts() {
+		Mockito.when(this.packageVersionRepository.findAll())
+			.thenReturn(List.of(packageVersion("5.0.2", null, "25"), packageVersion("5.1.0", null, "25"),
+					packageVersion("5.2.0", null, "27"), packageVersion("5.3.0", "-SNAPSHOT", "25"),
+					packageVersion("4.8.0", null, null)));
+		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionQualifier", "");
+		VersionFacts.Agent agent = VersionFacts.parseAgent("Weasis/5.0.1 (jv:25; bp:1)");
+		List<String> modules = List.of("java.base", "java.desktop", "java.xml");
+
+		// Default channel: no qualifier, the snapshot is not a candidate
+		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
+			.selectPackageVersionByFacts(agent, modules, null);
+		assertThat(selection.served().ref().getVersionNumber()).isEqualTo("5.1.0");
+		assertThat(selection.rejected()).hasSize(1);
+
+		// The launch configuration pins the snapshot channel
+		selection = this.packageService.selectPackageVersionByFacts(agent, modules, "-SNAPSHOT");
+		assertThat(selection.served().ref().getVersionNumber()).isEqualTo("5.3.0");
+
+		// No header of modules: nothing can be served
+		selection = this.packageService.selectPackageVersionByFacts(agent, null, null);
+		assertThat(selection.served()).isNull();
+		assertThat(selection.refusal()).contains("does not report its modules");
+	}
+
+	@Test
+	void should_nameTheOtherChannel_when_theMajorIsOnlyInstalledThere() {
+		Mockito.when(this.packageVersionRepository.findAll())
+			.thenReturn(List.of(packageVersion("5.0.0", "-SNAPSHOT", "25"), packageVersion("4.8.1", null, null)));
+		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionQualifier", "");
+		List<String> modules = List.of("java.base", "java.desktop");
+
+		// A 5 client served the release channel: the only 5 package is a snapshot
+		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
+			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)"), modules, null);
+		assertThat(selection.served()).isNull();
+		assertThat(selection.refusal())
+			.isEqualTo("5.0.0-SNAPSHOT is not in the release channel, the one this launch asks for");
+
+		// The other way round
+		selection = this.packageService
+			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)"), modules, "-BETA");
+		assertThat(selection.refusal()).contains("is not in the channel -BETA");
+
+		// No package of the major at all: the plain message stays
+		selection = this.packageService
+			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/6.0.0 (jv:25; bp:1)"), modules, null);
+		assertThat(selection.refusal()).isEqualTo("no package of this major version is installed on the server");
+	}
+
+	@Test
+	void should_requireTheRequirements_when_importingAWeasis5Package() {
+		OverrideConfigEntity config = new OverrideConfigEntity();
+		assertThat(PackageServiceImpl.declaresUsableRequirements("4.8.0", config)).isTrue();
+		assertThat(PackageServiceImpl.declaresUsableRequirements("5.0.0-beta.1", config)).isFalse();
+		for (String[] kv : new String[][] { { "weasis.requires.jdk", "25" },
+				{ "weasis.requires.modules", "java.base,java.desktop" }, { "weasis.requires.bootstrap", "1" } }) {
+			WeasisPropertyEntity property = new WeasisPropertyEntity();
+			property.setCode(kv[0]);
+			property.setValue(kv[1]);
+			config.getWeasisPropertyEntities().add(property);
+		}
+		assertThat(PackageServiceImpl.declaresUsableRequirements("5.0.0-beta.1", config)).isTrue();
+	}
+
+	@Test
+	void should_acceptPreReleaseQualifiers_when_checkingTheVersionToImport() {
+		assertThat("5.0.0-beta.1").matches(PackageServiceImpl.VERIFY_WEASIS_NATIVE_VERSION_REGEX);
+		assertThat("5.0.0-RC1-SNAPSHOT").matches(PackageServiceImpl.VERIFY_WEASIS_NATIVE_VERSION_REGEX);
+		assertThat("4.5.0.1-MGR").matches(PackageServiceImpl.VERIFY_WEASIS_NATIVE_VERSION_REGEX);
+		assertThat("5.0.0-").doesNotMatch(PackageServiceImpl.VERIFY_WEASIS_NATIVE_VERSION_REGEX);
+		assertThat("5.0").doesNotMatch(PackageServiceImpl.VERIFY_WEASIS_NATIVE_VERSION_REGEX);
+	}
+
+	/**
+	 * The base.json of a Weasis 5 build (5.0.0-SNAPSHOT of 2026-11-08): plugin
+	 * categories, an integrity object beside the preferences, the three requirements.
+	 */
+	@Test
+	void should_readTheVersion_when_importingAWeasis5Package() throws Exception {
+		ByteArrayOutputStream zip = new ByteArrayOutputStream();
+		try (ZipOutputStream zos = new ZipOutputStream(zip);
+				InputStream baseJson = this.getClass().getResourceAsStream("/weasis/weasis5/base.json")) {
+			zos.putNextEntry(new ZipEntry("bin-dist/weasis/conf/base.json"));
+			baseJson.transferTo(zos);
+			zos.closeEntry();
+		}
+
+		String version = this.packageService
+			.checkWeasisNativeVersionToUpload(new ByteArrayInputStream(zip.toByteArray()));
+
+		assertThat(version).isEqualTo("5.0.0-SNAPSHOT");
 	}
 
 }

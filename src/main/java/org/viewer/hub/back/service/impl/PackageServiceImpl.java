@@ -43,9 +43,11 @@ import org.viewer.hub.back.service.PackageService;
 import org.viewer.hub.back.service.S3Service;
 import org.viewer.hub.back.service.TargetService;
 import org.viewer.hub.back.util.JacksonUtil;
+import org.viewer.hub.back.util.PackageEvaluator;
 import org.viewer.hub.back.util.PackageUtil;
 import org.viewer.hub.back.util.PathUrlUtil;
 import org.viewer.hub.back.util.StringUtil;
+import org.viewer.hub.back.util.VersionFacts;
 import org.viewer.hub.back.util.VersionUtil;
 import org.viewer.hub.front.views.weasis.bundle.override.component.RefreshPackageGridEvent;
 import software.amazon.awssdk.services.s3.model.DeleteObjectsResponse;
@@ -95,9 +97,11 @@ import static org.viewer.hub.back.constant.PropertiesFileName.VERSION_COMPATIBIL
 @RefreshScope
 public class PackageServiceImpl implements PackageService {
 
-	public static final String VERIFY_WEASIS_NATIVE_VERSION_REGEX = "^\\d+\\.\\d+\\.\\d+(\\.\\d+)?(-[A-Za-z0-9]+)?$";
+	public static final String VERIFY_WEASIS_NATIVE_VERSION_REGEX = "^\\d+\\.\\d+\\.\\d+(\\.\\d+)?(-[A-Za-z0-9][A-Za-z0-9.\\-]*)?$";
 
 	public static final String STARTING_VERSION_TO_USE_JSON_PARSING = "4.2.0";
+
+	public static final String WEASIS_I18N_VERSION_PROPERTY = "weasis.i18n.version";
 
 	@Value("${weasis.package.version.default.number}")
 	private String defaultPackageVersionNumber;
@@ -160,26 +164,121 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	private void doRefreshAvailablePackageVersion() {
-		// Check if json file containing the mapping of minimal versions is present
-		if (this.doesMappingMinimalVersionFileExists()) {
+		// Retrieve list of available Weasis package versions
+		Set<String> availableWeasisPackageVersions = this.retrieveS3AvailableWeasisPackageVersions();
 
-			// Retrieve list of available Weasis package versions
-			Set<String> availableWeasisPackageVersions = this.retrieveS3AvailableWeasisPackageVersions();
+		// Read mapping minimal version from existing releases: the table of the 4.x
+		// clients. Weasis 5 packages are chosen by the facts they declare, so a server
+		// holding only such packages has no mapping file.
+		List<MinimalReleaseVersion> minimalReleaseVersions = this.doesMappingMinimalVersionFileExists()
+				? this.retrieveS3MinimalReleaseVersions(this.viewerHubResourcesPackagesWeasisMappingMinimalVersionPath)
+				: List.of();
 
-			// Read mapping minimal version from existing releases
-			List<MinimalReleaseVersion> minimalReleaseVersions = this
-				.retrieveS3MinimalReleaseVersions(this.viewerHubResourcesPackagesWeasisMappingMinimalVersionPath);
+		// Check if a package version is missing in DB and add it if necessary
+		this.refreshPackageVersionInDb(availableWeasisPackageVersions, minimalReleaseVersions);
 
-			// Check if a package version is missing in DB and add it if necessary
-			this.refreshPackageVersionInDb(availableWeasisPackageVersions, minimalReleaseVersions);
+		// Refresh cache
+		this.refreshPackageVersionCache(
+				this.determineAvailablePackageVersionMapping(availableWeasisPackageVersions, minimalReleaseVersions));
 
-			// Refresh cache
-			this.refreshPackageVersionCache(this.determineAvailablePackageVersionMapping(availableWeasisPackageVersions,
-					minimalReleaseVersions));
+		// Load configurations properties in db if not already present
+		this.loadS3ConfigurationPropertiesInDb(availableWeasisPackageVersions);
 
-			// Load configurations properties in db if not already present
-			this.loadS3ConfigurationPropertiesInDb(availableWeasisPackageVersions);
+		// Record what each package requires of the runtime of a client (Weasis 5)
+		this.refreshPackageRequirements();
+	}
+
+	/**
+	 * Fill the requirements and the i18n version of the packages that declare them in
+	 * their default configuration (weasis.requires.*, weasis.i18n.version) and have none
+	 * recorded yet.
+	 */
+	private void refreshPackageRequirements() {
+		LaunchConfigEntity defaultLaunchConfig = this.launchConfigRepository
+			.findOptionalByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode())
+			.orElse(null);
+		if (defaultLaunchConfig == null) {
+			return;
 		}
+		List<PackageVersionEntity> toSave = new ArrayList<>();
+		for (PackageVersionEntity packageVersion : this.packageVersionRepository.findAll()) {
+			if (packageVersion.getRequiresJdk() != null && packageVersion.getI18nVersion() != null) {
+				continue;
+			}
+			OverrideConfigEntity defaultConfig = this.overrideConfigService
+				.retrieveDefaultGroupProperties(packageVersion.getId(), defaultLaunchConfig.getId());
+			if (defaultConfig == null || defaultConfig.getWeasisPropertyEntities() == null) {
+				continue;
+			}
+			Map<String, String> values = new HashMap<>();
+			defaultConfig.getWeasisPropertyEntities()
+				.stream()
+				.filter(p -> p.getCode() != null && p.getValue() != null)
+				.forEach(p -> values.putIfAbsent(p.getCode(), p.getValue()));
+			boolean changed = false;
+			if (packageVersion.getRequiresJdk() == null && values.containsKey(PackageEvaluator.REQUIRES_JDK)) {
+				packageVersion.setRequiresJdk(values.get(PackageEvaluator.REQUIRES_JDK));
+				packageVersion.setRequiresModules(values.get(PackageEvaluator.REQUIRES_MODULES));
+				packageVersion.setRequiresBootstrap(values.get(PackageEvaluator.REQUIRES_BOOTSTRAP));
+				changed = true;
+			}
+			if (packageVersion.getI18nVersion() == null && values.containsKey(WEASIS_I18N_VERSION_PROPERTY)) {
+				packageVersion.setI18nVersion(values.get(WEASIS_I18N_VERSION_PROPERTY));
+				changed = true;
+			}
+			if (changed) {
+				toSave.add(packageVersion);
+			}
+		}
+		if (!toSave.isEmpty()) {
+			this.packageVersionRepository.saveAll(toSave);
+		}
+	}
+
+	@Override
+	public PackageEvaluator.Selection<PackageVersionEntity> selectPackageVersionByFacts(VersionFacts.Agent agent,
+			List<String> clientModules, String qualifier) {
+		// The channel is chosen by the server: the qualifier of the launch
+		// configuration, else the default qualifier, else none
+		String channel = qualifier != null ? qualifier : this.defaultPackageVersionQualifier;
+		String channelToUse = channel == null || channel.isBlank() || Objects.equals(channel, PackageUtil.NO_QUALIFIER)
+				? null : channel;
+		List<PackageVersionEntity> installed = this.packageVersionRepository.findAll()
+			.stream()
+			.filter(p -> p.getVersionNumber() != null)
+			.toList();
+		List<PackageEvaluator.Candidate<PackageVersionEntity>> candidates = installed.stream()
+			.filter(p -> Objects.equals(channelOf(p), channelToUse))
+			.map(p -> new PackageEvaluator.Candidate<>(
+					p.getVersionNumber() + (p.getQualifier() == null ? "" : p.getQualifier()),
+					PackageEvaluator.Requirements
+						.parse(p.getRequiresJdk(), p.getRequiresModules(), p.getRequiresBootstrap())
+						.orElse(null),
+					p))
+			.toList();
+		PackageEvaluator.Selection<PackageVersionEntity> selection = PackageEvaluator.select(candidates, agent,
+				clientModules);
+		if (selection.served() != null || !selection.rejected().isEmpty() || agent == null
+				|| agent.client() == null) {
+			return selection;
+		}
+		// Nothing of this major version in the channel: say so when packages of it are
+		// installed in another channel, rather than "no package installed"
+		String served = channelToUse == null ? "the release channel" : "the channel " + channelToUse;
+		List<PackageEvaluator.Rejection> elsewhere = installed.stream()
+			.filter(p -> VersionFacts.parse(p.getVersionNumber())
+				.filter(v -> v.major() == agent.client().major())
+				.isPresent())
+			.map(p -> new PackageEvaluator.Rejection(
+					p.getVersionNumber() + (p.getQualifier() == null ? "" : p.getQualifier()),
+					List.of("is not in " + served + ", the one this launch asks for")))
+			.toList();
+		return elsewhere.isEmpty() ? selection : new PackageEvaluator.Selection<>(null, elsewhere);
+	}
+
+	private static String channelOf(PackageVersionEntity packageVersion) {
+		return packageVersion.getQualifier() == null || packageVersion.getQualifier().isBlank() ? null
+				: packageVersion.getQualifier();
 	}
 
 	@Override
@@ -388,6 +487,11 @@ public class PackageServiceImpl implements PackageService {
 
 		// Retrieve the version compatibility file in the zip import
 		List<MinimalReleaseVersion> minimalReleaseVersionsFromImport = retrieveMinimalVersionsFromImport(fileData);
+
+		// A Weasis 5 package has no compatibility file: it declares its requirements
+		if (minimalReleaseVersionsFromImport == null) {
+			return true;
+		}
 
 		// Check that no version declared in the compatibility file is greater than the
 		// version currently being uploaded
@@ -618,6 +722,11 @@ public class PackageServiceImpl implements PackageService {
 		// File to import
 		String toImportFilePath = outDir.resolve(CONF_FOLDER_NAME).resolve(VERSION_COMPATIBILITY_FILE_NAME).toString();
 
+		// A Weasis 5 package has no compatibility file: the 4.x mapping stays as it is
+		if (!this.s3Service.doesS3KeyExists(PathUrlUtil.pathWithS3Separator(toImportFilePath))) {
+			return CompletableFuture.completedFuture(null);
+		}
+
 		if (shouldReplaceMappingMinimalVersion(toImportFilePath, null)) {
 			// Replace file
 			return this.s3Service.copyS3ObjectFromTo(toImportFilePath,
@@ -832,11 +941,38 @@ public class PackageServiceImpl implements PackageService {
 			.findFirst()
 			.orElse(null);
 		if (weasisPropertyEntity != null) {
-			return weasisPropertyEntity.getValue() != null && !weasisPropertyEntity.getValue().isBlank()
+			String version = weasisPropertyEntity.getValue() != null && !weasisPropertyEntity.getValue().isBlank()
 					&& weasisPropertyEntity.getValue().matches(VERIFY_WEASIS_NATIVE_VERSION_REGEX)
 							? weasisPropertyEntity.getValue() : null;
+			if (version != null && !declaresUsableRequirements(version, overrideConfigEntity)) {
+				LOG.error(
+						"Package {} refused: from Weasis 5 a package must declare weasis.requires.jdk, weasis.requires.modules and weasis.requires.bootstrap in its base.json",
+						version);
+				return null;
+			}
+			return version;
 		}
 		return null;
+	}
+
+	/**
+	 * From Weasis 5 a package is chosen by the requirements it declares: one that
+	 * declares none, or unreadable ones, could never be served.
+	 */
+	static boolean declaresUsableRequirements(String version, OverrideConfigEntity overrideConfigEntity) {
+		VersionFacts.Version parsed = VersionFacts.parse(version).orElse(null);
+		if (parsed == null || parsed.major() < PackageEvaluator.FIRST_FACTS_MAJOR) {
+			return true;
+		}
+		Map<String, String> values = new HashMap<>();
+		overrideConfigEntity.getWeasisPropertyEntities()
+			.stream()
+			.filter(p -> p.getCode() != null && p.getValue() != null)
+			.forEach(p -> values.putIfAbsent(p.getCode(), p.getValue()));
+		return PackageEvaluator.Requirements
+			.parse(values.get(PackageEvaluator.REQUIRES_JDK), values.get(PackageEvaluator.REQUIRES_MODULES),
+					values.get(PackageEvaluator.REQUIRES_BOOTSTRAP))
+			.isPresent();
 	}
 
 	/**
@@ -1107,6 +1243,10 @@ public class PackageServiceImpl implements PackageService {
 				// Existing version re-uploaded with a new build: update the pinned build
 				// id
 				existing.setBuildId(buildId);
+				// The new build may declare other requirements: read again
+				existing.setRequiresJdk(null);
+				existing.setRequiresModules(null);
+				existing.setRequiresBootstrap(null);
 				entitiesToSave.add(existing);
 			}
 		}

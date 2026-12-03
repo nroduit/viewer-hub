@@ -1,0 +1,782 @@
+{
+  "integrity": {
+    "algorithm": "sha256",
+    "files": {
+      "jaxb-osgi-4.0.9.jar": {"sha256": "4f5d9f0244a078986d992b63a03eda9084cfe1eac83786d0ec06b049fd727871", "size": 1376094},
+      "joml-1.10.9.jar": {"sha256": "feca4db853371704338621c120acc5cc32300d8af635fa42414b6213301e216b", "size": 814581},
+      "miglayout-core-11.4.3.jar": {"sha256": "760bc0ca994603ea436b24612977d367b837374676779dc8e6ec441d38727936", "size": 120556},
+      "miglayout-swing-11.4.3.jar": {"sha256": "7ccbda5d8475995f7e9c403e2b7339e912d70e118d164cd15926d0530c069125", "size": 23361},
+      "oshi-common-7.6.0.jar": {"sha256": "71f9ce8349d54cb6a43d65f4ccff847b31ba8392c4aa192a288218d711c36d4d", "size": 1053296},
+      "oshi-core-ffm-7.6.0.jar": {"sha256": "080f4ea53a89cb2ea0397b89c6640e563bc1a1144d732507a58e815ce3e569cd", "size": 706590},
+      "weasis-acquire-editor-5.0.0-SNAPSHOT.jar": {"sha256": "870baacd31fce770c2c3426f14b49535b9be3072795c494d533d3864a542fc0e", "size": 66723},
+      "weasis-acquire-explorer-5.0.0-SNAPSHOT.jar": {"sha256": "919a2e0d3894cb6a5dc7ac499483b33fa027e4f09b4abaedb5f3a765661af8a3", "size": 206194},
+      "weasis-base-explorer-5.0.0-SNAPSHOT.jar": {"sha256": "1395f93f8e96d75ee0f6db94f6deb58cb520dac396806a26abf38a34c8bc53db", "size": 62328},
+      "weasis-base-ui-5.0.0-SNAPSHOT.jar": {"sha256": "92f481727208a106b12b8bf1f63889acd28bfb07d5c5a8fae916c273b46cd43d", "size": 124039},
+      "weasis-base-viewer2d-5.0.0-SNAPSHOT.jar": {"sha256": "4e6c19b79d9892dddd53b56161fe7e6caf542ad40fed50fd04e397c388b29fb1", "size": 68095},
+      "weasis-core-5.0.0-SNAPSHOT.jar": {"sha256": "f340f21e40789388605196bc02cac0b88e03c9a49a0c91265007d9efeb242d82", "size": 3555989},
+      "weasis-core-img-5.1.0.jar": {"sha256": "1b5db06ffa3e583d946dbfd541e60cfff4089f7817f85d78f6cff219a07cf5d5", "size": 381338},
+      "weasis-dicom-au-5.0.0-SNAPSHOT.jar": {"sha256": "f2b6ab69bb4bc30ca610240e21d2d59556f92c099dc4d9987babb5b420850d31", "size": 25403},
+      "weasis-dicom-audit-5.0.0-SNAPSHOT.jar": {"sha256": "2a4387832980b4b30b73e7317552de12caf22305f643bfb8dff37f32000fadf3", "size": 75330},
+      "weasis-dicom-codec-5.0.0-SNAPSHOT.jar": {"sha256": "15346b200ccf3d074bbd236c8e45d7e6d59e81e4c1f4d92d850d9a5297e3728f", "size": 2633482},
+      "weasis-dicom-explorer-5.0.0-SNAPSHOT.jar": {"sha256": "88d7e27f002598b3470f6777ca6782656e6fa8a3bde6636d8c0bd37837340f92", "size": 1072709},
+      "weasis-dicom-isowriter-5.0.0-SNAPSHOT.jar": {"sha256": "64e414f510e80287ded996266aea65f4f49c08c49512c837936197cccc6c3ae4", "size": 285481},
+      "weasis-dicom-qr-5.0.0-SNAPSHOT.jar": {"sha256": "d38c4fa67ea4a1130a48909f5fca85d083727c313a92f926128a77a2de326a4f", "size": 92876},
+      "weasis-dicom-rt-5.0.0-SNAPSHOT.jar": {"sha256": "a70660905f4bdfb830d3360d10d5bd728c6d5e5318e0871aa79d2bcc1c0e6c24", "size": 92770},
+      "weasis-dicom-send-5.0.0-SNAPSHOT.jar": {"sha256": "8469bb21cf256fc93f4960179a907325e38de4175b98bbab242f8b1f3af7f694", "size": 18068},
+      "weasis-dicom-sr-5.0.0-SNAPSHOT.jar": {"sha256": "63ca4db681f31074a680dcb1e3b6db79382115a27f8c4fd4a30beb1101f3e877", "size": 76832},
+      "weasis-dicom-viewer2d-5.0.0-SNAPSHOT.jar": {"sha256": "d4a3a702b9ea773db4fee89ec214b7dfbb8ac623204af95dfb84cc4a10a56bbe", "size": 1056367},
+      "weasis-dicom-viewer3d-5.0.0-SNAPSHOT.jar": {"sha256": "417ae6bf19791529c9eefe48db0369f5e0679a6a8a5827bb549ca1859e7fb329", "size": 447439},
+      "weasis-dicom-wave-5.0.0-SNAPSHOT.jar": {"sha256": "5779e4a1ea1275bbd2253657d648ec308b283823ec7c8ed026a912deb7cade6e", "size": 145875},
+      "weasis-dicom-wsi-5.0.0-SNAPSHOT.jar": {"sha256": "725000f5086f5799529c470e59edb4a3155eeebd62f54423bfb9dcdb8cd9f3e6", "size": 183320},
+      "weasis-imageio-codec-5.0.0-SNAPSHOT.jar": {"sha256": "61bbb98af1476eee38a3e1386055d2ea9b8c1992c7fea8e4d038d55ced6919ce", "size": 5207},
+      "weasis-launcher.jar": {"sha256": "7138b8ebcc19bc01d170a3ca1c3949d560fffc11fcdb723988956d99b26cdb88", "size": 4533201},
+      "weasis-opencv-core-linux-aarch64-5.1.0-dcm.jar": {"sha256": "bdc9b3d2c238ca5214843482763bd84869a95dc990117cb853bdff5b6e144748", "size": 10121229},
+      "weasis-opencv-core-linux-x86-64-5.1.0-dcm.jar": {"sha256": "8cecfe52051e90c237c483ddce90b4f2b4b3d7144975414e5cfdd4c29b615328", "size": 12149688},
+      "weasis-opencv-core-macosx-aarch64-5.1.0-dcm.jar": {"sha256": "15fdb82132dee54a0db0be13075407f71f3e0deca1f2cb8fe06496db55ee2138", "size": 7052239},
+      "weasis-opencv-core-macosx-x86-64-5.1.0-dcm.jar": {"sha256": "f23ac8f2a247b6f667d441dfff676230a2934d385da78069e6b6ce5cae8223b6", "size": 10059172},
+      "weasis-opencv-core-windows-x86-64-5.1.0-dcm.jar": {"sha256": "cd34f372f73e3b1c677413d52f18bc6b4cf9889c10924c77f40faff7339228e1", "size": 9731056},
+      "zip4j-2.11.6.jar": {"sha256": "5f1eb1e9d67cfee200a695e4079751b49e73a226b154193e13f7c602efbe72fb", "size": 213881}
+    }
+  },
+"weasisPreferences": [
+    {
+      "code": "weasis.plugin.cache.dir",
+      "value": "${weasis.cache.dir}/cache",
+      "description": "Location of the plugin cache (resolved under the per-OS cache directory, e.g. $XDG_CACHE_HOME/weasis on Linux)",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.plugin.cache.clean",
+      "value": "none",
+      "description": "Controls whether the plugin cache is flushed at startup (Possible values are \"none\" and \"onFirstInit\")",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.native.glibc.min",
+      "value": "2.27",
+      "description": "Linux: the glibc the bundled native libraries need (the highest GLIBC_ symbol of the OpenCV build, see Native-Build-Overview.md), checked at launch before any native library loads; empty disables the check",
+      "type": "A",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.plugins.policy",
+      "value": "core-only",
+      "description": "Plugin manager: which plugins a user may add beside the package (core-only | verified | site | any | off); read by the launcher before any plugin loads, served by the site",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.plugins.lock",
+      "value": "false",
+      "description": "Plugin manager: when true the loaded set must equal weasis.plugins.locked (locked-plugins.json), any difference is refused",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.plugins.publishers",
+      "value": "",
+      "description": "Plugin manager: the publishers the site trusts, a publishers.json path or inline id=base64 Ed25519 keys separated by commas",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.plugins.deny",
+      "value": "",
+      "description": "Plugin manager: capabilities a plugin may not declare on this site, comma separated (SEND_DICOM, NETWORK_WRITE...)",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.plugins.max.level",
+      "value": "130",
+      "description": "The maximum numeric level of the weasis.plugins.N entries processed for this profile",
+      "type": "A",
+      "javaType": "INT",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.plugins.7",
+      "value": "${weasis.codebase.url}/bundle/miglayout-core-11.4.3.jar ${weasis.codebase.url}/bundle/miglayout-swing-11.4.3.jar ${weasis.codebase.url}/bundle/jaxb-osgi-4.0.9.jar",
+      "description": "JAXB and Miglayout",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.10",
+      "value": "${weasis.codebase.url}/bundle/weasis-core-img-5.1.0.jar ${weasis.codebase.url}/bundle/zip4j-2.11.6.jar ${weasis.codebase.url}/bundle/joml-1.10.9.jar",
+      "description": "Core image, joml and zip",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.11",
+      "value": "${weasis.codebase.url}/bundle/oshi-core-ffm-7.6.0.jar ${weasis.codebase.url}/bundle/oshi-common-7.6.0.jar",
+      "description": "OSHI hardware probe (Foreign Function and Memory implementation)",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.12",
+      "value": "${weasis.codebase.url}/bundle/weasis-core-5.0.0-SNAPSHOT.jar",
+      "description": "Core",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.15",
+      "value": "${weasis.codebase.url}/bundle/weasis-imageio-codec-5.0.0-SNAPSHOT.jar",
+      "description": "ImageIO codec",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.23",
+      "value": "${weasis.codebase.url}/bundle/weasis-opencv-core-${native.library.spec}-5.1.0-dcm.jar",
+      "description": "OpenCV native package",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.30",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-codec-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM Codec",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.40",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-explorer-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM explorer",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.60",
+      "value": "${weasis.codebase.url}/bundle/weasis-base-ui-5.0.0-SNAPSHOT.jar",
+      "description": "Base user interface",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.70",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-viewer2d-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/bundle/weasis-dicom-sr-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM Viewer 2D and SR viewer",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.75",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-au-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/bundle/weasis-dicom-wave-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/bundle/weasis-dicom-wsi-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM AU, ECG and whole slide images",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.100",
+      "value": "${weasis.codebase.url}/bundle/weasis-base-viewer2d-5.0.0-SNAPSHOT.jar",
+      "description": "Viewer 2D for standard images",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.110",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-send-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/bundle/weasis-dicom-audit-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/bundle/weasis-dicom-isowriter-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/bundle/weasis-dicom-qr-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM send, Q/R and ISO writer",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.115",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-rt-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM RT",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.plugins.120",
+      "value": "${weasis.codebase.url}/bundle/weasis-dicom-viewer3d-5.0.0-SNAPSHOT.jar",
+      "description": "DICOM Viewer 3D",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "org.apache.sling.commons.log.level",
+      "value": "INFO",
+      "description": "Application logging level. This may be any of the defined logging levels TRACE, DEBUG, INFO, WARN, ERROR",
+      "type": "F",
+      "category": "LOG"
+    },
+    {
+      "code": "org.apache.sling.commons.log.file.activate",
+      "value": "false",
+      "description": "Activation of rolling log files",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "LOG"
+    },
+    {
+      "code": "org.apache.sling.commons.log.file.number",
+      "value": "20",
+      "description": "The max number of rolling log files",
+      "type": "F",
+      "javaType": "INT",
+      "category": "LOG"
+    },
+    {
+      "code": "org.apache.sling.commons.log.file.size",
+      "value": "10MB",
+      "description": "The max size of a rolling log file",
+      "type": "F",
+      "category": "LOG"
+    },
+    {
+      "code": "org.apache.sling.commons.log.pattern",
+      "value": "%d{dd.MM.yyyy HH:mm:ss.SSS} *%-5level* [%thread] %logger{36}: %msg%ex{3}%n",
+      "description": "Log pattern: {0} The timestamp of type java.util.Date, {1} the log marker, \n{2} the name of the current thread, {3} the name of the logger, {4} the debug level and {5} the actual debug message.",
+      "type": "F",
+      "category": "LOG"
+    },
+    {
+      "code": "org.apache.sling.commons.log.stack.limit",
+      "value": "3",
+      "description": "Defines the maximum number of lines for stack trace (0 => NONE, -1 => ALL). Default value is 3",
+      "type": "F",
+      "javaType": "INT",
+      "category": "LOG"
+    },
+    {
+      "code": "audit.log",
+      "value": "false",
+      "description": "Audit log for usage statistics in Weasis",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "LOG"
+    },
+    {
+      "code": "weasis.version",
+      "value": "5.0.0-SNAPSHOT",
+      "description": "Application version. This property is mandatory to launch Weasis",
+      "type": "A",
+      "category": "LOCK"
+    },
+    {
+      "code": "weasis.requires.jdk",
+      "value": "25",
+      "description": "JDK major this package was compiled for; the installed runtime must be at least this (checked by the hub and the bootstrap)",
+      "type": "A",
+      "category": "LOCK"
+    },
+    {
+      "code": "weasis.requires.modules",
+      "value": "java.base,java.compiler,java.datatransfer,java.net.http,java.desktop,java.logging,java.management,jdk.management,java.prefs,java.xml,jdk.localedata,jdk.charsets,jdk.crypto.ec,jdk.crypto.cryptoki,jdk.jdwp.agent,java.sql",
+      "description": "JDK modules the package needs in the runtime image",
+      "type": "A",
+      "category": "LOCK"
+    },
+    {
+      "code": "weasis.requires.bootstrap",
+      "value": "1",
+      "description": "Bootstrap protocol(s) the launcher set speaks (a number, a range 1-2 or a list)",
+      "type": "A",
+      "category": "LOCK"
+    },
+    {
+      "code": "weasis.launcher.url",
+      "value": "${weasis.codebase.url}/launcher/weasis-launcher.jar",
+      "description": "Launcher jar of the launcher set the bootstrap runs stage 2 with",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.launcher.libs",
+      "value": "${weasis.codebase.url}/launcher/weasis-core-5.0.0-SNAPSHOT.jar ${weasis.codebase.url}/launcher/weasis-core-img-5.1.0.jar ${weasis.codebase.url}/launcher/miglayout-core-11.4.3.jar ${weasis.codebase.url}/launcher/miglayout-swing-11.4.3.jar ${weasis.codebase.url}/launcher/jaxb-osgi-4.0.9.jar ${weasis.codebase.url}/launcher/joml-1.10.9.jar ${weasis.codebase.url}/launcher/zip4j-2.11.6.jar ${weasis.codebase.url}/launcher/oshi-core-ffm-7.6.0.jar ${weasis.codebase.url}/launcher/oshi-common-7.6.0.jar",
+      "description": "Libraries of the launcher set, on the class path of stage 2 before any plugin",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.launcher.sha256",
+      "value": "${weasis.codebase.url}/launcher/launcher.sha256",
+      "description": "sha256sum manifest of the launcher set; its digest identifies the set in the bootstrap cache",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.launcher.main",
+      "value": "org.weasis.launcher.Weasis",
+      "description": "Entry class of stage 2 for the main launcher",
+      "type": "A",
+      "category": "PLUGIN_INSTALL"
+    },
+    {
+      "code": "weasis.launcher.jvm-options",
+      "value": "--enable-native-access=ALL-UNNAMED -XX:MaxRAMPercentage=25 -XX:+UseStringDeduplication -Djavax.accessibility.assistive_technologies=org.weasis.launcher.EmptyAccessibilityProvider -Djavax.accessibility.screen_magnifier_present=false -splash:$APPDIR/resources/images/about-round.png",
+      "description": "JVM options of stage 2 on every platform, applied by the bootstrap ($APPDIR substituted, allow-listed when served)",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.launcher.jvm-options.linux",
+      "value": "-Dsun.awt.disablegrab=true",
+      "description": "JVM options of stage 2 on Linux",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.launcher.jvm-options.windows",
+      "value": "",
+      "description": "JVM options of stage 2 on Windows",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.launcher.jvm-options.macosx",
+      "value": "-Dapple.laf.useScreenMenuBar=true -Dapple.awt.application.appearance=NSAppearanceNameDarkAqua",
+      "description": "JVM options of stage 2 on macOS (applied by the installer: the single process cannot change them at launch)",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.launcher.jvm-options.cli",
+      "value": "-XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xshare:auto -Dlogback.statusListenerClass=ch.qos.logback.core.status.NopStatusListener",
+      "description": "JVM options of the weasis-cli process",
+      "type": "A",
+      "category": "PLUGIN_CONFIG"
+    },
+    {
+      "code": "weasis.min.native.version",
+      "value": "5.0.0",
+      "description": "Minimal required version of the native installer",
+      "type": "A",
+      "category": "LOCK"
+    },
+    {
+      "code": "weasis.clean.previous.version",
+      "value": "true",
+      "description": "If true, the plugin cache is cleared when the weasis version has changed from the previous launch",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.resource.stats.clean.previous.version",
+      "value": "true",
+      "description": "If true, the measured resource statistics (peaks, uptime and events) are cleared when the weasis version has changed from the previous launch",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.main.ui",
+      "value": "weasis-base-ui",
+      "description": "Application main user interface bundle. Mandatory with the default launcher.",
+      "type": "A",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.name",
+      "value": "Weasis",
+      "description": "Change the name of the application everywhere in UI",
+      "type": "AP",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.profile",
+      "value": "default",
+      "description": "Application profile: when no profile name is provided, the value is \"default\".\nIt allows having a custom preferences' directory on the client side (will not share preferences with other Weasis instances)",
+      "type": "AP",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.user",
+      "value": null,
+      "description": "Defines a user name to store its own preferences. Null value will be the system user.",
+      "type": "AP",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.pref.store.local.session",
+      "value": null,
+      "description": "Store user preferences when weasis.user is not specified (only with remote preferences service)",
+      "type": "AP",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.pref.sync",
+      "value": "false",
+      "description": "Mirror the user settings and documents (window presets, color maps, masking, measurement profiles, DICOM nodes, search templates) to the preference service of weasis.pref.url, so that they follow the user to any workstation. The settings of the workstation and the secrets are never sent. Keep it off until the service authenticates its users. The 4.8 name weasis.pref.sync.documents is still read",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "flatlaf.uiScale",
+      "value": null,
+      "description": "Specifies a custom scale factor used to scale the user interface. Allowed values: e.g. 1.5, 1.5x, 150% or 144dpi (96dpi is 100%)",
+      "type": "F",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.resources.url",
+      "value": "${weasis.codebase.url}/resources.zip",
+      "description": "Application resources (logo, presets, LUTs, dicom annotations configuration...)\n\"resources.zip\" is downloaded again only when the last modified date has changed",
+      "type": "A",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.show.disclaimer",
+      "value": "true",
+      "description": "Show a disclaimer at the first launch of Weasis (requires to be accepted to start the application)",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.show.release",
+      "value": "true",
+      "description": "Show a message when the release has changed",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.update.release",
+      "value": "true",
+      "description": "Show a message when a new release is available",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.portable.dicom.directory",
+      "value": "dicom,DICOM,IMAGES,images",
+      "description": "For loading automatically DICOMs in the portable Weasis distribution (CD/DVD).\nComma-separated directories relative to the Weasis executable file.",
+      "type": "A",
+      "category": "LAUNCH"
+    },
+    {
+      "code": "weasis.releasenotes",
+      "value": "https://github.com/nroduit/Weasis/blob/master/CHANGELOG.md#v480-2026-10-31",
+      "description": "Release notes",
+      "type": "A",
+      "category": "DOC"
+    },
+    {
+      "code": "weasis.copyrights",
+      "value": "© 2009-2026 Weasis Team",
+      "description": "Copyrights",
+      "type": "A",
+      "category": "DOC"
+    },
+    {
+      "code": "weasis.help.online",
+      "value": "https://nroduit.github.io/en/tutorials/",
+      "description": "The online tutorial",
+      "type": "A",
+      "category": "DOC"
+    },
+    {
+      "code": "weasis.theme",
+      "value": "org.weasis.launcher.FlatWeasisTheme",
+      "description": "FaltLaf Look and feel, see https://www.formdev.com/flatlaf/themes/",
+      "type": "F",
+      "category": "GENERAL"
+    },
+    {
+      "code": "weasis.confirm.closing",
+      "value": "false",
+      "description": "Show a message of confirmation when closing the application",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "GENERAL"
+    },
+    {
+      "code": "locale.lang.code",
+      "value": "en",
+      "description": "Specifies the language code (see Java Locale: https://www.oracle.com/java/technologies/javase/jdk20-suported-locales.html). Default value is \"en\".",
+      "type": "F",
+      "category": "GENERAL"
+    },
+    {
+      "code": "locale.format.code",
+      "value": "system",
+      "description": "Uses the operating system's locale (on the client-side) with \"system\".\nFor other values refer to Java Locale: https://www.oracle.com/java/technologies/javase/jdk20-suported-locales.html",
+      "type": "F",
+      "category": "GENERAL"
+    },
+    {
+      "code": "weasis.ui.orientation",
+      "value": "auto",
+      "description": "Direction of the interface: \"auto\" (default) from the language (right to left for Arabic, Persian, Hebrew, Urdu...), \"ltr\" left to right, \"rtl\" right to left. The images never mirror. Applied at the next start.",
+      "type": "F",
+      "category": "GENERAL"
+    },
+    {
+      "code": "weasis.auth.back.port",
+      "value": "0",
+      "description": "Define the port for the authentication callback. 0 means random port",
+      "type": "A",
+      "javaType": "INT",
+      "category": "GENERAL"
+    },
+    {
+      "code": "weasis.aet",
+      "value": null,
+      "description": "Calling AETitle for DICOM send and Dicomizer publish. ? null means displaying the DICOM calling node combobox otherwise the combo is not displayed and the value is directly used",
+      "type": "A",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.dicom.root.uid",
+      "value": "2.25",
+      "description": "Set values for dicom root UID when creating DICOM objects (KO or PR). See company list at https://www.iana.org/assignments/enterprise-numbers",
+      "type": "A",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.download.immediately",
+      "value": "true",
+      "description": "Start to download series immediately",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.dicom.explorer.filter.mode",
+      "value": "TEXT",
+      "description": "Default series filter mode in the DICOM explorer. Possible values: TEXT (full text), DATE (study date), MODALITY",
+      "type": "F",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.dicom.seg.hide.all",
+      "value": "false",
+      "description": "If true, no segmentation is displayed when loaded; the user must enable them in the Segmentation tool or with the segmentation button in the view",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.dicom.seg.hide.keywords",
+      "value": "table removal, tabletop, couch, patient support, bed removal",
+      "description": "Comma-separated keywords to hide segmentations by default (case, spaces, underscores and hyphens are ignored when matching)",
+      "type": "F",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.import.dicom.network.cache",
+      "value": "true",
+      "description": "Copy DICOM files imported from a network share (SMB/NFS mount, UNC path) or an optical disc into the local cache, so that images are read from the slow medium only once",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "DICOM"
+    },
+    {
+      "code": "download.concurrent.series",
+      "value": "3",
+      "description": "Controls the number of series downloaded simultaneously",
+      "type": "A",
+      "javaType": "INT",
+      "category": "DICOM"
+    },
+    {
+      "code": "download.concurrent.series.images",
+      "value": "4",
+      "description": "The number of concurrently downloaded images within a series",
+      "type": "A",
+      "javaType": "INT",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.rt.dvh.recalculate.enable",
+      "value": "true",
+      "description": "Enables experimental DVH (re)calculation in the RT plugin (derived from dicompyler, not clinically validated). When false (default), only DVHs stored in RTDOSE files are displayed.",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "DICOM"
+    },
+    {
+      "code": "weasis.color.wl.apply",
+      "value": "true",
+      "description": "Allow applying Window/Level on color images",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.level.inverse",
+      "value": "true",
+      "description": "Inverse level direction (moving the cursor down to increase brightness",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.apply.latest.pr",
+      "value": "false",
+      "description": "Apply by default the most recent Presentation State to the related image",
+      "type": "F",
+      "javaType": "BOOLEAN",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.force.3d",
+      "value": "false",
+      "description": "Force to detect a graphic card at every launch",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.toolbar.mouse.left",
+      "value": "winLevel",
+      "description": "Left mouse button action, possible values: pan|winLevel|sequence|zoom|rotation|measure|drawings|contextMenu|crosshair|none",
+      "type": "F",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.toolbar.mouse.middle",
+      "value": "pan",
+      "description": "Middle mouse button action, possible values: pan|winLevel|sequence|zoom|rotation|measure|drawings|contextMenu|crosshair|none",
+      "type": "F",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.toolbar.mouse.right",
+      "value": "contextMenu",
+      "description": "Right mouse button action, possible values: pan|winLevel|sequence|zoom|rotation|measure|drawings|contextMenu|crosshair|none",
+      "type": "F",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.toolbar.mouse.wheel",
+      "value": "sequence",
+      "description": "Mouse wheel action, possible values: sequence|zoom|rotation|none",
+      "type": "F",
+      "category": "VIEWER"
+    },
+    {
+      "code": "weasis.import.images",
+      "value": "true",
+      "description": "Show the import image toolbar and menu",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.import.dicom",
+      "value": "true",
+      "description": "Show the DICOM import menu and dialog",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.import.dicom.qr",
+      "value": "true",
+      "description": "Show the DICOM Q/R page in the DICOM Export dialog",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.export.dicom",
+      "value": "true",
+      "description": "Show the DICOM export menu and dialog",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.export.dicom.send",
+      "value": "true",
+      "description": "Show the send page in the DICOM Export dialog",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.export.annotations",
+      "value": "false",
+      "description": "Show the Export Annotations button in the toolbar",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.toolbar.mouse.buttons",
+      "value": "7170",
+      "description": "Show all mouse buttons. Sum of LEFT=1024 + MIDDLE=2048 + RIGHT=4096 + SCROLL=2. Show all:7170 and show none:0.",
+      "type": "A",
+      "javaType": "INT",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.all.cinetoolbar.visible",
+      "value": "false",
+      "description": "Show all the cine toolbars",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.all.keyobjecttoolbar.visible",
+      "value": "false",
+      "description": "Show all the key object toolbars",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis-dicom-viewer2d.all.rotationtoolbar.visible",
+      "value": "false",
+      "description": "Show the rotation toolbars in DICOM 2D viewer",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis-dicom-viewer2d.all.redactiontoolbar.visible",
+      "value": "false",
+      "description": "Show the redaction toolbars in DICOM 2D viewer",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.contextmenu.lutShape",
+      "value": "false",
+      "description": "Show LUT Shape in the contextual menu",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.contextmenu.lut",
+      "value": "false",
+      "description": "Show LUT in the contextual menu",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.contextmenu.filter",
+      "value": "false",
+      "description": "Show Filter in the contextual menu",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    },
+    {
+      "code": "weasis.plugins.license",
+      "value": "true",
+      "description": "Show license activation in Help menu",
+      "type": "A",
+      "javaType": "BOOLEAN",
+      "category": "UI"
+    }
+  ]
+}

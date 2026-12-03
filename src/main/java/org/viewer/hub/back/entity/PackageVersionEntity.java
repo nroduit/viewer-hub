@@ -58,4 +58,13 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 
 	private String buildId;
 
+	@Schema(description = "JDK major the package requires (weasis.requires.jdk), from Weasis 5")
+	private String requiresJdk;
+
+	@Schema(description = "Runtime modules the package requires (weasis.requires.modules), from Weasis 5")
+	private String requiresModules;
+
+	@Schema(description = "Bootstrap protocols the package runs with (weasis.requires.bootstrap), from Weasis 5")
+	private String requiresBootstrap;
+
 }

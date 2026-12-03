@@ -37,4 +37,19 @@ public class PackageUtil {
 
 	public static final String CURRENT_BUILD_POINTER_FILE = "current";
 
+	/**
+	 * Name of the launch property giving the configuration of the package: Weasis 5
+	 * reads weasis.config.properties, the 4.x clients felix.config.properties (the
+	 * default of the template).
+	 */
+	public static final String FREEMARKER_CONFIG_PROPERTY_NAME = "configPropertyName";
+
+	public static final String WEASIS_5_CONFIG_PROPERTY = "weasis.config.properties";
+
+	/** Set in the freemarker model when no package can be served to the client. */
+	public static final String FREEMARKER_PACKAGE_REFUSED = "packageRefused";
+
+	/** Launch property carrying the reason of a refusal to a Weasis 5 client. */
+	public static final String WEASIS_PACKAGE_REFUSED_PROPERTY = "weasis.package.refused";
+
 }

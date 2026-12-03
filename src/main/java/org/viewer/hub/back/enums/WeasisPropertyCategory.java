@@ -21,7 +21,9 @@ public enum WeasisPropertyCategory {
 	OSGI("Osgi"), FELIX("Felix"), WEASIS("Weasis"), ORG("Org"), FRAMEWORK("Framework"), JPEG("Jpeg"),
 	DOWNLOAD("Download"), FELIX_CONFIG("Felix Config"), FELIX_INSTALL("Felix Install"), LOG("Log"), LOCK("Lock"),
 	LAUNCH("Launch"), DOC("Doc"), GENERAL("General"), DICOM("Dicom"), VIEWER("Viewer"), UI("Ui"), METADATA("Metadata"),
-	FACTORY("Factory");
+	FACTORY("Factory"),
+	// Weasis 5 categories. The category is persisted by ordinal: only append.
+	PLUGIN_CONFIG("Plugin Config"), PLUGIN_INSTALL("Plugin Install");
 
 	/**
 	 * Label of the enum

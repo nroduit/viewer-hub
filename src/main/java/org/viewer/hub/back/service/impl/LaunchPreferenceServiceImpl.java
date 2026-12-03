@@ -50,7 +50,9 @@ import org.viewer.hub.back.service.OverrideConfigService;
 import org.viewer.hub.back.service.PackageService;
 import org.viewer.hub.back.util.JacksonUtil;
 import org.viewer.hub.back.util.MultiValueMapUtil;
+import org.viewer.hub.back.util.PackageEvaluator;
 import org.viewer.hub.back.util.PackageUtil;
+import org.viewer.hub.back.util.VersionFacts;
 import org.viewer.hub.back.util.XmlUtil;
 
 import java.util.ArrayList;
@@ -135,6 +137,12 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
 			String user, String host, String config, String version) {
+		return this.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, null, null);
+	}
+
+	@Override
+	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
+			String user, String host, String config, String version, String userAgent, String runtimeModules) {
 
 		// Retrieve Launches in DB and sort them by order of targets
 		List<LaunchEntity> launchesSorted = this.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user,
@@ -152,7 +160,14 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 				launchesSortedAndFiltered);
 
 		// Determine weasis package version to use
-		PackageVersionEntity packageVersionToUse = this.determineWeasisPackageVersion(version, launchProperties);
+		PackageVersionEntity packageVersionToUse = this.determineWeasisPackageVersion(version, launchProperties,
+				userAgent, runtimeModules);
+
+		// No package for this client: the answer carries the reason, the client runs
+		// its installed package
+		if (packageVersionToUse == null) {
+			return launchProperties;
+		}
 
 		// Determine the url which will be used to retrieve the configuration properties
 		// for the package version/ launch config/group of the user/host requested
@@ -377,13 +392,41 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	 * @param launchPropertiesMap Launch Properties associated to the user/host
 	 */
 	private PackageVersionEntity determineWeasisPackageVersion(String version,
-			MultiValueMap<String, String> launchPropertiesMap) {
+			MultiValueMap<String, String> launchPropertiesMap, String userAgent, String runtimeModules) {
 
 		PackageVersionEntity packageVersionEntityToReturn;
 
 		// Retrieve qualifier if defined in launch configuration
 		String qualifier = launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()) != null
 				? launchPropertiesMap.get(PreferredType.QUALIFIER.getCode()).stream().findFirst().orElse(null) : null;
+
+		// A client that reports its runtime facts (Weasis 5) gets the newest package
+		// whose requirements hold; the table of minimal versions is for 4.x clients
+		VersionFacts.Agent agent = VersionFacts.parseAgent(userAgent);
+		if (isChosenByFacts(agent, version)) {
+			String refusal;
+			if (agent.error() != null) {
+				refusal = agent.error();
+			}
+			else {
+				PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
+					.selectPackageVersionByFacts(agent, VersionFacts.parseModules(runtimeModules).orElse(null),
+							qualifier);
+				if (!selection.rejected().isEmpty()) {
+					LOG.info("Packages not served to the client {}: {}", agent.client(), selection.rejected());
+				}
+				refusal = selection.served() == null ? selection.refusal() : null;
+				packageVersionEntityToReturn = selection.served() == null ? null : selection.served().ref();
+				if (refusal == null) {
+					launchPropertiesMap.add(PackageUtil.FREEMARKER_CONFIG_PROPERTY_NAME,
+							PackageUtil.WEASIS_5_CONFIG_PROPERTY);
+					this.fillPackageVersionSegment(launchPropertiesMap, packageVersionEntityToReturn);
+					return packageVersionEntityToReturn;
+				}
+			}
+			this.fillPackageRefusal(launchPropertiesMap, refusal);
+			return null;
+		}
 
 		// Retrieve the package version
 		packageVersionEntityToReturn = this.packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
@@ -400,15 +443,45 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// session
 		// downloads a single coherent snapshot even if the version is re-uploaded
 		// meanwhile.
-		String packageVersionSegment = packageVersionEntityToReturn.getQualifier() == null
-				? packageVersionEntityToReturn.getVersionNumber()
-				: packageVersionEntityToReturn.getVersionNumber() + packageVersionEntityToReturn.getQualifier();
-		if (packageVersionEntityToReturn.getBuildId() != null && !packageVersionEntityToReturn.getBuildId().isBlank()) {
-			packageVersionSegment = packageVersionSegment + "/" + packageVersionEntityToReturn.getBuildId();
-		}
-		launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionSegment);
+		this.fillPackageVersionSegment(launchPropertiesMap, packageVersionEntityToReturn);
 
 		return packageVersionEntityToReturn;
+	}
+
+	private void fillPackageVersionSegment(MultiValueMap<String, String> launchPropertiesMap,
+			PackageVersionEntity packageVersion) {
+		String packageVersionSegment = packageVersion.getQualifier() == null ? packageVersion.getVersionNumber()
+				: packageVersion.getVersionNumber() + packageVersion.getQualifier();
+		if (packageVersion.getBuildId() != null && !packageVersion.getBuildId().isBlank()) {
+			packageVersionSegment = packageVersionSegment + "/" + packageVersion.getBuildId();
+		}
+		launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_VERSION, packageVersionSegment);
+	}
+
+	/**
+	 * A client of the first major version chosen by facts, or one that reports a JDK or
+	 * a bootstrap protocol; an unreadable agent string of such a version is refused too.
+	 */
+	static boolean isChosenByFacts(VersionFacts.Agent agent, String version) {
+		if (agent.client() != null) {
+			return !agent.preSplit() || agent.client().major() >= PackageEvaluator.FIRST_FACTS_MAJOR;
+		}
+		return agent.error() != null && VersionFacts.parse(version)
+			.map(v -> v.major() >= PackageEvaluator.FIRST_FACTS_MAJOR)
+			.orElse(false);
+	}
+
+	/**
+	 * A refusal is a normal answer: the launch configuration carries the reason and no
+	 * package, so the client starts with its installed one.
+	 */
+	private void fillPackageRefusal(MultiValueMap<String, String> launchPropertiesMap, String reason) {
+		// The reason goes through the template as a launch property: keep plain text
+		String text = reason.replaceAll("[^A-Za-z0-9 .,;:_()\\[\\]-]", " ").strip();
+		LOG.info("No package served to the client: {}", text);
+		launchPropertiesMap.add(PackageUtil.FREEMARKER_PACKAGE_REFUSED, Boolean.TRUE.toString());
+		launchPropertiesMap.add(PreferredType.PROPERTY.getCode(),
+				PackageUtil.WEASIS_PACKAGE_REFUSED_PROPERTY + " " + text);
 	}
 
 	/**

@@ -13,6 +13,8 @@ package org.viewer.hub.back.service;
 
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.entity.PackageVersionEntity;
+import org.viewer.hub.back.util.PackageEvaluator;
+import org.viewer.hub.back.util.VersionFacts;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -48,6 +50,18 @@ public interface PackageService {
 	 * @return package version to use
 	 */
 	PackageVersionEntity retrieveAvailablePackageVersionToUse(String weasisVersionRequested, String qualifier);
+
+	/**
+	 * Choose the package of a client that reports its runtime facts (Weasis 5): the
+	 * newest package of the channel and of the major version of the client whose
+	 * requirements all hold
+	 * @param agent Facts read from the agent string of the client
+	 * @param clientModules Runtime modules of the client, null when not reported
+	 * @param qualifier Qualifier depending on groups of the user/host
+	 * @return the package to serve, or the rejected candidates with their reasons
+	 */
+	PackageEvaluator.Selection<PackageVersionEntity> selectPackageVersionByFacts(VersionFacts.Agent agent,
+			List<String> clientModules, String qualifier);
 
 	/**
 	 * Depending on the overrideConfig in parameter, remove the folder or config

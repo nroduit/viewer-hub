@@ -15,7 +15,6 @@ package org.viewer.hub.back.entity;
 import com.fasterxml.jackson.annotation.JsonBackReference;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
-import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -78,8 +77,11 @@ public class WeasisPropertyEntity extends AuditEntity implements Serializable {
 	@JsonInclude(JsonInclude.Include.NON_NULL)
 	private WeasisPropertyJavaType javaType;
 
+	// No cascade towards the parent: a property is always saved through its
+	// configuration, and a cascade here makes the removal of a replaced property
+	// remove the configuration and the properties that replace it
 	@JsonBackReference
-	@ManyToOne(fetch = FetchType.LAZY, cascade = CascadeType.ALL, optional = false)
+	@ManyToOne(fetch = FetchType.LAZY, optional = false)
 	@JoinColumns({
 			@JoinColumn(name = "override_config_package_version_id", referencedColumnName = "package_version_id"),
 			@JoinColumn(name = "override_config_launch_config_id", referencedColumnName = "launch_config_id"),

@@ -48,6 +48,23 @@ public interface LaunchPreferenceService {
 			String user, String host, String config, String version);
 
 	/**
+	 * Build Launch Configuration for a client that may report its runtime facts (Weasis
+	 * 5): its package is then chosen by those facts, and a refusal is a normal answer
+	 * carrying the reason instead of a package
+	 * @param launchPropertiesMap Initial launch map to fill
+	 * @param user User
+	 * @param host Host
+	 * @param config Configuration selected
+	 * @param version Weasis version
+	 * @param userAgent User-Agent header of the request, may be null
+	 * @param runtimeModules Weasis-Runtime-Modules header of the request, may be null
+	 * @return MultiValueMap<String, String> corresponding to the map filled with DB
+	 * values(sorted and filtered)
+	 */
+	MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
+			String user, String host, String config, String version, String userAgent, String runtimeModules);
+
+	/**
 	 * Filter empty values for Prefered not argument nor property
 	 * @param launchEntity Launch Entity to evaluate
 	 * @return false if empty value for launch not argument nor property, true otherwise

@@ -55,6 +55,8 @@ import java.util.Objects;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
+import org.viewer.hub.back.util.PackageEvaluator;
+import org.viewer.hub.back.util.VersionFacts;
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -1151,6 +1153,77 @@ class LaunchPreferenceServiceImplTest {
 
 		// Test result
 		Mockito.verify(this.launchPreferedRepositoryMock, Mockito.times(1)).findAllById(Mockito.anyCollection());
+	}
+
+	private static final String WEASIS_5_AGENT = "Weasis/5.0.1 (Linux; 7.0.0; amd64; jv:25; bp:1) Java/25.0.1";
+
+	@Test
+	void should_serveThePackageChosenByFacts_when_theClientReportsItsRuntime() {
+		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
+		PackageVersionEntity packageVersionEntity = new PackageVersionEntity();
+		packageVersionEntity.setVersionNumber("5.1.0");
+		packageVersionEntity.setId(5L);
+		packageVersionEntity.setBuildId("build-1");
+		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
+		launchConfigEntity.setName("default");
+		launchConfigEntity.setId(1L);
+		when(this.packageServiceMock.selectPackageVersionByFacts(any(), any(), any()))
+			.thenReturn(new PackageEvaluator.Selection<>(
+					new PackageEvaluator.Candidate<>("5.1.0", null, packageVersionEntity), List.of()));
+		when(this.launchConfigRepositoryMock.findOptionalByNameIgnoreCase(anyString()))
+			.thenReturn(Optional.of(launchConfigEntity));
+
+		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
+				"user", "host", "config", "5.0.1", WEASIS_5_AGENT, "java.base,java.desktop");
+
+		assertEquals("5.1.0/build-1", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_VERSION));
+		assertEquals("weasis.config.properties", map.getFirst(PackageUtil.FREEMARKER_CONFIG_PROPERTY_NAME));
+		assertEquals("5", map.getFirst(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID));
+		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
+		// The table of minimal versions is for 4.x clients only
+		Mockito.verify(this.packageServiceMock, Mockito.never())
+			.retrieveAvailablePackageVersionToUse(Mockito.any(), Mockito.any());
+	}
+
+	@Test
+	void should_answerWithTheReasonAndNoPackage_when_noPackageFitsTheClient() {
+		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
+		when(this.packageServiceMock.selectPackageVersionByFacts(any(), any(), any()))
+			.thenReturn(new PackageEvaluator.Selection<>(null, List.of(new PackageEvaluator.Rejection("5.2.0",
+					List.of("needs JDK 27, client runs 25", "missing module \"<jdk.incubator.vector>\"")))));
+
+		MultiValueMap<String, String> map = assertDoesNotThrow(
+				() -> this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, "user", "host",
+						"config", "5.0.1", WEASIS_5_AGENT, "java.base"));
+
+		assertEquals("true", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
+		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PACKAGE_VERSION));
+		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID));
+		// Plain text only: the reason goes through the template as a launch property
+		assertTrue(map.get(PreferredType.PROPERTY.getCode())
+			.contains("weasis.package.refused 5.2.0 needs JDK 27, client runs 25, missing module   jdk.incubator.vector"));
+	}
+
+	@Test
+	void should_refuseWithTheParseError_when_theAgentOfAWeasis5ClientIsUnreadable() {
+		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(
+				new LinkedMultiValueMap<>(), "user", "host", "config", "5.0.1",
+				"Weasis/5.0.1 (Linux; jv:25; jv:27; bp:1)", null);
+
+		assertEquals("true", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
+		assertTrue(map.get(PreferredType.PROPERTY.getCode()).contains("weasis.package.refused repeated token jv"));
+	}
+
+	@Test
+	void should_keepTheTableOfMinimalVersions_when_theClientIsWeasis4() {
+		assertFalse(LaunchPreferenceServiceImpl.isChosenByFacts(
+				VersionFacts.parseAgent("Weasis/4.8.0 (Windows 11; 10.0; amd64; pf:default; rv:4.8.0) Java/24"),
+				"4.8.0"));
+		assertFalse(LaunchPreferenceServiceImpl.isChosenByFacts(VersionFacts.parseAgent(null), "4.0.3"));
+		assertFalse(LaunchPreferenceServiceImpl.isChosenByFacts(VersionFacts.parseAgent(null), null));
+		assertTrue(LaunchPreferenceServiceImpl.isChosenByFacts(VersionFacts.parseAgent(WEASIS_5_AGENT), "5.0.1"));
+		// A Weasis 5 client that reports nothing is refused for want of facts, not sent to the table
+		assertTrue(LaunchPreferenceServiceImpl.isChosenByFacts(VersionFacts.parseAgent("Weasis/5.0.1"), "5.0.1"));
 	}
 
 }

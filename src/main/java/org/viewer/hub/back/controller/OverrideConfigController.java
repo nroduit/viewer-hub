@@ -22,10 +22,13 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.annotation.Validated;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
@@ -82,7 +85,7 @@ public class OverrideConfigController {
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
-		ResponseEntity<byte[]> toReturn = null;
+		ResponseEntity<byte[]> toReturn = ResponseEntity.notFound().build();
 
 		// Retrieve the package version entity corresponding to the id in the request
 		PackageVersionEntity packageVersionEntity = this.packageService.retrievePackageVersion(packageVersionId);
@@ -97,9 +100,12 @@ public class OverrideConfigController {
 
 			// Call service to retrieve the corresponding properties, build properties or
 			// json bytes and return the response with headers
-			List<WeasisPropertyEntity> weasisPropertyEntities = this.overrideConfigService
-				.retrieveProperties(packageVersionId, launchConfigId, groupId)
-				.getWeasisPropertyEntities();
+			OverrideConfigEntity overrideConfigEntity = this.overrideConfigService
+				.retrieveProperties(packageVersionId, launchConfigId, groupId);
+			if (overrideConfigEntity == null) {
+				return ResponseEntity.notFound().build();
+			}
+			List<WeasisPropertyEntity> weasisPropertyEntities = overrideConfigEntity.getWeasisPropertyEntities();
 			toReturn = new ResponseEntity<>(shouldUseJsonSerialization
 					? JacksonUtil
 						.serializeIntoJson(
@@ -116,6 +122,26 @@ public class OverrideConfigController {
 					responseHeaders, HttpStatus.OK);
 		}
 		return toReturn;
+	}
+
+	/**
+	 * A Weasis 5 client looks for site files beside the configuration it was given (its
+	 * command policy, the signature of the configuration). None is served here: answer
+	 * that plainly, instead of the page of the application.
+	 */
+	@GetMapping("/{fileName:.+\\.(?:json|sig)}")
+	public ResponseEntity<Void> retrieveFileBesideTheConfiguration(@PathVariable String fileName) {
+		return ResponseEntity.notFound().build();
+	}
+
+	/**
+	 * The same client asks for the signature of a configuration by adding ".sig" to its
+	 * address, which here ends with a numeric parameter: an identifier that is not a
+	 * number names nothing, so the answer is "not found" and not an error page.
+	 */
+	@ExceptionHandler(MethodArgumentTypeMismatchException.class)
+	public ResponseEntity<Void> handleUnreadableIdentifier(MethodArgumentTypeMismatchException e) {
+		return ResponseEntity.notFound().build();
 	}
 
 }

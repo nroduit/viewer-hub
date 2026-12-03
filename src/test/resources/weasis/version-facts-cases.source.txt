@@ -1,0 +1,4 @@
+version-facts-cases.json is copied verbatim from the Weasis repository:
+weasis-launcher/src/test/resources/version-facts-cases.json
+Source: branch 5.0-eeg, working tree on top of commit 307d4e01c (2026-11-29, not committed there yet).
+Update this line with the commit that holds the file once it is committed; never edit the copy.

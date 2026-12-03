@@ -37,12 +37,16 @@
 
 		<#-- properties below can't be overloaded with their name-->
 
+		<#-- No package for this client (the reason is among the properties): no codebase, the client runs its installed package -->
+		<#if !(packageRefused??)>
 		<#assign "weasis.codebase.url" = cdb!>
 		<#assign "felix.config.properties" = cfg!>
 
 		<#--note following interpret shouldn't be required -->
 		<property name="weasis.codebase.url" value= "<@weasis\.codebase\.url?interpret/>" />
-		<property name="felix.config.properties" value="<@felix\.config\.properties?interpret/>" />
+		<#-- Weasis 5 reads weasis.config.properties, the 4.x clients felix.config.properties -->
+		<property name="${configPropertyName!'felix.config.properties'}" value="<@felix\.config\.properties?interpret/>" />
+		</#if>
 
 		<!-- weasis user property -->
 		<#if user?has_content >
@@ -50,7 +54,7 @@
 		</#if>
 
 		<!-- i18n version property -->
-		<#if i18nVersion?has_content>
+		<#if i18nVersion?has_content && !(packageRefused??)>
 		<property name="weasis.i18n" value="${viewerHubServerUrl}/weasis/i18n/${i18nVersion!?trim}" />
 		</#if>
 
