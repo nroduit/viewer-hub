@@ -69,6 +69,8 @@ import java.util.zip.ZipOutputStream;
 import org.viewer.hub.back.util.PackageEvaluator;
 import org.viewer.hub.back.util.VersionFacts;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anySet;
 
@@ -334,6 +336,9 @@ class PackageServiceImplTest {
 		Mockito.verify(this.overrideConfigService, Mockito.atLeastOnce()).saveAll(anySet());
 		Mockito.verify(this.cacheService, Mockito.atLeastOnce()).removeAllPackageVersion();
 		Mockito.verify(this.cacheService, Mockito.atLeast(1)).putPackageVersion(any(), any());
+		Mockito.verify(this.cacheService)
+			.putPackageVersion(Mockito.eq(PackageServiceImpl.INSTALLED_PACKAGE_CACHE_KEY_PREFIX + "4.1.0-QUALIFIER"),
+					any());
 	}
 
 	@Test
@@ -809,8 +814,17 @@ class PackageServiceImplTest {
 		return entity;
 	}
 
+	private void markInstalledInS3(String... versions) {
+		for (String version : versions) {
+			Mockito.when(this.cacheService
+				.getPackageVersion(PackageServiceImpl.INSTALLED_PACKAGE_CACHE_KEY_PREFIX + version))
+				.thenReturn(new PackageVersionEntity());
+		}
+	}
+
 	@Test
 	void should_selectInTheChannelOfTheServer_when_selectingByFacts() {
+		markInstalledInS3("5.0.2", "5.1.0", "5.2.0", "5.3.0-SNAPSHOT", "4.8.0");
 		Mockito.when(this.packageVersionRepository.findAll())
 			.thenReturn(List.of(packageVersion("5.0.2", null, "25"), packageVersion("5.1.0", null, "25"),
 					packageVersion("5.2.0", null, "27"), packageVersion("5.3.0", "-SNAPSHOT", "25"),
@@ -836,7 +850,29 @@ class PackageServiceImplTest {
 	}
 
 	@Test
+	void should_serveOnlyPackagesInS3_when_theDatabaseKnowsMoreVersions() {
+		Mockito.when(this.packageVersionRepository.findAll())
+			.thenReturn(List.of(packageVersion("5.0.0", null, "25"), packageVersion("5.1.0", null, "25")));
+		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionQualifier", "");
+		VersionFacts.Agent agent = VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)");
+		List<String> modules = List.of("java.base", "java.desktop");
+
+		// Only 5.0.0 was in S3 at the last refresh: the newer 5.1.0 is not served
+		markInstalledInS3("5.0.0");
+		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
+			.selectPackageVersionByFacts(agent, modules, null);
+		assertEquals("5.0.0", selection.served().ref().getVersionNumber());
+
+		// No package in S3: the client runs its installed package
+		Mockito.reset(this.cacheService);
+		selection = this.packageService.selectPackageVersionByFacts(agent, modules, null);
+		assertNull(selection.served());
+		assertEquals("no package of this major version is installed on the server", selection.refusal());
+	}
+
+	@Test
 	void should_nameTheOtherChannel_when_theMajorIsOnlyInstalledThere() {
+		markInstalledInS3("5.0.0-SNAPSHOT", "4.8.1");
 		Mockito.when(this.packageVersionRepository.findAll())
 			.thenReturn(List.of(packageVersion("5.0.0", "-SNAPSHOT", "25"), packageVersion("4.8.1", null, null)));
 		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionQualifier", "");

@@ -103,6 +103,10 @@ public class PackageServiceImpl implements PackageService {
 
 	public static final String WEASIS_I18N_VERSION_PROPERTY = "weasis.i18n.version";
 
+	// Prefix of the cache keys of the versions whose package is in S3; the keys of the
+	// 4.x table start with a digit
+	static final String INSTALLED_PACKAGE_CACHE_KEY_PREFIX = "installed:";
+
 	@Value("${weasis.package.version.default.number}")
 	private String defaultPackageVersionNumber;
 
@@ -179,7 +183,8 @@ public class PackageServiceImpl implements PackageService {
 
 		// Refresh cache
 		this.refreshPackageVersionCache(
-				this.determineAvailablePackageVersionMapping(availableWeasisPackageVersions, minimalReleaseVersions));
+				this.determineAvailablePackageVersionMapping(availableWeasisPackageVersions, minimalReleaseVersions),
+				availableWeasisPackageVersions);
 
 		// Load configurations properties in db if not already present
 		this.loadS3ConfigurationPropertiesInDb(availableWeasisPackageVersions);
@@ -243,9 +248,13 @@ public class PackageServiceImpl implements PackageService {
 		String channel = qualifier != null ? qualifier : this.defaultPackageVersionQualifier;
 		String channelToUse = channel == null || channel.isBlank() || Objects.equals(channel, PackageUtil.NO_QUALIFIER)
 				? null : channel;
+		// A version known in the database is served only when its package was in S3 at
+		// the last refresh
 		List<PackageVersionEntity> installed = this.packageVersionRepository.findAll()
 			.stream()
 			.filter(p -> p.getVersionNumber() != null)
+			.filter(p -> this.cacheService.getPackageVersion(
+					INSTALLED_PACKAGE_CACHE_KEY_PREFIX + retrieveVersionFolderName(p)) != null)
 			.toList();
 		List<PackageEvaluator.Candidate<PackageVersionEntity>> candidates = installed.stream()
 			.filter(p -> Objects.equals(channelOf(p), channelToUse))
@@ -1832,10 +1841,12 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Refresh the cache with the built map
+	 * Refresh the cache with the built map and the versions whose package is in S3
 	 * @param availablePackageVersionMapping Map used to refresh the cache
+	 * @param availableWeasisPackageVersions Versions whose package is in S3
 	 */
-	private void refreshPackageVersionCache(Map<String, String> availablePackageVersionMapping) {
+	private void refreshPackageVersionCache(Map<String, String> availablePackageVersionMapping,
+			Set<String> availableWeasisPackageVersions) {
 		// Remove all the values from package version cache
 		this.cacheService.removeAllPackageVersion();
 
@@ -1845,6 +1856,13 @@ public class PackageServiceImpl implements PackageService {
 				// Retrieve the entity corresponding to the value in the DB and set the
 				// entity in the cache
 				this.cacheService.putPackageVersion(key, this.retrievePackageVersionEntity(value));
+			}
+		});
+
+		availableWeasisPackageVersions.stream().filter(Objects::nonNull).forEach(version -> {
+			PackageVersionEntity entity = this.retrievePackageVersionEntity(version);
+			if (entity != null) {
+				this.cacheService.putPackageVersion(INSTALLED_PACKAGE_CACHE_KEY_PREFIX + version, entity);
 			}
 		});
 	}

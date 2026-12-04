@@ -1205,6 +1205,21 @@ class LaunchPreferenceServiceImplTest {
 	}
 
 	@Test
+	void should_letAWeasis4ClientRunItsInstalledPackage_when_noPackageIsOnTheServer() {
+		when(this.packageServiceMock.retrieveAvailablePackageVersionToUse(any(), any())).thenReturn(null);
+
+		MultiValueMap<String, String> map = assertDoesNotThrow(
+				() -> this.launchPreferenceService.buildLaunchConfiguration(new LinkedMultiValueMap<>(), "user", "host",
+						"config", "4.8.1", "Weasis/4.8.1 (Linux; 7.0.0; amd64; pf:default; rv:4.8.1) Java/24", null));
+
+		assertEquals("true", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
+		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PACKAGE_VERSION));
+		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID));
+		assertTrue(map.get(PreferredType.PROPERTY.getCode())
+			.contains("weasis.package.refused no package of this version is installed on the server"));
+	}
+
+	@Test
 	void should_refuseWithTheParseError_when_theAgentOfAWeasis5ClientIsUnreadable() {
 		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(
 				new LinkedMultiValueMap<>(), "user", "host", "config", "5.0.1",

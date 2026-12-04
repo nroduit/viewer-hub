@@ -23,7 +23,6 @@ import org.springframework.util.MultiValueMap;
 import org.viewer.hub.back.controller.exception.ConstraintException;
 import org.viewer.hub.back.controller.exception.ParameterException;
 import org.viewer.hub.back.controller.exception.TechnicalException;
-import org.viewer.hub.back.controller.exception.WeasisException;
 import org.viewer.hub.back.entity.GroupEntity;
 import org.viewer.hub.back.entity.LaunchConfigEntity;
 import org.viewer.hub.back.entity.LaunchEntity;
@@ -36,8 +35,6 @@ import org.viewer.hub.back.entity.comparator.TargetOrderComparator;
 import org.viewer.hub.back.enums.LaunchConfigType;
 import org.viewer.hub.back.enums.PreferredType;
 import org.viewer.hub.back.enums.TargetType;
-import org.viewer.hub.back.enums.WeasisLevelMessageType;
-import org.viewer.hub.back.model.weasis.WeasisMessage;
 import org.viewer.hub.back.repository.LaunchConfigRepository;
 import org.viewer.hub.back.repository.LaunchPreferredRepository;
 import org.viewer.hub.back.repository.LaunchRepository;
@@ -48,7 +45,6 @@ import org.viewer.hub.back.service.I18nService;
 import org.viewer.hub.back.service.LaunchPreferenceService;
 import org.viewer.hub.back.service.OverrideConfigService;
 import org.viewer.hub.back.service.PackageService;
-import org.viewer.hub.back.util.JacksonUtil;
 import org.viewer.hub.back.util.MultiValueMapUtil;
 import org.viewer.hub.back.util.PackageEvaluator;
 import org.viewer.hub.back.util.PackageUtil;
@@ -214,8 +210,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	public void fillFreeMarkerMapForLaunchPackageGroupToUse(PackageVersionEntity packageVersion,
 			LaunchConfigEntity launchConfig, List<TargetEntity> groups,
 			MultiValueMap<String, String> launchProperties) {
-		// Package version never null otherwise should have thrown an exception before:
-		// set directly the package version
+		// Never null: without a package, the launch carries no package properties
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID, packageVersion.getId().toString());
 		launchProperties.add(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME,
 				packageVersion.getVersionNumber() + packageVersion.getQualifier());
@@ -431,10 +426,10 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 		// Retrieve the package version
 		packageVersionEntityToReturn = this.packageService.retrieveAvailablePackageVersionToUse(version, qualifier);
 
-		// Throw an exception if packageVersion not found
+		// No package on the server: the client runs its installed package
 		if (packageVersionEntityToReturn == null) {
-			throw new WeasisException(JacksonUtil.serializeIntoJson(new WeasisMessage("Package version",
-					"Version not installed on server", WeasisLevelMessageType.WARN)));
+			this.fillPackageRefusal(launchPropertiesMap, "no package of this version is installed on the server");
+			return null;
 		}
 
 		// Set in the variables of freemarker. When the version is build-stamped, pin the

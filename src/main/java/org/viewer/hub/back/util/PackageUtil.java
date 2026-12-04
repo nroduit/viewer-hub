@@ -49,7 +49,7 @@ public class PackageUtil {
 	/** Set in the freemarker model when no package can be served to the client. */
 	public static final String FREEMARKER_PACKAGE_REFUSED = "packageRefused";
 
-	/** Launch property carrying the reason of a refusal to a Weasis 5 client. */
+	/** Launch property carrying the reason why no package is served to the client. */
 	public static final String WEASIS_PACKAGE_REFUSED_PROPERTY = "weasis.package.refused";
 
 }
