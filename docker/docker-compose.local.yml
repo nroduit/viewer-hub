@@ -12,27 +12,31 @@ services:
   # Postgres SQL for Viewer Hub
   viewer-hub-db:
     environment:
-      POSTGRES_DB: viewer-hub
-      POSTGRES_USER: viewer-hub
-      POSTGRES_PASSWORD: viewer-hub
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
 
   # RustFS for using S3 cloud storage API
   rustfs-storage:
     environment:
-      RUSTFS_ACCESS_KEY: viewer-hub
-      RUSTFS_SECRET_KEY: viewer-hub
+      RUSTFS_ACCESS_KEY: ${ADMIN_USER}
+      RUSTFS_SECRET_KEY: ${ADMIN_PASSWORD}
     volumes:
       - rustfs_storage:/data
 
   # Nexus to store Weasis bundles (weasis-native.zip)
   nexus:
+    environment:
+      NEXUS_SECURITY_RANDOMPASSWORD: "false"
+      NEXUS_SECURITY_INITIAL_PASSWORD: ${ADMIN_PASSWORD}
     volumes:
       - nexus-data:/sonatype-work
 
-  # Create the bucket and the access key of ViewerHub with the RustFS client
+  # Creates the bucket and the access key of ViewerHub with the RustFS client.
+  # One-shot job that scripts/stack.sh runs once the services are healthy; it does nothing when the bucket exists.
   create-bucket:
     image: rustfs/rustfs:1.0.7
-    container_name: create-s3-bucket
+    profiles: [ setup ]
     depends_on:
       rustfs-storage:
         condition: service_healthy
@@ -40,10 +44,11 @@ services:
       - ./readwrite-policy.json:/tmp/readwrite-policy.json:ro
     entrypoint: >
       /bin/sh -c "
-      rc alias set rustfs http://rustfs-storage:9000 viewer-hub viewer-hub >/dev/null &&
-      if ! rc bucket list rustfs/viewer-hub-bucket >/dev/null 2>&1; then
-        rc bucket create rustfs/viewer-hub-bucket &&
-        rc admin service-account create rustfs access-key secret-key --policy /tmp/readwrite-policy.json;
+      rc alias set rustfs http://rustfs-storage:9000 ${ADMIN_USER} ${ADMIN_PASSWORD} >/dev/null &&
+      if ! rc bucket list rustfs/${S3_BUCKET_NAME} >/dev/null 2>&1; then
+        sed 's/viewer-hub-bucket/${S3_BUCKET_NAME}/g' /tmp/readwrite-policy.json > /tmp/policy.json &&
+        rc bucket create rustfs/${S3_BUCKET_NAME} &&
+        rc admin service-account create rustfs ${S3_ACCESS_KEY} ${S3_SECRET_KEY} --policy /tmp/policy.json;
       fi
       "
 

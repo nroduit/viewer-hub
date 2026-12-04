@@ -11,9 +11,9 @@ services:
     environment:
       POSTGRES_DB: keycloak_db
       POSTGRES_USER: keycloak_db_user
-      POSTGRES_PASSWORD: keycloak_db_password
+      POSTGRES_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U keycloak_db_user -d keycloak_db" ]
+      test: [ "CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\"" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -31,14 +31,17 @@ services:
       KC_HTTP_ENABLED: true
       KC_HOSTNAME_STRICT_HTTPS: false
       KC_HEALTH_ENABLED: true
-      KC_BOOTSTRAP_ADMIN_USERNAME: admin
-      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+      KC_BOOTSTRAP_ADMIN_USERNAME: ${ADMIN_USER}
+      KC_BOOTSTRAP_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
+      # Read by the placeholders of the realm import (user of ViewerHub)
+      ADMIN_USER: ${ADMIN_USER}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD}
       KC_DB: postgres
       KC_DB_URL: jdbc:postgresql://keycloak-db/keycloak_db
       KC_DB_USERNAME: keycloak_db_user
-      KC_DB_PASSWORD: keycloak_db_password
+      KC_DB_PASSWORD: ${KEYCLOAK_DB_PASSWORD}
     volumes:
-      - ./keycloak/import.json:/opt/keycloak/data/import/viewer-hub-realm.json
+      - ./keycloak/import.json:/opt/keycloak/data/import/viewer-hub-realm.json:ro
     ports:
       - "8085:8080"
     restart: always

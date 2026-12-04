@@ -25,3 +25,6 @@ pnpm-lock.yaml
 /src/main/bundles/
 /.run/
 /vite.generated.ts
+
+# Local settings of the docker stack
+docker/.env

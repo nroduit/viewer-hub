@@ -18,8 +18,8 @@ services:
       IID_PATIENT_URL: ${IID_PATIENT_URL}
       IID_URL_TARGET: _self
     volumes:
-      - /var/local/dcm4chee-arc/ldap:/var/lib/openldap/openldap-data
-      - /var/local/dcm4chee-arc/slapd.d:/etc/openldap/slapd.d
+      - ${DCM4CHEE_DATA_DIR}/ldap:/var/lib/openldap/openldap-data
+      - ${DCM4CHEE_DATA_DIR}/slapd.d:/etc/openldap/slapd.d
     healthcheck:
       test: [ "CMD", "nc", "-z", "localhost", "389" ]
       interval: 10s
@@ -40,13 +40,13 @@ services:
     environment:
       POSTGRES_DB: pacsdb
       POSTGRES_USER: pacs
-      POSTGRES_PASSWORD: pacs
+      POSTGRES_PASSWORD: ${PACS_DB_PASSWORD}
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-      - /var/local/dcm4chee-arc/db:/var/lib/postgresql/data
+      - ${DCM4CHEE_DATA_DIR}/db:/var/lib/postgresql/data
     healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U pacs -d pacsdb" ]
+      test: [ "CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\"" ]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -71,11 +71,11 @@ services:
     environment:
       POSTGRES_DB: pacsdb
       POSTGRES_USER: pacs
-      POSTGRES_PASSWORD: pacs
+      POSTGRES_PASSWORD: ${PACS_DB_PASSWORD}
       WILDFLY_CHOWN: /storage
       WILDFLY_WAIT_FOR: ldap:389 db:5432
-      WILDFLY_ADMIN_USER: root
-      WILDFLY_ADMIN_PASSWORD: changeit
+      WILDFLY_ADMIN_USER: ${ADMIN_USER}
+      WILDFLY_ADMIN_PASSWORD: ${ADMIN_PASSWORD}
     depends_on:
       ldap:
         condition: service_healthy
@@ -84,8 +84,8 @@ services:
     volumes:
       - /etc/localtime:/etc/localtime:ro
       - /etc/timezone:/etc/timezone:ro
-      - /var/local/dcm4chee-arc/wildfly:/opt/wildfly/standalone
-      - /var/local/dcm4chee-arc/storage:/storage
+      - ${DCM4CHEE_DATA_DIR}/wildfly:/opt/wildfly/standalone
+      - ${DCM4CHEE_DATA_DIR}/storage:/storage
     healthcheck:
       # WildFly HTTP listener up = archive deployed; TCP probe avoids guessing an endpoint
       test: [ "CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/8080" ]
@@ -94,6 +94,3 @@ services:
       retries: 10
       start_period: 180s
 
-volumes:
-  ldap_data:
-  ldap_config:

@@ -9,22 +9,7 @@
 #  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
 #
 #
+# Kept for existing habits: same as "stack.sh stop" (the former "local" argument is accepted and ignored).
 
-ENVIRONMENT=${1:-local} # Default value is local
-
-case "$ENVIRONMENT" in
-  local)
-    docker compose -p imaging_hub -f docker-compose.yml -f docker-compose.local.yml down
-    ;;
-  unsecure)
-    docker compose -p imaging_hub -f docker-compose.yml -f docker-compose.unsecure.yml down
-    ;;
-  secure)
-    docker compose -p imaging_hub -f docker-compose.yml -f docker-compose.secure.yml down
-    ;;
-  *)
-    echo "Usage: $0 {local|unsecure|secure}"
-    echo "Default value is local"
-    exit 1
-    ;;
-esac
+[[ "${1:-local}" == "local" ]] || { echo "Only the local stack exists; see stack.sh" >&2; exit 1; }
+exec "$(dirname "${BASH_SOURCE[0]}")/stack.sh" stop

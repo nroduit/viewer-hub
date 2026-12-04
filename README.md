@@ -34,20 +34,23 @@ https://weasis.org/en/viewer-hub/index.html
 
 ## Launch the different containers in local
 
-If you want to launch all the containers:
-
-- Via the terminal, go to the folder "docker": cd docker
-
-- Launch via the following docker command:
-```
-docker compose -p imaging_hub -f docker-compose.yml -f docker-compose.local.yml up -d
-```
-
-- Or launch via this command script:
+The script `docker/scripts/stack.sh` manages all the containers except ViewerHub, which runs from the IDE:
 
 ```bash
-  cd docker && ./scripts/start.sh local
+cd docker
+./scripts/stack.sh start    # start and wait until every service is healthy, then show the URLs and logins
+./scripts/stack.sh stop     # stop; the data is kept
+./scripts/stack.sh reset    # remove the containers and all the data (volumes and dcm4chee folder)
+./scripts/stack.sh status   # state of the containers
+./scripts/stack.sh logs     # follow the logs (add a service name for one service)
+./scripts/stack.sh info     # URLs and logins
 ```
+
+`./scripts/start.sh` and `./scripts/stop.sh` remain as shortcuts.
+
+The settings and logins come from `docker/.env`, which the first start creates from `docker/.env.example`.
+One login opens every web console: ViewerHub, Keycloak, RustFS, WildFly and Nexus (`admin` / `viewer-hub` by default).
+After changing `docker/.env`, run `./scripts/stack.sh reset` and `start` so that every component is initialized with the new values.
 
 ## RustFS
 
@@ -55,40 +58,21 @@ The service "create-bucket" in docker-compose.local.yml will launch the creation
 
 It is also possible to create the bucket/access key manually:
 
-- Access to the RustFS console:
-```
-http://localhost:9090
-```
-with
-
-```
-User: viewer-hub
-Password: viewer-hub
-```
+- Access to the RustFS console at <http://localhost:9090> with the login of `docker/.env`.
 
 - Once logged in, create the bucket "viewer-hub-bucket".
 - Then create the access key "access-key" with the secret key "secret-key" and the policy of `docker/readwrite-policy.json`.
 
 ## Keycloak
 
-In order to access to the keycloak console:
-
-```
-http://localhost:8085
-```
-with
-
-```
-User: admin
-Password: admin
-```
+Access the Keycloak console at <http://localhost:8085> with the login of `docker/.env`.
 
 When launching Keycloak with the docker-compose file keycloak.yml in the docker folder, a configuration is directly imported in the keycloak container.
 This configuration will create:
 
 - a realm "viewer-hub"
 - a client "viewer-hub" in order for the manager to connect with the authorization grant type "authorization_code"
-- a user "viewer-hub-user" which will have a role "admin" associated in order to access to the different "secured" views of the application
+- a user with the login of `docker/.env` and the role "admin", in order to access the "secured" views of the application
 
 ## Dcm4chee
 
@@ -112,9 +96,7 @@ In order to access to the pacs orthanc:
 http://localhost:8042
 ```
 
-Use the following credentials:
-- User: `orthanc-user`
-- Password: `password`
+Orthanc has no login in the local stack (`AuthenticationEnabled` is false in `docker/orthanc/orthanc.json`).
 
 As an example, you can import the file "dicom-example" located in the folders "docker -> dicom-examples" by using the orthanc interface.
 ("Upload" -> "Select files to upload" and then "Start the upload")
@@ -151,12 +133,7 @@ In order to access to viewer-hub:
 ```
 http://localhost:8081
 ```
-with
-
-```
-User: viewer-hub-user
-Password: password
-```
+with the login of `docker/.env` (`admin` / `viewer-hub` by default).
 
 ## Eureka
 

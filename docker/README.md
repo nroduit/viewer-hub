@@ -25,23 +25,26 @@ This stack includes the following services:
 - Docker (20.10+)
 - Docker Compose CLI
 
-## Configurations
+## Usage
 
-This stack supports multiple configurations:
+The stack includes every service except viewer-hub, which runs from the IDE.
 
-- **Debug (`local`)**: Includes all the required stack except viewer-hub and uses local volumes.
-- **Unsecure (`unsecure`)**: Enables HTTP and uses development-grade settings. dcm4chee and viewer-hub services have no authentication.
-- **Secure (`secure`)**: Enables HTTPS and uses production-grade settings. dcm4chee and viewer-hub services have authentication.
+```bash
+./scripts/stack.sh start    # start and wait until every service is healthy, then show the URLs and logins
+./scripts/stack.sh stop     # stop; the data is kept
+./scripts/stack.sh reset    # remove the containers and all the data (add -y to skip the confirmation)
+./scripts/stack.sh status   # state of the containers
+./scripts/stack.sh logs     # follow the logs (add a service name for one service)
+./scripts/stack.sh info     # URLs and logins
+```
 
-### Usage
+## Settings and logins
 
-Run the following commands based on the environment:
+All the settings and credentials are in `.env`, which the first start creates from `.env.example`; `.env` is not committed.
+One login opens every web console: viewer-hub, Keycloak, RustFS, WildFly and Nexus (`admin` / `viewer-hub` by default; Nexus always names its administrator `admin`).
+dcm4chee, Orthanc and OHIF have no login in this stack.
 
-- **For debugging viewer-hub**:
-  ```bash
-  ./scripts/start.sh local
-  ```
-  And then run viewer-hub from your IDE
+The databases and the keys keep the values they had at their first start: after changing `.env`, run `reset` and then `start`.
 
 ## RustFS
 
@@ -50,10 +53,7 @@ It is used to store resources required by the different versions of Weasis.
 
 Access the RustFS console at: http://localhost:9090
 
-Use the following credentials:
-
-- User: `viewer-hub`
-- Password: `viewer-hub`
+Use the login of `.env`.
 
 ## Eureka
 
@@ -68,10 +68,7 @@ Keycloak is an open-source identity and access management server used to authent
 
 Access the Keycloak console at: http://localhost:8085
 
-Use the following credentials:
-
-- User: `admin`
-- Password: `admin`
+Use the login of `.env`.
 
 ## Dcm4chee
 
@@ -79,16 +76,13 @@ Dcm4chee is a PACS server that enables storing and retrieving medical images.
 
 Access the dcm4chee console at: http://localhost:8080/dcm4chee-arc/ui2/en/study/study
 
-For secure mode, access the dcm4chee console at: https://localhost:8443/dcm4chee-arc/ui2/en/study/study Use the following credentials:
-
-- User: `admin`
-- Password: `changeit`
+The WildFly console of dcm4chee is at <https://localhost:9993> (self-signed certificate), with the login of `.env`.
 
 ## Nexus
 
 Nexus is used to store weasis bundles in order to import them in the viewer-hub server.
 
-Nexus console is accessible at this address: http://localhost:8086/
+Nexus console is accessible at this address: http://localhost:8086/, with the user `admin` and the password of `.env`.
 
 ## Viewer Hub
 
@@ -96,10 +90,7 @@ Viewer Hub is a web application that manages the resources required by the diffe
 
 Access the Viewer Hub console at: http://localhost:8081
 
-Use the following credentials:
-
-- User: `viewer-hub-user`
-- Password: `password`
+Use the login of `.env`.
 
 ## Launch Weasis from your own web application
 
