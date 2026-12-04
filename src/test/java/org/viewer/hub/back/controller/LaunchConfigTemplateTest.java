@@ -99,4 +99,26 @@ class LaunchConfigTemplateTest {
 		assertTrue(xml.contains("name=\"weasis.user\" value=\"user\""), xml);
 	}
 
+	/**
+	 * A Weasis 5 package that carries its translations is read from its own codebase: a
+	 * release client loads only the translation packages its signed integrity list names.
+	 */
+	@Test
+	void should_readTheTranslationsOfThePackage_when_itCarriesThem() throws Exception {
+		Map<String, Object> model = model();
+		model.put(PackageUtil.FREEMARKER_I18N_BUNDLED, "true");
+		model.put("pro", new String[] {});
+
+		String xml = render(model);
+
+		assertTrue(xml.contains(
+				"<property name=\"weasis.i18n\" value=\"http://hub.lan/weasis/package/5.1.0/build-1/bundle-i18n\" />"),
+				xml);
+		assertFalse(xml.contains("/weasis/i18n/"), xml);
+
+		// Otherwise the distribution uploaded apart
+		model.remove(PackageUtil.FREEMARKER_I18N_BUNDLED);
+		assertTrue(render(model).contains("value=\"http://hub.lan/weasis/i18n/5.0.0\""), render(model));
+	}
+
 }

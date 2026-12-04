@@ -43,7 +43,6 @@ services:
       POSTGRES_PASSWORD: ${PACS_DB_PASSWORD}
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - ${DCM4CHEE_DATA_DIR}/db:/var/lib/postgresql/data
     healthcheck:
       test: [ "CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\"" ]
@@ -83,7 +82,6 @@ services:
         condition: service_healthy
     volumes:
       - /etc/localtime:/etc/localtime:ro
-      - /etc/timezone:/etc/timezone:ro
       - ${DCM4CHEE_DATA_DIR}/wildfly:/opt/wildfly/standalone
       - ${DCM4CHEE_DATA_DIR}/storage:/storage
     healthcheck:

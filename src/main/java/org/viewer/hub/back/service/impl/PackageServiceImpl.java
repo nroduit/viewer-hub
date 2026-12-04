@@ -159,6 +159,12 @@ public class PackageServiceImpl implements PackageService {
 
 	private final PackageSignatureVerifier packageSignatureVerifier;
 
+	/** Whether the packages carry their translation packages, by id and build */
+	private final Map<String, Boolean> bundledTranslations = new ConcurrentHashMap<>();
+
+	/** The list of the translation packages of a weasis-i18n distribution */
+	private static final String BUILD_NUMBER_FILE = "buildNumber.properties";
+
 	/** The signed base.json of the packages, by id and build */
 	private final Map<String, SignedPackage> signedPackages = new ConcurrentHashMap<>();
 
@@ -297,6 +303,19 @@ public class PackageServiceImpl implements PackageService {
 		packageVersion.setIntegrity(signedPackage.get().integrity());
 		packageVersion.setIntegrityKey(signedPackage.get().keyId());
 		return true;
+	}
+
+	@Override
+	public boolean hasBundledTranslations(PackageVersionEntity packageVersionEntity) {
+		if (packageVersionEntity == null || !this.shouldUseJsonParsing(packageVersionEntity)) {
+			return false;
+		}
+		String cacheKey = packageVersionEntity.getId() + "/" + packageVersionEntity.getBuildId();
+		return this.bundledTranslations.computeIfAbsent(cacheKey,
+				k -> this.s3Service.doesS3KeyExists(PathUrlUtil.pathWithS3Separator(Paths
+					.get(this.retrieveBuildFolderKey(retrieveVersionFolderName(packageVersionEntity),
+							packageVersionEntity.getBuildId()), PackageUtil.BUNDLE_I18N_FOLDER, BUILD_NUMBER_FILE)
+					.toString())));
 	}
 
 	@Override

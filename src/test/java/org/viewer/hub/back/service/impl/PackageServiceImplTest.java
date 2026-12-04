@@ -1164,4 +1164,24 @@ class PackageServiceImplTest {
 		Mockito.verify(this.s3Service, Mockito.times(1)).retrieveS3Object(baseJsonKey);
 	}
 
+	@Test
+	void should_findTheTranslationsAPackageCarries_once_perBuild() {
+		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisPackagePath", "packages");
+		PackageVersionEntity packageVersion = new PackageVersionEntity();
+		packageVersion.setId(5L);
+		packageVersion.setVersionNumber("5.0.0");
+		packageVersion.setBuildId("b1");
+		String key = "packages/5.0.0/b1/bundle-i18n/buildNumber.properties";
+		Mockito.when(this.s3Service.doesS3KeyExists(key)).thenReturn(true);
+
+		Assertions.assertTrue(this.packageService.hasBundledTranslations(packageVersion));
+		Assertions.assertTrue(this.packageService.hasBundledTranslations(packageVersion));
+		Mockito.verify(this.s3Service, Mockito.times(1)).doesS3KeyExists(key);
+		// A 4.x package keeps the distribution uploaded apart
+		PackageVersionEntity legacy = new PackageVersionEntity();
+		legacy.setId(4L);
+		legacy.setVersionNumber("4.6.0");
+		Assertions.assertFalse(this.packageService.hasBundledTranslations(legacy));
+	}
+
 }

@@ -35,6 +35,16 @@ public class PackageUtil {
 
 	public static final String FREEMARKER_PROPERTIES_I18N_VERSION = "i18nVersion";
 
+	/**
+	 * Set when the Weasis 5 package carries its translation packages (bundle-i18n): the
+	 * client then reads them from the codebase of the package, the very packages its signed
+	 * integrity list names
+	 */
+	public static final String FREEMARKER_I18N_BUNDLED = "i18nBundled";
+
+	/** The folder of the translation packages in a native package */
+	public static final String BUNDLE_I18N_FOLDER = "bundle-i18n";
+
 	public static final String CURRENT_BUILD_POINTER_FILE = "current";
 
 	/**

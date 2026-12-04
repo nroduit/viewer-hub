@@ -126,6 +126,15 @@ public interface PackageService {
 	void deleteMappingMinimalVersionFile();
 
 	/**
+	 * Whether a Weasis 5 package carries its translation packages (bundle-i18n with its
+	 * buildNumber.properties), read once per package and build.
+	 * @param packageVersionEntity package version
+	 * @return true when the client can read the translations from the codebase of the
+	 * package
+	 */
+	boolean hasBundledTranslations(PackageVersionEntity packageVersionEntity);
+
+	/**
 	 * The signed base.json of a package, read from S3 and verified with the trusted package
 	 * keys when a configuration is served, never taken from the database: the integrity
 	 * object and the properties the package was signed with.

@@ -230,6 +230,11 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 			}
 		}
 		launchProperties.add(PackageUtil.FREEMARKER_PROPERTIES_I18N_VERSION, i18nSegment);
+		// A Weasis 5 package that carries its translations: the client reads those, the ones
+		// its signed integrity list names, rather than a distribution uploaded apart
+		if (this.packageService.hasBundledTranslations(packageVersion)) {
+			launchProperties.add(PackageUtil.FREEMARKER_I18N_BUNDLED, Boolean.TRUE.toString());
+		}
 
 		if (launchConfig == null) {
 			this.fillFreeMarkerPropertiesDefaultLaunchConfig(launchProperties);

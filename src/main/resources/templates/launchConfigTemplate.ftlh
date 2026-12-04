@@ -55,8 +55,10 @@
 		<property name="weasis.user" value="${user?trim}" />
 		</#if>
 
-		<!-- i18n version property -->
-		<#if i18nVersion?has_content && !(packageRefused??)>
+		<!-- i18n: the translations a Weasis 5 package carries (those its signed integrity list names), else the uploaded distribution -->
+		<#if i18nBundled?? && !(packageRefused??)>
+		<property name="weasis.i18n" value="${cdb!?trim}/bundle-i18n" />
+		<#elseif i18nVersion?has_content && !(packageRefused??)>
 		<property name="weasis.i18n" value="${viewerHubServerUrl}/weasis/i18n/${i18nVersion!?trim}" />
 		</#if>
 
