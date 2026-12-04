@@ -13,6 +13,7 @@ package org.viewer.hub.back.service.impl;
 
 import jakarta.validation.constraints.NotNull;
 import org.assertj.core.api.AssertionsForClassTypes;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
@@ -938,6 +939,40 @@ class PackageServiceImplTest {
 			.checkWeasisNativeVersionToUpload(new ByteArrayInputStream(zip.toByteArray()));
 
 		assertThat(version).isEqualTo("5.0.0-SNAPSHOT");
+	}
+
+	/**
+	 * The group configurations are rebuilt from properties: the integrity object of the
+	 * package is read once from its base.json in S3, then kept with the version.
+	 */
+	@Test
+	void should_recordTheIntegrityOfThePackage_when_refreshingTheRequirements() {
+		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisPackagePath", "packages");
+		PackageVersionEntity packageVersion = new PackageVersionEntity();
+		packageVersion.setId(5L);
+		packageVersion.setVersionNumber("5.0.0");
+		packageVersion.setQualifier("-SNAPSHOT");
+		packageVersion.setBuildId("b1");
+		LaunchConfigEntity defaultLaunchConfig = new LaunchConfigEntity();
+		defaultLaunchConfig.setId(1L);
+		Mockito.when(this.launchConfigRepository.findOptionalByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode()))
+			.thenReturn(Optional.of(defaultLaunchConfig));
+		Mockito.when(this.packageVersionRepository.findAll()).thenReturn(List.of(packageVersion));
+		String baseJsonKey = "packages/5.0.0-SNAPSHOT/b1/conf/base.json";
+		Mockito.when(this.s3Service.doesS3KeyExists(baseJsonKey)).thenReturn(true);
+		Mockito.when(this.s3Service.retrieveS3Object(baseJsonKey))
+			.thenAnswer(invocation -> this.getClass().getResourceAsStream("/weasis/weasis5/base.json"));
+
+		ReflectionTestUtils.invokeMethod(this.packageService, "refreshPackageRequirements");
+
+		Assertions.assertTrue(packageVersion.getIntegrity().startsWith("{\"algorithm\":\"sha256\""),
+				packageVersion.getIntegrity());
+		Assertions.assertTrue(packageVersion.getIntegrity().contains("\"weasis-launcher.jar\""));
+		Mockito.verify(this.packageVersionRepository).saveAll(List.of(packageVersion));
+
+		// Read once: a second refresh does not ask S3 again
+		ReflectionTestUtils.invokeMethod(this.packageService, "refreshPackageRequirements");
+		Mockito.verify(this.s3Service, Mockito.times(1)).retrieveS3Object(baseJsonKey);
 	}
 
 }

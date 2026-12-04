@@ -23,6 +23,7 @@
 				<!-- ${r'${svr}'} = weasis.server.url = '${svr!}' -->
 				<!-- ${r'${cdb}'} = weasis.codebase.url = '${cdb!}' -->
 				<!-- ${r'${cfg}'} = felix.config.properties = '${cfg!}'  -->
+				<!-- ${r'${cfg5}'} = weasis.config.properties = '${cfg5!}'  -->
 				<!-- ######################################################################## -->
 			</#if>
 		</#macro>
@@ -32,6 +33,7 @@
 		<#-- Re interpret placeHolders for final assignment -->
 		<@'<#assign cdb = "${cdb!?trim}">'?interpret />
 		<@'<#assign cfg = "${cfg!?trim}">'?interpret />
+		<@'<#assign cfg5 = "${cfg5!?trim}">'?interpret />
 
 		<@show_marker/>
 
@@ -40,11 +42,11 @@
 		<#-- No package for this client (the reason is among the properties): no codebase, the client runs its installed package -->
 		<#if !(packageRefused??)>
 		<#assign "weasis.codebase.url" = cdb!>
-		<#assign "felix.config.properties" = cfg!>
+		<#-- Weasis 5 reads weasis.config.properties at a path ending with base.json, the 4.x clients felix.config.properties -->
+		<#assign "felix.config.properties" = (configPropertyName?? && configPropertyName == "weasis.config.properties")?then(cfg5!, cfg!)>
 
 		<#--note following interpret shouldn't be required -->
 		<property name="weasis.codebase.url" value= "<@weasis\.codebase\.url?interpret/>" />
-		<#-- Weasis 5 reads weasis.config.properties, the 4.x clients felix.config.properties -->
 		<property name="${configPropertyName!'felix.config.properties'}" value="<@felix\.config\.properties?interpret/>" />
 		</#if>
 

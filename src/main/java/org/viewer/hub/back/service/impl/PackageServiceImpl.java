@@ -195,8 +195,8 @@ public class PackageServiceImpl implements PackageService {
 
 	/**
 	 * Fill the requirements and the i18n version of the packages that declare them in
-	 * their default configuration (weasis.requires.*, weasis.i18n.version) and have none
-	 * recorded yet.
+	 * their default configuration (weasis.requires.*, weasis.i18n.version), and the
+	 * integrity object of their base.json, when none is recorded yet.
 	 */
 	private void refreshPackageRequirements() {
 		LaunchConfigEntity defaultLaunchConfig = this.launchConfigRepository
@@ -207,36 +207,73 @@ public class PackageServiceImpl implements PackageService {
 		}
 		List<PackageVersionEntity> toSave = new ArrayList<>();
 		for (PackageVersionEntity packageVersion : this.packageVersionRepository.findAll()) {
-			if (packageVersion.getRequiresJdk() != null && packageVersion.getI18nVersion() != null) {
-				continue;
-			}
-			OverrideConfigEntity defaultConfig = this.overrideConfigService
-				.retrieveDefaultGroupProperties(packageVersion.getId(), defaultLaunchConfig.getId());
-			if (defaultConfig == null || defaultConfig.getWeasisPropertyEntities() == null) {
-				continue;
-			}
-			Map<String, String> values = new HashMap<>();
-			defaultConfig.getWeasisPropertyEntities()
-				.stream()
-				.filter(p -> p.getCode() != null && p.getValue() != null)
-				.forEach(p -> values.putIfAbsent(p.getCode(), p.getValue()));
-			boolean changed = false;
-			if (packageVersion.getRequiresJdk() == null && values.containsKey(PackageEvaluator.REQUIRES_JDK)) {
-				packageVersion.setRequiresJdk(values.get(PackageEvaluator.REQUIRES_JDK));
-				packageVersion.setRequiresModules(values.get(PackageEvaluator.REQUIRES_MODULES));
-				packageVersion.setRequiresBootstrap(values.get(PackageEvaluator.REQUIRES_BOOTSTRAP));
-				changed = true;
-			}
-			if (packageVersion.getI18nVersion() == null && values.containsKey(WEASIS_I18N_VERSION_PROPERTY)) {
-				packageVersion.setI18nVersion(values.get(WEASIS_I18N_VERSION_PROPERTY));
-				changed = true;
-			}
-			if (changed) {
+			boolean integrityRead = this.refreshPackageIntegrity(packageVersion);
+			if (this.refreshPackageRequirements(packageVersion, defaultLaunchConfig) || integrityRead) {
 				toSave.add(packageVersion);
 			}
 		}
 		if (!toSave.isEmpty()) {
 			this.packageVersionRepository.saveAll(toSave);
+		}
+	}
+
+	private boolean refreshPackageRequirements(PackageVersionEntity packageVersion,
+			LaunchConfigEntity defaultLaunchConfig) {
+		if (packageVersion.getRequiresJdk() != null && packageVersion.getI18nVersion() != null) {
+			return false;
+		}
+		OverrideConfigEntity defaultConfig = this.overrideConfigService
+			.retrieveDefaultGroupProperties(packageVersion.getId(), defaultLaunchConfig.getId());
+		if (defaultConfig == null || defaultConfig.getWeasisPropertyEntities() == null) {
+			return false;
+		}
+		Map<String, String> values = new HashMap<>();
+		defaultConfig.getWeasisPropertyEntities()
+			.stream()
+			.filter(p -> p.getCode() != null && p.getValue() != null)
+			.forEach(p -> values.putIfAbsent(p.getCode(), p.getValue()));
+		boolean changed = false;
+		if (packageVersion.getRequiresJdk() == null && values.containsKey(PackageEvaluator.REQUIRES_JDK)) {
+			packageVersion.setRequiresJdk(values.get(PackageEvaluator.REQUIRES_JDK));
+			packageVersion.setRequiresModules(values.get(PackageEvaluator.REQUIRES_MODULES));
+			packageVersion.setRequiresBootstrap(values.get(PackageEvaluator.REQUIRES_BOOTSTRAP));
+			changed = true;
+		}
+		if (packageVersion.getI18nVersion() == null && values.containsKey(WEASIS_I18N_VERSION_PROPERTY)) {
+			packageVersion.setI18nVersion(values.get(WEASIS_I18N_VERSION_PROPERTY));
+			changed = true;
+		}
+		return changed;
+	}
+
+	/**
+	 * Read the integrity object of the base.json of a package once per build: the group
+	 * configurations are rebuilt from properties, so this is the only place it survives.
+	 * @return true when the integrity of the package has been recorded
+	 */
+	private boolean refreshPackageIntegrity(PackageVersionEntity packageVersion) {
+		if (packageVersion.getIntegrity() != null) {
+			return false;
+		}
+		if (!this.shouldUseJsonParsing(packageVersion)) {
+			packageVersion.setIntegrity("");
+			return true;
+		}
+		String versionFolder = packageVersion.getVersionNumber() + Objects.toString(packageVersion.getQualifier(), "");
+		String key = PathUrlUtil.pathWithS3Separator(Paths
+			.get(this.retrieveConfigFolderKey(versionFolder, packageVersion.getBuildId()),
+					PropertiesFileName.BASE_JSON_FILENAME)
+			.toString());
+		if (!this.s3Service.doesS3KeyExists(key)) {
+			return false;
+		}
+		try (InputStream inputStream = this.s3Service.retrieveS3Object(key)) {
+			packageVersion.setIntegrity(JacksonUtil.extractIntegrity(inputStream));
+			return true;
+		}
+		catch (IOException | JacksonException e) {
+			LOG.warn("Cannot read the integrity of the package {}: {}", versionFolder, e.getMessage());
+			return false;
 		}
 	}
 
@@ -1256,6 +1293,7 @@ public class PackageServiceImpl implements PackageService {
 				existing.setRequiresJdk(null);
 				existing.setRequiresModules(null);
 				existing.setRequiresBootstrap(null);
+				existing.setIntegrity(null);
 				entitiesToSave.add(existing);
 			}
 		}

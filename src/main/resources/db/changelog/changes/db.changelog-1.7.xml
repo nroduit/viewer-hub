@@ -44,4 +44,16 @@
         </sql>
     </changeSet>
 
+    <!-- Weasis 5: the integrity object of the package configuration, served with the configuration -->
+    <changeSet author="viewer-hub" id="1.7-4">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="package_version" columnName="integrity"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="package_version">
+            <column name="integrity" type="TEXT"/>
+        </addColumn>
+    </changeSet>
+
 </databaseChangeLog>

@@ -31,6 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
+import org.viewer.hub.back.constant.PropertiesFileName;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.entity.PackageVersionEntity;
 import org.viewer.hub.back.entity.WeasisPropertyEntity;
@@ -85,43 +86,67 @@ public class OverrideConfigController {
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public ResponseEntity<byte[]> retrieveConfigurationProperties(@RequestParam @NotNull Long packageVersionId,
 			@RequestParam(required = false) Long launchConfigId, @RequestParam(required = false) Long groupId) {
-		ResponseEntity<byte[]> toReturn = ResponseEntity.notFound().build();
+		return this.configurationResponse(packageVersionId, launchConfigId, groupId);
+	}
 
+	/**
+	 * The configuration of a Weasis 5 client: the same content at an address ending with
+	 * base.json, so that the signature the client asks beside it (base.json.sig) is a
+	 * plain file name.
+	 */
+	@Operation(summary = "Retrieve the base.json of a Weasis 5 client",
+			description = "Retrieve the configuration with the integrity object of its package")
+	@GetMapping(value = "/{packageVersionId}/{launchConfigId}/{groupId}/" + PropertiesFileName.BASE_JSON_FILENAME,
+			produces = { ApiVersion.V1_APPLICATION_JSON_VALUE })
+	// TODO temporary deactivate security: wait for Weasis to make secured calls
+	public ResponseEntity<byte[]> retrieveBaseJson(@PathVariable Long packageVersionId,
+			@PathVariable Long launchConfigId, @PathVariable Long groupId) {
+		return this.configurationResponse(packageVersionId, launchConfigId, groupId);
+	}
+
+	/**
+	 * Files a Weasis 5 client looks for beside its base.json (the signature, the command
+	 * policy): none is served yet.
+	 */
+	@GetMapping("/{packageVersionId}/{launchConfigId}/{groupId}/{fileName}")
+	public ResponseEntity<Void> retrieveFileBesideTheBaseJson(@PathVariable String fileName) {
+		return ResponseEntity.notFound().build();
+	}
+
+	private ResponseEntity<byte[]> configurationResponse(Long packageVersionId, Long launchConfigId, Long groupId) {
 		// Retrieve the package version entity corresponding to the id in the request
 		PackageVersionEntity packageVersionEntity = this.packageService.retrievePackageVersion(packageVersionId);
-
-		if (packageVersionEntity != null) {
-			boolean shouldUseJsonSerialization = this.packageService.shouldUseJsonParsing(packageVersionEntity);
-
-			// In order to produce a file: add filename header
-			HttpHeaders responseHeaders = new HttpHeaders();
-			responseHeaders.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=%s".formatted(
-					shouldUseJsonSerialization ? this.weasisConfigFileNameJson : this.weasisConfigFileNameProperties));
-
-			// Call service to retrieve the corresponding properties, build properties or
-			// json bytes and return the response with headers
-			OverrideConfigEntity overrideConfigEntity = this.overrideConfigService
-				.retrieveProperties(packageVersionId, launchConfigId, groupId);
-			if (overrideConfigEntity == null) {
-				return ResponseEntity.notFound().build();
-			}
-			List<WeasisPropertyEntity> weasisPropertyEntities = overrideConfigEntity.getWeasisPropertyEntities();
-			toReturn = new ResponseEntity<>(shouldUseJsonSerialization
-					? JacksonUtil
-						.serializeIntoJson(
-								OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build())
-						.getBytes()
-					: weasisPropertyEntities.stream()
-						.map(p -> JacksonUtil.customPropertiesSerializer(p,
-								new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class),
-								WeasisPropertyEntity.class))
-						.collect(Collectors.joining())
-						// modify String encoding to ISO-8859-1 for Weasis versions using
-						// properties file
-						.getBytes(StandardCharsets.ISO_8859_1),
-					responseHeaders, HttpStatus.OK);
+		if (packageVersionEntity == null) {
+			return ResponseEntity.notFound().build();
 		}
-		return toReturn;
+		boolean shouldUseJsonSerialization = this.packageService.shouldUseJsonParsing(packageVersionEntity);
+
+		// In order to produce a file: add filename header
+		HttpHeaders responseHeaders = new HttpHeaders();
+		responseHeaders.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=%s".formatted(
+				shouldUseJsonSerialization ? this.weasisConfigFileNameJson : this.weasisConfigFileNameProperties));
+
+		// Call service to retrieve the corresponding properties, build properties or
+		// json bytes and return the response with headers
+		OverrideConfigEntity overrideConfigEntity = this.overrideConfigService.retrieveProperties(packageVersionId,
+				launchConfigId, groupId);
+		if (overrideConfigEntity == null) {
+			return ResponseEntity.notFound().build();
+		}
+		List<WeasisPropertyEntity> weasisPropertyEntities = overrideConfigEntity.getWeasisPropertyEntities();
+		byte[] body = shouldUseJsonSerialization
+				? JacksonUtil
+					.serializeBaseJson(OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build(),
+							packageVersionEntity.getIntegrity())
+					.getBytes(StandardCharsets.UTF_8)
+				: weasisPropertyEntities.stream()
+					.map(p -> JacksonUtil.customPropertiesSerializer(p,
+							new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class), WeasisPropertyEntity.class))
+					.collect(Collectors.joining())
+					// modify String encoding to ISO-8859-1 for Weasis versions using
+					// properties file
+					.getBytes(StandardCharsets.ISO_8859_1);
+		return new ResponseEntity<>(body, responseHeaders, HttpStatus.OK);
 	}
 
 	/**

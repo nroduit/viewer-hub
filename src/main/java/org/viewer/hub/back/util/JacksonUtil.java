@@ -19,10 +19,12 @@ import org.viewer.hub.back.entity.WeasisPropertyEntity;
 import org.viewer.hub.back.model.version.MinimalReleaseVersion;
 import tools.jackson.core.JacksonException;
 import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.PropertyNamingStrategies;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.databind.module.SimpleModule;
+import tools.jackson.databind.node.ObjectNode;
 import tools.jackson.databind.ser.std.StdSerializer;
 import tools.jackson.dataformat.javaprop.JavaPropsMapper;
 import tools.jackson.dataformat.javaprop.JavaPropsSchema;
@@ -36,6 +38,9 @@ import java.util.Map;
 @Slf4j
 @NoArgsConstructor
 public class JacksonUtil {
+
+	/** Key of the integrity object in a Weasis base.json */
+	private static final String INTEGRITY = "integrity";
 
 	/**
 	 * Transform object in Json String
@@ -87,6 +92,33 @@ public class JacksonUtil {
 			LOG.error("Issue when serializing:%s".formatted(e.getMessage()));
 		}
 		return objectSerialized;
+	}
+
+	/**
+	 * The integrity object of a Weasis base.json as compact JSON, empty when it has none.
+	 * @param inputStream base.json to read
+	 * @return the integrity object, or an empty string
+	 */
+	public static String extractIntegrity(InputStream inputStream) {
+		JsonNode integrity = JsonMapper.builder().build().readTree(inputStream).get(INTEGRITY);
+		return integrity != null && integrity.isObject() ? integrity.toString() : "";
+	}
+
+	/**
+	 * Serialize a configuration as a Weasis base.json, with the integrity object of its
+	 * package when there is one.
+	 * @param overrideConfigEntity configuration to serialize
+	 * @param integrity integrity object of the package, null or empty when it has none
+	 * @return the base.json content
+	 */
+	public static String serializeBaseJson(OverrideConfigEntity overrideConfigEntity, String integrity) {
+		ObjectMapper mapper = JsonMapper.builder().build();
+		ObjectNode root = mapper.createObjectNode();
+		if (integrity != null && !integrity.isBlank()) {
+			root.set(INTEGRITY, mapper.readTree(integrity));
+		}
+		root.setAll((ObjectNode) mapper.valueToTree(overrideConfigEntity));
+		return mapper.writeValueAsString(root);
 	}
 
 	/**

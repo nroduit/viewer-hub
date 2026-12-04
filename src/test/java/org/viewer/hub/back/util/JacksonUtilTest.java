@@ -24,6 +24,8 @@ import java.io.IOException;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class JacksonUtilTest {
 
@@ -111,6 +113,40 @@ class JacksonUtilTest {
 				new WeasisPropertyEntitySerializer(WeasisPropertyEntity.class), WeasisPropertyEntity.class);
 
 		assertThat(toTest).isEqualTo("code=value\n");
+	}
+
+	@Test
+	void should_extractTheIntegrityObject_when_theBaseJsonHasOne() {
+		String baseJson = """
+				{"integrity": {"algorithm": "SHA-256", "files": {"a.jar": {"sha256": "ab", "size": 1}}},
+				 "weasisPreferences": []}""";
+
+		String integrity = JacksonUtil.extractIntegrity(new ByteArrayInputStream(baseJson.getBytes()));
+
+		assertEquals("{\"algorithm\":\"SHA-256\",\"files\":{\"a.jar\":{\"sha256\":\"ab\",\"size\":1}}}", integrity);
+	}
+
+	@Test
+	void should_extractNothing_when_theBaseJsonHasNoIntegrity() {
+		String integrity = JacksonUtil
+			.extractIntegrity(new ByteArrayInputStream("{\"weasisPreferences\": []}".getBytes()));
+
+		assertEquals("", integrity);
+	}
+
+	@Test
+	void should_serializeTheIntegrityBeforeThePreferences_when_thePackageHasOne() {
+		WeasisPropertyEntity property = new WeasisPropertyEntity();
+		property.setCode("weasis.name");
+		property.setValue("Weasis");
+		OverrideConfigEntity config = OverrideConfigEntity.builder().weasisPropertyEntities(List.of(property)).build();
+
+		String withIntegrity = JacksonUtil.serializeBaseJson(config, "{\"algorithm\":\"SHA-256\",\"files\":{}}");
+		String without = JacksonUtil.serializeBaseJson(config, null);
+
+		assertTrue(withIntegrity.startsWith("{\"integrity\":{\"algorithm\":\"SHA-256\",\"files\":{}},\"weasisPreferences\":["),
+				withIntegrity);
+		assertEquals(JacksonUtil.serializeIntoJson(config), without);
 	}
 
 }

@@ -43,6 +43,7 @@ class LaunchConfigTemplateTest {
 		model.put("svr", "http://hub.lan");
 		model.put("cdb", "http://hub.lan/weasis/package/5.1.0/build-1");
 		model.put("cfg", "http://hub.lan/overrideConfig/properties?packageVersionId=5");
+		model.put("cfg5", "http://hub.lan/overrideConfig/5/2/1/base.json");
 		model.put("user", "user");
 		model.put("i18nVersion", "5.0.0");
 		return model;
@@ -74,8 +75,8 @@ class LaunchConfigTemplateTest {
 
 		String xml = render(model);
 
-		assertTrue(xml.contains(
-				"name=\"weasis.config.properties\" value=\"http://hub.lan/overrideConfig/properties?packageVersionId=5\""),
+		// A path ending with base.json, so that the signature asked beside it is base.json.sig
+		assertTrue(xml.contains("name=\"weasis.config.properties\" value=\"http://hub.lan/overrideConfig/5/2/1/base.json\""),
 				xml);
 		assertFalse(xml.contains("felix.config.properties"), xml);
 	}

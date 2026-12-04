@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -66,5 +67,13 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 
 	@Schema(description = "Bootstrap protocols the package runs with (weasis.requires.bootstrap), from Weasis 5")
 	private String requiresBootstrap;
+
+	/**
+	 * The integrity object of the package configuration (SHA-256 and size of each jar),
+	 * as raw JSON, served with the configuration so a Weasis 5 client checks the plugins
+	 * it downloads; null when not read yet, empty when the package has none.
+	 */
+	@JsonIgnore
+	private String integrity;
 
 }
