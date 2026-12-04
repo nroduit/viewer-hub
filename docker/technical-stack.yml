@@ -17,7 +17,7 @@ services:
 
   config-server:
     #    image:  springcloud/configserver:latest
-    image: hyness/spring-cloud-config-server:4.1
+    image: hyness/spring-cloud-config-server:5.0.6
     container_name: technical-stack_config-server
     environment:
       SPRING_PROFILES_ACTIVE: native

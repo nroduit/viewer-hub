@@ -4,7 +4,7 @@ services:
 
   # Postgres SQL for Keycloak
   keycloak-db:
-    image: postgres:17.10-alpine
+    image: postgres:17.12-alpine
     container_name: keycloak_db
     volumes:
       - keycloak_db_data:/var/lib/postgresql/data
@@ -20,7 +20,7 @@ services:
 
   # Keycloak
   keycloak:
-    image: keycloak/keycloak:26.0.8
+    image: keycloak/keycloak:26.8.2
     container_name: keycloak
     command:
       - start

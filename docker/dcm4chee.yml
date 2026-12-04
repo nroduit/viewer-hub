@@ -4,7 +4,7 @@ services:
 
   # Ldap: dcm4chee configuration
   ldap:
-    image: dcm4che/slapd-dcm4chee:2.6.10-34.3
+    image: dcm4che/slapd-dcm4chee:2.6.15-36.0
     container_name: dcm4chee_ldap
     logging:
       driver: json-file
@@ -29,7 +29,7 @@ services:
 
   # Postgres SQL for dcm4chee
   db:
-    image: dcm4che/postgres-dcm4chee:17.4-34
+    image: dcm4che/postgres-dcm4chee:17.11-36
     container_name: dcm4chee_db
     logging:
       driver: json-file
@@ -53,7 +53,7 @@ services:
 
   # Dcm4chee web portal
   arc:
-    image: dcm4che/dcm4chee-arc-psql:5.34.3
+    image: dcm4che/dcm4chee-arc-psql:5.36.0
     container_name: dcm4chee
     logging:
       driver: json-file

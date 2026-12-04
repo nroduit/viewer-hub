@@ -4,7 +4,7 @@ services:
 
   # Postgres SQL
   viewer-hub-db:
-    image: postgres:17.10-alpine
+    image: postgres:17.12-alpine
     container_name:  viewer-hub_db
     ports:
       - "45101:5432"
@@ -17,7 +17,7 @@ services:
   # Valkey cache (Redis-compatible)
   viewer-hub-cache:
     container_name: viewer-hub_cache
-    image: valkey/valkey:9.0.4-alpine
+    image: valkey/valkey:9.2.1-alpine
     command: valkey-server --save "" --appendonly no # Pure cache: no persistence
     ports:
       - "6379:6379"
@@ -47,7 +47,7 @@ services:
 
   # Nexus used to store the package versions of Weasis
   nexus:
-    image: sonatype/nexus3:3.78.0-alpine
+    image: sonatype/nexus3:3.99.0-alpine
     ports:
       - "8086:8081"
       - "8087:8085"

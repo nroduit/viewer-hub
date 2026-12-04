@@ -2,7 +2,7 @@ name: orthanc-local
 
 services:
   orthanc:
-    image: orthancteam/orthanc:25.6.2
+    image: orthancteam/orthanc:26.11.1
     container_name: orthanc
     command: /run/secrets/  # Path to the configuration files (stored as secrets)
     ports:

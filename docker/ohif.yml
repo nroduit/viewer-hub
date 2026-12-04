@@ -2,7 +2,7 @@ name: ohif-local
 
 services:
   ohif:
-    image: ohif/app:v3.13.1
+    image: ohif/app:v3.13.18
     container_name: ohif
     ports:
       - 3000:80
