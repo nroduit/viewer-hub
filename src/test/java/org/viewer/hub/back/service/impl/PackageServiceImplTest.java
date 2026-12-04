@@ -1124,4 +1124,38 @@ class PackageServiceImplTest {
 		Assertions.assertTrue(packageVersion.getIntegrity().contains("\"weasis-launcher.jar\""));
 	}
 
+	/**
+	 * The signature of a served configuration is decided on the base.json read from S3,
+	 * never on the database: read once per package and build, its properties as signed.
+	 */
+	@Test
+	void should_readTheSignedPackageFromS3_when_aConfigurationIsServed() throws Exception {
+		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisPackagePath", "packages");
+		PackageVersionEntity packageVersion = new PackageVersionEntity();
+		packageVersion.setId(5L);
+		packageVersion.setVersionNumber("5.0.0");
+		packageVersion.setBuildId("b1");
+		// Tampered columns are not used
+		packageVersion.setIntegrity("{}");
+		packageVersion.setIntegrityKey("weasis-release-2026");
+		String baseJsonKey = "packages/5.0.0/b1/conf/base.json";
+		byte[] baseJson;
+		try (var in = this.getClass().getResourceAsStream("/weasis/weasis5/base.json")) {
+			baseJson = in.readAllBytes();
+		}
+		Mockito.when(this.s3Service.doesS3KeyExists(baseJsonKey)).thenReturn(true);
+		Mockito.when(this.s3Service.retrieveS3Object(baseJsonKey))
+			.thenAnswer(invocation -> new java.io.ByteArrayInputStream(baseJson));
+
+		var signedPackage = this.packageService.retrieveSignedPackage(packageVersion).orElseThrow();
+
+		// No base.json.sig in S3: not signed, whatever the database says
+		Assertions.assertFalse(signedPackage.isSigned());
+		Assertions.assertTrue(signedPackage.integrity().contains("\"weasis-launcher.jar\""));
+		Assertions.assertEquals("core-only", signedPackage.properties().get("weasis.plugins.policy"));
+		// Read once per build
+		this.packageService.retrieveSignedPackage(packageVersion);
+		Mockito.verify(this.s3Service, Mockito.times(1)).retrieveS3Object(baseJsonKey);
+	}
+
 }

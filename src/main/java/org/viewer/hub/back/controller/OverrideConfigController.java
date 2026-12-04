@@ -39,7 +39,9 @@ import org.viewer.hub.back.entity.WeasisPropertyEntity;
 import org.viewer.hub.back.entity.serializer.WeasisPropertyEntitySerializer;
 import org.viewer.hub.back.security.ConfigurationSigner;
 import org.viewer.hub.back.service.OverrideConfigService;
+import org.viewer.hub.back.security.ConfigurationTrust;
 import org.viewer.hub.back.service.PackageService;
+import org.viewer.hub.back.service.PackageService.SignedPackage;
 import org.viewer.hub.back.util.JacksonUtil;
 
 import java.nio.charset.StandardCharsets;
@@ -116,10 +118,11 @@ public class OverrideConfigController {
 
 	/**
 	 * The signature of the base.json above by the site key: the same bytes are built again
-	 * and signed (Ed25519 signatures are deterministic); not found without a site key, or
-	 * when the base.json of the package was not signed by a trusted key (Weasis release
-	 * key or package key of the site), so that the hub never vouches for digests it has no
-	 * reason to trust.
+	 * and signed (Ed25519 signatures are deterministic); not found without a site key, when
+	 * the base.json of the package in S3 is not signed by a trusted key (Weasis release key
+	 * or package key of the site), or when the group adds a property or changes one that
+	 * decides the code or the trust of the client (ConfigurationTrust): the hub never
+	 * vouches for what it has no reason to trust, whatever the database holds.
 	 */
 	@Operation(summary = "Retrieve the signature of the base.json of a Weasis 5 client",
 			description = "Detached Ed25519 signature by the site key, as <keyId>:<base64>")
@@ -133,7 +136,8 @@ public class OverrideConfigController {
 		}
 		return this.configurationBytes(packageVersionId, launchConfigId, groupId)
 			.filter(ConfigurationBytes::json)
-			// Only the integrity of a package signed by a trusted key is signed again
+			// Only a package signed by a trusted key, whose group changes nothing that decides
+			// the code or the trust of the client
 			.filter(ConfigurationBytes::trustedPackage)
 			.flatMap(configuration -> this.configurationSigner.sign(configuration.bytes()))
 			.map(ResponseEntity::ok)
@@ -180,10 +184,19 @@ public class OverrideConfigController {
 			.sorted(Comparator.comparing(WeasisPropertyEntity::getId, Comparator.nullsLast(Comparator.naturalOrder())))
 			.toList();
 		if (this.packageService.shouldUseJsonParsing(packageVersionEntity)) {
+			// The package as signed, read from S3: the database is not trusted for what is signed
+			Optional<SignedPackage> signedPackage = this.packageService.retrieveSignedPackage(packageVersionEntity);
+			String integrity = signedPackage.map(SignedPackage::integrity).orElse(packageVersionEntity.getIntegrity());
+			boolean signable = signedPackage.filter(SignedPackage::isSigned).map(p -> {
+				Optional<String> why = ConfigurationTrust.whyNotSigned(p.properties(), weasisPropertyEntities);
+				why.ifPresent(reason -> LOG.debug("The configuration {}/{}/{} is served unsigned: {}", packageVersionId,
+						launchConfigId, groupId, reason));
+				return why.isEmpty();
+			}).orElse(false);
 			return Optional.of(new ConfigurationBytes(JacksonUtil
 				.serializeBaseJson(OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build(),
-						packageVersionEntity.getIntegrity())
-				.getBytes(StandardCharsets.UTF_8), true, hasText(packageVersionEntity.getIntegrityKey())));
+						integrity)
+				.getBytes(StandardCharsets.UTF_8), true, signable));
 		}
 		return Optional.of(new ConfigurationBytes(weasisPropertyEntities.stream()
 			.map(p -> JacksonUtil.customPropertiesSerializer(p,
@@ -197,9 +210,6 @@ public class OverrideConfigController {
 	private record ConfigurationBytes(byte[] bytes, boolean json, boolean trustedPackage) {
 	}
 
-	private static boolean hasText(String value) {
-		return value != null && !value.isBlank();
-	}
 
 	/**
 	 * A Weasis 5 client looks for site files beside the configuration it was given (its

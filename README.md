@@ -299,8 +299,11 @@ ViewerHub serves the configuration of a Weasis 5 client at `/overrideConfig/{pac
    The file name is the id of the key.
 
 ViewerHub signs only the configuration of a package whose own `base.json` is signed by a key it trusts: the Weasis release keys, and the `<id>.pub` files of `weasis.integrity.package-keys-dir` for a site that builds its own packages (sign them with `IntegrityTool sign`, or build with `-Dweasis.release.key=<id>.key`).
-It reads `conf/base.json.sig` of the package at refresh and records the id of the key that signed it; a package without a valid signature is still served, with its digests, but not signed, so a release installation of Weasis refuses it.
-This way, writing in the bucket is not enough to have plugin digests signed by the hub.
+When it serves a configuration, it reads `conf/base.json` and `conf/base.json.sig` of the package from S3 (once per build) and verifies them; the database is never trusted for what is signed.
+A group is signed only when, compared with the signed package, it adds no property, gives none twice, and changes none of those that decide the code, the JVM or the trust of the client: `weasis.plugins.*`, `weasis.plugin.*`, `weasis.launcher.*` (JVM options included), `weasis.commands.*`, `weasis.integrity*`, `weasis.config.*`, `weasis.bootstrap.*`, `weasis.codebase*`, `weasis.i18n*`, `weasis.resources.*`, `weasis.requires.*`, the native library and look-and-feel keys, and the JVM and network keys (`java.`, `javax.`, `jdk.`, `sun.`, `http.`, …), since every property becomes a system property of the client.
+The other preferences (name, theme, locale, DICOM nodes, …) can be changed per group and stay signed.
+A package without a valid signature, or a group outside these rules, is still served with its digests but without a signature, so a release installation of Weasis refuses it and runs its installed package; to change the plugins of a group for release clients, build and sign a package of your own with a package key.
+This way, writing in the bucket or in the database is not enough to have the hub sign what a client loads.
 
 ViewerHub logs the id of the key at start, and does not start when a configured key or package keys folder cannot be read.
 To check a client, run `weasis:info --integrity` in Weasis: the level is `signed` with the id of the site key.

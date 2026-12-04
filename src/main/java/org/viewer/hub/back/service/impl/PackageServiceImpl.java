@@ -81,6 +81,9 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Collections;
+import java.util.LinkedHashMap;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
@@ -152,6 +155,9 @@ public class PackageServiceImpl implements PackageService {
 	private final PackageVersionRefresher packageVersionRefresher;
 
 	private final PackageSignatureVerifier packageSignatureVerifier;
+
+	/** The signed base.json of the packages, by id and build */
+	private final Map<String, SignedPackage> signedPackages = new ConcurrentHashMap<>();
 
 	/**
 	 * Autowired constructor
@@ -266,11 +272,10 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Read the integrity object of the base.json of a package once per build: the group
-	 * configurations are rebuilt from properties, so this is the only place it survives.
-	 * The signature of that base.json (base.json.sig beside it) is verified with the
-	 * trusted package keys: the hub signs again with its site key only the integrity of a
-	 * package whose signature verified, never digests it has no reason to trust.
+	 * Read the integrity object of the base.json of a package once per build, and the key
+	 * that signed it, for display and as the integrity served when S3 cannot be read. The
+	 * signature of a served configuration never relies on these columns: it is decided on
+	 * the base.json read from S3 when it is served (see retrieveSignedPackage).
 	 * @return true when the integrity of the package has been recorded
 	 */
 	private boolean refreshPackageIntegrity(PackageVersionEntity packageVersion) {
@@ -282,25 +287,64 @@ public class PackageServiceImpl implements PackageService {
 			packageVersion.setIntegrityKey("");
 			return true;
 		}
+		Optional<SignedPackage> signedPackage = this.readSignedPackage(packageVersion);
+		if (signedPackage.isEmpty()) {
+			return false;
+		}
+		packageVersion.setIntegrity(signedPackage.get().integrity());
+		packageVersion.setIntegrityKey(signedPackage.get().keyId());
+		return true;
+	}
+
+	@Override
+	public Optional<SignedPackage> retrieveSignedPackage(PackageVersionEntity packageVersionEntity) {
+		if (packageVersionEntity == null || !this.shouldUseJsonParsing(packageVersionEntity)) {
+			return Optional.empty();
+		}
+		String cacheKey = packageVersionEntity.getId() + "/" + packageVersionEntity.getBuildId();
+		SignedPackage cached = this.signedPackages.get(cacheKey);
+		if (cached != null) {
+			return Optional.of(cached);
+		}
+		Optional<SignedPackage> signedPackage = this.readSignedPackage(packageVersionEntity);
+		// A failed read is not kept: S3 is asked again at the next request
+		signedPackage.ifPresent(p -> this.signedPackages.put(cacheKey, p));
+		return signedPackage;
+	}
+
+	/**
+	 * Read the base.json of a package from S3 and verify its signature (base.json.sig
+	 * beside it) on the exact bytes read, with the trusted package keys.
+	 */
+	private Optional<SignedPackage> readSignedPackage(PackageVersionEntity packageVersion) {
 		String versionFolder = packageVersion.getVersionNumber() + Objects.toString(packageVersion.getQualifier(), "");
 		String key = PathUrlUtil.pathWithS3Separator(Paths
 			.get(this.retrieveConfigFolderKey(versionFolder, packageVersion.getBuildId()),
 					PropertiesFileName.BASE_JSON_FILENAME)
 			.toString());
 		if (!this.s3Service.doesS3KeyExists(key)) {
-			return false;
+			return Optional.empty();
 		}
 		byte[] baseJson;
+		String integrity;
+		Map<String, String> properties = new LinkedHashMap<>();
 		try (InputStream inputStream = this.s3Service.retrieveS3Object(key)) {
 			baseJson = inputStream.readAllBytes();
-			packageVersion.setIntegrity(JacksonUtil.extractIntegrity(new ByteArrayInputStream(baseJson)));
+			integrity = JacksonUtil.extractIntegrity(new ByteArrayInputStream(baseJson));
+			OverrideConfigEntity config = JacksonUtil.deserializeJsonOverrideConfigEntity(new ByteArrayInputStream(baseJson));
+			if (config.getWeasisPropertyEntities() != null) {
+				config.getWeasisPropertyEntities()
+					.stream()
+					.filter(p -> p.getCode() != null)
+					.forEach(p -> properties.put(p.getCode(), p.getValue()));
+			}
 		}
-		catch (IOException | JacksonException e) {
-			LOG.warn("Cannot read the integrity of the package {}: {}", versionFolder, e.getMessage());
-			return false;
+		catch (IOException | RuntimeException e) {
+			LOG.warn("Cannot read the configuration of the package {}: {}", versionFolder, e.getMessage());
+			return Optional.empty();
 		}
-		packageVersion.setIntegrityKey(this.verifyPackageSignature(versionFolder, key, baseJson));
-		return true;
+		return Optional.of(new SignedPackage(this.verifyPackageSignature(versionFolder, key, baseJson), integrity,
+				Collections.unmodifiableMap(properties)));
 	}
 
 	/**

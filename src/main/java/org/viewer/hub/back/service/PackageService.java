@@ -20,6 +20,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URISyntaxException;
 import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
 /**
  * Service managing package versions
@@ -122,5 +124,29 @@ public interface PackageService {
 	 * Delete the file mapping-minimal-version.json in S3
 	 */
 	void deleteMappingMinimalVersionFile();
+
+	/**
+	 * The signed base.json of a package, read from S3 and verified with the trusted package
+	 * keys when a configuration is served, never taken from the database: the integrity
+	 * object and the properties the package was signed with.
+	 * @param packageVersionEntity package version
+	 * @return the package as signed, its key empty when its signature does not verify; empty
+	 * when its base.json cannot be read
+	 */
+	Optional<SignedPackage> retrieveSignedPackage(PackageVersionEntity packageVersionEntity);
+
+	/**
+	 * The base.json of a package as read from S3.
+	 * @param keyId id of the trusted key that signed it, empty when not signed by one
+	 * @param integrity its integrity object as compact JSON, empty when it has none
+	 * @param properties its properties, by code
+	 */
+	record SignedPackage(String keyId, String integrity, Map<String, String> properties) {
+
+		public boolean isSigned() {
+			return keyId != null && !keyId.isEmpty();
+		}
+
+	}
 
 }

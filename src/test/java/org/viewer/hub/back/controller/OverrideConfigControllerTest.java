@@ -29,6 +29,12 @@ import java.security.KeyPairGenerator;
 import java.security.Signature;
 import java.util.Base64;
 import java.util.List;
+import org.viewer.hub.back.service.PackageService.SignedPackage;
+import java.util.Optional;
+import java.util.Map;
+import java.util.LinkedHashMap;
+import java.util.Collections;
+import java.util.ArrayList;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -63,28 +69,76 @@ class OverrideConfigControllerTest {
 	}
 
 	private void givenAWeasis5Package(String integrity) {
-		this.givenAWeasis5Package(integrity, "weasis-release-2026");
+		this.givenAWeasis5Package(integrity, "weasis-release-2026", new WeasisPropertyEntity[0]);
 	}
 
-	private void givenAWeasis5Package(String integrity, String integrityKey) {
+	private static WeasisPropertyEntity property(long id, String code, String value) {
+		WeasisPropertyEntity property = new WeasisPropertyEntity();
+		property.setId(id);
+		property.setCode(code);
+		property.setValue(value);
+		return property;
+	}
+
+	/** The package in S3 holds these properties as signed; the group serves its own */
+	private void givenAWeasis5Package(String integrity, String signedBy, WeasisPropertyEntity... groupProperties) {
 		PackageVersionEntity packageVersion = new PackageVersionEntity();
 		packageVersion.setId(95L);
-		packageVersion.setIntegrity(integrity);
-		packageVersion.setIntegrityKey(integrityKey);
+		// What the database holds is not what is served nor signed
+		packageVersion.setIntegrity("{\"tampered\":true}");
+		packageVersion.setIntegrityKey("weasis-release-2026");
 		Mockito.when(this.packageService.retrievePackageVersion(95L)).thenReturn(packageVersion);
 		Mockito.when(this.packageService.shouldUseJsonParsing(packageVersion)).thenReturn(true);
-		WeasisPropertyEntity name = new WeasisPropertyEntity();
-		name.setId(11L);
-		name.setCode("weasis.name");
-		name.setValue("Weasis");
-		WeasisPropertyEntity theme = new WeasisPropertyEntity();
-		theme.setId(12L);
-		theme.setCode("weasis.theme");
-		theme.setValue("dark");
+		Map<String, String> signed = new LinkedHashMap<>();
+		signed.put("weasis.name", "Weasis");
+		signed.put("weasis.theme", "light");
+		signed.put("weasis.plugins.10", "${weasis.codebase.url}/bundle/weasis-core.jar");
+		Mockito.when(this.packageService.retrieveSignedPackage(packageVersion))
+			.thenReturn(Optional.of(new SignedPackage(signedBy, integrity, signed)));
+		List<WeasisPropertyEntity> group = groupProperties.length > 0 ? List.of(groupProperties)
+				: List.of(property(12L, "weasis.theme", "dark"), property(11L, "weasis.name", "Weasis"),
+						property(13L, "weasis.plugins.10", "${weasis.codebase.url}/bundle/weasis-core.jar"));
+		List<WeasisPropertyEntity> reversed = new ArrayList<>(group);
+		Collections.reverse(reversed);
 		// The database gives the properties in any order
 		Mockito.when(this.overrideConfigService.retrieveProperties(95L, 2L, 1L))
-			.thenReturn(OverrideConfigEntity.builder().weasisPropertyEntities(List.of(theme, name)).build(),
-					OverrideConfigEntity.builder().weasisPropertyEntities(List.of(name, theme)).build());
+			.thenReturn(OverrideConfigEntity.builder().weasisPropertyEntities(group).build(),
+					OverrideConfigEntity.builder().weasisPropertyEntities(reversed).build());
+	}
+
+	private MockMvc signedController() throws Exception {
+		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
+		return this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
+	}
+
+	/**
+	 * A group may change the preferences of the signed package, not what decides the code,
+	 * the JVM or the trust of the client: such a configuration is served unsigned.
+	 */
+	@Test
+	void should_notSignTheConfiguration_when_theGroupAddsOrChangesAProtectedProperty() throws Exception {
+		MockMvc signed = this.signedController();
+
+		// A plugin of the group's choice
+		this.givenAWeasis5Package(INTEGRITY, "weasis-release-2026", property(11L, "weasis.name", "Weasis"),
+				property(13L, "weasis.plugins.10", "https://elsewhere.example/evil.jar"));
+		signed.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isNotFound());
+
+		// A property the package does not have becomes a system property of the client
+		this.givenAWeasis5Package(INTEGRITY, "weasis-release-2026", property(11L, "weasis.name", "Weasis"),
+				property(13L, "weasis.plugins.10", "${weasis.codebase.url}/bundle/weasis-core.jar"),
+				property(14L, "javax.net.ssl.trustStore", "/tmp/store"));
+		signed.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isNotFound());
+
+		// A protected property removed
+		this.givenAWeasis5Package(INTEGRITY, "weasis-release-2026", property(11L, "weasis.name", "Weasis"));
+		signed.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isNotFound());
+
+		// A preference changed (the theme) and one left out: still signed
+		this.givenAWeasis5Package(INTEGRITY, "weasis-release-2026", property(12L, "weasis.theme", "dark"),
+				property(13L, "weasis.plugins.10", "${weasis.codebase.url}/bundle/weasis-core.jar"));
+		signed.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isOk());
 	}
 
 	@Test
@@ -122,7 +176,7 @@ class OverrideConfigControllerTest {
 		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
 		MockMvc signed = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
 				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
-		this.givenAWeasis5Package(INTEGRITY, "");
+		this.givenAWeasis5Package(INTEGRITY, "", new WeasisPropertyEntity[0]);
 
 		String body = signed.perform(get("/overrideConfig/95/2/1/base.json"))
 			.andExpect(status().isOk())
