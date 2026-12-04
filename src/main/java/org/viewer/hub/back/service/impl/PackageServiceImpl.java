@@ -336,7 +336,7 @@ public class PackageServiceImpl implements PackageService {
 
 	@Override
 	public PackageEvaluator.Selection<PackageVersionEntity> selectPackageVersionByFacts(VersionFacts.Agent agent,
-			List<String> clientModules, String qualifier, String failedLauncherSet) {
+			List<String> clientModules, String qualifier, List<String> failedLauncherSets) {
 		// The channel is chosen by the server: the qualifier of the launch
 		// configuration, else the default qualifier, else none
 		String channel = qualifier != null ? qualifier : this.defaultPackageVersionQualifier;
@@ -360,7 +360,7 @@ public class PackageServiceImpl implements PackageService {
 					p))
 			.toList();
 		PackageEvaluator.Selection<PackageVersionEntity> selection = PackageEvaluator.select(candidates, agent,
-				clientModules, c -> hasLauncherSet(c.ref(), failedLauncherSet));
+				clientModules, c -> hasLauncherSet(c.ref(), failedLauncherSets));
 		if (selection.served() != null || !selection.rejected().isEmpty() || agent == null
 				|| agent.client() == null) {
 			return selection;
@@ -380,13 +380,14 @@ public class PackageServiceImpl implements PackageService {
 	}
 
 	/**
-	 * Whether the launcher set of the package is the one a client names by the beginning
-	 * of its digest.
+	 * Whether the launcher set of the package is one of those a client names by the
+	 * beginning of their digest.
 	 */
-	static boolean hasLauncherSet(PackageVersionEntity packageVersion, String launcherSetPrefix) {
+	static boolean hasLauncherSet(PackageVersionEntity packageVersion, List<String> launcherSetPrefixes) {
 		String launcherSet = packageVersion.getLauncherSet();
-		return launcherSetPrefix != null && !launcherSetPrefix.isEmpty() && launcherSet != null
-				&& launcherSet.startsWith(launcherSetPrefix.toLowerCase(Locale.ROOT));
+		return launcherSetPrefixes != null && launcherSet != null && !launcherSet.isEmpty()
+				&& launcherSetPrefixes.stream()
+					.anyMatch(prefix -> !prefix.isEmpty() && launcherSet.startsWith(prefix.toLowerCase(Locale.ROOT)));
 	}
 
 	private static String channelOf(PackageVersionEntity packageVersion) {

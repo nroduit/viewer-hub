@@ -40,9 +40,11 @@ import org.viewer.hub.back.util.MDCUtil;
 import org.viewer.hub.back.util.MultiValueMapUtil;
 import org.viewer.hub.back.util.PackageUtil;
 import org.viewer.hub.back.util.PropertiesLoader;
+import org.viewer.hub.back.util.VersionFacts;
 
 import java.time.Instant;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.function.Function;
@@ -185,20 +187,17 @@ public class LaunchConfigController {
 				version = m.group(1);
 		}
 
-		// A launcher set this server delivered did not start on that client: the package
-		// whose launcher set it is is skipped, the next one that suits the client is served
-		String failedSet = request.getHeader(HEADER_BOOTSTRAP_FAILED);
-		if (failedSet != null && !failedSet.matches("[0-9a-fA-F]{8,64}")) {
-			failedSet = null;
-		}
-		if (failedSet != null) {
-			LOG.warn("A client reports that the launcher set {} failed to start (host {})", failedSet, host);
+		// Launcher sets this server delivered did not start on that client: the packages
+		// whose launcher set they are are skipped, the next one that suits the client is served
+		List<String> failedSets = VersionFacts.parseFailedLauncherSets(request.getHeader(HEADER_BOOTSTRAP_FAILED));
+		if (!failedSets.isEmpty()) {
+			LOG.warn("A client reports that the launcher sets {} failed to start (host {})", failedSets, host);
 		}
 
 		// Build Launch Configuration
 		MultiValueMap<String, String> launchProperties = this.launchPreferenceService
 			.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, userAgent,
-					request.getHeader(HEADER_RUNTIME_MODULES), failedSet);
+					request.getHeader(HEADER_RUNTIME_MODULES), failedSets);
 
 		// Map to the freemarker model
 		this.launchPreferenceService.freeMarkerModelMapping(model, launchProperties);

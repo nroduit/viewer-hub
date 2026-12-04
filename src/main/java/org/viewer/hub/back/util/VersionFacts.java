@@ -15,6 +15,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.TreeSet;
@@ -35,11 +36,15 @@ public final class VersionFacts {
 	public static final int MAX_AGENT_LENGTH = 1024;
 	public static final int MAX_MODULES_LENGTH = 4096;
 
+	public static final int MAX_FAILED_SETS_LENGTH = 1024;
+
 	private static final Pattern VERSION = Pattern.compile("^(\\d+(?:\\.\\d+)*+)([^\\d.].*)?$");
 	private static final Pattern AGENT =
 			Pattern.compile("(?i)weasis/(\\S*)\\s*(?:\\(([^)]*)\\))?");
 	private static final Pattern TOKEN = Pattern.compile("^([a-z]+):(.*)$");
 	private static final Pattern MODULE = Pattern.compile("^[A-Za-z0-9._]+$");
+	private static final Pattern LAUNCHER_SET = Pattern.compile("^[0-9a-f]{8,64}$");
+
 	private static final Pattern RANGE = Pattern.compile("^(\\d{1,9})(?:-(\\d{1,9}))?$");
 
 	private VersionFacts() {}
@@ -236,6 +241,26 @@ public final class VersionFacts {
 			names.add(name);
 		}
 		return names.isEmpty() ? Optional.empty() : Optional.of(new ArrayList<>(names));
+	}
+
+	/**
+	* The launcher sets that failed to start on the client, from the Weasis-Bootstrap-Failed
+	* header: comma separated beginnings of their digests, lower case; empty when the header is
+	* absent, too long or holds a value that is not 8 to 64 hexadecimal digits.
+	*/
+	public static List<String> parseFailedLauncherSets(String header) {
+		if (header == null || header.isBlank() || header.length() > MAX_FAILED_SETS_LENGTH) {
+			return List.of();
+		}
+		List<String> sets = new ArrayList<>();
+		for (String part : header.split(",")) {
+			String set = part.strip().toLowerCase(Locale.ROOT);
+			if (!LAUNCHER_SET.matcher(set).matches()) {
+				return List.of();
+			}
+			sets.add(set);
+		}
+		return List.copyOf(sets);
 	}
 
 	/**

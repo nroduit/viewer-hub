@@ -133,13 +133,13 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
 			String user, String host, String config, String version) {
-		return this.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, null, null, null);
+		return this.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, null, null, List.of());
 	}
 
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
 			String user, String host, String config, String version, String userAgent, String runtimeModules,
-			String failedLauncherSet) {
+			List<String> failedLauncherSets) {
 
 		// Retrieve Launches in DB and sort them by order of targets
 		List<LaunchEntity> launchesSorted = this.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user,
@@ -158,7 +158,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 		// Determine weasis package version to use
 		PackageVersionEntity packageVersionToUse = this.determineWeasisPackageVersion(version, launchProperties,
-				userAgent, runtimeModules, failedLauncherSet);
+				userAgent, runtimeModules, failedLauncherSets);
 
 		// No package for this client: the answer carries the reason, the client runs
 		// its installed package
@@ -389,7 +389,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	 */
 	private PackageVersionEntity determineWeasisPackageVersion(String version,
 			MultiValueMap<String, String> launchPropertiesMap, String userAgent, String runtimeModules,
-			String failedLauncherSet) {
+			List<String> failedLauncherSets) {
 
 		PackageVersionEntity packageVersionEntityToReturn;
 
@@ -408,7 +408,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 			else {
 				PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
 					.selectPackageVersionByFacts(agent, VersionFacts.parseModules(runtimeModules).orElse(null),
-							qualifier, failedLauncherSet);
+							qualifier, failedLauncherSets);
 				if (!selection.rejected().isEmpty()) {
 					LOG.info("Packages not served to the client {}: {}", agent.client(), selection.rejected());
 				}

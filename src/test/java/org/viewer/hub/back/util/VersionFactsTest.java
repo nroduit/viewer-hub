@@ -194,4 +194,16 @@ class VersionFactsTest {
 				List.copyOf(Requirements.parse("25", "java.base java.desktop", "1-2,3").orElseThrow().bootstrap()));
 	}
 
+
+	@Test
+	void should_readEveryFailedLauncherSet_when_parsingTheBootstrapFailedHeader() {
+		assertEquals(List.of("abcdef123456", "0123456789ab"),
+				VersionFacts.parseFailedLauncherSets("ABCDEF123456, 0123456789ab"));
+		// A single value, as the first Weasis 5 builds send it
+		assertEquals(List.of("abcdef123456"), VersionFacts.parseFailedLauncherSets("abcdef123456"));
+		assertEquals(List.of(), VersionFacts.parseFailedLauncherSets(null));
+		assertEquals(List.of(), VersionFacts.parseFailedLauncherSets("abcdef123456,not-hex"));
+		assertEquals(List.of(), VersionFacts.parseFailedLauncherSets("abc"));
+		assertEquals(List.of(), VersionFacts.parseFailedLauncherSets("abcdef123456,".repeat(100) + "abcdef123456"));
+	}
 }

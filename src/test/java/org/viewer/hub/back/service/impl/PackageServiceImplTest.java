@@ -838,16 +838,16 @@ class PackageServiceImplTest {
 
 		// Default channel: no qualifier, the snapshot is not a candidate
 		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
-			.selectPackageVersionByFacts(agent, modules, null, null);
+			.selectPackageVersionByFacts(agent, modules, null, List.of());
 		assertThat(selection.served().ref().getVersionNumber()).isEqualTo("5.1.0");
 		assertThat(selection.rejected()).hasSize(1);
 
 		// The launch configuration pins the snapshot channel
-		selection = this.packageService.selectPackageVersionByFacts(agent, modules, "-SNAPSHOT", null);
+		selection = this.packageService.selectPackageVersionByFacts(agent, modules, "-SNAPSHOT", List.of());
 		assertThat(selection.served().ref().getVersionNumber()).isEqualTo("5.3.0");
 
 		// No header of modules: nothing can be served
-		selection = this.packageService.selectPackageVersionByFacts(agent, null, null, null);
+		selection = this.packageService.selectPackageVersionByFacts(agent, null, null, List.of());
 		assertThat(selection.served()).isNull();
 		assertThat(selection.refusal()).contains("does not report its modules");
 	}
@@ -863,12 +863,12 @@ class PackageServiceImplTest {
 		// Only 5.0.0 was in S3 at the last refresh: the newer 5.1.0 is not served
 		markInstalledInS3("5.0.0");
 		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
-			.selectPackageVersionByFacts(agent, modules, null, null);
+			.selectPackageVersionByFacts(agent, modules, null, List.of());
 		assertEquals("5.0.0", selection.served().ref().getVersionNumber());
 
 		// No package in S3: the client runs its installed package
 		Mockito.reset(this.cacheService);
-		selection = this.packageService.selectPackageVersionByFacts(agent, modules, null, null);
+		selection = this.packageService.selectPackageVersionByFacts(agent, modules, null, List.of());
 		assertNull(selection.served());
 		assertEquals("no package of this major version is installed on the server", selection.refusal());
 	}
@@ -891,22 +891,47 @@ class PackageServiceImplTest {
 
 		// No failure reported: the newest package
 		assertEquals("5.1.0",
-				this.packageService.selectPackageVersionByFacts(agent, modules, null, null)
+				this.packageService.selectPackageVersionByFacts(agent, modules, null, List.of())
 					.served()
 					.ref()
 					.getVersionNumber());
 
 		// Its launcher set failed on this client (the header is case-insensitive hex)
 		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
-			.selectPackageVersionByFacts(agent, modules, null, "ABCDEF123456");
+			.selectPackageVersionByFacts(agent, modules, null, List.of("ABCDEF123456"));
 		assertEquals("5.0.0", selection.served().ref().getVersionNumber());
 		assertEquals("5.1.0 " + PackageEvaluator.FAILED_TO_START, selection.rejected().getFirst().toString());
 
 		// Nothing else suits the client: a refusal, the client runs its installed package
 		Mockito.when(this.packageVersionRepository.findAll()).thenReturn(List.of(failing));
-		selection = this.packageService.selectPackageVersionByFacts(agent, modules, null, "abcdef123456");
+		selection = this.packageService.selectPackageVersionByFacts(agent, modules, null, List.of("abcdef123456"));
 		assertNull(selection.served());
 		assertEquals("5.1.0 " + PackageEvaluator.FAILED_TO_START, selection.refusal());
+	}
+
+	/**
+	 * The package served after a failure fails too: the client reports both sets, and
+	 * neither package is served again.
+	 */
+	@Test
+	void should_skipEveryPackageWhoseLauncherSetFailed_when_twoSetsFailedInTurn() {
+		PackageVersionEntity newest = packageVersion("5.2.0", null, "25");
+		newest.setLauncherSet("abcdef1234567890" + "0".repeat(48));
+		PackageVersionEntity fallback = packageVersion("5.1.0", null, "25");
+		fallback.setLauncherSet("1234567890abcdef" + "0".repeat(48));
+		PackageVersionEntity oldest = packageVersion("5.0.0", null, "25");
+		oldest.setLauncherSet("fedcba0987654321" + "0".repeat(48));
+		Mockito.when(this.packageVersionRepository.findAll()).thenReturn(List.of(newest, fallback, oldest));
+		ReflectionTestUtils.setField(this.packageService, "defaultPackageVersionQualifier", "");
+		markInstalledInS3("5.0.0", "5.1.0", "5.2.0");
+		VersionFacts.Agent agent = VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)");
+		List<String> modules = List.of("java.base", "java.desktop");
+
+		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService.selectPackageVersionByFacts(
+				agent, modules, null, VersionFacts.parseFailedLauncherSets("1234567890ab,abcdef123456"));
+
+		assertEquals("5.0.0", selection.served().ref().getVersionNumber());
+		assertEquals(2, selection.rejected().size());
 	}
 
 	@Test
@@ -942,7 +967,7 @@ class PackageServiceImplTest {
 					.formatHex(MessageDigest.getInstance("SHA-256").digest(manifest)),
 				packageVersion.getLauncherSet());
 		Assertions.assertTrue(PackageServiceImpl.hasLauncherSet(packageVersion,
-				packageVersion.getLauncherSet().substring(0, 12).toUpperCase()));
+				List.of(packageVersion.getLauncherSet().substring(0, 12).toUpperCase())));
 	}
 
 	@Test
@@ -955,19 +980,19 @@ class PackageServiceImplTest {
 
 		// A 5 client served the release channel: the only 5 package is a snapshot
 		PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
-			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)"), modules, null, null);
+			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)"), modules, null, List.of());
 		assertThat(selection.served()).isNull();
 		assertThat(selection.refusal())
 			.isEqualTo("5.0.0-SNAPSHOT is not in the release channel, the one this launch asks for");
 
 		// The other way round
 		selection = this.packageService
-			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)"), modules, "-BETA", null);
+			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/5.0.0 (jv:25; bp:1)"), modules, "-BETA", List.of());
 		assertThat(selection.refusal()).contains("is not in the channel -BETA");
 
 		// No package of the major at all: the plain message stays
 		selection = this.packageService
-			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/6.0.0 (jv:25; bp:1)"), modules, null, null);
+			.selectPackageVersionByFacts(VersionFacts.parseAgent("Weasis/6.0.0 (jv:25; bp:1)"), modules, null, List.of());
 		assertThat(selection.refusal()).isEqualTo("no package of this major version is installed on the server");
 	}
 
