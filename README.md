@@ -49,7 +49,7 @@ cd docker
 `./scripts/start.sh` and `./scripts/stop.sh` remain as shortcuts.
 
 The settings and logins come from `docker/.env`, which the first start creates from `docker/.env.example`.
-One login opens every web console: ViewerHub, Keycloak, RustFS, WildFly and Nexus (`admin` / `viewer-hub` by default).
+One login opens every web console: ViewerHub, Keycloak, RustFS, WildFly and Nexus (`admin` / `viewerhub` by default).
 After changing `docker/.env`, run `./scripts/stack.sh reset` and `start` so that every component is initialized with the new values.
 
 ## RustFS
@@ -133,7 +133,7 @@ In order to access to viewer-hub:
 ```
 http://localhost:8081
 ```
-with the login of `docker/.env` (`admin` / `viewer-hub` by default).
+with the login of `docker/.env` (`admin` / `viewerhub` by default).
 
 ## Eureka
 

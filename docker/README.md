@@ -41,7 +41,7 @@ The stack includes every service except viewer-hub, which runs from the IDE.
 ## Settings and logins
 
 All the settings and credentials are in `.env`, which the first start creates from `.env.example`; `.env` is not committed.
-One login opens every web console: viewer-hub, Keycloak, RustFS, WildFly and Nexus (`admin` / `viewer-hub` by default; Nexus always names its administrator `admin`).
+One login opens every web console: viewer-hub, Keycloak, RustFS, WildFly and Nexus (`admin` / `viewerhub` by default; Nexus always names its administrator `admin`).
 dcm4chee, Orthanc and OHIF have no login in this stack.
 
 The databases and the keys keep the values they had at their first start: after changing `.env`, run `reset` and then `start`.
