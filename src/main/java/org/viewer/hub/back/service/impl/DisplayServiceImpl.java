@@ -40,8 +40,6 @@ public class DisplayServiceImpl implements DisplayService {
 
 	private final SlicerDisplayService slicerDisplayService;
 
-	private final MicroDicomDisplayService microDicomDisplayService;
-
 	private final ConnectorQueryService connectorQueryService;
 
 	private final DisplayRequestMonitoringService displayRequestMonitoringService;
@@ -49,14 +47,12 @@ public class DisplayServiceImpl implements DisplayService {
 	@Autowired
 	public DisplayServiceImpl(final ViewerSelectionService viewerSelectionService,
 			final WeasisDisplayService weasisDisplayService, final OhifDisplayService ohifDisplayService,
-			final SlicerDisplayService slicerDisplayService, final MicroDicomDisplayService microDicomDisplayService,
-			final ConnectorQueryService connectorQueryService,
+			final SlicerDisplayService slicerDisplayService, final ConnectorQueryService connectorQueryService,
 			final DisplayRequestMonitoringService displayRequestMonitoringService) {
 		this.viewerSelectionService = viewerSelectionService;
 		this.weasisDisplayService = weasisDisplayService;
 		this.ohifDisplayService = ohifDisplayService;
 		this.slicerDisplayService = slicerDisplayService;
-		this.microDicomDisplayService = microDicomDisplayService;
 		this.connectorQueryService = connectorQueryService;
 		this.displayRequestMonitoringService = displayRequestMonitoringService;
 	}
@@ -113,7 +109,6 @@ public class DisplayServiceImpl implements DisplayService {
 			case OHIF -> ohifDisplayService.retrieveOhifLaunchUrl(searchCriteria, patientsByArchive, authentication);
 			case SLICER ->
 				slicerDisplayService.retrieveSlicerLaunchUrl(searchCriteria, patientsByArchive, authentication);
-			case MICRODICOM -> microDicomDisplayService.retrieveMicroDicomLaunchUrl(searchCriteria, patientsByArchive);
 			case null -> throw new ParameterException("Invalid viewer");
 		};
 	}

@@ -8,7 +8,46 @@ ViewerHub allows to manage various viewers on a IT Infrastructure.
 
 ![architecture.svg](src/main/resources/documentation/architecture.svg)
 
-![high_level_architecture.svg](src/main/resources/documentation/high_level_architecture.svg)
+```mermaid
+flowchart TB
+    clients[Clients]
+
+    subgraph hub [Viewer-Hub]
+        determine[Determine the viewer to display]
+    end
+
+    subgraph viewers [Viewers]
+        weasis[Weasis]
+        ohif[OHIF]
+        slicer[3D Slicer]
+        retrieve[Retrieve data from the PACS]
+    end
+
+    clients --> determine
+    determine --> weasis & ohif & slicer
+    weasis & ohif & slicer <--> retrieve
+    retrieve <--> gateway[Gateway]
+    gateway <--> dcm4chee[PACS dcm4chee] & orthanc[PACS Orthanc]
+    gateway <--> authType{Authentication type}
+    authType <-- Basic --> basic[Basic authentication]
+    authType <-- OAuth2 --> oauthType{OAuth2 type}
+    oauthType <-- Client credentials --> clientToken[Retrieve a client credentials token]
+    oauthType <-- Authorization code --> codeToken[Retrieve an authorization code token]
+    clientToken & codeToken <--> keycloak[Keycloak]
+
+    classDef external fill:#fff3e0,stroke:#e65100
+    classDef step fill:#e3f2fd,stroke:#1565c0
+    classDef viewer fill:#e8f5e9,stroke:#2e7d32
+    classDef choice fill:#f3e5f5,stroke:#6a1b9a,stroke-dasharray:4
+    classDef token fill:#ffebee,stroke:#c62828
+    class clients,gateway,dcm4chee,orthanc,keycloak external
+    class determine,retrieve step
+    class weasis,ohif,slicer viewer
+    class authType,oauthType choice
+    class basic,clientToken,codeToken token
+    style hub fill:#f5f8fd,stroke:#c5d5ee
+    style viewers fill:#f5f8fd,stroke:#c5d5ee
+```
 
 Note: Currently in our example Weasis is still using the authentication filled in the manifest to retrieve data from the pacs.
 
@@ -17,7 +56,7 @@ Note: Currently in our example Weasis is still using the authentication filled i
 https://weasis.org/en/viewer-hub/index.html
 
 ## Main functionalities
-- Launch of multiple viewers (Weasis, OHIF, 3D Slicer, MicroDicom) with several launch endpoints, including IHE IID Profile-compatible launch
+- Launch of multiple viewers (Weasis, OHIF, 3D Slicer) with several launch endpoints, including IHE IID Profile-compatible launch
 - Viewer selection rules based on a combination of list of modalities and archive
 - Creation and association of user or machine groups
 - Creation of an xml file (manifest) containing the studies, series and instances to be downloaded. This file will then be transmitted to Weasis to load the images into the viewer.
@@ -148,7 +187,7 @@ ViewerHub gateway is used to handle different type of authentication in order fo
 
 ViewerHub Gateway handles basic authentication and oAuth2 (client credential and authorization code flow).
 
-In order to run Viewer-hub gateway for the viewers Ohif, 3D Slicer, Microdicom: https://github.com/nroduit/viewer-hub-gateway
+In order to run Viewer-hub gateway for the viewers OHIF and 3D Slicer: https://github.com/nroduit/viewer-hub-gateway
 
 ## Local Testing
 
@@ -223,23 +262,6 @@ http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.12.2.1107.5.1.4.54
 Orthanc
 ```
 http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
-```
-
-## Launch Micro Dicom
-
-You need to install Micro Dicom in your machine to use it.
-You also need to add the MICRODICOM AET to the Dcm4chee pacs and to configure the Dicom server corresponding to the Dcm4chee pacs in MicroDicom (localhost:11112, aet DCM4CHEE)
-
-Spring profile "connectors-dicom-no-gtw":
-
-Dcm4chee
-```
-http://localhost:8081/display?viewer=MICRODICOM&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=dcm4chee-local
-```
-
-Orthanc
-```
-http://localhost:8081/display?viewer=MICRODICOM&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
 ```
 
 ## Package versions refresh and circuit breaker

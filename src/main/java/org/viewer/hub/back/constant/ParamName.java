@@ -73,15 +73,6 @@ public final class ParamName {
 
 	public static final String SLICER_TOKEN = "access_token";
 
-	// MicroDicom
-	public static final String MICRODICOM_VALUE = "value";
-
-	public static final String MICRODICOM_PARAM = "param";
-
-	public static final String MICRODICOM_PACS_TAG_VALUE = "pacsTagValue";
-
-	public static final String MICRODICOM_PACS_SERVER = "pacsServer";
-
 	// Controller
 	public static final String CONTINUE_PARAM = "continue";
 

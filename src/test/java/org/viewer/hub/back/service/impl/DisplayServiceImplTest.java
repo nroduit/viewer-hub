@@ -54,9 +54,6 @@ class DisplayServiceImplTest {
 	private SlicerDisplayService slicerDisplayService;
 
 	@Mock
-	private MicroDicomDisplayService microDicomDisplayService;
-
-	@Mock
 	private ConnectorQueryService connectorQueryService;
 
 	@Mock
@@ -147,32 +144,6 @@ class DisplayServiceImplTest {
 				eq(authentication));
 	}
 
-	@Test
-	void when_viewerLaunchUrl_with_archiveSearchCriteria_and_microDicomViewer_should_retrievePatients() {
-		// Given
-		ArchiveSearchCriteria searchCriteria = new ArchiveSearchCriteria();
-		searchCriteria.setViewer(ViewerType.MICRODICOM);
-
-		Map<String, Set<Patient>> patientsByArchive = new HashMap<>();
-		patientsByArchive.put("archive1", new HashSet<>());
-
-		when(connectorQueryService.retrievePatientsByArchiveWithoutIHESearchCriteria(any(), any()))
-			.thenReturn(patientsByArchive);
-		when(viewerSelectionService.retrieveViewerTypeFromViewerSelectionRules(any(), any()))
-			.thenReturn(ViewerType.MICRODICOM);
-		when(microDicomDisplayService.retrieveMicroDicomLaunchUrl(any(), any())).thenReturn("microdicom://test-url");
-
-		// When
-		String result = displayService.viewerLaunchUrl(searchCriteria, authentication);
-
-		// Then
-		assertNotNull(result);
-		assertEquals("microdicom://test-url", result);
-		verify(connectorQueryService).retrievePatientsByArchiveWithoutIHESearchCriteria(eq(searchCriteria),
-				eq(authentication));
-		verify(microDicomDisplayService).retrieveMicroDicomLaunchUrl(eq(searchCriteria), eq(patientsByArchive));
-	}
-
 	// ========== Tests for viewerLaunchUrl with IHESearchCriteria ==========
 
 	@Test
@@ -246,32 +217,6 @@ class DisplayServiceImplTest {
 				eq(authentication));
 		verify(slicerDisplayService).retrieveSlicerLaunchUrl(eq(searchCriteria), eq(patientsByArchive),
 				eq(authentication));
-	}
-
-	@Test
-	void when_viewerLaunchUrl_with_iheSearchCriteria_and_microDicomViewer_should_retrievePatients() {
-		// Given
-		IHESearchCriteria searchCriteria = new IHESearchCriteria();
-		searchCriteria.setViewer(ViewerType.MICRODICOM);
-
-		Map<String, Set<Patient>> patientsByArchive = new HashMap<>();
-		patientsByArchive.put("archive1", new HashSet<>());
-
-		when(connectorQueryService.retrievePatientsByArchiveWithIHESearchCriteria(any(), any()))
-			.thenReturn(patientsByArchive);
-		when(viewerSelectionService.retrieveViewerTypeFromViewerSelectionRules(any(), any()))
-			.thenReturn(ViewerType.MICRODICOM);
-		when(microDicomDisplayService.retrieveMicroDicomLaunchUrl(any(), any())).thenReturn("microdicom://test-url");
-
-		// When
-		String result = displayService.viewerLaunchUrl(searchCriteria, authentication);
-
-		// Then
-		assertNotNull(result);
-		assertEquals("microdicom://test-url", result);
-		verify(connectorQueryService).retrievePatientsByArchiveWithIHESearchCriteria(eq(searchCriteria),
-				eq(authentication));
-		verify(microDicomDisplayService).retrieveMicroDicomLaunchUrl(eq(searchCriteria), eq(patientsByArchive));
 	}
 
 	// ========== Tests for null viewer ==========
@@ -396,7 +341,7 @@ class DisplayServiceImplTest {
 
 		// Reset mocks
 		Mockito.reset(viewerSelectionService, weasisDisplayService, ohifDisplayService, slicerDisplayService,
-				microDicomDisplayService, connectorQueryService);
+				connectorQueryService);
 
 		// Test OHIF
 		ArchiveSearchCriteria searchCriteriaOhif = new ArchiveSearchCriteria();
@@ -411,7 +356,7 @@ class DisplayServiceImplTest {
 
 		// Reset mocks
 		Mockito.reset(viewerSelectionService, weasisDisplayService, ohifDisplayService, slicerDisplayService,
-				microDicomDisplayService, connectorQueryService);
+				connectorQueryService);
 
 		// Test SLICER
 		ArchiveSearchCriteria searchCriteriaSlicer = new ArchiveSearchCriteria();
@@ -423,21 +368,6 @@ class DisplayServiceImplTest {
 		when(slicerDisplayService.retrieveSlicerLaunchUrl(any(), any(), any())).thenReturn("http://slicer");
 		displayService.viewerLaunchUrl(searchCriteriaSlicer, authentication);
 		verify(slicerDisplayService).retrieveSlicerLaunchUrl(any(), any(), any());
-
-		// Reset mocks
-		Mockito.reset(viewerSelectionService, weasisDisplayService, ohifDisplayService, slicerDisplayService,
-				microDicomDisplayService, connectorQueryService);
-
-		// Test MICRODICOM
-		ArchiveSearchCriteria searchCriteriaMicroDicom = new ArchiveSearchCriteria();
-		searchCriteriaMicroDicom.setViewer(ViewerType.MICRODICOM);
-		when(connectorQueryService.retrievePatientsByArchiveWithoutIHESearchCriteria(any(), any()))
-			.thenReturn(new HashMap<>());
-		when(viewerSelectionService.retrieveViewerTypeFromViewerSelectionRules(any(), any()))
-			.thenReturn(ViewerType.MICRODICOM);
-		when(microDicomDisplayService.retrieveMicroDicomLaunchUrl(any(), any())).thenReturn("microdicom://url");
-		displayService.viewerLaunchUrl(searchCriteriaMicroDicom, authentication);
-		verify(microDicomDisplayService).retrieveMicroDicomLaunchUrl(any(), any());
 	}
 
 }

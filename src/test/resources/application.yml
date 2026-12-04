@@ -42,16 +42,6 @@ slicer:
       port: 8080
       context: /dicomweb
 
-microdicom:
-  command:
-    protocol: microdicom://
-    context: viewer
-  archives:
-    test:
-      url: http://localhost
-      port: 8080
-      context: /dicomweb
-
 #  - Connectors
 connector:
   default: test

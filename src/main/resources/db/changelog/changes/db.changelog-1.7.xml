@@ -28,4 +28,11 @@
         </addColumn>
     </changeSet>
 
+    <!-- MicroDicom is no longer supported: its selection rules can no longer be read (their modalities cascade) -->
+    <changeSet author="viewer-hub" id="1.7-2">
+        <delete tableName="viewer_selection">
+            <where>viewer = 'MICRODICOM'</where>
+        </delete>
+    </changeSet>
+
 </databaseChangeLog>

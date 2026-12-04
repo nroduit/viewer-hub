@@ -6,7 +6,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for how issues and pull requests are han
 
 ## Project overview
 
-ViewerHub manages medical imaging viewers (Weasis, OHIF, 3D Slicer, MicroDicom) across an IT infrastructure: it builds the launch of a viewer for a study (Weasis manifests, launch URLs, tokens), selects the viewer by rules, and serves the Weasis packages and their configuration.
+ViewerHub manages medical imaging viewers (Weasis, OHIF, 3D Slicer) across an IT infrastructure: it builds the launch of a viewer for a study (Weasis manifests, launch URLs, tokens), selects the viewer by rules, and serves the Weasis packages and their configuration.
 It is a Spring Boot application with a Vaadin admin UI, Liquibase for the database schema, Redis for the cache, S3 (RustFS) for packages, OAuth2 (Keycloak) for security and Eureka for discovery; the [gateway](https://github.com/nroduit/viewer-hub-gateway) is a separate repository.
 It requires **JDK 25** (`java-version` in `pom.xml`) and Maven; the Vaadin frontend build needs Node 24 and pnpm.
 User and administrator documentation is on the [ViewerHub site](https://weasis.org/en/viewer-hub/index.html); the README describes the local Docker services and the run configuration.
@@ -34,7 +34,7 @@ A change is complete when:
 ## Architecture
 
 - `org.viewer.hub.back`: the server side.
-  `controller` (launch and REST endpoints), `service` (one display service per viewer: `WeasisDisplayService`, `OhifDisplayService`, `SlicerDisplayService`, `MicroDicomDisplayService`; connector queries for DICOM, DICOMweb and database connectors; packages, preferences, viewer selection, cryptography, S3), `entity` and `repository` (JPA), `model`, `config`, `security`, `enums`, `constant`, `util`.
+  `controller` (launch and REST endpoints), `service` (one display service per viewer: `WeasisDisplayService`, `OhifDisplayService`, `SlicerDisplayService`; connector queries for DICOM, DICOMweb and database connectors; packages, preferences, viewer selection, cryptography, S3), `entity` and `repository` (JPA), `model`, `config`, `security`, `enums`, `constant`, `util`.
 - `org.viewer.hub.front`: the Vaadin admin UI (`views`, `layouts`, `components`, `authentication`, `help`).
 - `src/main/resources`: `application.yml` and `application-redis.yml`, the Liquibase changelogs in `db/changelog/changes/` (included by `db.changelog-master.yaml`), the templates, and the architecture diagrams in `documentation/`.
 - Connector profiles (`connectors-dicom-no-gtw`, `connectors-dicom-gtw`, `connectors-dicomweb-gtw`) select how studies are queried and whether the gateway is used.

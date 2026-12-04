@@ -18,7 +18,6 @@ import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.viewer.hub.back.config.properties.ConnectorConfigurationProperties;
 import org.viewer.hub.back.config.properties.EnvironmentOverrideProperties;
-import org.viewer.hub.back.config.properties.MicroDicomConfigurationProperties;
 import org.viewer.hub.back.config.properties.OhifConfigurationProperties;
 import org.viewer.hub.back.config.properties.SlicerConfigurationProperties;
 import org.viewer.hub.back.config.properties.WeasisConfigurationProperties;
@@ -28,8 +27,7 @@ import org.viewer.hub.back.config.properties.WeasisPackageDefaultConfigurationPr
 @EnableAsync
 @EnableConfigurationProperties({ ConnectorConfigurationProperties.class,
 		WeasisPackageDefaultConfigurationProperties.class, EnvironmentOverrideProperties.class,
-		WeasisConfigurationProperties.class, OhifConfigurationProperties.class, SlicerConfigurationProperties.class,
-		MicroDicomConfigurationProperties.class })
+		WeasisConfigurationProperties.class, OhifConfigurationProperties.class, SlicerConfigurationProperties.class })
 @EnableScheduling
 public class ViewerHubApplication {
 

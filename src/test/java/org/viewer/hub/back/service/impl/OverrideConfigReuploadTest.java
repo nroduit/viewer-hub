@@ -20,7 +20,6 @@ import org.springframework.security.oauth2.client.registration.ClientRegistratio
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
-import org.viewer.hub.back.config.properties.MicroDicomConfigurationProperties;
 import org.viewer.hub.back.config.properties.SlicerConfigurationProperties;
 import org.viewer.hub.back.config.properties.WeasisConfigurationProperties;
 import org.viewer.hub.back.entity.LaunchConfigEntity;
@@ -76,9 +75,6 @@ class OverrideConfigReuploadTest {
 
 	@MockitoBean
 	private SlicerConfigurationProperties slicerConfigurationProperties;
-
-	@MockitoBean
-	private MicroDicomConfigurationProperties microDicomConfigurationProperties;
 
 	@Autowired
 	private OverrideConfigService service;

@@ -1,6 +1,6 @@
 # Security Policy
 
-ViewerHub manages medical-imaging viewers (Weasis, OHIF, 3D Slicer, MicroDicom) across an IT infrastructure: it resolves which viewer to launch, builds the manifest served to Weasis, and handles authentication (OAuth2 tokens) for viewers accessing a PACS.
+ViewerHub manages medical-imaging viewers (Weasis, OHIF, 3D Slicer) across an IT infrastructure: it resolves which viewer to launch, builds the manifest served to Weasis, and handles authentication (OAuth2 tokens) for viewers accessing a PACS.
 Because it sits in front of sensitive health information (PHI/PII) and runs on hospital networks, we take security issues seriously and appreciate responsible disclosure.
 
 ## Supported Versions

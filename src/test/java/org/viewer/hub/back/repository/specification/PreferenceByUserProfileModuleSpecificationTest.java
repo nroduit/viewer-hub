@@ -19,7 +19,6 @@ import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.data.jpa.domain.Specification;
 import org.springframework.security.oauth2.client.registration.ClientRegistrationRepository;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.viewer.hub.back.config.properties.MicroDicomConfigurationProperties;
 import org.viewer.hub.back.config.properties.SlicerConfigurationProperties;
 import org.viewer.hub.back.config.properties.WeasisConfigurationProperties;
 import org.viewer.hub.back.entity.ModuleEntity;
@@ -63,9 +62,6 @@ class PreferenceByUserProfileModuleSpecificationTest {
 
 	@MockitoBean
 	private SlicerConfigurationProperties slicerConfigurationProperties;
-
-	@MockitoBean
-	private MicroDicomConfigurationProperties microDicomConfigurationProperties;
 
 	@BeforeEach
 	public void init() {

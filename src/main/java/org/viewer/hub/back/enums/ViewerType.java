@@ -23,7 +23,7 @@ import java.util.Objects;
 @Getter
 public enum ViewerType {
 
-	WEASIS("WEASIS"), OHIF("OHIF"), SLICER("SLICER"), MICRODICOM("MICRODICOM");
+	WEASIS("WEASIS"), OHIF("OHIF"), SLICER("SLICER");
 
 	private final String code;
 

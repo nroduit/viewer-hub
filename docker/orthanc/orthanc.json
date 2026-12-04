@@ -32,11 +32,6 @@
       "127.0.0.1",
       4242
     ],
-    "MicroDicom": [
-      "MICRODICOM",
-      "127.0.0.1",
-      4242
-    ],
     "Viewer-Hub": [
       "VIEWER-HUB",
       "127.0.0.1",
