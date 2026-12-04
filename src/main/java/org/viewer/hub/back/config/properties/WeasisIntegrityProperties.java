@@ -27,8 +27,15 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * @param packageKeysDir folder of {@code <id>.pub} keys trusted, beside the Weasis release
  * keys, to sign the base.json of a package uploaded to the hub: for a site that builds its
  * own packages; a package not signed by one of these keys is served unsigned
+ * @param validity how long a signature of the hub is valid (default 24 hours): a Weasis
+ * client refuses a configuration whose signature expired, so a captured one cannot be
+ * replayed for long; between one and two times this duration, so that the base.json and
+ * its signature, asked separately, carry the same expiry
+ * @param floor oldest package version the hub signs, beside the floor of the Weasis
+ * release keys: a package version pointed to an older build is served unsigned
  */
 @ConfigurationProperties(prefix = "weasis.integrity")
-public record WeasisIntegrityProperties(String keyFile, String key, String keyId, String packageKeysDir) {
+public record WeasisIntegrityProperties(String keyFile, String key, String keyId, String packageKeysDir,
+		java.time.Duration validity, String floor) {
 
 }

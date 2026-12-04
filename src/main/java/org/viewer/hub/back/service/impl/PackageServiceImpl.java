@@ -114,6 +114,9 @@ public class PackageServiceImpl implements PackageService {
 	/** The launcher manifest of a Weasis 5 package, whose digest identifies its launcher set */
 	static final String WEASIS_LAUNCHER_MANIFEST_PROPERTY = "weasis.launcher.sha256";
 
+	/** The version of a package in its base.json */
+	private static final String WEASIS_VERSION_PROPERTY = "weasis.version";
+
 	/** The signature of a base.json, beside it in the package */
 	private static final String SIGNATURE_EXTENSION = ".sig";
 
@@ -343,8 +346,15 @@ public class PackageServiceImpl implements PackageService {
 			LOG.warn("Cannot read the configuration of the package {}: {}", versionFolder, e.getMessage());
 			return Optional.empty();
 		}
-		return Optional.of(new SignedPackage(this.verifyPackageSignature(versionFolder, key, baseJson), integrity,
-				Collections.unmodifiableMap(properties)));
+		String keyId = this.verifyPackageSignature(versionFolder, key, baseJson);
+		if (!keyId.isEmpty() && this.packageSignatureVerifier.isBelowFloor(properties.get(WEASIS_VERSION_PROPERTY))) {
+			// Genuine but older than the floor: the hub does not sign it again, so that a package
+			// version pointed to an old build cannot be replayed to the clients
+			LOG.error("The package {} ({}) is older than the floor {}: its configuration is served unsigned",
+					versionFolder, properties.get(WEASIS_VERSION_PROPERTY), this.packageSignatureVerifier.floor());
+			keyId = "";
+		}
+		return Optional.of(new SignedPackage(keyId, integrity, Collections.unmodifiableMap(properties)));
 	}
 
 	/**

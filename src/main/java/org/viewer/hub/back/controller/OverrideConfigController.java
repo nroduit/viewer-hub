@@ -48,6 +48,10 @@ import java.nio.charset.StandardCharsets;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.Map;
+import java.time.Instant;
+import java.time.Duration;
 import java.util.stream.Collectors;
 
 /**
@@ -75,6 +79,13 @@ public class OverrideConfigController {
 	private final PackageService packageService;
 
 	private final ConfigurationSigner configurationSigner;
+
+	/** How long the bytes served are kept for the signature asked after them */
+	private static final Duration SERVED_KEPT = Duration.ofMinutes(2);
+
+	private static final int SERVED_MAX = 10_000;
+
+	private final Map<String, Served> served = new ConcurrentHashMap<>();
 
 	/**
 	 * Autowired constructor
@@ -134,7 +145,8 @@ public class OverrideConfigController {
 		if (!this.configurationSigner.isEnabled()) {
 			return ResponseEntity.notFound().build();
 		}
-		return this.configurationBytes(packageVersionId, launchConfigId, groupId)
+		return this.recentlyServed(packageVersionId, launchConfigId, groupId)
+			.or(() -> this.configurationBytes(packageVersionId, launchConfigId, groupId))
 			.filter(ConfigurationBytes::json)
 			// Only a package signed by a trusted key, whose group changes nothing that decides
 			// the code or the trust of the client
@@ -153,8 +165,35 @@ public class OverrideConfigController {
 		return ResponseEntity.notFound().build();
 	}
 
+	/**
+	 * The bytes served last for a configuration, for a short while: the client asks the
+	 * signature right after the base.json, so it is signed on the same bytes even when the
+	 * expiry turned in between.
+	 */
+	private Optional<ConfigurationBytes> recentlyServed(Long packageVersionId, Long launchConfigId, Long groupId) {
+		Served served = this.served.get(servedKey(packageVersionId, launchConfigId, groupId));
+		if (served == null || served.at().plus(SERVED_KEPT).isBefore(Instant.now())) {
+			return Optional.empty();
+		}
+		return Optional.of(served.configuration());
+	}
+
+	private static String servedKey(Long packageVersionId, Long launchConfigId, Long groupId) {
+		return packageVersionId + "/" + launchConfigId + "/" + groupId;
+	}
+
+	private record Served(ConfigurationBytes configuration, Instant at) {
+	}
+
 	private ResponseEntity<byte[]> configurationResponse(Long packageVersionId, Long launchConfigId, Long groupId) {
 		return this.configurationBytes(packageVersionId, launchConfigId, groupId).map(configuration -> {
+			if (configuration.json() && this.configurationSigner.isEnabled()) {
+				if (this.served.size() > SERVED_MAX) {
+					this.served.clear();
+				}
+				this.served.put(servedKey(packageVersionId, launchConfigId, groupId),
+						new Served(configuration, Instant.now()));
+			}
 			// In order to produce a file: add filename header
 			HttpHeaders responseHeaders = new HttpHeaders();
 			responseHeaders.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=%s".formatted(
@@ -193,10 +232,15 @@ public class OverrideConfigController {
 						launchConfigId, groupId, reason));
 				return why.isEmpty();
 			}).orElse(false);
-			return Optional.of(new ConfigurationBytes(JacksonUtil
+			if (signable && this.configurationSigner.isEnabled()) {
+				// What the hub signs expires, so that a captured configuration is not replayed
+				integrity = JacksonUtil.integrityWithExpiry(integrity, this.configurationSigner.expiry(Instant.now()));
+			}
+			ConfigurationBytes configuration = new ConfigurationBytes(JacksonUtil
 				.serializeBaseJson(OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build(),
 						integrity)
-				.getBytes(StandardCharsets.UTF_8), true, signable));
+				.getBytes(StandardCharsets.UTF_8), true, signable);
+			return Optional.of(configuration);
 		}
 		return Optional.of(new ConfigurationBytes(weasisPropertyEntities.stream()
 			.map(p -> JacksonUtil.customPropertiesSerializer(p,

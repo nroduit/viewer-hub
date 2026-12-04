@@ -105,6 +105,21 @@ public class JacksonUtil {
 	}
 
 	/**
+	 * The integrity object with the expiry of the signature of the hub, which the Weasis
+	 * client checks under the signature.
+	 * @param integrity integrity object as compact JSON, empty or null when none
+	 * @param expires expiry of the signature
+	 * @return the integrity object with "expires"
+	 */
+	public static String integrityWithExpiry(String integrity, java.time.Instant expires) {
+		ObjectMapper mapper = JsonMapper.builder().build();
+		ObjectNode node = integrity == null || integrity.isBlank() ? mapper.createObjectNode()
+				: (ObjectNode) mapper.readTree(integrity);
+		node.put("expires", expires.toString());
+		return node.toString();
+	}
+
+	/**
 	 * Serialize a configuration as a Weasis base.json, with the integrity object of its
 	 * package when there is one.
 	 * @param overrideConfigEntity configuration to serialize

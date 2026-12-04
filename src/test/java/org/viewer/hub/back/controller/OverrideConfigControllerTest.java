@@ -59,7 +59,7 @@ class OverrideConfigControllerTest {
 	void setUp() {
 		this.overrideConfigService = Mockito.mock(OverrideConfigService.class);
 		this.packageService = Mockito.mock(PackageService.class);
-		this.mockMvc = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null, null, null, null)));
+		this.mockMvc = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null, null, null, null, null, null)));
 	}
 
 	private MockMvc controllerSignedBy(ConfigurationSigner signer) {
@@ -109,7 +109,7 @@ class OverrideConfigControllerTest {
 	private MockMvc signedController() throws Exception {
 		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
 		return this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
-				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null, null, null)));
 	}
 
 	/**
@@ -145,7 +145,7 @@ class OverrideConfigControllerTest {
 	void should_serveASignatureOfTheServedBytes_when_aSiteKeyIsConfigured() throws Exception {
 		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
 		MockMvc signed = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
-				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null, null, null)));
 		this.givenAWeasis5Package(INTEGRITY);
 
 		byte[] baseJson = signed.perform(get("/overrideConfig/95/2/1/base.json"))
@@ -159,6 +159,9 @@ class OverrideConfigControllerTest {
 			.getResponse()
 			.getContentAsString();
 
+		// What the hub signs expires, so that a captured configuration is not replayed
+		String served = new String(baseJson, java.nio.charset.StandardCharsets.UTF_8);
+		assertTrue(served.contains("\"expires\":\""), served);
 		// As the Weasis launcher verifies it
 		assertTrue(signature.startsWith("site-example:"), signature);
 		Signature verifier = Signature.getInstance("Ed25519");
@@ -175,7 +178,7 @@ class OverrideConfigControllerTest {
 	void should_notSignTheConfiguration_when_thePackageIsNotSignedByATrustedKey() throws Exception {
 		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
 		MockMvc signed = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
-				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null, null, null)));
 		this.givenAWeasis5Package(INTEGRITY, "", new WeasisPropertyEntity[0]);
 
 		String body = signed.perform(get("/overrideConfig/95/2/1/base.json"))
@@ -185,6 +188,8 @@ class OverrideConfigControllerTest {
 			.getContentAsString();
 		signed.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isNotFound());
 
+		// Nothing signed, nothing to expire
+		assertTrue(!body.contains("expires"), body);
 		// Still served with its digests, which a preview installation checks
 		assertTrue(body.startsWith("{\"integrity\":" + INTEGRITY + ","), body);
 	}

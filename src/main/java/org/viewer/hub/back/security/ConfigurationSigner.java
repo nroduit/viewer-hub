@@ -23,6 +23,8 @@ import java.security.KeyFactory;
 import java.security.PrivateKey;
 import java.security.Signature;
 import java.security.spec.PKCS8EncodedKeySpec;
+import java.time.Duration;
+import java.time.Instant;
 import java.util.Base64;
 import java.util.Optional;
 import java.util.regex.Pattern;
@@ -46,12 +48,19 @@ public class ConfigurationSigner {
 
 	private final String keyId;
 
+	/** Default validity of a signature of the hub */
+	static final Duration DEFAULT_VALIDITY = Duration.ofHours(24);
+
+	private final Duration validity;
+
 	/**
 	 * Reads the site key; a key that is configured but cannot be read stops the start, so
 	 * that a site never serves unsigned configurations without knowing it.
 	 * @param properties site key settings
 	 */
 	public ConfigurationSigner(WeasisIntegrityProperties properties) {
+		this.validity = properties.validity() == null || properties.validity().isZero()
+				|| properties.validity().isNegative() ? DEFAULT_VALIDITY : properties.validity();
 		String base64Key = readKey(properties);
 		if (base64Key == null) {
 			this.privateKey = null;
@@ -102,6 +111,20 @@ public class ConfigurationSigner {
 
 	private static boolean hasText(String value) {
 		return value != null && !value.isBlank();
+	}
+
+	/**
+	 * The expiry of a signature made now: the end of the period after the current one, with
+	 * periods of the validity counted from the epoch, so that the base.json and its signature,
+	 * asked separately, carry the same expiry except at the turn of a period. A Weasis client
+	 * refuses a signature past its expiry, so that a captured configuration is not replayed.
+	 * @param now current time
+	 * @return the expiry, between one and two validities ahead
+	 */
+	public Instant expiry(Instant now) {
+		long period = this.validity.toSeconds();
+		long start = Math.floorDiv(now.getEpochSecond(), period) * period;
+		return Instant.ofEpochSecond(start + 2 * period);
 	}
 
 	/**

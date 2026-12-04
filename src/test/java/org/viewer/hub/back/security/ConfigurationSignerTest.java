@@ -68,7 +68,7 @@ class ConfigurationSignerTest {
 		Files.writeString(keyFile, privateKeyBase64 + "\n");
 
 		ConfigurationSigner signer = new ConfigurationSigner(
-				new WeasisIntegrityProperties(keyFile.toString(), null, null, null));
+				new WeasisIntegrityProperties(keyFile.toString(), null, null, null, null, null));
 
 		assertTrue(signer.isEnabled());
 		String signature = signer.sign(CONFIGURATION).orElseThrow();
@@ -79,7 +79,7 @@ class ConfigurationSignerTest {
 	@Test
 	void should_giveTheSameSignature_when_theSameBytesAreSignedAgain() {
 		ConfigurationSigner signer = new ConfigurationSigner(
-				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null));
+				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null, null, null));
 
 		assertEquals(signer.sign(CONFIGURATION).orElseThrow(), signer.sign(CONFIGURATION).orElseThrow());
 	}
@@ -87,7 +87,7 @@ class ConfigurationSignerTest {
 	@Test
 	void should_notVerify_when_theBytesChange() throws Exception {
 		ConfigurationSigner signer = new ConfigurationSigner(
-				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null));
+				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null, null, null));
 
 		String signature = signer.sign(CONFIGURATION).orElseThrow();
 
@@ -97,7 +97,7 @@ class ConfigurationSignerTest {
 
 	@Test
 	void should_signNothing_when_noSiteKeyIsConfigured() {
-		ConfigurationSigner signer = new ConfigurationSigner(new WeasisIntegrityProperties(null, " ", null, null));
+		ConfigurationSigner signer = new ConfigurationSigner(new WeasisIntegrityProperties(null, " ", null, null, null, null));
 
 		assertFalse(signer.isEnabled());
 		assertTrue(signer.sign(CONFIGURATION).isEmpty());
@@ -107,14 +107,32 @@ class ConfigurationSignerTest {
 	void should_refuseToStart_when_theSiteKeyCannotBeUsed(@TempDir Path dir) {
 		// A key given as a value has no file name to take its id from
 		assertThrows(IllegalStateException.class,
-				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, null, null)));
+				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, null, null, null, null)));
 		// The id names a file of the installations
 		assertThrows(IllegalStateException.class,
-				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, "../site", null)));
+				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, "../site", null, null, null)));
 		assertThrows(IllegalStateException.class,
-				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, "not a key", "site-example", null)));
+				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, "not a key", "site-example", null, null, null)));
 		assertThrows(IllegalStateException.class, () -> new ConfigurationSigner(
-				new WeasisIntegrityProperties(dir.resolve("missing.key").toString(), null, null, null)));
+				new WeasisIntegrityProperties(dir.resolve("missing.key").toString(), null, null, null, null, null)));
+	}
+
+	/**
+	 * The expiry is the end of the next period, so that the base.json and its signature, asked
+	 * separately, carry the same one; between one and two validities ahead.
+	 */
+	@Test
+	void should_expireBetweenOneAndTwoValiditiesAhead() {
+		ConfigurationSigner signer = new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64,
+				"site-example", null, java.time.Duration.ofHours(1), null));
+		java.time.Instant now = java.time.Instant.parse("2026-12-05T10:20:00Z");
+
+		assertEquals(java.time.Instant.parse("2026-12-05T12:00:00Z"), signer.expiry(now));
+		assertEquals(signer.expiry(now), signer.expiry(now.plusSeconds(30 * 60)));
+		// The default validity is 24 hours
+		ConfigurationSigner byDefault = new ConfigurationSigner(
+				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null, null, null));
+		assertEquals(java.time.Instant.parse("2026-12-07T00:00:00Z"), byDefault.expiry(now));
 	}
 
 }

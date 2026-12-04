@@ -1116,6 +1116,12 @@ class PackageServiceImplTest {
 		Assertions.assertEquals("weasis-release-2026", packageVersion.getIntegrityKey());
 		Assertions.assertTrue(packageVersion.getIntegrity().contains("\"weasis-launcher.jar\""));
 
+		// Genuine but older than the floor: not signed again by the hub
+		packageVersion.setIntegrity(null);
+		Mockito.when(this.packageSignatureVerifier.isBelowFloor(Mockito.any())).thenReturn(true);
+		ReflectionTestUtils.invokeMethod(this.packageService, "refreshPackageRequirements");
+		Assertions.assertEquals("", packageVersion.getIntegrityKey());
+
 		// A signature that does not verify: the digests are kept for preview clients, unsigned
 		packageVersion.setIntegrity(null);
 		Mockito.when(this.packageSignatureVerifier.verify(baseJson, signature)).thenReturn(Optional.empty());

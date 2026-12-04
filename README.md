@@ -305,6 +305,11 @@ The other preferences (name, theme, locale, DICOM nodes, …) can be changed per
 A package without a valid signature, or a group outside these rules, is still served with its digests but without a signature, so a release installation of Weasis refuses it and runs its installed package; to change the plugins of a group for release clients, build and sign a package of your own with a package key.
 This way, writing in the bucket or in the database is not enough to have the hub sign what a client loads.
 
+Against the replay of a captured or older configuration:
+
+- what the hub signs carries an expiry in its integrity object (`expires`), between one and two times `weasis.integrity.validity` ahead (24 hours by default); a Weasis 5 client refuses a signature past it;
+- the hub does not sign a package older than the floor of the Weasis release keys (the oldest version without a known security issue) or `weasis.integrity.floor`, the higher, so that a package version pointed to an older build is served unsigned; the Weasis clients apply the floor of their installed launcher too.
+
 ViewerHub logs the id of the key at start, and does not start when a configured key or package keys folder cannot be read.
 To check a client, run `weasis:info --integrity` in Weasis: the level is `signed` with the id of the site key.
 

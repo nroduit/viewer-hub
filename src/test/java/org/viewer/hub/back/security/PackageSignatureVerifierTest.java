@@ -57,7 +57,7 @@ class PackageSignatureVerifierTest {
 	private static PackageSignatureVerifier verifierTrusting(Path dir, String keyId) throws Exception {
 		Files.writeString(dir.resolve(keyId + ".pub"),
 				Base64.getEncoder().encodeToString(keyPair.getPublic().getEncoded()) + "\n");
-		return new PackageSignatureVerifier(new WeasisIntegrityProperties(null, null, null, dir.toString()));
+		return new PackageSignatureVerifier(new WeasisIntegrityProperties(null, null, null, dir.toString(), null, null));
 	}
 
 	@Test
@@ -90,7 +90,7 @@ class PackageSignatureVerifierTest {
 	@Test
 	void should_refuse_when_onlyTheReleaseKeysAreTrusted() throws Exception {
 		PackageSignatureVerifier verifier = new PackageSignatureVerifier(
-				new WeasisIntegrityProperties(null, null, null, null));
+				new WeasisIntegrityProperties(null, null, null, null, null, null));
 
 		assertEquals(Optional.empty(), verifier.verify(BASE_JSON, signatureFile("weasis-release-2026", BASE_JSON)));
 	}
@@ -98,10 +98,30 @@ class PackageSignatureVerifierTest {
 	@Test
 	void should_stopTheStart_when_thePackageKeysCannotBeRead(@TempDir Path dir) throws Exception {
 		assertThrows(IllegalStateException.class, () -> new PackageSignatureVerifier(
-				new WeasisIntegrityProperties(null, null, null, dir.resolve("missing").toString())));
+				new WeasisIntegrityProperties(null, null, null, dir.resolve("missing").toString(), null, null)));
 		Files.writeString(dir.resolve("broken.pub"), "not a key");
 		assertThrows(IllegalStateException.class,
-				() -> new PackageSignatureVerifier(new WeasisIntegrityProperties(null, null, null, dir.toString())));
+				() -> new PackageSignatureVerifier(new WeasisIntegrityProperties(null, null, null, dir.toString(), null, null)));
+	}
+
+	/**
+	 * A package version pointed to an older build, signed and genuine, is not signed again by
+	 * the hub when it is older than the floor.
+	 */
+	@Test
+	void should_refuseAPackageOlderThanTheFloor() {
+		PackageSignatureVerifier verifier = new PackageSignatureVerifier(
+				new WeasisIntegrityProperties(null, null, null, null, null, "5.0.2"));
+
+		assertEquals("5.0.2", verifier.floor());
+		assertTrue(verifier.isBelowFloor("5.0.1"));
+		assertTrue(verifier.isBelowFloor("5.0.2-beta.1"));
+		assertTrue(verifier.isBelowFloor(null));
+		assertTrue(!verifier.isBelowFloor("5.0.2"));
+		assertTrue(!verifier.isBelowFloor("5.1.0"));
+		// Without a floor, any version
+		assertTrue(!new PackageSignatureVerifier(new WeasisIntegrityProperties(null, null, null, null, null, null))
+			.isBelowFloor("4.0.0"));
 	}
 
 }

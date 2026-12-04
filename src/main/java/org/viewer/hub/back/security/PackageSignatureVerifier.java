@@ -60,7 +60,16 @@ public class PackageSignatureVerifier {
 
 	private final List<Key> keys;
 
+	private final String floor;
+
 	public PackageSignatureVerifier(WeasisIntegrityProperties properties) {
+		String releaseFloor = releaseFloor();
+		String siteFloor = properties.floor() == null ? "" : properties.floor().strip();
+		this.floor = releaseFloor.isEmpty() || (!siteFloor.isEmpty() && compare(siteFloor, releaseFloor) > 0)
+				? siteFloor : releaseFloor;
+		if (!this.floor.isEmpty()) {
+			LOG.info("Packages older than {} are served unsigned", this.floor);
+		}
 		List<Key> trusted = new ArrayList<>(releaseKeys());
 		if (properties.packageKeysDir() != null && !properties.packageKeysDir().isBlank()) {
 			trusted.addAll(packageKeys(Path.of(properties.packageKeysDir())));
@@ -111,6 +120,90 @@ public class PackageSignatureVerifier {
 			}
 		}
 		return Optional.empty();
+	}
+
+	/**
+	 * The oldest package version the hub signs: the floor of the Weasis release keys (the
+	 * oldest version without a known security issue) or weasis.integrity.floor, the higher.
+	 * @return the floor, empty for none
+	 */
+	public String floor() {
+		return this.floor;
+	}
+
+	/**
+	 * Whether a package version is older than the floor, so that a package version pointed to
+	 * an older build, signed and genuine, is not signed again by the hub.
+	 * @param version weasis.version of the signed base.json of the package
+	 * @return true when it may not be signed
+	 */
+	public boolean isBelowFloor(String version) {
+		if (this.floor.isEmpty()) {
+			return false;
+		}
+		return version == null || version.isBlank() || compare(version, this.floor) < 0;
+	}
+
+	static String releaseFloor() {
+		try (InputStream in = PackageSignatureVerifier.class.getResourceAsStream(RELEASE_KEYS)) {
+			if (in == null) {
+				return "";
+			}
+			return JsonMapper.builder().build().readTree(in).path("floor").asString("").strip();
+		}
+		catch (IOException e) {
+			throw new IllegalStateException("Cannot read the Weasis release keys", e);
+		}
+	}
+
+	/**
+	 * Orders versions as the Weasis launcher does: 5.0.1 > 5.0.0 > 5.0.0-rc.1 >
+	 * 5.0.0-beta.2, numbers first, a release after its previews.
+	 */
+	public static int compare(String a, String b) {
+		String[] va = split(a);
+		String[] vb = split(b);
+		int c = compareIdentifiers(va[0].split("\\."), vb[0].split("\\."), true);
+		if (c != 0) {
+			return c;
+		}
+		if (va[1].isEmpty() || vb[1].isEmpty()) {
+			return Boolean.compare(va[1].isEmpty(), vb[1].isEmpty());
+		}
+		return compareIdentifiers(va[1].split("[.-]"), vb[1].split("[.-]"), false);
+	}
+
+	private static String[] split(String version) {
+		String v = version.strip();
+		int dash = v.indexOf('-');
+		return dash < 0 ? new String[] { v, "" } : new String[] { v.substring(0, dash), v.substring(dash + 1) };
+	}
+
+	private static int compareIdentifiers(String[] a, String[] b, boolean padWithZero) {
+		int n = Math.max(a.length, b.length);
+		for (int i = 0; i < n; i++) {
+			if (!padWithZero && (i >= a.length || i >= b.length)) {
+				return Integer.compare(a.length, b.length);
+			}
+			String x = i < a.length ? a[i] : "0";
+			String y = i < b.length ? b[i] : "0";
+			boolean nx = x.matches("\\d+");
+			boolean ny = y.matches("\\d+");
+			int c;
+			if (nx && ny) {
+				c = new java.math.BigInteger(x).compareTo(new java.math.BigInteger(y));
+			}
+			else if (nx != ny) {
+				c = nx ? -1 : 1;
+			}
+			else {
+				c = x.toLowerCase(java.util.Locale.ROOT).compareTo(y.toLowerCase(java.util.Locale.ROOT));
+			}
+			if (c != 0) {
+				return c;
+			}
+		}
+		return 0;
 	}
 
 	static List<Key> releaseKeys() {
