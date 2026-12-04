@@ -56,6 +56,7 @@ ensure_env() {
 start() {
   "${COMPOSE[@]}" up -d --wait --wait-timeout "$WAIT_TIMEOUT"
   "${COMPOSE[@]}" run --rm create-bucket
+  "${COMPOSE[@]}" run --rm load-examples
   info
 }
 

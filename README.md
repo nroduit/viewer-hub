@@ -82,8 +82,8 @@ In order to access to the pacs dcm4chee:
 http://localhost:8080/dcm4chee-arc/ui2/en/study/study
 ```
 
-As an example, you can import the file "dicom-example" located in the folders "docker" -> "dicom-examples" by using the dcm4chee interface.
-("More functions" -> "Upload DICOM Object" -> "Select the STOW-RS server": "DCM4CHEE")
+`./scripts/stack.sh start` stores the files of `docker/dicom-examples` in dcm4chee.
+To add other studies, use "More functions" -> "Upload DICOM Object" -> "Select the STOW-RS server": "DCM4CHEE".
 
 ## Nexus
 
@@ -98,8 +98,8 @@ http://localhost:8042
 
 Orthanc has no login in the local stack (`AuthenticationEnabled` is false in `docker/orthanc/orthanc.json`).
 
-As an example, you can import the file "dicom-example" located in the folders "docker -> dicom-examples" by using the orthanc interface.
-("Upload" -> "Select files to upload" and then "Start the upload")
+`./scripts/stack.sh start` stores the files of `docker/dicom-examples` in Orthanc.
+To add other studies, use "Upload" -> "Select files to upload" and then "Start the upload".
 
 ## Run configuration
 
@@ -155,6 +155,9 @@ In order to run Viewer-hub gateway for the viewers Ohif, 3D Slicer, Microdicom: 
 If there is an issue with the cors when testing and launching below urls in local, open Chrome without cors: in cmd => "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="C:\chrome-dev-data" --disable-web-security
 
 ## Launch Weasis
+
+The launch URLs below open the example study of `docker/dicom-examples`, which `./scripts/stack.sh start` stores in dcm4chee and Orthanc.
+After `reset`, run `start` again before opening them: a URL opened while an archive is empty gets an empty manifest, which stays in the cache for 3 minutes.
 
 Spring profile "connectors-dicom-no-gtw":
 

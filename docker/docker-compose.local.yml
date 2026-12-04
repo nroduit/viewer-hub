@@ -52,6 +52,20 @@ services:
       fi
       "
 
+  # One-shot job that scripts/stack.sh runs once the archives are healthy: loads the DICOM examples in dcm4chee and Orthanc.
+  load-examples:
+    image: curlimages/curl:8.17.0
+    profiles: [ setup ]
+    depends_on:
+      arc:
+        condition: service_healthy
+      orthanc:
+        condition: service_healthy
+    volumes:
+      - ./dicom-examples:/examples:ro
+      - ./scripts/load-examples.sh:/load-examples.sh:ro
+    entrypoint: [ "/bin/sh", "/load-examples.sh" ]
+
 volumes:
   rustfs_storage:
     name: local_viewer_hub_rustfs
