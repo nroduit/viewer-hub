@@ -222,6 +222,25 @@ Orthanc:
 http://localhost:8081/display/auth?viewer=WEASIS&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
 ```
 
+### Signed configuration of Weasis 5
+
+A Weasis 5 release accepts the configuration served by ViewerHub only when it is signed by a key it knows; a preview installation also accepts an unsigned one.
+ViewerHub serves the configuration of a Weasis 5 client at `/overrideConfig/{packageVersionId}/{launchConfigId}/{groupId}/base.json` and its signature beside it, at `base.json.sig`.
+
+1. Generate a site key pair with the IntegrityTool of `weasis-launcher.jar`:
+
+   ```bash
+   java -cp weasis-launcher.jar org.weasis.launcher.integrity.IntegrityTool keygen ./keys site-example
+   ```
+
+2. Give the private key `site-example.key` to ViewerHub from a secret file, `weasis.integrity.key-file=/run/secrets/site-example.key`, or from the environment, `WEASIS_INTEGRITY_KEY` with `WEASIS_INTEGRITY_KEY_ID=site-example`.
+   Never commit it.
+3. Install the public key `site-example.pub` in the `integrity-keys` folder beside `weasis-launcher.jar` of every Weasis installation.
+   The file name is the id of the key.
+
+ViewerHub logs the id of the key at start, and does not start when a configured key cannot be read.
+To check a client, run `weasis:info --integrity` in Weasis: the level is `signed` with the id of the site key.
+
 ## Launch Ohif
 
 Spring profile "connectors-dicom-no-gtw":

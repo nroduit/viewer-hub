@@ -9,3 +9,10 @@ weasis:
     filename:
       properties: config.properties
       json: base.json
+  # - Site key signing the configuration served to Weasis 5 clients (base.json.sig).
+  #   Without a key the configuration is unsigned: only a preview installation of Weasis accepts it.
+  #   Generate the pair with the IntegrityTool of weasis-launcher (keygen) and give the private key
+  #   from a secret file or the environment, never in this file.
+  integrity:
+    key-file: # path of <id>.key; the id is its file name
+    key-id:   # needed when the key is given as a value (WEASIS_INTEGRITY_KEY)

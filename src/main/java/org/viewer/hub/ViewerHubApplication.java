@@ -21,13 +21,15 @@ import org.viewer.hub.back.config.properties.EnvironmentOverrideProperties;
 import org.viewer.hub.back.config.properties.OhifConfigurationProperties;
 import org.viewer.hub.back.config.properties.SlicerConfigurationProperties;
 import org.viewer.hub.back.config.properties.WeasisConfigurationProperties;
+import org.viewer.hub.back.config.properties.WeasisIntegrityProperties;
 import org.viewer.hub.back.config.properties.WeasisPackageDefaultConfigurationProperties;
 
 @SpringBootApplication
 @EnableAsync
 @EnableConfigurationProperties({ ConnectorConfigurationProperties.class,
 		WeasisPackageDefaultConfigurationProperties.class, EnvironmentOverrideProperties.class,
-		WeasisConfigurationProperties.class, OhifConfigurationProperties.class, SlicerConfigurationProperties.class })
+		WeasisConfigurationProperties.class, OhifConfigurationProperties.class, SlicerConfigurationProperties.class,
+		WeasisIntegrityProperties.class })
 @EnableScheduling
 public class ViewerHubApplication {
 

@@ -19,9 +19,15 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.viewer.hub.back.entity.OverrideConfigEntity;
 import org.viewer.hub.back.entity.PackageVersionEntity;
 import org.viewer.hub.back.entity.WeasisPropertyEntity;
+import org.viewer.hub.back.config.properties.WeasisIntegrityProperties;
+import org.viewer.hub.back.security.ConfigurationSigner;
 import org.viewer.hub.back.service.OverrideConfigService;
 import org.viewer.hub.back.service.PackageService;
 
+import java.security.KeyPair;
+import java.security.KeyPairGenerator;
+import java.security.Signature;
+import java.util.Base64;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -47,8 +53,12 @@ class OverrideConfigControllerTest {
 	void setUp() {
 		this.overrideConfigService = Mockito.mock(OverrideConfigService.class);
 		this.packageService = Mockito.mock(PackageService.class);
-		this.mockMvc = MockMvcBuilders
-			.standaloneSetup(new OverrideConfigController(this.overrideConfigService, this.packageService))
+		this.mockMvc = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null, null, null)));
+	}
+
+	private MockMvc controllerSignedBy(ConfigurationSigner signer) {
+		return MockMvcBuilders
+			.standaloneSetup(new OverrideConfigController(this.overrideConfigService, this.packageService, signer))
 			.build();
 	}
 
@@ -58,11 +68,44 @@ class OverrideConfigControllerTest {
 		packageVersion.setIntegrity(integrity);
 		Mockito.when(this.packageService.retrievePackageVersion(95L)).thenReturn(packageVersion);
 		Mockito.when(this.packageService.shouldUseJsonParsing(packageVersion)).thenReturn(true);
-		WeasisPropertyEntity property = new WeasisPropertyEntity();
-		property.setCode("weasis.name");
-		property.setValue("Weasis");
+		WeasisPropertyEntity name = new WeasisPropertyEntity();
+		name.setId(11L);
+		name.setCode("weasis.name");
+		name.setValue("Weasis");
+		WeasisPropertyEntity theme = new WeasisPropertyEntity();
+		theme.setId(12L);
+		theme.setCode("weasis.theme");
+		theme.setValue("dark");
+		// The database gives the properties in any order
 		Mockito.when(this.overrideConfigService.retrieveProperties(95L, 2L, 1L))
-			.thenReturn(OverrideConfigEntity.builder().weasisPropertyEntities(List.of(property)).build());
+			.thenReturn(OverrideConfigEntity.builder().weasisPropertyEntities(List.of(theme, name)).build(),
+					OverrideConfigEntity.builder().weasisPropertyEntities(List.of(name, theme)).build());
+	}
+
+	@Test
+	void should_serveASignatureOfTheServedBytes_when_aSiteKeyIsConfigured() throws Exception {
+		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
+		MockMvc signed = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-hug")));
+		this.givenAWeasis5Package(INTEGRITY);
+
+		byte[] baseJson = signed.perform(get("/overrideConfig/95/2/1/base.json"))
+			.andExpect(status().isOk())
+			.andReturn()
+			.getResponse()
+			.getContentAsByteArray();
+		String signature = signed.perform(get("/overrideConfig/95/2/1/base.json.sig"))
+			.andExpect(status().isOk())
+			.andReturn()
+			.getResponse()
+			.getContentAsString();
+
+		// As the Weasis launcher verifies it
+		assertTrue(signature.startsWith("site-hug:"), signature);
+		Signature verifier = Signature.getInstance("Ed25519");
+		verifier.initVerify(keyPair.getPublic());
+		verifier.update(baseJson);
+		assertTrue(verifier.verify(Base64.getDecoder().decode(signature.strip().substring("site-hug:".length()))));
 	}
 
 	@Test
@@ -77,7 +120,8 @@ class OverrideConfigControllerTest {
 
 		assertTrue(body.startsWith("{\"integrity\":" + INTEGRITY + ","), body);
 		assertTrue(body.contains("\"weasisPreferences\":[{"), body);
-		assertTrue(body.contains("\"code\":\"weasis.name\""), body);
+		// Always in the order of the ids, whatever the order of the database
+		assertTrue(body.indexOf("weasis.name") < body.indexOf("weasis.theme"), body);
 	}
 
 	@Test
@@ -95,7 +139,7 @@ class OverrideConfigControllerTest {
 	}
 
 	@Test
-	void should_answerNotFound_when_theSignatureOfTheBaseJsonIsAsked() throws Exception {
+	void should_answerNotFound_when_theSignatureIsAskedWithoutSiteKey() throws Exception {
 		this.givenAWeasis5Package(INTEGRITY);
 
 		this.mockMvc.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isNotFound());
