@@ -35,4 +35,13 @@
         </delete>
     </changeSet>
 
+    <!-- Ids of viewer_selection come from hibernate_sequence, like in the application: the identity counter of the column
+         was never advanced past the seeded rule (id 1), so an insert without an id failed on a duplicate key -->
+    <changeSet author="viewer-hub" id="1.7-3" dbms="postgresql">
+        <sql>
+            ALTER TABLE viewer_selection ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE viewer_selection ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>
