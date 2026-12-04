@@ -1167,16 +1167,19 @@ class LaunchPreferenceServiceImplTest {
 		LaunchConfigEntity launchConfigEntity = new LaunchConfigEntity();
 		launchConfigEntity.setName("default");
 		launchConfigEntity.setId(1L);
-		when(this.packageServiceMock.selectPackageVersionByFacts(any(), any(), any()))
+		when(this.packageServiceMock.selectPackageVersionByFacts(any(), any(), any(), any()))
 			.thenReturn(new PackageEvaluator.Selection<>(
 					new PackageEvaluator.Candidate<>("5.1.0", null, packageVersionEntity), List.of()));
 		when(this.launchConfigRepositoryMock.findOptionalByNameIgnoreCase(anyString()))
 			.thenReturn(Optional.of(launchConfigEntity));
 
 		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap,
-				"user", "host", "config", "5.0.1", WEASIS_5_AGENT, "java.base,java.desktop");
+				"user", "host", "config", "5.0.1", WEASIS_5_AGENT, "java.base,java.desktop", "1a2b3c4d5e6f");
 
 		assertEquals("5.1.0/build-1", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_VERSION));
+		// The launcher set the client reports as failed takes part in the choice
+		Mockito.verify(this.packageServiceMock)
+			.selectPackageVersionByFacts(any(), any(), any(), Mockito.eq("1a2b3c4d5e6f"));
 		assertEquals("weasis.config.properties", map.getFirst(PackageUtil.FREEMARKER_CONFIG_PROPERTY_NAME));
 		assertEquals("5", map.getFirst(PackageUtil.FREEMARKER_PROPERTIES_PACKAGE_VERSION_ID));
 		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
@@ -1188,13 +1191,13 @@ class LaunchPreferenceServiceImplTest {
 	@Test
 	void should_answerWithTheReasonAndNoPackage_when_noPackageFitsTheClient() {
 		MultiValueMap<String, String> launchPropertiesMap = new LinkedMultiValueMap<>();
-		when(this.packageServiceMock.selectPackageVersionByFacts(any(), any(), any()))
+		when(this.packageServiceMock.selectPackageVersionByFacts(any(), any(), any(), any()))
 			.thenReturn(new PackageEvaluator.Selection<>(null, List.of(new PackageEvaluator.Rejection("5.2.0",
 					List.of("needs JDK 27, client runs 25", "missing module \"<jdk.incubator.vector>\"")))));
 
 		MultiValueMap<String, String> map = assertDoesNotThrow(
 				() -> this.launchPreferenceService.buildLaunchConfiguration(launchPropertiesMap, "user", "host",
-						"config", "5.0.1", WEASIS_5_AGENT, "java.base"));
+						"config", "5.0.1", WEASIS_5_AGENT, "java.base", null));
 
 		assertEquals("true", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
 		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PACKAGE_VERSION));
@@ -1210,7 +1213,7 @@ class LaunchPreferenceServiceImplTest {
 
 		MultiValueMap<String, String> map = assertDoesNotThrow(
 				() -> this.launchPreferenceService.buildLaunchConfiguration(new LinkedMultiValueMap<>(), "user", "host",
-						"config", "4.8.1", "Weasis/4.8.1 (Linux; 7.0.0; amd64; pf:default; rv:4.8.1) Java/24", null));
+						"config", "4.8.1", "Weasis/4.8.1 (Linux; 7.0.0; amd64; pf:default; rv:4.8.1) Java/24", null, null));
 
 		assertEquals("true", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
 		assertFalse(map.containsKey(PackageUtil.FREEMARKER_PACKAGE_VERSION));
@@ -1223,7 +1226,7 @@ class LaunchPreferenceServiceImplTest {
 	void should_refuseWithTheParseError_when_theAgentOfAWeasis5ClientIsUnreadable() {
 		MultiValueMap<String, String> map = this.launchPreferenceService.buildLaunchConfiguration(
 				new LinkedMultiValueMap<>(), "user", "host", "config", "5.0.1",
-				"Weasis/5.0.1 (Linux; jv:25; jv:27; bp:1)", null);
+				"Weasis/5.0.1 (Linux; jv:25; jv:27; bp:1)", null, null);
 
 		assertEquals("true", map.getFirst(PackageUtil.FREEMARKER_PACKAGE_REFUSED));
 		assertTrue(map.get(PreferredType.PROPERTY.getCode()).contains("weasis.package.refused repeated token jv"));

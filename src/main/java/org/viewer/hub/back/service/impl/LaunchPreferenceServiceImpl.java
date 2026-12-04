@@ -133,12 +133,13 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
 			String user, String host, String config, String version) {
-		return this.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, null, null);
+		return this.buildLaunchConfiguration(launchPropertiesMap, user, host, config, version, null, null, null);
 	}
 
 	@Override
 	public MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
-			String user, String host, String config, String version, String userAgent, String runtimeModules) {
+			String user, String host, String config, String version, String userAgent, String runtimeModules,
+			String failedLauncherSet) {
 
 		// Retrieve Launches in DB and sort them by order of targets
 		List<LaunchEntity> launchesSorted = this.retrieveLaunchesByHostUserConfigPreferedTypeOrderByTargets(host, user,
@@ -157,7 +158,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 
 		// Determine weasis package version to use
 		PackageVersionEntity packageVersionToUse = this.determineWeasisPackageVersion(version, launchProperties,
-				userAgent, runtimeModules);
+				userAgent, runtimeModules, failedLauncherSet);
 
 		// No package for this client: the answer carries the reason, the client runs
 		// its installed package
@@ -387,7 +388,8 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 	 * @param launchPropertiesMap Launch Properties associated to the user/host
 	 */
 	private PackageVersionEntity determineWeasisPackageVersion(String version,
-			MultiValueMap<String, String> launchPropertiesMap, String userAgent, String runtimeModules) {
+			MultiValueMap<String, String> launchPropertiesMap, String userAgent, String runtimeModules,
+			String failedLauncherSet) {
 
 		PackageVersionEntity packageVersionEntityToReturn;
 
@@ -406,7 +408,7 @@ public class LaunchPreferenceServiceImpl implements LaunchPreferenceService {
 			else {
 				PackageEvaluator.Selection<PackageVersionEntity> selection = this.packageService
 					.selectPackageVersionByFacts(agent, VersionFacts.parseModules(runtimeModules).orElse(null),
-							qualifier);
+							qualifier, failedLauncherSet);
 				if (!selection.rejected().isEmpty()) {
 					LOG.info("Packages not served to the client {}: {}", agent.client(), selection.rejected());
 				}

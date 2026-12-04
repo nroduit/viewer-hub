@@ -76,4 +76,12 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	@JsonIgnore
 	private String integrity;
 
+	/**
+	 * SHA-256 of the launcher manifest of the package (weasis.launcher.sha256), which
+	 * identifies its launcher set on a Weasis 5 client; null when not read yet, empty when
+	 * the package has none.
+	 */
+	@Schema(description = "SHA-256 of the launcher manifest of the package (weasis.launcher.sha256), from Weasis 5")
+	private String launcherSet;
+
 }

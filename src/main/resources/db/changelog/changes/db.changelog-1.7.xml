@@ -81,4 +81,16 @@
         </sql>
     </changeSet>
 
+    <!-- Weasis 5: the launcher set of each package, to skip the one that failed to start on a client -->
+    <changeSet author="viewer-hub" id="1.7-6">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="package_version" columnName="launcher_set"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="package_version">
+            <column name="launcher_set" type="VARCHAR(64)"/>
+        </addColumn>
+    </changeSet>
+
 </databaseChangeLog>

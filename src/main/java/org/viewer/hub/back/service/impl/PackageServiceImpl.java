@@ -67,12 +67,16 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.HexFormat;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Optional;
@@ -102,6 +106,11 @@ public class PackageServiceImpl implements PackageService {
 	public static final String STARTING_VERSION_TO_USE_JSON_PARSING = "4.2.0";
 
 	public static final String WEASIS_I18N_VERSION_PROPERTY = "weasis.i18n.version";
+
+	/** The launcher manifest of a Weasis 5 package, whose digest identifies its launcher set */
+	static final String WEASIS_LAUNCHER_MANIFEST_PROPERTY = "weasis.launcher.sha256";
+
+	private static final String CODEBASE_PLACEHOLDER = "${weasis.codebase.url}/";
 
 	// Prefix of the cache keys of the versions whose package is in S3; the keys of the
 	// 4.x table start with a digit
@@ -208,7 +217,9 @@ public class PackageServiceImpl implements PackageService {
 		List<PackageVersionEntity> toSave = new ArrayList<>();
 		for (PackageVersionEntity packageVersion : this.packageVersionRepository.findAll()) {
 			boolean integrityRead = this.refreshPackageIntegrity(packageVersion);
-			if (this.refreshPackageRequirements(packageVersion, defaultLaunchConfig) || integrityRead) {
+			boolean launcherSetRead = this.refreshPackageLauncherSet(packageVersion, defaultLaunchConfig);
+			if (this.refreshPackageRequirements(packageVersion, defaultLaunchConfig) || integrityRead
+					|| launcherSetRead) {
 				toSave.add(packageVersion);
 			}
 		}
@@ -277,9 +288,55 @@ public class PackageServiceImpl implements PackageService {
 		}
 	}
 
+	/**
+	 * Record the SHA-256 of the launcher manifest of a package once per build: a Weasis 5
+	 * client names a launcher set that failed to start by the beginning of this digest.
+	 * @return true when the launcher set of the package has been recorded
+	 */
+	private boolean refreshPackageLauncherSet(PackageVersionEntity packageVersion,
+			LaunchConfigEntity defaultLaunchConfig) {
+		if (packageVersion.getLauncherSet() != null) {
+			return false;
+		}
+		OverrideConfigEntity defaultConfig = this.overrideConfigService
+			.retrieveDefaultGroupProperties(packageVersion.getId(), defaultLaunchConfig.getId());
+		if (defaultConfig == null || defaultConfig.getWeasisPropertyEntities() == null) {
+			return false;
+		}
+		String manifest = defaultConfig.getWeasisPropertyEntities()
+			.stream()
+			.filter(p -> Objects.equals(p.getCode(), WEASIS_LAUNCHER_MANIFEST_PROPERTY))
+			.map(WeasisPropertyEntity::getValue)
+			.filter(Objects::nonNull)
+			.findFirst()
+			.orElse(null);
+		// A package without a launcher set (4.x), or whose manifest is not in the package
+		if (manifest == null || !manifest.startsWith(CODEBASE_PLACEHOLDER)) {
+			packageVersion.setLauncherSet("");
+			return true;
+		}
+		String key = PathUrlUtil.pathWithS3Separator(Paths
+			.get(this.retrieveBuildFolderKey(retrieveVersionFolderName(packageVersion), packageVersion.getBuildId()),
+					manifest.substring(CODEBASE_PLACEHOLDER.length()))
+			.toString());
+		if (!this.s3Service.doesS3KeyExists(key)) {
+			return false;
+		}
+		try (InputStream inputStream = this.s3Service.retrieveS3Object(key)) {
+			packageVersion.setLauncherSet(
+					HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(inputStream.readAllBytes())));
+			return true;
+		}
+		catch (IOException | NoSuchAlgorithmException e) {
+			LOG.warn("Cannot read the launcher set of the package {}: {}", retrieveVersionFolderName(packageVersion),
+					e.getMessage());
+			return false;
+		}
+	}
+
 	@Override
 	public PackageEvaluator.Selection<PackageVersionEntity> selectPackageVersionByFacts(VersionFacts.Agent agent,
-			List<String> clientModules, String qualifier) {
+			List<String> clientModules, String qualifier, String failedLauncherSet) {
 		// The channel is chosen by the server: the qualifier of the launch
 		// configuration, else the default qualifier, else none
 		String channel = qualifier != null ? qualifier : this.defaultPackageVersionQualifier;
@@ -303,7 +360,7 @@ public class PackageServiceImpl implements PackageService {
 					p))
 			.toList();
 		PackageEvaluator.Selection<PackageVersionEntity> selection = PackageEvaluator.select(candidates, agent,
-				clientModules);
+				clientModules, c -> hasLauncherSet(c.ref(), failedLauncherSet));
 		if (selection.served() != null || !selection.rejected().isEmpty() || agent == null
 				|| agent.client() == null) {
 			return selection;
@@ -320,6 +377,16 @@ public class PackageServiceImpl implements PackageService {
 					List.of("is not in " + served + ", the one this launch asks for")))
 			.toList();
 		return elsewhere.isEmpty() ? selection : new PackageEvaluator.Selection<>(null, elsewhere);
+	}
+
+	/**
+	 * Whether the launcher set of the package is the one a client names by the beginning
+	 * of its digest.
+	 */
+	static boolean hasLauncherSet(PackageVersionEntity packageVersion, String launcherSetPrefix) {
+		String launcherSet = packageVersion.getLauncherSet();
+		return launcherSetPrefix != null && !launcherSetPrefix.isEmpty() && launcherSet != null
+				&& launcherSet.startsWith(launcherSetPrefix.toLowerCase(Locale.ROOT));
 	}
 
 	private static String channelOf(PackageVersionEntity packageVersion) {
@@ -1231,14 +1298,22 @@ public class PackageServiceImpl implements PackageService {
 	 * @return S3 key of the conf folder of the version
 	 */
 	private String retrieveConfigFolderKey(String version, String buildId) {
-		Path versionDir = buildId == null || buildId.isBlank()
-				? Paths.get(this.viewerHubResourcesPackagesWeasisPackagePath, version)
-				: Paths.get(this.viewerHubResourcesPackagesWeasisPackagePath, version, buildId);
 		// Note: PATH_CONF_FOLDER starts with a separator, so it has to be joined with
 		// Paths.get (Path.resolve would consider it as an absolute path and return only
 		// "/conf")
-		return PathUrlUtil
-			.pathWithS3Separator(Paths.get(versionDir.toString(), PropertiesFileName.PATH_CONF_FOLDER).toString());
+		return PathUrlUtil.pathWithS3Separator(
+				Paths.get(this.retrieveBuildFolderKey(version, buildId), PropertiesFileName.PATH_CONF_FOLDER).toString());
+	}
+
+	/**
+	 * The S3 key of the folder of a package version, the one its codebase URL points to:
+	 * &lt;version&gt;/&lt;buildId&gt;, or &lt;version&gt; for a legacy version.
+	 */
+	private String retrieveBuildFolderKey(String version, String buildId) {
+		Path versionDir = buildId == null || buildId.isBlank()
+				? Paths.get(this.viewerHubResourcesPackagesWeasisPackagePath, version)
+				: Paths.get(this.viewerHubResourcesPackagesWeasisPackagePath, version, buildId);
+		return PathUrlUtil.pathWithS3Separator(versionDir.toString());
 	}
 
 	/**
@@ -1294,6 +1369,7 @@ public class PackageServiceImpl implements PackageService {
 				existing.setRequiresModules(null);
 				existing.setRequiresBootstrap(null);
 				existing.setIntegrity(null);
+				existing.setLauncherSet(null);
 				entitiesToSave.add(existing);
 			}
 		}

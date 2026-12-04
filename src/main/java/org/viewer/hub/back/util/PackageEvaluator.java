@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.function.Predicate;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -39,6 +40,9 @@ public final class PackageEvaluator {
 
 	/** First major version whose packages are chosen by facts. */
 	public static final int FIRST_FACTS_MAJOR = 5;
+
+	/** Reason of a package whose launcher set failed to start on the client */
+	public static final String FAILED_TO_START = "its launcher set failed to start on this client";
 
 	private static final Pattern JDK = Pattern.compile("^(?:1\\.)?(\\d{1,4})(?:\\D.*)?$");
 
@@ -169,6 +173,15 @@ public final class PackageEvaluator {
 	 * first, the first one whose requirements all hold.
 	 */
 	public static <T> Selection<T> select(List<Candidate<T>> candidates, Agent agent, List<String> clientModules) {
+		return select(candidates, agent, clientModules, c -> false);
+	}
+
+	/**
+	 * The same selection, skipping the candidates whose launcher set failed to start on
+	 * the client: the next one whose requirements hold is served instead.
+	 */
+	public static <T> Selection<T> select(List<Candidate<T>> candidates, Agent agent, List<String> clientModules,
+			Predicate<Candidate<T>> failedToStart) {
 		List<Rejection> rejected = new ArrayList<>();
 		if (agent == null || agent.client() == null) {
 			return new Selection<>(null, rejected);
@@ -187,6 +200,9 @@ public final class PackageEvaluator {
 			Requirements requirements = p.candidate().requirements();
 			List<String> reasons = requirements == null ? List.of("declares no usable weasis.requires.* values")
 					: requirements.unsatisfied(agent, clientModules);
+			if (reasons.isEmpty() && failedToStart.test(p.candidate())) {
+				reasons = List.of(FAILED_TO_START);
+			}
 			if (reasons.isEmpty()) {
 				return new Selection<>(p.candidate(), rejected);
 			}

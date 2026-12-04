@@ -58,11 +58,15 @@ public interface LaunchPreferenceService {
 	 * @param version Weasis version
 	 * @param userAgent User-Agent header of the request, may be null
 	 * @param runtimeModules Weasis-Runtime-Modules header of the request, may be null
+	 * @param failedLauncherSet Weasis-Bootstrap-Failed header of the request: the
+	 * beginning of the digest of the launcher set that failed to start on the client, may
+	 * be null
 	 * @return MultiValueMap<String, String> corresponding to the map filled with DB
 	 * values(sorted and filtered)
 	 */
 	MultiValueMap<String, String> buildLaunchConfiguration(MultiValueMap<String, String> launchPropertiesMap,
-			String user, String host, String config, String version, String userAgent, String runtimeModules);
+			String user, String host, String config, String version, String userAgent, String runtimeModules,
+			String failedLauncherSet);
 
 	/**
 	 * Filter empty values for Prefered not argument nor property

@@ -58,10 +58,12 @@ public interface PackageService {
 	 * @param agent Facts read from the agent string of the client
 	 * @param clientModules Runtime modules of the client, null when not reported
 	 * @param qualifier Qualifier depending on groups of the user/host
+	 * @param failedLauncherSet Beginning of the digest of the launcher set that failed to
+	 * start on the client (Weasis-Bootstrap-Failed), null when none did
 	 * @return the package to serve, or the rejected candidates with their reasons
 	 */
 	PackageEvaluator.Selection<PackageVersionEntity> selectPackageVersionByFacts(VersionFacts.Agent agent,
-			List<String> clientModules, String qualifier);
+			List<String> clientModules, String qualifier, String failedLauncherSet);
 
 	/**
 	 * Depending on the overrideConfig in parameter, remove the folder or config
