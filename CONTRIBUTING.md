@@ -5,7 +5,7 @@ This document explains how to report issues and submit changes so they can be ha
 
 ViewerHub manages medical-imaging viewers (Weasis, OHIF, 3D Slicer...) across an IT infrastructure.
 For user and administrator documentation, see the [ViewerHub documentation](https://weasis.org/en/viewer-hub/index.html).
-Local setup (Docker services, Keycloak, Minio, PACS, run configuration) is described in the [README](README.md).
+Local setup (Docker services, Keycloak, RustFS, PACS, run configuration) is described in the [README](README.md).
 
 By participating in this project you agree to abide by our [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 Security issues must be reported privately, following the [Security Policy](.github/SECURITY.md) — never in a public issue, discussion, or pull request.

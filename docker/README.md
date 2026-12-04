@@ -12,7 +12,7 @@ This stack includes the following services:
 
 - **dcm4chee**: A PACS server that enables storing and retrieving medical images.
 - **viewer-hub**: A web application that manages the resources required by the different versions of Weasis.
-- **minio**: An object storage server compatible with Amazon S3 APIs.
+- **rustfs**: An object storage server compatible with Amazon S3 APIs.
   It is used to store resources required by the different versions of Weasis.
 - **valkey**: A Redis-compatible cache server used to store the manifest of the resources required by the different versions of Weasis.
 - **postgres**: A database server used by viewer-hub and dcm4chee.
@@ -43,12 +43,12 @@ Run the following commands based on the environment:
   ```
   And then run viewer-hub from your IDE
 
-## Minio
+## RustFS
 
-Minio is an open-source object storage server compatible with Amazon S3 APIs.
+RustFS is an open-source object storage server compatible with Amazon S3 APIs.
 It is used to store resources required by the different versions of Weasis.
 
-Access the Minio console at: http://localhost:9090
+Access the RustFS console at: http://localhost:9090
 
 Use the following credentials:
 

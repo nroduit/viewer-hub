@@ -22,11 +22,11 @@ https://weasis.org/en/viewer-hub/index.html
 - Creation and association of user or machine groups
 - Creation of an xml file (manifest) containing the studies, series and instances to be downloaded. This file will then be transmitted to Weasis to load the images into the viewer.
 - Manifest storage in a redis cache
-- Storage of resources required by the different versions of Weasis on Minio/S3
+- Storage of resources required by the different versions of Weasis on RustFS/S3
 - Creation of versions of Weasis launched only for certain groups
 - Live changes of Weasis properties
 - Versions management of i18n translations used by Weasis
-- Compatibility management between versions of Weasis installed on clients and versions of resources uploaded in Viewer-Hub (storage on Minio S3 + cache)
+- Compatibility management between versions of Weasis installed on clients and versions of resources uploaded in Viewer-Hub (storage on RustFS S3 + cache)
 - Pacs connectors management
 - Retrieve OAuth2 tokens on IDP to enable Weasis to authenticate on dcm4chee pacs
 - Cryptography of launch urls
@@ -49,13 +49,13 @@ docker compose -p imaging_hub -f docker-compose.yml -f docker-compose.local.yml 
   cd docker && ./scripts/start.sh local
 ```
 
-## Minio
+## RustFS
 
 The service "create-bucket" in docker-compose.local.yml will launch the creation of a bucket and an access key for ViewerHub.
 
 It is also possible to create the bucket/access key manually:
 
-- Access to the Minio console:
+- Access to the RustFS console:
 ```
 http://localhost:9090
 ```
@@ -66,8 +66,8 @@ User: viewer-hub
 Password: viewer-hub
 ```
 
-- Once logged, go to Administrator -> Buckets and fill the bucket name with "viewer-hub-bucket", then create the bucket.
-- Then go to User -> Access Keys and create the access key "access-key" with the secret key "secret-key"
+- Once logged in, create the bucket "viewer-hub-bucket".
+- Then create the access key "access-key" with the secret key "secret-key" and the policy of `docker/readwrite-policy.json`.
 
 ## Keycloak
 

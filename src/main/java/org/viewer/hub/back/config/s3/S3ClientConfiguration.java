@@ -65,7 +65,7 @@ public class S3ClientConfiguration {
 			// detected
 			// instead of silently stored or served. Note: this adds x-amz-checksum-*
 			// handling on the
-			// wire - verify against the target MinIO/S3 version; revert to WHEN_REQUIRED
+			// wire - verify against the target S3 store version; revert to WHEN_REQUIRED
 			// if the store
 			// rejects the checksum headers.
 			.requestChecksumCalculation(RequestChecksumCalculation.WHEN_SUPPORTED)

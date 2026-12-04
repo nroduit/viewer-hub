@@ -16,42 +16,41 @@ services:
       POSTGRES_USER: viewer-hub
       POSTGRES_PASSWORD: viewer-hub
 
-  # Minio for using S3 cloud storage API minio:latest
-  minio-storage:
+  # RustFS for using S3 cloud storage API
+  rustfs-storage:
     environment:
-      MINIO_ROOT_USER: viewer-hub
-      MINIO_ROOT_PASSWORD: viewer-hub
-      AWS_ACCESS_KEY_ID: access-key
-      AWS_SECRET_ACCESS_KEY: secret-key
+      RUSTFS_ACCESS_KEY: viewer-hub
+      RUSTFS_SECRET_KEY: viewer-hub
     volumes:
-      - minio_storage:/resources
+      - rustfs_storage:/data
 
   # Nexus to store Weasis bundles (weasis-native.zip)
   nexus:
     volumes:
       - nexus-data:/sonatype-work
 
+  # The MinIO client also drives the S3 and admin APIs of RustFS
   create-bucket:
     image: minio/mc:RELEASE.2024-11-05T11-29-45Z
     container_name: create-s3-bucket
     depends_on:
-      minio-storage:
+      rustfs-storage:
         condition: service_healthy
     volumes:
       - ./readwrite-policy.json:/tmp/readwrite-policy.json
     entrypoint: >
       /bin/sh -c "
-      /usr/bin/mc alias set myminio http://minio-storage:9000 viewer-hub viewer-hub;
-      if ! /usr/bin/mc ls myminio/viewer-hub-bucket >/dev/null 2>&1; then
-        /usr/bin/mc mb myminio/viewer-hub-bucket;
-        /usr/bin/mc admin policy create myminio readwrite /tmp/readwrite-policy.json;
-        /usr/bin/mc admin accesskey create myminio --policy=/tmp/readwrite-policy.json --access-key=access-key --secret-key=secret-key;
+      /usr/bin/mc alias set rustfs http://rustfs-storage:9000 viewer-hub viewer-hub;
+      if ! /usr/bin/mc ls rustfs/viewer-hub-bucket >/dev/null 2>&1; then
+        /usr/bin/mc mb rustfs/viewer-hub-bucket;
+        /usr/bin/mc admin policy create rustfs readwrite /tmp/readwrite-policy.json;
+        /usr/bin/mc admin accesskey create rustfs --policy=/tmp/readwrite-policy.json --access-key=access-key --secret-key=secret-key;
       fi &&
       exit 0;
       "
 
 volumes:
-  minio_storage:
-    name: local_viewer_hub_minio
+  rustfs_storage:
+    name: local_viewer_hub_rustfs
   nexus-data:
     name: local_viewer_hub_nexus

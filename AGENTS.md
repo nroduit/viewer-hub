@@ -7,7 +7,7 @@ Read [CONTRIBUTING.md](CONTRIBUTING.md) for how issues and pull requests are han
 ## Project overview
 
 ViewerHub manages medical imaging viewers (Weasis, OHIF, 3D Slicer, MicroDicom) across an IT infrastructure: it builds the launch of a viewer for a study (Weasis manifests, launch URLs, tokens), selects the viewer by rules, and serves the Weasis packages and their configuration.
-It is a Spring Boot application with a Vaadin admin UI, Liquibase for the database schema, Redis for the cache, S3 (Minio) for packages, OAuth2 (Keycloak) for security and Eureka for discovery; the [gateway](https://github.com/nroduit/viewer-hub-gateway) is a separate repository.
+It is a Spring Boot application with a Vaadin admin UI, Liquibase for the database schema, Redis for the cache, S3 (RustFS) for packages, OAuth2 (Keycloak) for security and Eureka for discovery; the [gateway](https://github.com/nroduit/viewer-hub-gateway) is a separate repository.
 It requires **JDK 25** (`java-version` in `pom.xml`) and Maven; the Vaadin frontend build needs Node 24 and pnpm.
 User and administrator documentation is on the [ViewerHub site](https://weasis.org/en/viewer-hub/index.html); the README describes the local Docker services and the run configuration.
 
@@ -19,7 +19,7 @@ mvn -Punit-test test -Dtest=ClassName#methodName        # one test
 mvn clean install                                       # full build with the production frontend (default profile)
 ```
 
-Integration tests need the Docker infrastructure described in the README (database, Redis, Minio, Keycloak, archives) and do not run in CI.
+Integration tests need the Docker infrastructure described in the README (database, Redis, RustFS, Keycloak, archives) and do not run in CI.
 
 ## Definition of done
 
