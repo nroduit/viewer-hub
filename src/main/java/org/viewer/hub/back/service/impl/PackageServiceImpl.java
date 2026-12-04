@@ -35,6 +35,7 @@ import org.viewer.hub.back.enums.LaunchConfigType;
 import org.viewer.hub.back.enums.TargetType;
 import org.viewer.hub.back.enums.WeasisProperties;
 import org.viewer.hub.back.model.version.MinimalReleaseVersion;
+import org.viewer.hub.back.security.PackageSignatureVerifier;
 import org.viewer.hub.back.repository.LaunchConfigRepository;
 import org.viewer.hub.back.repository.PackageVersionRepository;
 import org.viewer.hub.back.service.CacheService;
@@ -110,6 +111,9 @@ public class PackageServiceImpl implements PackageService {
 	/** The launcher manifest of a Weasis 5 package, whose digest identifies its launcher set */
 	static final String WEASIS_LAUNCHER_MANIFEST_PROPERTY = "weasis.launcher.sha256";
 
+	/** The signature of a base.json, beside it in the package */
+	private static final String SIGNATURE_EXTENSION = ".sig";
+
 	private static final String CODEBASE_PLACEHOLDER = "${weasis.codebase.url}/";
 
 	// Prefix of the cache keys of the versions whose package is in S3; the keys of the
@@ -147,6 +151,8 @@ public class PackageServiceImpl implements PackageService {
 
 	private final PackageVersionRefresher packageVersionRefresher;
 
+	private final PackageSignatureVerifier packageSignatureVerifier;
+
 	/**
 	 * Autowired constructor
 	 */
@@ -156,7 +162,8 @@ public class PackageServiceImpl implements PackageService {
 			final TargetService targetService, final S3Service s3Service,
 			final ApplicationEventPublisher applicationEventPublisher,
 			final EnvironmentOverrideProperties environmentOverrideProperties,
-			final PackageVersionRefresher packageVersionRefresher) {
+			final PackageVersionRefresher packageVersionRefresher,
+			final PackageSignatureVerifier packageSignatureVerifier) {
 		this.cacheService = cacheService;
 		this.packageVersionRepository = packageVersionRepository;
 		this.overrideConfigService = overrideConfigService;
@@ -166,6 +173,7 @@ public class PackageServiceImpl implements PackageService {
 		this.applicationEventPublisher = applicationEventPublisher;
 		this.environmentOverrideProperties = environmentOverrideProperties;
 		this.packageVersionRefresher = packageVersionRefresher;
+		this.packageSignatureVerifier = packageSignatureVerifier;
 	}
 
 	@Override
@@ -260,6 +268,9 @@ public class PackageServiceImpl implements PackageService {
 	/**
 	 * Read the integrity object of the base.json of a package once per build: the group
 	 * configurations are rebuilt from properties, so this is the only place it survives.
+	 * The signature of that base.json (base.json.sig beside it) is verified with the
+	 * trusted package keys: the hub signs again with its site key only the integrity of a
+	 * package whose signature verified, never digests it has no reason to trust.
 	 * @return true when the integrity of the package has been recorded
 	 */
 	private boolean refreshPackageIntegrity(PackageVersionEntity packageVersion) {
@@ -268,6 +279,7 @@ public class PackageServiceImpl implements PackageService {
 		}
 		if (!this.shouldUseJsonParsing(packageVersion)) {
 			packageVersion.setIntegrity("");
+			packageVersion.setIntegrityKey("");
 			return true;
 		}
 		String versionFolder = packageVersion.getVersionNumber() + Objects.toString(packageVersion.getQualifier(), "");
@@ -278,14 +290,42 @@ public class PackageServiceImpl implements PackageService {
 		if (!this.s3Service.doesS3KeyExists(key)) {
 			return false;
 		}
+		byte[] baseJson;
 		try (InputStream inputStream = this.s3Service.retrieveS3Object(key)) {
-			packageVersion.setIntegrity(JacksonUtil.extractIntegrity(inputStream));
-			return true;
+			baseJson = inputStream.readAllBytes();
+			packageVersion.setIntegrity(JacksonUtil.extractIntegrity(new ByteArrayInputStream(baseJson)));
 		}
 		catch (IOException | JacksonException e) {
 			LOG.warn("Cannot read the integrity of the package {}: {}", versionFolder, e.getMessage());
 			return false;
 		}
+		packageVersion.setIntegrityKey(this.verifyPackageSignature(versionFolder, key, baseJson));
+		return true;
+	}
+
+	/**
+	 * The id of the trusted key that signed the base.json of a package, empty when it is
+	 * not signed or when its signature does not verify.
+	 */
+	private String verifyPackageSignature(String versionFolder, String baseJsonKey, byte[] baseJson) {
+		String signatureKey = baseJsonKey + SIGNATURE_EXTENSION;
+		if (!this.s3Service.doesS3KeyExists(signatureKey)) {
+			LOG.info("The package {} is not signed: its configuration is served unsigned", versionFolder);
+			return "";
+		}
+		try (InputStream inputStream = this.s3Service.retrieveS3Object(signatureKey)) {
+			Optional<String> signer = this.packageSignatureVerifier.verify(baseJson, inputStream.readAllBytes());
+			if (signer.isPresent()) {
+				LOG.info("The package {} is signed by {}", versionFolder, signer.get());
+				return signer.get();
+			}
+			LOG.error("The signature of the package {} does not verify with any trusted key: "
+					+ "its configuration is served unsigned", versionFolder);
+		}
+		catch (IOException e) {
+			LOG.warn("Cannot read the signature of the package {}: {}", versionFolder, e.getMessage());
+		}
+		return "";
 	}
 
 	/**
@@ -1370,6 +1410,7 @@ public class PackageServiceImpl implements PackageService {
 				existing.setRequiresModules(null);
 				existing.setRequiresBootstrap(null);
 				existing.setIntegrity(null);
+				existing.setIntegrityKey(null);
 				existing.setLauncherSet(null);
 				entitiesToSave.add(existing);
 			}

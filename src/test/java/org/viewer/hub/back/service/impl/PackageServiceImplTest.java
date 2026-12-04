@@ -37,6 +37,7 @@ import org.viewer.hub.back.enums.TargetType;
 import org.viewer.hub.back.model.version.MinimalReleaseVersion;
 import org.viewer.hub.back.repository.LaunchConfigRepository;
 import org.viewer.hub.back.repository.PackageVersionRepository;
+import org.viewer.hub.back.security.PackageSignatureVerifier;
 import org.viewer.hub.back.service.CacheService;
 import org.viewer.hub.back.service.OverrideConfigService;
 import org.viewer.hub.back.service.S3Service;
@@ -103,6 +104,9 @@ class PackageServiceImplTest {
 
 	@Mock
 	private EnvironmentOverrideProperties environmentOverrideProperties;
+
+	@Mock
+	private PackageSignatureVerifier packageSignatureVerifier;
 
 	@Spy
 	private PackageVersionRefresher packageVersionRefresher = new PackageVersionRefresher();
@@ -1072,6 +1076,52 @@ class PackageServiceImplTest {
 		// Read once: a second refresh does not ask S3 again
 		ReflectionTestUtils.invokeMethod(this.packageService, "refreshPackageRequirements");
 		Mockito.verify(this.s3Service, Mockito.times(1)).retrieveS3Object(baseJsonKey);
+		// Without base.json.sig the package is not trusted: the hub will not sign it
+		Assertions.assertEquals("", packageVersion.getIntegrityKey());
+	}
+
+	/**
+	 * The hub signs again only the integrity of a package whose base.json is signed by a
+	 * trusted key: the signature beside it in S3 is verified on the exact bytes read.
+	 */
+	@Test
+	void should_recordTheKeyThatSignedThePackage_when_itsSignatureVerifies() throws Exception {
+		ReflectionTestUtils.setField(this.packageService, "viewerHubResourcesPackagesWeasisPackagePath", "packages");
+		PackageVersionEntity packageVersion = new PackageVersionEntity();
+		packageVersion.setId(5L);
+		packageVersion.setVersionNumber("5.0.0");
+		packageVersion.setBuildId("b1");
+		LaunchConfigEntity defaultLaunchConfig = new LaunchConfigEntity();
+		defaultLaunchConfig.setId(1L);
+		Mockito.when(this.launchConfigRepository.findOptionalByNameIgnoreCase(LaunchConfigType.DEFAULT.getCode()))
+			.thenReturn(Optional.of(defaultLaunchConfig));
+		Mockito.when(this.packageVersionRepository.findAll()).thenReturn(List.of(packageVersion));
+		String baseJsonKey = "packages/5.0.0/b1/conf/base.json";
+		byte[] baseJson;
+		try (var in = this.getClass().getResourceAsStream("/weasis/weasis5/base.json")) {
+			baseJson = in.readAllBytes();
+		}
+		byte[] signature = "weasis-release-2026:c2ln\n".getBytes(java.nio.charset.StandardCharsets.UTF_8);
+		Mockito.when(this.s3Service.doesS3KeyExists(baseJsonKey)).thenReturn(true);
+		Mockito.when(this.s3Service.doesS3KeyExists(baseJsonKey + ".sig")).thenReturn(true);
+		Mockito.when(this.s3Service.retrieveS3Object(baseJsonKey))
+			.thenAnswer(invocation -> new java.io.ByteArrayInputStream(baseJson));
+		Mockito.when(this.s3Service.retrieveS3Object(baseJsonKey + ".sig"))
+			.thenAnswer(invocation -> new java.io.ByteArrayInputStream(signature));
+		Mockito.when(this.packageSignatureVerifier.verify(baseJson, signature))
+			.thenReturn(Optional.of("weasis-release-2026"));
+
+		ReflectionTestUtils.invokeMethod(this.packageService, "refreshPackageRequirements");
+
+		Assertions.assertEquals("weasis-release-2026", packageVersion.getIntegrityKey());
+		Assertions.assertTrue(packageVersion.getIntegrity().contains("\"weasis-launcher.jar\""));
+
+		// A signature that does not verify: the digests are kept for preview clients, unsigned
+		packageVersion.setIntegrity(null);
+		Mockito.when(this.packageSignatureVerifier.verify(baseJson, signature)).thenReturn(Optional.empty());
+		ReflectionTestUtils.invokeMethod(this.packageService, "refreshPackageRequirements");
+		Assertions.assertEquals("", packageVersion.getIntegrityKey());
+		Assertions.assertTrue(packageVersion.getIntegrity().contains("\"weasis-launcher.jar\""));
 	}
 
 }

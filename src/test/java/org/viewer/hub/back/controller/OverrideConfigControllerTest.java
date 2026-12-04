@@ -53,7 +53,7 @@ class OverrideConfigControllerTest {
 	void setUp() {
 		this.overrideConfigService = Mockito.mock(OverrideConfigService.class);
 		this.packageService = Mockito.mock(PackageService.class);
-		this.mockMvc = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null, null, null)));
+		this.mockMvc = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null, null, null, null)));
 	}
 
 	private MockMvc controllerSignedBy(ConfigurationSigner signer) {
@@ -63,9 +63,14 @@ class OverrideConfigControllerTest {
 	}
 
 	private void givenAWeasis5Package(String integrity) {
+		this.givenAWeasis5Package(integrity, "weasis-release-2026");
+	}
+
+	private void givenAWeasis5Package(String integrity, String integrityKey) {
 		PackageVersionEntity packageVersion = new PackageVersionEntity();
 		packageVersion.setId(95L);
 		packageVersion.setIntegrity(integrity);
+		packageVersion.setIntegrityKey(integrityKey);
 		Mockito.when(this.packageService.retrievePackageVersion(95L)).thenReturn(packageVersion);
 		Mockito.when(this.packageService.shouldUseJsonParsing(packageVersion)).thenReturn(true);
 		WeasisPropertyEntity name = new WeasisPropertyEntity();
@@ -86,7 +91,7 @@ class OverrideConfigControllerTest {
 	void should_serveASignatureOfTheServedBytes_when_aSiteKeyIsConfigured() throws Exception {
 		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
 		MockMvc signed = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
-				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-hug")));
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
 		this.givenAWeasis5Package(INTEGRITY);
 
 		byte[] baseJson = signed.perform(get("/overrideConfig/95/2/1/base.json"))
@@ -101,11 +106,33 @@ class OverrideConfigControllerTest {
 			.getContentAsString();
 
 		// As the Weasis launcher verifies it
-		assertTrue(signature.startsWith("site-hug:"), signature);
+		assertTrue(signature.startsWith("site-example:"), signature);
 		Signature verifier = Signature.getInstance("Ed25519");
 		verifier.initVerify(keyPair.getPublic());
 		verifier.update(baseJson);
-		assertTrue(verifier.verify(Base64.getDecoder().decode(signature.strip().substring("site-hug:".length()))));
+		assertTrue(verifier.verify(Base64.getDecoder().decode(signature.strip().substring("site-example:".length()))));
+	}
+
+	/**
+	 * The hub does not vouch for digests it has no reason to trust: a package whose
+	 * base.json was not signed by a trusted key is served, but not signed.
+	 */
+	@Test
+	void should_notSignTheConfiguration_when_thePackageIsNotSignedByATrustedKey() throws Exception {
+		KeyPair keyPair = KeyPairGenerator.getInstance("Ed25519").generateKeyPair();
+		MockMvc signed = this.controllerSignedBy(new ConfigurationSigner(new WeasisIntegrityProperties(null,
+				Base64.getEncoder().encodeToString(keyPair.getPrivate().getEncoded()), "site-example", null)));
+		this.givenAWeasis5Package(INTEGRITY, "");
+
+		String body = signed.perform(get("/overrideConfig/95/2/1/base.json"))
+			.andExpect(status().isOk())
+			.andReturn()
+			.getResponse()
+			.getContentAsString();
+		signed.perform(get("/overrideConfig/95/2/1/base.json.sig")).andExpect(status().isNotFound());
+
+		// Still served with its digests, which a preview installation checks
+		assertTrue(body.startsWith("{\"integrity\":" + INTEGRITY + ","), body);
 	}
 
 	@Test

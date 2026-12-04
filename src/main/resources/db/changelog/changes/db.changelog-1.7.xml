@@ -93,4 +93,18 @@
         </addColumn>
     </changeSet>
 
+    <!-- Weasis 5: the key that signed the base.json of each package; the integrity objects read before are read
+         again, so that only those of a signed package are signed by the hub -->
+    <changeSet author="viewer-hub" id="1.7-7">
+        <preConditions onFail="MARK_RAN">
+            <not>
+                <columnExists tableName="package_version" columnName="integrity_key"/>
+            </not>
+        </preConditions>
+        <addColumn tableName="package_version">
+            <column name="integrity_key" type="VARCHAR(64)"/>
+        </addColumn>
+        <sql>UPDATE package_version SET integrity = NULL</sql>
+    </changeSet>
+
 </databaseChangeLog>

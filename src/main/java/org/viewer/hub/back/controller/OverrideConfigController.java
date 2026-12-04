@@ -116,7 +116,10 @@ public class OverrideConfigController {
 
 	/**
 	 * The signature of the base.json above by the site key: the same bytes are built again
-	 * and signed (Ed25519 signatures are deterministic); not found without a site key.
+	 * and signed (Ed25519 signatures are deterministic); not found without a site key, or
+	 * when the base.json of the package was not signed by a trusted key (Weasis release
+	 * key or package key of the site), so that the hub never vouches for digests it has no
+	 * reason to trust.
 	 */
 	@Operation(summary = "Retrieve the signature of the base.json of a Weasis 5 client",
 			description = "Detached Ed25519 signature by the site key, as <keyId>:<base64>")
@@ -130,6 +133,8 @@ public class OverrideConfigController {
 		}
 		return this.configurationBytes(packageVersionId, launchConfigId, groupId)
 			.filter(ConfigurationBytes::json)
+			// Only the integrity of a package signed by a trusted key is signed again
+			.filter(ConfigurationBytes::trustedPackage)
 			.flatMap(configuration -> this.configurationSigner.sign(configuration.bytes()))
 			.map(ResponseEntity::ok)
 			.orElseGet(() -> ResponseEntity.notFound().build());
@@ -178,7 +183,7 @@ public class OverrideConfigController {
 			return Optional.of(new ConfigurationBytes(JacksonUtil
 				.serializeBaseJson(OverrideConfigEntity.builder().weasisPropertyEntities(weasisPropertyEntities).build(),
 						packageVersionEntity.getIntegrity())
-				.getBytes(StandardCharsets.UTF_8), true));
+				.getBytes(StandardCharsets.UTF_8), true, hasText(packageVersionEntity.getIntegrityKey())));
 		}
 		return Optional.of(new ConfigurationBytes(weasisPropertyEntities.stream()
 			.map(p -> JacksonUtil.customPropertiesSerializer(p,
@@ -186,10 +191,14 @@ public class OverrideConfigController {
 			.collect(Collectors.joining())
 			// modify String encoding to ISO-8859-1 for Weasis versions using properties
 			// file
-			.getBytes(StandardCharsets.ISO_8859_1), false));
+			.getBytes(StandardCharsets.ISO_8859_1), false, false));
 	}
 
-	private record ConfigurationBytes(byte[] bytes, boolean json) {
+	private record ConfigurationBytes(byte[] bytes, boolean json, boolean trustedPackage) {
+	}
+
+	private static boolean hasText(String value) {
+		return value != null && !value.isBlank();
 	}
 
 	/**

@@ -64,22 +64,22 @@ class ConfigurationSignerTest {
 
 	@Test
 	void should_signWithTheIdOfTheKeyFile_when_theKeyFileOfIntegrityToolIsGiven(@TempDir Path dir) throws Exception {
-		Path keyFile = dir.resolve("site-hug.key");
+		Path keyFile = dir.resolve("site-example.key");
 		Files.writeString(keyFile, privateKeyBase64 + "\n");
 
 		ConfigurationSigner signer = new ConfigurationSigner(
-				new WeasisIntegrityProperties(keyFile.toString(), null, null));
+				new WeasisIntegrityProperties(keyFile.toString(), null, null, null));
 
 		assertTrue(signer.isEnabled());
 		String signature = signer.sign(CONFIGURATION).orElseThrow();
-		assertTrue(signature.startsWith("site-hug:"), signature);
-		assertTrue(verifies(signature, "site-hug", keyPair.getPublic(), CONFIGURATION));
+		assertTrue(signature.startsWith("site-example:"), signature);
+		assertTrue(verifies(signature, "site-example", keyPair.getPublic(), CONFIGURATION));
 	}
 
 	@Test
 	void should_giveTheSameSignature_when_theSameBytesAreSignedAgain() {
 		ConfigurationSigner signer = new ConfigurationSigner(
-				new WeasisIntegrityProperties(null, privateKeyBase64, "site-hug"));
+				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null));
 
 		assertEquals(signer.sign(CONFIGURATION).orElseThrow(), signer.sign(CONFIGURATION).orElseThrow());
 	}
@@ -87,17 +87,17 @@ class ConfigurationSignerTest {
 	@Test
 	void should_notVerify_when_theBytesChange() throws Exception {
 		ConfigurationSigner signer = new ConfigurationSigner(
-				new WeasisIntegrityProperties(null, privateKeyBase64, "site-hug"));
+				new WeasisIntegrityProperties(null, privateKeyBase64, "site-example", null));
 
 		String signature = signer.sign(CONFIGURATION).orElseThrow();
 
-		assertFalse(verifies(signature, "site-hug", keyPair.getPublic(),
+		assertFalse(verifies(signature, "site-example", keyPair.getPublic(),
 				"{\"weasisPreferences\":[1]}".getBytes(StandardCharsets.UTF_8)));
 	}
 
 	@Test
 	void should_signNothing_when_noSiteKeyIsConfigured() {
-		ConfigurationSigner signer = new ConfigurationSigner(new WeasisIntegrityProperties(null, " ", null));
+		ConfigurationSigner signer = new ConfigurationSigner(new WeasisIntegrityProperties(null, " ", null, null));
 
 		assertFalse(signer.isEnabled());
 		assertTrue(signer.sign(CONFIGURATION).isEmpty());
@@ -107,14 +107,14 @@ class ConfigurationSignerTest {
 	void should_refuseToStart_when_theSiteKeyCannotBeUsed(@TempDir Path dir) {
 		// A key given as a value has no file name to take its id from
 		assertThrows(IllegalStateException.class,
-				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, null)));
+				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, null, null)));
 		// The id names a file of the installations
 		assertThrows(IllegalStateException.class,
-				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, "../site")));
+				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, privateKeyBase64, "../site", null)));
 		assertThrows(IllegalStateException.class,
-				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, "not a key", "site-hug")));
+				() -> new ConfigurationSigner(new WeasisIntegrityProperties(null, "not a key", "site-example", null)));
 		assertThrows(IllegalStateException.class, () -> new ConfigurationSigner(
-				new WeasisIntegrityProperties(dir.resolve("missing.key").toString(), null, null)));
+				new WeasisIntegrityProperties(dir.resolve("missing.key").toString(), null, null, null)));
 	}
 
 }

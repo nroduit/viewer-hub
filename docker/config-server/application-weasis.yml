@@ -16,3 +16,6 @@ weasis:
   integrity:
     key-file: # path of <id>.key; the id is its file name
     key-id:   # needed when the key is given as a value (WEASIS_INTEGRITY_KEY)
+    # Folder of <id>.pub keys trusted to sign the base.json of a package, beside the Weasis release keys:
+    # the hub signs only the configuration of a package signed by one of them
+    package-keys-dir:

@@ -24,7 +24,11 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
  * environment or the configuration server; needs keyId
  * @param keyId id of the key, the name of its {@code <id>.pub} file in the
  * integrity-keys folder of the Weasis installations; overrides the id of keyFile
+ * @param packageKeysDir folder of {@code <id>.pub} keys trusted, beside the Weasis release
+ * keys, to sign the base.json of a package uploaded to the hub: for a site that builds its
+ * own packages; a package not signed by one of these keys is served unsigned
  */
 @ConfigurationProperties(prefix = "weasis.integrity")
-public record WeasisIntegrityProperties(String keyFile, String key, String keyId) {
+public record WeasisIntegrityProperties(String keyFile, String key, String keyId, String packageKeysDir) {
+
 }

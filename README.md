@@ -295,10 +295,14 @@ ViewerHub serves the configuration of a Weasis 5 client at `/overrideConfig/{pac
 
 2. Give the private key `site-example.key` to ViewerHub from a secret file, `weasis.integrity.key-file=/run/secrets/site-example.key`, or from the environment, `WEASIS_INTEGRITY_KEY` with `WEASIS_INTEGRITY_KEY_ID=site-example`.
    Never commit it.
-3. Install the public key `site-example.pub` in the `integrity-keys` folder beside `weasis-launcher.jar` of every Weasis installation.
+3. Install the public key `site-example.pub` in `<application folder>/launcher/integrity-keys/` of every Weasis installation, the folder of the installed `weasis-launcher.jar` (a launcher set served by ViewerHub reads the keys there too).
    The file name is the id of the key.
 
-ViewerHub logs the id of the key at start, and does not start when a configured key cannot be read.
+ViewerHub signs only the configuration of a package whose own `base.json` is signed by a key it trusts: the Weasis release keys, and the `<id>.pub` files of `weasis.integrity.package-keys-dir` for a site that builds its own packages (sign them with `IntegrityTool sign`, or build with `-Dweasis.release.key=<id>.key`).
+It reads `conf/base.json.sig` of the package at refresh and records the id of the key that signed it; a package without a valid signature is still served, with its digests, but not signed, so a release installation of Weasis refuses it.
+This way, writing in the bucket is not enough to have plugin digests signed by the hub.
+
+ViewerHub logs the id of the key at start, and does not start when a configured key or package keys folder cannot be read.
 To check a client, run `weasis:info --integrity` in Weasis: the level is `signed` with the id of the site key.
 
 ## Package versions refresh and circuit breaker

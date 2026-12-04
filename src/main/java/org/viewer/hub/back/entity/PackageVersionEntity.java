@@ -77,6 +77,15 @@ public class PackageVersionEntity extends AuditEntity implements Serializable {
 	private String integrity;
 
 	/**
+	 * Id of the trusted key (Weasis release key or package key of the site) whose signature
+	 * of the base.json of the package verified when its integrity object was read; empty
+	 * when the package is not signed by a trusted key, which the hub then serves unsigned;
+	 * null when not read yet.
+	 */
+	@Schema(description = "Id of the trusted key that signed the base.json of the package, empty when unsigned")
+	private String integrityKey;
+
+	/**
 	 * SHA-256 of the launcher manifest of the package (weasis.launcher.sha256), which
 	 * identifies its launcher set on a Weasis 5 client; null when not read yet, empty when
 	 * the package has none.
