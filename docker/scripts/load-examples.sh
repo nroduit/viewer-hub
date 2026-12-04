@@ -9,7 +9,7 @@
 #  SPDX-License-Identifier: EPL-2.0 OR Apache-2.0
 #
 #
-# Stores the DICOM files of dicom-examples in dcm4chee (STOW-RS) and in Orthanc (REST API).
+# Stores the DICOM files of dicom-examples and its subfolders in dcm4chee (STOW-RS) and in Orthanc (REST API).
 # Run by the load-examples job of docker-compose.local.yml; storing a file again does nothing.
 
 set -eu
@@ -18,8 +18,8 @@ BOUNDARY=viewer-hub-example
 DCM4CHEE_STOW_URL=http://arc:8080/dcm4chee-arc/aets/DCM4CHEE/rs/studies
 ORTHANC_URL=http://orthanc:8042/instances
 
-for file in /examples/*; do
-  name=$(basename "$file")
+find /examples -type f -name '*.dcm' | sort | while read -r file; do
+  name=${file#/examples/}
   {
     printf -- '--%s\r\nContent-Type: application/dicom\r\n\r\n' "$BOUNDARY"
     cat "$file"

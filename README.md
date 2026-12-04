@@ -189,38 +189,98 @@ ViewerHub Gateway handles basic authentication and oAuth2 (client credential and
 
 In order to run Viewer-hub gateway for the viewers OHIF and 3D Slicer: https://github.com/nroduit/viewer-hub-gateway
 
-## Local Testing
+## Launch the viewers
 
-If there is an issue with the cors when testing and launching below urls in local, open Chrome without cors: in cmd => "C:\Program Files\Google\Chrome\Application\chrome.exe" --user-data-dir="C:\chrome-dev-data" --disable-web-security
+`./scripts/stack.sh start` stores the samples of `docker/dicom-examples` in dcm4chee and Orthanc.
+They come from the BIR test data, the NEMA WG04 compression samples and the Enhanced CT and MR samples of David Clunie, and cover several modalities, multiframe images and transfer syntaxes.
+Each link opens a sample in a viewer from one archive:
 
-## Launch Weasis
+| Folder | Patient ID | Content | Weasis | OHIF | 3D Slicer |
+|---|---|---|---|---|---|
+| `ct-enhanced` | `0050` | Enhanced CT of 52 frames, JPEG-LS, 9.7 MB | [dcm4chee][ct-weasis-dcm4chee] · [Orthanc][ct-weasis-orthanc] | [dcm4chee][ct-ohif-dcm4chee] · [Orthanc][ct-ohif-orthanc] | [dcm4chee][ct-slicer-dcm4chee] · [Orthanc][ct-slicer-orthanc] |
+| `mr-enhanced` | `MF-compression-frag` | Enhanced MR of 19 frames, JPEG 2000, 820 KB | [dcm4chee][mr-weasis-dcm4chee] · [Orthanc][mr-weasis-orthanc] | [dcm4chee][mr-ohif-dcm4chee] · [Orthanc][mr-ohif-orthanc] | [dcm4chee][mr-slicer-dcm4chee] · [Orthanc][mr-slicer-orthanc] |
+| `cr` | `9RG1` | CR of the thorax, JPEG-LS, 4 MB | [dcm4chee][cr-weasis-dcm4chee] · [Orthanc][cr-weasis-orthanc] | [dcm4chee][cr-ohif-dcm4chee] · [Orthanc][cr-ohif-orthanc] | [dcm4chee][cr-slicer-dcm4chee] · [Orthanc][cr-slicer-orthanc] |
+| `xa-cine` | `PIDBIRXA1` | XA cine of 26 frames, JPEG-LS, 4.6 MB | [dcm4chee][xa-weasis-dcm4chee] · [Orthanc][xa-weasis-orthanc] | [dcm4chee][xa-ohif-dcm4chee] · [Orthanc][xa-ohif-orthanc] | [dcm4chee][xa-slicer-dcm4chee] · [Orthanc][xa-slicer-orthanc] |
+| `us-multiframe` | `IDBIRUS2` | US of 32 frames, JPEG-LS, 12 KB | [dcm4chee][us-weasis-dcm4chee] · [Orthanc][us-weasis-orthanc] | [dcm4chee][us-ohif-dcm4chee] · [Orthanc][us-ohif-orthanc] | [dcm4chee][us-slicer-dcm4chee] · [Orthanc][us-slicer-orthanc] |
+| `us-multiframe` | `DAC006_USPL` | US palette color of 11 frames, JPEG-LS, 260 KB | [dcm4chee][us-palette-weasis-dcm4chee] · [Orthanc][us-palette-weasis-orthanc] | [dcm4chee][us-palette-ohif-dcm4chee] · [Orthanc][us-palette-ohif-orthanc] | [dcm4chee][us-palette-slicer-dcm4chee] · [Orthanc][us-palette-slicer-orthanc] |
+| `nm-multiframe` | `PIDBIRNM1` | NM, four studies opened by patient ID: renogram (71 frames), gated (16), rest (29) and whole body, JPEG-LS, 332 KB | [dcm4chee][nm-weasis-dcm4chee] · [Orthanc][nm-weasis-orthanc] | [dcm4chee][nm-ohif-dcm4chee] · [Orthanc][nm-ohif-orthanc] | [dcm4chee][nm-slicer-dcm4chee] · [Orthanc][nm-slicer-orthanc] |
+| `sc-multiframe` | `PIDBIRMF4` | Secondary capture true color of 64 frames, JPEG-LS, 832 KB | [dcm4chee][sc-weasis-dcm4chee] · [Orthanc][sc-weasis-orthanc] | [dcm4chee][sc-ohif-dcm4chee] · [Orthanc][sc-ohif-orthanc] | [dcm4chee][sc-slicer-dcm4chee] · [Orthanc][sc-slicer-orthanc] |
+| `mg` | `009005` | Mammography with a linear VOI function, JPEG-LS, 1.8 MB | [dcm4chee][mg-weasis-dcm4chee] · [Orthanc][mg-weasis-orthanc] | [dcm4chee][mg-ohif-dcm4chee] · [Orthanc][mg-ohif-orthanc] | [dcm4chee][mg-slicer-dcm4chee] · [Orthanc][mg-slicer-orthanc] |
+| `sr` | `PIKR752962` | Basic text SR and the MR image it references, uncompressed, 136 KB | [dcm4chee][sr-weasis-dcm4chee] · [Orthanc][sr-weasis-orthanc] | [dcm4chee][sr-ohif-dcm4chee] · [Orthanc][sr-ohif-orthanc] | [dcm4chee][sr-slicer-dcm4chee] · [Orthanc][sr-slicer-orthanc] |
+| `pdf` | `DAC009_REPPDF` | Encapsulated PDF report, 268 KB | [dcm4chee][pdf-weasis-dcm4chee] · [Orthanc][pdf-weasis-orthanc] | [dcm4chee][pdf-ohif-dcm4chee] · [Orthanc][pdf-ohif-orthanc] | [dcm4chee][pdf-slicer-dcm4chee] · [Orthanc][pdf-slicer-orthanc] |
 
-The launch URLs below open the example study of `docker/dicom-examples`, which `./scripts/stack.sh start` stores in dcm4chee and Orthanc.
-After `reset`, run `start` again before opening them: a URL opened while an archive is empty gets an empty manifest, which stays in the cache for 3 minutes.
+[ct-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.50.1166562673.14401&archive=dcm4chee-local
+[ct-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.50.1166562673.14401&archive=orthanc-local
+[ct-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.50.1166562673.14401&archive=dcm4chee-local
+[ct-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.50.1166562673.14401&archive=orthanc-local
+[ct-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.50.1166562673.14401&archive=dcm4chee-local
+[ct-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.50.1166562673.14401&archive=orthanc-local
+[mr-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.5000.1166546115.14677&archive=dcm4chee-local
+[mr-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.5000.1166546115.14677&archive=orthanc-local
+[mr-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.5000.1166546115.14677&archive=dcm4chee-local
+[mr-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.5000.1166546115.14677&archive=orthanc-local
+[mr-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.5000.1166546115.14677&archive=dcm4chee-local
+[mr-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.5000.1166546115.14677&archive=orthanc-local
+[cr-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.9.20040826185059.5457&archive=dcm4chee-local
+[cr-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.9.20040826185059.5457&archive=orthanc-local
+[cr-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.9.20040826185059.5457&archive=dcm4chee-local
+[cr-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.9.20040826185059.5457&archive=orthanc-local
+[cr-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.9.20040826185059.5457&archive=dcm4chee-local
+[cr-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.9.20040826185059.5457&archive=orthanc-local
+[xa-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.2.392.200036.9116.3.1.19720222.4.0.1691307932901277&archive=dcm4chee-local
+[xa-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.2.392.200036.9116.3.1.19720222.4.0.1691307932901277&archive=orthanc-local
+[xa-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.2.392.200036.9116.3.1.19720222.4.0.1691307932901277&archive=dcm4chee-local
+[xa-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.2.392.200036.9116.3.1.19720222.4.0.1691307932901277&archive=orthanc-local
+[xa-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.2.392.200036.9116.3.1.19720222.4.0.1691307932901277&archive=dcm4chee-local
+[xa-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.2.392.200036.9116.3.1.19720222.4.0.1691307932901277&archive=orthanc-local
+[us-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.21367.0.1.13.1008&archive=dcm4chee-local
+[us-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.21367.0.1.13.1008&archive=orthanc-local
+[us-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.21367.0.1.13.1008&archive=dcm4chee-local
+[us-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.21367.0.1.13.1008&archive=orthanc-local
+[us-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.21367.0.1.13.1008&archive=dcm4chee-local
+[us-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.21367.0.1.13.1008&archive=orthanc-local
+[us-palette-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.99.1.2008629345.2009981611.1359218327649.51.0&archive=dcm4chee-local
+[us-palette-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.99.1.2008629345.2009981611.1359218327649.51.0&archive=orthanc-local
+[us-palette-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.99.1.2008629345.2009981611.1359218327649.51.0&archive=dcm4chee-local
+[us-palette-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.99.1.2008629345.2009981611.1359218327649.51.0&archive=orthanc-local
+[us-palette-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.99.1.2008629345.2009981611.1359218327649.51.0&archive=dcm4chee-local
+[us-palette-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.99.1.2008629345.2009981611.1359218327649.51.0&archive=orthanc-local
+[nm-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&patientID=PIDBIRNM1&archive=dcm4chee-local
+[nm-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&patientID=PIDBIRNM1&archive=orthanc-local
+[nm-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&patientID=PIDBIRNM1&archive=dcm4chee-local
+[nm-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&patientID=PIDBIRNM1&archive=orthanc-local
+[nm-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&patientID=PIDBIRNM1&archive=dcm4chee-local
+[nm-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&patientID=PIDBIRNM1&archive=orthanc-local
+[sc-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.21367.0.1.13.1005&archive=dcm4chee-local
+[sc-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.21367.0.1.13.1005&archive=orthanc-local
+[sc-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.21367.0.1.13.1005&archive=dcm4chee-local
+[sc-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.21367.0.1.13.1005&archive=orthanc-local
+[sc-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.21367.0.1.13.1005&archive=dcm4chee-local
+[sc-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.21367.0.1.13.1005&archive=orthanc-local
+[mg-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.9005.1139672938.9673.0&archive=dcm4chee-local
+[mg-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.9005.1139672938.9673.0&archive=orthanc-local
+[mg-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.9005.1139672938.9673.0&archive=dcm4chee-local
+[mg-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.9005.1139672938.9673.0&archive=orthanc-local
+[mg-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.9005.1139672938.9673.0&archive=dcm4chee-local
+[mg-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.9005.1139672938.9673.0&archive=orthanc-local
+[sr-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=2.16.840.1.113662.4.8796818069641.798806497.93296077602350.10&archive=dcm4chee-local
+[sr-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=2.16.840.1.113662.4.8796818069641.798806497.93296077602350.10&archive=orthanc-local
+[sr-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=2.16.840.1.113662.4.8796818069641.798806497.93296077602350.10&archive=dcm4chee-local
+[sr-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=2.16.840.1.113662.4.8796818069641.798806497.93296077602350.10&archive=orthanc-local
+[sr-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=2.16.840.1.113662.4.8796818069641.798806497.93296077602350.10&archive=dcm4chee-local
+[sr-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=2.16.840.1.113662.4.8796818069641.798806497.93296077602350.10&archive=orthanc-local
+[pdf-weasis-dcm4chee]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.0.1359229044.2601.0&archive=dcm4chee-local
+[pdf-weasis-orthanc]: http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.6.1.4.1.5962.1.2.0.1359229044.2601.0&archive=orthanc-local
+[pdf-ohif-dcm4chee]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.0.1359229044.2601.0&archive=dcm4chee-local
+[pdf-ohif-orthanc]: http://localhost:8081/display?viewer=OHIF&studyUID=1.3.6.1.4.1.5962.1.2.0.1359229044.2601.0&archive=orthanc-local
+[pdf-slicer-dcm4chee]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.0.1359229044.2601.0&archive=dcm4chee-local
+[pdf-slicer-orthanc]: http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.6.1.4.1.5962.1.2.0.1359229044.2601.0&archive=orthanc-local
 
-Spring profile "connectors-dicom-no-gtw":
-
-Dcm4chee:
-```
-http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=dcm4chee-local
-```
-
-Orthanc:
-```
-http://localhost:8081/display?viewer=WEASIS&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
-```
-
-Spring profile "connectors-dicom-gtw":
-
-Dcm4chee:
-```
-http://localhost:8081/display/auth?viewer=WEASIS&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=dcm4chee-local
-```
-
-Orthanc:
-```
-http://localhost:8081/display/auth?viewer=WEASIS&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
-```
+The Weasis and OHIF links use `/display`, for the Spring profile "connectors-dicom-no-gtw".
+With "connectors-dicom-gtw" or "connectors-dicomweb-gtw", replace `/display` with `/display/auth`.
+3D Slicer needs the gateway, so its links use `/display/auth`; install 3D Slicer on your machine to use them.
+To open another study, replace `studyUID` in a link, or use `patientID` to open all the studies of a patient.
+After `reset`, run `start` again before opening a link: a URL opened while an archive is empty gets an empty manifest, which stays in the cache for 3 minutes.
 
 ### Signed configuration of Weasis 5
 
@@ -240,48 +300,6 @@ ViewerHub serves the configuration of a Weasis 5 client at `/overrideConfig/{pac
 
 ViewerHub logs the id of the key at start, and does not start when a configured key cannot be read.
 To check a client, run `weasis:info --integrity` in Weasis: the level is `signed` with the id of the site key.
-
-## Launch Ohif
-
-Spring profile "connectors-dicom-no-gtw":
-
-Dcm4chee
-```
-http://localhost:8081/display?viewer=OHIF&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=dcm4chee-local
-```
-
-Orthanc
-```
-http://localhost:8081/display?viewer=OHIF&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
-```
-
-Spring profile "connectors-dicom-gtw" or "connectors-dicomweb-gtw":
-
-Dcm4chee
-```
-http://localhost:8081/display/auth?viewer=OHIF&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=dcm4chee-local
-```
-
-Orthanc
-```
-http://localhost:8081/display/auth?viewer=OHIF&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
-```
-
-## Launch 3D Slicer
-
-You need to install 3D Slicer in your machine to use it.
-
-Spring profile "connectors-dicom-gtw" or "connectors-dicomweb-gtw":
-
-Dcm4chee
-```
-http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=dcm4chee-local
-```
-
-Orthanc
-```
-http://localhost:8081/display/auth?viewer=SLICER&studyUID=1.3.12.2.1107.5.1.4.54023.30000004093013443132800000021&archive=orthanc-local
-```
 
 ## Package versions refresh and circuit breaker
 
