@@ -61,6 +61,13 @@ public class EndPoint {
 
 	public static final String ALL_REMAINING_PATH = "/**";
 
+	// Weasis resources in S3: deeper than the admin UI routes sharing the /weasis prefix
+	public static final String WEASIS_PACKAGE_RESOURCES_PATH = "/weasis/package/*/**";
+
+	public static final String WEASIS_I18N_RESOURCES_PATH = "/weasis/i18n/*/**";
+
+	public static final String WEASIS_MAPPING_MINIMAL_VERSION_PATH = "/weasis/mapping-minimal-*.json";
+
 	// Dicom-web
 	public static final String STUDIES_PATH = "/studies";
 

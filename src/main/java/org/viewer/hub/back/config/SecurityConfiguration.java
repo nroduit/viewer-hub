@@ -31,6 +31,8 @@ import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
+import org.springframework.security.web.util.matcher.OrRequestMatcher;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.viewer.hub.back.constant.EndPoint;
 import org.viewer.hub.back.constant.Token;
 import org.viewer.hub.back.security.OpenIdConnectLogoutHandler;
@@ -89,9 +91,7 @@ public class SecurityConfiguration {
 						// PathPatternRequestMatcher.withDefaults().matcher(EndPoint.TARGET_PATH
 						// +
 						// EndPoint.ALL_REMAINING_PATH),
-						// Resources for weasis
-						PathPatternRequestMatcher.withDefaults()
-							.matcher(EndPoint.WEASIS_PATH + EndPoint.ALL_REMAINING_PATH))
+						weasisResourcesMatcher())
 				.permitAll()
 				.requestMatchers(EndpointRequest.to(ShutdownEndpoint.class))
 				.denyAll()
@@ -104,6 +104,17 @@ public class SecurityConfiguration {
 			.logout(logout -> logout.addLogoutHandler(new OpenIdConnectLogoutHandler()));
 
 		return http.build();
+	}
+
+	/**
+	 * Resources downloaded by Weasis without login; the admin UI routes under /weasis
+	 * stay secured.
+	 */
+	static RequestMatcher weasisResourcesMatcher() {
+		return new OrRequestMatcher(
+				PathPatternRequestMatcher.withDefaults().matcher(EndPoint.WEASIS_PACKAGE_RESOURCES_PATH),
+				PathPatternRequestMatcher.withDefaults().matcher(EndPoint.WEASIS_I18N_RESOURCES_PATH),
+				PathPatternRequestMatcher.withDefaults().matcher(EndPoint.WEASIS_MAPPING_MINIMAL_VERSION_PATH));
 	}
 
 	/**

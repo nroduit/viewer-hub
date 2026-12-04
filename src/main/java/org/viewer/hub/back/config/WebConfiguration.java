@@ -27,6 +27,7 @@ import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 import org.springframework.web.servlet.resource.PathResourceResolver;
 import org.viewer.hub.back.config.s3.S3ClientConfigurationProperties;
+import org.viewer.hub.back.constant.EndPoint;
 import tools.jackson.databind.cfg.EnumFeature;
 import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.dataformat.xml.XmlMapper;
@@ -114,9 +115,9 @@ public class WebConfiguration implements WebMvcConfigurer {
 		// refresh (F5) on a route is served by the S3 resource handler instead of Vaadin
 		// and ends
 		// with a 404
-		this.addS3WeasisResourceHandler(registry, "/weasis/package/*/**", "package/");
-		this.addS3WeasisResourceHandler(registry, "/weasis/i18n/*/**", "i18n/");
-		this.addS3WeasisResourceHandler(registry, "/weasis/mapping-minimal-*.json", "");
+		this.addS3WeasisResourceHandler(registry, EndPoint.WEASIS_PACKAGE_RESOURCES_PATH, "package/");
+		this.addS3WeasisResourceHandler(registry, EndPoint.WEASIS_I18N_RESOURCES_PATH, "i18n/");
+		this.addS3WeasisResourceHandler(registry, EndPoint.WEASIS_MAPPING_MINIMAL_VERSION_PATH, "");
 	}
 
 	/**
