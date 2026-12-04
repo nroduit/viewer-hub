@@ -56,4 +56,29 @@
         </addColumn>
     </changeSet>
 
+    <!-- The other tables whose ids come from hibernate_sequence in the application (see 1.7-3): their identity counters
+         were never used nor advanced past the seeded rows, so an insert without an id could fail on a duplicate key -->
+    <changeSet author="viewer-hub" id="1.7-5" dbms="postgresql">
+        <sql>
+            ALTER TABLE i18n ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE i18n ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE launch_config ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE launch_config ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE launch_preferred ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE launch_preferred ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE module ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE module ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE package_version ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE package_version ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE preference ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE preference ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE profile ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE profile ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE target ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE target ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+            ALTER TABLE weasis_property ALTER COLUMN id DROP IDENTITY IF EXISTS;
+            ALTER TABLE weasis_property ALTER COLUMN id SET DEFAULT nextval('hibernate_sequence');
+        </sql>
+    </changeSet>
+
 </databaseChangeLog>
