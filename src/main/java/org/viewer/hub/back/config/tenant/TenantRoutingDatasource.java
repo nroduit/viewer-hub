@@ -110,7 +110,7 @@ public class TenantRoutingDatasource extends AbstractRoutingDataSource {
 
 	@Override
 	protected String determineCurrentLookupKey() {
-		return this.tenantIdentifierResolver.resolveCurrentTenantIdentifier();
+		return this.tenantIdentifierResolver.getCurrentTenant();
 	}
 
 	/**

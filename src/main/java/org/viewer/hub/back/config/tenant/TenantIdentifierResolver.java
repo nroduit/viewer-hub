@@ -20,6 +20,9 @@ import org.springframework.stereotype.Component;
 @Component
 public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver {
 
+	/** Tenant of the ViewerHub database, used when no DB connector is selected. */
+	public static final String DEFAULT_TENANT = "viewer-hub";
+
 	// Current tenant: ThreadLocal is used to prevent modifications of other requests'
 	// tenants
 	private final ThreadLocal<String> currentTenant;
@@ -32,9 +35,15 @@ public class TenantIdentifierResolver implements CurrentTenantIdentifierResolver
 		this.currentTenant.set(tenantId);
 	}
 
+	/** Returns the DB connector selected for the current thread, or null for the ViewerHub database. */
+	public String getCurrentTenant() {
+		return this.currentTenant.get();
+	}
+
 	@Override
 	public String resolveCurrentTenantIdentifier() {
-		return this.currentTenant.get();
+		String tenant = this.currentTenant.get();
+		return tenant == null ? DEFAULT_TENANT : tenant;
 	}
 
 	public void clear() {
