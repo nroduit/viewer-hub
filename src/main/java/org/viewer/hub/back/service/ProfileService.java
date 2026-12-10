@@ -31,6 +31,46 @@ public interface ProfileService {
 	 * @return a List of WeasisProfile
 	 * @throws SQLException
 	 */
-	List<WeasisProfile> getAllProfiles() throws SQLException;
+	List<WeasisProfile> retrieveAllProfiles() throws SQLException;
+
+	/**
+	 * Create a new profile
+	 * @param name Profile name
+	 * @return the profile created
+	 * @throws IllegalArgumentException if the name is invalid or already used
+	 */
+	WeasisProfile createProfile(String name);
+
+	/**
+	 * Rename an existing profile
+	 * @param id Profile id
+	 * @param name New profile name
+	 * @return the profile updated
+	 * @throws IllegalArgumentException if the profile does not exist or the name is
+	 * invalid or already used
+	 */
+	WeasisProfile updateProfile(Long id, String name);
+
+	/**
+	 * Delete a profile not used by any preference
+	 * @param id Profile id
+	 * @throws IllegalStateException if the profile is used by preferences
+	 */
+	void deleteProfile(Long id);
+
+	/**
+	 * Count the preferences using the profile
+	 * @param id Profile id
+	 * @return number of preferences using the profile
+	 */
+	long countPreferences(Long id);
+
+	/**
+	 * Check if a profile other than the one in parameter already has this name
+	 * @param name Profile name
+	 * @param excludedId Id of the profile to exclude (null when creating)
+	 * @return true if the name is already used
+	 */
+	boolean isNameAlreadyUsed(String name, Long excludedId);
 
 }

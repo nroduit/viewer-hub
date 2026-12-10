@@ -27,4 +27,50 @@ public interface ModuleService {
 	 */
 	List<WeasisModule> readWeasisModules(String user, String profileName) throws SQLException;
 
+	/**
+	 * Get all modules from DB and convert them into WeasisModule object
+	 * @return a List of WeasisModule
+	 */
+	List<WeasisModule> retrieveAllModules();
+
+	/**
+	 * Create a new module
+	 * @param name Module name
+	 * @return the module created
+	 * @throws IllegalArgumentException if the name is invalid or already used
+	 */
+	WeasisModule createModule(String name);
+
+	/**
+	 * Rename an existing module
+	 * @param id Module id
+	 * @param name New module name
+	 * @return the module updated
+	 * @throws IllegalArgumentException if the module does not exist or the name is
+	 * invalid or already used
+	 */
+	WeasisModule updateModule(Long id, String name);
+
+	/**
+	 * Delete a module not used by any preference
+	 * @param id Module id
+	 * @throws IllegalStateException if the module is used by preferences
+	 */
+	void deleteModule(Long id);
+
+	/**
+	 * Count the preferences using the module
+	 * @param id Module id
+	 * @return number of preferences using the module
+	 */
+	long countPreferences(Long id);
+
+	/**
+	 * Check if a module other than the one in parameter already has this name
+	 * @param name Module name
+	 * @param excludedId Id of the module to exclude (null when creating)
+	 * @return true if the name is already used
+	 */
+	boolean isNameAlreadyUsed(String name, Long excludedId);
+
 }

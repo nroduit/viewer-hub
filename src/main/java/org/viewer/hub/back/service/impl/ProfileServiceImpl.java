@@ -16,10 +16,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.viewer.hub.back.entity.PreferenceEntity;
+import org.viewer.hub.back.entity.ProfileEntity;
 import org.viewer.hub.back.model.WeasisProfile;
 import org.viewer.hub.back.repository.PreferenceRepository;
 import org.viewer.hub.back.repository.ProfileRepository;
 import org.viewer.hub.back.service.ProfileService;
+import org.viewer.hub.back.util.StringUtil;
 
 import java.io.Serializable;
 import java.sql.SQLException;
@@ -36,6 +38,8 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 
 	private static final long serialVersionUID = -7924858773898049216L;
 
+	private static final int NAME_MAX_LENGTH = 100;
+
 	// Repositories
 	private final ProfileRepository profileRepository;
 
@@ -49,26 +53,75 @@ public class ProfileServiceImpl implements ProfileService, Serializable {
 
 	@Override
 	public List<WeasisProfile> readProfiles(String user) throws SQLException {
-		LOG.debug("readProfiles");
-
 		// Get the list of all preferences with the user name in parameter
-		List<PreferenceEntity> preferenceEntities = this.preferenceRepository.findByTargetName(user);
+		List<PreferenceEntity> preferenceEntities = this.preferenceRepository
+			.findByTargetName(StringUtil.normalizeTargetName(user));
 
 		// Get the distinct list of all profiles from the selected preferences
 		return preferenceEntities.stream()
 			.map(preferenceEntity -> new WeasisProfile(preferenceEntity.getProfile().getId(),
 					preferenceEntity.getProfile().getName()))
 			.distinct()
-			.collect(Collectors.toList());
+			.toList();
 	}
 
 	@Override
-	public List<WeasisProfile> getAllProfiles() throws SQLException {
+	public List<WeasisProfile> retrieveAllProfiles() throws SQLException {
 		LOG.debug("getAllProfiles");
-		return this.profileRepository.findAll()
-			.stream()
-			.map(p -> new WeasisProfile(p.getId(), p.getName()))
-			.collect(Collectors.toList());
+		return this.profileRepository.findAll().stream().map(p -> new WeasisProfile(p.getId(), p.getName())).toList();
+	}
+
+	@Override
+	public WeasisProfile createProfile(String name) {
+		String validName = this.validateName(name, null);
+		ProfileEntity profile = new ProfileEntity();
+		profile.setName(validName);
+		ProfileEntity saved = this.profileRepository.save(profile);
+		return new WeasisProfile(saved.getId(), saved.getName());
+	}
+
+	@Override
+	public WeasisProfile updateProfile(Long id, String name) {
+		ProfileEntity profile = this.profileRepository.findById(id)
+			.orElseThrow(() -> new IllegalArgumentException("Profile not found"));
+		profile.setName(this.validateName(name, id));
+		ProfileEntity saved = this.profileRepository.save(profile);
+		return new WeasisProfile(saved.getId(), saved.getName());
+	}
+
+	@Override
+	public void deleteProfile(Long id) {
+		long count = this.countPreferences(id);
+		if (count > 0) {
+			throw new IllegalStateException("Profile is used by %d preference(s)".formatted(count));
+		}
+		this.profileRepository.deleteById(id);
+	}
+
+	@Override
+	public long countPreferences(Long id) {
+		return this.preferenceRepository.countByProfileId(id);
+	}
+
+	@Override
+	public boolean isNameAlreadyUsed(String name, Long excludedId) {
+		String trimmed = name == null ? "" : name.trim();
+		return excludedId == null ? this.profileRepository.existsByNameIgnoreCase(trimmed)
+				: this.profileRepository.existsByNameIgnoreCaseAndIdNot(trimmed, excludedId);
+	}
+
+	private String validateName(String name, Long excludedId) {
+		String trimmed = name == null ? "" : name.trim();
+		if (trimmed.isEmpty()) {
+			throw new IllegalArgumentException("Profile name is required");
+		}
+		if (trimmed.length() > NAME_MAX_LENGTH) {
+			throw new IllegalArgumentException("Profile name must not exceed %d characters".formatted(NAME_MAX_LENGTH));
+		}
+		if (this.isNameAlreadyUsed(trimmed, excludedId)) {
+			throw new IllegalArgumentException("Profile '%s' already exists".formatted(trimmed));
+		}
+		return trimmed;
 	}
 
 }

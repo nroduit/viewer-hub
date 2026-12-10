@@ -13,6 +13,7 @@ package org.viewer.hub.back.util;
 
 import java.text.DecimalFormat;
 import java.util.LinkedHashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.stream.Stream;
 
@@ -37,6 +38,16 @@ public class StringUtil {
 
 	private StringUtil() {
 		// Private constructor to hide implicit one
+	}
+
+	/**
+	 * Normalize a target (user/group) name: targets are stored trimmed and in upper case
+	 * (see TargetEntity and unique index on upper(name))
+	 * @param targetName Target name
+	 * @return Target name trimmed and in upper case
+	 */
+	public static String normalizeTargetName(String targetName) {
+		return targetName != null ? targetName.trim().toUpperCase(Locale.ROOT) : null;
 	}
 
 	/**

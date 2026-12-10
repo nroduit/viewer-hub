@@ -28,6 +28,7 @@ import org.viewer.hub.back.repository.ProfileRepository;
 import org.viewer.hub.back.repository.TargetRepository;
 import org.viewer.hub.back.repository.specification.PreferenceByUserProfileModuleSpecification;
 import org.viewer.hub.back.service.ApplicationPreferenceService;
+import org.viewer.hub.back.util.StringUtil;
 import org.viewer.hub.back.util.XmlUtil;
 
 import java.io.Serializable;
@@ -75,26 +76,23 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	@Override
 	public void createWeasisPreferences(String user, String profileName, String moduleName, String preferences)
 			throws SQLException {
-		LOG.debug("createWeasisPreferences");
+		user = StringUtil.normalizeTargetName(user);
 
-		// Check if we have a profile and module entities
-		if (this.moduleRepository.existsByName(moduleName) && this.profileRepository.existsByName(profileName)) {
-			Long profileId = this.profileRepository.findOptionalByName(profileName)
-				.map(ProfileEntity::getId)
-				.orElse(null);
-			Long moduleId = this.moduleRepository.findOptionalByName(moduleName).map(ModuleEntity::getId).orElse(null);
-
+		// Check if we have a profile and module entities (case-insensitive)
+		Optional<ModuleEntity> module = this.moduleRepository.resolveByName(moduleName);
+		Optional<ProfileEntity> profile = this.profileRepository.resolveByName(profileName);
+		if (module.isPresent() && profile.isPresent()) {
 			// Save a new preference in DB
-			this.preferenceRepository.save(this.buildNewApplicationPreference(user, profileId, moduleId, preferences));
+			this.preferenceRepository.save(
+					this.buildNewApplicationPreference(user, profile.get().getId(), module.get().getId(), preferences));
 		}
 	}
 
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName, boolean prettyPrint)
 			throws SQLException {
-		LOG.debug("readWeasisPreferences");
-
-		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
+		user = StringUtil.normalizeTargetName(user);
+		moduleName = resolveModule(moduleName);
 
 		// Retrieve Preference By User/Module/Profile names
 		PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
@@ -111,52 +109,54 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 
 	@Override
 	public String readWeasisPreferences(String user, String profileName, String moduleName) throws SQLException {
-		LOG.debug("readWeasisPreferences");
 		return this.readWeasisPreferences(user, profileName, moduleName, false);
 	}
 
 	@Override
 	public OperationType updateWeasisPreferences(String user, String profileName, String moduleName, String preferences)
 			throws SQLException {
-		LOG.debug("updateWeasisPreferences");
+		user = StringUtil.normalizeTargetName(user);
 		OperationType operationType;
-		moduleName = (moduleName != null) ? moduleName : WEASIS_MODULE_FOR_WEASIS_APPLICATION;
+		moduleName = resolveModule(moduleName);
 
-		if (!this.moduleRepository.existsByName(moduleName)) {
+		// Profile and module names are case-insensitive: only create them when no entry
+		// matches the name ignoring case, to avoid duplicates such as "test" and "TEST"
+		if (this.moduleRepository.resolveByName(moduleName).isEmpty()) {
 			ModuleEntity entity = new ModuleEntity();
 			entity.setName(moduleName);
 			this.moduleRepository.save(entity);
 		}
 
-		if (!this.profileRepository.existsByName(profileName)) {
+		if (this.profileRepository.resolveByName(profileName).isEmpty()) {
 			ProfileEntity profileEntity = new ProfileEntity();
 			profileEntity.setName(profileName);
 			this.profileRepository.save(profileEntity);
 		}
 
-		if (!this.preferenceRepository.existsByTargetName(user)) {
+		// Target lookup is case-insensitive: do not rely on a case-sensitive existence
+		// check
+		PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName, profileName);
+		if (preference == null || preference.getId() == null) {
 			this.createWeasisPreferences(user, profileName, moduleName, preferences);
 			operationType = OperationType.CREATION;
 		}
 		else {
-			// Retrieve Preference By User/Module/Profile names
-			PreferenceEntity preference = this.retrievePreferenceByUserModuleProfileNames(user, moduleName,
-					profileName);
-			Long preferencesId = preference != null ? preference.getId() : null;
-
-			if (preferencesId == null) {
-				this.createWeasisPreferences(user, profileName, moduleName, preferences);
-				operationType = OperationType.CREATION;
-			}
-			else {
-				preference.setContent(preferences);
-				preference.setUpdateDate(LocalDateTime.now());
-				this.preferenceRepository.save(preference);
-				operationType = OperationType.UPDATE;
-			}
+			preference.setContent(preferences);
+			preference.setUpdateDate(LocalDateTime.now());
+			this.preferenceRepository.save(preference);
+			operationType = OperationType.UPDATE;
 		}
 
 		return operationType;
+	}
+
+	/**
+	 * Resolve the module name: blank module means Weasis application preferences
+	 * @param moduleName Module name
+	 * @return Module name or the default Weasis application module
+	 */
+	private static String resolveModule(String moduleName) {
+		return moduleName == null || moduleName.isBlank() ? WEASIS_MODULE_FOR_WEASIS_APPLICATION : moduleName;
 	}
 
 	/**
@@ -205,10 +205,10 @@ public class ApplicationPreferenceServiceImpl implements ApplicationPreferenceSe
 	 */
 	private PreferenceEntity retrievePreferenceByUserModuleProfileNames(String user, String moduleName,
 			String profileName) {
-		// Get the module corresponding to the name requested
-		ModuleEntity module = this.moduleRepository.findOptionalByName(moduleName).orElse(null);
-		// Get the profile corresponding to the name requested
-		ProfileEntity profile = this.profileRepository.findOptionalByName(profileName).orElse(null);
+		// Get the module corresponding to the name requested (case-insensitive)
+		ModuleEntity module = this.moduleRepository.resolveByName(moduleName).orElse(null);
+		// Get the profile corresponding to the name requested (case-insensitive)
+		ProfileEntity profile = this.profileRepository.resolveByName(profileName).orElse(null);
 		// Get the target corresponding to the name requested
 		TargetEntity target = this.targetRepository.findOptionalByNameIgnoreCase(user).orElse(null);
 

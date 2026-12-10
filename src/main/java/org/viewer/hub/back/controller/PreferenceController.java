@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.NotBlank;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -28,12 +29,10 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.viewer.hub.back.constant.ApiVersion;
 import org.viewer.hub.back.constant.EndPoint;
-import org.viewer.hub.back.controller.exception.ParameterException;
 import org.viewer.hub.back.enums.OperationType;
 import org.viewer.hub.back.service.ApplicationPreferenceService;
 
 import java.sql.SQLException;
-import java.util.Locale;
 
 /**
  * Resource class for Weasis Preferences (application and modules)
@@ -75,20 +74,11 @@ public class PreferenceController {
 	@GetMapping(produces = { ApiVersion.V1_TEXT_X_JAVA_PROPERTIES_VALUE })
 	// @PreAuthorize("hasAuthority('viewerhub_search')")
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
-	public ResponseEntity<String> getWeasisPreferences(@RequestParam(value = PARAM_USER, required = false) String user,
-			@RequestParam(value = PARAM_PROFILE, required = false) String profile) throws SQLException {
-		LOG.debug("getWeasisPreferences");
-		ResponseEntity<String> response;
-
-		// Check the validity of the request
-		if ((user == null || user.trim().isEmpty()) && (profile == null || profile.trim().isEmpty())) {
-			throw new ParameterException("User and profile empty");
-		}
-
+	public ResponseEntity<String> getWeasisPreferences(@RequestParam(PARAM_USER) @NotBlank String user,
+			@RequestParam(PARAM_PROFILE) @NotBlank String profile) throws SQLException {
 		String preferences = this.applicationPreferenceService.readWeasisPreferences(user, profile, null, false);
-		response = preferences == null || preferences.isEmpty() ? ResponseEntity.noContent().build()
-				: ResponseEntity.ok(preferences);
-
+		ResponseEntity<String> response = preferences == null || preferences.isEmpty()
+				? ResponseEntity.noContent().build() : ResponseEntity.ok(preferences);
 		LOG.info("Preferences for user %s, profile %s have been retrieved:\n%s".formatted(user, profile, preferences));
 		return response;
 	}
@@ -109,25 +99,13 @@ public class PreferenceController {
 	@GetMapping(produces = { ApiVersion.V1_TEXT_PLAIN_VALUE })
 	// @PreAuthorize("hasAuthority('viewerhub_search')")
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
-	public ResponseEntity<String> getWeasisPreferences(@RequestParam(value = PARAM_USER, required = false) String user,
-			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
+	public ResponseEntity<String> getWeasisPreferences(@RequestParam(PARAM_USER) @NotBlank String user,
+			@RequestParam(PARAM_PROFILE) @NotBlank String profile,
 			@RequestParam(value = PARAM_MODULE, required = false) String module) throws SQLException {
-		LOG.debug("getWeasisPreferences");
-
-		// Check the validity of the request
-		boolean userIsEmpty = user == null || user.trim().isEmpty();
-		boolean profileIsEmpty = profile == null || profile.trim().isEmpty();
-		boolean moduleIsEmpty = module == null || module.trim().isEmpty();
-
-		if (userIsEmpty && profileIsEmpty && moduleIsEmpty) {
-			throw new ParameterException("User, profile and module are empty");
-		}
-
 		String preferences = this.applicationPreferenceService.readWeasisPreferences(user, profile, module, true);
 		ResponseEntity<String> response = preferences == null || preferences.isEmpty()
 				? ResponseEntity.noContent().build()
 				: ResponseEntity.status(HttpStatus.OK).contentType(MediaType.TEXT_PLAIN).body(preferences);
-
 		LOG.info("Preferences for user %s, profile %s, module %s have been retrieved:\n%s".formatted(user, profile,
 				module, preferences));
 		return response;
@@ -148,23 +126,12 @@ public class PreferenceController {
 	@PostMapping(consumes = { ApiVersion.V1_TEXT_X_JAVA_PROPERTIES_VALUE })
 	// @PreAuthorize("hasAuthority('viewerhub_update')")
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
-	public ResponseEntity<String> updateWeasisPreferences(
-			@RequestParam(value = PARAM_USER, required = false) String user,
-			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
-			@RequestBody @NotBlank String preferences) throws SQLException {
-		LOG.debug("updateWeasisPreferences");
+	public ResponseEntity<String> updateWeasisPreferences(@RequestParam(PARAM_USER) @NotBlank String user,
+			@RequestParam(PARAM_PROFILE) @NotBlank String profile, @RequestBody @NotBlank String preferences)
+			throws SQLException {
 		ResponseEntity<String> response = null;
+		OperationType operationType = this.saveWeasisPreferences(user, profile, null, preferences);
 
-		// Check the validity of the request
-		boolean userIsEmpty = user == null || user.trim().isEmpty();
-		boolean profileIsEmpty = profile == null || profile.trim().isEmpty();
-
-		if (userIsEmpty && profileIsEmpty) {
-			throw new ParameterException("User and profile empty");
-		}
-
-		OperationType operationType = this.applicationPreferenceService.updateWeasisPreferences(user, profile, null,
-				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
 			LOG.info("Preferences for user %s and profile %s have been created".formatted(user, profile));
@@ -193,30 +160,13 @@ public class PreferenceController {
 	@PostMapping(consumes = { ApiVersion.V1_TEXT_PLAIN_VALUE })
 	// @PreAuthorize("hasAuthority('viewerhub_update')")
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
-	public ResponseEntity<String> updateWeasisPreferences(
-			@RequestParam(value = PARAM_USER, required = false) String user,
-			@RequestParam(value = PARAM_PROFILE, required = false) String profile,
+	public ResponseEntity<String> updateWeasisPreferences(@RequestParam(PARAM_USER) @NotBlank String user,
+			@RequestParam(PARAM_PROFILE) @NotBlank String profile,
 			@RequestParam(value = PARAM_MODULE, required = false) String module,
 			@RequestBody @NotBlank String preferences) throws SQLException {
-		LOG.debug("updateWeasisPreferences");
 		ResponseEntity<String> response = null;
+		OperationType operationType = this.saveWeasisPreferences(user, profile, module, preferences);
 
-		// Check the validity of the request
-		boolean userIsEmpty = user == null || user.trim().isEmpty();
-		boolean profileIsEmpty = profile == null || profile.trim().isEmpty();
-		boolean moduleIsEmpty = module == null || module.trim().isEmpty();
-
-		if (userIsEmpty && profileIsEmpty && moduleIsEmpty) {
-			throw new ParameterException("User, profile and module are empty");
-		}
-
-		// Force user to uppercase
-		if (!userIsEmpty) {
-			user = user.toUpperCase(Locale.ROOT);
-		}
-
-		OperationType operationType = this.applicationPreferenceService.updateWeasisPreferences(user, profile, module,
-				preferences);
 		if (operationType == OperationType.CREATION) {
 			response = ResponseEntity.status(HttpStatus.CREATED).build();
 			LOG.info("Preferences for user %s,profile %s and module %s have been created".formatted(user, profile,
@@ -229,6 +179,24 @@ public class PreferenceController {
 		}
 
 		return response;
+	}
+
+	/**
+	 * Create or update the preferences. If a concurrent request inserted the same
+	 * preference in the meantime (unique constraint violated), the transaction is rolled
+	 * back and the operation is retried once in a new transaction, which then updates the
+	 * existing row.
+	 */
+	private OperationType saveWeasisPreferences(String user, String profile, String module, String preferences)
+			throws SQLException {
+		try {
+			return this.applicationPreferenceService.updateWeasisPreferences(user, profile, module, preferences);
+		}
+		catch (DataIntegrityViolationException e) {
+			LOG.warn("Concurrent preference creation for user {}, profile {} and module {}: retrying", user, profile,
+					module);
+			return this.applicationPreferenceService.updateWeasisPreferences(user, profile, module, preferences);
+		}
 	}
 
 }

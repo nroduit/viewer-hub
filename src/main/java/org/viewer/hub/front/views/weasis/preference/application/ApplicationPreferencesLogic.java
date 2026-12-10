@@ -11,21 +11,22 @@
 
 package org.viewer.hub.front.views.weasis.preference.application;
 
-import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.viewer.hub.back.entity.TargetEntity;
 import org.viewer.hub.back.enums.TargetType;
 import org.viewer.hub.back.model.*;
 import org.viewer.hub.back.service.ApplicationPreferenceService;
 import org.viewer.hub.back.service.ModuleService;
 import org.viewer.hub.back.service.ProfileService;
 import org.viewer.hub.back.service.TargetService;
+import org.viewer.hub.front.views.weasis.preference.application.component.NameEntry;
 
 import java.io.Serial;
 import java.io.Serializable;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Service
 public class ApplicationPreferencesLogic implements Serializable {
@@ -34,13 +35,17 @@ public class ApplicationPreferencesLogic implements Serializable {
 	private static final long serialVersionUID = -9186033345057468854L;
 
 	// INFO/ERROR MESSAGES
-	private static final String MSG_ERROR_READING_USERS = "Une erreur est survenue lors de la lecture des utilisateurs Weasis";
+	private static final String MSG_ERROR_READING_USERS = "An error occurred while reading the targets";
 
-	private static final String MSG_ERROR_READING_WEASIS_PROFILES = "Une erreur est survenue lors de la lecture des profils Weasis";
+	private static final String MSG_ERROR_READING_WEASIS_PROFILES = "An error occurred while reading the Weasis profiles";
 
-	private static final String MSG_ERROR_READING_WEASIS_MODULES = "Une erreur est survenue lors de la lecture des modules Weasis";
+	private static final String MSG_ERROR_READING_WEASIS_MODULES = "An error occurred while reading the Weasis modules";
 
-	private static final String MSG_ERROR_READING_WEASIS_PREFERENCES = "Une erreur est survenue lors de la lecture des préférences Weasis";
+	private static final String MSG_ERROR_READING_WEASIS_PREFERENCES = "An error occurred while reading the Weasis preferences";
+
+	private static final String PROFILE = "Profile";
+
+	private static final String MODULE = "Module";
 
 	// VIEW
 	private ApplicationPreferencesView view;
@@ -72,54 +77,145 @@ public class ApplicationPreferencesLogic implements Serializable {
 		this.view = null;
 	}
 
-	public void viewOpened() {
-		List<TargetEntity> users = this.targetService.retrieveTargetsByType(TargetType.USER);
-		this.view.displayUsersField(users);
-	}
-
-	public void userSelection(@Valid TargetEntity user) {
+	public List<NameEntry> loadTargets() {
 		try {
-			List<WeasisProfile> weasisProfiles = this.profileService.readProfiles(user.getName());
-			this.view.displayWeasisProfilesField(weasisProfiles);
+			return this.targetService.retrieveTargetsByType(TargetType.USER)
+				.stream()
+				.map(t -> new NameEntry(t.getId(), t.getName()))
+				.collect(Collectors.toCollection(ArrayList::new));
 		}
-		catch (SQLException e) {
-			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_WEASIS_PROFILES);
-			this.view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
+		catch (RuntimeException e) {
+			this.notify(MessageLevel.ERROR, MSG_ERROR_READING_USERS);
+			return new ArrayList<>();
 		}
 	}
 
-	public void weasisProfileSelection(@Valid TargetEntity user, WeasisProfile weasisProfile) {
+	/**
+	 * Load the preferences of the triplet user/profile/module
+	 * @param user User name
+	 * @param profileName Profile name
+	 * @param moduleName Module name
+	 * @return the preferences found, null if none
+	 */
+	public String loadPreferences(String user, String profileName, String moduleName) {
 		try {
-			List<WeasisModule> weasisModules = this.moduleService.readWeasisModules(user.getName(),
-					weasisProfile.getName());
-			this.view.displayWeasisModulesField(weasisModules);
+			return this.applicationPreferenceService.readWeasisPreferences(user, profileName, moduleName, true);
 		}
-		catch (SQLException e) {
-			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_WEASIS_MODULES);
-			this.view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
-		}
-	}
-
-	public void weasisModuleSelection(@Valid TargetEntity user, WeasisProfile weasisProfile,
-			WeasisModule weasisModule) {
-		try {
-			String preferences = this.applicationPreferenceService.readWeasisPreferences(user.getName(),
-					weasisProfile.getName(), weasisModule.getName(), true);
-
-			if (preferences == null) {
-				preferences = "No preferences found!";
-			}
-
-			this.view.displayPreferencesField(preferences);
-		}
-		catch (SQLException e) {
-			Message message = new Message(MessageLevel.ERROR, MessageFormat.TEXT, MSG_ERROR_READING_WEASIS_PREFERENCES);
-			this.view.displayMessage(message, MessageType.NOTIFICATION_MESSAGE);
+		catch (SQLException | RuntimeException e) {
+			this.notify(MessageLevel.ERROR, MSG_ERROR_READING_WEASIS_PREFERENCES);
+			return null;
 		}
 	}
 
 	public ApplicationPreferencesView getView() {
 		return this.view;
+	}
+
+	public List<NameEntry> loadProfiles() {
+		try {
+			return this.profileService.retrieveAllProfiles()
+				.stream()
+				.map(p -> new NameEntry(p.getId(), p.getName()))
+				.collect(Collectors.toCollection(ArrayList::new));
+		}
+		catch (SQLException e) {
+			this.notify(MessageLevel.ERROR, MSG_ERROR_READING_WEASIS_PROFILES);
+			return new ArrayList<>();
+		}
+	}
+
+	public List<NameEntry> loadModules() {
+		try {
+			return this.moduleService.retrieveAllModules()
+				.stream()
+				.map(m -> new NameEntry(m.getId(), m.getName()))
+				.collect(Collectors.toCollection(ArrayList::new));
+		}
+		catch (RuntimeException e) {
+			this.notify(MessageLevel.ERROR, MSG_ERROR_READING_WEASIS_MODULES);
+			return new ArrayList<>();
+		}
+	}
+
+	public boolean saveProfile(NameEntry entry, String name) {
+		return this.save(PROFILE, entry, () -> {
+			if (entry.isNew()) {
+				this.profileService.createProfile(name);
+			}
+			else {
+				this.profileService.updateProfile(entry.getId(), name);
+			}
+		}, name);
+	}
+
+	public boolean saveModule(NameEntry entry, String name) {
+		return this.save(MODULE, entry, () -> {
+			if (entry.isNew()) {
+				this.moduleService.createModule(name);
+			}
+			else {
+				this.moduleService.updateModule(entry.getId(), name);
+			}
+		}, name);
+	}
+
+	public boolean deleteProfile(NameEntry entry) {
+		return this.delete(PROFILE, entry, () -> this.profileService.deleteProfile(entry.getId()));
+	}
+
+	public boolean deleteModule(NameEntry entry) {
+		return this.delete(MODULE, entry, () -> this.moduleService.deleteModule(entry.getId()));
+	}
+
+	public long countProfilePreferences(NameEntry entry) {
+		return this.profileService.countPreferences(entry.getId());
+	}
+
+	public long countModulePreferences(NameEntry entry) {
+		return this.moduleService.countPreferences(entry.getId());
+	}
+
+	public boolean isProfileNameAlreadyUsed(String name, Long excludedId) {
+		return this.profileService.isNameAlreadyUsed(name, excludedId);
+	}
+
+	public boolean isModuleNameAlreadyUsed(String name, Long excludedId) {
+		return this.moduleService.isNameAlreadyUsed(name, excludedId);
+	}
+
+	private boolean save(String label, NameEntry entry, Runnable saving, String name) {
+		try {
+			saving.run();
+			this.notify(MessageLevel.SUCCESS,
+					"%s '%s' has been %s".formatted(label, name, entry.isNew() ? "created" : "updated"));
+			return true;
+		}
+		catch (IllegalArgumentException e) {
+			this.notify(MessageLevel.ERROR, e.getMessage());
+		}
+		catch (RuntimeException e) {
+			this.notify(MessageLevel.ERROR, "%s '%s' has not been saved".formatted(label, name));
+		}
+		return false;
+	}
+
+	private boolean delete(String label, NameEntry entry, Runnable deletion) {
+		try {
+			deletion.run();
+			this.notify(MessageLevel.SUCCESS, "%s '%s' has been deleted".formatted(label, entry.getName()));
+			return true;
+		}
+		catch (IllegalStateException e) {
+			this.notify(MessageLevel.WARN, e.getMessage());
+		}
+		catch (RuntimeException e) {
+			this.notify(MessageLevel.ERROR, "%s '%s' has not been deleted".formatted(label, entry.getName()));
+		}
+		return false;
+	}
+
+	private void notify(MessageLevel level, String text) {
+		this.view.displayMessage(new Message(level, MessageFormat.TEXT, text), MessageType.NOTIFICATION_MESSAGE);
 	}
 
 	public void setView(ApplicationPreferencesView view) {

@@ -191,4 +191,21 @@ class ProfileRepositoryTest {
 		assertFalse(this.repository.existsByName("ProfileName"));
 	}
 
+	/**
+	 * Test the case-insensitive methods: existsByNameIgnoreCase,
+	 * existsByNameIgnoreCaseAndIdNot and resolveByName
+	 */
+	@Test
+	void shouldResolveProfileIgnoringCase() {
+		ProfileEntity entity = new ProfileEntity();
+		entity.setName("CaseProfile");
+		entity = this.repository.saveAndFlush(entity);
+
+		assertTrue(this.repository.existsByNameIgnoreCase("CASEPROFILE"));
+		assertTrue(this.repository.existsByNameIgnoreCaseAndIdNot("caseprofile", -1L));
+		assertFalse(this.repository.existsByNameIgnoreCaseAndIdNot("caseprofile", entity.getId()));
+		assertEquals(entity.getId(), this.repository.resolveByName("caseprofile").orElseThrow().getId());
+		assertFalse(this.repository.resolveByName("unknown").isPresent());
+	}
+
 }

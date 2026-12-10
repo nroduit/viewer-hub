@@ -230,4 +230,21 @@ class ModuleRepositoryTest {
 		assertFalse(this.repository.existsByName("ModuleName"));
 	}
 
+	/**
+	 * Test the case-insensitive methods: existsByNameIgnoreCase,
+	 * existsByNameIgnoreCaseAndIdNot and resolveByName
+	 */
+	@Test
+	void shouldResolveModuleIgnoringCase() {
+		ModuleEntity entity = new ModuleEntity();
+		entity.setName("CaseModule");
+		entity = this.repository.saveAndFlush(entity);
+
+		assertTrue(this.repository.existsByNameIgnoreCase("CASEMODULE"));
+		assertTrue(this.repository.existsByNameIgnoreCaseAndIdNot("casemodule", -1L));
+		assertFalse(this.repository.existsByNameIgnoreCaseAndIdNot("casemodule", entity.getId()));
+		assertEquals(entity.getId(), this.repository.resolveByName("casemodule").orElseThrow().getId());
+		assertFalse(this.repository.resolveByName("unknown").isPresent());
+	}
+
 }
