@@ -36,10 +36,44 @@ public interface ProfileRepository extends JpaRepository<ProfileEntity, Long> {
 	Optional<ProfileEntity> findOptionalByName(String profileName);
 
 	/**
+	 * Retrieve the first profile (lowest id) matching the name in parameter, ignoring
+	 * case
+	 * @param profileName profile name
+	 * @return optional profile found
+	 */
+	Optional<ProfileEntity> findFirstByNameIgnoreCaseOrderByIdAsc(String profileName);
+
+	/**
+	 * Resolve a profile by name, case-insensitive: the exact name is preferred, otherwise
+	 * the first profile matching the name ignoring case
+	 * @param profileName profile name
+	 * @return optional profile found
+	 */
+	default Optional<ProfileEntity> resolveByName(String profileName) {
+		return this.findOptionalByName(profileName).or(() -> this.findFirstByNameIgnoreCaseOrderByIdAsc(profileName));
+	}
+
+	/**
 	 * Check if the profile corresponding to the name in parameter exists
 	 * @param profileName profile name to look for
 	 * @return true if the profile with the given name exists
 	 */
 	boolean existsByName(String profileName);
+
+	/**
+	 * Check if a profile has the name in parameter (case-insensitive)
+	 * @param profileName profile name to look for
+	 * @return true if a profile with the given name exists, ignoring case
+	 */
+	boolean existsByNameIgnoreCase(String profileName);
+
+	/**
+	 * Check if another profile than the one in parameter has the name in parameter
+	 * (case-insensitive)
+	 * @param profileName profile name to look for
+	 * @param id id of the profile to exclude
+	 * @return true if another profile with the given name exists, ignoring case
+	 */
+	boolean existsByNameIgnoreCaseAndIdNot(String profileName, Long id);
 
 }

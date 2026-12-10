@@ -37,4 +37,18 @@ public interface PreferenceRepository
 	 */
 	boolean existsByTargetName(String targetName);
 
+	/**
+	 * Count the preferences linked to the profile in parameter
+	 * @param profileId profile id
+	 * @return number of preferences using this profile
+	 */
+	long countByProfileId(Long profileId);
+
+	/**
+	 * Count the preferences linked to the module in parameter
+	 * @param moduleId module id
+	 * @return number of preferences using this module
+	 */
+	long countByModuleId(Long moduleId);
+
 }
