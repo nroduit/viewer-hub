@@ -94,19 +94,23 @@ public class DbConnectorQueryServiceImpl implements DbConnectorQueryService {
 	 */
 	private Set<Patient> retrieveDbConnectorResults(ConnectorProperty connector, String paramName,
 			Set<String> searchValues, String searchColumnName, String inParamName) {
-		// Route to the connector db
-		this.currentTenant.setCurrentTenant(connector.getId());
-
 		// Request connector db with requested parameters
 		SqlParameterSource parameters = new MapSqlParameterSource(paramName, searchValues);
 
-		// Execute query
-		List<DbConnectorResult> dbConnectorResults = this.namedParameterJdbcTemplate
-			.query(connector.getDbConnector().getQuery().getSelect() + DbQueryConstant.AND + searchColumnName
-					+ inParamName, parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
-
-		// Route to Viewer-Hub default db
-		this.currentTenant.clear();
+		List<DbConnectorResult> dbConnectorResults;
+		// Route to the connector db
+		this.currentTenant.setCurrentTenant(connector.getId());
+		try {
+			// Execute query
+			dbConnectorResults = this.namedParameterJdbcTemplate
+				.query(connector.getDbConnector().getQuery().getSelect() + DbQueryConstant.AND + searchColumnName
+						+ inParamName, parameters, new BeanPropertyRowMapper<>(DbConnectorResult.class));
+		}
+		finally {
+			// Route to Viewer-Hub default db, also when the query fails: the thread is
+			// reused by other requests
+			this.currentTenant.clear();
+		}
 
 		// Transform results found to patients
 		return this.transformDBConnectorResultsToPatients(dbConnectorResults, connector);

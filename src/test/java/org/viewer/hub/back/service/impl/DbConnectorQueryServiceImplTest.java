@@ -12,11 +12,13 @@
 package org.viewer.hub.back.service.impl;
 
 import lombok.extern.slf4j.Slf4j;
+import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+import org.springframework.dao.DataAccessResourceFailureException;
 import org.springframework.jdbc.core.BeanPropertyRowMapper;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
@@ -183,6 +185,29 @@ class DbConnectorQueryServiceImplTest {
 			.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
 					Mockito.any(BeanPropertyRowMapper.class));
 		Mockito.verify(this.currentTenantMock, Mockito.times(1)).clear();
+	}
+
+	@Test
+	void when_queryFails_should_routeBackToViewerHubDatabase() {
+		// Init data: real tenant, failing connector database
+		TenantIdentifierResolver tenant = new TenantIdentifierResolver();
+		DbConnectorQueryService service = new DbConnectorQueryServiceImpl(tenant, this.namedParameterJdbcTemplateMock);
+		Mockito
+			.when(this.namedParameterJdbcTemplateMock.query(Mockito.anyString(), Mockito.any(SqlParameterSource.class),
+					Mockito.any(RowMapper.class)))
+			.thenAnswer(invocation -> {
+				// The query runs on the connector database
+				Assertions.assertEquals("idDb", tenant.getCurrentTenant());
+				throw new DataAccessResourceFailureException("connector database not reachable");
+			});
+
+		// Call service: the failure is not hidden
+		Set<String> patientIds = Set.of("patientId");
+		Assertions.assertThrows(DataAccessResourceFailureException.class,
+				() -> service.retrievePatientsFromPatientIdsDbConnector(patientIds, this.connectorProperty));
+
+		// Test results: the next request of this thread uses the viewer-hub database
+		Assertions.assertNull(tenant.getCurrentTenant());
 	}
 
 }
