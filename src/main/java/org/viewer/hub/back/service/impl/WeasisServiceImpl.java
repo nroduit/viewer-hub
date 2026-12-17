@@ -140,7 +140,7 @@ public class WeasisServiceImpl implements WeasisService {
 		this.securityService.handleManifestAuthentication(manifest, authentication);
 
 		// Update the build duration
-		manifest.setBuildDuration(DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest()));
+		manifest.setBuildDuration(DateTimeUtil.retrieveDurationFromInstantInMs(manifest.getManifestRequestStart()));
 
 		// Construction of the manifest is over: set the manifest in the cache
 		manifest.setBuildInProgress(false);

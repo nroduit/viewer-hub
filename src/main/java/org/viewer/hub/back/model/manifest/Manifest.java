@@ -34,7 +34,7 @@ import tools.jackson.dataformat.xml.annotation.JacksonXmlRootElement;
 
 import java.io.Serial;
 import java.io.Serializable;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -79,7 +79,7 @@ public class Manifest implements Serializable {
 	private String uid;
 
 	@JsonIgnore
-	private LocalDateTime startManifestRequest;
+	private Instant manifestRequestStart;
 
 	@JsonIgnore
 	private long buildDuration;
@@ -94,7 +94,7 @@ public class Manifest implements Serializable {
 	private String accessToken;
 
 	public Manifest(SearchCriteria searchCriteria) {
-		this.startManifestRequest = LocalDateTime.now();
+		this.manifestRequestStart = Instant.now();
 		this.searchCriteria = searchCriteria;
 	}
 

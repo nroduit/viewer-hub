@@ -43,7 +43,6 @@ import org.viewer.hub.back.util.PropertiesLoader;
 import org.viewer.hub.back.util.VersionFacts;
 
 import java.time.Instant;
-import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
@@ -144,7 +143,7 @@ public class LaunchConfigController {
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public String retrieveLaunchConfigPreferences(@RequestParam MultiValueMap<String, String> requestParams,
 			HttpServletRequest request, Model model) {
-		LocalDateTime startTimeRetrieveLaunchConfig = LocalDateTime.now();
+		Instant startTimeRetrieveLaunchConfig = Instant.now();
 
 		LOG.debug("retrieveLaunchConfigPreferences");
 
@@ -209,7 +208,7 @@ public class LaunchConfigController {
 					.map(k -> k + "=" + finalLaunchPropertiesFilledWithDBValues.get(k))
 					.collect(Collectors.joining(",\n")),
 				kv("launch-config.build.time",
-						DateTimeUtil.retrieveDurationFromDateTimeInMs(startTimeRetrieveLaunchConfig)),
+						DateTimeUtil.retrieveDurationFromInstantInMs(startTimeRetrieveLaunchConfig)),
 				kv("weasis.package.version",
 						finalLaunchPropertiesFilledWithDBValues.get(PackageUtil.PROPERTIES_PACKAGE_VERSION_NAME)),
 				kv("weasis.package.config",

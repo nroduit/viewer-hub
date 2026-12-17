@@ -32,7 +32,7 @@ import org.viewer.hub.back.util.DateTimeUtil;
 import org.viewer.hub.back.util.JacksonUtil;
 import org.viewer.hub.back.util.Retryable;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import static net.logstash.logback.argument.StructuredArguments.kv;
 
@@ -69,7 +69,7 @@ public class ManifestController {
 	// @PreAuthorize("hasAuthority('viewerhub_search')")
 	// TODO temporary deactivate security: wait for Weasis to make secured calls
 	public Manifest retrieveManifest(HttpServletRequest request, @Valid @NotBlank String key) {
-		LocalDateTime startTimeRetrieveManifest = LocalDateTime.now();
+		Instant startTimeRetrieveManifest = Instant.now();
 
 		// currently quick and dirty: TODO: with spring-retry on condition instead of
 		// exception if possible ?
@@ -98,8 +98,8 @@ public class ManifestController {
 	 * @param manifest manifest containing the info to display
 	 */
 	private static void logManifestRetrieval(HttpServletRequest request, Manifest manifest, String key,
-			LocalDateTime startRetrieveManifest) {
-		if (manifest != null && manifest.getStartManifestRequest() != null) {
+			Instant startRetrieveManifest) {
+		if (manifest != null && manifest.getManifestRequestStart() != null) {
 			// Config
 			String config = (manifest.getSearchCriteria() instanceof WeasisIHESearchCriteria weasisIHE)
 					? weasisIHE.getConfig()
@@ -108,9 +108,9 @@ public class ManifestController {
 
 			LOG.info("Manifest with key %s has been retrieved".formatted(key),
 					kv("weasis.manifest.launch.time",
-							DateTimeUtil.retrieveDurationFromDateTimeInMs(manifest.getStartManifestRequest())),
+							DateTimeUtil.retrieveDurationFromInstantInMs(manifest.getManifestRequestStart())),
 					kv("manifest.build.time", manifest.getBuildDuration()),
-					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromDateTimeInMs(startRetrieveManifest)),
+					kv("manifest.retrieve.time", DateTimeUtil.retrieveDurationFromInstantInMs(startRetrieveManifest)),
 					kv("request.host", manifest.getSearchCriteria().getHost()),
 					kv("request.user",
 							(manifest.getSearchCriteria().getUser() != null)

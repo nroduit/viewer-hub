@@ -32,7 +32,7 @@ import tools.jackson.databind.json.JsonMapper;
 import tools.jackson.dataformat.xml.XmlMapper;
 import tools.jackson.dataformat.xml.XmlWriteFeature;
 
-import java.time.LocalDateTime;
+import java.time.Instant;
 
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.when;
@@ -93,7 +93,7 @@ class ManifestControllerTest {
 		Manifest manifest = new Manifest(searchCriteria);
 		manifest.setUid("uid");
 		manifest.setBuildInProgress(false);
-		manifest.setStartManifestRequest(LocalDateTime.now());
+		manifest.setManifestRequestStart(Instant.now());
 		return manifest;
 	}
 

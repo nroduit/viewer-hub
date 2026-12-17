@@ -11,6 +11,7 @@
 
 package org.viewer.hub.back.util;
 
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -61,11 +62,13 @@ public class DateTimeUtil {
 	}
 
 	/**
-	 * Calculate the time between the date/time in parameter and current time
+	 * Calculate the time between the instant in parameter and now. An instant does not
+	 * depend on the time zone: the duration stays right when the clocks change.
+	 * @param start Start of the duration
 	 * @return time calculated in milliseconds
 	 */
-	public static long retrieveDurationFromDateTimeInMs(LocalDateTime localDateTime) {
-		return ChronoUnit.MILLIS.between(localDateTime, LocalDateTime.now());
+	public static long retrieveDurationFromInstantInMs(Instant start) {
+		return ChronoUnit.MILLIS.between(start, Instant.now());
 	}
 
 	/**

@@ -62,6 +62,8 @@ public class TargetController {
 	// Result
 	private static final String RESULT_GROUP_ASSOCIATION_TARGET_DELETED = "Group associations and target deleted";
 
+	private static final String RESULT_DELETE_FAIL_TARGET_NOT_EXISTING = "Delete not done: target not existing";
+
 	private static final String RESULT_DELETE_FAIL_LAUNCH_STILL_ASSOCIATED = "Delete not done: a launch is associated to the target. Please remove launch before deleting target.";
 
 	// Services
@@ -175,6 +177,10 @@ public class TargetController {
 		// If no error in the input
 		// Retrieve the target to delete
 		TargetEntity target = this.targetService.retrieveTargetByName(targetName);
+		if (target == null) {
+			// Deleted by another request since the check above
+			throw new ParameterException(RESULT_DELETE_FAIL_TARGET_NOT_EXISTING);
+		}
 		// Delete group associations
 		if (Objects.equals(TargetType.USER_GROUP, target.getType())
 				|| Objects.equals(TargetType.HOST_GROUP, target.getType())) {

@@ -33,7 +33,7 @@ import org.viewer.hub.back.util.StringUtil;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -88,7 +88,7 @@ public class WeasisDisplayServiceImpl implements WeasisDisplayService {
 			// Case manifest already built and in the cache: reset structured arguments
 			// for monitoring
 			else {
-				manifest.setStartManifestRequest(LocalDateTime.now());
+				manifest.setManifestRequestStart(Instant.now());
 				manifest.setBuildDuration(0);
 				this.cacheService.putManifest(key, manifest);
 			}
