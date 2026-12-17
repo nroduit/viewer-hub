@@ -14,6 +14,6 @@ package org.viewer.hub.back.enums;
 
 public enum WeasisPropertyJavaType {
 
-	INT, BOOLEAN
+	INT, BOOLEAN, STRING
 
 }
