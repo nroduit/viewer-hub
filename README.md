@@ -2,6 +2,8 @@
 
 # ViewerHub
 
+[![Sonar](https://sonarcloud.io/api/project_badges/measure?project=nroduit_viewer-hub&metric=ncloc)](https://sonarcloud.io/component_measures?id=nroduit_viewer-hub) [![Sonar](https://sonarcloud.io/api/project_badges/measure?project=nroduit_viewer-hub&metric=coverage)](https://sonarcloud.io/component_measures?id=nroduit_viewer-hub&metric=coverage) [![Sonar](https://sonarcloud.io/api/project_badges/measure?project=nroduit_viewer-hub&metric=reliability_rating)](https://sonarcloud.io/component_measures?id=nroduit_viewer-hub) [![Sonar](https://sonarcloud.io/api/project_badges/measure?project=nroduit_viewer-hub&metric=sqale_rating)](https://sonarcloud.io/component_measures?id=nroduit_viewer-hub) [![Sonar](https://sonarcloud.io/api/project_badges/measure?project=nroduit_viewer-hub&metric=security_rating)](https://sonarcloud.io/component_measures?id=nroduit_viewer-hub) [![Sonar](https://sonarcloud.io/api/project_badges/measure?project=nroduit_viewer-hub&metric=alert_status)](https://sonarcloud.io/dashboard?id=nroduit_viewer-hub)
+
 ViewerHub allows to manage various viewers on a IT Infrastructure.
 
 ## Architecture

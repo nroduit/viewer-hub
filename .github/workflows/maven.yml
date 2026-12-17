@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - main
+      - weasis5_package
     tags:
       - 'v*'
   pull_request:
