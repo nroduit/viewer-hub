@@ -26,8 +26,10 @@ import org.viewer.hub.back.service.ProfileService;
 import java.sql.SQLException;
 import java.util.Collections;
 import java.util.List;
+import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
 class WeasisProfileServiceImplTest {
@@ -85,15 +87,76 @@ class WeasisProfileServiceImplTest {
 	 * Expected: retrieve the mocked WeasisProfile
 	 */
 	@Test
-	void getAllProfilesTest() throws SQLException {
+	void retrieveAllProfilesTest() throws SQLException {
 		// Call service
-		List<WeasisProfile> profiles = this.profileService.getAllProfiles();
+		List<WeasisProfile> profiles = this.profileService.retrieveAllProfiles();
 
 		// Test results
 		assertEquals(1, profiles.size());
 		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).findAll();
 		assertEquals(Long.valueOf(1), profiles.get(0).getId());
 		assertEquals("Profile Name", profiles.get(0).getName());
+	}
+
+	/**
+	 * Test method createProfile: name trimmed and saved
+	 */
+	@Test
+	void createProfileTest() {
+		Mockito.when(this.profileRepositoryMock.save(Mockito.any(ProfileEntity.class))).thenAnswer(invocation -> {
+			ProfileEntity entity = invocation.getArgument(0);
+			entity.setId(2L);
+			return entity;
+		});
+
+		WeasisProfile created = this.profileService.createProfile("  new-profile  ");
+
+		assertEquals(Long.valueOf(2), created.getId());
+		assertEquals("new-profile", created.getName());
+	}
+
+	/**
+	 * Test method createProfile with an existing or blank name: rejected
+	 */
+	@Test
+	void createProfileInvalidNameTest() {
+		Mockito.when(this.profileRepositoryMock.existsByNameIgnoreCase("existing")).thenReturn(true);
+
+		assertThrows(IllegalArgumentException.class, () -> this.profileService.createProfile("existing"));
+		assertThrows(IllegalArgumentException.class, () -> this.profileService.createProfile("  "));
+		Mockito.verify(this.profileRepositoryMock, Mockito.never()).save(Mockito.any());
+	}
+
+	/**
+	 * Test method updateProfile: name updated
+	 */
+	@Test
+	void updateProfileTest() {
+		ProfileEntity profile = new ProfileEntity();
+		profile.setId(1L);
+		profile.setName("old");
+		Mockito.when(this.profileRepositoryMock.findById(1L)).thenReturn(Optional.of(profile));
+		Mockito.when(this.profileRepositoryMock.existsByNameIgnoreCaseAndIdNot("renamed", 1L)).thenReturn(false);
+		Mockito.when(this.profileRepositoryMock.save(profile)).thenReturn(profile);
+
+		WeasisProfile updated = this.profileService.updateProfile(1L, "renamed");
+
+		assertEquals("renamed", updated.getName());
+	}
+
+	/**
+	 * Test method deleteProfile: refused when used, done otherwise
+	 */
+	@Test
+	void deleteProfileTest() {
+		Mockito.when(this.preferenceRepositoryMock.countByProfileId(1L)).thenReturn(3L);
+		Mockito.when(this.preferenceRepositoryMock.countByProfileId(2L)).thenReturn(0L);
+
+		assertThrows(IllegalStateException.class, () -> this.profileService.deleteProfile(1L));
+		this.profileService.deleteProfile(2L);
+
+		Mockito.verify(this.profileRepositoryMock, Mockito.never()).deleteById(1L);
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).deleteById(2L);
 	}
 
 }

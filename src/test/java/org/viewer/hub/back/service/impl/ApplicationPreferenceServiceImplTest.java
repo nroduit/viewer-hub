@@ -72,14 +72,11 @@ class ApplicationPreferenceServiceImplTest {
 
 		// Mock repositories
 		// Module
-		Mockito.when(this.moduleRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
-		Mockito.when(this.moduleRepositoryMock.findOptionalByName(Mockito.anyString()))
+		Mockito.when(this.moduleRepositoryMock.resolveByName(Mockito.anyString()))
 			.thenReturn(Optional.of(moduleEntity));
 		Mockito.when(this.moduleRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(moduleEntity));
 		// Profile
-		Mockito.when(this.profileRepositoryMock.findOptionalByName(Mockito.anyString()))
-			.thenReturn(Optional.of(profile));
-		Mockito.when(this.profileRepositoryMock.existsByName(Mockito.anyString())).thenReturn(true);
+		Mockito.when(this.profileRepositoryMock.resolveByName(Mockito.anyString())).thenReturn(Optional.of(profile));
 		Mockito.when(this.profileRepositoryMock.findById(Mockito.anyLong())).thenReturn(Optional.of(profile));
 		// Preference
 		Mockito.when(this.preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
@@ -109,10 +106,8 @@ class ApplicationPreferenceServiceImplTest {
 		this.applicationPreferenceService.createWeasisPreferences("user", "profileName", "moduleName", "preferences");
 
 		// Test results
-		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).existsByName(Mockito.anyString());
-		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).existsByName(Mockito.anyString());
-		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).findOptionalByName(Mockito.anyString());
-		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).findOptionalByName(Mockito.anyString());
+		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).resolveByName(Mockito.anyString());
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).resolveByName(Mockito.anyString());
 		Mockito.verify(this.preferenceRepositoryMock, Mockito.times(1)).save(Mockito.any());
 	}
 
@@ -144,6 +139,40 @@ class ApplicationPreferenceServiceImplTest {
 
 		// Test results
 		assertEquals(OperationType.UPDATE, toTest);
+	}
+
+	/**
+	 * Test method updateWeasisPreferences with profile/module names differing only by
+	 * case from existing ones
+	 * <p>
+	 * Expected: no new profile/module created (no case-insensitive duplicate)
+	 */
+	@Test
+	void updateWeasisPreferencesCaseInsensitiveTest() throws SQLException {
+		// Call service
+		this.applicationPreferenceService.updateWeasisPreferences("user", "PROFILE NAME", "MODULE NAME", "preferences");
+
+		// Test results
+		Mockito.verify(this.profileRepositoryMock, Mockito.never()).save(Mockito.any());
+		Mockito.verify(this.moduleRepositoryMock, Mockito.never()).save(Mockito.any());
+	}
+
+	/**
+	 * Test method updateWeasisPreferences with unknown profile/module names
+	 * <p>
+	 * Expected: profile and module created
+	 */
+	@Test
+	void updateWeasisPreferencesCreatesProfileAndModuleTest() throws SQLException {
+		Mockito.when(this.moduleRepositoryMock.resolveByName("new-module")).thenReturn(Optional.empty());
+		Mockito.when(this.profileRepositoryMock.resolveByName("new-profile")).thenReturn(Optional.empty());
+
+		// Call service
+		this.applicationPreferenceService.updateWeasisPreferences("user", "new-profile", "new-module", "preferences");
+
+		// Test results
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).save(Mockito.any());
+		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).save(Mockito.any());
 	}
 
 }

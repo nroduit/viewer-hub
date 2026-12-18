@@ -58,10 +58,43 @@ public interface ModuleRepository extends JpaRepository<ModuleEntity, Long> {
 	Optional<ModuleEntity> findOptionalByName(String moduleName);
 
 	/**
+	 * Retrieve the first module (lowest id) matching the name in parameter, ignoring case
+	 * @param moduleName module name
+	 * @return optional module found
+	 */
+	Optional<ModuleEntity> findFirstByNameIgnoreCaseOrderByIdAsc(String moduleName);
+
+	/**
+	 * Resolve a module by name, case-insensitive: the exact name is preferred, otherwise
+	 * the first module matching the name ignoring case
+	 * @param moduleName module name
+	 * @return optional module found
+	 */
+	default Optional<ModuleEntity> resolveByName(String moduleName) {
+		return this.findOptionalByName(moduleName).or(() -> this.findFirstByNameIgnoreCaseOrderByIdAsc(moduleName));
+	}
+
+	/**
 	 * Check if the module corresponding to the name in parameter exists
 	 * @param moduleName module name to look for
 	 * @return true if the module with the given name exists
 	 */
 	boolean existsByName(String moduleName);
+
+	/**
+	 * Check if a module has the name in parameter (case-insensitive)
+	 * @param moduleName module name to look for
+	 * @return true if a module with the given name exists, ignoring case
+	 */
+	boolean existsByNameIgnoreCase(String moduleName);
+
+	/**
+	 * Check if another module than the one in parameter has the name in parameter
+	 * (case-insensitive)
+	 * @param moduleName module name to look for
+	 * @param id id of the module to exclude
+	 * @return true if another module with the given name exists, ignoring case
+	 */
+	boolean existsByNameIgnoreCaseAndIdNot(String moduleName, Long id);
 
 }

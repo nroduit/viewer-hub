@@ -43,6 +43,8 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 
 	private static final long serialVersionUID = -2271967328590714083L;
 
+	private static final int NAME_MAX_LENGTH = 100;
+
 	// Repositories
 	private final PreferenceRepository preferenceRepository;
 
@@ -77,8 +79,8 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 			.map(ModuleEntity::getId)
 			.collect(Collectors.toList());
 
-		// Get the profile corresponding to the name requested
-		ProfileEntity profile = this.profileRepository.findOptionalByName(profileName).orElse(null);
+		// Get the profile corresponding to the name requested (case-insensitive)
+		ProfileEntity profile = this.profileRepository.resolveByName(profileName).orElse(null);
 
 		// Get the target corresponding to the name requested
 		TargetEntity target = this.targetRepository.findOptionalByNameIgnoreCase(user).orElse(null);
@@ -95,6 +97,65 @@ public class ModuleServiceImpl implements ModuleService, Serializable {
 		return preferences.stream()
 			.map(p -> new WeasisModule(p.getModule().getId(), p.getModule().getName()))
 			.collect(Collectors.toList());
+	}
+
+	@Override
+	public List<WeasisModule> retrieveAllModules() {
+		LOG.debug("getAllModules");
+		return this.moduleRepository.findAll().stream().map(m -> new WeasisModule(m.getId(), m.getName())).toList();
+	}
+
+	@Override
+	public WeasisModule createModule(String name) {
+		String validName = this.validateName(name, null);
+		ModuleEntity module = new ModuleEntity();
+		module.setName(validName);
+		ModuleEntity saved = this.moduleRepository.save(module);
+		return new WeasisModule(saved.getId(), saved.getName());
+	}
+
+	@Override
+	public WeasisModule updateModule(Long id, String name) {
+		ModuleEntity module = this.moduleRepository.findById(id)
+			.orElseThrow(() -> new IllegalArgumentException("Module not found"));
+		module.setName(this.validateName(name, id));
+		ModuleEntity saved = this.moduleRepository.save(module);
+		return new WeasisModule(saved.getId(), saved.getName());
+	}
+
+	@Override
+	public void deleteModule(Long id) {
+		long count = this.countPreferences(id);
+		if (count > 0) {
+			throw new IllegalStateException("Module is used by %d preference(s)".formatted(count));
+		}
+		this.moduleRepository.deleteById(id);
+	}
+
+	@Override
+	public long countPreferences(Long id) {
+		return this.preferenceRepository.countByModuleId(id);
+	}
+
+	@Override
+	public boolean isNameAlreadyUsed(String name, Long excludedId) {
+		String trimmed = name == null ? "" : name.trim();
+		return excludedId == null ? this.moduleRepository.existsByNameIgnoreCase(trimmed)
+				: this.moduleRepository.existsByNameIgnoreCaseAndIdNot(trimmed, excludedId);
+	}
+
+	private String validateName(String name, Long excludedId) {
+		String trimmed = name == null ? "" : name.trim();
+		if (trimmed.isEmpty()) {
+			throw new IllegalArgumentException("Module name is required");
+		}
+		if (trimmed.length() > NAME_MAX_LENGTH) {
+			throw new IllegalArgumentException("Module name must not exceed %d characters".formatted(NAME_MAX_LENGTH));
+		}
+		if (this.isNameAlreadyUsed(trimmed, excludedId)) {
+			throw new IllegalArgumentException("Module '%s' already exists".formatted(trimmed));
+		}
+		return trimmed;
 	}
 
 }

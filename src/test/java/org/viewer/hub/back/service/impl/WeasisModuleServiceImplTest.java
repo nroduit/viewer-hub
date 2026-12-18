@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 @ExtendWith(MockitoExtension.class)
 class WeasisModuleServiceImplTest {
@@ -74,8 +75,7 @@ class WeasisModuleServiceImplTest {
 		// Module
 		Mockito.when(this.moduleRepositoryMock.findAll()).thenReturn(Collections.singletonList(moduleEntity));
 		// Profile
-		Mockito.when(this.profileRepositoryMock.findOptionalByName(Mockito.anyString()))
-			.thenReturn(Optional.of(profile));
+		Mockito.when(this.profileRepositoryMock.resolveByName(Mockito.anyString())).thenReturn(Optional.of(profile));
 		// Preference
 		Mockito.when(this.preferenceRepositoryMock.findAll(Mockito.any(Specification.class)))
 			.thenReturn(Collections.singletonList(preferenceEntity));
@@ -99,11 +99,72 @@ class WeasisModuleServiceImplTest {
 		// Test results
 		assertEquals(1, weasisModules.size());
 		Mockito.verify(this.preferenceRepositoryMock, Mockito.times(1)).findAll(Mockito.any(Specification.class));
-		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).findOptionalByName(Mockito.anyString());
+		Mockito.verify(this.profileRepositoryMock, Mockito.times(1)).resolveByName(Mockito.anyString());
 		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).findAll();
 		Mockito.verify(this.targetRepositoryMock, Mockito.times(1)).findOptionalByNameIgnoreCase(Mockito.anyString());
 		assertEquals(Long.valueOf(1), weasisModules.get(0).getId());
 		assertEquals("ModuleEntity Name", weasisModules.get(0).getName());
+	}
+
+	/**
+	 * Test method getAllModules
+	 */
+	@Test
+	void retrieveAllModulesTest() {
+		List<WeasisModule> modules = this.moduleService.retrieveAllModules();
+
+		assertEquals(1, modules.size());
+		assertEquals("ModuleEntity Name", modules.get(0).getName());
+	}
+
+	/**
+	 * Test method createModule: name trimmed and saved, duplicate rejected
+	 */
+	@Test
+	void createModuleTest() {
+		Mockito.when(this.moduleRepositoryMock.existsByNameIgnoreCase("existing")).thenReturn(true);
+		Mockito.when(this.moduleRepositoryMock.save(Mockito.any(ModuleEntity.class))).thenAnswer(invocation -> {
+			ModuleEntity entity = invocation.getArgument(0);
+			entity.setId(2L);
+			return entity;
+		});
+
+		WeasisModule created = this.moduleService.createModule(" new-module ");
+
+		assertEquals(Long.valueOf(2), created.getId());
+		assertEquals("new-module", created.getName());
+		assertThrows(IllegalArgumentException.class, () -> this.moduleService.createModule("existing"));
+	}
+
+	/**
+	 * Test method updateModule: name updated, duplicate rejected
+	 */
+	@Test
+	void updateModuleTest() {
+		ModuleEntity module = new ModuleEntity();
+		module.setId(1L);
+		module.setName("old");
+		Mockito.when(this.moduleRepositoryMock.findById(1L)).thenReturn(Optional.of(module));
+		Mockito.when(this.moduleRepositoryMock.existsByNameIgnoreCaseAndIdNot("taken", 1L)).thenReturn(true);
+		Mockito.when(this.moduleRepositoryMock.save(module)).thenReturn(module);
+
+		assertThrows(IllegalArgumentException.class, () -> this.moduleService.updateModule(1L, "taken"));
+		assertEquals("renamed", this.moduleService.updateModule(1L, "renamed").getName());
+	}
+
+	/**
+	 * Test method deleteModule: refused when used, done otherwise
+	 */
+	@Test
+	void deleteModuleTest() {
+		Mockito.when(this.preferenceRepositoryMock.countByModuleId(1L)).thenReturn(1L);
+		Mockito.when(this.preferenceRepositoryMock.countByModuleId(2L)).thenReturn(0L);
+
+		assertThrows(IllegalStateException.class, () -> this.moduleService.deleteModule(1L));
+		this.moduleService.deleteModule(2L);
+
+		Mockito.verify(this.moduleRepositoryMock, Mockito.never()).deleteById(1L);
+		Mockito.verify(this.moduleRepositoryMock, Mockito.times(1)).deleteById(2L);
 	}
 
 }
